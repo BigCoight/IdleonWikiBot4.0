@@ -13,66 +13,48 @@ the ``GetTalentNumber(1, t)`` beside it.
 
 from __future__ import annotations
 
-import re
+from dataclasses import dataclass
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.guards import conjoined, valued
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int
+from idleonwikibot.facts.shapes.join import InBlock
 from idleonwikibot.models.base import Model
 
-THRESHOLD = re.compile(r"^(\d+)<=\w+\._customBlock_getbonus2\(1,(\d+),-1\)$")
-ENHANCED = re.compile(r"\w+\.h\[(\d+)\]=")
-OWNS = re.compile(r"^0<\w+\._customBlock_GetTalentNumber\(1,(\d+)\)$")
-FUNCTION = "_customBlock_TalentEnh"
+#: One talent's test: the enhancing talent's first bonus against a threshold.
+TEST = "getbonus2(1, $by, -1) >= $at && $$$"
 
 
-def read_talent_enhancement_thresholds(root: Node, source: bytes) -> Record:
-    """Each enhanced talent, the enhancing talent's bonus it needs, and the enhancing talent.
+@dataclass(frozen=True, slots=True)
+class Enhanced:
+    """The talent a test enables: the ``TalENHNC`` entry it sets, else the
+    talent ``GetTalentNumber(1, t) > 0`` names beside it."""
 
-    Raises:
-        FactNotFound: If the enhancement function or its tests are not found.
-    """
-    body = _function(root, source)
-    found: list[Record] = []
-    stack = [body]
-    while stack:
-        node = stack.pop()
-        stack.extend(reversed(node.children))
-        if node.type != "binary_expression" or text_of(node.child_by_field_name("operator") or node, source) != "&&":
-            continue
-        if node.parent is not None and node.parent.type == "binary_expression":
-            continue
-        parts = [re.sub(r"\s+", "", text_of(one, source)) for one in conjoined(valued(node), source)]
-        test = THRESHOLD.match(parts[0]) if parts else None
-        if test is None:
-            continue
-        # The map is written straight (``TalENHNC.h[42] = 1``) or through a temporary holding it
-        # (``t = TalENHNC, t.h[79] = ...``): an entry counts where the chain names the map.
-        rest = "".join(parts[1:])
-        talents = ENHANCED.findall(rest) if "TalENHNC" in rest else []
-        owned = [m.group(1) for part in parts[1:] if (m := OWNS.match(part))]
-        talent = talents[0] if talents else (owned[0] if owned else None)
-        if talent is None:
-            continue
-        found.append({"talent": int(talent), "at": int(test.group(1)), "by": int(test.group(2))})
-    if not found:
-        raise FactNotFound(f"{FUNCTION} tests no talent's enhancement")
-    return {"thresholds": found}
+    def read(self, node: Canon) -> int:
+        for one in sorted(node.walk(), key=lambda one: one.start):
+            target = one.children[0] if one.kind == "assign" and one.children else None
+            if target is not None and target.kind == "index" and len(target.children) == 2 \
+                    and text(target.children[0]).endswith("TalENHNC.h"):
+                number = target.children[1]
+                if number.kind == "num" and isinstance(number.value, float):
+                    return int(number.value)
+        for one in node.walk():
+            if one.kind == "binary" and one.label == ">" and len(one.children) == 2:
+                called, zero = one.children
+                if zero.kind == "num" and zero.value == 0 and called.kind == "call" and called.label == "GetTalentNumber" \
+                        and len(called.children) == 2 and called.children[1].kind == "num":
+                    return int(called.children[1].value or 0)
+        raise HoleRefused(f"`{text(node)[:60]}` enables no talent")
+
+    def describe(self) -> str:
+        return "the talent a test enables"
 
 
-def _function(root: Node, source: bytes) -> Node:
-    stack = [root]
-    while stack:
-        node = stack.pop()
-        if node.type == "assignment_expression":
-            left = node.child_by_field_name("left")
-            right = node.child_by_field_name("right")
-            if left is not None and right is not None and text_of(left, source).endswith("." + FUNCTION):
-                return right
-        stack.extend(node.children)
-    raise FactNotFound(f"{FUNCTION} is not defined")
+def _record(found: list[dict[str, Any]]) -> Record:
+    """Each talent with its threshold and the enhancing talent, in the code's order."""
+    return {"thresholds": [{"talent": one["talent"], "at": one["at"], "by": one["by"]} for one in found]}
 
 
 class TalentEnhancementThresholdsRecord(Model):
@@ -86,6 +68,8 @@ TALENT_ENHANCEMENT_THRESHOLDS = Fact(
     name="talent_enhancement_thresholds",
     at=WHOLE_FILE,
     about="the bonus of the enhancing talent at which each talent's enhancement turns on",
-    read=read_talent_enhancement_thresholds,
+    read=InBlock("TalentEnh", Collect(
+        TEST, holes={"by": Int(0, 9999), "at": Int(0, 99999)}, whole=("talent", Enhanced()), record=_record,
+    )),
     gives=TalentEnhancementThresholdsRecord,
 )

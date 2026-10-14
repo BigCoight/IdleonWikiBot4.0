@@ -16,11 +16,11 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import behaviour_prototype
+from idleonwikibot.core.extract.code_literals import behaviour_prototype, function_body
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.world7.table_rules import function_body, sub_expression
+from idleonwikibot.facts.world7.table_rules import sub_expression
 
 #: The companion screen's behaviour.
 COMPANIONS = "scripts.ActorEvents_577"
@@ -35,7 +35,7 @@ def read_companion_food(root: Node, source: bytes) -> Record:
     block = function_body(root, source, "RunCodeOfType")
     progress = sub_expression(
         behaviour_prototype(root, source, COMPANIONS), source, "the food tiers' progress",
-        "^1==Math[.]round.*OptionsListAccount.{3}351.*getTotalBoxesOpened",
+        ("1", "==", "Math", ".", "round"), ("OptionsListAccount", '"', ")", "[", "351"), ("getTotalBoxesOpened",),
         kind="ternary_expression",
     )
     return {

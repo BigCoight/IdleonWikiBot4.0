@@ -13,20 +13,17 @@ canonical tree, not run, so the record is the game's own list::
 - **a value is a number or a string** the code writes. An arm that gives code is
   refused, naming it: the value would be a guess;
 - **every test names the same terms**, and no key is tested twice.
+
+:class:`Keyed` is :class:`~facts.shapes.branches.PerBranch` with its arms read
+as values, and is declared there.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass, field
 from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.anchors import Anchor
-from idleonwikibot.facts.shapes.chain import find_chain
 
 
 def keyed_arms(chain: Canon) -> tuple[tuple[Canon, ...], list[tuple[list[str], Canon]], Canon]:
@@ -35,21 +32,95 @@ def keyed_arms(chain: Canon) -> tuple[tuple[Canon, ...], list[tuple[list[str], C
 
     Raises:
         FactNotFound: If the chain is not a run of equality tests on whole
+            numbers, or gives nothing for any other key.
+    """
+    subjects, arms, otherwise = keyed_branches(chain)
+    if otherwise is None:
+        raise FactNotFound(f"`{text(chain)[:80]}` gives nothing for any other key")
+    return subjects, arms, otherwise
+
+
+def keyed_branches(chain: Canon) -> tuple[tuple[Canon, ...], list[tuple[list[str], Canon]], Canon | None]:
+    """:func:`keyed_arms` for any chain of keyed tests: ``k == 0 ? A : ...``,
+    ``if (k == 0) A; else if ...``, a last ``k == 9 && (...)``, and a block of
+    ``if (k == 0) return A;`` statements whose last statement continues it. Statements
+    folded into a test (``(x = 1, k == 0)``) run before it and are not its key.
+    The code for any other key is None where the chain ends in a test.
+
+    Raises:
+        FactNotFound: If the chain is not a run of equality tests on whole
             numbers.
     """
     subjects: list[Canon] = []
     arms: list[tuple[list[str], Canon]] = []
-    node = chain
-    while node.kind == "ternary" and len(node.children) == 3:
-        test, arm, rest = node.children
+    node: Canon | None = chain
+    while node is not None:
+        if node.kind == "block" and len(node.children) == 1 and arms:
+            node = node.children[0]
+            continue
+        if node.kind == "return" and len(node.children) == 1 and arms:
+            node = node.children[0]
+            continue
+        if node.kind == "block" and len(node.children) > 1:
+            # A run of ``if (k == n) return ...;`` statements, the last statement
+            # the rest of the chain.
+            run = node.children
+            for one in run[:-1]:
+                if one.kind != "if" or _else(one) is not None:
+                    break
+                found = _tested(_last(one.children[0]), subjects, bool(arms))
+                if found is None:
+                    break
+                arms.append((found, one.children[1]))
+            else:
+                node = run[-1]
+                continue
+            if not arms:
+                raise FactNotFound(f"`{text(node)[:80]}` tests nothing against a whole number")
+            break
+        parts = _arm(node)
+        if parts is None:
+            break
+        test, arm, rest = parts
         found = _tested(test, subjects, bool(arms))
         if found is None:
-            raise FactNotFound(f"`{text(test)[:80]}` is not a test of a term against whole numbers")
+            if not arms:
+                raise FactNotFound(f"`{text(test)[:80]}` is not a test of a term against whole numbers")
+            break
         arms.append((found, arm))
         node = rest
     if not arms:
         raise FactNotFound(f"`{text(chain)[:80]}` tests nothing against a whole number")
     return tuple(subjects), arms, node
+
+
+def _arm(node: Canon) -> tuple[Canon, Canon, Canon | None] | None:
+    """A chain link's test, the code it gives, and the rest of the chain."""
+    if node.kind == "ternary" and len(node.children) == 3:
+        test, arm, rest = node.children
+        return _last(test), arm, rest
+    if node.kind == "if" and len(node.children) in {2, 3}:
+        test, arm = node.children[:2]
+        return _last(test), arm, _else(node)
+    if node.kind == "binary" and node.label == "&&" and len(node.children) == 2:
+        return _last(node.children[0]), node.children[1], None
+    return None
+
+
+def _else(node: Canon) -> Canon | None:
+    """An ``if``'s else, None where it has none."""
+    rest = node.children[2] if len(node.children) == 3 else None
+    return None if rest is None or rest.kind == "empty" else rest
+
+
+def _last(test: Canon) -> Canon:
+    """A test's value: the last of a sequence, the rest run before it."""
+    return test.children[-1] if test.kind == "seq" and test.children else test
+
+
+def is_keyed_test(test: Canon) -> bool:
+    """Whether ``test`` is a key test: terms against whole numbers."""
+    return _tested(_last(test), [], False) is not None
 
 
 def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Any], Any]:
@@ -109,25 +180,4 @@ def _tested(test: Canon, subjects: list[Canon], fixed: bool) -> list[str] | None
     return [":".join(str(numbers[i]) for i in range(len(subjects)))]
 
 
-def _record(keyed: tuple[tuple[str, ...], dict[str, Any], Any]) -> Record:
-    reads, keys, otherwise = keyed
-    return {"reads": ", ".join(reads), "keys": keys, "otherwise": otherwise}
-
-
-@dataclass(frozen=True, eq=False)
-class Keyed:
-    """A keyed chain, read from the code. Compared and hashed as itself.
-
-    With ``holds``, the chain is the one around that string, inside the scopes
-    of ``anchor``, as :class:`~facts.shapes.chain.Chain` finds it.
-    """
-
-    anchor: Anchor | None = None
-    holds: str | float | None = None
-    record: Callable[[tuple[tuple[str, ...], dict[str, Any], Any]], Record] = field(default=_record)
-
-    def __call__(self, node: Node, source: bytes) -> Record:
-        return self.record(read_keyed(find_chain(node, source, self.anchor, self.holds)))
-
-
-__all__ = ["Keyed", "keyed_arms", "read_keyed"]
+__all__ = ["is_keyed_test", "keyed_arms", "keyed_branches", "read_keyed"]

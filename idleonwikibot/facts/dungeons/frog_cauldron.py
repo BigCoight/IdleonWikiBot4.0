@@ -26,9 +26,11 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototype,
+    holds_token,
     literal,
     matches,
     text_of,
+    tokens,
     unwrapped,
 )
 from idleonwikibot.core.extract.evaluate import parse_number
@@ -80,6 +82,27 @@ def read_frog_cauldron(root: Node, source: bytes) -> Record:
     }
 
 
+#: What a ChopTree arm sets: its threshold, hatchet key and monster.
+CHOP_FIELDS = ("DungActDN", "DungActDN2", "DungActDN3")
+
+
+def _numbered(node: Node, source: bytes, prefix: str) -> bool:
+    """Whether a string reads ``prefix`` then a number: ``MobSpawn3``."""
+    said = text_of(node, source)
+    return said.startswith(prefix) and said[len(prefix) :].isdigit()
+
+
+def _spends(node: Node, source: bytes) -> bool:
+    """Whether a value ends ``- 1``, or ``- 1)``: a slot spent by one."""
+    written = tokens(node, source)
+    return written[-2:] == ["-", "1"] or written[-3:] == ["-", "1", ")"]
+
+
+def _reads_stage(node: Node, source: bytes) -> bool:
+    """Whether ``node`` ends reading ``_DungINFO[0]``, the stage."""
+    return tokens(node, source)[-4:] == ["_DungINFO", "[", "0", "]"]
+
+
 def _drops(root: Node, source: bytes) -> dict[int, dict[str, Any]]:
     """Part number -> the monster that drops it and the percent before the drop rate."""
     found: dict[int, dict[str, Any]] = {}
@@ -87,8 +110,10 @@ def _drops(root: Node, source: bytes) -> dict[int, dict[str, Any]]:
         root,
         "((call_expression function: (member_expression property: (property_identifier) @name)"
         " arguments: (arguments . (string (string_fragment) @item))) @call"
-        f' (#eq? @name "_customBlock_DropSomething") (#match? @item "^{PART}[0-9]+$"))',
+        ' (#eq? @name "_customBlock_DropSomething"))',
     ):
+        if not _numbered(one["item"], source, PART):
+            continue
         part = int(text_of(one["item"], source)[len(PART) :])
         test = _enclosing_if(one["call"])
         chance = _enclosing_and(one["call"], source)
@@ -162,8 +187,10 @@ def _spawns(root: Node, source: bytes) -> dict[int, dict[str, Any]]:
         for one in matches(
             root,
             f"(({kind} {test}: (binary_expression left: (string (string_fragment) @key))"
-            f' {then}: (_) @then) (#match? @key "^{SPAWN}[0-9]+$"))',
+            f" {then}: (_) @then))",
         ):
+            if not _numbered(one["key"], source, SPAWN):
+                continue
             part = int(text_of(one["key"], source)[len(SPAWN) :])
             monsters = [
                 text_of(hit["monster"], source)
@@ -190,8 +217,10 @@ def _spent(node: Node, source: bytes) -> dict[int, int | None]:
         node,
         "((assignment_expression left: (subscript_expression object: (member_expression"
         " property: (property_identifier) @list) index: (number) @slot) right: (_) @value) @set"
-        ' (#eq? @list "_DungINFO") (#match? @value "-1[)]?$"))',
+        ' (#eq? @list "_DungINFO"))',
     ):
+        if not _spends(one["value"], source):
+            continue
         spent[int(parse_number(text_of(one["slot"], source)))] = _guard(one["set"], node, source)
     return spent
 
@@ -227,9 +256,10 @@ def _stages(root: Node, source: bytes, spawns: dict[int, dict[str, Any]]) -> lis
         one["then"]
         for one in matches(
             prototype,
-            "((binary_expression left: (_) @test right: (_) @then)"
-            ' (#match? @test "_customBlock_Dungon") (#match? @then "^[(]this[.]_DungINFO"))',
+            "((binary_expression left: (_) @test right: (_) @then))",
         )
+        if holds_token(one["test"], source, "_customBlock_Dungon")
+        and tokens(one["then"], source)[:4] == ["(", "this", ".", "_DungINFO"]
     ]
     if len(first) != 1:
         raise FactNotFound(f"the dungeon's first stage is set {len(first)} times, not once")
@@ -238,8 +268,10 @@ def _stages(root: Node, source: bytes, spawns: dict[int, dict[str, Any]]) -> lis
         for one in matches(
             prototype,
             f"(({kind} {test}: (binary_expression left: (number) @stage right: (_) @reads)"
-            f' {then}: (_) @then) (#match? @reads "_DungINFO.0.$"))',
+            f" {then}: (_) @then))",
         ):
+            if not _reads_stage(one["reads"], source):
+                continue
             arms.setdefault(int(parse_number(text_of(one["stage"], source))), []).append(one["then"])
     stages = []
     for stage, nodes in sorted(arms.items()):
@@ -304,8 +336,9 @@ def _chops(root: Node, source: bytes) -> dict[int | None, dict[str, Any]]:
         for one in matches(
             root,
             "((ternary_expression condition: (binary_expression left: (number) right: (_) @reads)) @chain"
-            ' (#match? @reads "_DungINFO.0.$") (#match? @chain "DungActDN3"))',
+            ")",
         )
+        if _reads_stage(one["reads"], source) and holds_token(one["chain"], source, "DungActDN3")
     ]
     outer = [
         one
@@ -333,8 +366,9 @@ def _chop(node: Node, source: bytes) -> dict[str, Any]:
         for one in matches(
             node,
             "((assignment_expression left: (member_expression property: (property_identifier) @field)"
-            ' right: [(number) (string)] @value) (#match? @field "^DungActDN[23]?$"))',
+            " right: [(number) (string)] @value))",
         )
+        if text_of(one["field"], source) in CHOP_FIELDS
     }
     if set(values) != {"DungActDN", "DungActDN2", "DungActDN3"}:
         raise FactNotFound(f"a ChopTree arm sets {sorted(values)}")

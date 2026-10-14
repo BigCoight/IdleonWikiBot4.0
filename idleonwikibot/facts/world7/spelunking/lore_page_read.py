@@ -30,16 +30,17 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototype,
+    function_body,
     literal,
     matches,
     text_of,
     unwrapped,
+    written,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.facts.rules import RuleBranch
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which reads a stack.
@@ -48,6 +49,15 @@ INVENTORY = "scripts.ActorEvents_38"
 #: The table of chapters and their bonuses.
 CHAPTERS = "SpelunkChapters"
 
+
+
+def _is_number(said: str) -> bool:
+    return bool(said) and all(char.isdigit() or char == "." for char in said)
+
+
+#: The test on the page's quantity: ``(n > c.asNumber(a.engine.getGameAttribute("ItemQuantity")``.
+QUANTITY_TEST = ("(", _is_number, ">", "c", ".", "asNumber", "(", "a", ".", "engine", ".", "getGameAttribute", "(",
+                 '"', "ItemQuantity")
 
 def read_lore_page_read(root: Node, source: bytes) -> Record:
     """The rule above, as named fields.
@@ -75,8 +85,9 @@ def _test(inventory: Node, source: bytes) -> dict[str, Any]:
         one["test"]
         for one in matches(
             inventory,
-            '((binary_expression operator: "||") @test (#match? @test "^c[.]randomFloat[(][)]<.*SpelunkChapters"))',
+            '((binary_expression operator: "||") @test)',
         )
+        if written(one["test"], source, ("c", ".", "randomFloat", "(", ")", "<"), ("SpelunkChapters",), anchored=True)
     ]
     if len(found) != 1:
         raise FactNotFound(f"{INVENTORY}: {len(found)} tests pick a lore bonus, not one")
@@ -158,9 +169,10 @@ def _refused_below(inventory: Node, source: bytes) -> float:
     found = set()
     for one in matches(
         inventory,
-        '((if_statement condition: (_) @test) @if (#match? @test "^[(][0-9.]+>c[.]asNumber[(]a[.]engine'
-        '[.]getGameAttribute[(]\\"ItemQuantity\\""))',
+        "((if_statement condition: (_) @test) @if)",
     ):
+        if not written(one["test"], source, QUANTITY_TEST, anchored=True):
+            continue
         alternative = one["if"].child_by_field_name("alternative")
         if alternative is not None and CHAPTERS in text_of(alternative, source)[:2000]:
             found.add(literal(field(unwrapped(one["test"]), "left"), source))

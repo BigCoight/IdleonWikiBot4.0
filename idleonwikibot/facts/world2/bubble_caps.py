@@ -14,81 +14,49 @@ Each reader is one record; a bubble read in several places has several.
 
 from __future__ import annotations
 
-import re
-from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import HoleRefused, MemberOf, Number
 from idleonwikibot.models.base import Model
 
-READ = re.compile(r'^(?:c\.asNumber\()?a\.engine\.getGameAttribute\("DNSM"\)\.h\.(AlchBubbles|AlchVials)\.h\.(\w+)\)?$')
-NUMBER = re.compile(r"^-?(?:\d+(?:\.\d+)?|\.\d+)$")
+#: A bubble's total, as its readers name it.
+BUBBLES = "DNSM.h.AlchBubbles.h"
+NUMBER = Number(-1e9, 1e9)
 
 
-def read_bubble_caps(root: Node, source: bytes) -> Record:
-    """Each capped read: the bubble's key, the cap in the bubble's own units, and what shares it.
+@dataclass(frozen=True, slots=True)
+class Shared:
+    """A sum holding bubbles' totals: each bubble's key, and the other terms, the
+    game's own ``DNSM`` tables written ``<table>.<key>`` and any other term as
+    the bundle writes it."""
 
-    Raises:
-        FactNotFound: If no bubble's read is capped.
-    """
-    found: list[Record] = []
-    for node in _all(root, "member_expression"):
-        said = text_of(node, source)
-        read = READ.match(said)
-        if read is None or read.group(1) != "AlchBubbles":
-            continue
-        cap = _cap(node, source)
-        if cap is not None and cap not in found:
-            found.append({"key": read.group(2), **cap})
-    found = [dict(one) for one in {tuple(sorted((k, str(v)) for k, v in one.items())): one for one in found}.values()]
-    if not found:
-        raise FactNotFound("no alchemy bubble's read is capped")
-    return {"caps": found}
+    def read(self, node: Canon) -> dict[str, list[str]]:
+        raise HoleRefused("a shared sum needs the bundle it was matched in")
 
-
-def _cap(node: Node, source: bytes) -> Record | None:
-    """The ``Math.min`` or ``Math.max`` around the read, as the bubble's cap."""
-    inner: Node = node
-    while inner.parent is not None and inner.parent.type in ("parenthesized_expression", "binary_expression",
-                                                             "arguments", "call_expression"):
-        parent = inner.parent
-        if parent.type == "call_expression":
-            name = text_of(parent.child_by_field_name("function") or parent, source)
-            if name == "c.asNumber":
-                inner = parent
+    def read_from(self, node: Canon, source: bytes) -> dict[str, list[str]]:
+        terms = node.children if node.kind == "binary" and node.label == "+" else (node,)
+        bubbles, others = [], []
+        for term in sorted(terms, key=lambda one: one.start):
+            if term.kind == "member" and len(term.children) == 1 and text(term.children[0]) == BUBBLES:
+                bubbles.append(term.label)
                 continue
-            arguments = parent.child_by_field_name("arguments")
-            if name in ("Math.min", "Math.max") and arguments is not None and len(arguments.named_children) == 2:
-                bound, value = arguments.named_children
-                if not NUMBER.match(text_of(bound, source)):
-                    return None
-                return _shaped(name, float(text_of(bound, source)), unwrapped(value), source)
-            return None
-        inner = parent
-    return None
+            said = text(term)
+            parts = said.split(".")
+            if len(parts) == 5 and parts[0] == "DNSM" and parts[1] == "h" and parts[3] == "h":
+                others.append(f"{parts[2]}.{parts[4]}")
+            else:
+                others.append("".join(source[term.start : term.end].decode("utf-8", "replace").split()).strip("()"))
+        if not bubbles:
+            raise HoleRefused(f"`{text(node)[:60]}` holds no bubble")
+        return {"bubbles": bubbles, "others": others}
 
-
-def _shaped(name: str, bound: float, value: Node, source: bytes) -> Record | None:
-    said = re.sub(r"\s+", "", text_of(value, source))
-    said = re.sub(r'c\.asNumber\(a\.engine\.getGameAttribute\("DNSM"\)\.h\.(\w+)\.h\.(\w+)\)', r"\1.\2", said)
-    said = re.sub(r'a\.engine\.getGameAttribute\("DNSM"\)\.h\.(\w+)\.h\.(\w+)', r"\1.\2", said)
-    said = re.sub(r"^\((.*)\)$", r"\1", said)
-    if name == "Math.min":
-        if re.fullmatch(r"\(?AlchBubbles\.\w+\)?", said):
-            return {"most": _number(bound)}
-        if re.fullmatch(r"\(?AlchBubbles\.\w+\)?/100", said):
-            return {"most": _number(100 * bound)}
-        return None
-    reduced = re.fullmatch(r"1-\(?(.+?)\)?/100", said)
-    if reduced is None:
-        return None
-    terms = [one.strip("()") for one in reduced.group(1).split("+")]
-    others = [one for one in terms if not one.startswith("AlchBubbles.")]
-    if len(others) == len(terms):
-        return None
-    return {"most": _number(100 * (1 - bound)), "sharedWith": others}
+    def describe(self) -> str:
+        return "a sum holding bubbles"
 
 
 def _number(value: float) -> float | int:
@@ -96,13 +64,25 @@ def _number(value: float) -> float | int:
     return int(value) if value == int(value) else value
 
 
-def _all(root: Node, kind: str) -> Iterator[Node]:
-    stack = [root]
-    while stack:
-        node = stack.pop()
-        if node.type == kind:
-            yield node
-        stack.extend(reversed(node.children))
+def _record(found: list[dict[str, Any]]) -> Record:
+    """Each capped read: the bubble's key, the cap in the bubble's own units, and what shares it.
+
+    Raises:
+        FactNotFound: If no bubble's read is capped.
+    """
+    caps: list[dict[str, Any]] = []
+    for one in found:
+        if "sum" in one:
+            caps += [{"key": key, "most": _number(100 * (1 - one["least"])), "sharedWith": one["sum"]["others"]}
+                     for key in one["sum"]["bubbles"]]
+        elif "hundredths" in one:
+            caps.append({"key": one["hundredths"], "most": _number(100 * one["most"])})
+        else:
+            caps.append({"key": one["bubble"], "most": _number(one["most"])})
+    caps = [dict(one) for one in {tuple(sorted((k, str(v)) for k, v in one.items())): one for one in caps}.values()]
+    if not caps:
+        raise FactNotFound("no alchemy bubble's read is capped")
+    return {"caps": caps}
 
 
 class BubbleCapsRecord(Model):
@@ -117,6 +97,15 @@ BUBBLE_CAPS = Fact(
     name="bubble_caps",
     at=WHOLE_FILE,
     about="the most an alchemy bubble's bonus counts for where the game uses it",
-    read=read_bubble_caps,
+    read=Collect(
+        ("min($most, $bubble)", "min($most, $hundredths / 100)", "max($least, 1 - $sum / 100)"),
+        holes={
+            "most": NUMBER, "bubble": MemberOf(BUBBLES), "hundredths": MemberOf(BUBBLES), "least": NUMBER,
+            "sum": Shared(),
+        },
+        anchor=Name("AlchBubbles"),
+        least=0,
+        record=_record,
+    ),
     gives=BubbleCapsRecord,
 )

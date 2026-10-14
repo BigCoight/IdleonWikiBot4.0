@@ -16,11 +16,16 @@ shapes:
 
 from __future__ import annotations
 
-import re
-
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
+from idleonwikibot.core.extract.code_literals import (
+    Run,
+    find_written,
+    function_body,
+    matches,
+    text_of,
+    text_of_bytes,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import (
@@ -29,6 +34,9 @@ from idleonwikibot.core.extract.rule_expressions import (
     rules_fact,
 )
 from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import Int, Within
 
 
 def function_rule(body: Node, source: bytes) -> dict[str, object]:
@@ -51,42 +59,21 @@ def function_rule(body: Node, source: bytes) -> dict[str, object]:
 
 
 def sub_expression(
-    root: Node, source: bytes, what: str, pattern: str, kind: str = "call_expression"
+    root: Node, source: bytes, what: str, *runs: Run, kind: str = "call_expression", anchored: bool = True
 ) -> str:
-    """The one ``kind`` of expression under ``root`` whose text matches ``pattern``.
-
-    ``pattern`` is a tree-sitter ``#match?`` regular expression over the node's
-    own text -- it names the term by what it reads. Nested matches keep the
-    innermost: the term, not the formula around it.
+    """The one ``kind`` of expression under ``root`` written with ``runs`` of
+    leaves (see :func:`core.extract.code_literals.written`), the first starting
+    it unless not ``anchored`` -- the runs name the term by what it reads.
+    Nested matches keep the innermost: the term, not the formula around it.
 
     Raises:
         FactNotFound: If no expression matches, or two different ones do.
     """
-    found = {
-        text_of(one["call"], source)
-        for one in matches(root, f'(({kind}) @call (#match? @call "{pattern}"))')
-    }
+    found = {text_of(one, source) for one in find_written(root, source, (kind,), *runs, anchored=anchored)}
     innermost = {one for one in found if not any(other != one and other in one for other in found)}
     if len(innermost) != 1:
         raise FactNotFound(f"{what}: {len(innermost)} expressions match, not one")
     return innermost.pop()
-
-
-def function_body(root: Node, source: bytes, block: str) -> Node:
-    """The body of ``_customBlock_<block> = function (...) {...}``; the longest if several.
-
-    Raises:
-        FactNotFound: If no such function is defined.
-    """
-    found = matches(
-        root,
-        "((assignment_expression left: (member_expression property: (property_identifier) @name)"
-        " right: (function_expression body: (statement_block) @body))"
-        f' (#eq? @name "_customBlock_{block}"))',
-    )
-    if not found:
-        raise FactNotFound(f"_customBlock_{block} is not defined as a function")
-    return max((one["body"] for one in found), key=lambda body: body.end_byte - body.start_byte)
 
 
 def _functions(name: str, blocks: tuple[str, ...], about: str) -> Fact[Rules]:
@@ -220,7 +207,8 @@ def read_gem_cost(root: Node, source: bytes) -> Record:
     """
     cost = sub_expression(
         root, source, "a gem purchase's price",
-        "^Math[.]round[(].*GemItemsPurchased.*_PurchaseInfoList.4.*_PurchaseInfoList.7.*_PurchaseInfoList.3",
+        ("Math", ".", "round", "("), ("GemItemsPurchased",), ("_PurchaseInfoList", "[", "4"),
+        ("_PurchaseInfoList", "[", "7"), ("_PurchaseInfoList", "[", "3"),
     )
     return {"block": "", "rules": {"GemCost": {"inputs": [], "statements": [], "expression": cost}}}
 
@@ -311,7 +299,8 @@ def read_breeding_rules(root: Node, source: bytes) -> Record:
     rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")}
     heart = sub_expression(
         root, source, "the breedability heart",
-        "^Math[.]min[(]9,Math[.]floor[(]Math[.]pow[(].*2ndMulti.*_GenINFO.44.*_GenINFO.46",
+        ("Math", ".", "min", "(", "9", ",", "Math", ".", "floor", "(", "Math", ".", "pow", "("), ("2ndMulti",),
+        ("_GenINFO", "[", "44"), ("_GenINFO", "[", "46"),
     )
     rules["heart"] = {"inputs": [], "statements": [], "expression": heart}
     return {"block": "Breeding", "rules": rules}
@@ -346,17 +335,17 @@ def read_egg_rules(root: Node, source: bytes) -> Record:
     breeding = function_body(root, source, "Breeding")
     exp = sub_expression(
         action, source, "GiveBreedEXP's rarity term",
-        "^Math[.]pow[(]1[.]85,.*Breeding.{3}0.{2}0",
+        ("Math", ".", "pow", "(", "1.85", ","), ("Breeding", '"', ")", "[", "0", "]", "[", "0"),
     )
     rank_up = sub_expression(
         root, source, "the rarity rank-up chance",
-        "^Math[.]pow[(][.]3[+][.]005[*].*Breeding.{3}2.{2}5",
+        ("Math", ".", "pow", "(", ".3", "+", ".005", "*"), ("Breeding", '"', ")", "[", "2", "]", "[", "5"),
     )
     power = branch_rule(breeding, source, "PetQTYonBreed")
     rarity = power["inputs"][1] if len(power["inputs"]) > 1 else "i"
     factor = sub_expression(
         breeding, source, "PetQTYonBreed's rarity factor",
-        f"^[(][.]2[*]{rarity}[+][.]3[*]Math[.]floor", kind="parenthesized_expression",
+        ("(", ".2", "*", rarity, "+", ".3", "*", "Math", ".", "floor"), kind="parenthesized_expression",
     )
     return {
         "block": "Breeding",
@@ -406,7 +395,7 @@ def read_killroy_rule(body: Node, source: bytes) -> Record:
     """
     rule = branch_rule(body, source, "KillroyDMG")
     expression = sub_expression(
-        body, source, "KillroyDMG's rule", r"^Math[.]floor[(]Math[.]pow[(].*KilRoDmg"
+        body, source, "KillroyDMG's rule", ("Math", ".", "floor", "(", "Math", ".", "pow", "("), ("KilRoDmg",)
     )
     return {
         "block": "RiftStuff",
@@ -421,7 +410,9 @@ def read_killroy_rules(root: Node, source: bytes) -> Record:
     ``DamageDealed`` adds to 1: the percent counts in damage up to 200.
     """
     found = read_killroy_rule(function_body(root, source, "RiftStuff"), source)
-    damage = sub_expression(root, source, "Killroy's damage term", "^Math[.]min[(]2,.*KillroyDMG")
+    damage = sub_expression(
+        root, source, "Killroy's damage term", ("Math", ".", "min", "(", "2", ","), ("KillroyDMG",)
+    )
     found["rules"]["damage"] = {"inputs": [], "statements": [], "expression": damage}
     return found
 
@@ -435,9 +426,11 @@ KILLROY_RULE = Fact(
 )
 
 #: The anvil's purchase with monster drops: it buys only below this many points.
-ANVIL_CAP = re.compile(
-    rb'(\d+)>\w+\.asNumber\(\w+\.engine\.getGameAttribute\("AnvilPAstats"\)\[2\]\)&&\([^;]{0,300}?'
-    rb'_customBlock_RunCodeOfType\("Costs2TypeAnvilPA"\)'
+ANVIL_CAP = Collect(
+    "$cap > AnvilPAstats[2] && $buys",
+    holes={"cap": Int(0, 999999), "buys": Within('RunCodeOfType("Costs2TypeAnvilPA")', {})},
+    anchor=Literal("Costs2TypeAnvilPA"),
+    least=0,
 )
 
 
@@ -451,12 +444,12 @@ def read_anvil_rules(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If the branch is missing or the cap is not written once.
     """
-    caps = set(ANVIL_CAP.findall(source))
+    caps = {one.found.values["cap"] for one in ANVIL_CAP.entries(root, source)}
     if len(caps) != 1:
         raise FactNotFound(f"the anvil's drop purchase cap is written {len(caps)} ways, not one")
     body = function_body(root, source, "AnvilProduceStats")
     return {"block": "AnvilProduceStats", "rules": {"Costs2": branch_rule(body, source, "Costs2")},
-            "cap": int(caps.pop())}
+            "cap": caps.pop()}
 
 
 class AnvilRulesRulesRecord(Rules):
@@ -477,6 +470,8 @@ ANVIL_RULES = Fact(
 ORE_VALUES = ("MiningOreValue", "ChoppinOreValue", "CatchingOreValue")
 #: Spelunking's, a branch of `Spelunk` rather than of `SkillStats`.
 SPELUNKING_ORE_VALUE = "SpelunkingOreValue"
+#: An ore value's items a hit: ``Math.floor(Math.max(Math.pow(...``.
+ITEMS_A_HIT: Run = ("Math", ".", "floor", "(", "Math", ".", "max", "(", "Math", ".", "pow", "(")
 
 
 def read_harvest_rules(root: Node, source: bytes) -> Record:
@@ -495,19 +490,20 @@ def read_harvest_rules(root: Node, source: bytes) -> Record:
         FactNotFound: If a term is not found exactly once.
     """
     harvest = branch_node(function_body(root, source, "RunCodeOfTypeXforThingY"), source, "ChanceToHarvest")
-    chance = sub_expression(harvest, source, "the chance to harvest", "1[.]512", kind="ternary_expression")
+    chance = sub_expression(
+        harvest, source, "the chance to harvest", ("1.512",), kind="ternary_expression", anchored=False
+    )
     rules = {"ChanceToHarvest": {"inputs": [], "statements": [], "expression": chance}}
     stats = function_body(root, source, "SkillStats")
     for key in ORE_VALUES:
         value = sub_expression(
-            branch_node(stats, source, key), source, f"{key}'s items a hit",
-            "^Math[.]floor[(]Math[.]max[(]Math[.]pow[(]",
+            branch_node(stats, source, key), source, f"{key}'s items a hit", ITEMS_A_HIT,
         )
         local = value[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
         rules[key] = {"inputs": [local], "statements": [], "expression": value}
     spelunk = sub_expression(
         branch_node(function_body(root, source, "Spelunk"), source, SPELUNKING_ORE_VALUE), source,
-        "SpelunkingOreValue's items a hit", "^Math[.]floor[(]Math[.]max[(]Math[.]pow[(]",
+        "SpelunkingOreValue's items a hit", ITEMS_A_HIT,
     )
     local = spelunk[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
     rules[SPELUNKING_ORE_VALUE] = {"inputs": [local], "statements": [], "expression": spelunk}

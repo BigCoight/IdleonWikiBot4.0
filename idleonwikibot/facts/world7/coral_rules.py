@@ -21,11 +21,8 @@ bought with ``dancing_currencies[s]``.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -33,81 +30,82 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.branches import PerBranch
+from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms, Text
+from idleonwikibot.facts.shapes.join import InBranch, Join
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world7.coral_rules import CoralRules
 
-NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
-LV = r'c\.asNumber\(a\.engine\.getGameAttribute\("OptionsListAccount"\)\[Math\.round\(427\+t\)\]\)'
+#: An upgrade's level, as the rules read it.
+LV = "OptionsListAccount[round($_ + 427)]"
+NUMBER = Number(0, 1e12)
+
+#: ``CoralKidUpgCost``: one upgrade's level grows the cost by its own factor.
+COST = InBranch("Thingies", "CoralKidUpgCost", Pieces(
+    (f"$_ == $special ? $base * pow($position, $_) * pow($special_growth, {LV})"
+     f" : $base * pow($position, $_) * pow($growth, {LV})",),
+    holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER},
+))
+
+#: ``CoralKidUpgBonus``: each upgrade's bonus, linear in its level or a curve.
+BONUS = OneOf((
+    ("linear", f"{LV} * $per", {"per": NUMBER}),
+    ("linear", f"round({LV} * $per)", {"per": NUMBER}),
+    ("one", f"round({LV})", {}),
+    ("one", LV, {}),
+    ("curve", f"{LV} / ({LV} + $half) * $most", {"half": NUMBER, "most": NUMBER}),
+))
+BONUSES = InBranch("Thingies", "CoralKidUpgBonus", PerBranch(arm=BONUS, record=lambda read: {"read": read}))
+
+#: The screen's unlock levels, its first unlock's cost and chance, the shrine's levels, and the dances' corals.
+UNLOCKS = Pieces((Same("this._GenINFO[118] = $unlocks"),), holes={"unlocks": Text()}, anchor=Name("_DivPTS"))
+FIRST = Pieces(
+    ("Divinity[24] >= $cost", Same("Divinity[24] = Divinity[24] - $cost, $chance > random.randomFloat()")),
+    holes={"cost": NUMBER, "chance": Number(0, 1)}, anchor=Literal("Divinity"),
+)
+SHRINE = Pieces(
+    (Same("$_ >= 18 && Spelunk[4][6] > $_ - 18 ? round($sum) : $_"),),
+    holes={"sum": Terms(kinds=(("$_", {}),))}, anchor=Literal("Spelunk"),
+)
+FROM = InBranch("Thingies", "DancingCoralBonus", Pieces(
+    ('$_ == 999 ? $_ : Thingies("DancingCoralBonus", $_, 999) * max(0, TowerInfo[round($_ + 18)] - $from)',),
+    holes={"from": NUMBER},
+))
+DANCES = Pieces(
+    (Same('$$$, this._DT1 = $currencies, this._DT1 = "BUY_THIS_DANCE_FOR_" + $$$, $$$'),),
+    holes={"currencies": Text()}, anchor=Literal("BUY_THIS_DANCE_FOR_"),
+)
 
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} different matches of its rule")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
+def _bonus(arm: dict[str, Any]) -> dict[str, object]:
+    if arm["kind"] == "curve":
+        return {"kind": "curve", "most": arm["most"], "half": arm["half"]}
+    return {"kind": "linear", "per": arm.get("per", 1.0)}
 
 
-def _bonus(expression: str) -> dict[str, object]:
-    """``{"kind": "linear", "per": c}`` or ``{"kind": "curve", "most": c, "half": d}``."""
-    linear = re.fullmatch(r"(?:Math\.round\()?(?:" + NUMBER + r"\*)?" + LV + r"\)?", expression)
-    if linear:
-        return {"kind": "linear", "per": float(linear.group(1) or 1)}
-    curve = re.fullmatch(LV + r"/\(" + NUMBER + r"\+" + LV + r"\)\*" + NUMBER, expression)
-    if curve:
-        return {"kind": "curve", "most": float(curve.group(2)), "half": float(curve.group(1))}
-    raise FactNotFound(f"CoralKidUpgBonus: a bonus of another shape: {expression[:80]}")
-
-
-def read_coral_rules(root: Node, source: bytes) -> Record:
+def _record(parts: dict[str, Any]) -> Record:
     """The constants above.
 
     Raises:
-        FactNotFound: If a rule is missing or not the shape above.
+        FactNotFound: If the bonuses' branches are out of order.
     """
-    text = text_of(root, source)
-    cost = _one(
-        r'"CoralKidUpgCost"==e\)return (\d+)==t\?' + NUMBER + r"\*Math\.pow\(" + NUMBER + r",t\)\*Math\.pow\(" + NUMBER
-        + "," + LV + r"\):" + NUMBER + r"\*Math\.pow\(" + NUMBER + r",t\)\*Math\.pow\(" + NUMBER + "," + LV + r"\);",
-        text, "CoralKidUpgCost",
-    )
-    special, cost = int(cost[0]), cost[1:]
-    if cost[0] != cost[3] or cost[1] != cost[4]:
-        raise FactNotFound("CoralKidUpgCost: the two branches differ in more than the level growth")
-    chain = _one(r'"CoralKidUpgBonus"==e\)return ([^;]*);', text, "CoralKidUpgBonus")[0]
-    bonuses: list[dict[str, object]] = []
-    rest = chain
-    while (branch := re.match(r"(\d+)==t\?", rest)) is not None:
-        if int(branch.group(1)) != len(bonuses):
-            raise FactNotFound(f"CoralKidUpgBonus: branch {branch.group(1)} out of order")
-        body, _, rest = rest[branch.end():].partition(":")
-        # A branch ends at the first ':'; no bonus expression holds one.
-        bonuses.append(_bonus(body))
-    bonuses.append(_bonus(rest))
-    unlocks = _one(r'_GenINFO\[118\]="([\d,]+)"', text, "the Coral Kid's unlock levels")[0]
-    first = _one(
-        NUMBER + r'<=c\.asNumber\(a\.engine\.getGameAttribute\("Divinity"\)\[24\]\)\)if\([^;]*?-' + NUMBER + ","
-        + NUMBER + r">c\.randomFloat\(\)",
-        text, "the Coral Kid's first unlock",
-    )
-    shrine = _one(r'Spelunk"\)\[4\]\[6\]\)>i-18\?Math\.round\([^+]*\+' + NUMBER + r"\+", text,
-                  "the Dancing Coral's shrine levels")
-    bonus_from = _one(
-        r'"DancingCoralBonus",t,999\)\*Math\.max\(0,c\.asNumber\(a\.engine\.getGameAttribute\("TowerInfo"\)\['
-        r"Math\.round\(18\+t\)\]\)-" + NUMBER + r"\)",
-        text, "DancingCoralBonus",
-    )
-    currencies = _one(r'this\._DT1="([^"]*)",this\._DT1="BUY_THIS_DANCE_FOR_"', text, "the Dancing Coral's corals")[0]
+    read = parts["bonuses"]["read"]
+    if list(read.keys) != [str(at) for at in range(len(read.keys))]:
+        raise FactNotFound(f"CoralKidUpgBonus: branches out of order: {list(read.keys)}")
+    bonuses = [_bonus(arm) for arm in read.keys.values()] + [_bonus(read.otherwise)]
+    cost = parts["cost"]
     return {
-        "dancing_currencies": [one for one in currencies.split(";") if one],
-        "kid_base": float(cost[0]),
-        "kid_position_growth": float(cost[1]),
-        "kid_level_growth": [float(cost[2]) if at == special else float(cost[5]) for at in range(len(bonuses))],
+        "dancing_currencies": [one for one in parts["dances"]["currencies"].split(";") if one],
+        "kid_base": cost["base"],
+        "kid_position_growth": cost["position"],
+        "kid_level_growth": [cost["special_growth"] if at == cost["special"] else cost["growth"] for at in range(len(bonuses))],
         "kid_bonuses": bonuses,
-        "kid_unlock_levels": [float(one) for one in unlocks.split(",")],
-        "kid_first_cost": float(first[0]),
-        "kid_first_chance": float(first[2]),
-        "shrine_levels": float(shrine[0]),
-        "bonus_from": float(bonus_from[0]),
+        "kid_unlock_levels": [float(one) for one in parts["unlocks"]["unlocks"].split(",")],
+        "kid_first_cost": parts["first"]["cost"],
+        "kid_first_chance": parts["first"]["chance"],
+        "shrine_levels": parts["shrine"]["sum"]["base"],
+        "bonus_from": parts["from"]["from"],
     }
 
 
@@ -115,7 +113,11 @@ CORAL_RULES = Fact(
     name="coral_rules",
     at=WHOLE_FILE,
     about="the Coral Kid's costs, bonuses and unlocks, and the Dancing Coral's shrine levels",
-    read=read_coral_rules,
+    read=Join(
+        {"cost": COST, "bonuses": BONUSES, "unlocks": UNLOCKS, "first": FIRST, "shrine": SHRINE, "from": FROM,
+         "dances": DANCES},
+        record=_record,
+    ),
     gives=CoralRules,
     publish=OneRow("coral", category="Worlds/7"),
 )

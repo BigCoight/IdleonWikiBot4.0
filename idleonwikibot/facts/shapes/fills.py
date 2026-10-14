@@ -37,7 +37,6 @@ code fills the marks. A place the screen does not fill has no entry.
 from __future__ import annotations
 
 import math
-import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from itertools import product
@@ -45,6 +44,7 @@ from itertools import product
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Anchor
 from idleonwikibot.facts.shapes.pattern import (
@@ -59,14 +59,18 @@ from idleonwikibot.facts.shapes.pieces import RUNS, scopes_of
 #: What a screen fills, by key and then by mark: the value as the bundle writes it.
 type Filled = dict[str, dict[str, str]]
 
-#: The wrappers the compiler puts around a term that the canonical tree reads
-#: through: ``0|x``, ``x|0``, ``c.asNumber(x)``, ``h.string(x)``, ``(x)``.
-WRAPPED = (
-    re.compile(r"^0\|(.*)$", re.DOTALL),
-    re.compile(r"^(.*)\|0$", re.DOTALL),
-    re.compile(r"^\w+\.(?:asNumber|string)\((.*)\)$", re.DOTALL),
-    re.compile(r"^\((.*)\)$", re.DOTALL),
-)
+#: The calls the compiler wraps a term in that the canonical tree reads through.
+WRAPPERS = frozenset({"asNumber", "string"})
+
+
+def _syntax(written: str) -> Node | None:
+    """``written``, one expression, as the syntax tree's node."""
+    root = parse(written.encode()).root_node
+    statement = root.named_children[0] if len(root.named_children) == 1 else None
+    if statement is None or statement.type != "expression_statement" or len(statement.named_children) != 1:
+        return None
+    node: Node = statement.named_children[0]
+    return node
 
 
 def dollar(filled: Filled) -> Record:
@@ -239,33 +243,29 @@ def _start(binding: Binding, names: list[str], block: Canon, run: tuple[Canon, .
 
 
 def _bare(written: str) -> str:
-    """A term as the bundle writes it, without the wrappers the tree reads through."""
-    while True:
-        for wrapper in WRAPPED:
-            found = wrapper.match(written)
-            if found is not None and _balanced(found.group(1)):
-                written = found.group(1)
-                break
-        else:
-            return written
-
-
-def _balanced(code: str) -> bool:
-    depth, at = 0, 0
-    while at < len(code):
-        char = code[at]
-        if char == '"':
-            at = code.find('"', at + 1)
-            if at < 0:
-                return False
-        elif char in "([{":
-            depth += 1
-        elif char in ")]}":
-            depth -= 1
-            if depth < 0:
-                return False
-        at += 1
-    return depth == 0
+    """A term as the bundle writes it, without the wrappers the tree reads through:
+    ``0|x``, ``x|0``, ``c.asNumber(x)``, ``h.string(x)``, ``(x)``."""
+    node = _syntax(written)
+    code = written.encode()
+    while node is not None:
+        inner: Node | None = None
+        if node.type == "parenthesized_expression" and node.named_children:
+            inner = node.named_children[-1]
+        elif node.type == "binary_expression":
+            left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+            operator = node.child_by_field_name("operator")
+            if operator is not None and operator.type == "|" and left is not None and right is not None:
+                inner = right if code[left.start_byte : left.end_byte] == b"0" else                     left if code[right.start_byte : right.end_byte] == b"0" else None
+        elif node.type == "call_expression":
+            function, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+            named = function.child_by_field_name("property") if function is not None and function.type == "member_expression" else None
+            if named is not None and code[named.start_byte : named.end_byte].decode() in WRAPPERS \
+                    and arguments is not None and len(arguments.named_children) == 1:
+                inner = arguments.named_children[0]
+        if inner is None:
+            return code[node.start_byte : node.end_byte].decode("utf-8", "replace")
+        node = inner
+    return written
 
 
 #: A key's values, one tuple of numbers per subject; None is a subject not yet tested.
@@ -395,18 +395,28 @@ def _first_fills(body: Canon, marks: tuple[str, ...], source: bytes) -> dict[str
 
 def _numbered(marks: dict[str, str], written: tuple[str, ...], key: str) -> dict[str, str]:
     """``marks`` with each subject the bundle writes in them replaced by the key's number."""
-    numbers = key.split(":")
-    numbered = {}
-    for mark, value in marks.items():
-        for term, number in zip(written, numbers, strict=True):
-            value = _whole_term(term).sub(number, value)
-        numbered[mark] = value
-    return numbered
+    numbers = dict(zip(written, key.split(":"), strict=True))
+    return {mark: _replaced(value, numbers) for mark, value in marks.items()}
 
 
-def _whole_term(term: str) -> re.Pattern[str]:
-    """``term`` where it stands whole: a subject named ``s`` is not the ``s`` of
-    ``Spelunk``, nor a property ``.s``."""
-    before = r"(?<![\w$.])" if re.match(r"[\w$]", term) else ""
-    after = r"(?![\w$])" if re.search(r"[\w$]$", term) else ""
-    return re.compile(before + re.escape(term) + after)
+def _replaced(value: str, numbers: dict[str, str]) -> str:
+    """``value`` with each code that is a subject, whole, written as its number:
+    a subject named ``s`` is not the ``s`` of ``Spelunk``, nor a property ``.s``."""
+    node = _syntax(value)
+    if node is None:
+        return value
+    code = value.encode()
+    out: list[str] = []
+    at = 0
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        said = code[one.start_byte : one.end_byte].decode("utf-8", "replace")
+        if one.type != "property_identifier" and said in numbers:
+            out.append(code[at : one.start_byte].decode("utf-8", "replace"))
+            out.append(numbers[said])
+            at = one.end_byte
+            continue
+        stack.extend(reversed(one.children))
+    out.append(code[at:].decode("utf-8", "replace"))
+    return "".join(out)

@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.merit_recipe_unlocks import read_merit_recipe_unlocks
+from idleonwikibot.facts.misc.merit_recipe_unlocks import MERIT_RECIPE_UNLOCKS
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.version import Version
 
@@ -22,7 +22,7 @@ STATUS = 'a.engine.getGameAttribute("AnvilCraftStatus")'
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{if(0==this._GenINFO[2]){{{body}}}}}".encode()
-    return read_merit_recipe_unlocks(parse(source).root_node, source)
+    return dict(MERIT_RECIPE_UNLOCKS.read(parse(source).root_node, source))
 
 
 def test_each_level_unlocks_its_recipe() -> None:

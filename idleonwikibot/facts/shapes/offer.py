@@ -38,10 +38,11 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.core.logic.canonical_render import canonical_text
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal, Name, scope_of, scopes
+from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain, chain_around
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Number, Text, Words
-from idleonwikibot.facts.shapes.keyed import Keyed, read_keyed
+from idleonwikibot.facts.shapes.keyed import read_keyed
 from idleonwikibot.facts.shapes.pattern import PatternError
 from idleonwikibot.facts.shapes.pieces import RUNS, Pieces, scopes_of
 
@@ -392,7 +393,7 @@ def _fills_of(
         except (FactNotFound, PatternError, ValueError) as error:
             offer.refused = offer.refused or str(error)
             continue
-        offer.anchor = scope.value if isinstance(scope, Literal) else scope.name if scope else None
+        offer.anchor = scope.value if isinstance(scope, Literal) else scope.name if isinstance(scope, Name) else None
         offer.anchor_name = isinstance(scope, Name)
         offer.refused = None
         offer.matched = [_code(source, statement), *(_code(source, one) for one in _arms_of(fills, node, source))]

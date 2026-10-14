@@ -18,12 +18,12 @@ from idleonwikibot.subjects.caverns.camp import measurement_rows
 Q = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.HoleozDNm)'
 H = 'a.engine.getGameAttribute("DNSM").h.HoleozDNm'
 LOG = "k._customBlock_getLOG=function(e){return Math.log(Math.max(e,1))/2.30259};"
-QTY = (f'function h(e,t,i){{if("MeasurementQTYfound"==e){{if(0==t)return e=1,99==i?k._customBlock_getLOG({Q}):{H};'
+QTY = (f'q._customBlock_Holes=function(e,t,i){{if("MeasurementQTYfound"==e){{if(0==t)return e=1,99==i?k._customBlock_getLOG({Q}):{H};'
        f'if(1==t)return e=1,99==i?{Q}/14:{H};if(5==t)return 0;'
        f'return 10==t?(e=1,99==i?Math.max(0,k._customBlock_getLOG({Q})-2):{H}):0}}')
 MULTI = ('if("MeasurementMulti"==e)return 5>m._customBlock_Holes("MeasurementQTYfound",t,99)?'
          '1+18*m._customBlock_Holes("MeasurementQTYfound",t,99)/100:1+(18*m._customBlock_Holes("MeasurementQTYfound",t,99)'
-         '+8*(m._customBlock_Holes("MeasurementQTYfound",t,99)-5))/100;}')
+         '+8*(m._customBlock_Holes("MeasurementQTYfound",t,99)-5))/100;return 0};')
 
 
 def test_the_rules_are_read() -> None:
@@ -35,7 +35,7 @@ def test_the_rules_are_read() -> None:
 
 
 def test_another_multiplier_is_refused() -> None:
-    source = (LOG + QTY + 'if("MeasurementMulti"==e)return 2;}').encode()
+    source = (LOG + QTY + 'if("MeasurementMulti"==e)return 2;return 0};').encode()
     with pytest.raises(FactNotFound):
         MEASUREMENT_RULES.read(parse(source).root_node, source)
 

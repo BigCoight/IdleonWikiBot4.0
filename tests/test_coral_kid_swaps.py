@@ -10,14 +10,14 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.coral_kid_swaps import read_coral_kid_swaps
+from idleonwikibot.facts.world7.coral_kid_swaps import CORAL_KID_SWAPS
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.coral_reef import _kid
 
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_coral_kid_swaps(parse(source).root_node, source))
+    return dict(CORAL_KID_SWAPS.read(parse(source).root_node, source))
 
 
 def test_a_swap_for_a_companion_s_owner() -> None:

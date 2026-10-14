@@ -22,12 +22,11 @@ neighbours at ``t % width`` and ``t - width``, and clamps to the last square,
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.holes import Code, Int, Named, Number, Text
+from idleonwikibot.facts.shapes.holes import Int, Named, Number, Strings, Text
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 
@@ -42,7 +41,7 @@ def _record(holes: dict[str, Any]) -> Record:
             str(square): int(scale) for square, scale in zip(holes["scaled"], holes["scale"], strict=True)
         },
         "legend_talents": {
-            str(square): [int(one) for one in re.findall(r'"(\d+)"', listed)]
+            str(square): [int(one) for one in listed]
             for listed, square in zip(holes["talents"], holes["raising"], strict=True)
         },
         "arctis": {
@@ -79,7 +78,7 @@ RESEARCH_GRID_FILLS = Fact(
             "at": Named(),
             "scaled": SQUARES,
             "scale": Number(1, 1e6),
-            "talents": Code(),
+            "talents": Strings(),
             "raising": SQUARES,
             "square": SQUARES,
             "companion": Int(0, 9999),

@@ -474,6 +474,9 @@ TINY_COG_ROLL = Fact(
   repository builds rows from the record.
 - `read` is a shape (below) or, where no shape fits, a function of the pointed
   node and the bundle that returns the record. Both are the same declaration.
+  **A shape first**: `/capture`, or one of the shapes below. A hand reader only
+  when none fits, and it reads through the shared helpers (see "The rules for
+  a fact").
 
 **3. Try it, in seconds:**
 
@@ -573,6 +576,23 @@ a temporary costs nothing.
   through the rule runner at each number it tests, so any rewrite with the same
   behaviour reads the same. `holds` names a literal an arm gives or tests
   (`1e-8`, `"ResetFrag"`) where the anchor's scope holds several chains.
+- **`Collect(patterns, holes, anchor, by, least, tests, whole, record)`** reads
+  a pattern matched any number of times -- every talent cap a handler raises,
+  every recipe a drop unlocks -- grouped `by` a hole's value, the behaviour
+  class it sits in (`Behaviour(prefix)`) or its method (`Method()`). `least`
+  is how few matches refuse; `tests` adds the guards an entry needs
+  (`this._dummynumber == $tier`).
+- **`PerBranch(anchor, holds, arm, otherwise, dispatch, around, record)`** reads
+  one shape per branch of a chain or a dispatch, keyed by the branch: `arm` is
+  what each branch's value is read as (a hole, or `Pieces`), `otherwise` the
+  fallback's. `Keyed` is a `PerBranch` whose arms are literals.
+- **`Join(parts, record)`** composes several readers under their names: a
+  shape, a rule, or `InBlock(block, read)` / `InBranch(block, key, read)` for a
+  reader pointed at a block or one branch of it. A refusing part refuses the
+  fact, naming the part.
+- **`Run(code, inputs, calls, record)`** runs a formula, `BranchOf(key)`, at
+  each of its inputs (`Count(...)` for a range read from another branch) and
+  records each outcome; `calls` stand in for the blocks it calls.
 - **A refusal says what moved.** Nothing matched: the nearest candidate, how
   alike it is, what differs, and which holes it lacks. Two matches: both places
   and the holes whose values differ.
@@ -597,7 +617,17 @@ value changed; `/facts` in the app shows it.
   weights are reciprocals: `350` is a 0.28% chance, and the percentage appears
   in no file.
 - **A whole-file reader shares its queries.** `matches` and `query` over the
-  same node with the same pattern are run once per pass.
+  same node with the same pattern are run once per pass. It finds its code from
+  a name or a string the code holds (`facts.shapes.anchors.occurrences`), not a
+  query over the whole tree.
+- **Read the tree, never the text.** A hand reader walks the syntax tree or the
+  canonical tree: `literal`, `text_of`, `branch_value`, a shape's holes,
+  `facts.shapes.links.read_on` (a pattern read on one canonical node) and
+  `core.extract.code_literals.written` (how a node is written, as runs of
+  leaves). No `re` over the bundle and no `#match?` in a query:
+  `tests/test_no_regex_over_source.py` fails on either, and lists the few uses
+  on a value the tree already isolated with why. Read this way, `/facts/code`
+  marks each value where it was read.
 
 ### Naming, and where the rows come from
 

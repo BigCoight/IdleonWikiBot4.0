@@ -14,7 +14,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.coral_rules import read_coral_rules
+from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.coral_reef import CoralReef
 
@@ -26,21 +26,21 @@ def code(last_bonus: str) -> bytes:
     rules = (
         f'if("CoralKidUpgCost"==e)return 1==t?1e7*Math.pow(6,t)*Math.pow(1.25,{LV}):1e7*Math.pow(6,t)*Math.pow(1.1,{LV});'
         f'if("CoralKidUpgBonus"==e)return 0==t?10*{LV}:1==t?Math.round(2*{LV}):{last_bonus};'
-        'if("DancingCoralBonus"==e)return m._customBlock_Thingies("DancingCoralBonus",t,999)*Math.max(0,'
-        'c.asNumber(a.engine.getGameAttribute("TowerInfo")[Math.round(18+t)])-200);'
+        'if("DancingCoralBonus"==e)return 999==i?x:m._customBlock_Thingies("DancingCoralBonus",t,999)*Math.max(0,'
+        'c.asNumber(a.engine.getGameAttribute("TowerInfo")[Math.round(18+t)])-200);return 0'
     )
     screen = (
-        'this._GenINFO[118]="0,600,900";'
+        'this._GenINFO[118]="0,600,900",this._DivPTS=0;'
         f'if(2e7<=c.asNumber({SPEND}))if({SPEND}=c.asNumber({SPEND})-2e7,.1>c.randomFloat())x=1;'
-        'y=c.asNumber(a.engine.getGameAttribute("Spelunk")[4][6])>i-18?Math.round(k(5)+100+j):0;'
+        'y=18<=i&&c.asNumber(a.engine.getGameAttribute("Spelunk")[4][6])>i-18?Math.round(k(5)+100+j):0;'
         'this._DT1="Reef_Coral;Vibrant_Coral;",this._DT1="BUY_THIS_DANCE_FOR_"+n;'
     )
-    return f"function f(e,t,i){{{rules}}}function g(){{{screen}}}".encode()
+    return f"q._customBlock_Thingies=function(e,t,i){{{rules}}};function g(){{{screen}}}".encode()
 
 
 def test_the_rules_are_read() -> None:
     source = code(f"{LV}/(25+{LV})*20")
-    record = read_coral_rules(parse(source).root_node, source)
+    record = CORAL_RULES.read(parse(source).root_node, source)
     assert record["kid_level_growth"] == [1.1, 1.25, 1.1]
     assert record["kid_bonuses"] == [
         {"kind": "linear", "per": 10.0},
@@ -55,7 +55,7 @@ def test_the_rules_are_read() -> None:
 def test_a_bonus_of_another_shape_is_refused() -> None:
     source = code(f"Math.sqrt({LV})")
     with pytest.raises(FactNotFound):
-        read_coral_rules(parse(source).root_node, source)
+        CORAL_RULES.read(parse(source).root_node, source)
 
 
 def test_build_122_draws_the_reef_from_the_game(extracted: Callable[[str], Version]) -> None:

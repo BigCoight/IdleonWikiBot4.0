@@ -224,3 +224,107 @@ code against new, compared as written JSON.
 - Read time on 1.22, the twelve together: 6.5 s old, 5.8 s new. The regex
   readers took 0.02 to 0.08 s each and the tree readers take 0.14 to 0.98 s,
   except `bubba_fills` (1.94 to 0.16 s) and `coral_fills` (2.55 to 0.16 s).
+
+## Every reader generic, every capture shown
+
+Measured 2026-10-15 on the 53 archived builds (1.00 to 1.22), the branch
+before its merge of main.
+
+### The kinds, re-counted (232 facts, traced on 1.22)
+
+| Kind | Before | After |
+|---|---:|---:|
+| Shapes, spans marked | 61 | 90 |
+| Runnable rules, each branch outlined as a formula run as code | 49 | 49 |
+| Hand-written readers | 122 | 93 |
+
+The 90 shapes: `Pieces` 56, `Join` 13, `Collect` 8, `Fills` 8, `PerBranch` 2,
+`Chain` 2, `Run` 1. **Every fact on `/facts/code` shows marks or an outlined
+rule**: no fact on 1.22 shows "no span is marked". A hand reader's values are
+placed where a shared helper read them: `literal`, `text_of`, `branch_value`,
+a shape's holes (now logged when read inside hand code), `links.read_on` on
+the canonical tree, and a number whose text a helper read.
+
+### Regex over the bundle, re-measured
+
+| | Before (main, 2026-10-14) | After |
+|---|---:|---:|
+| Facts read by the tree only | 154 | 232 |
+| Facts mixing in regex | 42 | 0 |
+| Facts reading by regex only | 35 | 0 |
+| Tree-sitter `#match?` predicates in fact readers | 40, in 18 modules | 0 |
+
+`tests/test_no_regex_over_source.py` scans every fact module and every
+`core/extract` module one imports, for `re` and for a regex query predicate.
+Its allow-list: `evaluate.py` (a numeric literal's text, isolated by the tree,
+told hex, octal or binary), `offer.py` and `writer.py` (a fact's own name, not
+the bundle), `basic_cog_roll.py` (string literals the shape isolated, split).
+
+Readers that named a term by a regex over its text now name it by **runs of
+leaves** (`code_literals.written`, `find_written`): `Math.min(2, ...
+KillroyDMG` is `("Math", ".", "min", "(", "2", ","), ("KillroyDMG",)`, found
+from where its longest name is written, not by a query over the whole tree.
+
+### Against the old readers: every fact, every build
+
+All 232 facts read on all 53 builds with the branch, compared with the readers
+before this work (`5ce8608c`), as parsed:
+
+| Result | Facts |
+|---|---:|
+| identical on every build both read, refused where both refuse | 218 |
+| gained builds, with the value the later builds read | 8 |
+| gained builds, with a value the content of that build gives | 4 |
+| differing, reading what the later builds read | 2 |
+| lost a build, or refused where the old reader read | 0 |
+
+- **Gained, with the later value**: `class_drops` +46, `coral_kid_swaps` +48,
+  `crop_rules` +18, `lab_board` +18, `summoning_discounts` +48,
+  `tempest_drops` +51, `weekly_shop_picks` +21, `worship_enemies` +18.
+- **Gained, the build's own content**: `boss_rules` +16 (1.00 to 1.00f, and
+  1.02 to 1.04c, where the old reader broke: the value equals 1.01's);
+  `recipe_rules` +46 (the last meal is 70 before 1.05, 73 after);
+  `scene_spawns` +16 (1.20b lacks scene 161, and scene 3's critter is Critter2
+  where 1.20c reads Critter11); `tome_rules` +52 (the bonus list changes at
+  1.04).
+- **Differing**: `arcade_grants` on 18 builds (1.00 to 1.04c) now reads the
+  draw thresholds (`below`, `chance`) of a19, a21 and a26, which the old regex
+  missed: it required the minifier's receiver letter `p`, and those builds use
+  another; from 1.05 both read the same. `npc_appearance` on 12 early builds
+  adds the Woodsman's first level, 11, which every later build reads.
+
+Key order was checked as written: equal on every build after the fix to the
+weapon kinds of `tempest_drops`.
+
+### `_customblocks.json`
+
+Written by the facts pass with the old and the new readers on the same bundle:
+
+- **1.22: byte-identical**.
+- **1.00: not identical**, by exactly the rows above: 11 facts gained
+  (`boss_rules`, `class_drops`, `coral_kid_swaps`, `crop_rules`, `lab_board`,
+  `recipe_rules`, `summoning_discounts`, `tempest_drops`, `tome_rules`,
+  `weekly_shop_picks`, `worship_enemies`), and `arcade_grants` and
+  `npc_appearance` differing as described.
+
+### The 93 hand readers, and why no shape fits
+
+| Why | Facts |
+|---|---|
+| **Draws.** The fact is the odds of a draw tree or the roll reader (`core.extract.rolls`). `Run` runs a formula at chosen inputs; a run with stubbed draws (`Rolls`) is not built. | `alchemy_shop_rewards`, `birthday_card`, `birthday_gift`, `boost_cog_roll`, `card_packs`, `crossover_rewards`, `event_box_drop`, `event_boxes`, `event_pet_gambles`, `guild_giftbox`, `item_uses`, `level_up_gift`, `monument_reward_waves`, `obol_reroll`, `post_office_rewards`, `star_sign_drops` (16) |
+| **A term of a larger formula.** The table is one term of what the game computes, named by how it is written (`sub_expression`), beside the block's rules. No shape names one term inside a formula. | `anvil_rules`, `breeding_rules`, `coin_drop_rule`, `companion_food`, `egg_rules`, `gem_cost_rule`, `harvest_rules`, `killroy_rule`, `killroy_shop`, `log_rules`, `lore_page_read`, `msa_bonuses`, `obol_rules`, `post_office_streak`, `stat_formulas` (15) |
+| **Found by position.** The code is located by a byte range between tree nodes: a scene's span to the next scene, a handler's window, the pushes before a picture, the lines a speaker's push places. A shape's scope is a function, not a range. | `anvil_recipe_unlocks`, `boss_rules`, `companion_legacy_odds`, `companion_odds`, `dialogue`, `dungeon_kills`, `frog_cauldron`, `justice_rules`, `lab_board`, `scene_monsters`, `scene_pictures`, `scene_portals` (12) |
+| **Joined from parts that are not shapes.** Several rules in different places, each read on the canonical tree by a pattern (`links.read_on`) and a walk around it: a chain read link by link, a guard climbed to, a list beside a test. A `Join` of these would hold hand parts. | `arcade_ball`, `arcade_grants`, `class_drops`, `darts_rules`, `emporium_unlocks`, `enemy_rules`, `equinox_upgrade_max`, `event_names`, `event_screen`, `event_status`, `forge_card_drop`, `island_expeditions`, `jackpot_pity`, `killroy_room`, `screen_formulas`, `spelunking_auto_mode`, `summoning_stones`, `talent_bonus_rules`, `talent_book_conditions`, `talent_enhancement_thresholds`, `talent_max_routes`, `talent_picks`, `tempest_drops`, `upgrade_vault_rules` (24) |
+| **A screen's layout or list.** The record is built by walking what a screen pushes and draws, in order: slots by their pushes, positions by their draw calls, names by their lists. | `armory_fills`, `button_bonuses`, `cog_boost_areas`, `colosseum_chests`, `command_rank_order`, `coral_ninja_unlocks`, `daily_dig`, `dungeon_ranks`, `flag_board`, `flurbo_shop_locks`, `fractal_island`, `gallery_bonuses`, `master_class_tasks`, `mega_rewards`, `minigame_upgrades`, `orblet_glorification`, `orion_poppy_bonuses`, `refinery_unlocks`, `royal_statues`, `skill_mastery`, `snail_ranks`, `sneaking_mastery_loot`, `sneaking_mastery_scaling`, `star_sign_keys`, `upgrade_vault_hints`, `weekly_shop_picks` (26) |
+
+Every one reads the syntax tree or the canonical tree through the shared
+helpers, so its values are marked.
+
+### Speed
+
+Searches that canonicalised the code around every occurrence of a common name
+were narrowed to the expression around it (`links.climb`), and
+`code_literals.function_body` finds a block by its name's bytes instead of a
+query over the whole tree (2.5 s to about 10 ms a call). Each rewritten reader's own
+work on 1.22 takes under 3.5 s; the slowest facts (`frog_cauldron`, `dialogue`) keep
+the whole-tree queries they had, as does the roll reader in `event_boxes`.

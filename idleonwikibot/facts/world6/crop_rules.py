@@ -28,80 +28,91 @@ before bonuses.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import behaviour_prototype, text_of
+from idleonwikibot.core.extract.code_literals import behaviour_prototype
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import push_at
+from idleonwikibot.facts.shapes.anchors import Name, canonical_of
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.join import InBranch, Join
+from idleonwikibot.facts.shapes.pattern import matches, pattern
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
 #: The farming screen's behaviour, which holds the base chances.
 FARMING = "scripts.ActorEvents_623"
+COLUMN = Int(0, 99)
+SECONDS = Number(0, 1e9)
 
-NUMBER = r"(\d*\.?\d+(?:e\d+)?)"
-#: A plot's column, in the code with `c.asNumber` taken off (see :func:`_plain`).
-PLOT = r'\(?a\.engine\.getGameAttribute\("FarmPlot"\)\[0\|[\w.]+\]\[(\d)\]\)?'
-SEEDS = r'a\.engine\.getGameAttribute\("CustomLists"\)\.h\.SeedInfo'
+#: ``NextCropChance``: the seed's decay to the power of the crop, times the base.
+CHANCE = InBranch("FarmingStuffs", "NextCropChance", Pieces(
+    (
+        'pow(FarmingStuffs("NextCropChanceDENOM", CustomLists.h.SeedInfo[FarmPlot[$p][0]][$decay], 0), FarmPlot[$p][2])',
+        'PixelHelperActor[$_].behaviors.getBehavior("ActorEvents_623")._GenINFO[$index][FarmPlot[$p][0]]',
+    ),
+    holes={"p": Code(), "decay": COLUMN, "index": Int(0, 999)},
+))
 
+#: ``GrowthReq``: the medal seed's seconds times the growth rate, any other's grown by the seed.
+GROWTH = InBranch("FarmingStuffs", "GrowthReq", Pieces(
+    ("FarmPlot[$p][0] == $medal ? FarmingStuffs(\"GrowthRate\", 0, 0) * $medal_seconds"
+     " : pow($growth, FarmPlot[$p][0]) * $seconds",),
+    holes={"p": Code(), "medal": Int(0, 99), "medal_seconds": SECONDS, "growth": Number(0, 100), "seconds": SECONDS},
+))
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} matches of the known shape")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
+#: The harvest's EXP, before its bonuses.
+EXP = Pieces(
+    ("giveEXP(16, (pow($exp_seed, FarmPlot[$p][0]) * pow($exp_crop, FarmPlot[$p][2]) * FarmPlot[$p][0] * $exp_scale"
+     " + $exp_base) * $$$)",),
+    holes={"p": Code(), "exp_seed": Number(0, 100), "exp_crop": Number(0, 100), "exp_scale": SECONDS, "exp_base": SECONDS},
+    anchor=Name("_customBlock_giveEXP"),
+)
 
-
-def _plain(text: str) -> str:
-    """The code with ``c.asNumber`` taken off; the game wraps a read in it or not."""
-    return text.replace("c.asNumber(", "(")
-
-
-def _base(root: Node, source: bytes, code: str) -> Record:
-    """Where every seed's base chance is read from: a seed row and column."""
-    index = int(_one(r'"ActorEvents_623"\),\w+\)\._GenINFO\[(\d+)\]\[0\|' + PLOT.replace(r"(\d)", "0")
-                     + r"\]\)\*Math\.pow", code, "NextCropChance's base")[0])
-    prototype = behaviour_prototype(root, source, FARMING)
-    push = push_at(prototype, index)
-    arguments = push.child_by_field_name("arguments")
-    pushed = text_of(arguments.named_children[0], source) if arguments is not None else ""
-    if pushed != "this._DL1":
-        raise FactNotFound(f"_GenINFO[{index}] is pushed `{pushed}`, not a list built per seed")
-    before = source[max(0, push.start_byte - 400):push.start_byte].decode("utf-8", "replace")
-    row, column = _one(r"this\._DL1=\[\],this\._DN1=c\.asNumber\(" + SEEDS + r"\[(\d+)\]\[(\d+)\]\),i=0,s="
-                       + SEEDS + r"\.length;i<s;\)r=i\+\+,this\._DL1\.push\(this\._DN1\);for\($",
-                       before, "the base pushed per seed")
-    return {"index": index, "seed": int(row), "column": int(column)}
+#: In the loop before the list is kept: the one cell read, and its push per seed.
+READ_ONCE = "this._DN1 = CustomLists.h.SeedInfo[$seed][$column]"
+PUSHED = "this._DL1.push(this._DN1)"
 
 
-def read_crop_rules(root: Node, source: bytes) -> Record:
-    """``{"base", "decay_column", "medal_seed", "medal_seconds", "seconds", "growth", "exp"}``.
+def read_base(root: Node, source: bytes) -> Record:
+    """Where every seed's base chance is read from: a seed row and column.
 
     Raises:
-        FactNotFound: If a rule is missing or not the shape above.
+        FactNotFound: If the list the chance reads is not pushed per seed from one cell.
     """
-    code = _plain(text_of(root, source))
-    decay = _one(r"Math\.pow\(m\._customBlock_FarmingStuffs\(\"NextCropChanceDENOM\",\(" + SEEDS
-                 + r"\[0\|" + PLOT.replace(r"(\d)", "0") + r"\]\[(\d+)\]\)", code, "the decay column")
-    growth = _one(r'"GrowthReq"==e\)return (\d+)==' + PLOT + r"\?" + NUMBER
-                  + r'\*m\._customBlock_FarmingStuffs\("GrowthRate",0,0\):' + NUMBER + r"\*Math\.pow\("
-                  + NUMBER + r",", code, "GrowthReq")
-    exp = _one(r"w\._customBlock_giveEXP\(16,\(" + NUMBER + r"\+" + NUMBER + r"\*" + PLOT + r"\*Math\.pow\("
-               + NUMBER + r"," + PLOT + r"\)\*Math\.pow\(" + NUMBER + r"," + PLOT + r"\)\)", code,
-               "the harvest's EXP")
-    if (exp[2], exp[4], exp[6]) != ("0", "0", "2"):
-        raise FactNotFound(f"the harvest's EXP reads plot columns {exp[2]}, {exp[4]}, {exp[6]}")
+    index = CHANCE(root, source)["index"]
+    push = push_at(behaviour_prototype(root, source, FARMING), index)
+    arguments = push.child_by_field_name("arguments")
+    pushed = arguments.named_children[0] if arguments is not None and arguments.named_children else None
+    if pushed is None or source[pushed.start_byte : pushed.end_byte] != b"this._DL1":
+        raise FactNotFound(f"_GenINFO[{index}] is not pushed as a list built per seed")
+    statement = push
+    while statement.parent is not None and not statement.type.endswith("statement"):
+        statement = statement.parent
+    loop = statement.prev_named_sibling
+    tree = canonical_of(loop) if loop is not None and loop.type == "for_statement" else None
+    found = [one for node in tree.walk() for one in matches(pattern(READ_ONCE), node)] if tree is not None else []
+    pushes = [node for node in tree.walk() if matches(pattern(PUSHED), node)] if tree is not None else []
+    if len(found) != 1 or not pushes:
+        raise FactNotFound(f"_GenINFO[{index}] is not filled by one loop over the seeds")
+    holes = {"seed": COLUMN, "column": COLUMN}
+    values = {name: holes[name].read(code) for name, code in found[0].items() if name in holes}
+    return {"index": index, "seed": values["seed"], "column": values["column"]}
+
+
+def _record(parts: dict[str, Any]) -> Record:
+    """``{"base", "decay_column", "medal_seed", "medal_seconds", "seconds", "growth", "exp"}``."""
+    growth, exp = parts["growth"], parts["exp"]
     return {
-        "base": _base(root, source, code),
-        "decay_column": int(decay[0]),
-        "medal_seed": int(growth[0]),
-        "medal_seconds": float(growth[2]),
-        "seconds": float(growth[3]),
-        "growth": float(growth[4]),
-        "exp": {"base": float(exp[0]), "scale": float(exp[1]), "seed": float(exp[3]),
-                "crop": float(exp[5])},
+        "base": parts["base"],
+        "decay_column": parts["chance"]["decay"],
+        "medal_seed": growth["medal"],
+        "medal_seconds": growth["medal_seconds"],
+        "seconds": growth["seconds"],
+        "growth": growth["growth"],
+        "exp": {"base": exp["exp_base"], "scale": exp["exp_scale"], "seed": exp["exp_seed"], "crop": exp["exp_crop"]},
     }
 
 
@@ -138,6 +149,6 @@ CROP_RULES = Fact(
     name="crop_rules",
     at=WHOLE_FILE,
     about="how a Farming crop evolves, grows and pays EXP",
-    read=read_crop_rules,
+    read=Join({"base": read_base, "chance": CHANCE, "growth": GROWTH, "exp": EXP}, record=_record),
     gives=CropRulesRecord,
 )

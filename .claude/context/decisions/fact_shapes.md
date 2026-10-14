@@ -88,3 +88,29 @@ screen-fills shape. Unnumbered: other workers are live.
 - **Following `/label` and `/capture` to their saves for the guide writes
   files that are then removed by name**, never committed: a docs task brings no
   new repository or fact into `main`.
+
+## Collect, PerBranch, Join and Run
+
+Decided with the maintainer, 2026-10-14, each on a real fact on 1.22.
+
+- **Collect** is a shape of its own: one pattern matched any number of times
+  in the anchor's scopes, the matches grouped by `by=`, either a hole's name or
+  the place a match sits in (the behaviour class, or the function). The groups
+  are the record's keys. (`scene_spawns`: grouped by the `SceneEvents_<n>`
+  class each `dummyMonsterTYPE = $monster` sits in.) **Why:** Pieces' rule that
+  a piece matches once stays whole; a collection's normal count is any.
+- **PerBranch** reads a sub-shape in each branch of a dispatch, keyed by the
+  branch: `if ("Key" == e)` branches and `N == t ? ... :` chains alike, `arm=`
+  any hole type or sub-shape. **Keyed becomes `PerBranch(arm=Literal())`.** A
+  new hole type, `Formula`, writes an arm as plain arithmetic, with names
+  substituted for the code a record names (`amp_debuffs`: `L` for
+  `Holes[12][t]`).
+- **Join** composes named parts, each part's record under its name; `record=`
+  reshapes where an existing record is laid out otherwise (`tiny_cog_bonus`:
+  the rule's `block` and `rules` at the top, `labels` beside them). **Why:**
+  flat merging hides a key two parts share, and cannot hold a part that is not
+  a mapping.
+- **Run** declares code to run, the inputs it is run with, and the calls it
+  may make. **`random=Rolls()` hands a run to the existing roll engine,
+  unchanged**; other runs use the evaluator. **Why:** the roll facts keep
+  reading the values they read, with no rewrite of the engine to prove.

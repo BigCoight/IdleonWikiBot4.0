@@ -18,68 +18,167 @@ A launched ball starts at the launcher's x with no x speed; a portal's ball
 drops at its gate's x (``225+132*gate``) with no x speed, on its own timer, at
 a later row. The jackpot drops that many balls, each at one of two gates.
 The constants are the screen's ``_GenINFO`` entries, read from its ``init``.
+
+Each rule is read by a pattern on the screen's canonical tree.
 """
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.links import number_of, read_on
 from idleonwikibot.models.base import Model
 
 #: The event the screen grants a bucket's reward with: it names the screen.
 ANCHOR = "_customEvent_PachiStuff2"
 
-BALL = r"this\._GenINFO\[{at}\]\[0\|this\._DN\]"
-X = r"this\._UIinventory11\[12\]\[0\|this\._DN\]\.get_x\(\)/a\.SCALE"
-NUMBER = r"-?\d*\.?\d+(?:e\d+)?"
 
-PATTERNS = {
-    "tick": rf"{BALL.format(at=5)}\[0\]=c\.asNumber\({BALL.format(at=5)}\[0\]\)-({NUMBER})",
-    "kick": (rf"1==c\.randomInt\(1,(\d+)\)\?\({BALL.format(at=3)}=({NUMBER}),{BALL.format(at=4)}=({NUMBER}),"
-             rf"{BALL.format(at=5)}\[0\]=({NUMBER})\)"),
-    "lastKick": (rf"\({BALL.format(at=3)}=({NUMBER}),{BALL.format(at=4)}=({NUMBER}),{BALL.format(at=5)}\[0\]=({NUMBER})\)\)"
-                 rf":0==\(\"\"\+h\.string\({BALL.format(at=5)}\[1\]\)\)\.indexOf\(\"1\"\)"),
-    "firstRow": rf"0=={BALL.format(at=5)}\[1\]\?\({BALL.format(at=5)}\[1\]=\"(1\w)\"",
-    "turn": (rf"\(({NUMBER})>c\.randomFloat\(\)\|\|(\d+)>{X}\?{BALL.format(at=3)}=this\._GenINFO\[(\d+)\]"
-             rf":{BALL.format(at=3)}=-1\*c\.asNumber\(this\._GenINFO\[\3\]\)"),
-    "lastRow": rf"\"(1\w)\"=={BALL.format(at=5)}\[1\]\?\({BALL.format(at=5)}\[0\]=({NUMBER}),{BALL.format(at=5)}\[1\]=2\)",
-    "rowTime": rf":\({BALL.format(at=5)}\[0\]=this\._GenINFO\[(\d+)\],{BALL.format(at=5)}\[1\]=\"1\"\+",
-    "launch": r"_UIinventory11\[12\]\.push\(k\._customBlock_addImgInst\(\"PachiBall0\.png\"\)\),c\.attachImageToActor\([^;]*?,e\.actor,(\d+),(\d+),1\)",
-    "drop": (r"this\.actor,(\d+)\+(\d+)\*c\.asNumber\(this\._TRIGGEREDtext\.charAt\(1\)\)\|0,(\d+),1\),[^;]*?"
-             rf"this\._DL2\.push\(({NUMBER})\),this\._DL2\.push\(\"(1\w)\"\)"),
-    "jackpot": (r"(\d+)>t;\)i=t\+\+,c\.runLater\([^;]*?\(function\(t\)\{(" + NUMBER + r")>c\.randomFloat\(\)"
-                r"\?e\._TRIGGEREDtext=\"d(\d)\":e\._TRIGGEREDtext=\"d(\d)\""),
+def _ball(at: int) -> str:
+    """The ball's entry ``at`` of the screen's ``_GenINFO``."""
+    return f"this._GenINFO[{at}][this._DN]"
+
+
+X = "this._UIinventory11[12][this._DN].get_x() / a.SCALE"
+NUMBER = Number(-1e12, 1e12)
+COUNT = Int(0, 10**6)
+KICKED = f"({_ball(3)} = $speed, {_ball(4)} = $_, {_ball(5)}[0] = $time)"
+KICK_HOLES = {"speed": NUMBER, "time": NUMBER}
+
+PATTERNS: dict[str, tuple[str, dict[str, Any]]] = {
+    "tick": (f"{_ball(5)}[0] = {_ball(5)}[0] - $tick", {"tick": NUMBER}),
+    "kick": (f"random.randomInt(1, $odds) == 1 ? {KICKED} : $_", {"odds": COUNT, **KICK_HOLES}),
+    "firstRow": (f"{_ball(5)}[1] == 0 ? ({_ball(5)}[1] = $first, $$$) : $_", {"first": Text()}),
+    "turn": (
+        f"($chance > random.randomFloat() || $wall > {X}) ? {_ball(3)} = this._GenINFO[$step]"
+        f" : {_ball(3)} = this._GenINFO[$step] * -1",
+        {"chance": NUMBER, "wall": COUNT, "step": COUNT},
+    ),
+    "lastRow": (
+        f"{_ball(5)}[1] == $last ? ({_ball(5)}[0] = $time, {_ball(5)}[1] = 2) : ({_ball(5)}[0] = this._GenINFO[$at], $$$)",
+        {"last": Text(), "time": NUMBER, "at": COUNT},
+    ),
+    "jackpot": (
+        "$chance > random.randomFloat() ? $_._TRIGGEREDtext = $other : $_._TRIGGEREDtext = $gate",
+        {"chance": NUMBER, "other": Text(), "gate": Text()},
+    ),
 }
-EDGE = re.compile(rf"(\d+)>{X}(?:\?\(|&&\()this\._TRIGGEREDtext=\"(a\d+)\"")
+#: A ball made: pushed onto the screen's balls, then attached at its x.
+MADE = '$_._UIinventory11[12].push(addImgInst("PachiBall0.png"))'
+LAUNCH = ("engine.attachImageToActor($_, $_.actor, $x, $y, 1)", {"x": COUNT, "y": COUNT})
+DROP = ("engine.attachImageToActor($_, $_.actor, this._TRIGGEREDtext.charAt(1) * $gap + $x, $y, 1)",
+        {"gap": COUNT, "x": COUNT, "y": COUNT})
+DROP_TIME = ("$_._DL2.push($time)", {"time": NUMBER})
+DROP_ROW = ("$_._DL2.push($row)", {"row": Text()})
+#: A bucket's edge: below it, the ball scores the bucket.
+EDGES = (
+    (f"$below > {X} ? ($_._TRIGGEREDtext = $bucket, $$$) : $_", {"below": COUNT, "bucket": Text()}),
+    (f"$below > {X} && ($_._TRIGGEREDtext = $bucket, $$$)", {"below": COUNT, "bucket": Text()}),
+)
 
 
-def _one(name: str, text: str) -> tuple[str, ...]:
-    found = re.findall(PATTERNS[name], text)
-    distinct = sorted(set(found))
+def _all(screen: Canon, name: str) -> list[dict[str, Any]]:
+    wanted, holes = PATTERNS[name]
+    return [found for one in screen.walk() if (found := read_on(wanted, one, holes)) is not None]
+
+
+def _one(screen: Canon, name: str) -> dict[str, Any]:
+    distinct = {tuple(sorted(one.items())) for one in _all(screen, name)}
     if len(distinct) != 1:
         raise FactNotFound(f"the arcade ball's {name} rule is found {len(distinct)} ways, not one")
-    one = distinct[0]
-    return one if isinstance(one, tuple) else (one,)
+    return dict(distinct.pop())
 
 
 def _screen(root: Node, source: bytes) -> Node:
-    objects = [one["object"] for one in matches(
-        root, f'((object (pair key: (property_identifier) @name)) @object (#eq? @name "{ANCHOR}"))')]
+    """The object one of whose keys is the grant event: the Arcade screen."""
+    objects = {(pair.parent.start_byte, pair.parent.end_byte): pair.parent
+               for one in occurrences(root, source, Name(ANCHOR))
+               if (pair := one.parent) is not None and pair.type == "pair" and pair.child_by_field_name("key") == one
+               and pair.parent is not None and pair.parent.type == "object"}
     if len(objects) != 1:
         raise FactNotFound(f"{ANCHOR} is in {len(objects)} objects, not one")
-    return objects[0]
+    return next(iter(objects.values()))
 
 
-def _constants(screen: str) -> list[str]:
+def _constants(screen: Canon) -> list[float | None]:
     """The screen's ``_GenINFO`` as its ``init`` builds it, one pushed value each."""
-    start = screen.find("this._GenINFO=[]", screen.find("init:function"))
-    if start < 0:
+    ordered = sorted(screen.walk(), key=lambda one: one.start)
+    built = next((one for one in ordered if read_on("this._GenINFO = []", one, {}) is not None), None)
+    if built is None:
         raise FactNotFound("the arcade screen's init does not build _GenINFO")
-    return re.findall(r"this\._GenINFO\.push\(((?:[^()]|\([^()]*\))*)\)", screen[start:])
+    return [
+        number_of(one.children[-1]) for one in ordered
+        if one.start >= built.end and one.kind == "method" and one.label == "push" and one.children
+        and read_on("this._GenINFO.push($_)", one, {}) is not None
+    ]
+
+
+def _kicks(screen: Canon) -> list[dict[str, float | None]]:
+    """Each kick, the fastest first, then the kick the last chance leaves."""
+    kicks = sorted({(one["odds"], one["speed"], one["time"]) for one in _all(screen, "kick")}, key=lambda one: -one[1])
+    last = {
+        (found["speed"], found["time"]) for one in screen.walk() if one.kind == "ternary" and len(one.children) == 3
+        and read_on(PATTERNS["kick"][0], one, PATTERNS["kick"][1]) is not None
+        and (found := read_on(KICKED, one.children[2], KICK_HOLES)) is not None
+    }
+    if len(last) != 1:
+        raise FactNotFound(f"the arcade ball's lastKick rule is found {len(last)} ways, not one")
+    speed, time = last.pop()
+    return [*({"odds": odds, "speed": fast, "time": lasting} for odds, fast, lasting in kicks),
+            {"odds": None, "speed": speed, "time": time}]
+
+
+def _made(screen: Canon) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Each ball the screen makes: launched (at a number) or dropped (at a gate)."""
+    launched, dropped = [], []
+    for listed in (one for one in screen.walk() if one.kind == "seq"):
+        items = list(listed.children)
+        for at, one in enumerate(items[:-1]):
+            if read_on(MADE, one, {}) is None:
+                continue
+            if (launch := read_on(LAUNCH[0], items[at + 1], LAUNCH[1])) is not None:
+                launched.append({"x": launch["x"]})
+            elif (drop := read_on(DROP[0], items[at + 1], DROP[1])) is not None:
+                after = items[at + 2:]
+                for step, pushed in enumerate(after[:-1]):
+                    time = read_on(DROP_TIME[0], pushed, DROP_TIME[1])
+                    row = read_on(DROP_ROW[0], after[step + 1], DROP_ROW[1])
+                    if time is not None and row is not None:
+                        dropped.append({"x": drop["x"], "gap": drop["gap"], "time": time["time"], "row": row["row"]})
+                        break
+    return launched, dropped
+
+
+def _jackpot(screen: Canon) -> dict[str, Any]:
+    found = set()
+    for loop in (one for one in screen.walk() if one.kind == "for"):
+        balls = next((read for one in loop.children if (read := read_on("$balls > $_", one, {"balls": COUNT}))), None)
+        if balls is None:
+            continue
+        for one in loop.walk():
+            gate = read_on(PATTERNS["jackpot"][0], one, PATTERNS["jackpot"][1])
+            if gate is not None and str(gate["other"])[:1] == str(gate["gate"])[:1] == "d":
+                found.add((balls["balls"], gate["chance"], gate["other"], gate["gate"]))
+    if len(found) != 1:
+        raise FactNotFound(f"the arcade ball's jackpot rule is found {len(found)} ways, not one")
+    balls_count, chance, other, gate = found.pop()
+    return {"balls": balls_count, "gate": int(gate[1:]), "otherGate": int(other[1:]), "otherGateChance": chance}
+
+
+def _edges(screen: Canon) -> list[dict[str, Any]]:
+    edges = []
+    for one in sorted(screen.walk(), key=lambda one: one.start):
+        for wanted, holes in EDGES:
+            found = read_on(wanted, one, holes)
+            if found is not None and str(found["bucket"])[:1] == "a" and str(found["bucket"])[1:].isdigit():
+                edges.append({"below": found["below"], "bucket": found["bucket"]})
+                break
+    return edges
 
 
 def read_arcade_ball(root: Node, source: bytes) -> Record:
@@ -88,36 +187,30 @@ def read_arcade_ball(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If any rule is not found exactly once.
     """
-    screen = text_of(_screen(root, source), source)
+    screen = canonical_of(_screen(root, source))
     constants = _constants(screen)
-    tick = float(_one("tick", screen)[0])
-    kicks: list[dict[str, float | None]] = [{"odds": int(n), "speed": float(vx), "time": float(t)}
-             for n, vx, _vy, t in sorted(set(re.findall(PATTERNS["kick"], screen)), key=lambda one: -float(one[1]))]
-    last_speed, _vy, last_time = _one("lastKick", screen)
-    kicks.append({"odds": None, "speed": float(last_speed), "time": float(last_time)})
-    first_row = _one("firstRow", screen)[0]
-    chance, wall, step_at = _one("turn", screen)
-    last_row, last_row_time = _one("lastRow", screen)
-    row_time_at = _one("rowTime", screen)[0]
-    launch_x, _launch_y = _one("launch", screen)
-    drop_x, drop_gap, _drop_y, drop_time, drop_row = _one("drop", screen)
-    balls, other_gate_chance, other_gate, gate = _one("jackpot", screen)
-    edges = [{"below": int(x), "bucket": bucket} for x, bucket in EDGE.findall(screen)]
+    turn = _one(screen, "turn")
+    rows = _one(screen, "lastRow")
+    launched, dropped = _made(screen)
+    if len({tuple(one.items()) for one in launched}) != 1 or len({tuple(one.items()) for one in dropped}) != 1:
+        raise FactNotFound("the arcade ball's launch or drop rule is not found one way")
+    edges = _edges(screen)
     if not edges:
         raise FactNotFound("the arcade ball's bucket edges are not found")
-    try:
-        step, row_time = float(constants[int(step_at)]), float(constants[int(row_time_at)])
-    except (IndexError, ValueError) as error:
-        raise FactNotFound(f"the arcade screen's _GenINFO[{step_at}] or [{row_time_at}] is no number: {error}") from error
+    step_at, row_time_at = turn["step"], rows["at"]
+    step = constants[step_at] if step_at < len(constants) else None
+    row_time = constants[row_time_at] if row_time_at < len(constants) else None
+    if step is None or row_time is None:
+        raise FactNotFound(f"the arcade screen's _GenINFO[{step_at}] or [{row_time_at}] is no number")
     return {
-        "tick": tick,
-        "kicks": kicks,
-        "rows": {"first": first_row, "last": last_row, "time": row_time, "lastTime": float(last_row_time)},
-        "turn": {"chance": float(chance), "wall": int(wall), "step": step},
-        "launch": {"x": int(launch_x)},
-        "drop": {"x": int(drop_x), "gap": int(drop_gap), "time": float(drop_time), "row": drop_row},
-        "jackpot": {"balls": int(balls), "gate": int(gate), "otherGate": int(other_gate),
-                    "otherGateChance": float(other_gate_chance)},
+        "tick": _one(screen, "tick")["tick"],
+        "kicks": _kicks(screen),
+        "rows": {"first": _one(screen, "firstRow")["first"], "last": rows["last"], "time": row_time,
+                 "lastTime": rows["time"]},
+        "turn": {"chance": turn["chance"], "wall": turn["wall"], "step": step},
+        "launch": launched[0],
+        "drop": dropped[0],
+        "jackpot": _jackpot(screen),
         "edges": edges,
     }
 

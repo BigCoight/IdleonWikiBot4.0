@@ -73,7 +73,7 @@ def read_post_office_streak(body: Node, source: bytes) -> Record:
         raise FactNotFound("OfficeboxOrders is not a function")
     chain = sub_expression(
         body, source, "the streak's bonus boxes",
-        "^0==.*PostOfficeInfo.*%100[?]", kind="ternary_expression",
+        ("0", "=="), ("PostOfficeInfo",), ("%", "100", "?"), kind="ternary_expression",
     )
     return {
         "block": "OfficeboxOrders",

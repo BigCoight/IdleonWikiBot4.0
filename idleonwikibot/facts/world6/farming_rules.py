@@ -10,39 +10,17 @@ level ``curve_half``.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Branch, Fact, Record
+from idleonwikibot.facts.shapes.holes import Cases, Number
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-NUMBER = r"(\d+(?:\.\d+)?)"
-LEVEL = r'c\.asNumber\(a\.engine\.getGameAttribute\("FarmRank"\)\[2\]\[0\|t\]\)'
-VALUE = r'c\.asNumber\(a\.engine\.getGameAttribute\("CustomLists"\)\.h\.NinjaInfo\[36\]\[0\|t\]\)'
 
-
-def read_farming_rules(root: Node, source: bytes) -> Record:
-    """``{"linear", "curve_most", "curve_half"}``.
-
-    Raises:
-        FactNotFound: If the branch is missing or not the shape above.
-    """
-    text = text_of(root, source)
-    found = set(re.findall(
-        r'"LankRankUpgBonus"==e\)return ((?:\d+==t\|\|)*\d+==t)\?[^?:]*' + VALUE + r"\*" + LEVEL + r":[^;]*\("
-        + NUMBER + r"\*" + VALUE + r"\*" + LEVEL + r"/\(" + LEVEL + r"\+" + NUMBER + r"\)\);",
-        text,
-    ))
-    if len(found) != 1:
-        raise FactNotFound(f"LankRankUpgBonus: {len(found)} rules of the known shape")
-    tests, most, half = found.pop()
-    return {
-        "linear": sorted(int(one) for one in re.findall(r"(\d+)==t", tests)),
-        "curve_most": float(most),
-        "curve_half": float(half),
-    }
+def _record(values: dict[str, Any]) -> Record:
+    """``{"linear", "curve_most", "curve_half"}``."""
+    return {"linear": sorted(values["linear"]), "curve_most": values["most"], "curve_half": values["half"]}
 
 
 class FarmingRulesRecord(Model):
@@ -55,8 +33,15 @@ class FarmingRulesRecord(Model):
 
 FARMING_RULES = Fact(
     name="farming_rules",
-    at=WHOLE_FILE,
+    at=Branch("FarmingStuffs", "LankRankUpgBonus"),
     about="how Farming's land rank upgrades grow with level",
-    read=read_farming_rules,
+    read=Pieces(
+        (
+            "$linear ? CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $$$ : $_",
+            "CustomLists.h.NinjaInfo[36][$_] * FarmRank[2][$_] * $most / (FarmRank[2][$_] + $half) * $$$",
+        ),
+        holes={"linear": Cases(), "most": Number(0, 1e6), "half": Number(0, 1e9)},
+        record=_record,
+    ),
     gives=FarmingRulesRecord,
 )

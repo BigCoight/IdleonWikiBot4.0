@@ -7,31 +7,18 @@ so the upgrades at ``discounts`` show ``}`` as ``1 - 1/(1 + bonus/100)``.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Cases
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-U = r"this\._GenINFO\[136\]"
 
-
-def read_summoning_discounts(root: Node, source: bytes) -> Record:
-    """``{"discounts"}``.
-
-    Raises:
-        FactNotFound: If no single test chooses the discount fill.
-    """
-    found = set(re.findall(
-        r"((?:\d+==" + U + r"\|\|)*\d+==" + U + r")\?this\._DT1=y\.replace\(this\._DT1,\"\}\",\"\"\+Math\.round\(1e4\*"
-        r'\(1-1/\(1\+m\._customBlock_Summoning\("SummUpgBonus"',
-        text_of(root, source),
-    ))
-    if len(found) != 1:
-        raise FactNotFound(f"Summoning discounts: {len(found)} tests of the known shape")
-    return {"discounts": sorted(int(one) for one in re.findall(r"(\d+)==", found.pop()))}
+def _record(values: dict[str, Any]) -> Record:
+    """``{"discounts"}``, in order."""
+    return {"discounts": sorted(values["discounts"])}
 
 
 class SummoningDiscountsRecord(Model):
@@ -44,6 +31,14 @@ SUMMONING_DISCOUNTS = Fact(
     name="summoning_discounts",
     at=WHOLE_FILE,
     about="which Summoning upgrades draw their bonus as a discount",
-    read=read_summoning_discounts,
+    read=Pieces(
+        (
+            '$discounts ? this._DT1 = engine.replace(this._DT1, "}", "" + round((1 - 1 / (Summoning("SummUpgBonus",'
+            ' $_, 0) / 100 + 1)) * 10000) / 100) : $_',
+        ),
+        holes={"discounts": Cases()},
+        anchor=Literal("SummUpgBonus"),
+        record=_record,
+    ),
     gives=SummoningDiscountsRecord,
 )

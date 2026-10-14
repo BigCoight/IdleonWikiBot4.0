@@ -15,82 +15,49 @@
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import strings_equal_to, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int, Terms
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
 #: The branch that gives the highest book level.
 BRANCH = "maxBookLv"
 
-TERMS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("base", re.compile(r"^(\d+)$")),
-    ("artifact", re.compile(r'^\w+\._customBlock_Sailing\("ArtifactBonus",\s*(\d+),\s*0\)$')),
-    ("win_bonus", re.compile(r'^\w+\._customBlock_Summoning\("WinBonus",\s*(\d+),\s*0\)$')),
-    ("atom", re.compile(r'^(\d+)\s*\*\s*Math\.min\(c\.asNumber\(a\.engine\.getGameAttribute\("Atoms"\)\[(\d+)\]\),\s*1\)$')),
-    ("achievement", re.compile(r"^Math\.min\((\d+),\s*Math\.max\(0,\s*(\d+)\s*\*\s*\w+\._customBlock_AchieveStatus\((\d+)\)\)\)$")),
-    ("salt_lick", re.compile(r"^\w+\._customBlock_SaltLick\((\d+)\)$")),
-    ("merit", re.compile(r'^c\.asNumber\(a\.engine\.getGameAttribute\("CustomLists"\)\.h\.TaskShopDesc\[(\d+)\]\[(\d+)\]\[11\]\)'
-                         r'\s*\*\s*c\.asNumber\(a\.engine\.getGameAttribute\("Tasks"\)\[2\]\[\d+\]\[\d+\]\)$')),
+INDEX = {"index": Int(0, 9999)}
+LEVELS = {"levels": Int(0, 9999), "index": Int(0, 9999)}
+
+#: Each kind of term, by the name the record gives it.
+KINDS: tuple[tuple[str, str, dict[str, Any]], ...] = (
+    ("artifact", 'Sailing("ArtifactBonus", $index, 0)', INDEX),
+    ("win_bonus", 'Summoning("WinBonus", $index, 0)', INDEX),
+    ("atom", "min(Atoms[$index], 1) * $levels", LEVELS),
+    ("achievement", "min($levels, max(0, AchieveStatus($index) * $_))", LEVELS),
+    ("salt_lick", "SaltLick($index)", INDEX),
+    ("merit", "CustomLists.h.TaskShopDesc[$shop][$row][11] * Tasks[2][$_][$_]", {"shop": Int(0, 99), "row": Int(0, 99)}),
 )
 
+#: ``"maxBookLv" == e ? Math.round(<base> + <terms>) : ...``.
+SUM = Terms(kinds=tuple((pattern, holes) for _name, pattern, holes in KINDS))
 
-def read_library_book_max(root: Node, source: bytes) -> Record:
+
+def _record(values: dict[str, Any]) -> Record:
     """The base, and each term with what it reads.
 
     Raises:
-        FactNotFound: If the branch is not found once, or a term is none of the known kinds.
+        FactNotFound: If the sum has no base.
     """
-    found = [one for one in strings_equal_to(root, BRANCH)
-             if one.parent is not None and one.parent.type == "binary_expression"
-             and one.parent.parent is not None and one.parent.parent.type == "ternary_expression"]
-    if len(found) != 1:
-        raise FactNotFound(f'`"{BRANCH}" == e ? ...` is in {len(found)} places, not one')
-    test = found[0].parent
-    branch = test.parent if test is not None else None
-    if branch is None:
-        raise FactNotFound(f"the {BRANCH} test is in no conditional")
-    value = unwrapped(_field(branch, "consequence"))
-    if value.type == "call_expression" and text_of(_field(value, "function"), source) == "Math.round":
-        value = unwrapped(_field(value, "arguments").named_children[0])
-    base: int | None = None
-    terms: list[dict[str, int | str]] = []
-    for term in _summed(value, source):
-        said = text_of(term, source)
-        kind, groups = next(((name, m.groups()) for name, pattern in TERMS if (m := pattern.match(said))), (None, ()))
-        if kind is None:
-            raise FactNotFound(f"a term of {BRANCH} is none of the known kinds: `{said[:100]}`")
-        numbers = [int(one) for one in groups]
-        if kind == "base":
-            base = numbers[0]
-        elif kind == "atom":
-            terms.append({"kind": kind, "levels": numbers[0], "index": numbers[1]})
-        elif kind == "achievement":
-            terms.append({"kind": kind, "levels": numbers[0], "index": numbers[2]})
-        elif kind == "merit":
-            terms.append({"kind": kind, "shop": numbers[0], "row": numbers[1]})
-        else:
-            terms.append({"kind": kind, "index": numbers[0]})
-    if base is None:
+    read = values["sum"]
+    if read["base"] is None:
         raise FactNotFound(f"{BRANCH} has no base")
-    return {"base": base, "terms": terms}
-
-
-def _summed(node: Node, source: bytes) -> list[Node]:
-    node = unwrapped(node)
-    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "+":
-        return _summed(_field(node, "left"), source) + _summed(_field(node, "right"), source)
-    return [node]
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
+    terms: list[dict[str, Any]] = []
+    for term in read["terms"]:
+        kind = KINDS[term["kind"]][0]
+        fields = ("shop", "row") if kind == "merit" else ("levels", "index") if kind in {"atom", "achievement"} else ("index",)
+        terms.append({"kind": kind, **{name: term[name] for name in fields}})
+    return {"base": int(read["base"]), "terms": terms}
 
 
 class LibraryBookMaxRecord(Model):
@@ -105,6 +72,8 @@ LIBRARY_BOOK_MAX = Fact(
     name="library_book_max",
     at=WHOLE_FILE,
     about="the Talent Book Library's highest book level: its base and what adds to it",
-    read=read_library_book_max,
+    read=Pieces(
+        (f'$_ == "{BRANCH}" ? round($sum) : $_',), holes={"sum": SUM}, anchor=Literal(BRANCH), record=_record,
+    ),
     gives=LibraryBookMaxRecord,
 )

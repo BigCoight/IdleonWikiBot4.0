@@ -99,13 +99,13 @@ def read_dialogue(root: Node, source: bytes) -> Record:
 
 def _pushes(root: Node, source: bytes) -> list[dict[str, Node]]:
     """Every ``this._<list>.push(<one argument>)``."""
-    return matches(
+    return [one for one in matches(
         root,
         "((call_expression function: (member_expression object: (member_expression"
         " object: (this) property: (property_identifier) @list) property:"
         " (property_identifier) @push) arguments: (arguments (_) @line))"
-        ' (#match? @list "^_") (#eq? @push "push"))',
-    )
+        ' (#eq? @push "push"))',
+    ) if text_of(one["list"], source).startswith("_")]
 
 
 def _placed_pushes(

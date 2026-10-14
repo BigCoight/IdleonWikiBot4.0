@@ -13,7 +13,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world6.jade_emporium_prices import read_emporium_prices
+from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.facts.world6.sneaking_mastery_loot import read_mastery_loot
 from idleonwikibot.facts.world6.sneaking_mastery_scaling import read_mastery_scaling
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
@@ -129,7 +129,7 @@ def test_the_emporium_price_is_run_for_every_place() -> None:
     tree = parse(source)
     body = block_body(tree, source, "Ninja")
     assert body is not None
-    record = read_emporium_prices(body, source)
+    record = JADE_EMPORIUM_PRICES.read(body, source)
     assert record["prices"] == pytest.approx([300, 801 * 2.52, 1308 * 2.52**2])
 
 
@@ -139,7 +139,7 @@ def test_a_price_reading_the_save_is_refused() -> None:
     body = block_body(tree, source, "Ninja")
     assert body is not None
     with pytest.raises(FactNotFound):
-        read_emporium_prices(body, source)
+        JADE_EMPORIUM_PRICES.read(body, source)
 
 
 def test_build_122_prices_each_emporium_place(

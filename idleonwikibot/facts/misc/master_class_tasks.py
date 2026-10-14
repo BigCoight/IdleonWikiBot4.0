@@ -16,7 +16,13 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import (
+    holds_token,
+    literal,
+    matches,
+    text_of,
+    unwrapped,
+)
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
@@ -48,9 +54,9 @@ def read_master_class_tasks(root: Node, source: bytes) -> Record:
         one["chain"]
         for one in matches(
             events[0],
-            "((ternary_expression condition: (binary_expression left: (number) right: (_) @reads)) @chain"
-            ' (#match? @reads "CharacterClass"))',
+            "((ternary_expression condition: (binary_expression left: (number) right: (_) @reads)) @chain)",
         )
+        if holds_token(one["reads"], source, "CharacterClass")
     ]
     outer = [
         one

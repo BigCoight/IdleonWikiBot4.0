@@ -17,27 +17,106 @@ server variable it is read from (``getServerVarLoadString("A_friendBons")``).
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.code_literals import literal, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Prefix, occurrences
+from idleonwikibot.facts.shapes.branches import PerBranch, Value
+from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms
+from idleonwikibot.facts.shapes.join import InBranch, Join
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
+NUMBER = Number(0, 1e9)
+CURVE = {"cap": NUMBER, "level": NUMBER, "half": NUMBER, "floor": NUMBER, "base": NUMBER}
+#: The level read, capped: ``Math.min(level_cap, Math.max(0, L))``.
+LEVEL = "min($level, max(0, $_))"
 
-#: One arm of ``FriendBonusQTY``: the bonus, its base and the curve.
-ARM = re.compile(
-    r"(\d+)==\w\?" + NUMBER + r"\*Math\.min\(" + NUMBER + "," + NUMBER + r"\+Math\.min\(" + NUMBER
-    + r",Math\.max\(0,\w\)\)/\(Math\.min\(" + NUMBER + r",Math\.max\(0,\w\)\)\+" + NUMBER + r"\)(?:\*" + NUMBER
-    + r")?\)"
-)
-#: The screen's texts, then the offered bonuses.
-SCREEN = re.compile(r'push\("(\{%_Total_Damage[^"]*)"\),this\._GeneralINFO\.push\(("[\d,]*"|\w+\.getServerVarLoadString'
-                    r'\("(\w+)"\))\)')
-#: A companion's share of the multiplier: ``percent * Companions(n)`` or ``CompLV2(n)``.
-SHARE = re.compile(r"(\d+)\*m\._customBlock_(Companions|CompLV2)\((\d+)\)")
+#: ``FriendBonusQTY``: each bonus's base times one curve of the friend's level
+#: (builds before 1.19 write no ``* scale``).
+ARM = OneOf((
+    ("scaled", f"min($cap, {LEVEL} / ({LEVEL} + $half) * $scale + $floor) * $base", {**CURVE, "scale": NUMBER}),
+    ("plain", f"min($cap, {LEVEL} / ({LEVEL} + $half) + $floor) * $base", CURVE),
+))
+QTY = InBranch("Thingies", "FriendBonusQTY", PerBranch(arm=ARM, otherwise=Value(), record=lambda read: read.keys))
+
+#: ``FriendBonusXtraMulti``: one plus each companion's share, in hundredths.
+SHARES = InBranch("Thingies", "FriendBonusXtraMulti", Pieces(
+    ("$sum / 100 + 1",),
+    holes={"sum": Terms(kinds=(
+        ("Companions($companion) * $percent", {"companion": Int(0, 999), "percent": NUMBER}),
+        ("CompLV2($companion) * $percent", {"companion": Int(0, 999), "percent": NUMBER}),
+    ))},
+))
+
+#: The screen's texts, pushed as one comma-joined string.
+TEXTS = Prefix("{%_Total_Damage")
+
+
+def read_screen(root: Node, source: bytes) -> Record:
+    """The screen's texts, and what it pushes next: the offered bonuses, or the
+    server variable listing them.
+
+    Raises:
+        FactNotFound: If the texts are not pushed once, followed by a push.
+    """
+    found = []
+    for string in occurrences(root, source, TEXTS):
+        call = string.parent.parent if string.parent is not None and string.parent.parent is not None else None
+        if call is None or call.type != "call_expression":
+            continue
+        item = call
+        while item.parent is not None and item.parent.type == "parenthesized_expression":
+            item = item.parent
+        following = item.next_named_sibling
+        arguments = unwrapped(following).child_by_field_name("arguments") if following is not None else None
+        if arguments is None or len(arguments.named_children) != 1:
+            continue
+        pushed = unwrapped(arguments.named_children[0])
+        offered_by = None
+        if pushed.type == "call_expression":
+            named = pushed.child_by_field_name("arguments")
+            if named is None or not named.named_children or named.named_children[0].type != "string":
+                continue
+            offered_by = str(literal(named.named_children[0], source))
+            offered = None
+        elif pushed.type == "string":
+            offered = [int(one) for one in str(literal(pushed, source)).split(",") if one]
+        else:
+            continue
+        found.append({"texts": str(literal(string, source)).split(","), "offered": offered, "offered_by": offered_by})
+    if len(found) != 1:
+        raise FactNotFound(f"the screen's texts are pushed {len(found)} ways, not one")
+    return found[0]
+
+
+def _record(parts: dict[str, Any]) -> Record:
+    """The bonuses, the curve, what is offered and the companions' shares.
+
+    Raises:
+        FactNotFound: If the arms disagree on the curve, or no companion shares the multiplier.
+    """
+    arms = parts["qty"]
+    curves = {(one["cap"], one["floor"], one.get("scale", 1.0), one["level"], one["half"]) for one in arms.values()}
+    if len(curves) != 1:
+        raise FactNotFound(f"the arms do not share one curve: {curves}")
+    cap, floor, scale, level_cap, half = curves.pop()
+    screen = parts["screen"]
+    texts = screen["texts"]
+    bonuses = [{"index": int(index), "text": texts[int(index)].replace("_", " "), "base": arm["base"]}
+               for index, arm in arms.items() if int(index) < len(texts)]
+    shares = [{"companion": one["companion"], "percent": one["percent"], "plus": one["kind"] == 1}
+              for one in parts["shares"]["sum"]["terms"]]
+    if not shares:
+        raise FactNotFound("FriendBonusXtraMulti: no companion shares it")
+    return {
+        "bonuses": bonuses,
+        "curve": {"cap": cap, "floor": floor, "scale": scale, "level_cap": level_cap, "half": half},
+        "offered": screen["offered"], "offered_by": screen["offered_by"], "shares": shares,
+    }
 
 
 class FriendBonus(Model):
@@ -78,53 +157,10 @@ class FriendBonusesRecord(Model):
     shares: list[FriendShare]
 
 
-def _branch(text: str, key: str) -> str:
-    start = text.find(f'if("{key}"==e)return ')
-    if start < 0:
-        raise FactNotFound(f"{key}: not in the code")
-    end = text.find(";if(", start)
-    return text[start + len(f'if("{key}"==e)return '):end]
-
-
-def read_friend_bonuses(root: Node, source: bytes) -> Record:
-    """The bonuses, the curve, what is offered and the companions' shares.
-
-    Raises:
-        FactNotFound: If an arm, the screen's texts or the multiplier is not
-            the shape above, or the arms disagree on the curve.
-    """
-    text = text_of(root, source)
-    arms = ARM.findall(_branch(text, "FriendBonusQTY"))
-    screen = SCREEN.search(text)
-    if not arms or screen is None:
-        raise FactNotFound("the bonus arms or the screen's texts are not the shape they were")
-    curves = {(float(cap), float(floor), float(scale or 1), float(level), float(half))
-              for _i, _b, cap, floor, level, level2, half, scale in arms if level == level2}
-    if len(curves) != 1 or len({one[0] for one in arms}) != len(arms):
-        raise FactNotFound(f"the arms do not share one curve: {curves}")
-    cap, floor, scale, level_cap, half = curves.pop()
-    texts = screen.group(1).split(",")
-    bonuses = [{"index": int(index), "text": texts[int(index)].replace("_", " "), "base": float(base)}
-               for index, base, *_rest in arms if int(index) < len(texts)]
-    offered = screen.group(2)
-    multi = _branch(text, "FriendBonusXtraMulti")
-    shares = [{"companion": int(number), "percent": float(percent), "plus": block == "CompLV2"}
-              for percent, block, number in SHARE.findall(multi)]
-    if not shares:
-        raise FactNotFound(f"FriendBonusXtraMulti: another shape: {multi[:80]}")
-    return {
-        "bonuses": bonuses,
-        "curve": {"cap": cap, "floor": floor, "scale": scale, "level_cap": level_cap, "half": half},
-        "offered": [int(one) for one in offered.strip('"').split(",")] if offered.startswith('"') else None,
-        "offered_by": screen.group(3),
-        "shares": shares,
-    }
-
-
 FRIEND_BONUSES = Fact(
     name="friend_bonuses",
     at=WHOLE_FILE,
     about="the friend bonuses: their texts and bases, the level curve, which are offered and the companions' shares",
-    read=read_friend_bonuses,
+    read=Join({"qty": QTY, "screen": read_screen, "shares": SHARES}, record=_record),
     gives=FriendBonusesRecord,
 )

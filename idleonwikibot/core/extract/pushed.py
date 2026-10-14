@@ -21,7 +21,13 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import Literal, literal, matches, text_of
+from idleonwikibot.core.extract.code_literals import (
+    Literal,
+    literal,
+    matches,
+    text_of,
+    unwrapped,
+)
 from idleonwikibot.core.extract.facts import FactNotFound
 
 #: The list the pushes build.
@@ -152,3 +158,59 @@ def read_by_the_behaviour(prototype: Node, source: bytes, index: int) -> bool:
             f' property: (property_identifier) @list) index: (number) @at) (#eq? @list "{SCRATCH}"))',
         )
     )
+
+
+def pushes_from(call: Node, source: bytes) -> list[Literal]:
+    """The literal ``call`` pushes, and those of the pushes to the same list
+    that follow it, in a comma sequence or as statements, up to the first thing
+    that is not one: ``x.push("Null"), x.push("Zoomo"), ...``.
+
+    Raises:
+        FactNotFound: If ``call`` is not a push of one literal.
+    """
+    callee = call.child_by_field_name("function")
+    if callee is None or not text_of(callee, source).endswith(".push"):
+        raise FactNotFound(f"`{text_of(call, source)[:60]}` is not a push")
+    pushed = text_of(callee, source)
+    items = siblings(call)
+    found: list[Literal] = []
+    for one in items[items.index(_item(call)) :]:
+        inner = unwrapped(one.named_children[0]) if one.type == "expression_statement" and one.named_children else unwrapped(one)
+        target = inner.child_by_field_name("function") if inner.type == "call_expression" else None
+        arguments = inner.child_by_field_name("arguments") if inner.type == "call_expression" else None
+        if target is None or arguments is None or text_of(target, source) != pushed or len(arguments.named_children) != 1:
+            break
+        found.append(literal(arguments.named_children[0], source))
+    return found
+
+
+def _item(node: Node) -> Node:
+    """The element of a sequence, or the statement, ``node`` is."""
+    while node.parent is not None and node.parent.type in {"parenthesized_expression"}:
+        node = node.parent
+    if node.parent is not None and node.parent.type == "expression_statement":
+        return node.parent
+    return node
+
+
+def siblings(call: Node) -> list[Node]:
+    """The elements of the comma sequence ``call`` is in, flattened, or the
+    statements of its block."""
+    item = _item(call)
+    top = item
+    while top.parent is not None and top.parent.type == "sequence_expression":
+        top = top.parent
+    if top is not item:
+        return _flattened(top)
+    parent = item.parent
+    return list(parent.named_children) if parent is not None else [item]
+
+
+def _flattened(sequence: Node) -> list[Node]:
+    found: list[Node] = []
+    for child in sequence.named_children:
+        if unwrapped(child).type == "sequence_expression":
+            found += _flattened(unwrapped(child))
+        else:
+            found.append(child)
+    return found

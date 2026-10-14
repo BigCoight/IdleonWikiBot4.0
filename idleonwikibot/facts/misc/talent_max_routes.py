@@ -18,106 +18,79 @@ these routes and is left to the readers of those rules.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import (
-    literal,
-    strings_equal_to,
-    text_of,
-    unwrapped,
-)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import Int, MemberOf
 from idleonwikibot.models.base import Model
 
 #: The attribute holding each talent's most levels.
 MAX = "SkillLevelsMAX"
+TALENT = {"talent": Int(0, 9999)}
 
-SHOP = re.compile(r"^(\d+)\s*==\s*this\._GenINFO\[2\]$")
-ROW = re.compile(r"^(\d+)\s*==\s*this\._TriggerNUM$")
-CLOUD = re.compile(r'WeeklyBoss"\)\.h\.d_(\d+)')
-MERIT = re.compile(r'^(\d+)\s*\*\s*\(\s*c\.asNumber\(a\.engine\.getGameAttribute\("Tasks"\)\[2\]')
-VAULT = re.compile(r'^\w+\._customBlock_Summoning\("VaultUpgBonus",\s*(\d+),\s*0\)$')
+#: A merit purchase: ``per`` levels for each purchase of shop ``N``'s row.
+MERITED = f"{MAX}[$talent] = (Tasks[2][$_][$_] + $$$) * $per"
+MERIT = Collect(
+    MERITED,
+    holes={**TALENT, "per": Int(0, 9999)},
+    anchor=Literal(MAX),
+    tests=(("this._GenINFO[2] == $shop", {"shop": Int(0, 99)}), ("this._TriggerNUM == $row", {"row": Int(0, 99)})),
+    least=0,
+)
+#: The same, wherever it is: one under no shop and row test is refused.
+ANY_MERIT = Collect(MERITED, holes={**TALENT, "per": Int(0, 9999)}, anchor=Literal(MAX), least=0)
+#: An Upgrade Vault upgrade's bonus.
+VAULT = Collect(
+    f'{MAX}[$talent] = Summoning("VaultUpgBonus", $upgrade, 0)', holes={**TALENT, "upgrade": Int(0, 999)},
+    anchor=Literal(MAX), least=0,
+)
+#: A dream cloud's level, once the cloud is completed.
+DREAM = Collect(
+    f"{MAX}[$talent] = $level",
+    holes={**TALENT, "level": Int(0, 99999)},
+    anchor=Literal(MAX),
+    tests=(("$_ == $cloud", {"cloud": MemberOf("WeeklyBoss.h")}),),
+    least=0,
+)
+
+
+def _cloud(flag: str) -> int | None:
+    number = flag.removeprefix("d_")
+    return int(number) + 1 if flag.startswith("d_") and number.isdigit() else None
 
 
 def read_talent_max_routes(root: Node, source: bytes) -> Record:
     """Each route: its kind, the talent's number, and what the route says of it.
 
     Raises:
-        FactNotFound: If no assignment of a talent's most levels is found, or a
-            route's test is not where it should be.
+        FactNotFound: If no assignment of a talent's most levels is a known route,
+            or a merit's sits under no shop and row test.
     """
-    routes: list[dict[str, int | str]] = []
-    # In the code's order, so a build's record does not depend on the query's.
-    for string in sorted(strings_equal_to(root, MAX), key=lambda node: node.start_byte):
-        assignment = _assignment(string, source)
-        if assignment is None:
-            continue
-        target, value = assignment
-        talent = int(literal(_field(target, "index"), source))
-        said = text_of(value, source)
-        tests = _tests(target, source)
-        if found := MERIT.match(said):
-            shops = [int(m.group(1)) for t in tests if (m := SHOP.match(t))]
-            rows = [int(m.group(1)) for t in tests if (m := ROW.match(t))]
-            if not shops or not rows:
-                raise FactNotFound(f"the merit raising talent {talent} sits under no shop and row test")
-            routes.append({"kind": "merit", "talent": talent, "shop": shops[0], "row": rows[0],
-                           "per": int(found.group(1))})
-        elif found := VAULT.match(said):
-            routes.append({"kind": "vault", "talent": talent, "upgrade": int(found.group(1))})
-        elif value.type == "number":
-            clouds = [int(m.group(1)) for t in tests if (m := CLOUD.search(t))]
-            if clouds:
-                routes.append({"kind": "dream", "talent": talent, "cloud": clouds[0] + 1,
-                               "level": int(literal(value, source))})
-    if not routes:
+    found: list[tuple[int, dict[str, Any]]] = []
+    merits = MERIT.entries(root, source)
+    tested = {one.found.node.start for one in merits}
+    for one in ANY_MERIT.entries(root, source):
+        if one.found.node.start not in tested:
+            raise FactNotFound(f"the merit raising talent {one.found.values['talent']} sits under no shop and row test")
+    for one in merits:
+        values = one.found.values
+        found.append((one.found.node.start, {"kind": "merit", "talent": values["talent"], "shop": values["shop"],
+                                             "row": values["row"], "per": values["per"]}))
+    for one in VAULT.entries(root, source):
+        found.append((one.found.node.start, {"kind": "vault", "talent": one.found.values["talent"],
+                                             "upgrade": one.found.values["upgrade"]}))
+    for one in DREAM.entries(root, source):
+        cloud = _cloud(one.found.values["cloud"])
+        if cloud is not None:
+            found.append((one.found.node.start, {"kind": "dream", "talent": one.found.values["talent"], "cloud": cloud,
+                                                 "level": one.found.values["level"]}))
+    if not found:
         raise FactNotFound(f"no {MAX} assignment is a merit, a dream cloud or an Upgrade Vault upgrade")
-    return {"routes": routes}
-
-
-def _assignment(string: Node, source: bytes) -> tuple[Node, Node] | None:
-    """``SkillLevelsMAX[<number>] = value``, where the string is the attribute's name."""
-    call = string.parent.parent if string.parent is not None else None
-    subscript = call.parent if call is not None else None
-    if subscript is None or subscript.type != "subscript_expression":
-        return None
-    index = subscript.child_by_field_name("index")
-    assignment = subscript.parent
-    if (index is None or index.type != "number" or assignment is None
-            or assignment.type != "assignment_expression" or assignment.child_by_field_name("left") != subscript):
-        return None
-    return subscript, unwrapped(_field(assignment, "right"))
-
-
-def _tests(node: Node, source: bytes) -> list[str]:
-    """The tests that guard a node, innermost first: if conditions and the left of an ``&&``."""
-    out: list[str] = []
-    child, parent = node, node.parent
-    while parent is not None:
-        # An if's condition guards its own branch only, never its else.
-        if parent.type == "if_statement" and parent.child_by_field_name("consequence") == child:
-            out += _conjoined(unwrapped(_field(parent, "condition")), source)
-        elif (parent.type == "binary_expression" and text_of(_field(parent, "operator"), source) == "&&"
-              and parent.child_by_field_name("right") == child):
-            out += _conjoined(unwrapped(_field(parent, "left")), source)
-        child, parent = parent, parent.parent
-    return out
-
-
-def _conjoined(node: Node, source: bytes) -> list[str]:
-    """The tests an ``&&`` chain joins, each on its own (one test where there is no ``&&``)."""
-    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "&&":
-        return _conjoined(unwrapped(_field(node, "left")), source) + _conjoined(unwrapped(_field(node, "right")), source)
-    return [text_of(node, source)]
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
+    return {"routes": [route for _at, route in sorted(found, key=lambda pair: pair[0])]}
 
 
 class TalentMaxRoutesRecord(Model):

@@ -99,3 +99,37 @@ def test_a_box_dispatched_by_and_is_read() -> None:
     boxes = read_event_boxes(parse(source).root_node, source)["boxes"]
     assert sorted((box["box"], box["trigger"]) for box in boxes) == [
         ("CardPack6", "OpenW5Pack"), ("CardPack7", "OpenW6Pack")]
+
+
+def rules(body: str) -> object:
+    """The box's rules, its open function's body being ``body``."""
+    source = inventory("0").replace(b'"OpenCropfallBasket"==this._TRIGGERtext&&(0)', body.encode())
+    boxes = read_event_boxes(parse(source).root_node, source)["boxes"]
+    return boxes[0]["rules"]
+
+
+def test_a_replacing_prize_is_read_from_its_three_tests() -> None:
+    body = (
+        'if("OpenCropfallBasket"==this._TRIGGERtext){'
+        "if(0==(c.asNumber(n))%5)o=400>(c.asNumber(n));else o=!1;"
+        "if(o||1==c.randomInt(1,1e3)){if(2>c.randomInt(1,0|Math.max(400-2*(c.asNumber(n)),30))){"
+        f'n=n+1;{ITEM}="EquipmentHats60"}}}}else {ITEM}="Timecandy1"}}'
+    )
+    assert rules(body) == {
+        "rare": {"item": "EquipmentHats60", "every": 5, "below": 400, "one_in": 1000, "hits": 1,
+                 "base": 400.0, "step": 2.0, "floor": 30.0, "adds": 1},
+        "spawned": {},
+    }
+
+
+def test_a_spawned_monsters_stats_are_read_from_the_level() -> None:
+    body = (
+        'if("OpenCropfallBasket"==this._TRIGGERtext){'
+        's=a.engine.getGameAttribute("MonsterDefinitionsGET"),e=s.h.slimeR,'
+        't=Math.floor(Math.pow(c.asNumber(a.engine.getGameAttribute("Lv0")[0]),2.4)),e.h.MonsterHPTotal=t,'
+        't=Math.floor(3.5*Math.pow(c.asNumber(a.engine.getGameAttribute("Lv0")[0]),1.15)),e.h.ExpGiven=t}'
+    )
+    assert rules(body) == {
+        "rare": None,
+        "spawned": {"hp": {"add": 0.0, "mul": 1.0, "power": 2.4}, "exp": {"add": 0.0, "mul": 3.5, "power": 1.15}},
+    }

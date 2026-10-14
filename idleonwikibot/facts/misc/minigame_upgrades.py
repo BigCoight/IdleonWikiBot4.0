@@ -14,7 +14,12 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of
+from idleonwikibot.core.extract.code_literals import (
+    holds_token,
+    literal,
+    matches,
+    text_of,
+)
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
@@ -37,7 +42,8 @@ def read_minigame_upgrades(root: Node, source: bytes) -> Record:
     """
     arrays = [
         one["array"]
-        for one in matches(root, '((array . (string (string_fragment) @first)) @array (#match? @first "^' + PROMPT + '"))')
+        for one in matches(root, "((array . (string (string_fragment) @first)) @array)")
+        if text_of(one["first"], source).startswith(PROMPT)
     ]
     found = []
     for minigame, key in MINIGAMES.items():
@@ -67,9 +73,9 @@ def _level_slot(statement: Node, source: bytes, minigame: str) -> int:
         for one in matches(
             statement,
             "((subscript_expression object: (_) @owner index: (call_expression arguments:"
-            " (arguments (binary_expression left: (number) @base)))) (#match? @owner \"OptionsListAccount\"))",
+            " (arguments (binary_expression left: (number) @base)))))",
         )
-        if text_of(one["owner"], source).endswith(ACCOUNT)
+        if holds_token(one["owner"], source, "OptionsListAccount") and text_of(one["owner"], source).endswith(ACCOUNT)
     }
     if len(slots) != 1:
         raise FactNotFound(f"{minigame}: the level is read at {sorted(slots)}, not one slot")

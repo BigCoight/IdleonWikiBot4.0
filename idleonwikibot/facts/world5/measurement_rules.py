@@ -17,63 +17,61 @@ calculator gadget's language on ``L``, the quantity typed.
 
 from __future__ import annotations
 
-import re
+from dataclasses import dataclass
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.facts.shapes.branches import PerBranch
+from idleonwikibot.facts.shapes.holes import Code, Number, Raw, Spliced
+from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-QUANTITY = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.HoleozDNm)'
-#: What a gadget formula may hold once the code is rewritten.
-FORMULA = re.compile(r"^[L0-9.+\-*/(), ]*$")
-#: The gadget's functions a formula may call.
-CALLS = re.compile(r"\b(?:log|max)\(")
+#: A type's ``x`` as the record writes it: the quantity as ``L``, ``getLOG`` as
+#: its own formula (its divisor filled in by the record).
+X = Spliced(
+    names=(("DNSM.h.HoleozDNm", "L"),),
+    calls=(("getLOG", "(log(max({0}, 1)) / {{log}})"),),
+)
+
+#: ``getLOG``: ``Math.log(Math.max(e, 1)) / divisor``.
+GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Raw()}))
+
+#: ``MeasurementMulti``: ``x`` scaled by ``low`` below ``below``, then by ``high`` more.
+MULTI = InBranch("Holes", "MeasurementMulti", Pieces(
+    ("$below > $x ? $x * $low / $per + 1 : (($x - $below) * $high + $x * $low) / $per + 1",),
+    holes={"below": Number(0, 1e6), "x": Code(), "low": Number(0, 1e6), "high": Number(0, 1e6), "per": Number(1, 1e6)},
+))
 
 
-def _number(text: str) -> str:
-    """``5e3`` as ``5000``."""
-    return re.sub(r"\b(\d+(?:\.\d+)?)e(\d+)\b", lambda m: f"{float(m.group(0)):g}" if "e" in f"{float(m.group(0)):g}"
-                  else str(int(float(m.group(0)))), text)
+@dataclass(frozen=True, slots=True)
+class Counted:
+    """What a type's branch gives when asked for ``x`` (``99 == i``): its
+    formula of the quantity; None where it gives no such choice."""
+
+    def read(self, node: Canon) -> str | None:
+        raise NotImplementedError("a type's x needs the bundle")
+
+    def read_from(self, node: Canon, source: bytes) -> str | None:
+        for one in node.walk():
+            if one.kind != "ternary" or len(one.children) != 3:
+                continue
+            test = one.children[0]
+            if test.kind == "binary" and test.label == "==" and any(side.value == 99 for side in test.children):
+                return X.read_from(one.children[1], source)
+        return None
+
+    def describe(self) -> str:
+        return "a measurement type's x"
 
 
-def _formula(code: str, log_base: str) -> str:
-    """One branch's ``x`` in the gadget's language, on ``L``."""
-    text = code.replace(QUANTITY, "L")
-    text = text.replace("k._customBlock_getLOG(L)", f"(log(max(L, 1)) / {log_base})").replace("Math.max(", "max(")
-    text = _number(text)
-    if not FORMULA.match(CALLS.sub("(", text)):
-        raise FactNotFound(f"measurement quantity: {code!r} is not a formula of the quantity")
-    return text
-
-
-def read_measurement_rules(root: Node, source: bytes) -> Record:
-    """Each type's ``x`` and the multiplier's numbers.
-
-    Raises:
-        FactNotFound: If either rule, or getLOG, is not as written above.
-    """
-    text = source.decode("utf-8", errors="replace")
-    log = re.search(r"_customBlock_getLOG=function\(e\)\{return Math\.log\(Math\.max\(e,1\)\)/([\d.]+)\}", text)
-    start = text.find('if("MeasurementQTYfound"==e){')
-    stop = text.find('if("MeasurementMulti"==e)', start)
-    multi = re.search(r'if\("MeasurementMulti"==e\)return (\d+)>(\S+?)\?1\+(\d+)\*\2/(\d+):1\+\(\3\*\2\+(\d+)\*\(\2-\1\)\)/\4;',
-                      text[stop:stop + 600])
-    if not log or start < 0 or stop < 0 or not multi:
-        raise FactNotFound("measurement rules: getLOG, MeasurementQTYfound or MeasurementMulti not as expected")
-    body = text[start:stop]
-    types: dict[str, str | None] = {}
-    branches = list(re.finditer(r"(?:if\((\d+)==t\)(?:\{for\(|return )|return (\d+)==t\?\()", body))
-    for at, found in enumerate(branches):
-        kind = found.group(1) or found.group(2)
-        # A branch runs to the next one's start.
-        branch = body[found.end(): branches[at + 1].start() if at + 1 < len(branches) else len(body)]
-        chosen = re.search(r"99==i\?(.+?):(?:a\.engine\.getGameAttribute\(\"DNSM\"\)\.h\.HoleozDNm)", branch)
-        types[kind] = None if chosen is None else _formula(chosen.group(1), log.group(1))
-    if len(types) < 2:
-        raise FactNotFound(f"measurement rules: {len(types)} quantity types found")
-    below, _, low, per, high = multi.groups()
-    return {"types": types, "below": float(below), "low": float(low), "high": float(high), "per": float(per)}
+def _record(parts: dict[str, Any]) -> Record:
+    """``{"types", "below", "low", "high", "per"}``."""
+    divisor = parts["log"]["divisor"]
+    multi = parts["multi"]
+    types = {key: None if x is None else x.replace("{log}", divisor) for key, x in parts["types"].items()}
+    return {"types": types, "below": multi["below"], "low": multi["low"], "high": multi["high"], "per": multi["per"]}
 
 
 class MeasurementRulesRecord(Model):
@@ -93,6 +91,15 @@ MEASUREMENT_RULES = Fact(
     name="measurement_rules",
     at=WHOLE_FILE,
     about="what each of Minau's measurement types multiplies by, from the quantity it counts",
-    read=read_measurement_rules,
+    read=Join(
+        {
+            "types": InBranch(
+                "Holes", "MeasurementQTYfound", PerBranch(arm=Counted(), record=lambda read: read.keys),
+            ),
+            "log": GET_LOG,
+            "multi": MULTI,
+        },
+        record=_record,
+    ),
     gives=MeasurementRulesRecord,
 )

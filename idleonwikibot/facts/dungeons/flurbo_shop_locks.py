@@ -17,7 +17,7 @@ line; a line with a level in it is read as the words before it, the level
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from tree_sitter import Node
 
@@ -28,6 +28,9 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import canonical_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int
+from idleonwikibot.facts.shapes.pattern import matches, pattern
 from idleonwikibot.models.base import Model
 
 #: A line of the chain: the chain is the one holding it.
@@ -37,7 +40,7 @@ PENDANT = "You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one."
 ROW, TEXT = "this._GenINFO[84]", "this._DT"
 
 #: A level that grows with the row: ``base + step * (row - from)``.
-LEVEL = re.compile(r"^\(?\s*(\d+)\s*\+\s*(\d+)\s*\*\s*\(\s*(?:c\.asNumber\()?\s*this\._GenINFO\[84\]\s*\)?\s*-\s*(\d+)\s*\)\s*\)?$")
+LEVEL = "$base + (this._GenINFO[84] - $from) * $step"
 
 
 def read_flurbo_shop_locks(root: Node, source: bytes) -> Record:
@@ -100,12 +103,21 @@ def _line(consequence: Node, source: bytes) -> dict[str, object]:
         return {"text": str(literal(texts[0], source)), "level": None, "after": None}
     if len(parts) == 3 and parts[0].type == "string" and parts[2].type == "string" and len(rounds) == 1:
         arguments = _field(rounds[0], "arguments").named_children
-        found = LEVEL.match(text_of(arguments[0], source)) if len(arguments) == 1 else None
-        if found:
-            base, step, start = (int(one) for one in found.groups())
+        found = matches(pattern(LEVEL), canonical_of(arguments[0])) if len(arguments) == 1 else []
+        holes = {"base": Int(0, 99999), "from": Int(0, 999), "step": Int(0, 99999)}
+        read = next((values for one in found if (values := _holes(one, holes)) is not None), None)
+        if read is not None:
+            base, step, start = read["base"], read["step"], read["from"]
             return {"text": str(literal(parts[0], source)), "level": {"base": base, "step": step, "from": start},
                     "after": str(literal(parts[2], source))}
     raise FactNotFound(f"a line is neither words nor words with a level: `{text_of(consequence, source)[:120]}`")
+
+
+def _holes(binding: dict[str, Any], holes: dict[str, Int]) -> dict[str, int] | None:
+    try:
+        return {name: holes[name].read(code) for name, code in binding.items()}
+    except HoleRefused:
+        return None
 
 
 def _joined(node: Node, source: bytes) -> list[Node]:

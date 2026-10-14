@@ -26,6 +26,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import reading
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.values import HaxeMap, MapReserved
 
@@ -171,7 +172,18 @@ class Evaluator:
             raise UnsupportedConstruct(
                 node.type, _snippet(node), node.start_byte, self.section
             )
-        return handler(node)
+        traced = reading.current()
+        if traced is None:
+            return handler(node)
+        # Traced: the outermost evaluation gives the value, so only it is logged.
+        traced.evaluating += 1
+        try:
+            value = handler(node)
+        finally:
+            traced.evaluating -= 1
+        if traced.evaluating == 0:
+            reading.log(node, value)
+        return value
 
     def _unsupported(self, node: Node) -> UnsupportedConstruct:
         return UnsupportedConstruct(

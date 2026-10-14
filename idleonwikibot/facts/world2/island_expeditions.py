@@ -21,7 +21,12 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import behaviour_prototype, matches, text_of
+from idleonwikibot.core.extract.code_literals import (
+    behaviour_prototype,
+    matches,
+    text_of,
+    written,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import pushed_at, read_by_the_behaviour
 from idleonwikibot.facts.rules import RuleBranch
@@ -55,15 +60,16 @@ def read_island_expeditions(root: Node, source: bytes) -> Record:
         text_of(one["then"], source)
         for one in matches(
             prototype,
-            "((binary_expression left: (_) @test right: (_) @then)"
-            ' (#match? @test "_TRIGGEREDtext[.]indexOf..r.") (#match? @then "_GenINFO.6.=this[.]_DL1"))',
+            "((binary_expression left: (_) @test right: (_) @then))",
         )
+        if written(one["test"], source, ("_TRIGGEREDtext", ".", "indexOf", "(", '"', "r", '"'))
+        and written(one["then"], source, ("_GenINFO", "[", "6", "]", "=", "this", ".", "_DL1"))
     ]
     if len(costs) != 1:
         raise FactNotFound(f"trigger r rebuilds _GenINFO[6] {len(costs)} times, not once")
     shimmers = sub_expression(
         prototype, source, "the Shimmers a challenge awards",
-        "^Math[.]ceil.*OptionsListAccount.{3}181.*_GenINFO.20",
+        ("Math", ".", "ceil"), ("OptionsListAccount", '"', ")", "[", "181"), ("_GenINFO", "[", "20"),
     )
     return {
         **found,

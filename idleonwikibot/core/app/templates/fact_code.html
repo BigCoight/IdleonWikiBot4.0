@@ -10,9 +10,12 @@
   #code span[data-label] { --mc: var(--accent); }
   #code span.m-piece { outline: 1px dashed var(--mc); outline-offset: 1px; }
   #code span.m-hole, #code span.m-step, #code span.m-key, #code span.m-arm { background: color-mix(in srgb, var(--mc) 30%, transparent); border-radius: 2px; }
-  #code span.m-chain { outline: 1px solid var(--mc); outline-offset: 1px; }
+  #code span.m-chain, #code span.m-rule { outline: 1px solid var(--mc); outline-offset: 1px; }
+  #code span.m-value, #code span.m-maybe { background: color-mix(in srgb, var(--mc) 30%, transparent); border-radius: 2px; }
+  #code span.m-maybe { outline: 1px dashed var(--mc); }
   #code span.m-near { background: color-mix(in srgb, orange 30%, transparent); outline: 1px solid orange; }
-  #code span.m-hole::after, #code span.m-step::after, #code span.m-key::after, #code span.m-arm::after {
+  #code span.m-hole::after, #code span.m-step::after, #code span.m-key::after, #code span.m-arm::after,
+  #code span.m-value::after, #code span.m-maybe::after {
     content: attr(data-label); font-size: 0.75em; font-weight: bold; margin-left: 0.3em; padding: 0 0.3em;
     border-radius: 2px; background: var(--mc); color: #fff; white-space: nowrap; }
   #marks li .swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.4em; vertical-align: middle; background: var(--mc); }
@@ -33,6 +36,14 @@
       {% endfor %}
     </select>
   </label>
+  {% if context.functions|length > 1 %}
+  <label>Function
+    <select name="fn" onchange="this.form.submit()">
+      {% for one in context.functions %}<option value="{{ one.start }}" {{ "selected" if one.start == context.picked }}>{{ one.name }} ({{ one.marks }} marked)</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endif %}
   <button type="submit">Show</button>
   <a href="/facts?fact={{ context.name|urlencode }}">History</a>
 </form>
@@ -40,10 +51,14 @@
 {% if context.refused %}
 <div class="note warn"><p><strong>{{ context.label }} gives no value:</strong> {{ context.refused }}</p></div>
 {% endif %}
-{% if context.how == "hand" %}
-<div class="note"><p>This fact is <strong>read by hand</strong>: its reader is written code, so no span is marked.
+{% if context.how == "rules" %}
+<div class="note"><p>Each outlined branch is <strong>a formula, run as code</strong>: the fact keeps its text, and a repository runs it.</p></div>
+{% elif context.how == "hand" %}
+<div class="note"><p>This fact is <strong>read by hand</strong>: each value is marked where a shared helper read it;
+a dashed mark is a value more than one span gave, each of them marked.
 {% if context.reader %}The reader is <span class="mono">{{ context.reader }}</span>.{% endif %}
-{% if not context.html %}It reads the whole bundle, so there is no one function to show.{% endif %}</p></div>
+{% if context.value_count %}{{ context.value_count - context.unplaced|length }} of its {{ context.value_count }} values are marked{% if context.functions|length > 1 %}, in {{ context.functions|length }} functions{% endif %}.{% endif %}
+{% if not context.html %}No value is marked, so there is no function to show.{% endif %}</p></div>
 {% endif %}
 
 {% if context.html %}
@@ -74,7 +89,7 @@ for (const m of MARKS) {
   span.classList.add("m-" + m.kind);
   span.dataset.label = m.label;
   span.title = m.label + " (" + m.kind + ")";
-  if (m.kind !== "piece" && m.kind !== "chain") {
+  if (m.kind !== "piece" && m.kind !== "chain" && m.kind !== "rule") {
     // Each captured value its own colour, matched by its entry in the list.
     span.style.setProperty("--mc", hue(m.n));
     const item = document.querySelector(`#marks a[data-n="${m.n}"]`);

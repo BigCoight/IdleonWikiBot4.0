@@ -28,12 +28,14 @@ guarding it (``core.extract.guards``) as **atoms**:
 - ``{"code": text}``: a test of no known kind, kept as written.
 
 The changes: every assignment to a currency or a mark under a case, speaker or verdict test.
+
+Every test is read on its syntax tree, and an expression is written from the tree with
+its slots, marks and verdict amounts named.
 """
 
 from __future__ import annotations
 
-import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from tree_sitter import Node
@@ -41,33 +43,31 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.guards import Guard, conjoined, disjoined, guards, valued
+from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.base import Model
 
-SLOT = r"(?:c\.asNumber\()?this\._GenINFO\[(\d+)\]\)?"
-MARKS = r"this\._GenINFO\[(\d+)\]\.h"
-#: A slot in an expression, with its ``c.asNumber`` or without.
-NAMED_SLOT = r"c\.asNumber\(this\._GenINFO\[(\d+)\]\)|this\._GenINFO\[(\d+)\]"
-#: A roll of one in a range: ``1 == randomInt(1, 3)``.
-ONE_IN = re.compile(r"^\d+\s*==\s*\w+\.randomInt\((\d+),\s*(\d+)\)$")
-#: The letters loop: the letters, and the slot formula's base and step.
-LETTERS = re.compile(r'this\._DT1\s*=\s*"([a-z](?:,[a-z])*)"')
-FORMULA = re.compile(r"this\._GenINFO\[Math\.round\((\d+)\s*\+\s*\w+\s*\+\s*(\d+)\s*\*\s*Math\.floor\(\w+\s*/\s*(\d+)\)\)\]")
-#: The split: every N-th case heard.
-EVERY = re.compile(rf"^(\d+)\s*==\s*\(\s*\(?{SLOT}\s*\+\s*1\s*\)\s*%\s*(\d+)$")
+#: The list of cases, which the picker and the monument's code read.
+CASES = Name("HolesInfo")
+CASES_AT = "62"
 #: Cases drawn from all of them.
-ANY = re.compile(r"^\w+\.randomInt\(0,\s*Math\.round\(a\.engine\.getGameAttribute\(\"CustomLists\"\)\.h\.HolesInfo\[62\]\.length\s*-\s*1\)\)$")
-RANGE = re.compile(r"^\w+\.randomInt\((\d+),\s*(\d+)\)$")
-LISTED = re.compile(r'^this\._DT2\.split\(","\)\[')
-LIST_SET = re.compile(r'this\._DT2\s*=\s*"([\d,]+)"')
-COMPARE = re.compile(r"^(.+?)\s*(===|!==|==|!=|<=|>=|<|>)\s*(.+)$")
-NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$|^-?\.\d+$")
-MARK = re.compile(rf"^(?:c\.asNumber\()?\(?{MARKS}\.(\w+)\)?\)?$")
-HELD = re.compile(rf'^(!)?Object\.prototype\.hasOwnProperty\.call\({MARKS},\s*"(\w+)"\)$')
-NPC = re.compile(r'^\(""\+h\.string\(a\.engine\.getGameAttribute\("CustomLists"\)\.h\.HolesInfo\[62\]'
-                 rf'\[0\|{SLOT}\]\)\)\.split\("\|"\)\[0\]$')
-VERDICT = re.compile(r"^this\._DN1$")
-RANDOM = re.compile(r"^\w+\.randomFloat\(\)$")
+ANY = "random.randomInt(0, round(CustomLists.h.HolesInfo[62].length - 1))"
+RANGE = ("random.randomInt($from, $to)", {"from": Int(0, 10**6), "to": Int(0, 10**6)})
+#: The letters loop's slot formula: its base, its step and the size of a step's group.
+FORMULA = ("round($base + $_ + $step * floor($_ / $size))", {"base": Int(0, 10**6), "step": Int(0, 10**6),
+                                                              "size": Int(1, 10**6)})
+#: How far after the letters the slot formula is written.
+FORMULA_WITHIN = 400
+COMPARISONS = ("===", "!==", "==", "!=", "<=", ">=", "<", ">")
 FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "==": "==", "!=": "!=", "===": "==", "!==": "!="}
+#: The case's speaker: the first field of its line.
+NPC = '("" + CustomLists.h.HolesInfo[62][$_]).split("|")[0]'
+VERDICT = "this._DN1"
+HELD = "Object.prototype.hasOwnProperty.call"
+#: A verdict's amount for a letter: ``RunCodeOfTypeXforThingY("JusticeAccept", letter)``.
+AMOUNT = "_customBlock_RunCodeOfTypeXforThingY"
+AMOUNTS = {"JusticeAccept": "approve", "JusticeReject": "reject"}
 
 
 def read_justice_rules(root: Node, source: bytes) -> Record:
@@ -76,22 +76,22 @@ def read_justice_rules(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If the letters loop or the picker is not found once.
     """
-    letters = _letters(source)
+    letters = _letters(root, source)
     picker, heard, every = _picker(root, source)
-    case = _case_slot(picker, source)
-    reader = _Atoms(letters, case, heard)
+    case = _case_slot(picker)
+    reader = _Atoms(letters, case, heard, source)
     picks: list[Record] = []
     redraws: list[Record] = []
     for node in _all(picker, "assignment_expression"):
         left = node.child_by_field_name("left")
         right = node.child_by_field_name("right")
-        if left is None or right is None or not re.fullmatch(rf"this\._GenINFO\[{case}\]", text_of(left, source)):
+        if left is None or right is None or _slot(left, source) != case:
             continue
         value = unwrapped(right)
-        said = text_of(value, source)
+        drawn_tree = canonical_of(value)
         loop = _loop(node)
         tests = [one for one in guards(node, source) if _inside(one, picker)]
-        if ANY.match(said) and loop is not None:
+        if read_on(ANY, drawn_tree, {}) is not None and loop is not None:
             condition = loop.child_by_field_name("condition")
             if condition is not None:
                 for part in disjoined(valued(condition), source):
@@ -99,14 +99,14 @@ def read_justice_rules(root: Node, source: bytes) -> Record:
                                              for one in conjoined(part, source)]})
             continue
         drawn: Record
-        if (found := RANGE.match(said)) is not None:
-            drawn = {"from": int(found.group(1)), "to": int(found.group(2))}
+        if (found := read_on(RANGE[0], drawn_tree, RANGE[1])) is not None:
+            drawn = {"from": found["from"], "to": found["to"]}
         elif value.type == "number":
             drawn = {"cases": [int(literal(value, source))]}
-        elif LISTED.match(said) and (listed := _listed(node, source)) is not None:
+        elif _from_list(value, source) and (listed := _listed(node, source)) is not None:
             drawn = {"cases": listed}
         else:
-            raise FactNotFound(f"a Justice pick is none of the known kinds: `{said[:80]}`")
+            raise FactNotFound(f"a Justice pick is none of the known kinds: `{reader.plain(value)[:80]}`")
         picks.append({**drawn, "when": [reader.atom(one) for one in reversed(tests)]})
     if not picks:
         raise FactNotFound("the Justice picker sets no case")
@@ -114,20 +114,113 @@ def read_justice_rules(root: Node, source: bytes) -> Record:
     return {"letters": letters, "every": every, "picks": picks, "redraws": redraws, "changes": changes}
 
 
+def _operator(node: Node) -> str:
+    found = node.child_by_field_name("operator")
+    return found.type if found is not None else ""
+
+
+def _said(node: Node | None, source: bytes) -> str:
+    return text_of(node, source) if node is not None else ""
+
+
+def _whole(node: Node, source: bytes) -> int | None:
+    """A whole number as the code writes it, digits only."""
+    said = _said(node, source)
+    return int(said) if node.type == "number" and said.isdigit() else None
+
+
+def _number(node: Node, source: bytes) -> float | None:
+    """A number as the code writes it, ``-`` allowed, no exponent."""
+    if node.type == "unary_expression" and _operator(node) == "-":
+        inner = node.child_by_field_name("argument")
+        found = _number(inner, source) if inner is not None and inner.type == "number" else None
+        return None if found is None else -found
+    if node.type != "number":
+        return None
+    said = _said(node, source)
+    whole, dot, part = said.partition(".")
+    plain = (whole.isdigit() and (not dot or part.isdigit())) or (whole == "" and bool(dot) and part.isdigit())
+    return float(said) if plain else None
+
+
+def _slot(node: Node | None, source: bytes) -> int | None:
+    """``N`` of ``this._GenINFO[N]``."""
+    if node is None or node.type != "subscript_expression":
+        return None
+    read, index = node.child_by_field_name("object"), node.child_by_field_name("index")
+    if read is None or index is None or _said(read, source) != "this._GenINFO":
+        return None
+    return _whole(index, source)
+
+
+def _mark(node: Node | None, source: bytes) -> str | None:
+    """``W`` of ``this._GenINFO[K].h.W``."""
+    if node is None or node.type != "member_expression":
+        return None
+    held, named = node.child_by_field_name("object"), node.child_by_field_name("property")
+    if held is None or named is None or held.type != "member_expression" or _said(
+            held.child_by_field_name("property"), source) != "h" or _slot(held.child_by_field_name("object"), source) is None:
+        return None
+    return _said(named, source)
+
+
+def _as_number(node: Node, source: bytes) -> Node | None:
+    """``x`` of ``c.asNumber(x)``, or None."""
+    if node.type != "call_expression" or _said(node.child_by_field_name("function"), source) != "c.asNumber":
+        return None
+    arguments = node.child_by_field_name("arguments")
+    given = arguments.named_children if arguments is not None else []
+    return given[0] if len(given) == 1 else None
+
+
+def _random(node: Node, source: bytes, method: str) -> bool:
+    """Whether ``node`` is ``x.method()`` with no arguments, ``x`` a name."""
+    if node.type != "call_expression":
+        return False
+    function, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+    if function is None or function.type != "member_expression" or arguments is None or arguments.named_children:
+        return False
+    receiver = function.child_by_field_name("object")
+    return receiver is not None and receiver.type == "identifier" and _said(
+        function.child_by_field_name("property"), source) == method
+
+
+def _number_text(value: float) -> str:
+    return f"{round(value, 6):g}"
+
+
+def _unparenthesised(said: str) -> str:
+    """Brackets around one name dropped, where they are not a call's: ``(h)`` is ``h``."""
+    out, at = [], 0
+    while at < len(said):
+        if said[at] == "(" and (at == 0 or not (said[at - 1].isalnum() or said[at - 1] in "_.")):
+            end = said.find(")", at + 1)
+            inner = said[at + 1 : end] if end > at + 1 else ""
+            if inner and all(one.isalnum() or one == "_" for one in inner):
+                out.append(inner)
+                at = end + 1
+                continue
+        out.append(said[at])
+        at += 1
+    return "".join(out)
+
+
 class _Atoms:
     """A test as an atom, its slots named by letter."""
 
-    def __init__(self, letters: dict[str, int], case: int, heard: int) -> None:
+    def __init__(self, letters: dict[str, int], case: int, heard: int, source: bytes) -> None:
         self.names = {slot: letter for letter, slot in letters.items()}
         self.case = case
         self.heard = heard
+        self.source = source
 
-    def slots(self) -> dict[str, int]:
-        return {letter: slot for slot, letter in self.names.items()}
+    def slots(self) -> dict[int, str]:
+        return dict(self.names)
 
     def atom(self, guard: Guard) -> Record:
-        said = _plain(guard.text)
-        found = self._one(said)
+        if guard.node is None:
+            return {"code": " ".join(guard.text.split())}
+        found = self._one(guard.node)
         if guard.negated:
             if "not" in found or "code" in found:
                 return {"not": [found]}
@@ -136,108 +229,289 @@ class _Atoms:
             return {"not": [found]}
         return found
 
-    def _one(self, said: str) -> Record:
-        parts = _split_and(said)
+    def _one(self, node: Node) -> Record:
+        source = self.source
+        parts = self._and(node)
         if len(parts) > 1:
             return {"all": [self._one(part) for part in parts]}
-        if (one_in := ONE_IN.match(said)) is not None:
-            return {"chance": f"1/{int(one_in.group(2)) - int(one_in.group(1)) + 1}"}
-        if (every := EVERY.match(said)) is not None and int(every.group(2)) == self.heard:
-            return {"every": int(every.group(3)), "at": int(every.group(1))}
-        if (held := HELD.match(said)) is not None:
-            return {"mark": held.group(3), "held": held.group(1) is None}
-        if (compared := COMPARE.match(said)) is not None:
-            left, op, right = compared.group(1).strip(), compared.group(2), compared.group(3).strip()
-            if RANDOM.match(left) and op == "<":
+        operator = _operator(node) if node.type == "binary_expression" else ""
+        left = node.child_by_field_name("left") if operator else None
+        right = node.child_by_field_name("right") if operator else None
+        if operator == "==" and left is not None and right is not None and _whole(left, source) is not None:
+            one_in = read_on(RANGE[0], canonical_of(right), RANGE[1]) if _random_int(right, source) else None
+            if one_in is not None:
+                return {"chance": f"1/{one_in['to'] - one_in['from'] + 1}"}
+            every = _every(node, source)
+            if every is not None and every[1] == self.heard:
+                return {"every": every[2], "at": every[0]}
+        held = self._held(node)
+        if held is not None:
+            return held
+        if operator in COMPARISONS and left is not None and right is not None:
+            if _random(left, source, "randomFloat") and operator == "<":
                 return {"chance": self.expression(right)}
-            if RANDOM.match(right) and op == ">":
+            if _random(right, source, "randomFloat") and operator == ">":
                 return {"chance": self.expression(left)}
-            if RANDOM.match(right) and op == "<=" and NUMBER.match(left):
-                return {"chance": _number_text(1 - float(left))}
-            if RANDOM.match(left) and op == ">=" and NUMBER.match(right):
-                return {"chance": _number_text(1 - float(right))}
-            offset = re.fullmatch(rf"Math\.round\((\d+)\s*\+\s*{MARKS}\.(\w+)\)", _unwrap(right))
-            if offset is not None and re.fullmatch(SLOT, _unwrap(left)):
-                return {"case": FLIP[FLIP[op]], "value": int(offset.group(1)), "plus": offset.group(3)}
-            if NUMBER.match(left) and not NUMBER.match(right):
-                left, right, op = right, left, FLIP[op]
-            if NUMBER.match(right):
-                return self._compared(_unwrap(left), FLIP[FLIP[op]], float(right))
-        return {"code": said}
+            if _random(right, source, "randomFloat") and operator == "<=" and (low := _number(left, source)) is not None:
+                return {"chance": _number_text(1 - low)}
+            if _random(left, source, "randomFloat") and operator == ">=" and (high := _number(right, source)) is not None:
+                return {"chance": _number_text(1 - high)}
+            offset = self._offset(unwrapped(right))
+            if offset is not None and self._slot_read(unwrapped(left)) is not None:
+                return {"case": FLIP[FLIP[operator]], "value": offset[0], "plus": offset[1]}
+            if _number(left, source) is not None and _number(right, source) is None:
+                left, right, operator = right, left, FLIP[operator]
+            value = _number(right, source)
+            if value is not None:
+                return self._compared(unwrapped(left), FLIP[FLIP[operator]], value)
+        return {"code": self.plain(node)}
 
-    def _compared(self, subject: str, op: str, value: float) -> Record:
+    def _and(self, node: Node) -> list[Node]:
+        """``a && b`` at the top, each part unwrapped; the node alone otherwise."""
+        if node.type != "binary_expression" or _operator(node) != "&&":
+            return [node]
+        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+        if left is None or right is None:
+            return [node]
+        return [*self._and(left), unwrapped(right)] if _operator(left) == "&&" and left.type == "binary_expression" \
+            else [unwrapped(left), unwrapped(right)]
+
+    def _held(self, node: Node) -> Record | None:
+        """``[!]hasOwnProperty.call(this._GenINFO[K].h, "W")``: the mark held, or not."""
+        negated = node.type == "unary_expression" and _operator(node) == "!"
+        call = node.child_by_field_name("argument") if negated else node
+        if call is None or call.type != "call_expression" or _said(call.child_by_field_name("function"), self.source) != HELD:
+            return None
+        arguments = call.child_by_field_name("arguments")
+        given = arguments.named_children if arguments is not None else []
+        if len(given) != 2 or given[1].type != "string" or given[0].type != "member_expression":
+            return None
+        holder = given[0]
+        if _said(holder.child_by_field_name("property"), self.source) != "h" \
+                or _slot(holder.child_by_field_name("object"), self.source) is None:
+            return None
+        return {"mark": str(literal(given[1], self.source)), "held": not negated}
+
+    def _offset(self, node: Node) -> tuple[int, str] | None:
+        """``N`` and ``W`` of ``Math.round(N + this._GenINFO[K].h.W)``."""
+        if node.type != "call_expression" or _said(node.child_by_field_name("function"), self.source) != "Math.round":
+            return None
+        arguments = node.child_by_field_name("arguments")
+        given = arguments.named_children if arguments is not None else []
+        summed = given[0] if len(given) == 1 else None
+        if summed is None or summed.type != "binary_expression" or _operator(summed) != "+":
+            return None
+        base, marked = summed.child_by_field_name("left"), summed.child_by_field_name("right")
+        number = _whole(base, self.source) if base is not None else None
+        inner = _as_number(marked, self.source) if marked is not None else None
+        name = _mark(inner if inner is not None else marked, self.source)
+        return (number, name) if number is not None and name is not None else None
+
+    def _slot_read(self, node: Node) -> int | None:
+        """The slot a read is, ``c.asNumber`` around it or not."""
+        inner = _as_number(node, self.source)
+        return _slot(inner if inner is not None else node, self.source)
+
+    def _compared(self, subject: Node, op: str, value: float) -> Record:
         number: float | int = int(value) if value == int(value) else value
-        wrapped = re.fullmatch(r"c\.asNumber\((.*)\)", subject)
-        if wrapped is not None and _balanced(wrapped.group(1)):
-            subject = _unwrap(wrapped.group(1))
+        inner = _as_number(subject, self.source)
+        if inner is not None:
+            subject = unwrapped(inner)
         op = {"===": "==", "!==": "!="}.get(op, op)
-        if (slot := re.fullmatch(SLOT, subject)) is not None:
-            index = int(slot.group(1))
+        index = _slot(subject, self.source)
+        if index is not None:
             if index == self.case:
                 return {"case": op, "value": number}
             if index in self.names:
                 return {"stat": self.names[index], "op": op, "value": number}
             if index == self.heard:
                 return {"heard": op, "value": number}
-        if (mark := MARK.match(subject)) is not None:
-            return {"mark": mark.group(2), "op": op, "value": number}
-        if NPC.match(subject) and op == "==":
+        mark = _mark(subject, self.source)
+        if mark is not None:
+            return {"mark": mark, "op": op, "value": number}
+        if op == "==" and read_on(NPC, canonical_of(subject), {}) is not None:
             return {"npc": number}
-        if VERDICT.match(subject) and op == "==":
+        if op == "==" and _said(subject, self.source) == VERDICT:
             return {"verdict": number}
-        return {"code": f"{subject} {op} {number}"}
+        return {"code": f"{self.plain(subject)} {op} {number}"}
 
-    def expression(self, said: str) -> str:
+    def plain(self, node: Node) -> str:
+        """The code as written, ``c.asNumber`` dropped around a slot or a mark."""
+        return _written(node, self.source, self._plain_swap)
+
+    def _plain_swap(self, node: Node) -> str | None:
+        inner = _as_number(node, self.source)
+        if inner is not None and (_slot(inner, self.source) is not None or _mark(inner, self.source) is not None):
+            return _said(inner, self.source)
+        return None
+
+    def expression(self, node: Node) -> str:
         """The expression with each slot named by its letter, each mark by its name, a verdict's amount
         as ``approve_<letter>`` or ``reject_<letter>``, and ``c.asNumber`` dropped."""
-        said = re.sub(rf"{MARKS}\.(\w+)", r"\2", _plain(said))
-        said = re.sub(r'\w+\._customBlock_RunCodeOfTypeXforThingY\("Justice(Accept|Reject)","(\w)"\)',
-                      lambda m: f"{m.group(1).lower().replace('accept', 'approve')}_{m.group(2)}", said)
+        return _unparenthesised(_written(node, self.source, self._named))
 
-        def name(match: re.Match[str]) -> str:
-            index = int(match.group(1) or match.group(2))
+    def _named(self, node: Node) -> str | None:
+        source = self.source
+        inner = _as_number(node, source)
+        if inner is not None and (_slot(inner, source) is not None or _mark(inner, source) is not None):
+            return self._named(inner)
+        mark = _mark(node, source)
+        if mark is not None:
+            return mark
+        amount = self._amount(node)
+        if amount is not None:
+            return amount
+        index = _slot(node, source)
+        if index is not None:
             return self.names.get(index, "case" if index == self.case else f"slot{index}")
+        return None
 
-        out = re.sub(NAMED_SLOT, name, _plain(said))
-        # Parentheses around one name are the minifier's, not a call's.
-        return re.sub(r"(?<![\w.])\((\w+)\)", r"\1", out)
+    def _amount(self, node: Node) -> str | None:
+        """``approve_m`` for ``x._customBlock_RunCodeOfTypeXforThingY("JusticeAccept","m")``."""
+        if node.type != "call_expression":
+            return None
+        function = node.child_by_field_name("function")
+        receiver = function.child_by_field_name("object") if function is not None and function.type == "member_expression" else None
+        if function is None or receiver is None or receiver.type != "identifier" or _said(function.child_by_field_name("property"), self.source) != AMOUNT:
+            return None
+        arguments = node.child_by_field_name("arguments")
+        given = arguments.named_children if arguments is not None else []
+        if len(given) != 2 or any(one.type != "string" for one in given):
+            return None
+        kind, letter = (str(literal(one, self.source)) for one in given)
+        if kind not in AMOUNTS or len(letter) != 1 or not (letter.isalnum() or letter == "_"):
+            return None
+        return f"{AMOUNTS[kind]}_{letter}"
 
 
-def _letters(source: bytes) -> dict[str, int]:
-    text = source.decode("utf-8", "replace")
-    for found in LETTERS.finditer(text):
-        formula = FORMULA.search(text, found.end(), found.end() + 400)
-        if formula is None:
+def _written(node: Node, source: bytes, swap: Callable[[Node], str | None]) -> str:
+    """The code as written, spacing collapsed, with each part ``swap`` names rewritten."""
+    out: list[str] = []
+
+    def emit(one: Node) -> None:
+        swapped = swap(one)
+        if swapped is not None:
+            out.append(swapped)
+            return
+        if not one.children:
+            out.append(_said(one, source))
+            return
+        at = one.start_byte
+        for child in one.children:
+            out.append(source[at : child.start_byte].decode("utf-8", "replace"))
+            emit(child)
+            at = child.end_byte
+        out.append(source[at : one.end_byte].decode("utf-8", "replace"))
+
+    emit(node)
+    return " ".join("".join(out).split())
+
+
+def _random_int(node: Node, source: bytes) -> bool:
+    """Whether ``node`` is ``x.randomInt(a, b)`` with two whole numbers."""
+    if node.type != "call_expression":
+        return False
+    function, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+    receiver = function.child_by_field_name("object") if function is not None and function.type == "member_expression" else None
+    given = arguments.named_children if arguments is not None else []
+    return (function is not None and receiver is not None and receiver.type == "identifier"
+            and _said(function.child_by_field_name("property"), source) == "randomInt"
+            and len(given) == 2 and all(_whole(one, source) is not None for one in given))
+
+
+def _every(node: Node, source: bytes) -> tuple[int, int, int] | None:
+    """``(r, slot, N)`` of ``r == (slot + 1) % N``, the slot read with ``c.asNumber`` or not."""
+    if node.type != "binary_expression" or _operator(node) != "==":
+        return None
+    left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+    at = _whole(left, source) if left is not None else None
+    if at is None or right is None:
+        return None
+    kept = unwrapped(right)
+    if kept.type != "binary_expression" or _operator(kept) != "%":
+        return None
+    counted, every = kept.child_by_field_name("left"), kept.child_by_field_name("right")
+    size = _whole(every, source) if every is not None else None
+    summed = unwrapped(counted) if counted is not None else None
+    if size is None or summed is None or summed.type != "binary_expression" or _operator(summed) != "+":
+        return None
+    read, one = summed.child_by_field_name("left"), summed.child_by_field_name("right")
+    if read is None or one is None or _whole(one, source) != 1:
+        return None
+    read = unwrapped(read)
+    inner = _as_number(read, source)
+    slot = _slot(inner if inner is not None else read, source)
+    return (at, slot, size) if slot is not None else None
+
+
+def _letters(root: Node, source: bytes) -> dict[str, int]:
+    """The letters loop: ``this._DT1 = "m,c,..."``, then the slot formula after it."""
+    for one in occurrences(root, source, Name("_DT1")):
+        member = one.parent
+        assigned = member.parent if member is not None else None
+        if assigned is None or assigned.type != "assignment_expression" or assigned.child_by_field_name("left") != member:
             continue
-        base, step, size = (int(one) for one in formula.groups())
-        return {letter: base + at + step * (at // size) for at, letter in enumerate(found.group(1).split(","))}
+        value = assigned.child_by_field_name("right")
+        said = str(literal(value, source)) if value is not None and value.type == "string" else ""
+        letters = said.split(",")
+        if not said or not all(len(letter) == 1 and "a" <= letter <= "z" for letter in letters):
+            continue
+        holder: Node = assigned
+        while holder.parent is not None and holder.end_byte < assigned.end_byte + FORMULA_WITHIN:
+            holder = holder.parent
+        for slot in occurrences(holder, source, Name("_GenINFO")):
+            subscript = slot.parent.parent if slot.parent is not None else None
+            if subscript is None or subscript.start_byte < assigned.end_byte:
+                continue
+            if subscript.end_byte > assigned.end_byte + FORMULA_WITHIN:
+                break
+            index = subscript.child_by_field_name("index") if subscript.type == "subscript_expression" else None
+            formula = read_on(FORMULA[0], canonical_of(index), FORMULA[1]) if index is not None else None
+            if formula is not None:
+                base, step, size = formula["base"], formula["step"], formula["size"]
+                return {letter: base + at + step * (at // size) for at, letter in enumerate(letters)}
     raise FactNotFound("the Justice letters loop is not found")
+
+
+def _reads_cases(one: Node, source: bytes) -> bool:
+    """Whether a ``HolesInfo`` name is read at the cases' index."""
+    read = one.parent
+    subscript = read.parent if read is not None else None
+    return subscript is not None and subscript.type == "subscript_expression" \
+        and subscript.child_by_field_name("object") == read \
+        and _said(subscript.child_by_field_name("index"), source) == CASES_AT
 
 
 def _picker(root: Node, source: bytes) -> tuple[Node, int, int]:
     """The ``if (0 == (heard + 1) % N)`` the picker splits on: the node, the heard slot, ``N``."""
-    found: list[tuple[Node, int, int]] = []
-    for node in _all(root, "if_statement"):
-        condition = node.child_by_field_name("condition")
-        said = _plain(text_of(valued(condition), source)) if condition is not None else ""
-        every = EVERY.match(said)
-        if every is None or int(every.group(1)) != 0:
+    found: dict[tuple[int, int], tuple[Node, int, int]] = {}
+    for one in occurrences(root, source, CASES):
+        subscript = one.parent.parent if one.parent is not None else None
+        counted = subscript.parent if subscript is not None else None
+        if not _reads_cases(one, source) or counted is None or counted.type != "member_expression" \
+                or _said(counted.child_by_field_name("property"), source) != "length":
             continue
-        if "HolesInfo[62].length" in text_of(node, source):
-            found.append((node, int(every.group(2)), int(every.group(3))))
+        node: Node | None = one
+        while node is not None:
+            if node.type == "if_statement":
+                condition = node.child_by_field_name("condition")
+                every = _every(valued(condition), source) if condition is not None else None
+                if every is not None and every[0] == 0:
+                    found[(node.start_byte, node.end_byte)] = (node, every[1], every[2])
+            node = node.parent
     if len(found) != 1:
         raise FactNotFound(f"the Justice picker is in {len(found)} places, not one")
-    return found[0]
+    return next(iter(found.values()))
 
 
-def _case_slot(picker: Node, source: bytes) -> int:
+def _case_slot(picker: Node) -> int:
     """The slot the redraw draws into: the case being heard."""
-    said = text_of(picker, source)
-    found = re.search(r"this\._GenINFO\[(\d+)\]\s*=\s*\w+\.randomInt\(0,\s*Math\.round\(a\.engine\.getGameAttribute"
-                      r"\(\"CustomLists\"\)\.h\.HolesInfo\[62\]\.length", said)
-    if found is None:
-        raise FactNotFound("the Justice picker draws no case from all of them")
-    return int(found.group(1))
+    tree = canonical_of(picker)
+    for one in sorted(tree.walk(), key=lambda node: node.start):
+        found = read_on(f"this._GenINFO[$slot] = {ANY}", one, {"slot": Int(0, 10**6)})
+        if found is not None:
+            return int(found["slot"])
+    raise FactNotFound("the Justice picker draws no case from all of them")
 
 
 def _loop(node: Node) -> Node | None:
@@ -248,6 +522,18 @@ def _loop(node: Node) -> Node | None:
     return parent if parent is not None and parent.type == "for_statement" else None
 
 
+def _from_list(node: Node, source: bytes) -> bool:
+    """Whether ``node`` is ``this._DT2.split(",")[...]``."""
+    if node.type != "subscript_expression":
+        return False
+    split = node.child_by_field_name("object")
+    if split is None or split.type != "call_expression" or _said(split.child_by_field_name("function"), source) != "this._DT2.split":
+        return False
+    arguments = split.child_by_field_name("arguments")
+    given = arguments.named_children if arguments is not None else []
+    return len(given) == 1 and given[0].type == "string" and literal(given[0], source) == ","
+
+
 def _listed(node: Node, source: bytes) -> list[int] | None:
     """The list ``this._DT2 = "21,22,..."`` set just before a pick from it."""
     sequence = node.parent
@@ -255,9 +541,17 @@ def _listed(node: Node, source: bytes) -> list[int] | None:
         sequence = sequence.parent
     if sequence is None:
         return None
-    before = text_of(sequence, source)[: node.start_byte - sequence.start_byte]
-    found = LIST_SET.findall(before)
-    return [int(one) for one in found[-1].split(",")] if found else None
+    found = None
+    for one in _all(sequence, "assignment_expression"):
+        if one.end_byte > node.start_byte:
+            continue
+        left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
+        if _said(left, source) != "this._DT2" or right is None or right.type != "string":
+            continue
+        said = str(literal(right, source))
+        if said and all(char.isdigit() or char == "," for char in said):
+            found = said
+    return [int(one) for one in found.split(",")] if found is not None else None
 
 
 def _inside(guard: Guard, outer: Node) -> bool:
@@ -275,35 +569,58 @@ def _changes(root: Node, source: bytes, reader: _Atoms) -> list[Record]:
     the value it holds.
     """
     out: list[Record] = []
-    slots = {f"this._GenINFO[{slot}]": letter for letter, slot in reader.slots().items()}
+    slots = reader.slots()
     for function in _functions(root, source):
         for node in _all(function, "assignment_expression"):
             left = node.child_by_field_name("left")
             right = node.child_by_field_name("right")
             if left is None or right is None:
                 continue
-            target = text_of(left, source)
-            mark = re.fullmatch(r"(?:this\._GenINFO\[\d+\]|\w+)\.h\.(\w+)", target)
-            if target not in slots and mark is None:
+            slot = _slot(left, source)
+            mark = _changed_mark(left, source)
+            if slot not in slots and mark is None:
                 continue
             tests = guards(node, source)
             atoms = [atom for atom in (reader.atom(one) for one in reversed(tests)) if _about_justice(atom)]
             if not atoms:
                 continue
-            value = _plain(text_of(unwrapped(right), source))
-            if unwrapped(right).type == "identifier":
-                value = _plain(_temporary(node, value, source) or value)
-            what = {"stat": slots[target]} if target in slots else {"mark": mark.group(1) if mark else ""}
+            value = unwrapped(right)
+            if value.type == "identifier":
+                value = _temporary(node, _said(value, source), source) or value
+            what = {"stat": slots[slot]} if slot in slots else {"mark": mark or ""}
             out.append({**what, "value": reader.expression(value), "when": atoms})
     return out
 
 
+def _changed_mark(node: Node, source: bytes) -> str | None:
+    """``W`` of ``this._GenINFO[K].h.W`` or ``name.h.W``."""
+    if node.type != "member_expression":
+        return None
+    held, named = node.child_by_field_name("object"), node.child_by_field_name("property")
+    if held is None or named is None or held.type != "member_expression" \
+            or _said(held.child_by_field_name("property"), source) != "h":
+        return None
+    holder = held.child_by_field_name("object")
+    if holder is None or not (holder.type == "identifier" or _slot(holder, source) is not None):
+        return None
+    return _said(named, source)
+
+
 def _functions(root: Node, source: bytes) -> list[Node]:
-    """The innermost functions whose text reads the cases."""
-    found = [one for one in _all(root, "function_expression") if "HolesInfo[62]" in text_of(one, source)]
-    return [one for one in found
+    """The innermost functions that read the cases."""
+    found: dict[tuple[int, int], Node] = {}
+    for one in occurrences(root, source, CASES):
+        if not _reads_cases(one, source):
+            continue
+        node: Node | None = one
+        while node is not None:
+            if node.type == "function_expression":
+                found[(node.start_byte, node.end_byte)] = node
+            node = node.parent
+    listed = sorted(found.values(), key=lambda one: one.start_byte)
+    return [one for one in listed
             if not any(other is not one and one.start_byte <= other.start_byte and other.end_byte <= one.end_byte
-                       for other in found)]
+                       for other in listed)]
 
 
 def _about_justice(atom: Record) -> bool:
@@ -315,60 +632,21 @@ def _about_justice(atom: Record) -> bool:
     return "code" not in atom
 
 
-def _temporary(node: Node, name: str, source: bytes) -> str | None:
+def _temporary(node: Node, name: str, source: bytes) -> Node | None:
     """The value a temporary was given just before it is stored: ``n = mark + 1, i.h.mark = n``."""
     sequence = node.parent
     while sequence is not None and sequence.type != "sequence_expression":
         sequence = sequence.parent
     if sequence is None:
         return None
-    found: str | None = None
+    found: Node | None = None
     for one in _all(sequence, "assignment_expression"):
         if one.start_byte >= node.start_byte:
             break
         left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
-        if left is not None and right is not None and text_of(left, source) == name:
-            found = text_of(right, source)
+        if left is not None and right is not None and _said(left, source) == name:
+            found = right
     return found
-
-
-def _number_text(value: float) -> str:
-    return f"{round(value, 6):g}"
-
-
-def _plain(said: str) -> str:
-    """Whitespace collapsed and ``c.asNumber(x)`` unwrapped where it wraps one slot or mark."""
-    said = re.sub(r"\s+", " ", said).strip()
-    return re.sub(r"c\.asNumber\(((?:this\._GenINFO\[\d+\])(?:\.h\.\w+)?)\)", r"\1", said)
-
-
-def _unwrap(said: str) -> str:
-    while said.startswith("(") and said.endswith(")") and _balanced(said[1:-1]):
-        said = said[1:-1].strip()
-    return said
-
-
-def _balanced(said: str) -> bool:
-    depth = 0
-    for char in said:
-        depth += char == "("
-        depth -= char == ")"
-        if depth < 0:
-            return False
-    return depth == 0
-
-
-def _split_and(said: str) -> list[str]:
-    """``a && b`` at the top level, each part unwrapped."""
-    parts, depth, start = [], 0, 0
-    for at, char in enumerate(said):
-        depth += char == "("
-        depth -= char == ")"
-        if depth == 0 and said.startswith("&&", at):
-            parts.append(said[start:at].strip())
-            start = at + 2
-    parts.append(said[start:].strip())
-    return [_unwrap(one) for one in parts] if len(parts) > 1 else [said]
 
 
 def _all(root: Node, kind: str) -> Iterator[Node]:

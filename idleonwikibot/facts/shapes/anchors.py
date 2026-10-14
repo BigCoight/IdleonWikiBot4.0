@@ -63,8 +63,26 @@ class Name:
         return node.type in {"identifier", "property_identifier"} and node.text == self.name.encode()
 
 
+@dataclass(frozen=True, slots=True)
+class Prefix:
+    """A string literal in the code that starts with ``value``: a text whose
+    end the game rewords from build to build."""
+
+    value: str
+
+    def needles(self) -> tuple[bytes, ...]:
+        return f'"{self.value}'.encode(), f"'{self.value}".encode()
+
+    def holds(self, node: Node) -> bool:
+        raw = node.text
+        return node.type == "string" and raw is not None and string_value(raw.decode()).startswith(self.value)
+
+    def holds_value(self, value: object) -> bool:
+        return isinstance(value, str) and value.startswith(self.value)
+
+
 #: What a shape is anchored on.
-type Anchor = Literal | Name
+type Anchor = Literal | Name | Prefix
 
 
 def occurrences(within: Node, source: bytes, anchor: Anchor) -> list[Node]:

@@ -15,84 +15,61 @@ places is read once.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import Int, Terms
 from idleonwikibot.models.base import Model
 
-#: An assignment to a talent's highest level.
-PATTERN = """(assignment_expression
-  left: (subscript_expression object: (call_expression) @list index: (number) @talent)
-  right: (_) @value) @set"""
+TALENT = {"bonus": Int(0, 9), "talent": Int(0, 9999)}
+BUBBLE = {**TALENT, "cauldron": Int(0, 99), "bubble": Int(0, 999)}
 
-TALENT = re.compile(r"^\w+\._customBlock_GetTalentNumber\((\d+),\s*(\d+)\)$")
-ACCOUNT = re.compile(r"^\w+\._customBlock_getbonus2\((\d+),\s*(\d+),\s*-1\)$")
-BUBBLE = re.compile(r"^Math\.min\(\w+\._customBlock_GetTalentNumber\((\d+),\s*(\d+)\),\s*"
-                    r'\w+\.asNumber\(a\.engine\.getGameAttribute\("CauldronInfo"\)\[(\d+)\]\[(\d+)\]\)\)$')
+#: A raised cap: a base and the talents adding to it, each one of three kinds.
+CAP = Terms(kinds=(
+    ("GetTalentNumber($bonus, $talent)", TALENT),
+    ("getbonus2($bonus, $talent, -1)", TALENT),
+    ("min(GetTalentNumber($bonus, $talent), CauldronInfo[$cauldron][$bubble])", BUBBLE),
+    ("min(CauldronInfo[$cauldron][$bubble], GetTalentNumber($bonus, $talent))", BUBBLE),
+))
+
+#: An assignment to a talent's highest level; where the code keeps the higher,
+#: inside ``Math.max(..., <a floor>)``.
+RAISED = (
+    "SkillLevelsMAX[$raised] = $cap",
+    "SkillLevelsMAX[$raised] = max($cap, $_)",
+)
 
 
-def read_talent_cap_boosters(root: Node, source: bytes) -> Record:
+def _booster(term: dict[str, Any]) -> dict[str, Any]:
+    found: dict[str, Any] = {"talent": term["talent"], "bonus": term["bonus"]}
+    if term["kind"] == 1:
+        found["account"] = True
+    if term["kind"] >= 2:
+        found.update(cauldron=term["cauldron"], bubble=term["bubble"])
+    return found
+
+
+def _record(found: list[dict[str, Any]]) -> Record:
     """Each raised talent: its base and each talent adding to it.
 
     Raises:
-        FactNotFound: If no cap is raised, or a raised cap has a term of no known kind.
+        FactNotFound: If no cap is raised, or one is raised two ways.
     """
-    found: dict[str, Record] = {}
-    for one in matches(root, PATTERN):
-        if text_of(one["list"], source) != 'a.engine.getGameAttribute("SkillLevelsMAX")':
+    talents: dict[str, Record] = {}
+    for one in found:
+        cap = one["cap"]
+        if cap["base"] is None or not cap["terms"]:
             continue
-        value = unwrapped(one["value"])
-        if "GetTalentNumber" not in text_of(value, source):
-            continue
-        talent = text_of(one["talent"], source)
-        read = _cap(value, source)
-        if talent in found and found[talent] != read:
-            raise FactNotFound(f"talent {talent}'s cap is raised two different ways")
-        found[talent] = read
-    if not found:
+        read = {"base": int(cap["base"]), "boosters": [_booster(term) for term in cap["terms"]]}
+        raised = str(one["raised"])
+        if raised in talents and talents[raised] != read:
+            raise FactNotFound(f"talent {raised}'s cap is raised two different ways")
+        talents[raised] = read
+    if not talents:
         raise FactNotFound("no talent's cap is raised by another talent")
-    return {"talents": found}
-
-
-def _cap(value: Node, source: bytes) -> Record:
-    """``100 + terms``, inside ``Math.max(..., <the cap as it was>)`` where the code keeps the higher."""
-    if value.type == "call_expression" and text_of(_field(value, "function"), source) == "Math.max":
-        value = unwrapped(_field(value, "arguments").named_children[0])
-    if value.type != "binary_expression" or text_of(_field(value, "operator"), source) != "+":
-        raise FactNotFound(f"a raised cap is not `base + terms`: `{text_of(value, source)[:80]}`")
-    base = unwrapped(_field(value, "left"))
-    if base.type != "number":
-        raise FactNotFound(f"a raised cap's base is not a number: `{text_of(base, source)[:40]}`")
-    boosters: list[dict[str, int | bool]] = []
-    for term in _summed(_field(value, "right"), source):
-        said = text_of(term, source)
-        if (m := TALENT.match(said)) is not None:
-            boosters.append({"talent": int(m.group(2)), "bonus": int(m.group(1))})
-        elif (m := ACCOUNT.match(said)) is not None:
-            boosters.append({"talent": int(m.group(2)), "bonus": int(m.group(1)), "account": True})
-        elif (m := BUBBLE.match(said)) is not None:
-            boosters.append({"talent": int(m.group(2)), "bonus": int(m.group(1)),
-                             "cauldron": int(m.group(3)), "bubble": int(m.group(4))})
-        else:
-            raise FactNotFound(f"a raised cap's term is none of the known kinds: `{said[:80]}`")
-    return {"base": int(text_of(base, source)), "boosters": boosters}
-
-
-def _summed(node: Node, source: bytes) -> list[Node]:
-    node = unwrapped(node)
-    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "+":
-        return _summed(_field(node, "left"), source) + _summed(_field(node, "right"), source)
-    return [node]
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
+    return {"talents": talents}
 
 
 class TalentCapBoostersRecord(Model):
@@ -106,6 +83,8 @@ TALENT_CAP_BOOSTERS = Fact(
     name="talent_cap_boosters",
     at=WHOLE_FILE,
     about="the talents that raise another talent's highest level",
-    read=read_talent_cap_boosters,
+    read=Collect(
+        RAISED, holes={"raised": Int(0, 9999), "cap": CAP}, anchor=Literal("SkillLevelsMAX"), record=_record,
+    ),
     gives=TalentCapBoostersRecord,
 )

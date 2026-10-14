@@ -1,0 +1,230 @@
+"""The collect shape: one pattern matched any number of times, its matches grouped.
+
+``Collect`` reads a list the game writes as repeated code rather than as data:
+each scene's spawns (``dummyMonsterTYPE = "fm_rat"`` in the scene's own
+class), every talent cap a handler raises, every recipe a drop unlocks. Where
+:class:`~facts.shapes.pieces.Pieces` refuses a piece that matches twice,
+**any number of matches is the normal case here**, and a match is one entry.
+
+A match whose holes do not read -- a string hole on computed code -- is not an
+entry: ``dummyMonsterTYPE = e`` is the spawn helper's parameter, not a spawn.
+
+**The matches are grouped by** ``by``: a hole's name groups by what that hole
+read; :class:`Behaviour` by the behaviour class the match sits in;
+:class:`Method` by the ``<behaviour>.<method>`` or block holding it. The groups
+are in the order of their first match, and each group's entries in the code's
+order.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import (
+    behaviour_prototypes,
+    enclosing_behaviour,
+    place_of,
+)
+from idleonwikibot.core.extract.facts import FactNotFound, Record, remembered
+from idleonwikibot.core.extract.guards import BOUNDARIES, guards
+from idleonwikibot.facts.shapes.anchors import Anchor, canonical_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
+from idleonwikibot.facts.shapes.pattern import holes_in, matches, pattern
+from idleonwikibot.facts.shapes.pieces import Found, candidates, read_holes, scopes_of
+
+
+@dataclass(frozen=True, slots=True)
+class Behaviour:
+    """Group by the behaviour class a match sits in, named without ``prefix``;
+    a match in no class of that prefix is no entry."""
+
+    prefix: str = "scripts."
+
+
+@dataclass(frozen=True, slots=True)
+class Method:
+    """Group by the ``<behaviour>.<method>`` holding a match, or the block's
+    name where no behaviour does (:func:`core.extract.code_literals.place_of`)."""
+
+
+#: What a collection is grouped by: a hole's name, or where a match sits.
+type By = str | Behaviour | Method | None
+
+
+@dataclass(frozen=True, slots=True)
+class Entry:
+    """One match: where it is, what its holes read, and the group it is in."""
+
+    found: Found
+    group: str | None
+
+
+@dataclass(frozen=True, eq=False)
+class Collect:
+    """A pattern read everywhere the anchor's scopes reach, as one record.
+
+    Compared and hashed as itself, as a reader function is.
+
+    Raises:
+        ValueError: At declaration, if a hole has no type or a type no hole, or
+            ``by`` names no hole.
+    """
+
+    #: The pattern, or alternatives each read as the same entry.
+    patterns: str | tuple[str, ...]
+    holes: Mapping[str, HoleType]
+    #: Where to look; several anchors' scopes are searched together. None
+    #: looks in the node the fact is pointed at.
+    anchor: Anchor | tuple[Anchor, ...] | None = None
+    by: By = None
+    #: The fewest entries a build may have before the fact refuses.
+    least: int = 1
+    #: The whole match read as one more hole, by its name and type: what a
+    #: pattern cannot name part by part (an ``&&`` run of any length). A match
+    #: it refuses is no entry.
+    whole: tuple[str, HoleType] | None = None
+    #: Tests a match must be guarded by, each a pattern with its holes: an
+    #: ``if``, ``&&`` or conditional on the way to it, or the condition of a loop
+    #: holding it (:func:`guarded_by`). A match one test finds no guard for is
+    #: no entry; each test's holes join the entry's.
+    tests: tuple[tuple[str, Mapping[str, HoleType]], ...] = ()
+    #: The record from the entries: ``{group: [values, ...]}`` where ``by`` is
+    #: set, else ``[values, ...]``; None is that itself.
+    record: Callable[[Any], Record] | None = field(default=None)
+
+    def __post_init__(self) -> None:
+        named = {name for one in self.alternatives() for name in holes_in(pattern(one))}
+        named |= {name for test, _holes in self.tests for name in holes_in(pattern(test))}
+        typed = set(self.holes) | {name for _test, holes in self.tests for name in holes}
+        untyped = sorted(named - typed)
+        unused = sorted(set(self.holes) - named)
+        if untyped or unused:
+            raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
+        if isinstance(self.by, str) and self.by not in named:
+            raise ValueError(f"by={self.by!r} is no hole")
+
+    def alternatives(self) -> tuple[str, ...]:
+        return (self.patterns,) if isinstance(self.patterns, str) else self.patterns
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        grouped = self.grouped(self.entries(node, source))
+        return self.record(grouped) if self.record is not None else grouped
+
+    def entries(self, node: Node, source: bytes) -> list[Entry]:
+        """Every match, in the code's order, with its group.
+
+        Raises:
+            FactNotFound: If the anchor is in no function, or fewer than
+                ``least`` matches read.
+        """
+        trees = scopes_of(node, source, self.anchor)
+        if not trees and self.least == 0:
+            return []
+        if not trees:
+            raise FactNotFound(f"{self.anchor} is in no function of this build")
+        found: dict[tuple[int, int], Found] = {}
+        refused: list[str] = []
+        for one in self.alternatives():
+            matched, why = candidates(pattern(one), self.holes, trees, source)
+            refused.extend(why)
+            for match in matched:
+                if self.whole is not None:
+                    name, hole = self.whole
+                    try:
+                        value = read_holes({name: match.node}, {name: hole}, source)[name]
+                    except HoleRefused as error:
+                        refused.append(str(error))
+                        continue
+                    match = Found(match.node, {**match.values, name: value}, {**match.spans, name: ((match.node.start, match.node.end),)})
+                found.setdefault((match.node.start, match.node.end), match)
+        root = _root(node)
+        if self.tests:
+            found = {span: one for span, one in ((span, self._tested(match, root, source)) for span, match in found.items()) if one}
+        listed = [found[span] for span in sorted(found)]
+        prototypes = (
+            remembered(("prototypes", root.start_byte, root.end_byte), lambda: behaviour_prototypes(root, source))
+            if isinstance(self.by, Behaviour | Method) else {}
+        )
+        entries = [Entry(one, self._group(one, root, prototypes, source)) for one in listed]
+        entries = [one for one in entries if one.group is not None or self.by is None]
+        if len(entries) < self.least:
+            reason = f"; a match refused: {refused[0]}" if refused else ""
+            raise FactNotFound(f"{len(entries)} matches, fewer than {self.least}{reason}")
+        return entries
+
+    def _tested(self, match: Found, root: Node, source: bytes) -> Found | None:
+        """``match`` with each test's holes added, or None where a test guards it nowhere."""
+        at = root.descendant_for_byte_range(match.node.start, match.node.end)
+        if at is None:
+            return None
+        held = [canonical_of(one) for one in guarded_by(at, source)]
+        values, spans = dict(match.values), dict(match.spans)
+        for test, holes in self.tests:
+            wanted = pattern(test)
+            read = None
+            for guard in held:
+                for binding in matches(wanted, guard):
+                    try:
+                        read = (read_holes(binding, holes, source), binding)
+                    except HoleRefused:
+                        continue
+                    break
+                if read is not None:
+                    break
+            if read is None:
+                return None
+            values.update(read[0])
+            spans.update({name: ((code.start, code.end),) for name, code in read[1].items()})
+        return Found(match.node, values, spans)
+
+    def grouped(self, entries: list[Entry]) -> Any:
+        """The entries' values, grouped where ``by`` is set."""
+        if self.by is None:
+            return [one.found.values for one in entries]
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for one in entries:
+            groups.setdefault(str(one.group), []).append(one.found.values)
+        return groups
+
+    def _group(self, found: Found, root: Node, prototypes: dict[str, Node], source: bytes) -> str | None:
+        if self.by is None:
+            return None
+        if isinstance(self.by, str):
+            return str(found.values[self.by])
+        at = root.descendant_for_byte_range(found.node.start, found.node.end)
+        if at is None:
+            return None
+        if isinstance(self.by, Method):
+            return place_of(prototypes, at, source)
+        try:
+            name = enclosing_behaviour(prototypes, at)
+        except FactNotFound:
+            return None
+        return name.removeprefix(self.by.prefix) if name.startswith(self.by.prefix) else None
+
+
+def guarded_by(node: Node, source: bytes) -> list[Node]:
+    """Every test the code passes to reach ``node`` (:func:`core.extract.guards.guards`,
+    those it passes as written, not negated), and the condition of each loop
+    holding it, innermost first."""
+    found = [one.node for one in guards(node, source) if not one.negated and one.node is not None]
+    current = node.parent
+    while current is not None and current.type not in BOUNDARIES:
+        if current.type in {"for_statement", "while_statement"}:
+            condition = current.child_by_field_name("condition")
+            if condition is not None and condition.type == "expression_statement" and condition.named_children:
+                condition = condition.named_children[0]
+            if condition is not None:
+                found.append(condition)
+        current = current.parent
+    return found
+
+
+def _root(node: Node) -> Node:
+    while node.parent is not None:
+        node = node.parent
+    return node

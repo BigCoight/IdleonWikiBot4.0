@@ -24,16 +24,18 @@ player's own bonuses; a medallion's is ``1 / (medallion_base * (1 + ⌊map /
 medallion_per⌋) ** medallion_power)``. The accuracy a fighting monster needs
 is its defence over ``accuracy_low_divide`` to hit 5% of the time, times
 ``accuracy_high_times`` to hit always.
+
+The chains are read link by link on the canonical tree; a chance is the number
+its rule's product starts with, as the bundle writes it.
 """
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.code_literals import function_body, literal
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -41,71 +43,93 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.core.extract.rule_expressions import find_branch
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Literal, canonical_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Within
+from idleonwikibot.facts.shapes.links import keyed_links, kind_rule, merged, read_on
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.misc.tempest_drops import TempestDrops
 
-NUMBER = r"(-?\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
-#: A number inside a larger capture: not captured on its own.
-NUM = NUMBER.replace("(", "(?:", 1)
-FLOOR = r"Math\.floor\(t\)"
+#: The dispatch function every rule here is a branch of.
+BLOCK = "Windwalker"
+NUMBER = Number(-1e12, 1e12)
+COUNT = Int(0, 9999)
 
 
-def _branch(text: str, key: str) -> str:
-    found = re.findall(r'"' + key + r'"==e\)return ?([^;]*);', text)
-    if len(set(found)) != 1:
-        raise FactNotFound(f"{key}: {len(set(found))} different matches of its rule")
-    return str(found[0])
+def _branch(root: Node, source: bytes, key: str) -> Node:
+    """The expression the branch ``key`` returns, on the syntax tree.
+
+    Raises:
+        FactNotFound: If the branch is missing or returns nothing.
+    """
+    node = find_branch(function_body(root, source, BLOCK), source, key).body
+    while node.type == "statement_block" and len(node.named_children) == 1:
+        node = node.named_children[0]
+    if node.type == "return_statement" and node.named_children:
+        node = node.named_children[0]
+    return node
 
 
-def _number(text: str) -> float:
-    return float(text)
+def _dust_types(chain: Canon) -> dict[str, Any]:
+    rule = kind_rule(chain)
+    if rule is None or not rule["listed"] or not rule["ranges"]:
+        raise FactNotFound(f"CompassDustType: another shape: {text(chain)[:120]}")
+    return rule
 
 
-def _dust_types(chain: str) -> dict[str, Any]:
-    listed: dict[int, list[float]] = {}
-    for group, kind in re.findall(r"((?:" + NUM + "==" + FLOOR + r"\|\|)*" + NUM + "==" + FLOOR + r")\?(\d+):",
-                                  chain):
-        listed[int(kind)] = sorted({_number(one) for one in re.findall(NUMBER + "==" + FLOOR, group)})
-    ranges = [
-        {"start": _number(low), "per": _number(per), "modulo": int(modulo), "most": int(most)}
-        for low, per, modulo, most in re.findall(
-            NUMBER + r"<=t\?Math\.min\(Math\.floor\(t/" + NUMBER + r"\)%(\d+),(\d+)\):", chain)
-    ]
-    last = re.search(r":(\d+)$", chain)
-    if not listed or not ranges or last is None:
-        raise FactNotFound(f"CompassDustType: another shape: {chain[:120]}")
-    return {"listed": {str(kind): values for kind, values in sorted(listed.items())}, "ranges": ranges,
-            "otherwise": int(last.group(1))}
-
-
-def _dust_quantities(chain: str) -> list[dict[str, float]]:
-    steps = [
-        {"type_from": _number(kind), "after": _number(after), "divide": _number(divide), "power": _number(power)}
-        for kind, after, divide, power in re.findall(
-            r"(\d+)<=m\._customBlock_Windwalker\(\"CompassDustType\",t,0\)\?Math\.pow\(Math\.max\(1,t-" + NUMBER
-            + r"\)/" + NUMBER + "," + NUMBER + r"\):", chain)
-    ]
-    last = re.search(r":Math\.pow\(Math\.max\(1,t\)/" + NUMBER + "," + NUMBER + r"\)$", chain)
+def _dust_quantities(chain: Canon) -> list[dict[str, float]]:
+    steps = []
+    node = chain
+    holes = {"type": NUMBER, "after": NUMBER, "divide": NUMBER, "power": NUMBER}
+    while node.kind == "ternary" and len(node.children) == 3:
+        test, arm, rest = node.children
+        kind = read_on('Windwalker("CompassDustType", $_, 0) >= $type', test, holes)
+        step = read_on("pow(max(1, $_ - $after) / $divide, $power)", arm, holes)
+        if kind is None or step is None:
+            break
+        steps.append({"type_from": kind["type"], "after": step["after"], "divide": step["divide"], "power": step["power"]})
+        node = rest
+    last = read_on("pow(max(1, $_) / $divide, $power)", node, holes)
     if not steps or last is None:
-        raise FactNotFound(f"CompassDustQTYbase: another shape: {chain[:120]}")
-    steps.append({"type_from": 0.0, "after": 0.0, "divide": _number(last.group(1)), "power": _number(last.group(2))})
+        raise FactNotFound(f"CompassDustQTYbase: another shape: {text(chain)[:120]}")
+    steps.append({"type_from": 0.0, "after": 0.0, "divide": last["divide"], "power": last["power"]})
     return steps
 
 
-def _gear(chain: str, key: str) -> dict[str, Any]:
-    head = re.match(r"(\d+)>Math\.floor\(t/(\d+)\)%(\d+)\?", chain)
-    if head is None:
-        raise FactNotFound(f"{key}: another shape: {chain[:120]}")
-    listed = {}
-    for group, kind in re.findall(r"((?:" + NUM + r"==t\|\|)*" + NUM + r"==t)\?(\d+):", chain):
-        listed[kind] = sorted({_number(one) for one in re.findall(NUMBER + "==t", group)})
-    return {"below": int(head.group(1)), "per": int(head.group(2)), "modulo": int(head.group(3)), "listed": listed}
+def _gear(chain: Canon, key: str) -> dict[str, Any]:
+    head = read_on("$below > floor($_ / $per) % $modulo ? $_ : $_", chain, {"below": COUNT, "per": COUNT, "modulo": COUNT})
+    if head is None or chain.kind != "ternary":
+        raise FactNotFound(f"{key}: another shape: {text(chain)[:120]}")
+    links, _rest = keyed_links(chain.children[2])
+    return {"below": head["below"], "per": head["per"], "modulo": head["modulo"],
+            "listed": merged(links, by_kind=False)}
 
 
-def _chance(chain: str, key: str) -> float:
-    found = re.match(NUMBER + r"\*", chain)
-    if found is None:
-        raise FactNotFound(f"{key}: another shape: {chain[:120]}")
-    return _number(found.group(1))
+def _chance(node: Node, source: bytes, key: str) -> float:
+    """The number a rule's product starts with, as the bundle writes it."""
+    while node.type == "binary_expression":
+        operator, left = node.child_by_field_name("operator"), node.child_by_field_name("left")
+        if operator is None or operator.type != "*" or left is None:
+            break
+        node = left
+    if node.type != "number":
+        raise FactNotFound(f"{key}: another shape")
+    return float(literal(node, source))
+
+
+#: The AFK info's accuracy: a fighting monster's defence over ``low``, times ``high``.
+ACCURACY = Pieces(
+    (Same("$_.push($_.h.Defence / $low), $_.push($_.h.Defence * $high)"),),
+    holes={"low": NUMBER, "high": NUMBER}, anchor=Literal("FIGHTING"),
+)
+#: A medallion's chance's divisor.
+MEDALLION = Within("1 / (pow(floor(CurrentMap / $per) + 1, $power) * $base)", {"per": COUNT, "power": NUMBER, "base": NUMBER})
+#: Each chance, by its field and its branch.
+CHANCES = (
+    ("weapon_chance", "TempestWepDropChance"), ("ring_chance", "TempestRingDropChance"),
+    ("stone_chance", "TempestStoneDropChance"), ("novadust_chance", "TempestNovadustChance"),
+)
 
 
 def read_tempest_drops(root: Node, source: bytes) -> Record:
@@ -114,34 +138,28 @@ def read_tempest_drops(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If a rule is missing or not the shape above.
     """
-    text = text_of(root, source)
-    weakness = re.fullmatch(r"Math\.round\(t/(\d+)\)%(\d+)", _branch(text, "MobWeakness"))
-    medallion = re.search(r"\(1/\(" + NUMBER + r"\*Math\.pow\(1\+Math\.floor\(a\.engine\.getGameAttribute\(\"CurrentMap\"\)/"
-                          + r"(\d+)\)," + NUMBER + r"\)\)\)", _branch(text, "TempestMedallionDropChance"))
+    weakness = read_on("round($_ / $per) % $modulo", canonical_of(_branch(root, source, "MobWeakness")),
+                     {"per": COUNT, "modulo": COUNT})
+    try:
+        medallion = MEDALLION.read(canonical_of(_branch(root, source, "TempestMedallionDropChance")))
+    except HoleRefused:
+        medallion = None
     if weakness is None or medallion is None:
         raise FactNotFound("MobWeakness or TempestMedallionDropChance: another shape")
-    defence = r'c\.asNumber\(_\.h\[o\]\.h\.Defence\)'
-    accuracy = set(re.findall(r"r\.push\(" + defence + r"/" + NUMBER + r"\),[^;]{0,200}?r\.push\(" + NUMBER + r"\*"
-                              + defence + r"\)\)", text))
-    if len(accuracy) != 1:
-        raise FactNotFound(f"the AFK info's accuracy: {len(accuracy)} different matches")
-    low, high = accuracy.pop()
+    accuracy = ACCURACY(root, source)
     return {
-        "dust_types": _dust_types(_branch(text, "CompassDustType")),
-        "dust_quantities": _dust_quantities(_branch(text, "CompassDustQTYbase")),
-        "weapons": _gear(_branch(text, "TempestWepDrop"), "TempestWepDrop"),
-        "rings": _gear(_branch(text, "TempestRingDrop"), "TempestRingDrop"),
-        "weakness_per": int(weakness.group(1)),
-        "weakness_modulo": int(weakness.group(2)),
-        "weapon_chance": _chance(_branch(text, "TempestWepDropChance"), "TempestWepDropChance"),
-        "ring_chance": _chance(_branch(text, "TempestRingDropChance"), "TempestRingDropChance"),
-        "stone_chance": _chance(_branch(text, "TempestStoneDropChance"), "TempestStoneDropChance"),
-        "novadust_chance": _chance(_branch(text, "TempestNovadustChance"), "TempestNovadustChance"),
-        "medallion_base": _number(medallion.group(1)),
-        "medallion_per": int(medallion.group(2)),
-        "medallion_power": _number(medallion.group(3)),
-        "accuracy_low_divide": _number(low),
-        "accuracy_high_times": _number(high),
+        "dust_types": _dust_types(canonical_of(_branch(root, source, "CompassDustType"))),
+        "dust_quantities": _dust_quantities(canonical_of(_branch(root, source, "CompassDustQTYbase"))),
+        "weapons": _gear(canonical_of(_branch(root, source, "TempestWepDrop")), "TempestWepDrop"),
+        "rings": _gear(canonical_of(_branch(root, source, "TempestRingDrop")), "TempestRingDrop"),
+        "weakness_per": weakness["per"],
+        "weakness_modulo": weakness["modulo"],
+        **{name: _chance(_branch(root, source, key), source, key) for name, key in CHANCES},
+        "medallion_base": medallion["base"],
+        "medallion_per": medallion["per"],
+        "medallion_power": medallion["power"],
+        "accuracy_low_divide": accuracy["low"],
+        "accuracy_high_times": accuracy["high"],
     }
 
 

@@ -22,9 +22,9 @@ NAMES = '"{%_Total_Damage,{%_Class_EXP_gain,{%_filler"'
 def code(offered: str = 'u.getServerVarLoadString("A_friendBons")', second: str = "30") -> bytes:
     arms = ARM.format(n=0, base=100) + ":" + ARM.format(n=1, base=second) + ":0"
     return (
-        f'function f(e,t,i){{if("FriendBonusQTY"==e)return {arms};'
+        f'q._customBlock_Thingies=function(e,t,i){{if("FriendBonusQTY"==e)return {arms};'
         'if("FriendBonusXtraMulti"==e)return 1+(100*m._customBlock_Companions(30)+25*m._customBlock_CompLV2(44))/100;'
-        f"if(x)return 0;this._GeneralINFO.push({NAMES}),this._GeneralINFO.push({offered})}}"
+        f"return 0}};function screen(){{this._GeneralINFO.push({NAMES}),this._GeneralINFO.push({offered})}}"
     ).encode()
 
 

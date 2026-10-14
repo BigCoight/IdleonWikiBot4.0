@@ -423,12 +423,26 @@ anchor the view offers.
 
 ### When a shape does not fit
 
-Shapes cover most facts: 106 of 184. Write a reader by hand when:
+**A shape first, a hand reader last.** On 1.22, 139 of 232 facts are shapes or
+rules: `Pieces`, `Chain`, `Fills`, `Collect` (a pattern matched many times,
+grouped by a hole), `PerBranch` (a shape read per branch of a dispatch), `Join`
+(several shapes or rules under their names) and `Run` (a formula run at chosen
+inputs). Try `/capture` first; then a declaration of one of these (see
+[adding-a-data-type.md](adding-a-data-type.md#shapes-reading-a-fact-so-a-rebuild-does-not-break-it)).
+Write a reader by hand only when none fits:
 
-- the fact is a structure built by walking the code (a list of drops built
-  in a loop, a table assembled from pushes);
-- it joins a rule with a list beside it;
-- it is one formula per branch, each branch a different shape.
+- it finds its code by where it sits: a scene's span, a handler's window, the
+  pushes before a picture;
+- it reads rolls through the roll reader (`core.extract.rolls`);
+- it joins readers whose parts are not shapes.
+
+A hand reader **walks the syntax tree or the canonical tree and reads through
+the shared helpers**: `literal`, `text_of`, `branch_value`, a shape's holes,
+`facts.shapes.links.read_on` for a pattern on the canonical tree, and
+`core.extract.code_literals.written` for how a node is written. Its values are
+then marked on `/facts/code`. **No regex over the bundle**, nor a tree-sitter
+`#match?` predicate: `tests/test_no_regex_over_source.py` fails on one, and its
+allow-list names the few uses on a value the tree already isolated.
 
 A hand reader goes in `idleonwikibot/facts/<system>/<name>.py`, beside the
 shape-declared facts, as a function that takes the pointed node and the bundle
@@ -563,9 +577,17 @@ build.
   orange. The parts of the pattern that differ from it are in the refusal's
   `differs:` text, not marked in the code: a part the code lacks has no code to
   mark.
-- A fact with a **hand-written reader** shows the function it is pointed at and
-  says it is read by hand, with the reader's file. No span is guessed. A hand
-  reader pointed at the whole bundle has no one function to show.
+- A **rule** fact outlines each branch or function it keeps, labelled **a
+  formula, run as code**: the fact stores the text and a repository runs it.
+- A fact with a **hand-written reader** is marked value by value: each value
+  sits on the code a shared helper read it from (`literal`, `text_of`, a
+  shape's hole, a pattern read on the canonical tree). A value more than one
+  place gave is marked with a dashed line at each; none is guessed. The note
+  says how many of its values are marked. A reader whose values lie in several
+  functions has a **function** picker; it opens on the one holding the first
+  mark.
+- A **Collect**, **PerBranch**, **Join** or **Run** fact marks its holes, its
+  branches, its parts or its formula as a shape does.
 
 Use it first on a refusal: open the last build that read and the first that
 refused, and compare the marked code.

@@ -17,12 +17,8 @@ import math
 from collections.abc import Callable
 from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import branch_value, literal, text_of
-from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
-from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.run import BranchOf, Count, Outcome, Run
 from idleonwikibot.models.base import Model
 
 #: The dispatch function, its price branch, and the branch counting the places.
@@ -39,46 +35,13 @@ MATH: dict[str, Callable[..., Any]] = {
 }
 
 
-def read_emporium_prices(body: Node, source: bytes) -> Record:
-    """The price of every place, from 0.
+def _prices(outcomes: list[Outcome]) -> Record:
+    """``{"prices": [...]}``, the price of every place from 0.
 
     Raises:
-        FactNotFound: If either branch is missing, the count is not a literal, or
-            the price uses anything but its place and ``Math``.
+        FactNotFound: If a place's price is not a number.
     """
-    function = body.parent
-    parameters = (
-        function.child_by_field_name("parameters") if function is not None else None
-    )
-    names = (
-        [text_of(one, source) for one in parameters.named_children]
-        if parameters is not None
-        else []
-    )
-    if len(names) < 2:
-        raise FactNotFound(f"_customBlock_{BLOCK} takes {names}, not a key and a place")
-    places = literal(branch_value(body, source, PLACES), source)
-    if not isinstance(places, int):
-        raise FactNotFound(f"{PLACES} returns {places!r}, not a count")
-    price = branch_value(body, source, PRICE)
-    prices: list[float] = []
-    for place in range(places):
-        try:
-            value = Evaluator(
-                scope={names[1]: place, "Math": {}}, collectors=dict(MATH)
-            ).evaluate(price)
-        except (
-            UnsupportedConstruct,
-            UnknownIdentifier,
-            KeyError,
-            IndexError,
-            TypeError,
-        ) as error:
-            raise FactNotFound(
-                f"{PRICE} does not run for place {place}: {error}"
-            ) from error
-        prices.append(_number(value))
-    return {"prices": prices}
+    return {"prices": [_number(one.value) for one in outcomes]}
 
 
 def _number(value: Any) -> float:
@@ -97,6 +60,6 @@ JADE_EMPORIUM_PRICES = Fact(
     name="jade_emporium_prices",
     at=Block(BLOCK),
     about="the Jade Coins each place in the Jade Emporium costs",
-    read=read_emporium_prices,
+    read=Run(BranchOf(PRICE), inputs=(Count(BranchOf(PLACES)),), calls=MATH, record=_prices),
     gives=JadeEmporiumPricesRecord,
 )

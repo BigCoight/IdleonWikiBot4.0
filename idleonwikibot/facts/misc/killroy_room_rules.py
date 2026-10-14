@@ -46,6 +46,7 @@ from idleonwikibot.core.extract.code_literals import (
     raised_by,
     text_of,
     unwrapped,
+    written,
 )
 from idleonwikibot.core.extract.code_shapes import bare, conjuncts, field, operator_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
@@ -85,9 +86,11 @@ def _choice(hud: Node, source: bytes) -> dict[str, Any]:
     found = []
     for one in matches(
         hud,
-        '((binary_expression operator: ">=") @gate (#match? @gate "Math[.]pow[(]2[*]"))',
+        '((binary_expression operator: ">=") @gate)',
     ):
         gate = one["gate"]
+        if not written(gate, source, ("Math", ".", "pow", "(", "2", "*")):
+            continue
         runs = account_slot(bare(field(gate, "left")), source)
         rule = unwrapped(field(gate, "right"))
         if runs is None or rule.type != "call_expression":
@@ -199,12 +202,11 @@ def _first_slot(statement: Node, variable: str, runs: int, source: bytes) -> int
 
 def _reads(root: Node, slots: tuple[int, ...], source: bytes) -> dict[int, dict[tuple[str, str], Any]]:
     """Every read of each slot in one of the three shapes, by slot."""
-    wanted = "|".join(str(one) for one in slots)
+    wanted = {str(one) for one in slots}
     found: dict[int, dict[tuple[str, str], Any]] = {}
-    for one in matches(
-        root,
-        f'((subscript_expression index: (number) @n) @read (#match? @n "^({wanted})$"))',
-    ):
+    for one in matches(root, "((subscript_expression index: (number) @n) @read)"):
+        if text_of(one["n"], source) not in wanted:
+            continue
         read = one["read"]
         slot = account_slot(read, source)
         if slot not in slots:

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.code_literals import literal
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record, walk
 from idleonwikibot.models.base import Model
 
@@ -72,7 +73,7 @@ def read_odds(body: Node, source: bytes) -> Record:
         (node.start_byte, value)
         for node in walk(body)
         if node.type == "number" and first <= node.start_byte <= last
-        for value in [_fraction(source[node.start_byte : node.end_byte])]
+        for value in [_fraction(node, source)]
         if value is not None
     )
     values = [value for _at, value in found]
@@ -88,13 +89,15 @@ def read_odds(body: Node, source: bytes) -> Record:
     return {"tiers": [{"tier": at, "thresholds": one} for at, one in enumerate(tiers)]}
 
 
-def _fraction(raw: bytes) -> float | None:
+def _fraction(node: Node, source: bytes) -> float | None:
     """A literal that could be a probability, or None for anything else."""
     try:
-        value = float(raw)
-    except ValueError:
+        value = literal(node, source)
+    except FactNotFound:
         return None
-    return value if 0 < value < 1 else None
+    if not isinstance(value, int | float) or isinstance(value, bool):
+        return None
+    return float(value) if 0 < value < 1 else None
 
 
 class Tier(Model):

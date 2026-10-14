@@ -13,14 +13,14 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.item.shop_task_purchases import read_shop_task_purchases
+from idleonwikibot.facts.item.shop_task_purchases import SHOP_TASK_PURCHASES
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.tasks import Tasks
 
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return read_shop_task_purchases(parse(source).root_node, source)
+    return dict(SHOP_TASK_PURCHASES.read(parse(source).root_node, source))
 
 
 def test_a_purchase_counted_toward_a_task() -> None:
