@@ -42,16 +42,16 @@ from idleonwikibot.core.wiki.subject_draft import (
     TableDraft,
     published_as,
 )
-from idleonwikibot.paths import DOCS_ROOT, PACKAGE_ROOT, REPO_ROOT
+from idleonwikibot.paths import REPO_ROOT
 from idleonwikibot.repos import registry
 from idleonwikibot.repos.version import Version
 
-#: Where a subject's module goes.
-SUBJECTS = PACKAGE_ROOT / "subjects"
+#: Where a subject's module goes, in a checkout.
+SUBJECTS = Path("idleonwikibot") / "subjects"
 #: The table of data pages a patch day republishes, which a new page joins.
-PUBLISHING = DOCS_ROOT / "publishing-to-the-wiki.md"
+PUBLISHING = Path("docs") / "publishing-to-the-wiki.md"
 #: The local copies of wiki pages, and the map from title to file.
-PAGES = REPO_ROOT / "wiki"
+PAGES = Path("wiki")
 
 
 class AlreadyThere(Exception):
@@ -100,7 +100,7 @@ def run(args: argparse.Namespace) -> int:
         return fail(error)
     for path in written:
         print(f"wrote {_shown(path)}")
-    print(f"added {_title(args.name)} to {PUBLISHING.relative_to(REPO_ROOT)} and its notes page to wiki/_pages.json")
+    print(f"added {_title(args.name)} to {PUBLISHING.as_posix()} and its notes page to wiki/_pages.json")
     print()
     print("Each column's kind is a first guess from its field's type: read the value beside it.")
     print("Then run the gate, and look at it on the wiki:")
@@ -124,25 +124,27 @@ def _drafted(args: argparse.Namespace) -> SubjectDraft:
                         [draft_table(args.name, registry.by_name(one), source) for one in names])
 
 
-def write(draft: SubjectDraft) -> list[Path]:
-    """Write a draft's subject, test and notes page, and add its entries; the paths written.
+def write(draft: SubjectDraft, root: Path = REPO_ROOT) -> list[Path]:
+    """Write a draft's subject, test and notes page into the checkout ``root``,
+    and add its entries; the paths written.
 
     Raises:
         AlreadyThere: Naming every file that exists; nothing is written then.
-        ValueError: For a draft that does not make a subject.
+        ValueError: For a draft that does not make a subject, or a checkout
+            whose publishing table cannot take its row.
     """
-    files = _files(draft)
-    _check_free([path for path, _text in files])
+    files = _files(draft, root)
+    _check_free([path for path, _text in files], root)
     for path, text in files:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    _add_entries(draft.name)
+    _add_entries(draft.name, root)
     return [path for path, _text in files]
 
 
-def test_path(name: str) -> Path:
+def test_path(name: str, root: Path = REPO_ROOT) -> Path:
     """Where a subject's test is written."""
-    return REPO_ROOT / "tests" / f"test_subject_{snake(name)}.py"
+    return root / "tests" / f"test_subject_{snake(name)}.py"
 
 
 def _title(name: str) -> str:
@@ -220,8 +222,8 @@ A line that matches no row, or a call missing its closing
 '''
 
 
-def _notes_file(name: str) -> Path:
-    return PAGES / f"Data_{spaced(name).replace(' ', '_')}_Notes.wiki"
+def _notes_file(name: str, root: Path = REPO_ROOT) -> Path:
+    return root / PAGES / f"Data_{spaced(name).replace(' ', '_')}_Notes.wiki"
 
 
 def _column_id(column: ColumnDraft) -> str:
@@ -234,35 +236,36 @@ def _column_id(column: ColumnDraft) -> str:
     return published_as(column.field) if column.field else column.kind
 
 
-def _files(draft: SubjectDraft) -> list[tuple[Path, str]]:
+def _files(draft: SubjectDraft, root: Path = REPO_ROOT) -> list[tuple[Path, str]]:
     return [
-        (SUBJECTS / f"{snake(draft.name)}.py", _subject_module(draft)),
-        (test_path(draft.name), _test_module(draft.name, draft.build)),
-        (_notes_file(draft.name), _notes_page(draft.name, draft.tables)),
+        (root / SUBJECTS / f"{snake(draft.name)}.py", _subject_module(draft)),
+        (test_path(draft.name, root), _test_module(draft.name, draft.build)),
+        (_notes_file(draft.name, root), _notes_page(draft.name, draft.tables)),
     ]
 
 
-def _check_free(paths: Sequence[Path]) -> None:
+def _check_free(paths: Sequence[Path], root: Path = REPO_ROOT) -> None:
     taken = [one for one in paths if one.exists()]
     if taken:
-        listed = "\n".join(f"    {_shown(one)}" for one in taken)
+        listed = "\n".join(f"    {_shown(one, root)}" for one in taken)
         raise AlreadyThere(f"These already exist and nothing is overwritten:\n{listed}")
 
 
-def _shown(path: Path) -> Path:
+def _shown(path: Path, root: Path = REPO_ROOT) -> Path:
     """A path as a message names it: from the checkout's root where it is inside it."""
-    return path.relative_to(REPO_ROOT) if path.is_relative_to(REPO_ROOT) else path
+    return path.relative_to(root) if path.is_relative_to(root) else path
 
 
-def _add_entries(name: str) -> None:
+def _add_entries(name: str, root: Path = REPO_ROOT) -> None:
     """The notes page in ``wiki/_pages.json``, the data page in the publishing table."""
-    manifest = PAGES / "_pages.json"
+    manifest = root / PAGES / "_pages.json"
     entries = json.loads(manifest.read_text(encoding="utf-8"))
     notes = f"Data:{spaced(name)} Notes"
     if not any(one["title"] == notes for one in entries):
         entries.append({"file": _notes_file(name).name, "title": notes})
         manifest.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    text = PUBLISHING.read_text(encoding="utf-8")
+    publishing = root / PUBLISHING
+    text = publishing.read_text(encoding="utf-8")
     row = f"| `{_title(name)}` | none: drawn from the JSON |"
     if row in text:
         return
@@ -271,7 +274,7 @@ def _add_entries(name: str) -> None:
     if not rows:
         raise ValueError(f"{PUBLISHING.name} has no table of data pages to add {_title(name)} to")
     lines.insert(rows[-1] + 1, row)
-    PUBLISHING.write_text("\n".join(lines), encoding="utf-8")
+    publishing.write_text("\n".join(lines), encoding="utf-8")
 
 
 __all__ = ["AlreadyThere", "add_parser", "draft_table", "run", "test_path", "write"]

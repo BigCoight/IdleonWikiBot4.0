@@ -52,6 +52,7 @@ NAV_SECTION = {
     "jobs.html": "/jobs",
     "job.html": "/jobs",
     "commit.html": "/commit",
+    "subject_builder.html": "/subjects/new",
 }
 
 #: The groups and their pages, in the order the header shows them. Wiki is
@@ -108,7 +109,8 @@ def nav() -> tuple[tuple[str, tuple[tuple[str, str], ...]], ...]:
     """The navigation groups with the Wiki group filled from the parser."""
     from idleonwikibot.core.app import commands
 
-    wiki = tuple(
+    # The builder leads the group: it starts the work the commands then publish.
+    wiki = (("/subjects/new", "New subject"),) + tuple(
         (f"/commands/{spec.slug}", spec.name)
         for group, specs in commands.by_group()
         if group is commands.Group.WIKI

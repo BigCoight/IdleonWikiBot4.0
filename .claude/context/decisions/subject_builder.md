@@ -52,11 +52,6 @@ Decisions for the app's subject builder (W56), from the question round of
    writes what `new-subject` writes, through its writer, overwriting nothing,
    then removes the draft; from then on the Python module is the subject.
 
-## Open
-
-- Building waits on bot Task 31 (job runner, layout, navigation), not on
-  main at `10a93ee9`.
-
 ## Sign-off (2026-10-14, after Task 31 merged)
 
 5. **The build, as approved**: `core/wiki/subject_draft.py` holds the draft
@@ -70,3 +65,15 @@ Decisions for the app's subject builder (W56), from the question round of
    `value=lambda row: row.<field>.<sub>` and the id `<field>_<sub>`; no hand
    method is needed. A list of records stays one `list_of` column whose
    `each` reads the record's sub-fields.
+
+## Measured after the build (1.22)
+
+- Drafts over the 440 repositories no subject reads: 438 write a module whose
+  data page equals the live class's; 2 (`EnemyRulesFacts`,
+  `TalentBookLevelFacts`) are refused, every field a record.
+- The app on main's archive and sections: `/subjects/new` 0.16 s; 457
+  repositories listed; Guild Bonus 18 rows, 13 drafted columns; the preview
+  job 5.3 s, 0 problems, 0 missing pictures, 22 cards drawn.
+- Not measured: the frames in a browser at 375 px and desktop. The browser
+  pane shows a local file only as a static snapshot, and the app runs from a
+  worktree only through a launcher the launch configuration does not hold.

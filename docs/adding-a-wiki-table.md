@@ -70,6 +70,19 @@ It checks every picture the tables name is on the wiki, publishes the data
 page, writes `User:<you>/sandbox/JadeEmporium` holding one call per table, and
 prints the link. When the tables read right, the article gets the same calls.
 
+**The same start, in the app**: `/subjects/new` ([app.md](app.md#new-subject--subjectsnew))
+shows each repository's fields with rows 0 to 4 beside them, offers every kind
+below with its options, and previews the tables as the wiki draws them --
+`wiki-preview <Subject> --draft <file> --render <dir>`, which renders through
+`action=parse` and writes nothing to the wiki. Its **Write the subject** writes
+exactly what `new-subject <Subject> --draft <file>` writes from the same draft.
+
+A field holding a record is drafted as one column per sub-field
+(`col.amount("Scaling X1", "scaling_x1", value=lambda row: None if row.scaling
+is None else row.scaling.x1)`), and a list of records as one `list_of` drawing
+each entry's fields; a field no kind draws as it stands (a mapping of records)
+is named in a comment over the columns.
+
 ## A subject
 
 ```python
