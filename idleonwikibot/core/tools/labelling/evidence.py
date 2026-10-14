@@ -20,12 +20,13 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.logic.handlers import load_handlers
+from idleonwikibot.core.tools.labelling.shapes import Shape, address
 
 #: How many distinct values a column shows under its header.
 VALUES_SHOWN = 12
@@ -175,15 +176,20 @@ def section_evidence(
     keys: Mapping[str, frozenset[str]],
     named: frozenset[str],
     readers: Mapping[str, list[str]] | None,
+    shape: Shape | None = None,
 ) -> SectionEvidence:
-    """Every column's evidence for one row-shaped section.
+    """Every column's evidence for the rows a shape reads from one section.
 
     Args:
+        rows: The cells of each row the shape reads.
         keys: Each exported repository's keys, by class name.
         named: Which of those repositories are keyed by names.
-        readers: ``Section[column]`` to the handlers that read it, or None
-            where the build has no handler record.
+        readers: Each read the handlers make, ``Section[a][b]``, to the
+            handlers making it; None where the build has no handler record.
+        shape: How the rows were read, which says where a read names a
+            column; flat rows of the section where None.
     """
+    shape = shape or Shape()
     width = max((len(row) for row in rows), default=0)
     columns = []
     for index in range(width):
@@ -198,13 +204,38 @@ def section_evidence(
                 values=counted.most_common(VALUES_SHOWN),
                 suggestion=suggest(values),
                 links=links(values, keys, named),
-                readers=sorted((readers or {}).get(f"{section}[*][{index}]", [])),
+                readers=_reading(readers, section, address(shape, index)),
                 texts=len(texts),
                 marked=sum(any(mark in one for mark in MARKERS) for one in texts),
             )
         )
-    computed = sorted((readers or {}).get(f"{section}[*][*]", []))
+    computed = _reading(readers, section, address(shape, None), computed=True)
     return SectionEvidence(section, len(rows), width, columns, computed, readers is not None)
+
+
+def _reading(
+    readers: Mapping[str, list[str]] | None,
+    section: str,
+    at: list[str] | None,
+    computed: bool = False,
+) -> list[str]:
+    """The handlers whose reads reach ``at``: ``*`` there matches any index.
+
+    A read reaching further (``Hints[*][*][0][2]``) still reads the column. A
+    computed column is a read that writes ``*`` where the column is.
+    """
+    if not readers or at is None:
+        return []
+    found: set[str] = set()
+    for read, names in readers.items():
+        name, _, rest = read.partition("[")
+        parts = rest.rstrip("]").split("][") if rest else []
+        if name != section or len(parts) < len(at):
+            continue
+        fits = all(want in ("*", part) for want, part in zip(at, parts, strict=False))
+        if fits and (not computed or parts[len(at) - 1] == "*"):
+            found.update(names)
+    return sorted(found)
 
 
 def repository_keys(repo_root: Path) -> tuple[dict[str, frozenset[str]], frozenset[str]]:
@@ -227,7 +258,7 @@ def repository_keys(repo_root: Path) -> tuple[dict[str, frozenset[str]], frozens
 
 
 def column_readers(label: str, exported_root: Path) -> dict[str, list[str]] | None:
-    """``Section[*][column]`` to the handlers reading it; None without a handler record.
+    """Each indexed read, ``Section[a][b]``, to the handlers making it; None without a record.
 
     A handler's reads are recorded with every computed index written ``*``, so a
     row index is always ``*`` and a column is a number where the code names it.
@@ -238,20 +269,9 @@ def column_readers(label: str, exported_root: Path) -> dict[str, list[str]] | No
         return None
     found: dict[str, list[str]] = {}
     for name, record in records.items():
-        for read in _row_reads(record.tables):
+        for read in sorted({one for one in record.tables if "[" in one}):
             found.setdefault(read, []).append(name)
     return found
-
-
-def _row_reads(tables: Iterable[str]) -> set[str]:
-    """Each read as ``Section[*][column]`` or ``Section[*][*]``; whole-table reads dropped."""
-    reads = set()
-    for one in tables:
-        name, _, rest = one.partition("[")
-        parts = rest.rstrip("]").split("][") if rest else []
-        if len(parts) >= 2:
-            reads.add(f"{name}[*][{parts[1]}]")
-    return reads
 
 
 __all__ = [

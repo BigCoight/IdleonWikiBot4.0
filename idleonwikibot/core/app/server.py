@@ -681,7 +681,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         split = urlsplit(self.path)
         path = split.path.rstrip("/")
         if path not in (
-            "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
+            "/run", "/jobs/cancel", "/review/decide", "/label/rows", "/label/preview", "/label/save",
             "/capture/offer", "/capture/save",
             "/commit", "/commit/undo", "/commit/push", "/commit/tests",
             "/subjects/draft", "/subjects/preview", "/subjects/write",
@@ -754,7 +754,9 @@ class Handler(SubjectRoutes, WorkRoutes):
         try:
             payload = json.loads(body)
             roots = self.server.roots
-            if path == "/label/preview":
+            if path == "/label/rows":
+                answer = labelling_view.rows_payload(roots, payload)
+            elif path == "/label/preview":
                 answer = labelling_view.preview_payload(roots, payload)
             else:
                 answer = labelling_view.save_payload(roots, payload)

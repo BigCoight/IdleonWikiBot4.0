@@ -1,10 +1,11 @@
 """The source of a new table's model, repository and test, from its labels.
 
-The repository is written in the one shape every generated repository has --
-one loop over the section, ``from_row``, ``add`` -- so reopening it later finds
-that shape and offers its key again. The test carries row 0 of the real section
-as a literal and asserts each exported field's value on it, written out from
-the row rather than computed by the model under test.
+The repository's ``build()`` is the one its shape generates (:mod:`.builds`),
+so reopening it later finds that shape and offers its key again. Each level of
+the shape is a field of the model, filled by ``from_row``. The test carries the
+smallest section that holds row 0 of the real one, as a literal, and asserts
+each field's value on it, written out from the row rather than computed by the
+model under test.
 """
 
 from __future__ import annotations
@@ -14,6 +15,8 @@ import re
 import textwrap
 from typing import Any
 
+from idleonwikibot.core.tools.labelling import shapes
+from idleonwikibot.core.tools.labelling.builds import build
 from idleonwikibot.core.tools.labelling.labels import ColumnLabel, TableLabels
 
 #: The project's line length, which every rendered line respects.
@@ -61,7 +64,7 @@ def model_source(labels: TableLabels) -> str:
     imports = (
         f"from idleonwikibot.models.types import {', '.join(used)}\n" if used else ""
     )
-    fields = []
+    fields = level_lines(labels)
     for one in labels.exported():
         fields.extend(comment(one.comment))
         fields.append(field_line(one))
@@ -82,6 +85,20 @@ def model_source(labels: TableLabels) -> str:
     )
 
 
+def level_lines(labels: TableLabels) -> list[str]:
+    """The fields the shape's levels fill: a position, or a dict's key."""
+    shape = labels.shape
+    if shape.preset == "dict":
+        return [*comment(f"The row's key in `{labels.section}`."), f"    {shape.levels[0]}: str"]
+    if shape.preset != "nested":
+        return []
+    lines = []
+    for depth, name in enumerate(shape.levels, 1):
+        lines.extend(comment(f"The row's position at level {depth} of {len(shape.levels)}."))
+        lines.append(f"    {name}: int")
+    return lines
+
+
 def never_shown_block(labels: TableLabels) -> list[str]:
     """The repository's ``never_shown`` declaration; empty where there is none."""
     if not labels.never_shown:
@@ -97,12 +114,13 @@ def never_shown_block(labels: TableLabels) -> list[str]:
 
 
 def repository_source(labels: TableLabels) -> str:
-    """The repository module, in the generated shape."""
+    """The repository module, with the ``build()`` its shape generates."""
     module = snake(labels.name)
-    key = f"str(row.{labels.key})" if labels.key else "str(index)"
+    made = build(labels)
     imports = [
         *_import(f"idleonwikibot.models.{labels.area}.{module}", labels.name),
         "from idleonwikibot.repos.base import Repository",
+        *made.imports,
     ]
     if labels.never_shown:
         imports.append("from idleonwikibot.repos.never_shown import NeverShown")
@@ -110,23 +128,19 @@ def repository_source(labels: TableLabels) -> str:
         f"class {labels.repository}(Repository[{labels.name}]):",
         f'    sections = ("{labels.section}",)',
         f'    category = "{labels.category or labels.area.title()}"',
+        *made.attributes,
         *never_shown_block(labels),
         "",
-        "    def build(self) -> None:",
-        "        for index, raw in enumerate(self.section()):",
-        "            try:",
-        f"                row = {labels.name}.from_row(raw)",
-        "            except ValueError as error:",
-        f'                self.version.problem(f"{labels.section} row {{index}}: {{error}}")',
-        "                continue",
-        f"            self.add({key}, row)",
+        *made.method,
     ]
+    constants = "\n".join(made.constants) + "\n\n\n" if made.constants else ""
     return (
         f'"""Every row of `{labels.section}`."""\n\n'
         "from __future__ import annotations\n\n"
         + "\n".join(imports)
-        + "\n\n\n"
-        + "\n".join(body)
+        + "\n\n"
+        + ("\n" + constants if constants else "\n")
+        + "\n".join(_fit(line) for line in body)
         + "\n"
     )
 
@@ -143,15 +157,19 @@ def expected(one: ColumnLabel, value: Any) -> str:
     return json.dumps(raw, ensure_ascii=False)
 
 
-def test_source(labels: TableLabels, row: list[Any]) -> str:
-    """The test module: row 0 of the real section, and every exported field read from it."""
+def test_source(labels: TableLabels, data: Any) -> str:
+    """The test module: the smallest section holding row 0, and every field read from it."""
     module = snake(labels.name)
-    asserts = []
+    held = shapes.fixture(data, labels.shape)
+    first = shapes.rows(held, labels.shape)[0]
+    asserts = [
+        f"    assert row.{name} == {json.dumps(place, ensure_ascii=False)}"
+        for name, place in zip(labels.shape.levels, first.place, strict=False)
+    ]
     for one in labels.exported():
         target = f"row.{one.name}.raw" if one.type == "DisplayText" else f"row.{one.name}"
         operator = "is" if one.type == "Flag" else "=="
-        asserts.append(f"    assert {target} {operator} {expected(one, row[one.index])}")
-    fixture = json.dumps([row], ensure_ascii=False)
+        asserts.append(f"    assert {target} {operator} {expected(one, first.cells[one.index])}")
     lines = [
         f'"""What `{labels.section}` rows mean."""',
         "",
@@ -163,14 +181,14 @@ def test_source(labels: TableLabels, row: list[Any]) -> str:
         *_import(f"idleonwikibot.repos.{labels.area}.{module}_repo", labels.repository),
         "from idleonwikibot.repos.version import Version",
         "",
-        "#: Row 0 of the real section, verbatim.",
-        f"ROW = {fixture}",
+        "#: The smallest section holding row 0 of the real one, verbatim.",
+        f"SECTION = {json.dumps(held, ensure_ascii=False)}",
         "",
         "",
         "def test_row_0_reads_as_labelled(tmp_path: Path) -> None:",
         '    directory = tmp_path / "1.00"',
         "    directory.mkdir(parents=True)",
-        f'    (directory / "{labels.section}.json").write_text(json.dumps(ROW), encoding="utf-8")',
+        f'    (directory / "{labels.section}.json").write_text(json.dumps(SECTION), encoding="utf-8")',
         "",
         f'    rows = {labels.repository}.load(Version("1.00", tmp_path)).as_list',
         "",
