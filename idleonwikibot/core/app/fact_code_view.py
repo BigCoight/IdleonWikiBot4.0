@@ -13,6 +13,7 @@ first view of a build costs a parse and the next does not.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from tree_sitter import Tree
@@ -26,10 +27,10 @@ from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.facts.shapes.trace import trace
 
 
-def builds(archive: Archive, name: str) -> list[dict[str, str]]:
+def builds(archive: Archive, name: str, history_root: Path = HISTORY_ROOT) -> list[dict[str, str]]:
     """Every build holding a bundle, oldest first, as the picker lists it: its
     label, and ``read`` or ``refused`` where the history has read the fact there."""
-    history = load(name, HISTORY_ROOT)
+    history = load(name, history_root)
     state = {} if history is None else {one.label: ("read" if one.value else "refused") for one in history.builds}
     return [
         {"label": one.label, "state": state.get(one.label, "")}
@@ -44,7 +45,9 @@ def default_build(listed: list[dict[str, str]]) -> str:
     return read[-1] if read else listed[-1]["label"]
 
 
-def page_context(archive: Archive, query: dict[str, str]) -> dict[str, Any]:
+def page_context(
+    archive: Archive, query: dict[str, str], history_root: Path = HISTORY_ROOT
+) -> dict[str, Any]:
     """What the page draws; ``error`` is set where the fact or build is unknown."""
     name = query.get("fact", "")
     context: dict[str, Any] = {"name": name, "error": None, "label": "", "builds": []}
@@ -52,7 +55,7 @@ def page_context(archive: Archive, query: dict[str, str]) -> dict[str, Any]:
     if fact is None:
         context["error"] = f"no fact is declared as {name!r}"
         return context
-    listed = builds(archive, name)
+    listed = builds(archive, name, history_root)
     if not listed:
         context["error"] = "the archive holds no bundle"
         return context

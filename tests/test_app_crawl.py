@@ -85,6 +85,7 @@ def base(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[str]:
         ("127.0.0.1", 0), Handler, archive,
         exported_root=tmp_path / "exported", sections_root=tmp_path / "sections",
         job_logs=tmp_path / "jobs", run_log=tmp_path / "runs.jsonl", repo_root=repo,
+        history_root=tmp_path / "facts",
     )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

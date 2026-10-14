@@ -50,6 +50,8 @@ class Table:
 
     version: str
     rows: list[Row] = field(default_factory=list)
+    #: Repositories the build lacks a section for, by name, with why.
+    unbuilt: dict[str, str] = field(default_factory=dict)
 
     @property
     def subjects(self) -> list[str]:
@@ -197,7 +199,7 @@ def build(
     assets = read_manifest(source)
     found = families(assets, "assets/data")
     find_sites(source, found)
-    match_repositories(found, known)
+    table.unbuilt = match_repositories(found, known)
     table.rows += asset_families.collect(found, already_named(known))
 
     covered = {name.split(".", 1)[0] for name in rules}
