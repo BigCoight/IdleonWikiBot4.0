@@ -9,4 +9,5 @@ The game gives each season's end. A season's start is the previous season's end,
 
 ==See Also==
 * [[Tournament/Raids]]
+* [[Tournament/Leaderboards]]
 * [[Pet Mart]]

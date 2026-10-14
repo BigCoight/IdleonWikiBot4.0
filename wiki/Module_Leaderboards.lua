@@ -98,18 +98,22 @@ end
 -- {{#invoke:Leaderboards|boards}}.
 function module.boards(frame)
     local tabs = {}
-    for _, board in ipairs(T.values('Leaderboards', 'latest').boards or {}) do
+    local boards = {}
+    for _, board in ipairs(T.values('Leaderboards', 'latest').boards or {}) do boards[#boards + 1] = board end
+    -- Tournament divisions first, then raid tiers.
+    table.sort(boards, function(a, b)
+        local ra, rb = a.board:sub(1, 1) == 'R', b.board:sub(1, 1) == 'R'
+        if ra ~= rb then return rb end
+        return a.board < b.board
+    end)
+    for _, board in ipairs(boards) do
         local parts = {}
         for _, name in ipairs({ 'latest', 'graph', 'history', 'players' }) do
             parts[#parts + 1] = frame:preprocess('{{#invoke:Leaderboards|' .. name .. '|board=' .. board.board .. '}}')
         end
-        tabs[#tabs + 1] = board.board_name .. '=' .. table.concat(parts, '
-')
+        tabs[#tabs + 1] = board.board_name .. '=' .. table.concat(parts, '\n')
     end
-    return frame:extensionTag('tabber', '
-' .. table.concat(tabs, '
-|-|') .. '
-')
+    return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|') .. '\n')
 end
 
 return module

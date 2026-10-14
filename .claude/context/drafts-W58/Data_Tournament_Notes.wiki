@@ -1,0 +1,24 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = What the Tournament tables need that the game does not state: past seasons and their winners, and the seasons a raid was held. [[Module:Tournament]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line inside the table at the foot: the table, the row, and each column to fill. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>seasons</code>: row = the season's number. Columns <code>start</code>, <code>end</code>, <code>major_winner</code> (Major Championship Winner), <code>gold_winner</code> (Gold Division Winner), <code>raid_first</code> (Raid First Places). A season the bot has not recorded is added as a row of your own: <code><nowiki>{{TableNote|seasons|before 5|raw=...}}</nowiki></code>, with one cell for each of the six columns.
+* <code>raid_seasons</code>: row = the raid's name, as the game spells it. Column <code>seasons</code>, for the seasons it was held (<code>4, 5</code>).
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+|}

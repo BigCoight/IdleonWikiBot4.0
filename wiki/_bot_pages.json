@@ -12,6 +12,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Tournament Notes",
+  "revid": 104414,
+  "summary": "Notes page for the Tournament tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "Death Bringer/Enemies Drops",
   "revid": 103971,
   "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
@@ -375,6 +381,24 @@
   "title": "Module:Laboratory/sandbox/data.json",
   "revid": 104295,
   "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards",
+  "revid": 104418,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards/data.json",
+  "revid": 104417,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards/doc",
+  "revid": 104419,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
   "how": "created by the bot"
  },
  {
@@ -912,6 +936,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Tournament/Leaderboards",
+  "revid": 104422,
+  "summary": "Create the Tournament leaderboards page",
+  "how": "created by the bot"
+ },
+ {
   "title": "Tournament/Raids",
   "revid": 104395,
   "summary": "Create Tournament/Raids",
@@ -1395,6 +1425,12 @@
   "title": "User:BigCoight/sandbox/Tournament",
   "revid": 104390,
   "summary": "Sandbox draft: Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament/Leaderboards",
+  "revid": 104420,
+  "summary": "Sandbox draft: Leaderboards page",
   "how": "created by the bot"
  },
  {

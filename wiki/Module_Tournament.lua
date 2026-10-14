@@ -35,6 +35,7 @@ layout.raid_seasons = {
     },
 }
 
+
 layout.divisions = {
     caption = 'Divisions, Season {season}',
     form = 'table',
