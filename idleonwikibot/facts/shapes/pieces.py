@@ -33,6 +33,7 @@ from idleonwikibot.facts.shapes.anchors import Anchor, scopes
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Raw
 from idleonwikibot.facts.shapes.pattern import (
     Binding,
+    Near,
     holes_in,
     lone_term,
     matches,
@@ -50,6 +51,20 @@ class Found:
 
     node: Canon
     values: dict[str, Any]
+    #: Each hole's code as ``(start, end)`` byte spans of the bundle: one for a
+    #: hole read once, one per match for an :class:`Each` piece.
+    spans: dict[str, tuple[tuple[int, int], ...]] = field(default_factory=dict)
+
+
+class PieceRefused(FactNotFound):
+    """A piece that matches nowhere, with the candidate that came closest."""
+
+    def __init__(self, message: str, near: Near | None = None) -> None:
+        super().__init__(message)
+        #: The nearest code, or None where nothing is even of the piece's kind.
+        self.near = near
+        #: The pieces before this one, which matched.
+        self.matched: list[Found] = []
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,7 +151,11 @@ class Pieces:
         found: list[Found] = []
         known: dict[str, Any] = {}
         for index, piece in enumerate(self.pieces):
-            one = read_piece(piece, self.holes, trees, index, source, known)
+            try:
+                one = read_piece(piece, self.holes, trees, index, source, known)
+            except PieceRefused as error:
+                error.matched = found
+                raise
             if not isinstance(piece, Each):
                 known.update(one.values)
             found.append(one)
@@ -181,7 +200,11 @@ def read_piece(
         listed = holes_in(p)
         # A piece that may match nowhere is found, as no values, at its scope.
         where = found[0].node if found else trees[0]
-        return Found(where, {name: [one.values[name] for one in found] for name in listed})
+        return Found(
+            where,
+            {name: [one.values[name] for one in found] for name in listed},
+            {name: tuple(span for one in found for span in one.spans[name]) for name in listed},
+        )
     if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
         return found[0]
     if len(found) == 1:
@@ -197,11 +220,12 @@ def read_piece(
         raise FactNotFound(f"{label} matches only where {refused[0]}")
     near = nearest(p, trees)
     if near is None:
-        raise FactNotFound(f"{label} matches nothing, and nothing is even a {p.kind}")
+        raise PieceRefused(f"{label} matches nothing, and nothing is even a {p.kind}")
     missed = ", ".join(near.holes_missed()) or "none"
-    raise FactNotFound(
+    raise PieceRefused(
         f"{label} matches nothing; holes not found: {missed}; nearest at byte {near.node.start} "
-        f"({near.score:.0%} alike): `{text(near.node)[:160]}`; differs: {near.describe()}"
+        f"({near.score:.0%} alike): `{text(near.node)[:160]}`; differs: {near.describe()}",
+        near,
     )
 
 
@@ -232,7 +256,8 @@ def candidates(
                     refused.append(str(error))
                     continue
                 key = (node.start, node.end, tuple(sorted((k, v.digest) for k, v in binding.items())))
-                found.setdefault(key, Found(node, values))
+                spans: dict[str, tuple[tuple[int, int], ...]] = {name: ((one.start, one.end),) for name, one in binding.items()}
+                found.setdefault(key, Found(node, values, spans))
     return list(found.values()), refused
 
 

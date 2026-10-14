@@ -46,6 +46,7 @@ from idleonwikibot.core.app import (
     catalogue,
     commands,
     coverage_view,
+    fact_code_view,
     facts_view,
     find,
     handlers_view,
@@ -97,6 +98,7 @@ NAV_SECTION = {
     "label_list.html": "/label",
     "facts.html": "/facts",
     "capture.html": "/capture",
+    "fact_code.html": "/facts",
 }
 
 
@@ -231,6 +233,8 @@ class Handler(BaseHTTPRequestHandler):
             self._api_running()
         elif parts[0] == "capture" and len(parts) == 1:
             self._capture_page(archive, query)
+        elif parts == ["facts", "code"]:
+            self._fact_code_page(archive, query)
         elif parts[0] == "facts" and len(parts) == 1:
             self._facts_page(query.get("fact"))
         elif parts[0] == "label" and len(parts) == 1:
@@ -521,6 +525,11 @@ class Handler(BaseHTTPRequestHandler):
             "label": "", "query": {}, "error": None, "found": []}
         body = _html("capture.html", context=context, systems=capture_view.systems(paths.REPO_ROOT))
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _fact_code_page(self, archive: Archive, query: dict[str, str]) -> None:
+        """One fact drawn on the code it reads, on one build."""
+        context = fact_code_view.page_context(archive, query)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", _html("fact_code.html", context=context))
 
     def _facts_page(self, fact: str | None) -> None:
         """Every fact's history over the archived builds, or one fact's."""

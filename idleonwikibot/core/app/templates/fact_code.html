@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ context.name }} in code{% endblock %}
+{% block content %}
+<style>
+  .fact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); gap: var(--s-3, 1rem); align-items: start; }
+  .fact-grid pre { max-height: 75vh; overflow: auto; }
+  #side { position: sticky; top: 0.5rem; }
+  #code span.m-piece { outline: 1px dashed var(--accent); outline-offset: 1px; }
+  #code span.m-hole, #code span.m-step, #code span.m-key, #code span.m-arm { background: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 2px; }
+  #code span.m-chain { outline: 1px solid var(--accent); outline-offset: 1px; }
+  #code span.m-near { background: color-mix(in srgb, orange 30%, transparent); outline: 1px solid orange; }
+  #code span.m-hole::after, #code span.m-step::after, #code span.m-key::after, #code span.m-arm::after {
+    content: attr(data-label); font-size: 0.75em; font-weight: bold; margin-left: 0.3em; padding: 0 0.3em;
+    border-radius: 2px; background: var(--accent); color: var(--bg, #fff); white-space: nowrap; }
+  #code span.picked { box-shadow: 0 0 0 2px var(--accent); }
+  @media (max-width: 900px) { .fact-grid { grid-template-columns: 1fr; } }
+</style>
+<h1>Fact in code <span class="mono">{{ context.name }}</span></h1>
+{% if context.error %}
+<div class="note"><p>{{ context.error }}</p></div>
+<p><a href="/facts">All facts</a></p>
+{% else %}
+<p class="dim">{{ context.about }}. Read live on one build: the function the fact reads, each span it matched marked.</p>
+<form method="get" action="/facts/code" class="toolbar">
+  <input type="hidden" name="fact" value="{{ context.name }}">
+  <label>Build
+    <select name="version" onchange="this.form.submit()">
+      {% for one in context.builds %}<option value="{{ one.label }}" {{ "selected" if one.label == context.label }}>{{ one.label }}{% if one.state %} ({{ one.state }}){% endif %}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Show</button>
+  <a href="/facts?fact={{ context.name|urlencode }}">History</a>
+</form>
+
+{% if context.refused %}
+<div class="note warn"><p><strong>{{ context.label }} gives no value:</strong> {{ context.refused }}</p></div>
+{% endif %}
+{% if context.how == "hand" %}
+<div class="note"><p>This fact is <strong>read by hand</strong>: its reader is written code, so no span is marked.
+{% if context.reader %}The reader is <span class="mono">{{ context.reader }}</span>.{% endif %}
+{% if not context.html %}It reads the whole bundle, so there is no one function to show.{% endif %}</p></div>
+{% endif %}
+
+{% if context.html %}
+<div class="fact-grid">
+  <pre class="rule" id="code">{{ context.html|safe }}</pre>
+  <div id="side" class="card">
+    {% if context.marks or context.undrawn %}
+    <p class="dim">Marked, in order of position:</p>
+    <ol class="mono" id="marks">
+      {% for one in context.marks|sort(attribute="start") %}<li><a href="#" data-n="{{ one.n }}">{{ one.label }}</a> <span class="dim">{{ one.kind }}</span></li>
+      {% endfor %}
+      {% for one in context.undrawn %}<li>{{ one.label }} <span class="dim">{{ one.kind }}, bytes {{ one.start }}&ndash;{{ one.end }}: no drawn node spans it</span></li>
+      {% endfor %}
+    </ol>
+    {% else %}<p class="dim">Nothing is marked.</p>{% endif %}
+  </div>
+</div>
+<script>
+const MARKS = {{ context.marks|tojson }};
+const code = document.getElementById("code");
+// Outer spans first, so an inner mark's label is written last and shows.
+for (const m of MARKS) {
+  const span = code.querySelector(`span[data-n="${m.n}"]`);
+  if (!span) continue;
+  span.classList.add("m-" + m.kind);
+  span.dataset.label = m.label;
+  span.title = m.label;
+}
+// Open on the first mark: a function is long, and the marks are what is asked for.
+const first = MARKS.length ? code.querySelector(`span[data-n="${MARKS[0].n}"]`) : null;
+if (first) code.scrollTop = Math.max(0, first.offsetTop - 80);
+document.querySelectorAll("#marks a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  code.querySelectorAll("span.picked").forEach(s => s.classList.remove("picked"));
+  const span = code.querySelector(`span[data-n="${a.dataset.n}"]`);
+  if (span) { span.classList.add("picked"); span.scrollIntoView({block: "center"}); }
+}));
+</script>
+{% endif %}
+{% endif %}
+{% endblock %}

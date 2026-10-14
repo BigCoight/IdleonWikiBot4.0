@@ -62,6 +62,8 @@ class Entry:
     wiki: list[str] = field(default_factory=list)
     #: The declaration a published repository is read through, if it is one.
     declared_as: str | None = None
+    #: The fact a published repository is read through, for its view on the code.
+    fact: str | None = None
 
     @property
     def readers(self) -> int:
@@ -143,6 +145,7 @@ def _declarations() -> dict[str, str]:
 def entries() -> dict[str, Entry]:
     """Every repository, by class name."""
     declared = _declarations()
+    facts = {published(fact).__name__: fact.name for fact in all_facts() if fact.publish is not None}
     identifiers = _wiki_identifiers(paths.REPO_ROOT / "idleonwikibot")
     found: dict[str, Entry] = {}
     for cls in all_repositories():
@@ -161,6 +164,7 @@ def entries() -> dict[str, Entry]:
             files=_files_of(cls),
             wiki=[file for file, used in identifiers.items() if words & used],
             declared_as=declared.get(name),
+            fact=facts.get(name),
         )
     return found
 
