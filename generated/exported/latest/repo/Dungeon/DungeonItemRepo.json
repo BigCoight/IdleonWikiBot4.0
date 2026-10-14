@@ -9,7 +9,8 @@
     "levelText": "Next Lv: +{ Max HP",
     "baseValue": 3,
     "maxLevel": 10,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Rusty Blade": {
     "bonusCurve": {"kind": "add", "per": 0.2, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -21,7 +22,8 @@
     "levelText": "Next Lv: +{ Base DMG",
     "baseValue": 3,
     "maxLevel": 10,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Mana Crystal": {
     "bonusCurve": {"kind": "add", "per": 0.2, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -33,7 +35,8 @@
     "levelText": "Next Lv: +{ Max MP",
     "baseValue": 2,
     "maxLevel": 10,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Sandulls": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 2.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -45,7 +48,8 @@
     "levelText": "Next Lv: +{% Move speed",
     "baseValue": 2.5,
     "maxLevel": 10,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Pan Lid": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -57,7 +61,8 @@
     "levelText": "Next Lv: +{% Block chance",
     "baseValue": 3,
     "maxLevel": 10,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Rabbit Paw": {
     "bonusCurve": {"kind": "add", "per": 0.2, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -69,7 +74,8 @@
     "levelText": "Next Lv: +{% Drop rate",
     "baseValue": 5,
     "maxLevel": 8,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Tax Ledger": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 14, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -81,7 +87,8 @@
     "levelText": "Next Lv: +{% Cash dropped",
     "baseValue": 14,
     "maxLevel": 8,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Big Ol Belly": {
     "bonusCurve": {"kind": "add", "per": 1.5, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -93,7 +100,8 @@
     "levelText": "Next Lv: +{% Food effect",
     "baseValue": 20,
     "maxLevel": 10,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Decaf Latte": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -105,7 +113,8 @@
     "levelText": "Next Lv: +{% Skill speed",
     "baseValue": 25,
     "maxLevel": 8,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Sharp Eye": {
     "bonusCurve": {"kind": "add", "per": 0.5, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -117,7 +126,8 @@
     "levelText": "Next Lv: +{% Crit chance",
     "baseValue": 3,
     "maxLevel": 6,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Unbalanced Scale": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -129,7 +139,8 @@
     "levelText": "Next Lv: +{% sell price",
     "baseValue": 20,
     "maxLevel": 7,
-    "unlockAchievement": "5 'hunned Copper"
+    "unlockAchievement": "5 'hunned Copper",
+    "unlockWorld": "Blunder Hills"
   },
   "Sugar Rush": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 15, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -141,7 +152,8 @@
     "levelText": "Next Lv: +{% attack speed",
     "baseValue": 15,
     "maxLevel": 7,
-    "unlockAchievement": "1.5 Ki'log'grams"
+    "unlockAchievement": "1.5 Ki'log'grams",
+    "unlockWorld": "Blunder Hills"
   },
   "Handy Icepick": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -153,7 +165,8 @@
     "levelText": "Next Lv: +{% extra hit chance",
     "baseValue": 25,
     "maxLevel": 8,
-    "unlockAchievement": "Copper Quipment"
+    "unlockAchievement": "Copper Quipment",
+    "unlockWorld": "Blunder Hills"
   },
   "Stardew Drop": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -165,7 +178,8 @@
     "levelText": "Next Lv: +{% damage boost",
     "baseValue": 50,
     "maxLevel": 10,
-    "unlockAchievement": "Rat-a-tat-tat"
+    "unlockAchievement": "Rat-a-tat-tat",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Grey Grumblo": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 40, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -177,7 +191,8 @@
     "levelText": "Next Lv: +{% damage boost",
     "baseValue": 40,
     "maxLevel": 10,
-    "unlockAchievement": "Naked and Unafraid"
+    "unlockAchievement": "Naked and Unafraid",
+    "unlockWorld": "Blunder Hills"
   },
   "Muscle Memory": {
     "bonusCurve": {"kind": "add", "per": 0.02, "base": 0.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -189,7 +204,8 @@
     "levelText": "Next Lv: +{% dmg per action",
     "baseValue": 0.5,
     "maxLevel": 10,
-    "unlockAchievement": "20 Bundles of Jungle"
+    "unlockAchievement": "20 Bundles of Jungle",
+    "unlockWorld": "Blunder Hills"
   },
   "Boss Skull": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -201,7 +217,8 @@
     "levelText": "Next Lv: +{% Boss Damage",
     "baseValue": 20,
     "maxLevel": 8,
-    "unlockAchievement": "Shut it Poochy"
+    "unlockAchievement": "Shut it Poochy",
+    "unlockWorld": "Blunder Hills"
   },
   "Golden Dice": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -213,7 +230,8 @@
     "levelText": "Next Lv: +{% extra dice chance based on Cash.",
     "baseValue": 10,
     "maxLevel": 5,
-    "unlockAchievement": "2 Tons of Iron"
+    "unlockAchievement": "2 Tons of Iron",
+    "unlockWorld": "Blunder Hills"
   },
   "Plump Dice": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -225,7 +243,8 @@
     "levelText": "Next Lv: +{% extra dice chance based on HP.",
     "baseValue": 10,
     "maxLevel": 5,
-    "unlockAchievement": "Croakin' Froge"
+    "unlockAchievement": "Croakin' Froge",
+    "unlockWorld": "Frostbite Tundra"
   },
   "Recycler": {
     "bonusCurve": {"kind": "add", "per": 0.5, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -237,7 +256,8 @@
     "levelText": "Next Lv: +{% chance for extra item",
     "baseValue": 5,
     "maxLevel": 30,
-    "unlockAchievement": "Specializational!"
+    "unlockAchievement": "Specializational!",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Sucker Punch": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -249,7 +269,8 @@
     "levelText": "Next Lv: +{% Crit Dmg",
     "baseValue": 30,
     "maxLevel": 5,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Thorny Rose": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 13, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -261,7 +282,8 @@
     "levelText": "Next Lv: +{ max HP",
     "baseValue": 13,
     "maxLevel": 5,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Battery": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -273,7 +295,8 @@
     "levelText": "Next Lv: +{% cooldown reduction.",
     "baseValue": 25,
     "maxLevel": 5,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Liars Craps": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 15, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -285,7 +308,8 @@
     "levelText": "Next Lv: +{% DR, -{% Max HP",
     "baseValue": 15,
     "maxLevel": 5,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Blood Vial": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -297,7 +321,8 @@
     "levelText": "Next Lv: +{% Max Cap",
     "baseValue": 30,
     "maxLevel": 5,
-    "unlockAchievement": "Colosseum Contender"
+    "unlockAchievement": "Colosseum Contender",
+    "unlockWorld": "Blunder Hills"
   },
   "Fashion Sense": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -309,7 +334,8 @@
     "levelText": "Next Lv: +{% rare equip chance",
     "baseValue": 25,
     "maxLevel": 8,
-    "unlockAchievement": "Careful, it's Sharp!"
+    "unlockAchievement": "Careful, it's Sharp!",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Can of Varnish": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -321,7 +347,8 @@
     "levelText": "Next Lv: +{% higher dmg bonus from Rusty Blades",
     "baseValue": 30,
     "maxLevel": 6,
-    "unlockAchievement": "Bigtime Bloacher"
+    "unlockAchievement": "Bigtime Bloacher",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Spare Change": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -333,7 +360,8 @@
     "levelText": "Next Lv: +{% Cash Found",
     "baseValue": 50,
     "maxLevel": 6,
-    "unlockAchievement": "Wode Together"
+    "unlockAchievement": "Wode Together",
+    "unlockWorld": "Blunder Hills"
   },
   "Sneaky Cap": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -345,7 +373,8 @@
     "levelText": "Next Lv: +{% crit chance per minute",
     "baseValue": 10,
     "maxLevel": 5,
-    "unlockAchievement": "Well Learned"
+    "unlockAchievement": "Well Learned",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Ninja Smoke": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -357,7 +386,8 @@
     "levelText": "Next Lv: +{ seconds",
     "baseValue": 2,
     "maxLevel": 10,
-    "unlockAchievement": "Hammer Bub"
+    "unlockAchievement": "Hammer Bub",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Tortoise Shell": {
     "bonusCurve": {"kind": "add", "per": 0.2, "base": 6, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -369,7 +399,8 @@
     "levelText": "Next Lv: +{% max cap",
     "baseValue": 6,
     "maxLevel": 5,
-    "unlockAchievement": "Jellyfish Jelly"
+    "unlockAchievement": "Jellyfish Jelly",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Vampire Fangs": {
     "bonusCurve": {"kind": "add", "per": 2.5, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -381,7 +412,8 @@
     "levelText": "Next Lv: {% chance to heal on kill",
     "baseValue": 50,
     "maxLevel": 8,
-    "unlockAchievement": "Right to Bear Iron"
+    "unlockAchievement": "Right to Bear Iron",
+    "unlockWorld": "Blunder Hills"
   },
   "Dead Book": {
     "bonusCurve": {"kind": "add", "per": 0.05, "base": 0.6, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -393,7 +425,8 @@
     "levelText": "Next Lv: +{% Dmg and Crit chance.",
     "baseValue": 0.6,
     "maxLevel": 5,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Armadillo": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -405,7 +438,8 @@
     "levelText": "Next Lv: +{ Base DMG per 10 Max HP.",
     "baseValue": 3,
     "maxLevel": 5,
-    "unlockAchievement": null
+    "unlockAchievement": null,
+    "unlockWorld": null
   },
   "Spiky Spine": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 120, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -417,7 +451,8 @@
     "levelText": "Next Lv: +{% retaliation dmg",
     "baseValue": 120,
     "maxLevel": 6,
-    "unlockAchievement": "Blunder Skull"
+    "unlockAchievement": "Blunder Skull",
+    "unlockWorld": "Frostbite Tundra"
   },
   "Single Cut": {
     "bonusCurve": {"kind": "add", "per": 0.2, "base": 6, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -429,7 +464,8 @@
     "levelText": "Next Lv: +{% damage.",
     "baseValue": 6,
     "maxLevel": 5,
-    "unlockAchievement": "Vial Noob"
+    "unlockAchievement": "Vial Noob",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "RNG Voucher": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -441,7 +477,8 @@
     "levelText": "Next Lv: +{% chance",
     "baseValue": 10,
     "maxLevel": 5,
-    "unlockAchievement": "Souped Up Salts"
+    "unlockAchievement": "Souped Up Salts",
+    "unlockWorld": "Frostbite Tundra"
   },
   "Prepaid Debit Card": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -453,7 +490,8 @@
     "levelText": "Next Lv: {x Money Multiplier",
     "baseValue": 1.5,
     "maxLevel": 4,
-    "unlockAchievement": "Michelin Ranked"
+    "unlockAchievement": "Michelin Ranked",
+    "unlockWorld": "Hyperion Nebula"
   },
   "Super Soda": {
     "bonusCurve": {"kind": "add", "per": 0.2, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -465,7 +503,8 @@
     "levelText": "Next Lv: +{% mana regen.",
     "baseValue": 5,
     "maxLevel": 5,
-    "unlockAchievement": "Milky Wayfarer"
+    "unlockAchievement": "Milky Wayfarer",
+    "unlockWorld": "Hyperion Nebula"
   },
   "3 of a Kind": {
     "bonusCurve": {"kind": "add", "per": 0.6, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -477,7 +516,8 @@
     "levelText": "Next Lv: +{% chance for +2 more",
     "baseValue": 5,
     "maxLevel": 5,
-    "unlockAchievement": "Good Plate"
+    "unlockAchievement": "Good Plate",
+    "unlockWorld": "Hyperion Nebula"
   },
   "Angelite": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -489,7 +529,8 @@
     "levelText": "Next Lv: +{% drop rate.",
     "baseValue": 20,
     "maxLevel": 5,
-    "unlockAchievement": "Smirky Souls"
+    "unlockAchievement": "Smirky Souls",
+    "unlockWorld": "Frostbite Tundra"
   },
   "Genesis Sphere": {
     "bonusCurve": {"kind": "add", "per": 0.3, "base": 18.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -501,7 +542,8 @@
     "levelText": "Next Lv: +{% chance for genesis.",
     "baseValue": 18.5,
     "maxLevel": 5,
-    "unlockAchievement": "Good Times Roll"
+    "unlockAchievement": "Good Times Roll",
+    "unlockWorld": "Frostbite Tundra"
   },
   "Shattered Mirror": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -513,7 +555,8 @@
     "levelText": "Next Lv: +{% recast chance",
     "baseValue": 25,
     "maxLevel": 5,
-    "unlockAchievement": "Efaunt Trumped"
+    "unlockAchievement": "Efaunt Trumped",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Transmogrifier Box": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -525,7 +568,8 @@
     "levelText": "Next Lv: +{ more ZAP!",
     "baseValue": 1,
     "maxLevel": 5,
-    "unlockAchievement": "Vial Connoisseur"
+    "unlockAchievement": "Vial Connoisseur",
+    "unlockWorld": "Yum-Yum Desert"
   },
   "Coin Flip": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -537,7 +581,8 @@
     "levelText": "Next Lv: +{ flippy wippy boo.",
     "baseValue": 10,
     "maxLevel": 5,
-    "unlockAchievement": "Mutant Massacrer"
+    "unlockAchievement": "Mutant Massacrer",
+    "unlockWorld": "Hyperion Nebula"
   },
   "Horn of the Foal": {
     "bonusCurve": {"kind": "add", "per": 15, "base": 600, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -549,7 +594,8 @@
     "levelText": "Next Lv: +{% crit dmg, all else equal.",
     "baseValue": 600,
     "maxLevel": 10,
-    "unlockAchievement": "House Flipper"
+    "unlockAchievement": "House Flipper",
+    "unlockWorld": "Blunder Hills"
   },
   "Stone of the Bulwark": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 500, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -561,7 +607,8 @@
     "levelText": "Next Lv: +{% damage, all else equal.",
     "baseValue": 500,
     "maxLevel": 10,
-    "unlockAchievement": "I Sawed..."
+    "unlockAchievement": "I Sawed...",
+    "unlockWorld": "Frostbite Tundra"
   },
   "Triad of Manafine": {
     "bonusCurve": {"kind": "add", "per": 0.1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -573,6 +620,7 @@
     "levelText": "Next Lv: +{% mana regen per hit.",
     "baseValue": 2,
     "maxLevel": 10,
-    "unlockAchievement": "Matrix Wickermen"
+    "unlockAchievement": "Matrix Wickermen",
+    "unlockWorld": "Hyperion Nebula"
   }
 }

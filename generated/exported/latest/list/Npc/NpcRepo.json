@@ -183,6 +183,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Poops Defeated:", "target": "40", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Time Left:", "target": "1", "comparison": "GreaterEqual", "start": "200"}
@@ -207,6 +209,8 @@
         "itemRequirements": [
           {"item": "Quest14", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneT2", "quantity": 2, "kind": "Item"},
@@ -227,6 +231,8 @@
         "itemRequirements": [
           {"item": "JobApplication", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 45,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentTools10", "quantity": 1, "kind": "Item"},
@@ -326,6 +332,8 @@
         "itemRequirements": [
           {"item": "Secretstone", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Experience0", "quantity": 1337, "kind": "Experience"},
@@ -678,6 +686,8 @@
           {"item": "TreeInterior1", "quantity": 500, "kind": "Item"},
           {"item": "Iron", "quantity": 1500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues8", "quantity": 12, "kind": "Item"},
@@ -697,6 +707,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Unclothed Kills:", "target": "30", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -722,6 +734,8 @@
           {"item": "EquipmentShoes7", "quantity": 2, "kind": "Item"},
           {"item": "EquipmentShoes9", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentShirts17", "quantity": 1, "kind": "Item"},
@@ -742,6 +756,8 @@
         "itemRequirements": [
           {"item": "Quest15", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken12", "quantity": 1, "kind": "Item"},
@@ -823,6 +839,8 @@
         "itemRequirements": [
           {"item": "SmithingHammerChisel", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues1", "quantity": 1, "kind": "Item"}
@@ -891,6 +909,8 @@
         "itemRequirements": [
           {"item": "BobJoePickle", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ObolBronzeDamage", "quantity": 1, "kind": "Item"}
@@ -1079,6 +1099,8 @@
         "itemRequirements": [
           {"item": "OakTree", "quantity": 3, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "MaxCapBagT1", "quantity": 1, "kind": "Item"},
@@ -1100,6 +1122,8 @@
         "itemRequirements": [
           {"item": "OakTree", "quantity": 30, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentToolsHatchet0", "quantity": 1, "kind": "Item"},
@@ -1120,6 +1144,8 @@
         "itemRequirements": [
           {"item": "OakTree", "quantity": 1000, "kind": "Item"}
         ],
+        "levelRequirement": 10,
+        "levelType": 3,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentHats4Choppin", "quantity": 1, "kind": "Item"},
@@ -1140,6 +1166,8 @@
         "itemRequirements": [
           {"item": "ForestTree", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken5", "quantity": 1, "kind": "Item"},
@@ -1737,6 +1765,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Green Spores:",
@@ -1763,6 +1793,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Craft Boxing Gloves:",
@@ -1794,6 +1826,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 14,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Reach map 2:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -1826,6 +1860,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 18,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Spend Talent Points:",
@@ -1853,6 +1889,8 @@
         "itemRequirements": [
           {"item": "Quest1", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentTools1", "quantity": 1, "kind": "Item"},
@@ -1872,6 +1910,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 26,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Farmer Brim Crafted:",
@@ -1904,6 +1944,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 50,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Reach Map 3:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Get a Class:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -1929,6 +1971,8 @@
         "itemRequirements": [
           {"item": "Quest6", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "InvBag3", "quantity": 1, "kind": "Item"},
@@ -1947,6 +1991,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 40,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Reach Boss Room:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Portals Unlocked:", "target": "7", "comparison": "GreaterEqual", "start": "0"}
@@ -1969,6 +2015,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 43,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Amarok Boss Defeated:",
@@ -2005,6 +2053,8 @@
           {"item": "BadgeG2", "quantity": 1, "kind": "Item"},
           {"item": "BadgeG3", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 50,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy6", "quantity": 1, "kind": "Item"}
@@ -2022,6 +2072,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 53,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Claim AFK on 2nd Char:",
@@ -2236,6 +2288,8 @@
           {"item": "Iron", "quantity": 200, "kind": "Item"},
           {"item": "FoodPotMana1", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "FoodMining1", "quantity": 200, "kind": "Item"},
@@ -2259,6 +2313,8 @@
           {"item": "IronBar", "quantity": 100, "kind": "Item"},
           {"item": "EquipmentStatues1", "quantity": 20, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneA1b", "quantity": 5, "kind": "Item"},
@@ -2282,6 +2338,8 @@
           {"item": "CraftMat5", "quantity": 300, "kind": "Item"},
           {"item": "CraftMat1", "quantity": 600, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues2", "quantity": 2, "kind": "Item"},
@@ -2591,6 +2649,8 @@
         "itemRequirements": [
           {"item": "Copper", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "OilBarrel4", "quantity": 1, "kind": "Item"},
@@ -2611,6 +2671,8 @@
         "itemRequirements": [
           {"item": "CopperBar", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Experience1", "quantity": 20, "kind": "Experience"},
@@ -2629,6 +2691,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Upgrades Bought:", "target": "2", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -2652,6 +2716,8 @@
         "itemRequirements": [
           {"item": "Quest16", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 11,
+        "levelType": 1,
         "customRequirements": [],
         "rewards": [
           {"item": "TalentBook1", "quantity": 362640, "kind": "Talent"},
@@ -2672,6 +2738,8 @@
         "itemRequirements": [
           {"item": "Quest16", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken6", "quantity": 1, "kind": "Item"},
@@ -3211,6 +3279,8 @@
         "itemRequirements": [
           {"item": "EquipmentShirts1", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "MaxCapBag6", "quantity": 1, "kind": "Item"},
@@ -3233,6 +3303,8 @@
           {"item": "Quest3", "quantity": 3, "kind": "Item"},
           {"item": "Quest4", "quantity": 3, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentPendant9", "quantity": 1, "kind": "Item"},
@@ -3251,6 +3323,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Mushrooms Defeated:",
@@ -3279,6 +3353,8 @@
           {"item": "Grasslands2", "quantity": 200, "kind": "Item"},
           {"item": "Grasslands3", "quantity": 100, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "FoodG1", "quantity": 3, "kind": "Item"},
@@ -3301,6 +3377,8 @@
           {"item": "BirchTree", "quantity": 1500, "kind": "Item"},
           {"item": "Leaf1", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "FoodG1", "quantity": 5, "kind": "Item"},
@@ -3324,6 +3402,8 @@
           {"item": "IronBar", "quantity": 100, "kind": "Item"},
           {"item": "SmithingHammerChisel", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "FoodG2", "quantity": 2, "kind": "Item"},
@@ -3343,6 +3423,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 31,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Teacup Retrieved:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -3374,6 +3456,8 @@
           {"item": "EquipmentHats18", "quantity": 1, "kind": "Item"},
           {"item": "FoodHealth6", "quantity": 500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "FoodG2", "quantity": 10, "kind": "Item"},
@@ -3394,6 +3478,8 @@
         "itemRequirements": [
           {"item": "Meatloaf", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "FoodG3", "quantity": 1, "kind": "Item"},
@@ -3415,6 +3501,8 @@
         "itemRequirements": [
           {"item": "DesertA3b", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 1, "kind": "Item"},
@@ -3436,6 +3524,8 @@
         "itemRequirements": [
           {"item": "MidnightCookie", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest9", "quantity": 1, "kind": "Item"},
@@ -3456,6 +3546,8 @@
         "itemRequirements": [
           {"item": "Quest9", "quantity": 30, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy1", "quantity": 1, "kind": "Item"}
@@ -3634,6 +3726,8 @@
         "itemRequirements": [
           {"item": "EquipmentToolsHatchet3", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA4", "quantity": 1, "kind": "Item"},
@@ -3654,6 +3748,8 @@
         "itemRequirements": [
           {"item": "EquipmentHats8", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampB6", "quantity": 1, "kind": "Item"},
@@ -3675,6 +3771,8 @@
         "itemRequirements": [
           {"item": "Jungle1", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": 7,
+        "levelType": 3,
         "customRequirements": [],
         "rewards": [
           {"item": "InvStorage1", "quantity": 1, "kind": "Item"},
@@ -3910,6 +4008,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Buy Stamp from Shop:",
@@ -4203,6 +4303,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Achieve Level 10:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -4223,6 +4325,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 24,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Select a New Class:",
@@ -4249,6 +4353,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 18,
         "itemRequirements": [],
+        "levelRequirement": 40,
+        "levelType": 0,
         "customRequirements": [
           {
             "description": "House Monster Found:",
@@ -4275,6 +4381,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 21,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Baba Yaga Defeated:",
@@ -4471,6 +4579,8 @@
         "itemRequirements": [
           {"item": "Peanut", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneZ1", "quantity": 1, "kind": "Item"},
@@ -4491,6 +4601,8 @@
         "itemRequirements": [
           {"item": "Peanut", "quantity": 200, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneZ1", "quantity": 2, "kind": "Item"},
@@ -4511,6 +4623,8 @@
         "itemRequirements": [
           {"item": "Peanut", "quantity": 400, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneZ1", "quantity": 3, "kind": "Item"},
@@ -4661,6 +4775,8 @@
         "itemRequirements": [
           {"item": "Peanut", "quantity": 500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "SmithingRecipes1", "quantity": 51, "kind": "Recipe"},
@@ -4681,6 +4797,8 @@
         "itemRequirements": [
           {"item": "PeanutG", "quantity": 5, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneZ1", "quantity": 1, "kind": "Item"},
@@ -4699,6 +4817,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Become a Journeyman:",
@@ -4923,6 +5043,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Mining Lv", "target": "32", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Smithing Lv:", "target": "35", "comparison": "GreaterEqual", "start": "0"},
@@ -4945,6 +5067,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Fishing Lv", "target": "23", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Alchemy:", "target": "25", "comparison": "GreaterEqual", "start": "0"},
@@ -4968,6 +5092,8 @@
         "itemRequirements": [
           {"item": "Quest48", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 20, "kind": "Item"},
@@ -4987,6 +5113,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Become a Maestro:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -5385,6 +5513,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Slimes Defeated", "target": "10", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Time Left:", "target": "1", "comparison": "GreaterEqual", "start": "140"}
@@ -5409,6 +5539,8 @@
         "itemRequirements": [
           {"item": "Quest7", "quantity": 4, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues2", "quantity": 5, "kind": "Item"},
@@ -5431,6 +5563,8 @@
           {"item": "Jungle3", "quantity": 2, "kind": "Item"},
           {"item": "BirchTree", "quantity": 3, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest6", "quantity": 1, "kind": "Item"},
@@ -5450,6 +5584,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 24,
         "itemRequirements": [],
+        "levelRequirement": 30,
+        "levelType": 0,
         "customRequirements": [
           {"description": "AFK at Spores:", "target": "14400", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -5470,6 +5606,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 27,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "AFK at Frogs:", "target": "28800", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -5490,6 +5628,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 30,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "AFK at Slimes:", "target": "57600", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -5704,6 +5844,8 @@
           {"item": "Jungle1", "quantity": 5, "kind": "Item"},
           {"item": "Grasslands3", "quantity": 5, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "MaxCapBag10", "quantity": 1, "kind": "Item"},
@@ -5723,6 +5865,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Choppin Score:", "target": "20", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -5746,6 +5890,8 @@
         "itemRequirements": [
           {"item": "Quest21", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentRings13", "quantity": 1, "kind": "Item"},
@@ -5764,6 +5910,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Meet New People:", "target": "35", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Make Some Friends:", "target": "0", "comparison": "GreaterEqual", "start": "0"}
@@ -5788,6 +5936,8 @@
         "itemRequirements": [
           {"item": "ToiletTree", "quantity": 100, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken9", "quantity": 1, "kind": "Item"},
@@ -6008,6 +6158,8 @@
           {"item": "Forest2", "quantity": 10, "kind": "Item"},
           {"item": "CraftMat5", "quantity": 25, "kind": "Item"}
         ],
+        "levelRequirement": 60,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues6", "quantity": 50, "kind": "Item"},
@@ -6026,6 +6178,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Rich Guy Invited:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Happy Guy Invited:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -6048,6 +6202,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Goblins Defeated:",
@@ -6079,6 +6235,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 15,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Boss Kills:", "target": "5", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Speedy Kill:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -6303,6 +6461,8 @@
         "itemRequirements": [
           {"item": "Quest12", "quantity": 3, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Key1", "quantity": 6, "kind": "Item"}
@@ -6322,6 +6482,8 @@
         "itemRequirements": [
           {"item": "Quest17", "quantity": 25, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken13", "quantity": 1, "kind": "Item"},
@@ -6391,6 +6553,8 @@
         "itemRequirements": [
           {"item": "Crystal1", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
@@ -6471,6 +6635,8 @@
         "itemRequirements": [
           {"item": "Crystal2", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 3, "kind": "Item"},
@@ -6670,6 +6836,8 @@
         "itemRequirements": [
           {"item": "StampA8", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"},
@@ -6690,6 +6858,8 @@
         "itemRequirements": [
           {"item": "StampC3", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon1", "quantity": 4, "kind": "Item"},
@@ -6713,6 +6883,8 @@
           {"item": "StampA3", "quantity": 5, "kind": "Item"},
           {"item": "StampA12", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampC6", "quantity": 1, "kind": "Item"},
@@ -6732,6 +6904,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 14,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Total Stamp Lv:", "target": "500", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -6846,6 +7020,8 @@
           {"item": "EquipmentBows3", "quantity": 1, "kind": "Item"},
           {"item": "EquipmentWands2", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 50,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 50, "kind": "Item"},
@@ -7048,6 +7224,8 @@
           {"item": "EquipmentPants10", "quantity": 1, "kind": "Item"},
           {"item": "EquipmentShoes9", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA9", "quantity": 1, "kind": "Item"},
@@ -7069,6 +7247,8 @@
         "itemRequirements": [
           {"item": "Quest22", "quantity": 300, "kind": "Item"}
         ],
+        "levelRequirement": 21,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA14", "quantity": 1, "kind": "Item"},
@@ -7090,6 +7270,8 @@
           {"item": "Quest22", "quantity": 5000, "kind": "Item"},
           {"item": "Quest23", "quantity": 1000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA16", "quantity": 1, "kind": "Item"},
@@ -7112,6 +7294,8 @@
           {"item": "Quest23", "quantity": 300000, "kind": "Item"},
           {"item": "Quest24", "quantity": 500000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampC7", "quantity": 1, "kind": "Item"},
@@ -7332,6 +7516,8 @@
           {"item": "FoodHealth6", "quantity": 100, "kind": "Item"},
           {"item": "DesertA3", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"},
@@ -7351,6 +7537,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Select a Sub Class:",
@@ -7516,6 +7704,8 @@
         "itemRequirements": [
           {"item": "Bug2", "quantity": 1500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampB17", "quantity": 1, "kind": "Item"},
@@ -7534,6 +7724,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Cans In-a-row:", "target": "3", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -7728,6 +7920,8 @@
           {"item": "Fish2", "quantity": 100, "kind": "Item"},
           {"item": "Fish3", "quantity": 25, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Weight2", "quantity": 1, "kind": "Item"},
@@ -7747,6 +7941,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Fish Caught:", "target": "5", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Time Left:", "target": "1", "comparison": "GreaterEqual", "start": "121"}
@@ -7770,6 +7966,8 @@
         "itemRequirements": [
           {"item": "Fish1", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken26", "quantity": 1, "kind": "Item"},
@@ -7939,6 +8137,8 @@
         "itemRequirements": [
           {"item": "Fish1", "quantity": 20, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Weight1", "quantity": 1, "kind": "Item"},
@@ -7958,6 +8158,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Fish Minigame Score:",
@@ -7984,6 +8186,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Fishing Score Total:",
@@ -8010,6 +8214,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Catch the Whale:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -8132,6 +8338,8 @@
         "itemRequirements": [
           {"item": "Quest13", "quantity": 5, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Experience0", "quantity": 10000, "kind": "Experience"},
@@ -8412,6 +8620,8 @@
         "itemRequirements": [
           {"item": "Bullet", "quantity": 300, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneW6", "quantity": 2, "kind": "Item"},
@@ -8433,6 +8643,8 @@
         "itemRequirements": [
           {"item": "EquipmentHats9", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues1", "quantity": 7, "kind": "Item"},
@@ -8451,6 +8663,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 15,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Plan-It Express Orders:",
@@ -8478,6 +8692,8 @@
         "itemRequirements": [
           {"item": "Quest45", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 42,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken16", "quantity": 1, "kind": "Item"}
@@ -8714,6 +8930,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Potato Kills:", "target": "750", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -8735,6 +8953,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Bullets Crafted:", "target": "225", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Unopened Chest:", "target": "1", "comparison": "GreaterEqual", "start": "1"}
@@ -8757,6 +8977,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 14,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Epic KO:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -8777,6 +8999,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 18,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Players spoken to:",
@@ -9006,6 +9230,8 @@
           {"item": "FoodHealth6", "quantity": 1, "kind": "Item"},
           {"item": "FoodHealth7", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Key2", "quantity": 5, "kind": "Item"}
@@ -9023,6 +9249,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Moonmen Defeated:",
@@ -9052,6 +9280,8 @@
           {"item": "SnowB1", "quantity": 2500, "kind": "Item"},
           {"item": "SnowB2", "quantity": 2500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Key2", "quantity": 5, "kind": "Item"},
@@ -9359,6 +9589,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Coins Collected:", "target": "15", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -9379,6 +9611,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Hoops In-A-Row:", "target": "15", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Total Hoops", "target": "90", "comparison": "GreaterEqual", "start": "0"}
@@ -9405,6 +9639,8 @@
           {"item": "GoldricP2", "quantity": 200, "kind": "Item"},
           {"item": "GoldricP3", "quantity": 200, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
@@ -9425,6 +9661,8 @@
         "itemRequirements": [
           {"item": "Sewers1b", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 7, "kind": "Item"},
@@ -9443,6 +9681,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 18,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Wear All Gold", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -9464,6 +9704,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 25,
         "itemRequirements": [],
+        "levelRequirement": 61,
+        "levelType": 0,
         "customRequirements": [
           {
             "description": "Defeat Sandcastles:",
@@ -9711,6 +9953,8 @@
         "itemRequirements": [
           {"item": "CraftMat1", "quantity": 20000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "BobJoePickle", "quantity": 1, "kind": "Item"},
@@ -9733,6 +9977,8 @@
           {"item": "Timecandy2", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 5, "kind": "Item"}
         ],
+        "levelRequirement": 35,
+        "levelType": 4,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentRingsFishing1", "quantity": 1, "kind": "Item"},
@@ -9754,6 +10000,8 @@
           {"item": "Fish6", "quantity": 40000, "kind": "Item"},
           {"item": "BobJoePickle", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 40,
+        "levelType": 4,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon3", "quantity": 5, "kind": "Item"},
@@ -9775,6 +10023,8 @@
           {"item": "Fish8", "quantity": 250000, "kind": "Item"},
           {"item": "BobJoePickle", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 50,
+        "levelType": 4,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentRingsFishing2", "quantity": 1, "kind": "Item"},
@@ -9797,6 +10047,8 @@
           {"item": "Bug7", "quantity": 75000, "kind": "Item"},
           {"item": "BobJoePickle", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": 70,
+        "levelType": 4,
         "customRequirements": [],
         "rewards": [
           {"item": "Pearl1", "quantity": 100, "kind": "Item"},
@@ -9818,6 +10070,8 @@
         "itemRequirements": [
           {"item": "Fish10", "quantity": 1000, "kind": "Item"}
         ],
+        "levelRequirement": 90,
+        "levelType": 4,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentRingsFishing3", "quantity": 1, "kind": "Item"},
@@ -9945,6 +10199,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Boops Bopped:", "target": "30", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -9966,6 +10222,8 @@
         "itemRequirements": [
           {"item": "Sewers3", "quantity": 777, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentRings6", "quantity": 1, "kind": "Item"},
@@ -10245,6 +10503,8 @@
         "itemRequirements": [
           {"item": "DesertA2", "quantity": 4200, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneHelm6", "quantity": 3, "kind": "Item"},
@@ -10265,6 +10525,8 @@
         "itemRequirements": [
           {"item": "FoodPotRe1", "quantity": 8500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "InvStorage11", "quantity": 1, "kind": "Item"},
@@ -10283,6 +10545,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Survive being Eaten:",
@@ -10315,6 +10579,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 17,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Other players lured:",
@@ -10542,6 +10808,8 @@
         "itemRequirements": [
           {"item": "Quest18", "quantity": 10, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StoneZ1", "quantity": 3, "kind": "Item"},
@@ -10561,6 +10829,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Blue Alch Vials:", "target": "13", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -10582,6 +10852,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Reach Ol' Straightaway:",
@@ -10608,6 +10880,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": 70,
+        "levelType": 0,
         "customRequirements": [
           {
             "description": "Secret Boss Defeated:",
@@ -10833,6 +11107,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Platform 1 Found:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Platform 2 Found:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -10859,6 +11135,8 @@
           {"item": "DesertC2", "quantity": 2500, "kind": "Item"},
           {"item": "DesertC3", "quantity": 2500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
@@ -10878,6 +11156,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": 70,
+        "levelType": 0,
         "customRequirements": [
           {"description": "Up's Given:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -10898,6 +11178,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Puzzle Complete:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11061,6 +11343,8 @@
           {"item": "ForestTree", "quantity": 1000, "kind": "Item"},
           {"item": "Quest41", "quantity": 5, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 1, "kind": "Item"}
@@ -11082,6 +11366,8 @@
           {"item": "Quest41", "quantity": 5, "kind": "Item"},
           {"item": "TreeInterior1b", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken14", "quantity": 1, "kind": "Item"},
@@ -11739,6 +12025,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Kill Pots:", "target": "99999", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11759,6 +12047,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "No-Hat Kill:", "target": "20", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11780,6 +12070,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Characters Created:",
@@ -11807,6 +12099,8 @@
         "itemRequirements": [
           {"item": "Quest19", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon1", "quantity": 5, "kind": "Item"},
@@ -11826,6 +12120,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 20,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Bubble Unlocked:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Distilled Water:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -11848,6 +12144,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 23,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Vials Unlocked:", "target": "2", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11867,6 +12165,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 25,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Criminal Found:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11890,6 +12190,8 @@
         "itemRequirements": [
           {"item": "Quest20", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "InvBag5", "quantity": 1, "kind": "Item"},
@@ -11911,6 +12213,8 @@
           {"item": "CraftMat9", "quantity": 100, "kind": "Item"},
           {"item": "CraftMat5", "quantity": 750, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentHats30", "quantity": 1, "kind": "Item"},
@@ -11929,6 +12233,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 39,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Steal from Goldric:",
@@ -11954,6 +12260,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 45,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Resold Dubloons:", "target": "10", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11974,6 +12282,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 48,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Donations Made:", "target": "4", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -11994,6 +12304,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 51,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Geezers Helped:", "target": "100", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -12013,6 +12325,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 55,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Efaunt Defeated:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Crystal Stolen:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -12039,6 +12353,8 @@
           {"item": "BadgeD2", "quantity": 1, "kind": "Item"},
           {"item": "BadgeD3", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy11", "quantity": 1, "kind": "Item"}
@@ -12135,6 +12451,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Frogs Defeated:", "target": "7", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -12514,6 +12832,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Mimics Defeated:", "target": "21", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Time Remaining:", "target": "1", "comparison": "GreaterEqual", "start": "69"}
@@ -12537,6 +12857,8 @@
         "itemRequirements": [
           {"item": "DesertB1", "quantity": 2500, "kind": "Item"}
         ],
+        "levelRequirement": 45,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy1", "quantity": 2, "kind": "Item"},
@@ -12556,6 +12878,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": 55,
+        "levelType": 0,
         "customRequirements": [
           {
             "description": "Colosseum Score:",
@@ -12581,6 +12905,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": 65,
+        "levelType": 0,
         "customRequirements": [
           {"description": "Waves Completed:", "target": "15", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -12608,6 +12934,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 20,
         "itemRequirements": [],
+        "levelRequirement": 75,
+        "levelType": 0,
         "customRequirements": [
           {"description": "1st Colosseum:", "target": "180", "comparison": "GreaterEqual", "start": "0"},
           {"description": "2nd Colosseum:", "target": "180", "comparison": "GreaterEqual", "start": "0"},
@@ -12631,6 +12959,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 26,
         "itemRequirements": [],
+        "levelRequirement": 130,
+        "levelType": 0,
         "customRequirements": [
           {"description": "Win W4 Colosseum:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -12651,6 +12981,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 29,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Win W5 Colosseum:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -12672,6 +13004,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 32,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Win W6 Colosseum:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -12860,6 +13194,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Mafiosos Defeated:",
@@ -12886,6 +13222,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Mafiosos Defeated:",
@@ -12922,6 +13260,8 @@
           {"item": "Quest33", "quantity": 1, "kind": "Item"},
           {"item": "Quest34", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": 55,
+        "levelType": 0,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA28", "quantity": 1, "kind": "Item"},
@@ -13099,6 +13439,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Ghosts Defeated:", "target": "6", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -13123,6 +13465,8 @@
           {"item": "DesertA1b", "quantity": 1, "kind": "Item"},
           {"item": "Quest19", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest30", "quantity": 15, "kind": "Item"},
@@ -13141,6 +13485,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Mobs Defeated:", "target": "100", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -13247,6 +13593,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Constellation A-2:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -13379,6 +13727,8 @@
         "itemRequirements": [
           {"item": "Quest39", "quantity": 3, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest40", "quantity": 7, "kind": "Item"},
@@ -13397,6 +13747,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Heart Slimes:",
@@ -13539,6 +13891,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Open Egg Capsule:", "target": "5", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -13560,6 +13914,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Find New Gold Egg:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -13650,6 +14006,8 @@
         "itemRequirements": [
           {"item": "SnowA2", "quantity": 250, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 25, "kind": "Item"},
@@ -14108,6 +14466,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Refinery Turned On:",
@@ -14138,6 +14498,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Buy Trap from Shop:",
@@ -14169,6 +14531,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "3D Printer Built:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -14196,6 +14560,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Summon Goblin Gorefest:",
@@ -14227,6 +14593,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 20,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Take Samples:", "target": "2", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14249,6 +14617,8 @@
         "itemRequirements": [
           {"item": "Quest59", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy2", "quantity": 3, "kind": "Item"}
@@ -14268,6 +14638,8 @@
         "itemRequirements": [
           {"item": "Quest60", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
@@ -14287,6 +14659,8 @@
         "itemRequirements": [
           {"item": "Quest61", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"}
@@ -14304,6 +14678,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 37,
         "itemRequirements": [],
+        "levelRequirement": 80,
+        "levelType": 0,
         "customRequirements": [
           {"description": "Chizoar Defeated:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14329,6 +14705,8 @@
           {"item": "BadgeI2", "quantity": 1, "kind": "Item"},
           {"item": "BadgeI3", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy15", "quantity": 1, "kind": "Item"}
@@ -14605,6 +14983,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Odd Dmg in a Row:", "target": "8", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14625,6 +15005,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Frog Defeated:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14645,6 +15027,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Cryo Kills:", "target": "3", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Spores Unharmed:", "target": "1", "comparison": "GreaterEqual", "start": "1"}
@@ -14665,6 +15049,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Coin Collected:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14688,6 +15074,8 @@
           {"item": "Timecandy1", "quantity": 5, "kind": "Item"},
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 3, "kind": "Item"}
@@ -14705,6 +15093,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 19,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Orbs Shattered:", "target": "18", "comparison": "GreaterEqual", "start": "0"},
           {"description": "No Injury:", "target": "1", "comparison": "GreaterEqual", "start": "1"}
@@ -14725,6 +15115,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 22,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "C. Chizoar Killed:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14894,6 +15286,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Neyeptunes Killed:",
@@ -14918,6 +15312,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Single Kill XP:", "target": "3200", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -14937,6 +15333,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Giant Eye's Killed:",
@@ -14964,6 +15362,8 @@
           {"item": "SnowC4a", "quantity": 4, "kind": "Item"},
           {"item": "SnowC4", "quantity": 14000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken33", "quantity": 1, "kind": "Item"}
@@ -15150,6 +15550,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Cryosnake:", "target": "20", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Time Left:", "target": "1", "comparison": "GreaterEqual", "start": "90"}
@@ -15172,6 +15574,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Monsters Defeated:",
@@ -15199,6 +15603,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Monsters Defeated:",
@@ -15495,6 +15901,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Shrines Placed:", "target": "4", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15514,6 +15922,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Coins on Ground:", "target": "75", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15533,6 +15943,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Pen Sample Size:", "target": "20", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15554,6 +15966,8 @@
         "itemRequirements": [
           {"item": "Quest62", "quantity": 4, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest60", "quantity": 1, "kind": "Item"},
@@ -15572,6 +15986,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 17,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Idle with Snouts:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15592,6 +16008,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 20,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Idle with LH:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15612,6 +16030,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 23,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Idle with Bill:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15751,6 +16171,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Jobs Completed:", "target": "15", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -15771,6 +16193,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Guards Defeated:", "target": "12", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -16051,6 +16475,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Tusks Dropped:", "target": "6", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Time Left:", "target": "1", "comparison": "GreaterEqual", "start": "50"}
@@ -16074,6 +16500,8 @@
         "itemRequirements": [
           {"item": "Bug5", "quantity": 200, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "GemP16", "quantity": 2, "kind": "Item"},
@@ -16095,6 +16523,8 @@
         "itemRequirements": [
           {"item": "SnowB2", "quantity": 8000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"}
@@ -16114,6 +16544,8 @@
         "itemRequirements": [
           {"item": "SnowB2a", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest59", "quantity": 1, "kind": "Item"},
@@ -16132,6 +16564,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Shovels in Place:", "target": "12", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -16152,6 +16586,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 19,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Shovels in Place:", "target": "15", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -16172,6 +16608,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 22,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Shovels in Place:", "target": "16", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -16325,6 +16763,8 @@
           {"item": "Leaf1", "quantity": 200, "kind": "Item"},
           {"item": "Leaf2", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
@@ -16343,6 +16783,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Xylobones Defeated:",
@@ -16368,6 +16810,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Bronze Chests:", "target": "7", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Silver Chests:", "target": "3", "comparison": "GreaterEqual", "start": "0"},
@@ -16451,6 +16895,8 @@
         "itemRequirements": [
           {"item": "Crystal3", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy9", "quantity": 1, "kind": "Item"},
@@ -16872,6 +17318,8 @@
           {"item": "Jungle2", "quantity": 12, "kind": "Item"},
           {"item": "TrapBoxSet1", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "TrapBoxSet1", "quantity": 1, "kind": "Item"},
@@ -16893,6 +17341,8 @@
           {"item": "Critter1", "quantity": 100, "kind": "Item"},
           {"item": "Critter1A", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 5, "kind": "Item"},
@@ -16914,6 +17364,8 @@
           {"item": "Critter2", "quantity": 250, "kind": "Item"},
           {"item": "Critter2A", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
@@ -16934,6 +17386,8 @@
           {"item": "Critter3", "quantity": 500, "kind": "Item"},
           {"item": "Critter3A", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ExpBalloon3", "quantity": 2, "kind": "Item"},
@@ -16955,6 +17409,8 @@
           {"item": "Critter4", "quantity": 1000, "kind": "Item"},
           {"item": "Critter4A", "quantity": 2, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"}
@@ -16975,6 +17431,8 @@
           {"item": "Critter5", "quantity": 1500, "kind": "Item"},
           {"item": "Critter5A", "quantity": 3, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"}
@@ -16995,6 +17453,8 @@
           {"item": "Critter6", "quantity": 2500, "kind": "Item"},
           {"item": "Critter6A", "quantity": 4, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"},
@@ -17016,6 +17476,8 @@
           {"item": "Critter7", "quantity": 4000, "kind": "Item"},
           {"item": "Critter7A", "quantity": 6, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ResetCompletedS", "quantity": 1, "kind": "Item"}
@@ -17036,6 +17498,8 @@
           {"item": "Critter8", "quantity": 8000, "kind": "Item"},
           {"item": "Critter8A", "quantity": 10, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ResetCompleted", "quantity": 4, "kind": "Item"}
@@ -17056,6 +17520,8 @@
           {"item": "Critter9", "quantity": 65000, "kind": "Item"},
           {"item": "Critter9A", "quantity": 1, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "ResetBox", "quantity": 1, "kind": "Item"},
@@ -17078,6 +17544,8 @@
           {"item": "Critter6A", "quantity": 250, "kind": "Item"},
           {"item": "Critter9A", "quantity": 100, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy10", "quantity": 1, "kind": "Item"}
@@ -17306,6 +17774,8 @@
         "itemRequirements": [
           {"item": "Refinery1", "quantity": 30, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA21", "quantity": 1, "kind": "Item"}
@@ -17325,6 +17795,8 @@
         "itemRequirements": [
           {"item": "Refinery2", "quantity": 50, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "StampA18", "quantity": 1, "kind": "Item"},
@@ -17343,6 +17815,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Giant Stache Mob:",
@@ -17370,6 +17844,8 @@
         "itemRequirements": [
           {"item": "FoodPotMana3", "quantity": 250, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken34", "quantity": 1, "kind": "Item"},
@@ -17487,6 +17963,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Open Summer Coolers:",
@@ -17512,6 +17990,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Plasti Dougs:",
@@ -17690,6 +18170,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Steps Completed:", "target": "6", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Treasure Dug up:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -17711,6 +18193,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Steps Completed:", "target": "7", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Treasure Dug up:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -17733,6 +18217,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Steps Completed:", "target": "8", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Treasure Dug up:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -17755,6 +18241,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Steps Completed:", "target": "8", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Treasure Dug up:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -17926,6 +18414,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Create a Party:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Invite someone:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -17946,6 +18436,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Be in Party of 3:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -17966,6 +18458,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Grandfrogger:",
@@ -18142,6 +18636,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Dungeon Attempted:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18162,6 +18658,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Snakenhotep:",
@@ -18187,6 +18685,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Snakenhotep 2:",
@@ -18412,6 +18912,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Defeat monsters:", "target": "50", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18432,6 +18934,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Play a Party Dungeon:",
@@ -18463,6 +18967,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Defeat Monsters:", "target": "300", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18483,6 +18989,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Say 'Boo' to People:",
@@ -18508,6 +19016,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat mobs in Party:",
@@ -18660,6 +19170,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Party Points:", "target": "200", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18680,6 +19192,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Party Points:", "target": "1400", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18700,6 +19214,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Party Points:", "target": "10000", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18850,6 +19366,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Lv.2 Meals:", "target": "3", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -18871,6 +19389,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Genetic Splicing LV:",
@@ -18904,6 +19424,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Croissant Discovered:",
@@ -19139,6 +19661,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Breed Green Mushroom:",
@@ -19164,6 +19688,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Pet Battle Won:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -19184,6 +19710,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Breed Squirrel:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Claim Spice:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -19206,6 +19734,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Start Recipe:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Finish Recipe:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -19233,6 +19763,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 17,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Upload Player to Lab:",
@@ -19355,6 +19887,8 @@
         "itemRequirements": [
           {"item": "Critter9", "quantity": 10000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Ladle", "quantity": 48, "kind": "Item"},
@@ -19377,6 +19911,8 @@
           {"item": "Critter6A", "quantity": 60, "kind": "Item"},
           {"item": "Critter3A", "quantity": 200, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Ladle", "quantity": 48, "kind": "Item"},
@@ -19468,6 +20004,8 @@
           {"item": "GalaxyA2", "quantity": 400, "kind": "Item"},
           {"item": "GalaxyA3", "quantity": 750, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Ladle", "quantity": 48, "kind": "Item"},
@@ -19586,6 +20124,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat the Greenie Gang:",
@@ -19610,6 +20150,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Select an Elite Class:",
@@ -19733,6 +20275,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Inner Voice Followed:",
@@ -19757,6 +20301,8 @@
         "inventorySpacesNeeded": 0,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Select a Master Class:",
@@ -19960,6 +20506,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Suggmas:",
@@ -19984,6 +20532,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Maccies:",
@@ -20008,6 +20558,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Mr BSs:",
@@ -20033,6 +20585,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Cheese Nubs:",
@@ -20228,6 +20782,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Sailing Gold Bars:",
@@ -20252,6 +20808,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Lightning Treasure:",
@@ -20276,6 +20834,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Multishroom Treasure:",
@@ -20300,6 +20860,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Rarest Treasure:",
@@ -20443,6 +21005,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Divinity Lv:", "target": "25", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -20464,6 +21028,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Divinity Lv:", "target": "50", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -20485,6 +21051,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Divinity Lv:", "target": "80", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -20655,6 +21223,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Listen to Muhmuguh:",
@@ -20680,6 +21250,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Upgrade Gaming Garden:",
@@ -20705,6 +21277,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Unlock 1st Divinity:",
@@ -20803,6 +21377,8 @@
           {"item": "LavaA2", "quantity": 1000, "kind": "Item"},
           {"item": "LavaA3", "quantity": 500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest72", "quantity": 4, "kind": "Item"},
@@ -20894,6 +21470,8 @@
           {"item": "SpiA2", "quantity": 1000, "kind": "Item"},
           {"item": "SpiA3", "quantity": 500, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "GemP30", "quantity": 2, "kind": "Item"},
@@ -20985,6 +21563,8 @@
           {"item": "w7A3", "quantity": 100, "kind": "Item"},
           {"item": "w7A5", "quantity": 100, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest108", "quantity": 2, "kind": "Item"},
@@ -21106,6 +21686,8 @@
           {"item": "GalaxyA1", "quantity": 878, "kind": "Item"},
           {"item": "GalaxyB2", "quantity": 592, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Quest70", "quantity": 50, "kind": "Item"},
@@ -21294,6 +21876,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Deathnote 1M Kills:",
@@ -21319,6 +21903,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Chaotic Chizoar:",
@@ -21344,6 +21930,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Mushroom kills:",
@@ -21369,6 +21957,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Become a Voidwalker:",
@@ -21462,6 +22052,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Open Spring Baggies:",
@@ -21614,6 +22206,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Biggole Moles:",
@@ -21639,6 +22233,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Defeat Crawlers:",
@@ -21664,6 +22260,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Equip the Divine Scarf:",
@@ -21814,6 +22412,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Total Statue LV:", "target": "250", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -21842,6 +22442,8 @@
         "itemRequirements": [
           {"item": "EquipmentStatues1", "quantity": 20000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "SmithingHammerChisel3", "quantity": 1, "kind": "Item"},
@@ -21861,6 +22463,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Statues Looted:",
@@ -22256,6 +22860,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Space filled:", "target": "1540", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -22277,6 +22883,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Mutated Mush Spawnkills:",
@@ -22302,6 +22910,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Colosseum Score:",
@@ -22327,6 +22937,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 14,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Kill Stilters without respawn:",
@@ -22353,6 +22965,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 17,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Clash of Cans wave:",
@@ -22386,6 +23000,8 @@
         "itemRequirements": [
           {"item": "GalaxyB2", "quantity": 10000000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "Weight14", "quantity": 1, "kind": "Item"},
@@ -22404,6 +23020,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 23,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Blitzkrieg Troll Defeated:",
@@ -22429,6 +23047,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 29,
         "itemRequirements": [],
+        "levelRequirement": 300,
+        "levelType": 0,
         "customRequirements": [
           {"description": "W4 Quests Done:", "target": "22", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -22449,6 +23069,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 33,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Crystal Kills:", "target": "25000", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -22689,6 +23311,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Seed planted:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -22708,6 +23332,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Apples Picked:", "target": "2", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -22734,6 +23360,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Find Jade Coins:", "target": "100", "comparison": "GreaterEqual", "start": "0"},
           {
@@ -22766,6 +23394,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Emporium Purchases:",
@@ -22791,6 +23421,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 15,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Open Summoner's Table:",
@@ -22816,6 +23448,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 18,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Buy Summon Upgrades:",
@@ -23022,6 +23656,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Sneaking LV:", "target": "10", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23042,6 +23678,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Ninja Twin Stealth:",
@@ -23067,6 +23705,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Sneaking LV:", "target": "40", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23087,6 +23727,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Sneaking LV:", "target": "80", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23296,6 +23938,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Woodlin Kills:",
@@ -23320,6 +23964,8 @@
         "inventorySpacesNeeded": 3,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "2nd Char Unlock:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23341,6 +23987,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "50 Exactly:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23360,6 +24008,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 12,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "150 Exactly:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23379,6 +24029,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 15,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "333 Exactly:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23605,6 +24257,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "1st Thing:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "2nd Thing:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -23627,6 +24281,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "1st Thing:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "2nd Thing:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -23649,6 +24305,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "1st Thing:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "2nd Thing:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -23969,6 +24627,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 4,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Emperor Defeated:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -23989,6 +24649,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 7,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Floor reached:", "target": "12", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24009,6 +24671,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 10,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Crops Found:", "target": "180", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24029,6 +24693,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 13,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "W6 Constellations:", "target": "9", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24049,6 +24715,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 16,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Summoning Boss Wins:",
@@ -24074,6 +24742,8 @@
         "inventorySpacesNeeded": 2,
         "noSpaceIndex": 19,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Godshard Set Complete:",
@@ -24099,6 +24769,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 22,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Showdown Defeated:",
@@ -24288,6 +24960,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "1M Gfood stack:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24436,6 +25110,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 3,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Find Pommsie:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24455,6 +25131,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 6,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Blue Amber Found:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24474,6 +25152,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 9,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Find Mister Jazzie:",
@@ -24587,6 +25267,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 2,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Reach Pinpoint Summit:",
@@ -24611,6 +25293,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Demonblub full clear:",
@@ -24815,6 +25499,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 5,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Pommsie Defeated:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Lore Bonus Earned:", "target": "1", "comparison": "GreaterEqual", "start": "0"}
@@ -24835,6 +25521,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 8,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Spelunking LV:", "target": "2", "comparison": "GreaterEqual", "start": "0"}
         ],
@@ -24854,6 +25542,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 11,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {
             "description": "Read Spelunker Pages:",
@@ -24884,6 +25574,8 @@
         "inventorySpacesNeeded": 1,
         "noSpaceIndex": 14,
         "itemRequirements": [],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [
           {"description": "Find Observation:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
           {"description": "Study it for XP:", "target": "1", "comparison": "GreaterEqual", "start": "0"},
@@ -25080,6 +25772,8 @@
         "itemRequirements": [
           {"item": "EquipmentStatues1", "quantity": 1000000, "kind": "Item"}
         ],
+        "levelRequirement": null,
+        "levelType": null,
         "customRequirements": [],
         "rewards": [
           {"item": "SmithingHammerChisel4", "quantity": 1, "kind": "Item"}

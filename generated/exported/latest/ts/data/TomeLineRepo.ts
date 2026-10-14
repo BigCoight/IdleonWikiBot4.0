@@ -15,6 +15,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1000,
             "decimalDisplay": undefined,
             "description": new GameText("Your_Tome_Score_of_#_PTS_is_in_the_Top_$_of_all_players_in_IdleOn!_@___@_If_you_can_reach_~_PTS,_you'll_be_in_the_Top_`_of_all_players!"),
+            "explanation": new GameText(""),
             "uiPosition": 5
         }),
         new TomeLineBase(1, <TomeLineModel>{
@@ -25,6 +26,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 7
         }),
         new TomeLineBase(2, <TomeLineModel>{
@@ -35,6 +37,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1000,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 6
         }),
         new TomeLineBase(3, <TomeLineModel>{
@@ -45,6 +48,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("For_each_talent,_the_tome_counts_the_highest_Max_LV_out_of_all_your_players."),
+            "explanation": new GameText("For_each_talent,_the_tome_counts_the_highest_Max_LV_out_of_all_your_players."),
             "uiPosition": 2
         }),
         new TomeLineBase(4, <TomeLineModel>{
@@ -55,6 +59,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("Doing_the_same_quest_on_multiple_players_doesn't_count_for_this."),
+            "explanation": new GameText("Doing_the_same_quest_on_multiple_players_doesn't_count_for_this."),
             "uiPosition": 9
         }),
         new TomeLineBase(5, <TomeLineModel>{
@@ -65,6 +70,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1500,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 0
         }),
         new TomeLineBase(6, <TomeLineModel>{
@@ -75,6 +81,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 470,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 10
         }),
         new TomeLineBase(7, <TomeLineModel>{
@@ -85,6 +92,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 850,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 8
         }),
         new TomeLineBase(8, <TomeLineModel>{
@@ -95,6 +103,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 12
         }),
         new TomeLineBase(9, <TomeLineModel>{
@@ -105,6 +114,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 13
         }),
         new TomeLineBase(10, <TomeLineModel>{
@@ -115,6 +125,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 700,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 15
         }),
         new TomeLineBase(11, <TomeLineModel>{
@@ -125,6 +136,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 1
         }),
         new TomeLineBase(12, <TomeLineModel>{
@@ -135,6 +147,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 100,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 18
         }),
         new TomeLineBase(13, <TomeLineModel>{
@@ -145,6 +158,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 22
         }),
         new TomeLineBase(14, <TomeLineModel>{
@@ -155,6 +169,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 23
         }),
         new TomeLineBase(15, <TomeLineModel>{
@@ -165,6 +180,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 27
         }),
         new TomeLineBase(16, <TomeLineModel>{
@@ -175,6 +191,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": undefined,
             "description": new GameText("This_tracks_your_Crystal_Mob_spawn_chance!_While_this_is_capped_at_1_in_10,_you_get_BONUS_Exp_and_Drops_if_your_Crystal_Spawn_is_better!_For_example,_if_your_average_kills_is_1_in_5,_you're_getting_2x_Exp_and_Drops_from_Crystals!"),
+            "explanation": new GameText("This_tracks_your_Crystal_Mob_spawn_chance!_While_this_is_capped_at_1_in_10,_you_get_BONUS_Exp_and_Drops_if_your_Crystal_Spawn_is_better!_For_example,_if_your_average_kills_is_1_in_5,_you're_getting_2x_Exp_and_Drops_from_Crystals!"),
             "uiPosition": 28
         }),
         new TomeLineBase(17, <TomeLineModel>{
@@ -185,6 +202,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 29
         }),
         new TomeLineBase(18, <TomeLineModel>{
@@ -195,6 +213,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": 1,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 30
         }),
         new TomeLineBase(19, <TomeLineModel>{
@@ -205,6 +224,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 31
         }),
         new TomeLineBase(20, <TomeLineModel>{
@@ -215,6 +235,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("Gravestone_appears_when_you_defeat_all_weekly_bosses._This_is_the_negative_number_shown_after."),
+            "explanation": new GameText("Gravestone_appears_when_you_defeat_all_weekly_bosses._This_is_the_negative_number_shown_after."),
             "uiPosition": 101
         }),
         new TomeLineBase(21, <TomeLineModel>{
@@ -225,6 +246,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 32
         }),
         new TomeLineBase(22, <TomeLineModel>{
@@ -235,6 +257,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1750,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 4
         }),
         new TomeLineBase(23, <TomeLineModel>{
@@ -245,6 +268,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 33
         }),
         new TomeLineBase(24, <TomeLineModel>{
@@ -255,6 +279,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 34
         }),
         new TomeLineBase(25, <TomeLineModel>{
@@ -265,6 +290,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 80,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 26
         }),
         new TomeLineBase(26, <TomeLineModel>{
@@ -275,6 +301,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 35
         }),
         new TomeLineBase(27, <TomeLineModel>{
@@ -285,6 +312,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 36
         }),
         new TomeLineBase(28, <TomeLineModel>{
@@ -295,6 +323,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 37
         }),
         new TomeLineBase(29, <TomeLineModel>{
@@ -305,6 +334,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 38
         }),
         new TomeLineBase(30, <TomeLineModel>{
@@ -315,6 +345,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 42
         }),
         new TomeLineBase(31, <TomeLineModel>{
@@ -325,6 +356,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 43
         }),
         new TomeLineBase(32, <TomeLineModel>{
@@ -335,6 +367,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 44
         }),
         new TomeLineBase(33, <TomeLineModel>{
@@ -345,6 +378,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 45
         }),
         new TomeLineBase(34, <TomeLineModel>{
@@ -355,6 +389,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 46
         }),
         new TomeLineBase(35, <TomeLineModel>{
@@ -365,6 +400,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 47
         }),
         new TomeLineBase(36, <TomeLineModel>{
@@ -375,6 +411,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("Non_Duplicate_means_you_can_only_place_1_of_each_Wizard_Type,_2_or_more_invalidates_the_attempt."),
+            "explanation": new GameText("Non_Duplicate_means_you_can_only_place_1_of_each_Wizard_Type,_2_or_more_invalidates_the_attempt."),
             "uiPosition": 49
         }),
         new TomeLineBase(37, <TomeLineModel>{
@@ -385,6 +422,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 48
         }),
         new TomeLineBase(38, <TomeLineModel>{
@@ -395,6 +433,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("For_example,_1,520_kills_would_be_4_digits,_and_this_is_for_all_monster_types."),
+            "explanation": new GameText("For_example,_1,520_kills_would_be_4_digits,_and_this_is_for_all_monster_types."),
             "uiPosition": 51
         }),
         new TomeLineBase(39, <TomeLineModel>{
@@ -405,6 +444,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 750,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 56
         }),
         new TomeLineBase(40, <TomeLineModel>{
@@ -415,6 +455,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 450,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 53
         }),
         new TomeLineBase(41, <TomeLineModel>{
@@ -425,6 +466,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 54
         }),
         new TomeLineBase(42, <TomeLineModel>{
@@ -435,6 +477,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 900,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 55
         }),
         new TomeLineBase(43, <TomeLineModel>{
@@ -445,6 +488,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("Tottoise_is_the_11th_Shiny_Critter_unlocked_from_the_Jade_Emporium_in_World_6"),
+            "explanation": new GameText("Tottoise_is_the_11th_Shiny_Critter_unlocked_from_the_Jade_Emporium_in_World_6"),
             "uiPosition": 102
         }),
         new TomeLineBase(44, <TomeLineModel>{
@@ -455,6 +499,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("Greenstack_is_when_you_have_10,000,000_or_more_of_a_single_item_in_your_Storage_Chest."),
+            "explanation": new GameText("Greenstack_is_when_you_have_10,000,000_or_more_of_a_single_item_in_your_Storage_Chest."),
             "uiPosition": 57
         }),
         new TomeLineBase(45, <TomeLineModel>{
@@ -465,6 +510,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 65
         }),
         new TomeLineBase(46, <TomeLineModel>{
@@ -475,6 +521,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 60
         }),
         new TomeLineBase(47, <TomeLineModel>{
@@ -485,6 +532,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 180,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 61
         }),
         new TomeLineBase(48, <TomeLineModel>{
@@ -495,6 +543,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 59
         }),
         new TomeLineBase(49, <TomeLineModel>{
@@ -505,6 +554,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 62
         }),
         new TomeLineBase(50, <TomeLineModel>{
@@ -515,6 +565,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 750,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 58
         }),
         new TomeLineBase(51, <TomeLineModel>{
@@ -525,6 +576,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 63
         }),
         new TomeLineBase(52, <TomeLineModel>{
@@ -535,6 +587,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 64
         }),
         new TomeLineBase(53, <TomeLineModel>{
@@ -545,6 +598,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 14
         }),
         new TomeLineBase(54, <TomeLineModel>{
@@ -555,6 +609,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 52
         }),
         new TomeLineBase(55, <TomeLineModel>{
@@ -565,6 +620,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 450,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 66
         }),
         new TomeLineBase(56, <TomeLineModel>{
@@ -575,6 +631,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 77
         }),
         new TomeLineBase(57, <TomeLineModel>{
@@ -585,6 +642,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 68
         }),
         new TomeLineBase(58, <TomeLineModel>{
@@ -595,6 +653,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 76
         }),
         new TomeLineBase(59, <TomeLineModel>{
@@ -605,6 +664,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 72
         }),
         new TomeLineBase(60, <TomeLineModel>{
@@ -615,6 +675,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1000,
             "decimalDisplay": undefined,
             "description": new GameText("Rarer_versions_of_an_artifact_count_for_more,_so_an_Ancient_Form_Artifact_counts_as_+2,_Eldritch_Form_counts_as_+3,_and_so_on..."),
+            "explanation": new GameText("Rarer_versions_of_an_artifact_count_for_more,_so_an_Ancient_Form_Artifact_counts_as_+2,_Eldritch_Form_counts_as_+3,_and_so_on..."),
             "uiPosition": 67
         }),
         new TomeLineBase(61, <TomeLineModel>{
@@ -625,6 +686,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 69
         }),
         new TomeLineBase(62, <TomeLineModel>{
@@ -635,6 +697,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 70
         }),
         new TomeLineBase(63, <TomeLineModel>{
@@ -645,6 +708,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 74
         }),
         new TomeLineBase(64, <TomeLineModel>{
@@ -655,6 +719,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 73
         }),
         new TomeLineBase(65, <TomeLineModel>{
@@ -665,6 +730,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1300,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 3
         }),
         new TomeLineBase(66, <TomeLineModel>{
@@ -675,6 +741,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 71
         }),
         new TomeLineBase(67, <TomeLineModel>{
@@ -685,6 +752,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 90
         }),
         new TomeLineBase(68, <TomeLineModel>{
@@ -695,6 +763,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 88
         }),
         new TomeLineBase(69, <TomeLineModel>{
@@ -705,6 +774,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("Supersized_Gold_Food_Beanstacks_count_as_2_Beanstacks!"),
+            "explanation": new GameText("Supersized_Gold_Food_Beanstacks_count_as_2_Beanstacks!"),
             "uiPosition": 89
         }),
         new TomeLineBase(70, <TomeLineModel>{
@@ -715,6 +785,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 98
         }),
         new TomeLineBase(71, <TomeLineModel>{
@@ -725,6 +796,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("Rack_up_those_wins!_Endless_Summoning_wins_count_for_this_too,_of_course!"),
+            "explanation": new GameText("Rack_up_those_wins!_Endless_Summoning_wins_count_for_this_too,_of_course!"),
             "uiPosition": 97
         }),
         new TomeLineBase(72, <TomeLineModel>{
@@ -735,6 +807,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 94
         }),
         new TomeLineBase(73, <TomeLineModel>{
@@ -745,6 +818,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("Measured_in_terms_of_Grey_Slime,_so_a_Vrumbi_would_count_as_3,_Bloomy_as_12,_and_so_on."),
+            "explanation": new GameText("Measured_in_terms_of_Grey_Slime,_so_a_Vrumbi_would_count_as_3,_Bloomy_as_12,_and_so_on."),
             "uiPosition": 99
         }),
         new TomeLineBase(74, <TomeLineModel>{
@@ -755,6 +829,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 700,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 95
         }),
         new TomeLineBase(75, <TomeLineModel>{
@@ -765,6 +840,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 100,
             "decimalDisplay": undefined,
             "description": new GameText("This_is_Choppin_game,_Mining_Cart_game,_Fishing_game,_Catching_Hoops_game,_and_Trapping_game"),
+            "explanation": new GameText("This_is_Choppin_game,_Mining_Cart_game,_Fishing_game,_Catching_Hoops_game,_and_Trapping_game"),
             "uiPosition": 21
         }),
         new TomeLineBase(76, <TomeLineModel>{
@@ -775,6 +851,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 50
         }),
         new TomeLineBase(77, <TomeLineModel>{
@@ -785,6 +862,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("Land_Ranks_are_from_the_Farming_skill,_in_World_6._Unlocked_from_the_Night_Market!"),
+            "explanation": new GameText("Land_Ranks_are_from_the_Farming_skill,_in_World_6._Unlocked_from_the_Night_Market!"),
             "uiPosition": 91
         }),
         new TomeLineBase(78, <TomeLineModel>{
@@ -795,6 +873,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 92
         }),
         new TomeLineBase(79, <TomeLineModel>{
@@ -805,6 +884,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 150,
             "decimalDisplay": undefined,
             "description": new GameText("LBoFaF_means_Lava's_Ballpit_of_Fire_and_Fury,_the_bonus_round_in_Arcade"),
+            "explanation": new GameText("LBoFaF_means_Lava's_Ballpit_of_Fire_and_Fury,_the_bonus_round_in_Arcade"),
             "uiPosition": 25
         }),
         new TomeLineBase(80, <TomeLineModel>{
@@ -815,6 +895,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 24
         }),
         new TomeLineBase(81, <TomeLineModel>{
@@ -825,6 +906,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 1200,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 11
         }),
         new TomeLineBase(82, <TomeLineModel>{
@@ -835,6 +917,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("Gambit_is_the_14th_Cavern_in_The_Hole."),
+            "explanation": new GameText("Gambit_is_the_14th_Cavern_in_The_Hole."),
             "uiPosition": 86
         }),
         new TomeLineBase(83, <TomeLineModel>{
@@ -845,6 +928,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 750,
             "decimalDisplay": undefined,
             "description": new GameText("For_example,_if_you_had_1273_gravel_and_422_gold_dust,_thats_7_Digits._If_you_then_got_23_quaver_notes_from_harp,_thats_another_2_digits,_making_your_total_9_Digits."),
+            "explanation": new GameText("For_example,_if_you_had_1273_gravel_and_422_gold_dust,_thats_7_Digits._If_you_then_got_23_quaver_notes_from_harp,_thats_another_2_digits,_making_your_total_9_Digits."),
             "uiPosition": 80
         }),
         new TomeLineBase(84, <TomeLineModel>{
@@ -855,6 +939,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 79
         }),
         new TomeLineBase(85, <TomeLineModel>{
@@ -865,6 +950,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 39
         }),
         new TomeLineBase(86, <TomeLineModel>{
@@ -875,6 +961,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 40
         }),
         new TomeLineBase(87, <TomeLineModel>{
@@ -885,6 +972,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("Bravery_Monument_is_the_4th_Cavern_in_The_Hole._The_Hole_is_found_in_World_5."),
+            "explanation": new GameText("Bravery_Monument_is_the_4th_Cavern_in_The_Hole._The_Hole_is_found_in_World_5."),
             "uiPosition": 83
         }),
         new TomeLineBase(88, <TomeLineModel>{
@@ -895,6 +983,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("Justice_Monument_is_the_10th_Cavern_in_The_Hole._'Best_Round'_here_means_your_highest_Court_Case_reached_in_a_run."),
+            "explanation": new GameText("Justice_Monument_is_the_10th_Cavern_in_The_Hole._'Best_Round'_here_means_your_highest_Court_Case_reached_in_a_run."),
             "uiPosition": 84
         }),
         new TomeLineBase(89, <TomeLineModel>{
@@ -905,6 +994,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("Wisdom_Monument_is_the_13th_Cavern_in_The_Hole."),
+            "explanation": new GameText("Wisdom_Monument_is_the_13th_Cavern_in_The_Hole."),
             "uiPosition": 85
         }),
         new TomeLineBase(90, <TomeLineModel>{
@@ -915,6 +1005,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("Deathbringer_is_the_Blood_Berserker's_Master_Class,_given_by_Masterius_NPC_in_World_6._You_need_to_open_your_grimoire_to_register_damage."),
+            "explanation": new GameText("Deathbringer_is_the_Blood_Berserker's_Master_Class,_given_by_Masterius_NPC_in_World_6._You_need_to_open_your_grimoire_to_register_damage."),
             "uiPosition": 103
         }),
         new TomeLineBase(91, <TomeLineModel>{
@@ -925,6 +1016,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("The_Dawg_Den_is_the_3rd_Cavern_in_The_Hole._The_Hole_is_found_in_World_5."),
+            "explanation": new GameText("The_Dawg_Den_is_the_3rd_Cavern_in_The_Hole._The_Hole_is_found_in_World_5."),
             "uiPosition": 82
         }),
         new TomeLineBase(92, <TomeLineModel>{
@@ -935,6 +1027,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 350,
             "decimalDisplay": undefined,
             "description": new GameText("Destroying_Layers_includes_the_following_caverns..._Motherlode,_Eternal_Hive,_and_Evertree_Cavern,_with_more_added_later!"),
+            "explanation": new GameText("Destroying_Layers_includes_the_following_caverns..._Motherlode,_Eternal_Hive,_and_Evertree_Cavern,_with_more_added_later!"),
             "uiPosition": 81
         }),
         new TomeLineBase(93, <TomeLineModel>{
@@ -945,6 +1038,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 78
         }),
         new TomeLineBase(94, <TomeLineModel>{
@@ -955,6 +1049,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 50,
             "decimalDisplay": undefined,
             "description": new GameText("Yea_nah,_I_aint_snitchin'._This_is_a_SECRET_mode."),
+            "explanation": new GameText("Yea_nah,_I_aint_snitchin'._This_is_a_SECRET_mode."),
             "uiPosition": 87
         }),
         new TomeLineBase(95, <TomeLineModel>{
@@ -965,6 +1060,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("This_counts_your_current_Showdown_for_the_Emperor_boss_in_World_6,_not_the_total_amount_of_kills."),
+            "explanation": new GameText("This_counts_your_current_Showdown_for_the_Emperor_boss_in_World_6,_not_the_total_amount_of_kills."),
             "uiPosition": 109
         }),
         new TomeLineBase(96, <TomeLineModel>{
@@ -975,6 +1071,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("This_is_the_TOTAL_wins_you_have_against_all_Summoning_Bosses_combined._These_are_the_bossfights_from_the_stones,_like_the_one_next_to_Tribal_Shaman_NPC!"),
+            "explanation": new GameText("This_is_the_TOTAL_wins_you_have_against_all_Summoning_Bosses_combined._These_are_the_bossfights_from_the_stones,_like_the_one_next_to_Tribal_Shaman_NPC!"),
             "uiPosition": 100
         }),
         new TomeLineBase(97, <TomeLineModel>{
@@ -985,6 +1082,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("The_Coral_Reef_is_a_feature_in_World_7_town,_unlocked_by_rescuing_Humble_Hugh's_missing_Fishies!"),
+            "explanation": new GameText("The_Coral_Reef_is_a_feature_in_World_7_town,_unlocked_by_rescuing_Humble_Hugh's_missing_Fishies!"),
             "uiPosition": 110
         }),
         new TomeLineBase(98, <TomeLineModel>{
@@ -995,6 +1093,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("This_is_for_the_Spelunking_skill,_it's_just_the_deepest_you've_gone_in_a_single_attempt."),
+            "explanation": new GameText("This_is_for_the_Spelunking_skill,_it's_just_the_deepest_you've_gone_in_a_single_attempt."),
             "uiPosition": 113
         }),
         new TomeLineBase(99, <TomeLineModel>{
@@ -1005,6 +1104,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("Ninja_Knowledge_is_the_upgrade_tree_accessed_within_Sneaking._This_includes_mini_knowledge_upgrades,_but_you'll_unlock_those_later..."),
+            "explanation": new GameText("Ninja_Knowledge_is_the_upgrade_tree_accessed_within_Sneaking._This_includes_mini_knowledge_upgrades,_but_you'll_unlock_those_later..."),
             "uiPosition": 96
         }),
         new TomeLineBase(100, <TomeLineModel>{
@@ -1015,6 +1115,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("Windwalker_is_the_Beast_Masters's_Master_Class,_given_by_Masterius_NPC_in_World_6._You_need_to_open_your_Compass_to_register_damage."),
+            "explanation": new GameText("Windwalker_is_the_Beast_Masters's_Master_Class,_given_by_Masterius_NPC_in_World_6._You_need_to_open_your_Compass_to_register_damage."),
             "uiPosition": 104
         }),
         new TomeLineBase(101, <TomeLineModel>{
@@ -1025,6 +1126,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("Arcane_Cultist_is_the_Bubonic_Conjuror's_Master_Class,_given_by_Masterius_NPC_in_World_6._You_need_to_open_your_Tesseract_to_register_damage."),
+            "explanation": new GameText("Arcane_Cultist_is_the_Bubonic_Conjuror's_Master_Class,_given_by_Masterius_NPC_in_World_6._You_need_to_open_your_Tesseract_to_register_damage."),
             "uiPosition": 105
         }),
         new TomeLineBase(102, <TomeLineModel>{
@@ -1035,6 +1137,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("This_is_for_the_Spelunking_skill,_it's_just_the_most_amount_of_Amber_you've_gotten_in_a_single_attempt."),
+            "explanation": new GameText("This_is_for_the_Spelunking_skill,_it's_just_the_most_amount_of_Amber_you've_gotten_in_a_single_attempt."),
             "uiPosition": 114
         }),
         new TomeLineBase(103, <TomeLineModel>{
@@ -1045,6 +1148,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 111
         }),
         new TomeLineBase(104, <TomeLineModel>{
@@ -1055,6 +1159,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("A_Discovery_is_when_you_destroy_a_rock_for_the_first_time_in_a_cave._It's_basically_how_many_unique_'things'_you've_encountered_while_spelunking!"),
+            "explanation": new GameText("A_Discovery_is_when_you_destroy_a_rock_for_the_first_time_in_a_cave._It's_basically_how_many_unique_'things'_you've_encountered_while_spelunking!"),
             "uiPosition": 112
         }),
         new TomeLineBase(105, <TomeLineModel>{
@@ -1065,6 +1170,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 200,
             "decimalDisplay": undefined,
             "description": new GameText("In_other_words,_this_is_the_Spelunking_LV_of_the_highest_leveled_spelunker_in_your_account."),
+            "explanation": new GameText("In_other_words,_this_is_the_Spelunking_LV_of_the_highest_leveled_spelunker_in_your_account."),
             "uiPosition": 115
         }),
         new TomeLineBase(106, <TomeLineModel>{
@@ -1075,6 +1181,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("To_get_+1_Stream_Watched,_you_need_to_tune_in_at_Twitch.tv/_Lava贫Flame2_and_keep_an_eye_out_for_when_I_enable_+1_TOME_mode!_It'll_happen_multiple_times_per_stream."),
+            "explanation": new GameText("To_get_+1_Stream_Watched,_you_need_to_tune_in_at_Twitch.tv/_Lava贫Flame2_and_keep_an_eye_out_for_when_I_enable_+1_TOME_mode!_It'll_happen_multiple_times_per_stream."),
             "uiPosition": 20
         }),
         new TomeLineBase(107, <TomeLineModel>{
@@ -1085,6 +1192,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 700,
             "decimalDisplay": undefined,
             "description": new GameText("This_only_counts_the_amount_of_unique_nametags_you_found..._but_don't_throw_away_your_duplicate_nametags!_You'll_need_them_for_The_Gallery_in_World_7!"),
+            "explanation": new GameText("This_only_counts_the_amount_of_unique_nametags_you_found..._but_don't_throw_away_your_duplicate_nametags!_You'll_need_them_for_The_Gallery_in_World_7!"),
             "uiPosition": 16
         }),
         new TomeLineBase(108, <TomeLineModel>{
@@ -1095,6 +1203,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 250,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 41
         }),
         new TomeLineBase(109, <TomeLineModel>{
@@ -1105,6 +1214,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 700,
             "decimalDisplay": undefined,
             "description": new GameText("This_metric_is_based_on_the_total_hats_you've_deposited_to_the_Hat_Rack_in_World_3!"),
+            "explanation": new GameText("This_metric_is_based_on_the_total_hats_you've_deposited_to_the_Hat_Rack_in_World_3!"),
             "uiPosition": 17
         }),
         new TomeLineBase(110, <TomeLineModel>{
@@ -1115,6 +1225,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("Haven't_heard_of_Mr_Minehead's_Depth_Charge_game_yet?_It's_great,_you'll_find_it_deep_in_World_7!"),
+            "explanation": new GameText("Haven't_heard_of_Mr_Minehead's_Depth_Charge_game_yet?_It's_great,_you'll_find_it_deep_in_World_7!"),
             "uiPosition": 116
         }),
         new TomeLineBase(111, <TomeLineModel>{
@@ -1125,6 +1236,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("The_Rat_King_is_one_of_the_last_Import_Items_you_buy_in_Gaming,_and_he_unlocks_the_ROYALE_sprout_mutation,_which,_when_harvested,_has_a_chance_to_reclaim_Crowns!"),
+            "explanation": new GameText("The_Rat_King_is_one_of_the_last_Import_Items_you_buy_in_Gaming,_and_he_unlocks_the_ROYALE_sprout_mutation,_which,_when_harvested,_has_a_chance_to_reclaim_Crowns!"),
             "uiPosition": 75
         }),
         new TomeLineBase(112, <TomeLineModel>{
@@ -1135,6 +1247,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 300,
             "decimalDisplay": undefined,
             "description": new GameText("You_need_to_unlock_the_Sticker_Depot_from_Research_in_World_7,_and_grow_some_Megacrops_to_find_Stickers!"),
+            "explanation": new GameText("You_need_to_unlock_the_Sticker_Depot_from_Research_in_World_7,_and_grow_some_Megacrops_to_find_Stickers!"),
             "uiPosition": 93
         }),
         new TomeLineBase(113, <TomeLineModel>{
@@ -1145,6 +1258,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 365,
             "decimalDisplay": undefined,
             "description": new GameText("This_metric_tracks_how_many_days_you've_registered_for_a_Tournament!_It_currently_caps_at_365,_so_you_aren't_permanently_behind_if_you_miss_a_day!"),
+            "explanation": new GameText("This_metric_tracks_how_many_days_you've_registered_for_a_Tournament!_It_currently_caps_at_365,_so_you_aren't_permanently_behind_if_you_miss_a_day!"),
             "uiPosition": 19
         }),
         new TomeLineBase(114, <TomeLineModel>{
@@ -1155,6 +1269,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 750,
             "decimalDisplay": undefined,
             "description": new GameText("Research_is_a_World_7_skill,_you_need_to_progress_past_the_Ballonfish_Map_to_unlock_it!"),
+            "explanation": new GameText("Research_is_a_World_7_skill,_you_need_to_progress_past_the_Ballonfish_Map_to_unlock_it!"),
             "uiPosition": 117
         }),
         new TomeLineBase(115, <TomeLineModel>{
@@ -1165,6 +1280,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 400,
             "decimalDisplay": undefined,
             "description": new GameText("Glimbo_can_be_found_deep_in_World_7,_he_increases_your_Upgrade_Vault_max_LV's_in_exchange_for_valuable_items!"),
+            "explanation": new GameText("Glimbo_can_be_found_deep_in_World_7,_he_increases_your_Upgrade_Vault_max_LV's_in_exchange_for_valuable_items!"),
             "uiPosition": 118
         }),
         new TomeLineBase(116, <TomeLineModel>{
@@ -1175,6 +1291,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 800,
             "decimalDisplay": undefined,
             "description": new GameText("Basically,_the_highest_Tier_of_Sushi_you've_created_over_at_the_Sushi_Station_in_World_7!"),
+            "explanation": new GameText("Basically,_the_highest_Tier_of_Sushi_you've_created_over_at_the_Sushi_Station_in_World_7!"),
             "uiPosition": 119
         }),
         new TomeLineBase(117, <TomeLineModel>{
@@ -1185,6 +1302,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 500,
             "decimalDisplay": undefined,
             "description": new GameText("This_is_referring_to_THE_BUTTON,_found_in_the_Mantaray_map_in_World_7!_This_map_is_the_12th_map_away_from_town,_to_give_you_an_idea_of_where_this_map_is."),
+            "explanation": new GameText("This_is_referring_to_THE_BUTTON,_found_in_the_Mantaray_map_in_World_7!_This_map_is_the_12th_map_away_from_town,_to_give_you_an_idea_of_where_this_map_is."),
             "uiPosition": 120
         }),
         new TomeLineBase(118, <TomeLineModel>{
@@ -1195,6 +1313,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 106
         }),
         new TomeLineBase(119, <TomeLineModel>{
@@ -1205,6 +1324,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 650,
             "decimalDisplay": undefined,
             "description": new GameText("filler"),
+            "explanation": new GameText(""),
             "uiPosition": 107
         }),
         new TomeLineBase(120, <TomeLineModel>{
@@ -1215,6 +1335,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 600,
             "decimalDisplay": undefined,
             "description": new GameText("Resource_Grade_refers_to_the_Royal_Guardian_resource_system,_where_you_increase_each_resource_node's_Grade_by_collecting_all_its_resources."),
+            "explanation": new GameText("Resource_Grade_refers_to_the_Royal_Guardian_resource_system,_where_you_increase_each_resource_node's_Grade_by_collecting_all_its_resources."),
             "uiPosition": 108
         }),
         new TomeLineBase(121, <TomeLineModel>{
@@ -1225,6 +1346,7 @@ export const initTomeLineRepo = () => {
             "totalValue": 800,
             "decimalDisplay": undefined,
             "description": new GameText("This_is_the_number_of_obstructions_you've_defeated_at_the_Jelly_Operator_research_game_in_World_7!"),
+            "explanation": new GameText("This_is_the_number_of_obstructions_you've_defeated_at_the_Jelly_Operator_research_game_in_World_7!"),
             "uiPosition": 121
         })    
 ]

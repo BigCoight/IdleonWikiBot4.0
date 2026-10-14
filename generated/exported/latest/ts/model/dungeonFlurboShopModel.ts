@@ -5,5 +5,6 @@ export interface DungeonFlurboShopModel {
     cost: number,
     noPurchases: number,
     displayName: GameText,
-    description: GameText
+    description: GameText,
+    lock?: string
 }

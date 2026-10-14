@@ -4,5 +4,8 @@ export interface EquinoxUpgradeModel {
     name: GameText,
     upgrade: GameText,
     maxLevel: number,
-    bonusPerLevel?: number
+    bonusPerLevel?: number,
+    maxClouds?: number[][],
+    maxWinBonus?: number,
+    maxSuperBit?: number[]
 }

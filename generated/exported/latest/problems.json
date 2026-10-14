@@ -80,13 +80,6 @@
  "MapRepo": [
   "MapRepo: duplicate key 'PlayerSelect'; keeping the first in the keyed view, both in the ordered one"
  ],
- "SaltLickRepo": [
-  "SaltLickRepo: duplicate key 'Refinery1'; keeping the first in the keyed view, both in the ordered one",
-  "SaltLickRepo: duplicate key 'Refinery2'; keeping the first in the keyed view, both in the ordered one",
-  "SaltLickRepo: duplicate key 'Refinery3'; keeping the first in the keyed view, both in the ordered one",
-  "SaltLickRepo: duplicate key 'Refinery4'; keeping the first in the keyed view, both in the ordered one",
-  "SaltLickRepo: duplicate key 'Refinery5'; keeping the first in the keyed view, both in the ordered one"
- ],
  "SpecificItemRepo": [
   "SpecificItemRepo: 5 item(s) of type 'NothingERROR' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
   "SpecificItemRepo: 23 item(s) of type 'aError' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",

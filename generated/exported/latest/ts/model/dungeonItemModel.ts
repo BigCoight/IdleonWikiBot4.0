@@ -11,5 +11,6 @@ export interface DungeonItemModel {
     levelText: GameText,
     baseValue: number,
     maxLevel: number,
-    unlockAchievement?: string
+    unlockAchievement?: string,
+    unlockWorld?: string
 }

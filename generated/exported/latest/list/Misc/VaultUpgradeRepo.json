@@ -20,7 +20,8 @@
       [1, 100]
     ],
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -39,7 +40,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["These talent points are just for the 1st Tab."]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -58,7 +60,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -77,7 +80,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -96,7 +100,13 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "As a Beginner you... wait, why are you a beginner? Go get a class!",
+      "As a Warrior, you get most of your Accuracy from the WIS stat!",
+      "As an Archer, you get most of your Accuracy from the STR stat!",
+      "As a Mage, you get most of your Accuracy from the AGI stat!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -115,7 +125,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -134,7 +145,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["These talent points are just for the 2nd Tab."]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -153,7 +165,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -172,7 +185,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -191,7 +205,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -210,7 +225,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "You can actually craft from ANYWHERE! Open your Codex, go to Quik Ref tab, then click Anvil! Boom!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -229,7 +247,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "Seriously, craft the Max Carry Bags at the anvil whenever you can! Being able to carry 1000s of items in each slot is baller!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -248,7 +269,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "Create more characters at the Main Menu! Open MENU\\SWAP PLAYERS\\ PLAYER MENU in the top left corner! Ez Pz!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -267,7 +291,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -286,7 +311,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "POW 10 means Power of 10. So you get more bonus at 100, 1000, and so on! ALSO, this counts kills from ALL your players!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -305,7 +333,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "A Knockout, or KO, is when you kill the target monster in a single hit using your bare hands, no weapon equipped!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -324,7 +355,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -343,7 +375,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "This bonus INCREASES for every ore you mine! It also counts ores mined from any player, so go make a 2nd player!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -362,7 +397,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -381,7 +417,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["He a happy boi!"]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -400,7 +437,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "POW 10 means Power of 10. So you get more bonus at 100, 1000, and so on! ALSO, this counts kills from ALL your players!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -419,7 +459,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "Orion the Owl can be found in the SECRET portal on the Bored Beans map! Ok, it's not really a secret, but like whatever..."
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -438,7 +481,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -457,7 +501,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -476,7 +521,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["Click the PRODUCE tab at the anvil, it will flash if you haven't found it yet!"]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -495,7 +541,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -514,7 +561,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -533,7 +581,10 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "POW 10 means Power of 10. So you get more bonus at 100, 1000, and so on! ALSO, this counts kills from ALL your players!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -552,7 +603,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -571,7 +623,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -590,7 +643,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -609,7 +663,8 @@
     "mastery": 32,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["Can't find poops?  The sewer entrance is literally where you started the game!"]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -628,7 +683,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -647,7 +703,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -666,7 +723,10 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "Talk to Grasslands Gary in World 1 town, then UNLOCKS in the top right. Spend trophies from completing tasks to get new Anvil Recipes!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -685,7 +745,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["You don't know how to fish? World 2 my friend, left of town can't miss it!"]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -704,7 +765,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -723,7 +785,10 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "This bonus only counts the first 100 Levels of each bubble. Sorry endgamers, those big ahh bubbles you got dont count!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -742,7 +807,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -761,7 +827,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -780,7 +847,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -799,7 +867,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -818,7 +887,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": ["Find vials in the 3rd tab at the top of ALCHEMY!"]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -837,7 +907,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -856,7 +927,10 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "These are the first of MANY cards you will turn passive! You'll find more ways in the RIFT in World 4!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -875,7 +949,10 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "Poppy the Kangaroo Mouse is over at the SECRET oasis, buy the Map from the bottom of the World 2 town shop to go find them!!!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -894,7 +971,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -913,7 +991,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -932,7 +1011,10 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "Construction is a World 3 feature. Sheepies are also World 3. Just tellin' ya incase you're still in World 2!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -951,7 +1033,10 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "This star talent tracks how many different quests you've done on ANY player. No need to do the same quest twice!!!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -970,7 +1055,10 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": [
+      "These will become a LOT easier to collect after building the Automation Arm in Construction! A LOT less running around!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -989,7 +1077,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1008,7 +1097,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1027,7 +1117,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1046,7 +1137,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1065,7 +1157,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1084,7 +1177,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1103,7 +1197,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1122,7 +1217,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1141,7 +1237,8 @@
     "mastery": 61,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1168,7 +1265,8 @@
       [10, 450]
     ],
     "everyLevels": [25, 5],
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1187,7 +1285,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1
+    "costMultiplier": 1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1206,7 +1305,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.1
+    "costMultiplier": 1.1,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1225,7 +1325,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.2100000000000002
+    "costMultiplier": 1.2100000000000002,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1244,7 +1345,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.3310000000000004
+    "costMultiplier": 1.3310000000000004,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1263,7 +1365,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.4641000000000004
+    "costMultiplier": 1.4641000000000004,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1282,7 +1385,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.6105100000000006
+    "costMultiplier": 1.6105100000000006,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1301,7 +1405,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.7715610000000008
+    "costMultiplier": 1.7715610000000008,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1320,7 +1425,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 1.9487171000000012
+    "costMultiplier": 1.9487171000000012,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1339,7 +1445,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 2.1435888100000016
+    "costMultiplier": 2.1435888100000016,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1358,7 +1465,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 2.357947691000002
+    "costMultiplier": 2.357947691000002,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1377,7 +1485,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 2.5937424601000023
+    "costMultiplier": 2.5937424601000023,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1396,7 +1505,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 2.8531167061100025
+    "costMultiplier": 2.8531167061100025,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1415,7 +1525,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 3.138428376721003
+    "costMultiplier": 3.138428376721003,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1434,7 +1545,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 3.452271214393104
+    "costMultiplier": 3.452271214393104,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1453,7 +1565,10 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 3.7974983358324144
+    "costMultiplier": 3.7974983358324144,
+    "hints": [
+      "Captains gain EXP at the end of each sailing voyage, based on how far the trip was. Leveling them up increases their bonuses, as shown in the CREW tab."
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1472,7 +1587,10 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 4.177248169415656
+    "costMultiplier": 4.177248169415656,
+    "hints": [
+      "Divinity Blessings are the passive, permanent upgrades that each Divinity has. You'll see them underneath the MINOR bonus description of each Divinity."
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1491,7 +1609,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 4.594972986357222
+    "costMultiplier": 4.594972986357222,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1510,7 +1629,10 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 5.054470284992945
+    "costMultiplier": 5.054470284992945,
+    "hints": [
+      "Crop Evo chance is the chance that a crop evolves to the next type. You want this to happen so you can collect more and more crop types, for bigger bonuses!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1529,7 +1651,10 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 5.55991731349224
+    "costMultiplier": 5.55991731349224,
+    "hints": [
+      "The Crop Depot bonuses can be found by clicking on the Scientist Blobulyte. He's the one with the giant pencil, left of the Farmer's Market!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1548,7 +1673,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 6.115909044841464
+    "costMultiplier": 6.115909044841464,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1567,7 +1693,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 6.727499949325611
+    "costMultiplier": 6.727499949325611,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1586,7 +1713,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 7.400249944258173
+    "costMultiplier": 7.400249944258173,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1605,7 +1733,10 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 8.14027493868399
+    "costMultiplier": 8.14027493868399,
+    "hints": [
+      "You can find the Summoning Upgrades by clicking on the floating White Stone. It's on the left side of the World 6 town map!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1624,7 +1755,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 8.95430243255239
+    "costMultiplier": 8.95430243255239,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1643,7 +1775,10 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 9.84973267580763
+    "costMultiplier": 9.84973267580763,
+    "hints": [
+      "Get Magic Beans by buying the 'Crop Transfer Ticket' from W6 Town Shop, and dropping it on Legumulyte found in the Mama Troll map deep in the Bamboo Forest of World 6!"
+    ]
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1662,7 +1797,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 10.834705943388395
+    "costMultiplier": 10.834705943388395,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1681,7 +1817,8 @@
     "mastery": 89,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 11.918176537727234
+    "costMultiplier": 11.918176537727234,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1700,7 +1837,8 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 13.10999419149996
+    "costMultiplier": 13.10999419149996,
+    "hints": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -1719,6 +1857,7 @@
     "mastery": null,
     "extraLevels": null,
     "everyLevels": null,
-    "costMultiplier": 14.420993610649957
+    "costMultiplier": 14.420993610649957,
+    "hints": null
   }
 ]

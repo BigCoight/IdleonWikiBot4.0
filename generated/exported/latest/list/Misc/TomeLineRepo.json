@@ -7,6 +7,7 @@
     "totalValue": 1000,
     "decimalDisplay": null,
     "description": "Your Tome Score of # PTS is in the Top $ of all players in IdleOn! @   @ If you can reach ~ PTS, you'll be in the Top ` of all players!",
+    "explanation": "",
     "uiPosition": 5
   },
   {
@@ -17,6 +18,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 7
   },
   {
@@ -27,6 +29,7 @@
     "totalValue": 1000,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 6
   },
   {
@@ -37,6 +40,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "For each talent, the tome counts the highest Max LV out of all your players.",
+    "explanation": "For each talent, the tome counts the highest Max LV out of all your players.",
     "uiPosition": 2
   },
   {
@@ -47,6 +51,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "Doing the same quest on multiple players doesn't count for this.",
+    "explanation": "Doing the same quest on multiple players doesn't count for this.",
     "uiPosition": 9
   },
   {
@@ -57,6 +62,7 @@
     "totalValue": 1500,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 0
   },
   {
@@ -67,6 +73,7 @@
     "totalValue": 470,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 10
   },
   {
@@ -77,6 +84,7 @@
     "totalValue": 850,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 8
   },
   {
@@ -87,6 +95,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 12
   },
   {
@@ -97,6 +106,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 13
   },
   {
@@ -107,6 +117,7 @@
     "totalValue": 700,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 15
   },
   {
@@ -117,6 +128,7 @@
     "totalValue": 1200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 1
   },
   {
@@ -127,6 +139,7 @@
     "totalValue": 100,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 18
   },
   {
@@ -137,6 +150,7 @@
     "totalValue": 350,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 22
   },
   {
@@ -147,6 +161,7 @@
     "totalValue": 350,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 23
   },
   {
@@ -157,6 +172,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 27
   },
   {
@@ -167,6 +183,7 @@
     "totalValue": 350,
     "decimalDisplay": null,
     "description": "This tracks your Crystal Mob spawn chance! While this is capped at 1 in 10, you get BONUS Exp and Drops if your Crystal Spawn is better! For example, if your average kills is 1 in 5, you're getting 2x Exp and Drops from Crystals!",
+    "explanation": "This tracks your Crystal Mob spawn chance! While this is capped at 1 in 10, you get BONUS Exp and Drops if your Crystal Spawn is better! For example, if your average kills is 1 in 5, you're getting 2x Exp and Drops from Crystals!",
     "uiPosition": 28
   },
   {
@@ -177,6 +194,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 29
   },
   {
@@ -187,6 +205,7 @@
     "totalValue": 350,
     "decimalDisplay": 1,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 30
   },
   {
@@ -197,6 +216,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 31
   },
   {
@@ -207,6 +227,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "Gravestone appears when you defeat all weekly bosses. This is the negative number shown after.",
+    "explanation": "Gravestone appears when you defeat all weekly bosses. This is the negative number shown after.",
     "uiPosition": 101
   },
   {
@@ -217,6 +238,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 32
   },
   {
@@ -227,6 +249,7 @@
     "totalValue": 1750,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 4
   },
   {
@@ -237,6 +260,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 33
   },
   {
@@ -247,6 +271,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 34
   },
   {
@@ -257,6 +282,7 @@
     "totalValue": 80,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 26
   },
   {
@@ -267,6 +293,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 35
   },
   {
@@ -277,6 +304,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 36
   },
   {
@@ -287,6 +315,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 37
   },
   {
@@ -297,6 +326,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 38
   },
   {
@@ -307,6 +337,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 42
   },
   {
@@ -317,6 +348,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 43
   },
   {
@@ -327,6 +359,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 44
   },
   {
@@ -337,6 +370,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 45
   },
   {
@@ -347,6 +381,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 46
   },
   {
@@ -357,6 +392,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 47
   },
   {
@@ -367,6 +403,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "Non Duplicate means you can only place 1 of each Wizard Type, 2 or more invalidates the attempt.",
+    "explanation": "Non Duplicate means you can only place 1 of each Wizard Type, 2 or more invalidates the attempt.",
     "uiPosition": 49
   },
   {
@@ -377,6 +414,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 48
   },
   {
@@ -387,6 +425,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "For example, 1,520 kills would be 4 digits, and this is for all monster types.",
+    "explanation": "For example, 1,520 kills would be 4 digits, and this is for all monster types.",
     "uiPosition": 51
   },
   {
@@ -397,6 +436,7 @@
     "totalValue": 750,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 56
   },
   {
@@ -407,6 +447,7 @@
     "totalValue": 450,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 53
   },
   {
@@ -417,6 +458,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 54
   },
   {
@@ -427,6 +469,7 @@
     "totalValue": 900,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 55
   },
   {
@@ -437,6 +480,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "Tottoise is the 11th Shiny Critter unlocked from the Jade Emporium in World 6",
+    "explanation": "Tottoise is the 11th Shiny Critter unlocked from the Jade Emporium in World 6",
     "uiPosition": 102
   },
   {
@@ -447,6 +491,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "Greenstack is when you have 10,000,000 or more of a single item in your Storage Chest.",
+    "explanation": "Greenstack is when you have 10,000,000 or more of a single item in your Storage Chest.",
     "uiPosition": 57
   },
   {
@@ -457,6 +502,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 65
   },
   {
@@ -467,6 +513,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 60
   },
   {
@@ -477,6 +524,7 @@
     "totalValue": 180,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 61
   },
   {
@@ -487,6 +535,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 59
   },
   {
@@ -497,6 +546,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 62
   },
   {
@@ -507,6 +557,7 @@
     "totalValue": 750,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 58
   },
   {
@@ -517,6 +568,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 63
   },
   {
@@ -527,6 +579,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 64
   },
   {
@@ -537,6 +590,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 14
   },
   {
@@ -547,6 +601,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 52
   },
   {
@@ -557,6 +612,7 @@
     "totalValue": 450,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 66
   },
   {
@@ -567,6 +623,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 77
   },
   {
@@ -577,6 +634,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 68
   },
   {
@@ -587,6 +645,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 76
   },
   {
@@ -597,6 +656,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 72
   },
   {
@@ -607,6 +667,7 @@
     "totalValue": 1000,
     "decimalDisplay": null,
     "description": "Rarer versions of an artifact count for more, so an Ancient Form Artifact counts as +2, Eldritch Form counts as +3, and so on...",
+    "explanation": "Rarer versions of an artifact count for more, so an Ancient Form Artifact counts as +2, Eldritch Form counts as +3, and so on...",
     "uiPosition": 67
   },
   {
@@ -617,6 +678,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 69
   },
   {
@@ -627,6 +689,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 70
   },
   {
@@ -637,6 +700,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 74
   },
   {
@@ -647,6 +711,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 73
   },
   {
@@ -657,6 +722,7 @@
     "totalValue": 1300,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 3
   },
   {
@@ -667,6 +733,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 71
   },
   {
@@ -677,6 +744,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 90
   },
   {
@@ -687,6 +755,7 @@
     "totalValue": 350,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 88
   },
   {
@@ -697,6 +766,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "Supersized Gold Food Beanstacks count as 2 Beanstacks!",
+    "explanation": "Supersized Gold Food Beanstacks count as 2 Beanstacks!",
     "uiPosition": 89
   },
   {
@@ -707,6 +777,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 98
   },
   {
@@ -717,6 +788,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "Rack up those wins! Endless Summoning wins count for this too, of course!",
+    "explanation": "Rack up those wins! Endless Summoning wins count for this too, of course!",
     "uiPosition": 97
   },
   {
@@ -727,6 +799,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 94
   },
   {
@@ -737,6 +810,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "Measured in terms of Grey Slime, so a Vrumbi would count as 3, Bloomy as 12, and so on.",
+    "explanation": "Measured in terms of Grey Slime, so a Vrumbi would count as 3, Bloomy as 12, and so on.",
     "uiPosition": 99
   },
   {
@@ -747,6 +821,7 @@
     "totalValue": 700,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 95
   },
   {
@@ -757,6 +832,7 @@
     "totalValue": 100,
     "decimalDisplay": null,
     "description": "This is Choppin game, Mining Cart game, Fishing game, Catching Hoops game, and Trapping game",
+    "explanation": "This is Choppin game, Mining Cart game, Fishing game, Catching Hoops game, and Trapping game",
     "uiPosition": 21
   },
   {
@@ -767,6 +843,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 50
   },
   {
@@ -777,6 +854,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "Land Ranks are from the Farming skill, in World 6. Unlocked from the Night Market!",
+    "explanation": "Land Ranks are from the Farming skill, in World 6. Unlocked from the Night Market!",
     "uiPosition": 91
   },
   {
@@ -787,6 +865,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 92
   },
   {
@@ -797,6 +876,7 @@
     "totalValue": 150,
     "decimalDisplay": null,
     "description": "LBoFaF means Lava's Ballpit of Fire and Fury, the bonus round in Arcade",
+    "explanation": "LBoFaF means Lava's Ballpit of Fire and Fury, the bonus round in Arcade",
     "uiPosition": 25
   },
   {
@@ -807,6 +887,7 @@
     "totalValue": 1200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 24
   },
   {
@@ -817,6 +898,7 @@
     "totalValue": 1200,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 11
   },
   {
@@ -827,6 +909,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "Gambit is the 14th Cavern in The Hole.",
+    "explanation": "Gambit is the 14th Cavern in The Hole.",
     "uiPosition": 86
   },
   {
@@ -837,6 +920,7 @@
     "totalValue": 750,
     "decimalDisplay": null,
     "description": "For example, if you had 1273 gravel and 422 gold dust, thats 7 Digits. If you then got 23 quaver notes from harp, thats another 2 digits, making your total 9 Digits.",
+    "explanation": "For example, if you had 1273 gravel and 422 gold dust, thats 7 Digits. If you then got 23 quaver notes from harp, thats another 2 digits, making your total 9 Digits.",
     "uiPosition": 80
   },
   {
@@ -847,6 +931,7 @@
     "totalValue": 350,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 79
   },
   {
@@ -857,6 +942,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 39
   },
   {
@@ -867,6 +953,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 40
   },
   {
@@ -877,6 +964,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "Bravery Monument is the 4th Cavern in The Hole. The Hole is found in World 5.",
+    "explanation": "Bravery Monument is the 4th Cavern in The Hole. The Hole is found in World 5.",
     "uiPosition": 83
   },
   {
@@ -887,6 +975,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "Justice Monument is the 10th Cavern in The Hole. 'Best Round' here means your highest Court Case reached in a run.",
+    "explanation": "Justice Monument is the 10th Cavern in The Hole. 'Best Round' here means your highest Court Case reached in a run.",
     "uiPosition": 84
   },
   {
@@ -897,6 +986,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "Wisdom Monument is the 13th Cavern in The Hole.",
+    "explanation": "Wisdom Monument is the 13th Cavern in The Hole.",
     "uiPosition": 85
   },
   {
@@ -907,6 +997,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "Deathbringer is the Blood Berserker's Master Class, given by Masterius NPC in World 6. You need to open your grimoire to register damage.",
+    "explanation": "Deathbringer is the Blood Berserker's Master Class, given by Masterius NPC in World 6. You need to open your grimoire to register damage.",
     "uiPosition": 103
   },
   {
@@ -917,6 +1008,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "The Dawg Den is the 3rd Cavern in The Hole. The Hole is found in World 5.",
+    "explanation": "The Dawg Den is the 3rd Cavern in The Hole. The Hole is found in World 5.",
     "uiPosition": 82
   },
   {
@@ -927,6 +1019,7 @@
     "totalValue": 350,
     "decimalDisplay": null,
     "description": "Destroying Layers includes the following caverns... Motherlode, Eternal Hive, and Evertree Cavern, with more added later!",
+    "explanation": "Destroying Layers includes the following caverns... Motherlode, Eternal Hive, and Evertree Cavern, with more added later!",
     "uiPosition": 81
   },
   {
@@ -937,6 +1030,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 78
   },
   {
@@ -947,6 +1041,7 @@
     "totalValue": 50,
     "decimalDisplay": null,
     "description": "Yea nah, I aint snitchin'. This is a SECRET mode.",
+    "explanation": "Yea nah, I aint snitchin'. This is a SECRET mode.",
     "uiPosition": 87
   },
   {
@@ -957,6 +1052,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "This counts your current Showdown for the Emperor boss in World 6, not the total amount of kills.",
+    "explanation": "This counts your current Showdown for the Emperor boss in World 6, not the total amount of kills.",
     "uiPosition": 109
   },
   {
@@ -967,6 +1063,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "This is the TOTAL wins you have against all Summoning Bosses combined. These are the bossfights from the stones, like the one next to Tribal Shaman NPC!",
+    "explanation": "This is the TOTAL wins you have against all Summoning Bosses combined. These are the bossfights from the stones, like the one next to Tribal Shaman NPC!",
     "uiPosition": 100
   },
   {
@@ -977,6 +1074,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "The Coral Reef is a feature in World 7 town, unlocked by rescuing Humble Hugh's missing Fishies!",
+    "explanation": "The Coral Reef is a feature in World 7 town, unlocked by rescuing Humble Hugh's missing Fishies!",
     "uiPosition": 110
   },
   {
@@ -987,6 +1085,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "This is for the Spelunking skill, it's just the deepest you've gone in a single attempt.",
+    "explanation": "This is for the Spelunking skill, it's just the deepest you've gone in a single attempt.",
     "uiPosition": 113
   },
   {
@@ -997,6 +1096,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "Ninja Knowledge is the upgrade tree accessed within Sneaking. This includes mini knowledge upgrades, but you'll unlock those later...",
+    "explanation": "Ninja Knowledge is the upgrade tree accessed within Sneaking. This includes mini knowledge upgrades, but you'll unlock those later...",
     "uiPosition": 96
   },
   {
@@ -1007,6 +1107,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "Windwalker is the Beast Masters's Master Class, given by Masterius NPC in World 6. You need to open your Compass to register damage.",
+    "explanation": "Windwalker is the Beast Masters's Master Class, given by Masterius NPC in World 6. You need to open your Compass to register damage.",
     "uiPosition": 104
   },
   {
@@ -1017,6 +1118,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "Arcane Cultist is the Bubonic Conjuror's Master Class, given by Masterius NPC in World 6. You need to open your Tesseract to register damage.",
+    "explanation": "Arcane Cultist is the Bubonic Conjuror's Master Class, given by Masterius NPC in World 6. You need to open your Tesseract to register damage.",
     "uiPosition": 105
   },
   {
@@ -1027,6 +1129,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "This is for the Spelunking skill, it's just the most amount of Amber you've gotten in a single attempt.",
+    "explanation": "This is for the Spelunking skill, it's just the most amount of Amber you've gotten in a single attempt.",
     "uiPosition": 114
   },
   {
@@ -1037,6 +1140,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 111
   },
   {
@@ -1047,6 +1151,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "A Discovery is when you destroy a rock for the first time in a cave. It's basically how many unique 'things' you've encountered while spelunking!",
+    "explanation": "A Discovery is when you destroy a rock for the first time in a cave. It's basically how many unique 'things' you've encountered while spelunking!",
     "uiPosition": 112
   },
   {
@@ -1057,6 +1162,7 @@
     "totalValue": 200,
     "decimalDisplay": null,
     "description": "In other words, this is the Spelunking LV of the highest leveled spelunker in your account.",
+    "explanation": "In other words, this is the Spelunking LV of the highest leveled spelunker in your account.",
     "uiPosition": 115
   },
   {
@@ -1067,6 +1173,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "To get +1 Stream Watched, you need to tune in at Twitch.tv/ Lava贫Flame2 and keep an eye out for when I enable +1 TOME mode! It'll happen multiple times per stream.",
+    "explanation": "To get +1 Stream Watched, you need to tune in at Twitch.tv/ Lava贫Flame2 and keep an eye out for when I enable +1 TOME mode! It'll happen multiple times per stream.",
     "uiPosition": 20
   },
   {
@@ -1077,6 +1184,7 @@
     "totalValue": 700,
     "decimalDisplay": null,
     "description": "This only counts the amount of unique nametags you found... but don't throw away your duplicate nametags! You'll need them for The Gallery in World 7!",
+    "explanation": "This only counts the amount of unique nametags you found... but don't throw away your duplicate nametags! You'll need them for The Gallery in World 7!",
     "uiPosition": 16
   },
   {
@@ -1087,6 +1195,7 @@
     "totalValue": 250,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 41
   },
   {
@@ -1097,6 +1206,7 @@
     "totalValue": 700,
     "decimalDisplay": null,
     "description": "This metric is based on the total hats you've deposited to the Hat Rack in World 3!",
+    "explanation": "This metric is based on the total hats you've deposited to the Hat Rack in World 3!",
     "uiPosition": 17
   },
   {
@@ -1107,6 +1217,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "Haven't heard of Mr Minehead's Depth Charge game yet? It's great, you'll find it deep in World 7!",
+    "explanation": "Haven't heard of Mr Minehead's Depth Charge game yet? It's great, you'll find it deep in World 7!",
     "uiPosition": 116
   },
   {
@@ -1117,6 +1228,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "The Rat King is one of the last Import Items you buy in Gaming, and he unlocks the ROYALE sprout mutation, which, when harvested, has a chance to reclaim Crowns!",
+    "explanation": "The Rat King is one of the last Import Items you buy in Gaming, and he unlocks the ROYALE sprout mutation, which, when harvested, has a chance to reclaim Crowns!",
     "uiPosition": 75
   },
   {
@@ -1127,6 +1239,7 @@
     "totalValue": 300,
     "decimalDisplay": null,
     "description": "You need to unlock the Sticker Depot from Research in World 7, and grow some Megacrops to find Stickers!",
+    "explanation": "You need to unlock the Sticker Depot from Research in World 7, and grow some Megacrops to find Stickers!",
     "uiPosition": 93
   },
   {
@@ -1137,6 +1250,7 @@
     "totalValue": 365,
     "decimalDisplay": null,
     "description": "This metric tracks how many days you've registered for a Tournament! It currently caps at 365, so you aren't permanently behind if you miss a day!",
+    "explanation": "This metric tracks how many days you've registered for a Tournament! It currently caps at 365, so you aren't permanently behind if you miss a day!",
     "uiPosition": 19
   },
   {
@@ -1147,6 +1261,7 @@
     "totalValue": 750,
     "decimalDisplay": null,
     "description": "Research is a World 7 skill, you need to progress past the Ballonfish Map to unlock it!",
+    "explanation": "Research is a World 7 skill, you need to progress past the Ballonfish Map to unlock it!",
     "uiPosition": 117
   },
   {
@@ -1157,6 +1272,7 @@
     "totalValue": 400,
     "decimalDisplay": null,
     "description": "Glimbo can be found deep in World 7, he increases your Upgrade Vault max LV's in exchange for valuable items!",
+    "explanation": "Glimbo can be found deep in World 7, he increases your Upgrade Vault max LV's in exchange for valuable items!",
     "uiPosition": 118
   },
   {
@@ -1167,6 +1283,7 @@
     "totalValue": 800,
     "decimalDisplay": null,
     "description": "Basically, the highest Tier of Sushi you've created over at the Sushi Station in World 7!",
+    "explanation": "Basically, the highest Tier of Sushi you've created over at the Sushi Station in World 7!",
     "uiPosition": 119
   },
   {
@@ -1177,6 +1294,7 @@
     "totalValue": 500,
     "decimalDisplay": null,
     "description": "This is referring to THE BUTTON, found in the Mantaray map in World 7! This map is the 12th map away from town, to give you an idea of where this map is.",
+    "explanation": "This is referring to THE BUTTON, found in the Mantaray map in World 7! This map is the 12th map away from town, to give you an idea of where this map is.",
     "uiPosition": 120
   },
   {
@@ -1187,6 +1305,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 106
   },
   {
@@ -1197,6 +1316,7 @@
     "totalValue": 650,
     "decimalDisplay": null,
     "description": "filler",
+    "explanation": "",
     "uiPosition": 107
   },
   {
@@ -1207,6 +1327,7 @@
     "totalValue": 600,
     "decimalDisplay": null,
     "description": "Resource Grade refers to the Royal Guardian resource system, where you increase each resource node's Grade by collecting all its resources.",
+    "explanation": "Resource Grade refers to the Royal Guardian resource system, where you increase each resource node's Grade by collecting all its resources.",
     "uiPosition": 108
   },
   {
@@ -1217,6 +1338,7 @@
     "totalValue": 800,
     "decimalDisplay": null,
     "description": "This is the number of obstructions you've defeated at the Jelly Operator research game in World 7!",
+    "explanation": "This is the number of obstructions you've defeated at the Jelly Operator research game in World 7!",
     "uiPosition": 121
   }
 ]

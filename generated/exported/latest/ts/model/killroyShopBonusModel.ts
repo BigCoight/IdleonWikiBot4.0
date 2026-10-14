@@ -1,4 +1,5 @@
 import { KillroyBonusReaderModel } from './killroyBonusReaderModel';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface KillroyShopBonusModel {
     index: number,
@@ -7,6 +8,7 @@ export interface KillroyShopBonusModel {
     gain: number,
     half: number,
     cap: number,
+    bonusCurve?: LevelCurveModel,
     mark: string,
     unit: string,
     divisor: number,

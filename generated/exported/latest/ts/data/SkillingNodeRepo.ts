@@ -21,7 +21,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Tunnels Entrance"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(1, <SkillingNodeModel>{
             "id": "Iron",
@@ -38,7 +39,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Freefall Caverns"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(2, <SkillingNodeModel>{
             "id": "Gold",
@@ -55,7 +57,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Freefall Caverns"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(3, <SkillingNodeModel>{
             "id": "Plat",
@@ -71,8 +74,10 @@ export const initSkillingNodeRepo = () => {
                 19200000
             ],
             "areas": [
-                "The Ol' Straightaway"
-            ]
+                "The Ol' Straightaway",
+                "Igloo's Basement"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(4, <SkillingNodeModel>{
             "id": "Dementia",
@@ -89,7 +94,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "The Ol' Straightaway"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(5, <SkillingNodeModel>{
             "id": "Void",
@@ -106,7 +112,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Echoing Egress"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(6, <SkillingNodeModel>{
             "id": "Lustre",
@@ -123,7 +130,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Echoing Egress"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(7, <SkillingNodeModel>{
             "id": "Starfire",
@@ -140,7 +148,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Slip Slidy Ledges"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(8, <SkillingNodeModel>{
             "id": "Dreadlo",
@@ -157,7 +166,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Slip Slidy Ledges"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(9, <SkillingNodeModel>{
             "id": "Godshard",
@@ -174,7 +184,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Motherlode Pit"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(10, <SkillingNodeModel>{
             "id": "Prehistrium",
@@ -191,7 +202,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Balloon Bay"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(11, <SkillingNodeModel>{
             "id": "Marble",
@@ -206,7 +218,10 @@ export const initSkillingNodeRepo = () => {
                 1620000000,
                 5120000000
             ],
-            "areas": []
+            "areas": [
+                "Equinox Valley"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(12, <SkillingNodeModel>{
             "id": "Motherlode",
@@ -221,7 +236,10 @@ export const initSkillingNodeRepo = () => {
                 24300000,
                 76800000
             ],
-            "areas": []
+            "areas": [
+                "The Hole"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(13, <SkillingNodeModel>{
             "id": "OakTree",
@@ -238,7 +256,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Spore Meadows"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(14, <SkillingNodeModel>{
             "id": "BirchTree",
@@ -255,7 +274,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Valley Of The Beans"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(15, <SkillingNodeModel>{
             "id": "JungleTree",
@@ -271,8 +291,10 @@ export const initSkillingNodeRepo = () => {
                 307200
             ],
             "areas": [
-                "Vegetable Patch"
-            ]
+                "Vegetable Patch",
+                "Grandfrog's Gazebo"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(16, <SkillingNodeModel>{
             "id": "ForestTree",
@@ -289,7 +311,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Tucked Away"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(17, <SkillingNodeModel>{
             "id": "PalmTree",
@@ -306,7 +329,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Dessert Dunes"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(18, <SkillingNodeModel>{
             "id": "ToiletTree",
@@ -323,7 +347,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Poopy Sewers"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(19, <SkillingNodeModel>{
             "id": "StumpTree",
@@ -340,7 +365,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Hollowed Trunk"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(20, <SkillingNodeModel>{
             "id": "SaharanFoal",
@@ -357,7 +383,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Steep Sheep Ledge"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(21, <SkillingNodeModel>{
             "id": "Tree7",
@@ -373,8 +400,10 @@ export const initSkillingNodeRepo = () => {
                 76800000
             ],
             "areas": [
-                "Waterlogged Entrance"
-            ]
+                "Waterlogged Entrance",
+                "Igloo's Basement"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(22, <SkillingNodeModel>{
             "id": "AlienTree",
@@ -391,7 +420,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Outskirts of Fallstar Isle"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(23, <SkillingNodeModel>{
             "id": "Tree8",
@@ -407,8 +437,10 @@ export const initSkillingNodeRepo = () => {
                 384000000
             ],
             "areas": [
-                "Standstill Plains"
-            ]
+                "Standstill Plains",
+                "OJ Bay"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(24, <SkillingNodeModel>{
             "id": "Tree9",
@@ -425,7 +457,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "The Killer Roundabout"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(25, <SkillingNodeModel>{
             "id": "Tree10",
@@ -442,7 +475,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Erruption River"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(26, <SkillingNodeModel>{
             "id": "Tree11",
@@ -457,7 +491,10 @@ export const initSkillingNodeRepo = () => {
                 3402000000,
                 10752000000
             ],
-            "areas": []
+            "areas": [
+                "Equinox Valley"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(27, <SkillingNodeModel>{
             "id": "Tree12",
@@ -474,7 +511,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Irrigation Station"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(28, <SkillingNodeModel>{
             "id": "Tree13",
@@ -491,7 +529,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Dozey Dogpark"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(29, <SkillingNodeModel>{
             "id": "Tree14",
@@ -508,7 +547,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Doodle Reef"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(30, <SkillingNodeModel>{
             "id": "MotherlodeTREE",
@@ -523,7 +563,10 @@ export const initSkillingNodeRepo = () => {
                 24300000,
                 76800000
             ],
-            "areas": []
+            "areas": [
+                "The Hole"
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(31, <SkillingNodeModel>{
             "id": "Bug1",
@@ -540,7 +583,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Jar Bridge"
-            ]
+            ],
+            "nest": "Fly Nest"
         }),
         new SkillingNodeBase(32, <SkillingNodeModel>{
             "id": "Bug2",
@@ -557,7 +601,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Bandit Bob's Hideout"
-            ]
+            ],
+            "nest": "Butterfly Bar"
         }),
         new SkillingNodeBase(33, <SkillingNodeModel>{
             "id": "Bug3",
@@ -574,7 +619,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Pincer Plateau"
-            ]
+            ],
+            "nest": "Sentient Bowl"
         }),
         new SkillingNodeBase(34, <SkillingNodeModel>{
             "id": "Bug4",
@@ -591,7 +637,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Up Up Down Down"
-            ]
+            ],
+            "nest": "Grocery Bag"
         }),
         new SkillingNodeBase(35, <SkillingNodeModel>{
             "id": "Bug5",
@@ -608,7 +655,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Mamooooth Mountain"
-            ]
+            ],
+            "nest": "Snowden"
         }),
         new SkillingNodeBase(36, <SkillingNodeModel>{
             "id": "Bug6",
@@ -625,7 +673,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Overpass of Sound"
-            ]
+            ],
+            "nest": "Icicle Nest"
         }),
         new SkillingNodeBase(37, <SkillingNodeModel>{
             "id": "Bug7",
@@ -642,7 +691,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Jelly Cube Bridge"
-            ]
+            ],
+            "nest": "Bee Hive"
         }),
         new SkillingNodeBase(38, <SkillingNodeModel>{
             "id": "Bug8",
@@ -659,7 +709,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Shelled Shores"
-            ]
+            ],
+            "nest": "Fairy Hovel"
         }),
         new SkillingNodeBase(39, <SkillingNodeModel>{
             "id": "Bug9",
@@ -676,7 +727,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "The Great Molehill"
-            ]
+            ],
+            "nest": "Scarab Nest"
         }),
         new SkillingNodeBase(40, <SkillingNodeModel>{
             "id": "Bug10",
@@ -693,7 +745,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Mount Doomish"
-            ]
+            ],
+            "nest": "Mote Hovel"
         }),
         new SkillingNodeBase(41, <SkillingNodeModel>{
             "id": "Bug11",
@@ -708,7 +761,10 @@ export const initSkillingNodeRepo = () => {
                 4860000000,
                 15360000000
             ],
-            "areas": []
+            "areas": [
+                "Equinox Valley"
+            ],
+            "nest": "Equinox Nest"
         }),
         new SkillingNodeBase(42, <SkillingNodeModel>{
             "id": "Bug12",
@@ -725,7 +781,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Troll Playground"
-            ]
+            ],
+            "nest": "Ladybug Nest"
         }),
         new SkillingNodeBase(43, <SkillingNodeModel>{
             "id": "Bug13",
@@ -742,7 +799,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Lightway Path"
-            ]
+            ],
+            "nest": "Firefly Nest"
         }),
         new SkillingNodeBase(44, <SkillingNodeModel>{
             "id": "Bug15",
@@ -759,7 +817,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Plastic Basin"
-            ]
+            ],
+            "nest": "Litter Nest"
         }),
         new SkillingNodeBase(45, <SkillingNodeModel>{
             "id": "Bug14",
@@ -774,7 +833,10 @@ export const initSkillingNodeRepo = () => {
                 24300000,
                 76800000
             ],
-            "areas": []
+            "areas": [
+                "The Hole"
+            ],
+            "nest": "Fractal Nest"
         }),
         new SkillingNodeBase(46, <SkillingNodeModel>{
             "id": "Spelunking0",
@@ -791,7 +853,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Refraction Bend"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(47, <SkillingNodeModel>{
             "id": "Spelunking1",
@@ -808,7 +871,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Barnacle Curb"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(48, <SkillingNodeModel>{
             "id": "Spelunking2",
@@ -825,7 +889,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Middle of Nowhere"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(49, <SkillingNodeModel>{
             "id": "Spelunking3",
@@ -842,7 +907,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Coralcave Perimeter"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(50, <SkillingNodeModel>{
             "id": "Spelunking4",
@@ -859,7 +925,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Pirate Upper Deck"
-            ]
+            ],
+            "nest": ""
         }),
         new SkillingNodeBase(51, <SkillingNodeModel>{
             "id": "Spelunking5",
@@ -876,7 +943,8 @@ export const initSkillingNodeRepo = () => {
             ],
             "areas": [
                 "Where the Kelp Meets Trench"
-            ]
+            ],
+            "nest": ""
         })    
 ]
 }

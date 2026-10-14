@@ -1,0 +1,1160 @@
+{
+  "mushG:0": {
+    "enemy": "mushG",
+    "scene": 0,
+    "world": "Blunder Hills",
+    "map": {"id": 1, "internalName": "GrasslandsA", "name": "Spore Meadows"}
+  },
+  "OakTree:0": {
+    "enemy": "OakTree",
+    "scene": 0,
+    "world": "Blunder Hills",
+    "map": {"id": 1, "internalName": "GrasslandsA", "name": "Spore Meadows"}
+  },
+  "w5a5:100": {
+    "enemy": "w5a5",
+    "scene": 100,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 205, "internalName": "wLavaA5", "name": "The Great Molehill"}
+  },
+  "BugNest9:100": {
+    "enemy": "BugNest9",
+    "scene": 100,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 205, "internalName": "wLavaA5", "name": "The Great Molehill"}
+  },
+  "w5b1:101": {
+    "enemy": "w5b1",
+    "scene": 101,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 206, "internalName": "wLavaB1", "name": "Erruption River"}
+  },
+  "Tree10:101": {
+    "enemy": "Tree10",
+    "scene": 101,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 206, "internalName": "wLavaB1", "name": "Erruption River"}
+  },
+  "w5b2:102": {
+    "enemy": "w5b2",
+    "scene": 102,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 207, "internalName": "wLavaB2", "name": "Mount Doomish"}
+  },
+  "BugNest10:102": {
+    "enemy": "BugNest10",
+    "scene": 102,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 207, "internalName": "wLavaB2", "name": "Mount Doomish"}
+  },
+  "w5b3:103": {
+    "enemy": "w5b3",
+    "scene": 103,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 208, "internalName": "wLavaB3", "name": "OJ Bay"}
+  },
+  "Tree8:103": {
+    "enemy": "Tree8",
+    "scene": 103,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 208, "internalName": "wLavaB3", "name": "OJ Bay"}
+  },
+  "w5b4:104": {
+    "enemy": "w5b4",
+    "scene": 104,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 209, "internalName": "wLavaB4", "name": "Lampar Lake"}
+  },
+  "w5b5:105": {
+    "enemy": "w5b5",
+    "scene": 105,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 210, "internalName": "wLavaB5", "name": "Spitfire River"}
+  },
+  "w5b6:106": {
+    "enemy": "w5b6",
+    "scene": 106,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 211, "internalName": "wLavaB6", "name": "Miner Mole Outskirts"}
+  },
+  "w5c1:107": {
+    "enemy": "w5c1",
+    "scene": 107,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 212, "internalName": "wLavaC1", "name": "Crawly Catacombs"}
+  },
+  "w5c2:108": {
+    "enemy": "w5c2",
+    "scene": 108,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 213, "internalName": "wLavaC2", "name": "The Worm Nest"}
+  },
+  "Starfire:11": {
+    "enemy": "Starfire",
+    "scene": 11,
+    "world": "Blunder Hills",
+    "map": {"id": 12, "internalName": "MininggE", "name": "Slip Slidy Ledges"}
+  },
+  "Dreadlo:11": {
+    "enemy": "Dreadlo",
+    "scene": 11,
+    "world": "Blunder Hills",
+    "map": {"id": 12, "internalName": "MininggE", "name": "Slip Slidy Ledges"}
+  },
+  "FishBig:113": {
+    "enemy": "FishBig",
+    "scene": 113,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 72, "internalName": "zFishingD", "name": "YumYum Islands"}
+  },
+  "FishMed:113": {
+    "enemy": "FishMed",
+    "scene": 113,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 72, "internalName": "zFishingD", "name": "YumYum Islands"}
+  },
+  "ram:114": {
+    "enemy": "ram",
+    "scene": 114,
+    "world": "Frostbite Tundra",
+    "map": {"id": 120, "internalName": "ySnowD3", "name": "Equinox Valley"}
+  },
+  "Critter6:114": {
+    "enemy": "Critter6",
+    "scene": 114,
+    "world": "Frostbite Tundra",
+    "map": {"id": 120, "internalName": "ySnowD3", "name": "Equinox Valley"}
+  },
+  "w6a1:116": {
+    "enemy": "w6a1",
+    "scene": 116,
+    "world": "Spirited Valley",
+    "map": {"id": 251, "internalName": "vSpiritA1", "name": "Gooble Goop Creek"}
+  },
+  "w6a2:117": {
+    "enemy": "w6a2",
+    "scene": 117,
+    "world": "Spirited Valley",
+    "map": {"id": 252, "internalName": "vSpiritA2", "name": "Picnic Bridgeways"}
+  },
+  "w6a3:118": {
+    "enemy": "w6a3",
+    "scene": 118,
+    "world": "Spirited Valley",
+    "map": {"id": 253, "internalName": "vSpiritA3", "name": "Irrigation Station"}
+  },
+  "Tree12:118": {
+    "enemy": "Tree12",
+    "scene": 118,
+    "world": "Spirited Valley",
+    "map": {"id": 253, "internalName": "vSpiritA3", "name": "Irrigation Station"}
+  },
+  "w6a4:119": {
+    "enemy": "w6a4",
+    "scene": 119,
+    "world": "Spirited Valley",
+    "map": {"id": 254, "internalName": "vSpiritA4", "name": "Troll Playground"}
+  },
+  "Bug12:119": {
+    "enemy": "Bug12",
+    "scene": 119,
+    "world": "Spirited Valley",
+    "map": {"id": 254, "internalName": "vSpiritA4", "name": "Troll Playground"}
+  },
+  "branch:12": {
+    "enemy": "branch",
+    "scene": 12,
+    "world": "Blunder Hills",
+    "map": {"id": 13, "internalName": "TreeInteriorA", "name": "The Base Of The Bark"}
+  },
+  "w6a5:120": {
+    "enemy": "w6a5",
+    "scene": 120,
+    "world": "Spirited Valley",
+    "map": {"id": 255, "internalName": "vSpiritA5", "name": "Edge of the Valley"}
+  },
+  "w6b1:121": {
+    "enemy": "w6b1",
+    "scene": 121,
+    "world": "Spirited Valley",
+    "map": {"id": 256, "internalName": "vSpiritB1", "name": "Bamboo Laboredge"}
+  },
+  "w6b2:122": {
+    "enemy": "w6b2",
+    "scene": 122,
+    "world": "Spirited Valley",
+    "map": {"id": 257, "internalName": "vSpiritB2", "name": "Lightway Path"}
+  },
+  "Bug13:122": {
+    "enemy": "Bug13",
+    "scene": 122,
+    "world": "Spirited Valley",
+    "map": {"id": 257, "internalName": "vSpiritB2", "name": "Lightway Path"}
+  },
+  "w6b3:123": {
+    "enemy": "w6b3",
+    "scene": 123,
+    "world": "Spirited Valley",
+    "map": {"id": 258, "internalName": "vSpiritB3", "name": "Troll Broodnest"}
+  },
+  "w6b4:124": {
+    "enemy": "w6b4",
+    "scene": 124,
+    "world": "Spirited Valley",
+    "map": {"id": 259, "internalName": "vSpiritB4", "name": "Above the Clouds"}
+  },
+  "w6c1:125": {
+    "enemy": "w6c1",
+    "scene": 125,
+    "world": "Spirited Valley",
+    "map": {"id": 260, "internalName": "vSpiritC1", "name": "Sleepy Skyline"}
+  },
+  "w6c2:126": {
+    "enemy": "w6c2",
+    "scene": 126,
+    "world": "Spirited Valley",
+    "map": {"id": 261, "internalName": "vSpiritC2", "name": "Dozey Dogpark"}
+  },
+  "Tree13:126": {
+    "enemy": "Tree13",
+    "scene": 126,
+    "world": "Spirited Valley",
+    "map": {"id": 261, "internalName": "vSpiritC2", "name": "Dozey Dogpark"}
+  },
+  "w6d1:127": {
+    "enemy": "w6d1",
+    "scene": 127,
+    "world": "Spirited Valley",
+    "map": {"id": 262, "internalName": "vSpiritD1", "name": "Yolkrock Basin"}
+  },
+  "w6d2:128": {
+    "enemy": "w6d2",
+    "scene": 128,
+    "world": "Spirited Valley",
+    "map": {"id": 263, "internalName": "vSpiritD2", "name": "Chieftain Stairway"}
+  },
+  "w6d3:129": {
+    "enemy": "w6d3",
+    "scene": 129,
+    "world": "Spirited Valley",
+    "map": {"id": 264, "internalName": "vSpiritD3", "name": "Emperor's Castle Doorstep"}
+  },
+  "frogG:13": {
+    "enemy": "frogG",
+    "scene": 13,
+    "world": "Blunder Hills",
+    "map": {"id": 2, "internalName": "GrasslandsB", "name": "Froggy Fields"}
+  },
+  "Godshard:130": {
+    "enemy": "Godshard",
+    "scene": 130,
+    "world": "Blunder Hills",
+    "map": {"id": 32, "internalName": "MininggF", "name": "Motherlode Pit"}
+  },
+  "mushR:133": {
+    "enemy": "mushR",
+    "scene": 133,
+    "world": "Blunder Hills",
+    "map": {"id": 42, "internalName": "GrasslandsG", "name": "Grand Owl Perch"}
+  },
+  "mimicA:134": {
+    "enemy": "mimicA",
+    "scene": 134,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 73, "internalName": "zDesertCalmD", "name": "The Oasis"}
+  },
+  "Motherlode:135": {
+    "enemy": "Motherlode",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "Bug14:135": {
+    "enemy": "Bug14",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "MotherlodeTREE:135": {
+    "enemy": "MotherlodeTREE",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "MotherlodeFISH:135": {
+    "enemy": "MotherlodeFISH",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "caveB:135": {
+    "enemy": "caveB",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "caveC:135": {
+    "enemy": "caveC",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "caveD:135": {
+    "enemy": "caveD",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "mimicA:135": {
+    "enemy": "mimicA",
+    "scene": 135,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 216, "internalName": "wLavaAhole", "name": "The Hole"}
+  },
+  "w7a1:138": {
+    "enemy": "w7a1",
+    "scene": 138,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 301, "internalName": "uAquaA1", "name": "Refraction Bend"}
+  },
+  "w7a2:139": {
+    "enemy": "w7a2",
+    "scene": 139,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 302, "internalName": "uAquaA2", "name": "Doodle Reef"}
+  },
+  "Tree14:139": {
+    "enemy": "Tree14",
+    "scene": 139,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 302, "internalName": "uAquaA2", "name": "Doodle Reef"}
+  },
+  "beanG:14": {
+    "enemy": "beanG",
+    "scene": 14,
+    "world": "Blunder Hills",
+    "map": {"id": 14, "internalName": "GrasslandsC", "name": "Valley Of The Beans"}
+  },
+  "BirchTree:14": {
+    "enemy": "BirchTree",
+    "scene": 14,
+    "world": "Blunder Hills",
+    "map": {"id": 14, "internalName": "GrasslandsC", "name": "Valley Of The Beans"}
+  },
+  "w7a3:140": {
+    "enemy": "w7a3",
+    "scene": 140,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 303, "internalName": "uAquaA3", "name": "Seaweed Street"}
+  },
+  "w7a4:141": {
+    "enemy": "w7a4",
+    "scene": 141,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 304, "internalName": "uAquaA4", "name": "Barnacle Curb"}
+  },
+  "w7a5:142": {
+    "enemy": "w7a5",
+    "scene": 142,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 305, "internalName": "uAquaA5", "name": "Balloon Bay"}
+  },
+  "Prehistrium:142": {
+    "enemy": "Prehistrium",
+    "scene": 142,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 305, "internalName": "uAquaA5", "name": "Balloon Bay"}
+  },
+  "w7a6:143": {
+    "enemy": "w7a6",
+    "scene": 143,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 306, "internalName": "uAquaA6", "name": "The Clamworks"}
+  },
+  "w7a7:144": {
+    "enemy": "w7a7",
+    "scene": 144,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 307, "internalName": "uAquaA7", "name": "Plastic Basin"}
+  },
+  "Bug15:144": {
+    "enemy": "Bug15",
+    "scene": 144,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 307, "internalName": "uAquaA7", "name": "Plastic Basin"}
+  },
+  "w7a8:145": {
+    "enemy": "w7a8",
+    "scene": 145,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 308, "internalName": "uAquaA8", "name": "Puffpuff Overpass"}
+  },
+  "w7a9:146": {
+    "enemy": "w7a9",
+    "scene": 146,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 309, "internalName": "uAquaA9", "name": "Pinpoint Summit"}
+  },
+  "w7a10:147": {
+    "enemy": "w7a10",
+    "scene": 147,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 310, "internalName": "uAquaA10", "name": "Middle of Nowhere"}
+  },
+  "w7a11:148": {
+    "enemy": "w7a11",
+    "scene": 148,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 311, "internalName": "uAquaA11", "name": "Coralcave Outskirts"}
+  },
+  "w7a12:149": {
+    "enemy": "w7a12",
+    "scene": 149,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 312, "internalName": "uAquaA12", "name": "Coralcave Perimeter"}
+  },
+  "ratB:15": {
+    "enemy": "ratB",
+    "scene": 15,
+    "world": "Blunder Hills",
+    "map": {"id": 15, "internalName": "SewerB", "name": "Rats Nest"}
+  },
+  "w7b1:150": {
+    "enemy": "w7b1",
+    "scene": 150,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 315, "internalName": "uAquaB1", "name": "Deep End of the Koipond"}
+  },
+  "w7b2:151": {
+    "enemy": "w7b2",
+    "scene": 151,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 316, "internalName": "uAquaB2", "name": "Minefield"}
+  },
+  "w7b3:152": {
+    "enemy": "w7b3",
+    "scene": 152,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 317, "internalName": "uAquaB3", "name": "Pirate Upper Deck"}
+  },
+  "w7b4:153": {
+    "enemy": "w7b4",
+    "scene": 153,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 318, "internalName": "uAquaB4", "name": "Sushi Perimeter"}
+  },
+  "w7b5:154": {
+    "enemy": "w7b5",
+    "scene": 154,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 319, "internalName": "uAquaB5", "name": "Jellofish Fields"}
+  },
+  "w7b6:155": {
+    "enemy": "w7b6",
+    "scene": 155,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 320, "internalName": "uAquaB6", "name": "Where the Kelp Meets Trench"}
+  },
+  "w7b1:155": {
+    "enemy": "w7b1",
+    "scene": 155,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 320, "internalName": "uAquaB6", "name": "Where the Kelp Meets Trench"}
+  },
+  "w7b11:156": {
+    "enemy": "w7b11",
+    "scene": 156,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 325, "internalName": "uAquaB11", "name": "Pirate Mess Hall"}
+  },
+  "w7b7:157": {
+    "enemy": "w7b7",
+    "scene": 157,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 321, "internalName": "uAquaB7", "name": "Trench Precipice"}
+  },
+  "w7b12:158": {
+    "enemy": "w7b12",
+    "scene": 158,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 326, "internalName": "uAquaB12", "name": "Dreadnaught Chamber"}
+  },
+  "w7b8:159": {
+    "enemy": "w7b8",
+    "scene": 159,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 322, "internalName": "uAquaB8", "name": "The Glowing Underbelly"}
+  },
+  "slimeG:16": {
+    "enemy": "slimeG",
+    "scene": 16,
+    "world": "Blunder Hills",
+    "map": {"id": 16, "internalName": "JungleA", "name": "Jungle Perimeter"}
+  },
+  "slimeB:16": {
+    "enemy": "slimeB",
+    "scene": 16,
+    "world": "Blunder Hills",
+    "map": {"id": 16, "internalName": "JungleA", "name": "Jungle Perimeter"}
+  },
+  "fm_rat:160": {
+    "enemy": "fm_rat",
+    "scene": 160,
+    "world": "Blunder Hills",
+    "map": {"id": 43, "internalName": "GrasslandsH", "name": "The Royal Castle"}
+  },
+  "w7b9:161": {
+    "enemy": "w7b9",
+    "scene": 161,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 323, "internalName": "uAquaB9", "name": "Ancient Fissure"}
+  },
+  "w7b8:161": {
+    "enemy": "w7b8",
+    "scene": 161,
+    "world": "Shimmerfin Deep",
+    "map": {"id": 323, "internalName": "uAquaB9", "name": "Ancient Fissure"}
+  },
+  "babayaga:17": {
+    "enemy": "babayaga",
+    "scene": 17,
+    "world": "Blunder Hills",
+    "map": {"id": 17, "internalName": "GrasslandsD", "name": "Birch Enclave"}
+  },
+  "mushR:17": {
+    "enemy": "mushR",
+    "scene": 17,
+    "world": "Blunder Hills",
+    "map": {"id": 17, "internalName": "GrasslandsD", "name": "Birch Enclave"}
+  },
+  "acorn:18": {
+    "enemy": "acorn",
+    "scene": 18,
+    "world": "Blunder Hills",
+    "map": {"id": 18, "internalName": "TreeInteriorB", "name": "Hollowed Trunk"}
+  },
+  "StumpTree:18": {
+    "enemy": "StumpTree",
+    "scene": 18,
+    "world": "Blunder Hills",
+    "map": {"id": 18, "internalName": "TreeInteriorB", "name": "Hollowed Trunk"}
+  },
+  "mushPtutorial:20": {
+    "enemy": "mushPtutorial",
+    "scene": 20,
+    "world": "Blunder Hills",
+    "map": {"id": 20, "internalName": "TutorialA", "name": "TutorialA"}
+  },
+  "demonPtutorial:21": {
+    "enemy": "demonPtutorial",
+    "scene": 21,
+    "world": "Blunder Hills",
+    "map": {"id": 21, "internalName": "TutorialB", "name": "TutorialB"}
+  },
+  "Starlight:21": {
+    "enemy": "Starlight",
+    "scene": 21,
+    "world": "Blunder Hills",
+    "map": {"id": 21, "internalName": "TutorialB", "name": "TutorialB"}
+  },
+  "AlienTreetutorial:21": {
+    "enemy": "AlienTreetutorial",
+    "scene": 21,
+    "world": "Blunder Hills",
+    "map": {"id": 21, "internalName": "TutorialB", "name": "TutorialB"}
+  },
+  "behemoth:22": {
+    "enemy": "behemoth",
+    "scene": 22,
+    "world": "Blunder Hills",
+    "map": {"id": 22, "internalName": "TutorialC", "name": "TutorialC"}
+  },
+  "thermostat:23": {
+    "enemy": "thermostat",
+    "scene": 23,
+    "world": "Blunder Hills",
+    "map": {"id": 23, "internalName": "TutorialD", "name": "TutorialD"}
+  },
+  "potato:23": {
+    "enemy": "potato",
+    "scene": 23,
+    "world": "Blunder Hills",
+    "map": {"id": 23, "internalName": "TutorialD", "name": "TutorialD"}
+  },
+  "snakeG:24": {
+    "enemy": "snakeG",
+    "scene": 24,
+    "world": "Blunder Hills",
+    "map": {"id": 19, "internalName": "JungleB", "name": "Winding Willows"}
+  },
+  "carrotO:25": {
+    "enemy": "carrotO",
+    "scene": 25,
+    "world": "Blunder Hills",
+    "map": {"id": 24, "internalName": "JungleC", "name": "Vegetable Patch"}
+  },
+  "JungleTree:25": {
+    "enemy": "JungleTree",
+    "scene": 25,
+    "world": "Blunder Hills",
+    "map": {"id": 24, "internalName": "JungleC", "name": "Vegetable Patch"}
+  },
+  "goblinG:26": {
+    "enemy": "goblinG",
+    "scene": 26,
+    "world": "Blunder Hills",
+    "map": {"id": 26, "internalName": "ForestA", "name": "Forest Outskirts"}
+  },
+  "plank:27": {
+    "enemy": "plank",
+    "scene": 27,
+    "world": "Blunder Hills",
+    "map": {"id": 27, "internalName": "ForestB", "name": "Encroaching Forest Villas"}
+  },
+  "frogBIG:28": {
+    "enemy": "frogBIG",
+    "scene": 28,
+    "world": "Blunder Hills",
+    "map": {"id": 28, "internalName": "ForestC", "name": "Tucked Away"}
+  },
+  "goblinG:28": {
+    "enemy": "goblinG",
+    "scene": 28,
+    "world": "Blunder Hills",
+    "map": {"id": 28, "internalName": "ForestC", "name": "Tucked Away"}
+  },
+  "ForestTree:28": {
+    "enemy": "ForestTree",
+    "scene": 28,
+    "world": "Blunder Hills",
+    "map": {"id": 28, "internalName": "ForestC", "name": "Tucked Away"}
+  },
+  "Critter11:3": {
+    "enemy": "Critter11",
+    "scene": 3,
+    "world": "Blunder Hills",
+    "map": {"id": 0, "internalName": "GrasslandaTown", "name": "Blunder Hills"}
+  },
+  "jarSand:31": {
+    "enemy": "jarSand",
+    "scene": 31,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 51, "internalName": "zDesertCalmA", "name": "Jar Bridge"}
+  },
+  "BugNest1:31": {
+    "enemy": "BugNest1",
+    "scene": 31,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 51, "internalName": "zDesertCalmA", "name": "Jar Bridge"}
+  },
+  "mimicA:32": {
+    "enemy": "mimicA",
+    "scene": 32,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 52, "internalName": "zDesertCalmB", "name": "The Mimic Hole"}
+  },
+  "crabcake:33": {
+    "enemy": "crabcake",
+    "scene": 33,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 53, "internalName": "zDesertCalmC", "name": "Dessert Dunes"}
+  },
+  "PalmTree:33": {
+    "enemy": "PalmTree",
+    "scene": 33,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 53, "internalName": "zDesertCalmC", "name": "Dessert Dunes"}
+  },
+  "FishSmall:35": {
+    "enemy": "FishSmall",
+    "scene": 35,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 54, "internalName": "zFishingA", "name": "Salty Shores"}
+  },
+  "FishSmall:36": {
+    "enemy": "FishSmall",
+    "scene": 36,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 55, "internalName": "zFishingB", "name": "Faraway Piers"}
+  },
+  "coconut:37": {
+    "enemy": "coconut",
+    "scene": 37,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 57, "internalName": "zDesertMildA", "name": "The Grandioso Canyon"}
+  },
+  "sandcastle:38": {
+    "enemy": "sandcastle",
+    "scene": 38,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 58, "internalName": "zDesertMildB", "name": "Shifty Sandbox"}
+  },
+  "pincermin:39": {
+    "enemy": "pincermin",
+    "scene": 39,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 59, "internalName": "zDesertMildC", "name": "Pincer Plateau"}
+  },
+  "BugNest3:39": {
+    "enemy": "BugNest3",
+    "scene": 39,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 59, "internalName": "zDesertMildC", "name": "Pincer Plateau"}
+  },
+  "Copper:4": {
+    "enemy": "Copper",
+    "scene": 4,
+    "world": "Blunder Hills",
+    "map": {"id": 6, "internalName": "MininggA", "name": "Tunnels Entrance"}
+  },
+  "potato:40": {
+    "enemy": "potato",
+    "scene": 40,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 60, "internalName": "zDesertMildD", "name": "Slamabam Straightaway"}
+  },
+  "steak:41": {
+    "enemy": "steak",
+    "scene": 41,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 62, "internalName": "zDesertNightA", "name": "The Ring"}
+  },
+  "sandgiant:42": {
+    "enemy": "sandgiant",
+    "scene": 42,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 64, "internalName": "zDesertNightC", "name": "Sands of Time"}
+  },
+  "moonman:43": {
+    "enemy": "moonman",
+    "scene": 43,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 63, "internalName": "zDesertNightB", "name": "Up Up Down Down"}
+  },
+  "BugNest4:43": {
+    "enemy": "BugNest4",
+    "scene": 43,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 63, "internalName": "zDesertNightB", "name": "Up Up Down Down"}
+  },
+  "snailZ:44": {
+    "enemy": "snailZ",
+    "scene": 44,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 65, "internalName": "zDesertNightD", "name": "Djonnuttown"}
+  },
+  "mimicA:45": {
+    "enemy": "mimicA",
+    "scene": 45,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 67, "internalName": "zDesertCavernA", "name": "Bandit Bob's Hideout"}
+  },
+  "BugNest2:45": {
+    "enemy": "BugNest2",
+    "scene": 45,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 67, "internalName": "zDesertCavernA", "name": "Bandit Bob's Hideout"}
+  },
+  "Gold:5": {
+    "enemy": "Gold",
+    "scene": 5,
+    "world": "Blunder Hills",
+    "map": {"id": 7, "internalName": "MininggB", "name": "Freefall Caverns"}
+  },
+  "Iron:5": {
+    "enemy": "Iron",
+    "scene": 5,
+    "world": "Blunder Hills",
+    "map": {"id": 7, "internalName": "MininggB", "name": "Freefall Caverns"}
+  },
+  "poopD:50": {
+    "enemy": "poopD",
+    "scene": 50,
+    "world": "Blunder Hills",
+    "map": {"id": 38, "internalName": "SewerD", "name": "Meel's Crypt"}
+  },
+  "mushG:51": {
+    "enemy": "mushG",
+    "scene": 51,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 69, "internalName": "zDesertMummy", "name": "Mummy Memorial"}
+  },
+  "mushW:52": {
+    "enemy": "mushW",
+    "scene": 52,
+    "world": "Blunder Hills",
+    "map": {"id": 31, "internalName": "TreeInteriorC", "name": "Where the Branches End"}
+  },
+  "sheep:54": {
+    "enemy": "sheep",
+    "scene": 54,
+    "world": "Frostbite Tundra",
+    "map": {"id": 101, "internalName": "ySnowA1", "name": "Steep Sheep Ledge"}
+  },
+  "SaharanFoal:54": {
+    "enemy": "SaharanFoal",
+    "scene": 54,
+    "world": "Frostbite Tundra",
+    "map": {"id": 101, "internalName": "ySnowA1", "name": "Steep Sheep Ledge"}
+  },
+  "flake:55": {
+    "enemy": "flake",
+    "scene": 55,
+    "world": "Frostbite Tundra",
+    "map": {"id": 103, "internalName": "ySnowA2", "name": "Snowfield Outskirts"}
+  },
+  "stache:56": {
+    "enemy": "stache",
+    "scene": 56,
+    "world": "Frostbite Tundra",
+    "map": {"id": 104, "internalName": "ySnowA3", "name": "The Stache Split"}
+  },
+  "bloque:57": {
+    "enemy": "bloque",
+    "scene": 57,
+    "world": "Frostbite Tundra",
+    "map": {"id": 105, "internalName": "ySnowB1", "name": "Refrigeration Station"}
+  },
+  "mamoth:58": {
+    "enemy": "mamoth",
+    "scene": 58,
+    "world": "Frostbite Tundra",
+    "map": {"id": 106, "internalName": "ySnowB2", "name": "Mamooooth Mountain"}
+  },
+  "BugNest5:58": {
+    "enemy": "BugNest5",
+    "scene": 58,
+    "world": "Frostbite Tundra",
+    "map": {"id": 106, "internalName": "ySnowB2", "name": "Mamooooth Mountain"}
+  },
+  "snowball:59": {
+    "enemy": "snowball",
+    "scene": 59,
+    "world": "Frostbite Tundra",
+    "map": {"id": 107, "internalName": "ySnowB3", "name": "Rollin' Tundra"}
+  },
+  "poopSmall:6": {
+    "enemy": "poopSmall",
+    "scene": 6,
+    "world": "Blunder Hills",
+    "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"}
+  },
+  "ToiletTree:6": {
+    "enemy": "ToiletTree",
+    "scene": 6,
+    "world": "Blunder Hills",
+    "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"}
+  },
+  "penguin:60": {
+    "enemy": "penguin",
+    "scene": 60,
+    "world": "Frostbite Tundra",
+    "map": {"id": 108, "internalName": "ySnowB4", "name": "Signature Slopes"}
+  },
+  "thermostat:61": {
+    "enemy": "thermostat",
+    "scene": 61,
+    "world": "Frostbite Tundra",
+    "map": {"id": 109, "internalName": "ySnowB5", "name": "Thermonuclear Climb"}
+  },
+  "glass:62": {
+    "enemy": "glass",
+    "scene": 62,
+    "world": "Frostbite Tundra",
+    "map": {"id": 110, "internalName": "ySnowC1", "name": "Waterlogged Entrance"}
+  },
+  "Tree7:62": {
+    "enemy": "Tree7",
+    "scene": 62,
+    "world": "Frostbite Tundra",
+    "map": {"id": 110, "internalName": "ySnowC1", "name": "Waterlogged Entrance"}
+  },
+  "snakeB:63": {
+    "enemy": "snakeB",
+    "scene": 63,
+    "world": "Frostbite Tundra",
+    "map": {"id": 111, "internalName": "ySnowC2", "name": "Cryo Catacombs"}
+  },
+  "speaker:64": {
+    "enemy": "speaker",
+    "scene": 64,
+    "world": "Frostbite Tundra",
+    "map": {"id": 112, "internalName": "ySnowC3", "name": "Overpass of Sound"}
+  },
+  "BugNest6:64": {
+    "enemy": "BugNest6",
+    "scene": 64,
+    "world": "Frostbite Tundra",
+    "map": {"id": 112, "internalName": "ySnowC3", "name": "Overpass of Sound"}
+  },
+  "eye:65": {
+    "enemy": "eye",
+    "scene": 65,
+    "world": "Frostbite Tundra",
+    "map": {"id": 113, "internalName": "ySnowC4", "name": "Crystal Basecamp"}
+  },
+  "ram:68": {
+    "enemy": "ram",
+    "scene": 68,
+    "world": "Frostbite Tundra",
+    "map": {"id": 116, "internalName": "ySnowD1", "name": "Wam Wonderland"}
+  },
+  "acorn:69": {
+    "enemy": "acorn",
+    "scene": 69,
+    "world": "Blunder Hills",
+    "map": {"id": 30, "internalName": "TreeInteriorD", "name": "The Roots"}
+  },
+  "poopSmall:7": {
+    "enemy": "poopSmall",
+    "scene": 7,
+    "world": "Blunder Hills",
+    "map": {"id": 9, "internalName": "SewerC", "name": "The Office"}
+  },
+  "poopBig:7": {
+    "enemy": "poopBig",
+    "scene": 7,
+    "world": "Blunder Hills",
+    "map": {"id": 9, "internalName": "SewerC", "name": "The Office"}
+  },
+  "skele2:70": {
+    "enemy": "skele2",
+    "scene": 70,
+    "world": "Frostbite Tundra",
+    "map": {"id": 117, "internalName": "ySnowD2", "name": "Hell Hath Frozen Over"}
+  },
+  "frogG:71": {
+    "enemy": "frogG",
+    "scene": 71,
+    "world": "Blunder Hills",
+    "map": {"id": 39, "internalName": "GrasslandsE", "name": "Grandfrog's Backyard"}
+  },
+  "Critter1:71": {
+    "enemy": "Critter1",
+    "scene": 71,
+    "world": "Blunder Hills",
+    "map": {"id": 39, "internalName": "GrasslandsE", "name": "Grandfrog's Backyard"}
+  },
+  "JungleTree:72": {
+    "enemy": "JungleTree",
+    "scene": 72,
+    "world": "Blunder Hills",
+    "map": {"id": 40, "internalName": "Dungeon1", "name": "Grandfrog's Gazebo"}
+  },
+  "mimicA:73": {
+    "enemy": "mimicA",
+    "scene": 73,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 70, "internalName": "zDesertCavernB", "name": "Heaty Hole"}
+  },
+  "Critter3:73": {
+    "enemy": "Critter3",
+    "scene": 73,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 70, "internalName": "zDesertCavernB", "name": "Heaty Hole"}
+  },
+  "rockS:74": {
+    "enemy": "rockS",
+    "scene": 74,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 71, "internalName": "Dungeon2", "name": "Gravel Tomb"}
+  },
+  "Tree7:76": {
+    "enemy": "Tree7",
+    "scene": 76,
+    "world": "Frostbite Tundra",
+    "map": {"id": 119, "internalName": "Dungeon3", "name": "Igloo's Basement"}
+  },
+  "Plat:76": {
+    "enemy": "Plat",
+    "scene": 76,
+    "world": "Frostbite Tundra",
+    "map": {"id": 119, "internalName": "Dungeon3", "name": "Igloo's Basement"}
+  },
+  "FishSmall:76": {
+    "enemy": "FishSmall",
+    "scene": 76,
+    "world": "Frostbite Tundra",
+    "map": {"id": 119, "internalName": "Dungeon3", "name": "Igloo's Basement"}
+  },
+  "sheep:77": {
+    "enemy": "sheep",
+    "scene": 77,
+    "world": "Frostbite Tundra",
+    "map": {"id": 118, "internalName": "ySnowA4", "name": "Inside the Igloo"}
+  },
+  "Critter6:77": {
+    "enemy": "Critter6",
+    "scene": 77,
+    "world": "Frostbite Tundra",
+    "map": {"id": 118, "internalName": "ySnowA4", "name": "Inside the Igloo"}
+  },
+  "mushP:79": {
+    "enemy": "mushP",
+    "scene": 79,
+    "world": "Hyperion Nebula",
+    "map": {"id": 151, "internalName": "xSpaceA1", "name": "Spaceway Raceway"}
+  },
+  "Plat:8": {
+    "enemy": "Plat",
+    "scene": 8,
+    "world": "Blunder Hills",
+    "map": {"id": 10, "internalName": "MininggC", "name": "The Ol' Straightaway"}
+  },
+  "Dementia:8": {
+    "enemy": "Dementia",
+    "scene": 8,
+    "world": "Blunder Hills",
+    "map": {"id": 10, "internalName": "MininggC", "name": "The Ol' Straightaway"}
+  },
+  "w4a2:80": {
+    "enemy": "w4a2",
+    "scene": 80,
+    "world": "Hyperion Nebula",
+    "map": {"id": 152, "internalName": "xSpaceA2", "name": "TV Outpost"}
+  },
+  "w4a3:81": {
+    "enemy": "w4a3",
+    "scene": 81,
+    "world": "Hyperion Nebula",
+    "map": {"id": 153, "internalName": "xSpaceA3", "name": "Donut Drive-In"}
+  },
+  "demonP:82": {
+    "enemy": "demonP",
+    "scene": 82,
+    "world": "Hyperion Nebula",
+    "map": {"id": 154, "internalName": "xSpaceA4", "name": "Outskirts of Fallstar Isle"}
+  },
+  "AlienTree:82": {
+    "enemy": "AlienTree",
+    "scene": 82,
+    "world": "Hyperion Nebula",
+    "map": {"id": 154, "internalName": "xSpaceA4", "name": "Outskirts of Fallstar Isle"}
+  },
+  "w4b2:83": {
+    "enemy": "w4b2",
+    "scene": 83,
+    "world": "Hyperion Nebula",
+    "map": {"id": 155, "internalName": "xSpaceB1", "name": "Mountainous Deugh"}
+  },
+  "w4b1:84": {
+    "enemy": "w4b1",
+    "scene": 84,
+    "world": "Hyperion Nebula",
+    "map": {"id": 156, "internalName": "xSpaceB2", "name": "Wurm Highway"}
+  },
+  "w4b3:85": {
+    "enemy": "w4b3",
+    "scene": 85,
+    "world": "Hyperion Nebula",
+    "map": {"id": 157, "internalName": "xSpaceB3", "name": "Jelly Cube Bridge"}
+  },
+  "BugNest7:85": {
+    "enemy": "BugNest7",
+    "scene": 85,
+    "world": "Hyperion Nebula",
+    "map": {"id": 157, "internalName": "xSpaceB3", "name": "Jelly Cube Bridge"}
+  },
+  "Critter10:86": {
+    "enemy": "Critter10",
+    "scene": 86,
+    "world": "Hyperion Nebula",
+    "map": {"id": 158, "internalName": "xSpaceB4", "name": "Cocoa Tunnel"}
+  },
+  "w4b4:86": {
+    "enemy": "w4b4",
+    "scene": 86,
+    "world": "Hyperion Nebula",
+    "map": {"id": 158, "internalName": "xSpaceB4", "name": "Cocoa Tunnel"}
+  },
+  "w4b5:88": {
+    "enemy": "w4b5",
+    "scene": 88,
+    "world": "Hyperion Nebula",
+    "map": {"id": 159, "internalName": "xSpaceB5", "name": "Standstill Plains"}
+  },
+  "Tree8:88": {
+    "enemy": "Tree8",
+    "scene": 88,
+    "world": "Hyperion Nebula",
+    "map": {"id": 159, "internalName": "xSpaceB5", "name": "Standstill Plains"}
+  },
+  "w4c1:89": {
+    "enemy": "w4c1",
+    "scene": 89,
+    "world": "Hyperion Nebula",
+    "map": {"id": 160, "internalName": "xSpaceC1", "name": "Shelled Shores"}
+  },
+  "BugNest8:89": {
+    "enemy": "BugNest8",
+    "scene": 89,
+    "world": "Hyperion Nebula",
+    "map": {"id": 160, "internalName": "xSpaceC1", "name": "Shelled Shores"}
+  },
+  "Void:9": {
+    "enemy": "Void",
+    "scene": 9,
+    "world": "Blunder Hills",
+    "map": {"id": 11, "internalName": "MininggD", "name": "Echoing Egress"}
+  },
+  "Lustre:9": {
+    "enemy": "Lustre",
+    "scene": 9,
+    "world": "Blunder Hills",
+    "map": {"id": 11, "internalName": "MininggD", "name": "Echoing Egress"}
+  },
+  "w4c2:90": {
+    "enemy": "w4c2",
+    "scene": 90,
+    "world": "Hyperion Nebula",
+    "map": {"id": 161, "internalName": "xSpaceC2", "name": "The Untraveled Octopath"}
+  },
+  "w4c3:91": {
+    "enemy": "w4c3",
+    "scene": 91,
+    "world": "Hyperion Nebula",
+    "map": {"id": 162, "internalName": "xSpaceC3", "name": "Flamboyant Bayou"}
+  },
+  "w4c4:92": {
+    "enemy": "w4c4",
+    "scene": 92,
+    "world": "Hyperion Nebula",
+    "map": {"id": 163, "internalName": "xSpaceC4", "name": "Enclave of Eyes"}
+  },
+  "FishMed:93": {
+    "enemy": "FishMed",
+    "scene": 93,
+    "world": "Yum-Yum Desert",
+    "map": {"id": 61, "internalName": "zFishingC", "name": "Deepwater Docks"}
+  },
+  "w5a1:96": {
+    "enemy": "w5a1",
+    "scene": 96,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 201, "internalName": "wLavaA1", "name": "Naut Sake Perimeter"}
+  },
+  "w5a2:97": {
+    "enemy": "w5a2",
+    "scene": 97,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 202, "internalName": "wLavaA2", "name": "Niagrilled Falls"}
+  },
+  "w5a3:98": {
+    "enemy": "w5a3",
+    "scene": 98,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 203, "internalName": "wLavaA3", "name": "The Killer Roundabout"}
+  },
+  "Tree9:98": {
+    "enemy": "Tree9",
+    "scene": 98,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 203, "internalName": "wLavaA3", "name": "The Killer Roundabout"}
+  },
+  "w5a4:99": {
+    "enemy": "w5a4",
+    "scene": 99,
+    "world": "Smolderin' Plateau",
+    "map": {"id": 204, "internalName": "wLavaA4", "name": "Cracker Jack Lake"}
+  }
+}

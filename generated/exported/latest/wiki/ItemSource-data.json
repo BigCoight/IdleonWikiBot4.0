@@ -4,7 +4,7 @@
   "from": "1.22",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
   "items": 2135,
-  "sources": 7213
+  "sources": 7215
  },
  "sources": [
   {
@@ -579,7 +579,7 @@
    "reference": "1",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "CardPack3",
@@ -750,16 +750,6 @@
   {
    "item": "CardsA0",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.101455174516632,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsA0",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "mushG",
    "name": "Green Mushroom",
@@ -769,8 +759,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA1",
-   "ordering": 1,
+   "item": "CardsA0",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -780,7 +770,7 @@
   },
   {
    "item": "CardsA1",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mushR",
    "name": "Red Mushroom",
@@ -790,8 +780,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA10",
-   "ordering": 1,
+   "item": "CardsA1",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -801,7 +791,7 @@
   },
   {
    "item": "CardsA10",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "poopSmall",
    "name": "Poop",
@@ -811,8 +801,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA11",
-   "ordering": 1,
+   "item": "CardsA10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -822,7 +812,7 @@
   },
   {
    "item": "CardsA11",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "ratB",
    "name": "Rat",
@@ -832,8 +822,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA12",
-   "ordering": 1,
+   "item": "CardsA11",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -843,7 +833,7 @@
   },
   {
    "item": "CardsA12",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "branch",
    "name": "Walking Stick",
@@ -853,8 +843,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA13",
-   "ordering": 1,
+   "item": "CardsA12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -864,7 +854,7 @@
   },
   {
    "item": "CardsA13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "acorn",
    "name": "Nutto",
@@ -874,8 +864,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA14",
-   "ordering": 1,
+   "item": "CardsA13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -885,7 +875,7 @@
   },
   {
    "item": "CardsA14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Crystal0",
    "name": "Crystal Carrot",
@@ -895,48 +885,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA15",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.025747596714937315,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsA15",
+   "item": "CardsA14",
    "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.025613415731503886,
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.101455174516632,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsA15",
-   "ordering": 3,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.012545431598903756,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsA15",
-   "ordering": 4,
-   "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.012545431598903756,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsA15",
-   "ordering": 5,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "poopD",
    "name": "Boop",
@@ -946,18 +906,48 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA16",
-   "ordering": 1,
+   "item": "CardsA15",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.101455174516632,
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.025747596714937315,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsA15",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.025613415731503886,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsA15",
+   "ordering": 4,
+   "kind": "CardPack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.012545431598903756,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsA15",
+   "ordering": 5,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.012545431598903756,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsA16",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mushW",
    "name": "Wood Mushroom",
@@ -967,8 +957,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA2",
-   "ordering": 1,
+   "item": "CardsA16",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -978,7 +968,7 @@
   },
   {
    "item": "CardsA2",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "frogG",
    "name": "Frog",
@@ -989,17 +979,7 @@
   },
   {
    "item": "CardsA2",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon1",
-   "name": "Grandfrog's Gazebo",
-   "page": "Dungeons/Grandfrog's Gazebo",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsA3",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1008,8 +988,19 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsA2",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon1",
+   "name": "Grandfrog's Gazebo",
+   "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.007,
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsA3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "beanG",
    "name": "Bored Bean",
@@ -1019,8 +1010,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA4",
-   "ordering": 1,
+   "item": "CardsA3",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1030,7 +1021,7 @@
   },
   {
    "item": "CardsA4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "slimeG",
    "name": "Slime",
@@ -1040,8 +1031,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA5",
-   "ordering": 1,
+   "item": "CardsA4",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1051,7 +1042,7 @@
   },
   {
    "item": "CardsA5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "snakeG",
    "name": "Baby Boa",
@@ -1061,8 +1052,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA6",
-   "ordering": 1,
+   "item": "CardsA5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1072,7 +1063,7 @@
   },
   {
    "item": "CardsA6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "carrotO",
    "name": "Carrotman",
@@ -1082,8 +1073,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA7",
-   "ordering": 1,
+   "item": "CardsA6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1093,7 +1084,7 @@
   },
   {
    "item": "CardsA7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "goblinG",
    "name": "Glublin",
@@ -1103,8 +1094,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA8",
-   "ordering": 1,
+   "item": "CardsA7",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1114,7 +1105,7 @@
   },
   {
    "item": "CardsA8",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "plank",
    "name": "Wode Board",
@@ -1124,8 +1115,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsA9",
-   "ordering": 1,
+   "item": "CardsA8",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1135,7 +1126,7 @@
   },
   {
    "item": "CardsA9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "frogBIG",
    "name": "Gigafrog",
@@ -1146,27 +1137,28 @@
   },
   {
    "item": "CardsA9",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.101455174516632,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsA9",
    "ordering": 3,
    "kind": "Dungeon",
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsB1",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.10531869459950427,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsB1",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "jarSand",
    "name": "Sandy Pot",
@@ -1177,17 +1169,7 @@
   },
   {
    "item": "CardsB1",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon2",
-   "name": "Crypt of Snakenhotep",
-   "page": "Dungeons/Crypt of Snakenhotep",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsB10",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1196,8 +1178,18 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsB1",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon2",
+   "name": "Crypt of Snakenhotep",
+   "page": "Dungeons/Crypt of Snakenhotep",
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsB10",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "sandgiant",
    "name": "Sand Giant",
@@ -1207,8 +1199,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB11",
-   "ordering": 1,
+   "item": "CardsB10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1218,7 +1210,7 @@
   },
   {
    "item": "CardsB11",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "snailZ",
    "name": "Snelbie",
@@ -1228,8 +1220,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB12",
-   "ordering": 1,
+   "item": "CardsB11",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1239,7 +1231,7 @@
   },
   {
    "item": "CardsB12",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "shovelR",
    "name": "Dig Doug",
@@ -1249,8 +1241,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB13",
-   "ordering": 1,
+   "item": "CardsB12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1260,7 +1252,7 @@
   },
   {
    "item": "CardsB13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Crystal1",
    "name": "Crystal Crabal",
@@ -1270,8 +1262,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB2",
-   "ordering": 1,
+   "item": "CardsB13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1281,7 +1273,7 @@
   },
   {
    "item": "CardsB2",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mimicA",
    "name": "Mimic",
@@ -1292,17 +1284,7 @@
   },
   {
    "item": "CardsB2",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon2",
-   "name": "Crypt of Snakenhotep",
-   "page": "Dungeons/Crypt of Snakenhotep",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsB3",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1311,8 +1293,18 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsB2",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon2",
+   "name": "Crypt of Snakenhotep",
+   "page": "Dungeons/Crypt of Snakenhotep",
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsB3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "crabcake",
    "name": "Crabcake",
@@ -1323,17 +1315,7 @@
   },
   {
    "item": "CardsB3",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon2",
-   "name": "Crypt of Snakenhotep",
-   "page": "Dungeons/Crypt of Snakenhotep",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsB4",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1342,8 +1324,18 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsB3",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon2",
+   "name": "Crypt of Snakenhotep",
+   "page": "Dungeons/Crypt of Snakenhotep",
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsB4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "coconut",
    "name": "Mafioso",
@@ -1354,17 +1346,7 @@
   },
   {
    "item": "CardsB4",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon2",
-   "name": "Crypt of Snakenhotep",
-   "page": "Dungeons/Crypt of Snakenhotep",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsB5",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1373,8 +1355,18 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsB4",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon2",
+   "name": "Crypt of Snakenhotep",
+   "page": "Dungeons/Crypt of Snakenhotep",
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsB5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "sandcastle",
    "name": "Sand Castle",
@@ -1384,8 +1376,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB6",
-   "ordering": 1,
+   "item": "CardsB5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1395,7 +1387,7 @@
   },
   {
    "item": "CardsB6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "pincermin",
    "name": "Pincermin",
@@ -1405,8 +1397,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB7",
-   "ordering": 1,
+   "item": "CardsB6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1416,7 +1408,7 @@
   },
   {
    "item": "CardsB7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "potato",
    "name": "Mashed Potato",
@@ -1426,8 +1418,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsB8",
-   "ordering": 1,
+   "item": "CardsB7",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1437,7 +1429,7 @@
   },
   {
    "item": "CardsB8",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "steak",
    "name": "Tyson",
@@ -1448,17 +1440,7 @@
   },
   {
    "item": "CardsB8",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon2",
-   "name": "Crypt of Snakenhotep",
-   "page": "Dungeons/Crypt of Snakenhotep",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsB9",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -1467,8 +1449,18 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsB8",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon2",
+   "name": "Crypt of Snakenhotep",
+   "page": "Dungeons/Crypt of Snakenhotep",
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsB9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "moonman",
    "name": "Moonmoon",
@@ -1478,18 +1470,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsC1",
-   "ordering": 1,
+   "item": "CardsB9",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.0853261270925203,
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.10531869459950427,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsC1",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Copper",
    "name": "Mining Copper",
@@ -1498,6 +1490,16 @@
    "chance": 0.0002,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsC1",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.0853261270925203,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsC10",
@@ -1523,16 +1525,6 @@
   {
    "item": "CardsC11",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.0853261270925203,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsC11",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Bug1",
    "name": "Catching Flies",
@@ -1541,6 +1533,16 @@
    "chance": 0.00042,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsC11",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.0853261270925203,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsC11",
@@ -1567,16 +1569,6 @@
   {
    "item": "CardsC12",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.0853261270925203,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsC12",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Bug2",
    "name": "Catching Butterflies",
@@ -1585,6 +1577,16 @@
    "chance": 0.0003,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsC12",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.0853261270925203,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsC12",
@@ -1621,16 +1623,6 @@
   {
    "item": "CardsC2",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.0853261270925203,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsC2",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Iron",
    "name": "Mining Iron",
@@ -1641,8 +1633,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsC3",
-   "ordering": 1,
+   "item": "CardsC2",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1652,7 +1644,7 @@
   },
   {
    "item": "CardsC3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Gold",
    "name": "Mining Gold",
@@ -1663,8 +1655,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsC4",
-   "ordering": 1,
+   "item": "CardsC3",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1674,7 +1666,7 @@
   },
   {
    "item": "CardsC4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "OakTree",
    "name": "Choppin Oak Tree",
@@ -1685,8 +1677,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsC5",
-   "ordering": 1,
+   "item": "CardsC4",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1696,7 +1688,7 @@
   },
   {
    "item": "CardsC5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "BirchTree",
    "name": "Choppin Birch Tree",
@@ -1707,8 +1699,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsC6",
-   "ordering": 1,
+   "item": "CardsC5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1718,7 +1710,7 @@
   },
   {
    "item": "CardsC6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "JungleTree",
    "name": "Choppin Jungle Tree",
@@ -1729,8 +1721,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsC7",
-   "ordering": 1,
+   "item": "CardsC6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
@@ -1740,7 +1732,7 @@
   },
   {
    "item": "CardsC7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "ForestTree",
    "name": "Choppin Forest Tree",
@@ -1749,6 +1741,16 @@
    "chance": 0.00017,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsC7",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.0853261270925203,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsC8",
@@ -1817,16 +1819,6 @@
   {
    "item": "CardsD1",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.170985021056815,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsD1",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Dementia",
    "name": "Mining Dementia",
@@ -1837,18 +1829,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD10",
-   "ordering": 1,
+   "item": "CardsD1",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
-   "chance": 0.11490630185894357,
+   "chance": 0.170985021056815,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD10",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug3",
    "name": "Catching Sentient Cereal",
@@ -1857,6 +1849,16 @@
    "chance": 0.00028,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsD10",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.11490630185894357,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD10",
@@ -2032,16 +2034,6 @@
   {
    "item": "CardsD2",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.170985021056815,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsD2",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Plat",
    "name": "Mining Plat",
@@ -2050,6 +2042,16 @@
    "chance": 8e-05,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsD2",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.170985021056815,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD20",
@@ -2074,16 +2076,6 @@
   {
    "item": "CardsD3",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.170985021056815,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsD3",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Void",
    "name": "Mining Void",
@@ -2094,28 +2086,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD4",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.07883268300000013,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsD4",
+   "item": "CardsD3",
    "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.026757729000000063,
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.170985021056815,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD4",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Lustre",
    "name": "Mining Lustre",
@@ -2126,18 +2108,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD5",
-   "ordering": 1,
+   "item": "CardsD4",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.13047417762559943,
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.07883268300000013,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsD4",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.026757729000000063,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "ToiletTree",
    "name": "Choppin Toilet Tree",
@@ -2148,8 +2140,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD6",
-   "ordering": 1,
+   "item": "CardsD5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -2159,7 +2151,7 @@
   },
   {
    "item": "CardsD6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "StumpTree",
    "name": "Choppin Stump Tree",
@@ -2170,8 +2162,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD7",
-   "ordering": 1,
+   "item": "CardsD6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -2181,7 +2173,7 @@
   },
   {
    "item": "CardsD7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "PalmTree",
    "name": "Choppin Palm Tree",
@@ -2192,28 +2184,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD8",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.07883268300000013,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsD8",
+   "item": "CardsD7",
    "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.053033832,
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.13047417762559943,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD8",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "SaharanFoal",
    "name": "Choppin Saharan Foal",
@@ -2224,18 +2206,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsD9",
-   "ordering": 1,
+   "item": "CardsD8",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.11490630185894357,
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.07883268300000013,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsD8",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.053033832,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug4",
    "name": "Catching Fruitflies",
@@ -2244,6 +2236,16 @@
    "chance": 0.00025,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsD9",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.11490630185894357,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsD9",
@@ -2369,16 +2371,6 @@
   {
    "item": "CardsE0",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.09944585477270496,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsE0",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "sheep",
    "name": "Sheepie",
@@ -2388,8 +2380,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE1",
-   "ordering": 1,
+   "item": "CardsE0",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2399,7 +2391,7 @@
   },
   {
    "item": "CardsE1",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "flake",
    "name": "Frost Flake",
@@ -2410,17 +2402,7 @@
   },
   {
    "item": "CardsE1",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon3",
-   "name": "Glacial Basement",
-   "page": "Dungeons/Glacial Basement",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsE10",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2429,8 +2411,19 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsE1",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon3",
+   "name": "Glacial Basement",
+   "page": "Dungeons/Glacial Basement",
+   "chance": 0.01,
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsE10",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "speaker",
    "name": "Bop Box",
@@ -2440,8 +2433,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE11",
-   "ordering": 1,
+   "item": "CardsE10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2451,7 +2444,7 @@
   },
   {
    "item": "CardsE11",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "eye",
    "name": "Neyeptune",
@@ -2462,17 +2455,7 @@
   },
   {
    "item": "CardsE11",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon3",
-   "name": "Glacial Basement",
-   "page": "Dungeons/Glacial Basement",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsE12",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2481,8 +2464,19 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsE11",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon3",
+   "name": "Glacial Basement",
+   "page": "Dungeons/Glacial Basement",
+   "chance": 0.01,
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsE12",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "skele",
    "name": "Xylobone",
@@ -2492,8 +2486,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE13",
-   "ordering": 1,
+   "item": "CardsE12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2503,7 +2497,7 @@
   },
   {
    "item": "CardsE13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "skele2",
    "name": "Bloodbone",
@@ -2513,8 +2507,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE14",
-   "ordering": 1,
+   "item": "CardsE13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2524,7 +2518,7 @@
   },
   {
    "item": "CardsE14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "ram",
    "name": "Dedotated Ram",
@@ -2534,8 +2528,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE15",
-   "ordering": 1,
+   "item": "CardsE14",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2545,7 +2539,7 @@
   },
   {
    "item": "CardsE15",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Crystal2",
    "name": "Crystal Cattle",
@@ -2555,8 +2549,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE2",
-   "ordering": 1,
+   "item": "CardsE15",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2566,7 +2560,7 @@
   },
   {
    "item": "CardsE2",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "stache",
    "name": "Sir Stache",
@@ -2576,8 +2570,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE3",
-   "ordering": 1,
+   "item": "CardsE2",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2587,7 +2581,7 @@
   },
   {
    "item": "CardsE3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "bloque",
    "name": "Bloque",
@@ -2597,8 +2591,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE4",
-   "ordering": 1,
+   "item": "CardsE3",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2608,7 +2602,7 @@
   },
   {
    "item": "CardsE4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mamoth",
    "name": "Mamooth",
@@ -2619,17 +2613,7 @@
   },
   {
    "item": "CardsE4",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon3",
-   "name": "Glacial Basement",
-   "page": "Dungeons/Glacial Basement",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsE5",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2638,8 +2622,19 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsE4",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon3",
+   "name": "Glacial Basement",
+   "page": "Dungeons/Glacial Basement",
+   "chance": 0.01,
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsE5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "snowball",
    "name": "Snowman",
@@ -2650,17 +2645,7 @@
   },
   {
    "item": "CardsE5",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon3",
-   "name": "Glacial Basement",
-   "page": "Dungeons/Glacial Basement",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsE6",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2669,8 +2654,19 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsE5",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon3",
+   "name": "Glacial Basement",
+   "page": "Dungeons/Glacial Basement",
+   "chance": 0.01,
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsE6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "penguin",
    "name": "Penguin",
@@ -2680,8 +2676,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE7",
-   "ordering": 1,
+   "item": "CardsE6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2691,7 +2687,7 @@
   },
   {
    "item": "CardsE7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "thermostat",
    "name": "Thermister",
@@ -2702,17 +2698,7 @@
   },
   {
    "item": "CardsE7",
-   "ordering": 3,
-   "kind": "Dungeon",
-   "reference": "Dungeon3",
-   "name": "Glacial Basement",
-   "page": "Dungeons/Glacial Basement",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsE8",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2721,8 +2707,19 @@
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsE7",
+   "ordering": 3,
+   "kind": "Dungeon",
+   "reference": "Dungeon3",
+   "name": "Glacial Basement",
+   "page": "Dungeons/Glacial Basement",
+   "chance": 0.01,
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
    "item": "CardsE8",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "glass",
    "name": "Quenchie",
@@ -2732,8 +2729,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsE9",
-   "ordering": 1,
+   "item": "CardsE8",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -2743,7 +2740,7 @@
   },
   {
    "item": "CardsE9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "snakeB",
    "name": "Cryosnake",
@@ -2751,6 +2748,16 @@
    "chance": 0.0001,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsE9",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.09944585477270496,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF10",
@@ -2775,16 +2782,6 @@
   {
    "item": "CardsF12",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.05190165044543349,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF12",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Tree8",
    "name": "Choppin Cubed Tree",
@@ -2795,8 +2792,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF13",
-   "ordering": 1,
+   "item": "CardsF12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -2806,7 +2803,7 @@
   },
   {
    "item": "CardsF13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "AlienTree",
    "name": "Choppin Alien Tree",
@@ -2817,8 +2814,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF14",
-   "ordering": 1,
+   "item": "CardsF13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -2828,7 +2825,7 @@
   },
   {
    "item": "CardsF14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug7",
    "name": "Catching Bumble Bee",
@@ -2839,8 +2836,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF15",
-   "ordering": 1,
+   "item": "CardsF14",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -2850,7 +2847,7 @@
   },
   {
    "item": "CardsF15",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug8",
    "name": "Catching Fairy",
@@ -2861,8 +2858,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF16",
-   "ordering": 1,
+   "item": "CardsF15",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -2872,7 +2869,7 @@
   },
   {
    "item": "CardsF16",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Starfire",
    "name": "Mining Starfire",
@@ -2881,6 +2878,16 @@
    "chance": 3e-05,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF16",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.05190165044543349,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF17",
@@ -2915,16 +2922,6 @@
   {
    "item": "CardsF2",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.08087610480364793,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF2",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Tree7",
    "name": "Choppin Wispy Tree",
@@ -2933,6 +2930,16 @@
    "chance": 0.0001,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF2",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.08087610480364793,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF20",
@@ -3021,16 +3028,6 @@
   {
    "item": "CardsF24",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.08226503733366086,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF24",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Tree9",
    "name": "Choppin Maple Tree",
@@ -3041,8 +3038,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF25",
-   "ordering": 1,
+   "item": "CardsF24",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -3052,7 +3049,7 @@
   },
   {
    "item": "CardsF25",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Tree10",
    "name": "Choppin Dandelioli Tree",
@@ -3061,6 +3058,16 @@
    "chance": 5e-06,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF25",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.08226503733366086,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF25",
@@ -3077,16 +3084,6 @@
   {
    "item": "CardsF26",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.08226503733366086,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF26",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Bug9",
    "name": "Catching Scarab",
@@ -3097,8 +3094,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF27",
-   "ordering": 1,
+   "item": "CardsF26",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -3108,7 +3105,7 @@
   },
   {
    "item": "CardsF27",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug10",
    "name": "Catching Dust Mote",
@@ -3117,6 +3114,16 @@
    "chance": 2e-05,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF27",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.08226503733366086,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF27",
@@ -3143,16 +3150,6 @@
   {
    "item": "CardsF29",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.08226503733366086,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF29",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Dreadlo",
    "name": "Mining Dreadlo",
@@ -3161,6 +3158,16 @@
    "chance": 3e-05,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF29",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.08226503733366086,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF29",
@@ -3311,16 +3318,6 @@
   {
    "item": "CardsF34",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.08226503733366086,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF34",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Tree12",
    "name": "Choppin Bamboo",
@@ -3331,8 +3328,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF35",
-   "ordering": 1,
+   "item": "CardsF34",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -3342,7 +3339,7 @@
   },
   {
    "item": "CardsF35",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Tree13",
    "name": "Choppin Effervescent Eucalyptus",
@@ -3351,6 +3348,16 @@
    "chance": 4e-08,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF35",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.08226503733366086,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF36",
@@ -3365,16 +3372,6 @@
   {
    "item": "CardsF37",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.08226503733366086,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF37",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Bug12",
    "name": "Catching Ladybug",
@@ -3385,8 +3382,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF38",
-   "ordering": 1,
+   "item": "CardsF37",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -3396,7 +3393,7 @@
   },
   {
    "item": "CardsF38",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug13",
    "name": "Catching Firefly",
@@ -3407,8 +3404,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF39",
-   "ordering": 1,
+   "item": "CardsF38",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -3418,7 +3415,7 @@
   },
   {
    "item": "CardsF39",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Godshard",
    "name": "Mining Godshard",
@@ -3427,6 +3424,16 @@
    "chance": 2e-06,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsF39",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.08226503733366086,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsF39",
@@ -3627,16 +3634,6 @@
   {
    "item": "CardsF8",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.08087610480364793,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsF8",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Bug5",
    "name": "Catching Mosquisnow",
@@ -3647,8 +3644,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsF9",
-   "ordering": 1,
+   "item": "CardsF8",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -3658,7 +3655,7 @@
   },
   {
    "item": "CardsF9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Bug6",
    "name": "Catching Flycicle",
@@ -3669,18 +3666,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG1",
-   "ordering": 1,
+   "item": "CardsF9",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.1377810848669826,
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.08087610480364793,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsG1",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mushP",
    "name": "Purp Mushroom",
@@ -3690,8 +3687,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG10",
-   "ordering": 1,
+   "item": "CardsG1",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3701,7 +3698,7 @@
   },
   {
    "item": "CardsG10",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4c1",
    "name": "Clammie",
@@ -3711,8 +3708,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG11",
-   "ordering": 1,
+   "item": "CardsG10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3722,7 +3719,7 @@
   },
   {
    "item": "CardsG11",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4c2",
    "name": "Octodar",
@@ -3732,8 +3729,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG12",
-   "ordering": 1,
+   "item": "CardsG11",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3743,7 +3740,7 @@
   },
   {
    "item": "CardsG12",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4c3",
    "name": "Flombeige",
@@ -3753,8 +3750,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG13",
-   "ordering": 1,
+   "item": "CardsG12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3764,7 +3761,7 @@
   },
   {
    "item": "CardsG13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4c4",
    "name": "Stilted Seeker",
@@ -3774,8 +3771,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG14",
-   "ordering": 1,
+   "item": "CardsG13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3785,7 +3782,7 @@
   },
   {
    "item": "CardsG14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Crystal3",
    "name": "Crystal Custard",
@@ -3795,8 +3792,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG2",
-   "ordering": 1,
+   "item": "CardsG14",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3806,7 +3803,7 @@
   },
   {
    "item": "CardsG2",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4a2",
    "name": "TV",
@@ -3816,8 +3813,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG3",
-   "ordering": 1,
+   "item": "CardsG2",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3827,7 +3824,7 @@
   },
   {
    "item": "CardsG3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4a3",
    "name": "Donut",
@@ -3837,8 +3834,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG4",
-   "ordering": 1,
+   "item": "CardsG3",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3848,7 +3845,7 @@
   },
   {
    "item": "CardsG4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "demonP",
    "name": "Demon Genie",
@@ -3858,8 +3855,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG5",
-   "ordering": 1,
+   "item": "CardsG4",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3869,7 +3866,7 @@
   },
   {
    "item": "CardsG5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4b1",
    "name": "Flying Worm",
@@ -3879,8 +3876,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG6",
-   "ordering": 1,
+   "item": "CardsG5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3890,7 +3887,7 @@
   },
   {
    "item": "CardsG6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4b2",
    "name": "Soda Can",
@@ -3900,8 +3897,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG7",
-   "ordering": 1,
+   "item": "CardsG6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3911,7 +3908,7 @@
   },
   {
    "item": "CardsG7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4b3",
    "name": "Gelatinous Cuboid",
@@ -3921,8 +3918,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG8",
-   "ordering": 1,
+   "item": "CardsG7",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3932,7 +3929,7 @@
   },
   {
    "item": "CardsG8",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4b4",
    "name": "Choccie",
@@ -3942,8 +3939,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsG9",
-   "ordering": 1,
+   "item": "CardsG8",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -3953,7 +3950,7 @@
   },
   {
    "item": "CardsG9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w4b5",
    "name": "Biggole Wurm",
@@ -3963,18 +3960,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH1",
-   "ordering": 1,
+   "item": "CardsG9",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.11317147245499004,
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.1377810848669826,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsH1",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5a1",
    "name": "Suggma",
@@ -3984,8 +3981,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH10",
-   "ordering": 1,
+   "item": "CardsH1",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -3995,7 +3992,7 @@
   },
   {
    "item": "CardsH10",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5b5",
    "name": "Fire Spirit",
@@ -4005,8 +4002,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH11",
-   "ordering": 1,
+   "item": "CardsH10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4016,7 +4013,7 @@
   },
   {
    "item": "CardsH11",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5b6",
    "name": "Biggole Mole",
@@ -4026,8 +4023,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH12",
-   "ordering": 1,
+   "item": "CardsH11",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4037,7 +4034,7 @@
   },
   {
    "item": "CardsH12",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5c1",
    "name": "Crawler",
@@ -4047,8 +4044,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH13",
-   "ordering": 1,
+   "item": "CardsH12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4058,7 +4055,7 @@
   },
   {
    "item": "CardsH13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5c2",
    "name": "Tremor Wurm",
@@ -4068,8 +4065,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH14",
-   "ordering": 1,
+   "item": "CardsH13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4079,7 +4076,7 @@
   },
   {
    "item": "CardsH14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Crystal4",
    "name": "Crystal Capybara",
@@ -4089,8 +4086,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH15",
-   "ordering": 1,
+   "item": "CardsH14",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4100,7 +4097,7 @@
   },
   {
    "item": "CardsH15",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "caveB",
    "name": "Gloomie Mushroom",
@@ -4110,8 +4107,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH16",
-   "ordering": 1,
+   "item": "CardsH15",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4121,7 +4118,7 @@
   },
   {
    "item": "CardsH16",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "caveC",
    "name": "Ancient Golem",
@@ -4129,6 +4126,16 @@
    "chance": 5e-05,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsH16",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.11317147245499004,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsH17",
@@ -4144,16 +4151,6 @@
   {
    "item": "CardsH2",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.11317147245499004,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsH2",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "w5a2",
    "name": "Maccie",
@@ -4163,8 +4160,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH3",
-   "ordering": 1,
+   "item": "CardsH2",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4174,7 +4171,7 @@
   },
   {
    "item": "CardsH3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5a3",
    "name": "Mister Brightside",
@@ -4184,8 +4181,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH4",
-   "ordering": 1,
+   "item": "CardsH3",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4195,7 +4192,7 @@
   },
   {
    "item": "CardsH4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5a4",
    "name": "Cheese Nub",
@@ -4205,8 +4202,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH5",
-   "ordering": 1,
+   "item": "CardsH4",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4216,7 +4213,7 @@
   },
   {
    "item": "CardsH5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5a5",
    "name": "Stiltmole",
@@ -4226,8 +4223,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH6",
-   "ordering": 1,
+   "item": "CardsH5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4237,7 +4234,7 @@
   },
   {
    "item": "CardsH6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5b1",
    "name": "Molti",
@@ -4247,8 +4244,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH7",
-   "ordering": 1,
+   "item": "CardsH6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4258,7 +4255,7 @@
   },
   {
    "item": "CardsH7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5b2",
    "name": "Purgatory Stalker",
@@ -4268,8 +4265,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH8",
-   "ordering": 1,
+   "item": "CardsH7",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4279,7 +4276,7 @@
   },
   {
    "item": "CardsH8",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5b3",
    "name": "Citringe",
@@ -4289,8 +4286,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsH9",
-   "ordering": 1,
+   "item": "CardsH8",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -4300,7 +4297,7 @@
   },
   {
    "item": "CardsH9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w5b4",
    "name": "Lampar",
@@ -4310,18 +4307,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI1",
-   "ordering": 1,
+   "item": "CardsH9",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.12039657078685595,
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.11317147245499004,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsI1",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6a1",
    "name": "Sprout Spirit",
@@ -4329,6 +4326,16 @@
    "chance": 2.5e-05,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsI1",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.12039657078685595,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsI1",
@@ -4344,16 +4351,6 @@
   {
    "item": "CardsI10",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.12039657078685595,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsI10",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "w6c1",
    "name": "Ceramic Spirit",
@@ -4363,8 +4360,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI11",
-   "ordering": 1,
+   "item": "CardsI10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4374,7 +4371,7 @@
   },
   {
    "item": "CardsI11",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6c2",
    "name": "Skydoggie Spirit",
@@ -4384,8 +4381,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI12",
-   "ordering": 1,
+   "item": "CardsI11",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4395,7 +4392,7 @@
   },
   {
    "item": "CardsI12",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6d1",
    "name": "Royal Egg",
@@ -4405,8 +4402,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI13",
-   "ordering": 1,
+   "item": "CardsI12",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4416,7 +4413,7 @@
   },
   {
    "item": "CardsI13",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6d2",
    "name": "Minichief Spirit",
@@ -4426,8 +4423,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI14",
-   "ordering": 1,
+   "item": "CardsI13",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4437,7 +4434,7 @@
   },
   {
    "item": "CardsI14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6d3",
    "name": "Samurai Guardian",
@@ -4447,8 +4444,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI15",
-   "ordering": 1,
+   "item": "CardsI14",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4458,7 +4455,7 @@
   },
   {
    "item": "CardsI15",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Crystal5",
    "name": "Crystal Candalight",
@@ -4468,8 +4465,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI2",
-   "ordering": 1,
+   "item": "CardsI15",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4479,7 +4476,7 @@
   },
   {
    "item": "CardsI2",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6a2",
    "name": "Ricecake",
@@ -4489,8 +4486,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI3",
-   "ordering": 1,
+   "item": "CardsI2",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4500,7 +4497,7 @@
   },
   {
    "item": "CardsI3",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6a3",
    "name": "River Spirit",
@@ -4510,8 +4507,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI4",
-   "ordering": 1,
+   "item": "CardsI3",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4521,7 +4518,7 @@
   },
   {
    "item": "CardsI4",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6a4",
    "name": "Baby Troll",
@@ -4531,8 +4528,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI5",
-   "ordering": 1,
+   "item": "CardsI4",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4542,7 +4539,7 @@
   },
   {
    "item": "CardsI5",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6a5",
    "name": "Woodlin Spirit",
@@ -4552,8 +4549,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI6",
-   "ordering": 1,
+   "item": "CardsI5",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4563,7 +4560,7 @@
   },
   {
    "item": "CardsI6",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6b1",
    "name": "Bamboo Spirit",
@@ -4573,8 +4570,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI7",
-   "ordering": 1,
+   "item": "CardsI6",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4584,7 +4581,7 @@
   },
   {
    "item": "CardsI7",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6b2",
    "name": "Lantern Spirit",
@@ -4594,8 +4591,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI8",
-   "ordering": 1,
+   "item": "CardsI7",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4605,7 +4602,7 @@
   },
   {
    "item": "CardsI8",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6b3",
    "name": "Mama Troll",
@@ -4615,8 +4612,8 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsI9",
-   "ordering": 1,
+   "item": "CardsI8",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
@@ -4626,7 +4623,7 @@
   },
   {
    "item": "CardsI9",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "w6b4",
    "name": "Leek Spirit",
@@ -4634,6 +4631,16 @@
    "chance": 2e-06,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsI9",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.12039657078685595,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsJ1",
@@ -4927,8 +4934,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.004,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX1",
@@ -4947,8 +4955,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX10",
@@ -4967,8 +4976,9 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX11",
@@ -4987,8 +4997,9 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.02,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX12",
@@ -5008,7 +5019,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX13",
@@ -5028,7 +5039,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX14",
@@ -5047,8 +5058,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX15",
@@ -5067,8 +5079,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX16",
@@ -5087,8 +5100,9 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.07,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX17",
@@ -5107,8 +5121,9 @@
    "reference": "Dungeon3",
    "name": "Glacial Basement",
    "page": "Dungeons/Glacial Basement",
+   "chance": 0.017,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX18",
@@ -5127,8 +5142,9 @@
    "reference": "Dungeon3",
    "name": "Glacial Basement",
    "page": "Dungeons/Glacial Basement",
+   "chance": 0.02,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX19",
@@ -5148,7 +5164,7 @@
    "name": "Glacial Basement",
    "page": "Dungeons/Glacial Basement",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX2",
@@ -5167,8 +5183,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX20",
@@ -5188,7 +5205,7 @@
    "name": "Glacial Basement",
    "page": "Dungeons/Glacial Basement",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX21",
@@ -5208,7 +5225,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX22",
@@ -5227,8 +5244,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.004,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX3",
@@ -5247,8 +5265,9 @@
    "reference": "Dungeon1",
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
+   "chance": 0.04,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX4",
@@ -5268,7 +5287,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX5",
@@ -5288,7 +5307,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX6",
@@ -5307,8 +5326,9 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.005,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX7",
@@ -5327,8 +5347,9 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.008,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX8",
@@ -5347,8 +5368,9 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsX9",
@@ -5367,12 +5389,24 @@
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
+   "chance": 0.0025,
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsY0",
    "ordering": 1,
+   "kind": "Drop",
+   "reference": "ghost",
+   "name": "Ghost",
+   "quantity": 1,
+   "chance": 0.05,
+   "namedBy": "Monster",
+   "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsY0",
+   "ordering": 2,
    "kind": "EventBox",
    "reference": "Quest49",
    "name": "Summer Cooler",
@@ -5384,7 +5418,7 @@
   },
   {
    "item": "CardsY0",
-   "ordering": 2,
+   "ordering": 3,
    "kind": "EventBox",
    "reference": "Quest64",
    "name": "2021 Giftmas Box",
@@ -5396,7 +5430,7 @@
   },
   {
    "item": "CardsY0",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "EventBox",
    "reference": "Quest70",
    "name": "Phone Box",
@@ -5408,7 +5442,7 @@
   },
   {
    "item": "CardsY0",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "EventBox",
    "reference": "Quest92",
    "name": "Giftmas Present",
@@ -5420,7 +5454,7 @@
   },
   {
    "item": "CardsY0",
-   "ordering": 5,
+   "ordering": 6,
    "kind": "EventBox",
    "reference": "Quest109",
    "name": "Cropfall Basket",
@@ -5432,7 +5466,7 @@
   },
   {
    "item": "CardsY0",
-   "ordering": 6,
+   "ordering": 7,
    "kind": "EventBox",
    "reference": "Quest113",
    "name": "Giftmas Gift",
@@ -5444,7 +5478,7 @@
   },
   {
    "item": "CardsY0",
-   "ordering": 7,
+   "ordering": 8,
    "kind": "EventBox",
    "reference": "Quest75",
    "name": "Spring Baggie",
@@ -5452,17 +5486,6 @@
    "chance": 0.008417508417508417,
    "namedBy": "Item",
    "origin": "TimelySourceRepo"
-  },
-  {
-   "item": "CardsY0",
-   "ordering": 8,
-   "kind": "Drop",
-   "reference": "ghost",
-   "name": "Ghost",
-   "quantity": 1,
-   "chance": 0.05,
-   "namedBy": "Monster",
-   "origin": "MonsterDropRepo"
   },
   {
    "item": "CardsY0",
@@ -5583,19 +5606,6 @@
   {
    "item": "CardsY10",
    "ordering": 1,
-   "kind": "EventBox",
-   "reference": "Quest85",
-   "name": "Anniversary Box",
-   "quantity": 1,
-   "chance": 0.004419191919191919,
-   "namedBy": "Item",
-   "origin": "TimelySourceRepo",
-   "when": "Anniversary 2024, Anniversary 2025",
-   "gone": 1
-  },
-  {
-   "item": "CardsY10",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "crabcakeB",
    "name": "Mr Blueberry",
@@ -5605,19 +5615,7 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsY11",
-   "ordering": 1,
-   "kind": "EventBox",
-   "reference": "Quest49",
-   "name": "Summer Cooler",
-   "quantity": 1,
-   "chance": 0.015151515151515152,
-   "namedBy": "Item",
-   "origin": "TimelySourceRepo",
-   "when": "Summer Break 2021, Summer Break 2023, Summer Break 2025, Summer Break 2026"
-  },
-  {
-   "item": "CardsY11",
+   "item": "CardsY10",
    "ordering": 2,
    "kind": "EventBox",
    "reference": "Quest85",
@@ -5631,7 +5629,7 @@
   },
   {
    "item": "CardsY11",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "SummerEvent1",
    "name": "Coastiolyte",
@@ -5641,6 +5639,31 @@
    "origin": "MonsterDropRepo"
   },
   {
+   "item": "CardsY11",
+   "ordering": 2,
+   "kind": "EventBox",
+   "reference": "Quest49",
+   "name": "Summer Cooler",
+   "quantity": 1,
+   "chance": 0.015151515151515152,
+   "namedBy": "Item",
+   "origin": "TimelySourceRepo",
+   "when": "Summer Break 2021, Summer Break 2023, Summer Break 2025, Summer Break 2026"
+  },
+  {
+   "item": "CardsY11",
+   "ordering": 3,
+   "kind": "EventBox",
+   "reference": "Quest85",
+   "name": "Anniversary Box",
+   "quantity": 1,
+   "chance": 0.004419191919191919,
+   "namedBy": "Item",
+   "origin": "TimelySourceRepo",
+   "when": "Anniversary 2024, Anniversary 2025",
+   "gone": 1
+  },
+  {
    "item": "CardsY12",
    "ordering": 1,
    "kind": "EventBox",
@@ -5668,6 +5691,17 @@
   {
    "item": "CardsY13",
    "ordering": 1,
+   "kind": "Drop",
+   "reference": "shovelY",
+   "name": "Plasti Doug",
+   "quantity": 1,
+   "chance": 0.03,
+   "namedBy": "Monster",
+   "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsY13",
+   "ordering": 2,
    "kind": "EventBox",
    "reference": "Quest85",
    "name": "Anniversary Box",
@@ -5677,17 +5711,6 @@
    "origin": "TimelySourceRepo",
    "when": "Anniversary 2024, Anniversary 2025",
    "gone": 1
-  },
-  {
-   "item": "CardsY13",
-   "ordering": 2,
-   "kind": "Drop",
-   "reference": "shovelY",
-   "name": "Plasti Doug",
-   "quantity": 1,
-   "chance": 0.03,
-   "namedBy": "Monster",
-   "origin": "MonsterDropRepo"
   },
   {
    "item": "CardsY14",
@@ -6006,6 +6029,17 @@
   {
    "item": "CardsY21",
    "ordering": 1,
+   "kind": "Drop",
+   "reference": "xmasEvent4",
+   "name": "Big Ol Giftmas Box",
+   "quantity": 1,
+   "chance": 0,
+   "namedBy": "Monster",
+   "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsY21",
+   "ordering": 2,
    "kind": "EventBox",
    "reference": "Quest113",
    "name": "Giftmas Gift",
@@ -6014,17 +6048,6 @@
    "namedBy": "Item",
    "origin": "TimelySourceRepo",
    "when": "Giftmas 2025"
-  },
-  {
-   "item": "CardsY21",
-   "ordering": 2,
-   "kind": "Drop",
-   "reference": "xmasEvent4",
-   "name": "Big Ol Giftmas Box",
-   "quantity": 1,
-   "chance": 0,
-   "namedBy": "Monster",
-   "origin": "MonsterDropRepo"
   },
   {
    "item": "CardsY22",
@@ -6065,6 +6088,17 @@
   {
    "item": "CardsY3",
    "ordering": 1,
+   "kind": "Drop",
+   "reference": "slimeR",
+   "name": "Valenslime",
+   "quantity": 1,
+   "chance": 0.085,
+   "namedBy": "Monster",
+   "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsY3",
+   "ordering": 2,
    "kind": "EventBox",
    "reference": "Quest49",
    "name": "Summer Cooler",
@@ -6076,7 +6110,7 @@
   },
   {
    "item": "CardsY3",
-   "ordering": 2,
+   "ordering": 3,
    "kind": "EventBox",
    "reference": "Quest70",
    "name": "Phone Box",
@@ -6088,7 +6122,7 @@
   },
   {
    "item": "CardsY3",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "EventBox",
    "reference": "Quest109",
    "name": "Cropfall Basket",
@@ -6100,7 +6134,7 @@
   },
   {
    "item": "CardsY3",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "EventBox",
    "reference": "Quest75",
    "name": "Spring Baggie",
@@ -6108,17 +6142,6 @@
    "chance": 0.008417508417508417,
    "namedBy": "Item",
    "origin": "TimelySourceRepo"
-  },
-  {
-   "item": "CardsY3",
-   "ordering": 5,
-   "kind": "Drop",
-   "reference": "slimeR",
-   "name": "Valenslime",
-   "quantity": 1,
-   "chance": 0.085,
-   "namedBy": "Monster",
-   "origin": "MonsterDropRepo"
   },
   {
    "item": "CardsY3",
@@ -6274,6 +6297,17 @@
   {
    "item": "CardsY6",
    "ordering": 1,
+   "kind": "Drop",
+   "reference": "sheepB",
+   "name": "Floofie",
+   "quantity": 1,
+   "chance": 0.05,
+   "namedBy": "Monster",
+   "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsY6",
+   "ordering": 2,
    "kind": "EventBox",
    "reference": "Quest49",
    "name": "Summer Cooler",
@@ -6285,7 +6319,7 @@
   },
   {
    "item": "CardsY6",
-   "ordering": 2,
+   "ordering": 3,
    "kind": "EventBox",
    "reference": "Quest70",
    "name": "Phone Box",
@@ -6297,7 +6331,7 @@
   },
   {
    "item": "CardsY6",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "EventBox",
    "reference": "Quest85",
    "name": "Anniversary Box",
@@ -6309,7 +6343,7 @@
   },
   {
    "item": "CardsY6",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "EventBox",
    "reference": "Quest109",
    "name": "Cropfall Basket",
@@ -6318,17 +6352,6 @@
    "namedBy": "Item",
    "origin": "TimelySourceRepo",
    "when": "Cropfall 2025, Cropfall 2026"
-  },
-  {
-   "item": "CardsY6",
-   "ordering": 5,
-   "kind": "Drop",
-   "reference": "sheepB",
-   "name": "Floofie",
-   "quantity": 1,
-   "chance": 0.05,
-   "namedBy": "Monster",
-   "origin": "MonsterDropRepo"
   },
   {
    "item": "CardsY6",
@@ -6355,42 +6378,6 @@
   {
    "item": "CardsY7",
    "ordering": 1,
-   "kind": "EventBox",
-   "reference": "Quest49",
-   "name": "Summer Cooler",
-   "quantity": 5,
-   "namedBy": "Item",
-   "origin": "TimelySourceRepo",
-   "when": "Summer Break 2021",
-   "gone": 1
-  },
-  {
-   "item": "CardsY7",
-   "ordering": 2,
-   "kind": "EventBox",
-   "reference": "Quest70",
-   "name": "Phone Box",
-   "quantity": 5,
-   "namedBy": "Item",
-   "origin": "TimelySourceRepo",
-   "when": "iOS Release 2022",
-   "gone": 1
-  },
-  {
-   "item": "CardsY7",
-   "ordering": 3,
-   "kind": "EventBox",
-   "reference": "Quest85",
-   "name": "Anniversary Box",
-   "quantity": 1,
-   "chance": 0.011363636363636364,
-   "namedBy": "Item",
-   "origin": "TimelySourceRepo",
-   "when": "Anniversary 2024, Anniversary 2025, Anniversary 2026"
-  },
-  {
-   "item": "CardsY7",
-   "ordering": 4,
    "kind": "Drop",
    "reference": "snakeY",
    "name": "Shell Snake",
@@ -6400,6 +6387,42 @@
    "origin": "MonsterDropRepo"
   },
   {
+   "item": "CardsY7",
+   "ordering": 2,
+   "kind": "EventBox",
+   "reference": "Quest49",
+   "name": "Summer Cooler",
+   "quantity": 5,
+   "namedBy": "Item",
+   "origin": "TimelySourceRepo",
+   "when": "Summer Break 2021",
+   "gone": 1
+  },
+  {
+   "item": "CardsY7",
+   "ordering": 3,
+   "kind": "EventBox",
+   "reference": "Quest70",
+   "name": "Phone Box",
+   "quantity": 5,
+   "namedBy": "Item",
+   "origin": "TimelySourceRepo",
+   "when": "iOS Release 2022",
+   "gone": 1
+  },
+  {
+   "item": "CardsY7",
+   "ordering": 4,
+   "kind": "EventBox",
+   "reference": "Quest85",
+   "name": "Anniversary Box",
+   "quantity": 1,
+   "chance": 0.011363636363636364,
+   "namedBy": "Item",
+   "origin": "TimelySourceRepo",
+   "when": "Anniversary 2024, Anniversary 2025, Anniversary 2026"
+  },
+  {
    "item": "CardsY8",
    "ordering": 1,
    "kind": "EventBox",
@@ -6498,36 +6521,6 @@
   {
    "item": "CardsZ0",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.044328374999999975,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ0",
-   "ordering": 2,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.07574801490993732,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ0",
-   "ordering": 3,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.025613415731503886,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ0",
-   "ordering": 4,
    "kind": "Drop",
    "reference": "babayaga",
    "name": "Baba Yaga",
@@ -6537,38 +6530,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ1",
-   "ordering": 1,
+   "item": "CardsZ0",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack1",
    "name": "Newbie Card Pack",
-   "chance": 0.05158660937500026,
+   "chance": 0.044328374999999975,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ1",
-   "ordering": 2,
+   "item": "CardsZ0",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
-   "chance": 0.10958514556543819,
+   "chance": 0.07574801490993732,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ1",
-   "ordering": 3,
+   "item": "CardsZ0",
+   "ordering": 4,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
-   "chance": 0.038323525065024566,
+   "chance": 0.025613415731503886,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ1",
-   "ordering": 4,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "poopBig",
    "name": "Dr Defecaus",
@@ -6578,28 +6571,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ10",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.2802695037067887,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ10",
+   "item": "CardsZ1",
    "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.08661446210089074,
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.05158660937500026,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ1",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.10958514556543819,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ1",
+   "ordering": 4,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.038323525065024566,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ10",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss4A",
    "name": "Massive Troll",
@@ -6609,28 +6612,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ11",
-   "ordering": 1,
+   "item": "CardsZ10",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
-   "chance": 0.09118474073302785,
+   "chance": 0.2802695037067887,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ11",
-   "ordering": 2,
+   "item": "CardsZ10",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
-   "chance": 0.15864284890026514,
+   "chance": 0.08661446210089074,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ11",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss4B",
    "name": "Chaotic Troll",
@@ -6640,38 +6643,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ12",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.08852416840100397,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ12",
+   "item": "CardsZ11",
    "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
-   "chance": 0.1267309000000001,
+   "chance": 0.09118474073302785,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ12",
+   "item": "CardsZ11",
    "ordering": 3,
    "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.062153066544496705,
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.15864284890026514,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ12",
-   "ordering": 4,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mini3a",
    "name": "Dilapidated Slush",
@@ -6681,38 +6674,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ13",
-   "ordering": 1,
+   "item": "CardsZ12",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.08852416840100397,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ12",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
-   "chance": 0.09118474073302785,
+   "chance": 0.1267309000000001,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ13",
-   "ordering": 2,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.08661446210089074,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ13",
-   "ordering": 3,
+   "item": "CardsZ12",
+   "ordering": 4,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
-   "chance": 0.08661446210089074,
+   "chance": 0.062153066544496705,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ13",
-   "ordering": 4,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "mini4a",
    "name": "Mutated Mush",
@@ -6722,18 +6715,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ14",
-   "ordering": 1,
+   "item": "CardsZ13",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.013439341124999782,
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.09118474073302785,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ13",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.08661446210089074,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ13",
+   "ordering": 4,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.08661446210089074,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ14",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "wolfC",
    "name": "Radiant Amarok",
@@ -6743,28 +6756,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ15",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.020638321700838347,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ15",
+   "item": "CardsZ14",
    "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.062153066544496705,
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.013439341124999782,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ15",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss2C",
    "name": "Gilded Efaunt",
@@ -6774,18 +6777,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ16",
-   "ordering": 1,
+   "item": "CardsZ15",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.025613415731503886,
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.020638321700838347,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ16",
-   "ordering": 2,
+   "item": "CardsZ15",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
@@ -6795,17 +6798,7 @@
   },
   {
    "item": "CardsZ16",
-   "ordering": 3,
-   "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.062153066544496705,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ16",
-   "ordering": 4,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss3C",
    "name": "Blighted Chizoar",
@@ -6815,38 +6808,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ17",
-   "ordering": 1,
+   "item": "CardsZ16",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.07321393685964173,
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.025613415731503886,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ17",
-   "ordering": 2,
+   "item": "CardsZ16",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
-   "chance": 0.1228817858293666,
+   "chance": 0.062153066544496705,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ17",
-   "ordering": 3,
+   "item": "CardsZ16",
+   "ordering": 4,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
-   "chance": 0.15864284890026514,
+   "chance": 0.062153066544496705,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ17",
-   "ordering": 4,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss4C",
    "name": "Blitzkrieg Troll",
@@ -6856,28 +6849,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ18",
-   "ordering": 1,
+   "item": "CardsZ17",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.2742398224407573,
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.07321393685964173,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ18",
-   "ordering": 2,
+   "item": "CardsZ17",
+   "ordering": 3,
    "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
    "chance": 0.1228817858293666,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
+   "item": "CardsZ17",
+   "ordering": 4,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.15864284890026514,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
    "item": "CardsZ18",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss5A",
    "name": "Kattlekruk",
@@ -6887,28 +6890,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ19",
-   "ordering": 1,
+   "item": "CardsZ18",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
-   "chance": 0.19390153455818404,
+   "chance": 0.2742398224407573,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ19",
-   "ordering": 2,
+   "item": "CardsZ18",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack7",
    "name": "Spirit Card Pack",
-   "chance": 0.08661446210089074,
+   "chance": 0.1228817858293666,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ19",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss5B",
    "name": "Chaotic Kattlekruk",
@@ -6918,38 +6921,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ2",
-   "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack1",
-   "name": "Newbie Card Pack",
-   "chance": 0.038495197000000037,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ2",
+   "item": "CardsZ19",
    "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.09519936468219203,
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.19390153455818404,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ2",
+   "item": "CardsZ19",
    "ordering": 3,
    "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.06355144643349975,
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.08661446210089074,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ2",
-   "ordering": 4,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "wolfA",
    "name": "Amarok",
@@ -6960,9 +6953,41 @@
   },
   {
    "item": "CardsZ2",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack1",
+   "name": "Newbie Card Pack",
+   "chance": 0.038495197000000037,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ2",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.09519936468219203,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ2",
+   "ordering": 4,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.06355144643349975,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ2",
    "ordering": 5,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.045,
    "namedBy": "Unnamed",
@@ -6971,16 +6996,6 @@
   {
    "item": "CardsZ20",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack6",
-   "name": "Smolderin Card Pack",
-   "chance": 0.1108491212615258,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ20",
-   "ordering": 2,
    "kind": "Drop",
    "reference": "Boss5C",
    "name": "Sacrilegious Kattlekruk",
@@ -6990,18 +7005,18 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ21",
-   "ordering": 1,
+   "item": "CardsZ20",
+   "ordering": 2,
    "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.2742398224407573,
+   "reference": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "chance": 0.1108491212615258,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ21",
-   "ordering": 2,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss6A",
    "name": "Emperor",
@@ -7009,6 +7024,16 @@
    "chance": 0.001,
    "namedBy": "Monster",
    "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsZ21",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.2742398224407573,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ22",
@@ -7099,26 +7124,6 @@
   {
    "item": "CardsZ3",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.04765714996307402,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ3",
-   "ordering": 2,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.050969475391508534,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ3",
-   "ordering": 3,
    "kind": "Drop",
    "reference": "Boss2A",
    "name": "Efaunt",
@@ -7129,9 +7134,31 @@
   },
   {
    "item": "CardsZ3",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.04765714996307402,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ3",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.050969475391508534,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ3",
    "ordering": 4,
    "kind": "Drop",
    "reference": "EfauntArm",
+   "name": "Efaunt (arm)",
+   "page": "Efaunt",
    "quantity": 1,
    "chance": 5e-07,
    "namedBy": "Monster",
@@ -7140,26 +7167,6 @@
   {
    "item": "CardsZ4",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.03590614742650389,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ4",
-   "ordering": 2,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.11324312413518378,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ4",
-   "ordering": 3,
    "kind": "Drop",
    "reference": "wolfB",
    "name": "Chaotic Amarok",
@@ -7169,28 +7176,28 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ5",
-   "ordering": 1,
+   "item": "CardsZ4",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
-   "chance": 0.04765714996307402,
+   "chance": 0.03590614742650389,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ5",
-   "ordering": 2,
+   "item": "CardsZ4",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
-   "chance": 0.22137630909187056,
+   "chance": 0.11324312413518378,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ5",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "babaHour",
    "name": "Biggie Hours",
@@ -7201,47 +7208,37 @@
   },
   {
    "item": "CardsZ5",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.04765714996307402,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ5",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.22137630909187056,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ5",
    "ordering": 4,
    "kind": "Dungeon",
    "reference": "Dungeon2",
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "CardsZ6",
    "ordering": 1,
-   "kind": "CardPack",
-   "reference": "CardPack2",
-   "name": "Ancient Card Pack",
-   "chance": 0.02404673176661809,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ6",
-   "ordering": 2,
-   "kind": "CardPack",
-   "reference": "CardPack3",
-   "name": "Eternal Card Pack",
-   "chance": 0.23308131186232894,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ6",
-   "ordering": 3,
-   "kind": "CardPack",
-   "reference": "CardPack7",
-   "name": "Spirit Card Pack",
-   "chance": 0.062153066544496705,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ6",
-   "ordering": 4,
    "kind": "Drop",
    "reference": "babaMummy",
    "name": "King Doot",
@@ -7252,17 +7249,7 @@
   },
   {
    "item": "CardsZ6",
-   "ordering": 5,
-   "kind": "Dungeon",
-   "reference": "Dungeon2",
-   "name": "Crypt of Snakenhotep",
-   "page": "Dungeons/Crypt of Snakenhotep",
-   "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
-  },
-  {
-   "item": "CardsZ7",
-   "ordering": 1,
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack2",
    "name": "Ancient Card Pack",
@@ -7271,28 +7258,38 @@
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ7",
-   "ordering": 2,
+   "item": "CardsZ6",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
-   "chance": 0.14984887202193276,
+   "chance": 0.23308131186232894,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ7",
-   "ordering": 3,
-   "kind": "CardPack",
-   "reference": "CardPack5",
-   "name": "Galaxy Card Pack",
-   "chance": 0.2133144949604332,
-   "namedBy": "Item",
-   "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ7",
+   "item": "CardsZ6",
    "ordering": 4,
+   "kind": "CardPack",
+   "reference": "CardPack7",
+   "name": "Spirit Card Pack",
+   "chance": 0.062153066544496705,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ6",
+   "ordering": 5,
+   "kind": "Dungeon",
+   "reference": "Dungeon2",
+   "name": "Crypt of Snakenhotep",
+   "page": "Dungeons/Crypt of Snakenhotep",
+   "namedBy": "Unnamed",
+   "origin": "DungeonKillFacts"
+  },
+  {
+   "item": "CardsZ7",
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss2B",
    "name": "Chaotic Efaunt",
@@ -7302,28 +7299,38 @@
    "origin": "MonsterDropRepo"
   },
   {
-   "item": "CardsZ8",
-   "ordering": 1,
+   "item": "CardsZ7",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack2",
+   "name": "Ancient Card Pack",
+   "chance": 0.02404673176661809,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ7",
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
-   "chance": 0.13770974311352113,
+   "chance": 0.14984887202193276,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
-   "item": "CardsZ8",
-   "ordering": 2,
+   "item": "CardsZ7",
+   "ordering": 4,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
-   "chance": 0.1962564193669304,
+   "chance": 0.2133144949604332,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
   },
   {
    "item": "CardsZ8",
-   "ordering": 3,
+   "ordering": 1,
    "kind": "Drop",
    "reference": "Boss3A",
    "name": "Chizoar",
@@ -7333,8 +7340,39 @@
    "origin": "MonsterDropRepo"
   },
   {
+   "item": "CardsZ8",
+   "ordering": 2,
+   "kind": "CardPack",
+   "reference": "CardPack3",
+   "name": "Eternal Card Pack",
+   "chance": 0.13770974311352113,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
+   "item": "CardsZ8",
+   "ordering": 3,
+   "kind": "CardPack",
+   "reference": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "chance": 0.1962564193669304,
+   "namedBy": "Item",
+   "origin": "CardPackCardRepo"
+  },
+  {
    "item": "CardsZ9",
    "ordering": 1,
+   "kind": "Drop",
+   "reference": "Boss3B",
+   "name": "Chaotic Chizoar",
+   "quantity": 1,
+   "chance": 0.004,
+   "namedBy": "Monster",
+   "origin": "MonsterDropRepo"
+  },
+  {
+   "item": "CardsZ9",
+   "ordering": 2,
    "kind": "CardPack",
    "reference": "CardPack3",
    "name": "Eternal Card Pack",
@@ -7344,7 +7382,7 @@
   },
   {
    "item": "CardsZ9",
-   "ordering": 2,
+   "ordering": 3,
    "kind": "CardPack",
    "reference": "CardPack5",
    "name": "Galaxy Card Pack",
@@ -7354,24 +7392,13 @@
   },
   {
    "item": "CardsZ9",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "CardPack",
    "reference": "CardPack6",
    "name": "Smolderin Card Pack",
    "chance": 0.062153066544496705,
    "namedBy": "Item",
    "origin": "CardPackCardRepo"
-  },
-  {
-   "item": "CardsZ9",
-   "ordering": 4,
-   "kind": "Drop",
-   "reference": "Boss3B",
-   "name": "Chaotic Chizoar",
-   "quantity": 1,
-   "chance": 0.004,
-   "namedBy": "Monster",
-   "origin": "MonsterDropRepo"
   },
   {
    "item": "Cashb",
@@ -8690,7 +8717,7 @@
    "name": "Glacial Basement",
    "page": "Dungeons/Glacial Basement",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungCredits1",
@@ -8953,7 +8980,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungCredits1",
@@ -8963,7 +8990,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungCredits1",
@@ -9286,7 +9313,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungCredits2",
@@ -9296,7 +9323,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungEnhancer0",
@@ -9341,7 +9368,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA2",
@@ -9351,7 +9378,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA3",
@@ -9361,7 +9388,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA4",
@@ -9371,7 +9398,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA5",
@@ -9381,7 +9408,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA6",
@@ -9391,7 +9418,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA7",
@@ -9401,7 +9428,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "DungeonA8",
@@ -9411,7 +9438,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "EfauntDrop1",
@@ -10891,7 +10918,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentHats21",
@@ -11507,6 +11534,8 @@
    "ordering": 2,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.001,
    "namedBy": "Unnamed",
@@ -11889,6 +11918,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.01990000000000003,
    "table": "DropTable1",
@@ -12302,7 +12333,7 @@
    "reference": "2",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "EquipmentHats77",
@@ -14146,6 +14177,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.03960000000000008,
    "table": "DropTable1",
@@ -15510,6 +15543,8 @@
    "ordering": 7,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.01990000000000003,
    "table": "DropTable2",
@@ -16106,7 +16141,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues1",
@@ -16191,6 +16226,8 @@
    "ordering": 9,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.22560000000000002,
    "table": "DropTable2",
@@ -17111,7 +17148,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues2",
@@ -18318,7 +18355,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues3",
@@ -19046,7 +19083,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues4",
@@ -19291,7 +19328,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues5",
@@ -19402,6 +19439,8 @@
    "ordering": 11,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.22560000000000002,
    "table": "DropTable3",
@@ -19489,7 +19528,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues6",
@@ -19557,7 +19596,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues7",
@@ -19614,7 +19653,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "EquipmentStatues8",
@@ -20191,8 +20230,8 @@
    "kind": "Talent",
    "name": "Its Your Birthday!",
    "chance": 0.1,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "ExpBalloon1",
@@ -20202,7 +20241,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "ExpBalloon1",
@@ -20304,7 +20343,7 @@
    "name": "Exp Balloon",
    "quantity": 1,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ExpBalloon1",
@@ -20600,8 +20639,8 @@
    "kind": "Talent",
    "name": "Its Your Birthday!",
    "chance": 0.06,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "ExpBalloon2",
@@ -23781,6 +23820,8 @@
    "ordering": 14,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.003,
    "table": "DropTable1",
@@ -23897,6 +23938,8 @@
    "ordering": 23,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0033749999999999995,
    "table": "DropTable2",
@@ -24039,6 +24082,8 @@
    "ordering": 34,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.00375,
    "table": "DropTable3",
@@ -26981,7 +27026,7 @@
    "name": "Grandfrog's Gazebo",
    "page": "Dungeons/Grandfrog's Gazebo",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "FoodHealth2",
@@ -28357,6 +28402,8 @@
    "ordering": 7,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 10,
    "chance": 0.3599999999999999,
    "table": "DropTable2",
@@ -28772,7 +28819,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "FoodPotYe1",
@@ -28811,8 +28858,8 @@
    "kind": "Talent",
    "name": "Its Your Birthday!",
    "chance": 0.15,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "FoodPotYe2",
@@ -28822,7 +28869,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "FoodPotYe2",
@@ -29016,7 +29063,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "FoodPotYe4",
@@ -29656,7 +29703,7 @@
    "reference": "3",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "GemP10",
@@ -29727,7 +29774,7 @@
    "reference": "6",
    "quantity": 30,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "GemP16",
@@ -30474,7 +30521,7 @@
    "reference": "3",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "GemP9",
@@ -34603,7 +34650,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Line7",
@@ -34764,7 +34811,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "LootDice",
@@ -35644,6 +35691,8 @@
    "ordering": 2,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.05,
    "namedBy": "Unnamed",
@@ -36417,6 +36466,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0023086659750000127,
    "table": "DropTable1",
@@ -36458,7 +36509,7 @@
    "name": "Mediocre Obols",
    "chance": 0.18,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze0",
@@ -36468,7 +36519,7 @@
    "name": "Decent Obols",
    "chance": 0.11,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze0",
@@ -36478,7 +36529,7 @@
    "name": "Grand Obols",
    "chance": 0.11,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze1",
@@ -36563,6 +36614,8 @@
    "ordering": 7,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0023086659750000127,
    "table": "DropTable2",
@@ -36604,7 +36657,7 @@
    "name": "Mediocre Obols",
    "chance": 0.18,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze1",
@@ -36614,7 +36667,7 @@
    "name": "Decent Obols",
    "chance": 0.10999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze1",
@@ -36624,7 +36677,7 @@
    "name": "Grand Obols",
    "chance": 0.10999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze2",
@@ -36735,6 +36788,8 @@
    "ordering": 9,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0023086659750000127,
    "table": "DropTable3",
@@ -36789,7 +36844,7 @@
    "name": "Mediocre Obols",
    "chance": 0.18000000000000005,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze2",
@@ -36799,7 +36854,7 @@
    "name": "Decent Obols",
    "chance": 0.10999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze2",
@@ -36809,7 +36864,7 @@
    "name": "Grand Obols",
    "chance": 0.10999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze3",
@@ -37140,7 +37195,7 @@
    "name": "Mediocre Obols",
    "chance": 0.09999999999999998,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronze3",
@@ -37150,7 +37205,7 @@
    "name": "Decent Obols",
    "chance": 0.06,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeCard",
@@ -37160,7 +37215,7 @@
    "name": "Mediocre Obols",
    "chance": 0.020000000000000018,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeCatching",
@@ -37170,7 +37225,7 @@
    "name": "Decent Obols",
    "chance": 0.10999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeChoppin",
@@ -37180,7 +37235,7 @@
    "name": "Mediocre Obols",
    "chance": 0.17000000000000004,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeCons",
@@ -37333,7 +37388,7 @@
    "name": "Grand Obols",
    "chance": 0.06,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeDamage",
@@ -37343,7 +37398,7 @@
    "name": "Mediocre Obols",
    "chance": 0.06999999999999995,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeDamage",
@@ -37353,7 +37408,7 @@
    "name": "Decent Obols",
    "chance": 0.06999999999999995,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeDamage",
@@ -38032,7 +38087,7 @@
    "name": "Grand Obols",
    "chance": 0.10999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeEXP",
@@ -38130,6 +38185,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0002398911899999998,
    "table": "DropTable1",
@@ -38246,6 +38303,8 @@
    "ordering": 17,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0002698775887499998,
    "table": "DropTable2",
@@ -38388,6 +38447,8 @@
    "ordering": 28,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0002998639874999998,
    "table": "DropTable3",
@@ -38925,7 +38986,7 @@
    "name": "Decent Obols",
    "chance": 0.11000000000000004,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeKill",
@@ -39368,7 +39429,7 @@
    "name": "Grand Obols",
    "chance": 0.11000000000000004,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeMining",
@@ -39378,7 +39439,7 @@
    "name": "Mediocre Obols",
    "chance": 0.09999999999999998,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzePop",
@@ -39516,7 +39577,7 @@
    "name": "Grand Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolBronzeWorship",
@@ -39617,7 +39678,7 @@
    "name": "Grand Obols",
    "chance": 0.039999999999999925,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolChizoarA",
@@ -39777,7 +39838,7 @@
    "name": "Grand Obols",
    "chance": 0.01924999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolGold1",
@@ -39819,7 +39880,7 @@
    "name": "Grand Obols",
    "chance": 0.01924999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolGold2",
@@ -39861,7 +39922,7 @@
    "name": "Grand Obols",
    "chance": 0.01924999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolGold3",
@@ -40562,7 +40623,7 @@
    "name": "Grand Obols",
    "chance": 0.01924999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolGoldCard",
@@ -40604,7 +40665,7 @@
    "name": "Grand Obols",
    "chance": 0.0030000000000000027,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolGoldCatching",
@@ -41968,7 +42029,7 @@
    "name": "Decent Obols",
    "chance": 0.039999999999999925,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilver0",
@@ -41978,7 +42039,7 @@
    "name": "Grand Obols",
    "chance": 0.039999999999999925,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilver0",
@@ -42110,7 +42171,7 @@
    "name": "Decent Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilver1",
@@ -42120,7 +42181,7 @@
    "name": "Grand Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilver2",
@@ -42268,7 +42329,7 @@
    "name": "Decent Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilver2",
@@ -42278,7 +42339,7 @@
    "name": "Grand Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilver3",
@@ -42426,7 +42487,7 @@
    "name": "Decent Obols",
    "chance": 0.010000000000000009,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverCard",
@@ -42457,7 +42518,7 @@
    "name": "Decent Obols",
    "chance": 0.020000000000000018,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverCatching",
@@ -42488,7 +42549,7 @@
    "name": "Decent Obols",
    "chance": 0.030000000000000027,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverChoppin",
@@ -42519,7 +42580,7 @@
    "name": "Decent Obols",
    "chance": 0.039999999999999925,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverCons",
@@ -42550,7 +42611,7 @@
    "name": "Grand Obols",
    "chance": 0.030000000000000027,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverDamage",
@@ -42659,6 +42720,8 @@
    "ordering": 9,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.00025616198999999987,
    "table": "DropTable1",
@@ -42775,6 +42838,8 @@
    "ordering": 18,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0002881822387499998,
    "table": "DropTable2",
@@ -42917,6 +42982,8 @@
    "ordering": 29,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0003202024874999998,
    "table": "DropTable3",
@@ -43464,7 +43531,7 @@
    "name": "Decent Obols",
    "chance": 0.02,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverDamage",
@@ -43474,7 +43541,7 @@
    "name": "Grand Obols",
    "chance": 0.02,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverDef",
@@ -43557,7 +43624,7 @@
    "name": "Decent Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverKill",
@@ -44268,7 +44335,7 @@
    "name": "Decent Obols",
    "chance": 0.040000000000000036,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverMoney",
@@ -44377,6 +44444,8 @@
    "ordering": 9,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0002480309999999997,
    "table": "DropTable1",
@@ -44493,6 +44562,8 @@
    "ordering": 18,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0002790348749999996,
    "table": "DropTable2",
@@ -44635,6 +44706,8 @@
    "ordering": 29,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0003100387499999996,
    "table": "DropTable3",
@@ -45203,7 +45276,7 @@
    "name": "Grand Obols",
    "chance": 0.030000000000000027,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSilverWorship",
@@ -45234,7 +45307,7 @@
    "name": "Grand Obols",
    "chance": 0.030000000000000027,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "ObolSlush",
@@ -45810,7 +45883,7 @@
    "reference": "4",
    "quantity": 25,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "Pearl4",
@@ -46616,8 +46689,8 @@
    "kind": "Talent",
    "name": "Its Your Birthday!",
    "chance": 0.54,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "PremiumGem",
@@ -46627,7 +46700,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "PremiumGem",
@@ -46636,7 +46709,7 @@
    "reference": "0",
    "quantity": 300,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "PremiumGem",
@@ -46645,7 +46718,7 @@
    "reference": "5",
    "quantity": 550,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "PremiumGem",
@@ -46654,7 +46727,7 @@
    "reference": "7",
    "quantity": 700,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "PremiumGem",
@@ -47267,7 +47340,7 @@
    "name": "One Measly Gem",
    "quantity": 1,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "PremiumGem",
@@ -47277,7 +47350,7 @@
    "name": "A Pair Of Gems",
    "quantity": 2,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "PremiumGem",
@@ -48188,7 +48261,7 @@
    "name": "Distilled Water",
    "quantity": 1,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "PureWater",
@@ -48218,7 +48291,7 @@
    "name": "Dense Water",
    "quantity": 1,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "PureWater2",
@@ -48530,6 +48603,8 @@
    "ordering": 2,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.3,
    "namedBy": "Unnamed",
@@ -48753,6 +48828,8 @@
    "ordering": 7,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.51,
    "table": "DropTable2",
@@ -51500,6 +51577,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 3,
    "chance": 0.75,
    "table": "DropTable1",
@@ -51625,6 +51704,8 @@
    "ordering": 17,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 4,
    "chance": 0.75,
    "table": "DropTable2",
@@ -51778,6 +51859,8 @@
    "ordering": 28,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 6,
    "chance": 0.75,
    "table": "DropTable3",
@@ -54076,7 +54159,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Quest26",
@@ -54086,7 +54169,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Quest27",
@@ -54788,7 +54871,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "Quest52",
@@ -54798,7 +54881,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "Quest53",
@@ -54808,7 +54891,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "Quest54",
@@ -54818,7 +54901,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "Quest55",
@@ -54828,7 +54911,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "Quest56",
@@ -55867,6 +55950,30 @@
    "gone": 1
   },
   {
+   "item": "RGenh",
+   "ordering": 1,
+   "kind": "Drop",
+   "reference": "fm_rat",
+   "name": "Verminous",
+   "quantity": 1,
+   "chance": 0.001,
+   "namedBy": "Monster",
+   "origin": "RoyalParchmentDropsFacts",
+   "condition": "Royal Guardian"
+  },
+  {
+   "item": "RGenhB",
+   "ordering": 1,
+   "kind": "Drop",
+   "reference": "fm_rat",
+   "name": "Verminous",
+   "quantity": 1,
+   "chance": 1,
+   "namedBy": "Monster",
+   "origin": "RoyalParchmentDropsFacts",
+   "condition": "Other classes"
+  },
+  {
    "item": "Refinery1",
    "ordering": 1,
    "kind": "Refinery",
@@ -56215,8 +56322,8 @@
    "kind": "Talent",
    "name": "Its Your Birthday!",
    "chance": 0.04,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "ResetFrag",
@@ -56314,6 +56421,8 @@
    "ordering": 10,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0007599999999999998,
    "table": "DropTable1",
@@ -56430,6 +56539,8 @@
    "ordering": 19,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0008549999999999997,
    "table": "DropTable2",
@@ -56572,6 +56683,8 @@
    "ordering": 30,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0009499999999999998,
    "table": "DropTable3",
@@ -59352,6 +59465,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0005404000000000005,
    "table": "DropTable1",
@@ -59468,6 +59583,8 @@
    "ordering": 17,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0006079500000000004,
    "table": "DropTable2",
@@ -59610,6 +59727,8 @@
    "ordering": 28,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0006755000000000005,
    "table": "DropTable3",
@@ -64043,7 +64162,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "StampA24",
@@ -66211,6 +66330,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.0023985599999999385,
    "table": "DropTable1",
@@ -68493,7 +68614,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Starfire",
@@ -68884,7 +69005,7 @@
    "name": "Weak Upg Stone",
    "chance": 0.38,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "StoneA1",
@@ -68944,7 +69065,7 @@
    "name": "Weak Upg Stone",
    "chance": 0.04,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "StoneA1b",
@@ -69574,7 +69695,7 @@
    "name": "Weak Upg Stone",
    "chance": 0.13999999999999999,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "StoneHelm1",
@@ -70342,7 +70463,7 @@
    "name": "Weak Upg Stone",
    "chance": 0.26,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "StoneT1",
@@ -70535,6 +70656,8 @@
    "ordering": 9,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.05910000000000004,
    "table": "DropTable3",
@@ -70990,7 +71113,7 @@
    "name": "Weak Upg Stone",
    "chance": 0.18,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "StoneW1",
@@ -71515,13 +71638,15 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "StoneZ1",
    "ordering": 2,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.03,
    "namedBy": "Unnamed",
@@ -71656,6 +71781,8 @@
    "ordering": 13,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 2,
    "chance": 0.00391,
    "table": "DropTable1",
@@ -71772,6 +71899,8 @@
    "ordering": 22,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 2,
    "chance": 0.00439875,
    "table": "DropTable2",
@@ -71914,6 +72043,8 @@
    "ordering": 33,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 2,
    "chance": 0.0048875,
    "table": "DropTable3",
@@ -74946,7 +75077,7 @@
    "reference": "4",
    "name": "Star Book",
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "TalentBook1",
@@ -74999,7 +75130,7 @@
    "name": "Talent Point",
    "quantity": 1,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "TalentPoint2",
@@ -75019,7 +75150,7 @@
    "name": "Talent Point",
    "quantity": 1,
    "namedBy": "Row",
-   "origin": "AlchemyShopRewardRepo"
+   "origin": "AlchemyShopRewardFacts"
   },
   {
    "item": "TalentPoint3",
@@ -75581,26 +75712,26 @@
    "item": "Timecandy1",
    "ordering": 14,
    "kind": "Talent",
-   "name": "Its Your Birthday!",
-   "chance": 0.06,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
-  },
-  {
-   "item": "Timecandy1",
-   "ordering": 15,
-   "kind": "Talent",
    "name": "Milkyway Candies",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
   },
   {
    "item": "Timecandy1",
-   "ordering": 16,
+   "ordering": 15,
    "kind": "StarSign",
    "name": "Gum Drop",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
+  },
+  {
+   "item": "Timecandy1",
+   "ordering": 16,
+   "kind": "Talent",
+   "name": "Its Your Birthday!",
+   "chance": 0.06,
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "Timecandy1",
@@ -75610,7 +75741,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Timecandy1",
@@ -76050,22 +76181,13 @@
    "item": "Timecandy2",
    "ordering": 13,
    "kind": "Talent",
-   "name": "Its Your Birthday!",
-   "chance": 0.03,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
-  },
-  {
-   "item": "Timecandy2",
-   "ordering": 14,
-   "kind": "Talent",
    "name": "Milkyway Candies",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
   },
   {
    "item": "Timecandy2",
-   "ordering": 15,
+   "ordering": 14,
    "kind": "StarSign",
    "name": "Gum Drop",
    "namedBy": "Written",
@@ -76073,11 +76195,20 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 16,
+   "ordering": 15,
    "kind": "StarSign",
    "name": "Gum Drop Major",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
+  },
+  {
+   "item": "Timecandy2",
+   "ordering": 16,
+   "kind": "Talent",
+   "name": "Its Your Birthday!",
+   "chance": 0.03,
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "Timecandy2",
@@ -76087,7 +76218,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Timecandy2",
@@ -76510,22 +76641,13 @@
    "item": "Timecandy3",
    "ordering": 12,
    "kind": "Talent",
-   "name": "Its Your Birthday!",
-   "chance": 0.015,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
-  },
-  {
-   "item": "Timecandy3",
-   "ordering": 13,
-   "kind": "Talent",
    "name": "Milkyway Candies",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
   },
   {
    "item": "Timecandy3",
-   "ordering": 14,
+   "ordering": 13,
    "kind": "StarSign",
    "name": "Gum Drop",
    "namedBy": "Written",
@@ -76533,11 +76655,20 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 15,
+   "ordering": 14,
    "kind": "StarSign",
    "name": "Gum Drop Major",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
+  },
+  {
+   "item": "Timecandy3",
+   "ordering": 15,
+   "kind": "Talent",
+   "name": "Its Your Birthday!",
+   "chance": 0.015,
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "Timecandy3",
@@ -76547,7 +76678,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Timecandy3",
@@ -76995,22 +77126,13 @@
    "item": "Timecandy4",
    "ordering": 11,
    "kind": "Talent",
-   "name": "Its Your Birthday!",
-   "chance": 0.005,
-   "namedBy": "Written",
-   "origin": "overrides/tables/ability_drops.toml"
-  },
-  {
-   "item": "Timecandy4",
-   "ordering": 12,
-   "kind": "Talent",
    "name": "Milkyway Candies",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
   },
   {
    "item": "Timecandy4",
-   "ordering": 13,
+   "ordering": 12,
    "kind": "StarSign",
    "name": "Gum Drop",
    "namedBy": "Written",
@@ -77018,11 +77140,20 @@
   },
   {
    "item": "Timecandy4",
-   "ordering": 14,
+   "ordering": 13,
    "kind": "StarSign",
    "name": "Gum Drop Major",
    "namedBy": "Written",
    "origin": "overrides/tables/ability_drops.toml"
+  },
+  {
+   "item": "Timecandy4",
+   "ordering": 14,
+   "kind": "Talent",
+   "name": "Its Your Birthday!",
+   "chance": 0.005,
+   "namedBy": "Row",
+   "origin": "BirthdayGiftDropFacts"
   },
   {
    "item": "Timecandy4",
@@ -77032,7 +77163,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Timecandy4",
@@ -77431,7 +77562,7 @@
    "name": "Level Up Gift",
    "page": "Alchemy/Kazam Cauldron#Level_Up_Gift",
    "namedBy": "Row",
-   "origin": "AlchemyLevelUpGiftRepo"
+   "origin": "AlchemyLevelUpGiftFacts"
   },
   {
    "item": "Timecandy5",
@@ -77944,7 +78075,7 @@
    "reference": "4",
    "quantity": 5,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "Timecandy9",
@@ -78453,7 +78584,7 @@
    "reference": "9",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "CrossoverRewardRepo"
+   "origin": "CrossoverRewardFacts"
   },
   {
    "item": "Trophy17",
@@ -78571,6 +78702,8 @@
    "ordering": 8,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 2.3996399999997032e-06,
    "table": "DropTable1",
@@ -78687,6 +78820,8 @@
    "ordering": 17,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 2.699594999999666e-06,
    "table": "DropTable2",
@@ -78829,6 +78964,8 @@
    "ordering": 28,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 2.999549999999629e-06,
    "table": "DropTable3",
@@ -82786,7 +82923,7 @@
    "name": "Crypt of Snakenhotep",
    "page": "Dungeons/Crypt of Snakenhotep",
    "namedBy": "Unnamed",
-   "origin": "DungeonKillRepo"
+   "origin": "DungeonKillFacts"
   },
   {
    "item": "rtt0",
@@ -82871,6 +83008,8 @@
    "ordering": 7,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.03960000000000008,
    "table": "DropTable2",
@@ -83013,6 +83152,8 @@
    "ordering": 18,
    "kind": "Drop",
    "reference": "GrasslandsBoss",
+   "name": "Amarok (boss drop table)",
+   "page": "Amarok",
    "quantity": 1,
    "chance": 0.09750000000000003,
    "table": "DropTable3",

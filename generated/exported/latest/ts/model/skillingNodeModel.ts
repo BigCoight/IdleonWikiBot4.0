@@ -7,5 +7,6 @@ export interface SkillingNodeModel {
     firstChance?: number,
     everyHit?: number,
     moreItems: number[],
-    areas: string[]
+    areas: string[],
+    nest?: string
 }

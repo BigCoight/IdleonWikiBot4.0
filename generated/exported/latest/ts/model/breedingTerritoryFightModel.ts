@@ -7,5 +7,6 @@ export interface BreedingTerritoryFightModel {
     fightPower: number,
     enemyAttack: number,
     battleName: GameText,
-    enemies?: BreedingTerritoryEnemyModel[]
+    enemies?: BreedingTerritoryEnemyModel[],
+    placeholder?: boolean
 }

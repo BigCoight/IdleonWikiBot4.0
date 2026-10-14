@@ -1,0 +1,12 @@
+{
+  "42": {"talent": 42, "bonus": 25, "by": 49},
+  "318": {"talent": 318, "bonus": 50, "by": 49},
+  "497": {"talent": 497, "bonus": 75, "by": 49},
+  "79": {"talent": 79, "bonus": 100, "by": 49},
+  "146": {"talent": 146, "bonus": 125, "by": 49},
+  "362": {"talent": 362, "bonus": 150, "by": 49},
+  "43": {"talent": 43, "bonus": 175, "by": 49},
+  "536": {"talent": 536, "bonus": 200, "by": 49},
+  "165": {"talent": 165, "bonus": 225, "by": 49},
+  "35": {"talent": 35, "bonus": 250, "by": 49}
+}

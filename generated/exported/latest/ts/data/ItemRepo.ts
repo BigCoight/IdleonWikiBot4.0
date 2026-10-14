@@ -6153,7 +6153,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 20,
                 "defence": 50,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -10419,7 +10419,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 5,
                 "defence": 10,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -11310,7 +11310,7 @@ export const initItemRepo = () => {
                 "wisdom": 15,
                 "luck": 0,
                 "defence": 5,
-                "misc1": "7% Xp From Monsters",
+                "misc1": "7% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 6,
                 "skill": "",
@@ -11406,7 +11406,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -11472,7 +11472,7 @@ export const initItemRepo = () => {
                 "wisdom": 3,
                 "luck": 3,
                 "defence": 15,
-                "misc1": "10% Xp From Monsters",
+                "misc1": "10% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -11604,7 +11604,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -11689,7 +11689,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "3% Xp From Monsters",
+                "misc1": "3% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -11771,7 +11771,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 5,
-                "misc1": "4% Xp From Monsters",
+                "misc1": "4% XP From Monsters",
                 "misc2": "3% Drop Rate",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -11838,7 +11838,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "4% Xp From Monsters",
+                "misc1": "4% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -11920,7 +11920,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -12435,7 +12435,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 3,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -12603,7 +12603,7 @@ export const initItemRepo = () => {
                 "wisdom": 5,
                 "luck": 5,
                 "defence": 5,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -12651,7 +12651,7 @@ export const initItemRepo = () => {
                 "wisdom": 5,
                 "luck": 5,
                 "defence": 5,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -26920,7 +26920,7 @@ export const initItemRepo = () => {
                 "wisdom": 5,
                 "luck": 0,
                 "defence": 7,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 2,
                 "skill": "",
@@ -29188,7 +29188,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 25,
                 "defence": 40,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 4,
                 "skill": "",
@@ -37311,7 +37311,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "2% Xp From Monsters",
+                "misc1": "2% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 2,
                 "skill": "",
@@ -41933,7 +41933,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "1% Xp From Monsters",
+                "misc1": "1% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -41964,7 +41964,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "2% Xp From Monsters",
+                "misc1": "2% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -41995,7 +41995,7 @@ export const initItemRepo = () => {
                 "wisdom": 2,
                 "luck": 2,
                 "defence": 0,
-                "misc1": "3% Xp From Monsters",
+                "misc1": "3% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 1,
                 "skill": "",
@@ -42026,7 +42026,7 @@ export const initItemRepo = () => {
                 "wisdom": 2,
                 "luck": 2,
                 "defence": 0,
-                "misc1": "4% Xp From Monsters",
+                "misc1": "4% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 1,
                 "skill": "",
@@ -42057,7 +42057,7 @@ export const initItemRepo = () => {
                 "wisdom": 3,
                 "luck": 3,
                 "defence": 0,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 1,
                 "skill": "",
@@ -42138,7 +42138,7 @@ export const initItemRepo = () => {
                 "wisdom": 4,
                 "luck": 4,
                 "defence": 0,
-                "misc1": "8% Xp From Monsters",
+                "misc1": "8% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 2,
                 "skill": "",
@@ -42169,7 +42169,7 @@ export const initItemRepo = () => {
                 "wisdom": 5,
                 "luck": 5,
                 "defence": 0,
-                "misc1": "10% Xp From Monsters",
+                "misc1": "10% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -42953,7 +42953,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "15% Fishing Xp Gain",
+                "misc1": "15% Fishing XP Gain",
                 "misc2": "15 Purple Depth",
                 "upgradeSlotsLeft": 2,
                 "skill": "",
@@ -43598,7 +43598,7 @@ export const initItemRepo = () => {
                 "wisdom": 10,
                 "luck": 10,
                 "defence": 10,
-                "misc1": "42% Xp From Monsters",
+                "misc1": "42% XP From Monsters",
                 "misc2": "5% Mob Respawn",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -45673,7 +45673,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 7,
                 "defence": 4,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 3,
                 "skill": "",
@@ -48615,7 +48615,7 @@ export const initItemRepo = () => {
                 "wisdom": 12,
                 "luck": 12,
                 "defence": 30,
-                "misc1": "50% Xp From Monsters",
+                "misc1": "50% XP From Monsters",
                 "misc2": "50% Skill Exp",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -48770,7 +48770,7 @@ export const initItemRepo = () => {
                 "wisdom": 2,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -71986,22 +71986,6 @@ export const initItemRepo = () => {
                 {
                     "kind": SourceKindEnum.Talent,
                     "reference": "",
-                    "name": "Its Your Birthday!",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.06,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.Talent,
-                    "reference": "",
                     "name": "Milkyway Candies",
                     "page": "",
                     "quantity": undefined,
@@ -72027,6 +72011,22 @@ export const initItemRepo = () => {
                     "condition": "",
                     "origin": "overrides/tables/ability_drops.toml",
                     "namedBy": SourceNamedByEnum.Written,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.Talent,
+                    "reference": "",
+                    "name": "Its Your Birthday!",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.06,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -72752,22 +72752,6 @@ export const initItemRepo = () => {
                 {
                     "kind": SourceKindEnum.Talent,
                     "reference": "",
-                    "name": "Its Your Birthday!",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.03,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.Talent,
-                    "reference": "",
                     "name": "Milkyway Candies",
                     "page": "",
                     "quantity": undefined,
@@ -72809,6 +72793,22 @@ export const initItemRepo = () => {
                     "condition": "",
                     "origin": "overrides/tables/ability_drops.toml",
                     "namedBy": SourceNamedByEnum.Written,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.Talent,
+                    "reference": "",
+                    "name": "Its Your Birthday!",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.03,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -73552,22 +73552,6 @@ export const initItemRepo = () => {
                 {
                     "kind": SourceKindEnum.Talent,
                     "reference": "",
-                    "name": "Its Your Birthday!",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.015,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.Talent,
-                    "reference": "",
                     "name": "Milkyway Candies",
                     "page": "",
                     "quantity": undefined,
@@ -73609,6 +73593,22 @@ export const initItemRepo = () => {
                     "condition": "",
                     "origin": "overrides/tables/ability_drops.toml",
                     "namedBy": SourceNamedByEnum.Written,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.Talent,
+                    "reference": "",
+                    "name": "Its Your Birthday!",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.015,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -74403,22 +74403,6 @@ export const initItemRepo = () => {
                 {
                     "kind": SourceKindEnum.Talent,
                     "reference": "",
-                    "name": "Its Your Birthday!",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.005,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.Talent,
-                    "reference": "",
                     "name": "Milkyway Candies",
                     "page": "",
                     "quantity": undefined,
@@ -74460,6 +74444,22 @@ export const initItemRepo = () => {
                     "condition": "",
                     "origin": "overrides/tables/ability_drops.toml",
                     "namedBy": SourceNamedByEnum.Written,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.Talent,
+                    "reference": "",
+                    "name": "Its Your Birthday!",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.005,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -105336,7 +105336,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "1% Xp From Monsters",
+                "misc1": "1% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "family": "Experience",
@@ -106426,7 +106426,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "1% Xp From Monsters",
+                "misc1": "1% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "family": "Experience",
@@ -106508,7 +106508,7 @@ export const initItemRepo = () => {
                 "wisdom": 2,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "2% Xp From Monsters",
+                "misc1": "2% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "family": "Experience",
@@ -106590,7 +106590,7 @@ export const initItemRepo = () => {
                 "wisdom": 3,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "3% Xp From Monsters",
+                "misc1": "3% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "family": "Experience",
@@ -106656,7 +106656,7 @@ export const initItemRepo = () => {
                 "wisdom": 5,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "4% Xp From Monsters",
+                "misc1": "4% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "family": "Experience",
@@ -123283,8 +123283,8 @@ export const initItemRepo = () => {
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -155631,8 +155631,8 @@ export const initItemRepo = () => {
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -166244,8 +166244,8 @@ export const initItemRepo = () => {
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -170848,8 +170848,8 @@ export const initItemRepo = () => {
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -171484,8 +171484,8 @@ export const initItemRepo = () => {
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
-                    "origin": "overrides/tables/ability_drops.toml",
-                    "namedBy": SourceNamedByEnum.Written,
+                    "origin": "BirthdayGiftDropFacts",
+                    "namedBy": SourceNamedByEnum.Row,
                     "runtime": false,
                     "when": [],
                     "available": true
@@ -200340,7 +200340,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 5,
                 "defence": 5,
-                "misc1": "3% Xp From Monsters",
+                "misc1": "3% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -200558,7 +200558,7 @@ export const initItemRepo = () => {
                 "wisdom": 2,
                 "luck": 2,
                 "defence": 0,
-                "misc1": "2% Xp From Monsters",
+                "misc1": "2% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -200606,7 +200606,7 @@ export const initItemRepo = () => {
                 "wisdom": 3,
                 "luck": 3,
                 "defence": 0,
-                "misc1": "20% Xp From Monsters",
+                "misc1": "20% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -202025,7 +202025,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 5,
                 "defence": 5,
-                "misc1": "3% Xp From Monsters",
+                "misc1": "3% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -202149,7 +202149,7 @@ export const initItemRepo = () => {
                 "wisdom": 2,
                 "luck": 2,
                 "defence": 0,
-                "misc1": "2% Xp From Monsters",
+                "misc1": "2% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -202180,7 +202180,7 @@ export const initItemRepo = () => {
                 "wisdom": 3,
                 "luck": 3,
                 "defence": 0,
-                "misc1": "20% Xp From Monsters",
+                "misc1": "20% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -202738,7 +202738,7 @@ export const initItemRepo = () => {
                 "wisdom": 8,
                 "luck": 8,
                 "defence": 0,
-                "misc1": "50% Xp From Monsters",
+                "misc1": "50% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -203015,7 +203015,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "200% Fishing Xp Gain",
+                "misc1": "200% Fishing XP Gain",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -203111,7 +203111,7 @@ export const initItemRepo = () => {
                 "wisdom": 4,
                 "luck": 4,
                 "defence": 0,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "4% All Stats",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -203198,7 +203198,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "25% Mining Xp Gain",
+                "misc1": "25% Mining XP Gain",
                 "misc2": "3% Skill Afk Gain",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -204524,7 +204524,7 @@ export const initItemRepo = () => {
                 "luck": 0,
                 "defence": 0,
                 "misc1": "25% Bonus Class Exp",
-                "misc2": "80% Xp From Monsters",
+                "misc2": "80% XP From Monsters",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
                 "skillPower": 0
@@ -204655,7 +204655,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "25% Xp From Monsters",
+                "misc1": "25% XP From Monsters",
                 "misc2": "10% Drop Rate",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -205055,7 +205055,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 50,
                 "defence": 0,
-                "misc1": "250% Xp From Monsters",
+                "misc1": "250% XP From Monsters",
                 "misc2": "50% Class Exp Multi",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -205203,7 +205203,7 @@ export const initItemRepo = () => {
                 "wisdom": 8,
                 "luck": 8,
                 "defence": 0,
-                "misc1": "50% Xp From Monsters",
+                "misc1": "50% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -205358,7 +205358,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "200% Fishing Xp Gain",
+                "misc1": "200% Fishing XP Gain",
                 "misc2": "",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -205420,7 +205420,7 @@ export const initItemRepo = () => {
                 "wisdom": 4,
                 "luck": 4,
                 "defence": 0,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "4% All Stats",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -205451,7 +205451,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "25% Mining Xp Gain",
+                "misc1": "25% Mining XP Gain",
                 "misc2": "3% Skill Afk Gain",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -206103,7 +206103,7 @@ export const initItemRepo = () => {
                 "luck": 0,
                 "defence": 0,
                 "misc1": "25% Bonus Class Exp",
-                "misc2": "80% Xp From Monsters",
+                "misc2": "80% XP From Monsters",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
                 "skillPower": 0
@@ -206164,7 +206164,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "25% Xp From Monsters",
+                "misc1": "25% XP From Monsters",
                 "misc2": "10% Drop Rate",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -206443,7 +206443,7 @@ export const initItemRepo = () => {
                 "wisdom": 0,
                 "luck": 50,
                 "defence": 0,
-                "misc1": "250% Xp From Monsters",
+                "misc1": "250% XP From Monsters",
                 "misc2": "50% Class Exp Multi",
                 "upgradeSlotsLeft": 0,
                 "skill": "",
@@ -207677,7 +207677,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "10% Xp From Monsters",
+                "misc1": "10% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -207725,7 +207725,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "11% Xp From Monsters",
+                "misc1": "11% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -207773,7 +207773,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "11% Xp From Monsters",
+                "misc1": "11% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -207821,7 +207821,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 1,
                 "defence": 0,
-                "misc1": "15% Xp From Monsters",
+                "misc1": "15% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -209585,7 +209585,7 @@ export const initItemRepo = () => {
                 "wisdom": 1,
                 "luck": 0,
                 "defence": 0,
-                "misc1": "5% Xp From Monsters",
+                "misc1": "5% XP From Monsters",
                 "misc2": "",
                 "upgradeSlotsLeft": 5,
                 "skill": "",
@@ -211345,6 +211345,22 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.Drop,
+                    "reference": "fm_rat",
+                    "name": "Verminous",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.001,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "Royal Guardian",
+                    "origin": "RoyalParchmentDropsFacts",
+                    "namedBy": SourceNamedByEnum.Monster,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
                     "kind": SourceKindEnum.Code,
                     "reference": "",
                     "name": "Killing a monster",
@@ -211379,6 +211395,22 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.Drop,
+                    "reference": "fm_rat",
+                    "name": "Verminous",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 1,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "Other classes",
+                    "origin": "RoyalParchmentDropsFacts",
+                    "namedBy": SourceNamedByEnum.Monster,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
                 {
                     "kind": SourceKindEnum.Code,
                     "reference": "",
@@ -211709,7 +211741,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 1
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -211779,7 +211813,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 2
                 },
-                "dropChance": 0.1
+                "dropChance": 0.1,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -211849,7 +211885,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 3
                 },
-                "dropChance": 0.007
+                "dropChance": 0.003,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -211891,7 +211929,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.007,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -211935,7 +211973,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 4
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212005,7 +212045,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 5
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212075,7 +212117,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 6
                 },
-                "dropChance": 0.023
+                "dropChance": 0.023,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212145,7 +212189,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 7
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212215,7 +212261,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 8
                 },
-                "dropChance": 0.018
+                "dropChance": 0.018,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212285,7 +212333,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 9
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212355,7 +212405,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 10
                 },
-                "dropChance": 0.01
+                "dropChance": 0.01,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212397,7 +212449,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -212441,7 +212493,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 11
                 },
-                "dropChance": 6e-05
+                "dropChance": 6e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212511,7 +212565,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 12
                 },
-                "dropChance": 5e-05
+                "dropChance": 5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212581,7 +212637,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 13
                 },
-                "dropChance": 6e-05
+                "dropChance": 6e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212651,7 +212709,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 14
                 },
-                "dropChance": 5e-05
+                "dropChance": 5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212721,7 +212781,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 15
                 },
-                "dropChance": 0.01
+                "dropChance": 0.01,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212791,7 +212853,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 4
                 },
-                "dropChance": 0.0015
+                "dropChance": 0.0015,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212909,7 +212973,9 @@ export const initItemRepo = () => {
                     "category": "Blunder Hills",
                     "order": 16
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -212979,7 +213045,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 1
                 },
-                "dropChance": 0.01
+                "dropChance": 0.01,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213065,7 +213133,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 2
                 },
-                "dropChance": 0.009
+                "dropChance": 0.009,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213151,7 +213221,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 3
                 },
-                "dropChance": 0.008
+                "dropChance": 0.008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213237,7 +213309,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 4
                 },
-                "dropChance": 0.007
+                "dropChance": 0.007,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213323,7 +213397,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 5
                 },
-                "dropChance": 0.006
+                "dropChance": 0.006,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213393,7 +213469,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 6
                 },
-                "dropChance": 0.005
+                "dropChance": 0.005,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213463,7 +213541,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 7
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213533,7 +213613,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 8
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213619,7 +213701,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 9
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213689,7 +213773,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 10
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213759,7 +213845,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 11
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213829,7 +213917,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 12
                 },
-                "dropChance": 0.04
+                "dropChance": 0.04,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213899,7 +213989,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 13
                 },
-                "dropChance": 0.008
+                "dropChance": 0.008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -213969,7 +214061,9 @@ export const initItemRepo = () => {
                     "category": "Yum Yum Desert",
                     "order": 14
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214023,7 +214117,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 1
                 },
-                "dropChance": 0.0002
+                "dropChance": 0.0002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214093,7 +214189,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 2
                 },
-                "dropChance": 0.00013
+                "dropChance": 0.00013,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214163,7 +214261,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 3
                 },
-                "dropChance": 0.00011
+                "dropChance": 0.00011,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214233,7 +214333,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 5
                 },
-                "dropChance": 0.0004
+                "dropChance": 0.0004,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214303,7 +214405,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 6
                 },
-                "dropChance": 0.00029
+                "dropChance": 0.00029,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214373,7 +214477,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 7
                 },
-                "dropChance": 0.01
+                "dropChance": 0.00021,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214443,7 +214549,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 8
                 },
-                "dropChance": 0.00017
+                "dropChance": 0.00017,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214513,7 +214621,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 9
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "FishSmall",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -214615,7 +214725,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 10
                 },
-                "dropChance": 0.0018
+                "dropChance": 0.0018,
+                "dropSource": "FishSmall",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -214685,7 +214797,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 11
                 },
-                "dropChance": 0.0016
+                "dropChance": 0.0016,
+                "dropSource": "FishSmall",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -214755,7 +214869,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 12
                 },
-                "dropChance": 0.00042
+                "dropChance": 0.00042,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214857,7 +214973,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 13
                 },
-                "dropChance": 0.0003
+                "dropChance": 0.0003,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -214941,7 +215059,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -214960,7 +215080,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -214979,7 +215101,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -215016,7 +215140,9 @@ export const initItemRepo = () => {
                     "category": "Easy Resources",
                     "order": 4
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215070,7 +215196,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 2
                 },
-                "dropChance": 6e-05
+                "dropChance": 6e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215140,7 +215268,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 1
                 },
-                "dropChance": 8e-05
+                "dropChance": 8e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215210,7 +215340,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 3
                 },
-                "dropChance": 6e-05
+                "dropChance": 6e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215280,7 +215412,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 4
                 },
-                "dropChance": 6e-05
+                "dropChance": 6e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215366,7 +215500,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 7
                 },
-                "dropChance": 0.00012
+                "dropChance": 0.00012,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215436,7 +215572,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 8
                 },
-                "dropChance": 0.00013
+                "dropChance": 0.00013,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215506,7 +215644,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 6
                 },
-                "dropChance": 0.00011
+                "dropChance": 0.00011,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215576,7 +215716,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 9
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215662,7 +215804,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 19
                 },
-                "dropChance": 0.00025
+                "dropChance": 0.00025,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -215908,7 +216052,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 18
                 },
-                "dropChance": 0.00028
+                "dropChance": 0.00028,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216138,7 +216284,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 13
                 },
-                "dropChance": 0.0014
+                "dropChance": 0.0014,
+                "dropSource": "FishSmall",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -216190,7 +216338,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -216209,7 +216359,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -216246,7 +216398,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 5
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216300,7 +216454,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 23
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216354,7 +216510,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 24
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216408,7 +216566,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 27
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216462,7 +216622,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 28
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216516,7 +216678,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 29
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216570,7 +216734,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 1
                 },
-                "dropChance": 0.01
+                "dropChance": 0.01,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216640,7 +216806,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 2
                 },
-                "dropChance": 0.01
+                "dropChance": 0.008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216682,7 +216850,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.01,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -216726,7 +216894,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 3
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216796,7 +216966,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 4
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216866,7 +217038,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 5
                 },
-                "dropChance": 0.01
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216908,7 +217082,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.01,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -216952,7 +217126,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 6
                 },
-                "dropChance": 0.01
+                "dropChance": 0.0005,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -216994,7 +217170,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.01,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -217038,7 +217214,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 7
                 },
-                "dropChance": 0.0003
+                "dropChance": 0.0003,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217108,7 +217286,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 8
                 },
-                "dropChance": 0.01
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217150,7 +217330,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.01,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -217194,7 +217374,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 9
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217264,7 +217446,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 10
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217334,7 +217518,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 11
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217404,7 +217590,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 12
                 },
-                "dropChance": 0.01
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217446,7 +217634,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.01,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -217490,7 +217678,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 14
                 },
-                "dropChance": 0.01
+                "dropChance": 0.01,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217560,7 +217750,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 15
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217630,7 +217822,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 13
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217700,7 +217894,9 @@ export const initItemRepo = () => {
                     "category": "Frostbite Tundra",
                     "order": 16
                 },
-                "dropChance": 0.008
+                "dropChance": 0.008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217752,7 +217948,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -217789,7 +217987,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 10
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217859,7 +218059,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 25
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217913,7 +218115,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 30
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -217967,7 +218171,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 31
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218021,7 +218227,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 20
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218075,7 +218283,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 21
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218129,7 +218339,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 20
                 },
-                "dropChance": 0.00025
+                "dropChance": 0.00025,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218199,7 +218411,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 21
                 },
-                "dropChance": 0.00025
+                "dropChance": 0.00025,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218269,7 +218483,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 26
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218323,7 +218539,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 26
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218377,7 +218595,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 12
                 },
-                "dropChance": 4e-05
+                "dropChance": 4e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218447,7 +218667,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 11
                 },
-                "dropChance": 1e-05
+                "dropChance": 1e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218517,7 +218739,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 22
                 },
-                "dropChance": 5e-05
+                "dropChance": 5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218587,7 +218811,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 14
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218657,7 +218883,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 1
                 },
-                "dropChance": 3e-05
+                "dropChance": 3e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218727,7 +218955,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 22
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218781,7 +219011,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 23
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218835,7 +219067,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 24
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -218889,7 +219123,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 14
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "FishMed",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -218959,7 +219195,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 15
                 },
-                "dropChance": 0.0004
+                "dropChance": 0.0004,
+                "dropSource": "FishMed",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219029,7 +219267,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 16
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "FishMed",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219099,7 +219339,9 @@ export const initItemRepo = () => {
                     "category": "Medium Resources",
                     "order": 17
                 },
-                "dropChance": 2.5e-05
+                "dropChance": 2.5e-05,
+                "dropSource": "FishMed",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219169,7 +219411,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 5
                 },
-                "dropChance": 1e-05
+                "dropChance": 1e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -219239,7 +219483,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 6
                 },
-                "dropChance": 5e-06
+                "dropChance": 5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -219325,7 +219571,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 15
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -219395,7 +219643,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 16
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -219481,7 +219731,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 27
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -219535,7 +219787,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 2
                 },
-                "dropChance": 3e-05
+                "dropChance": 3e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -219621,7 +219875,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 10
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "FishBig",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219707,7 +219963,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 11
                 },
-                "dropChance": 0.0004
+                "dropChance": 0.0004,
+                "dropSource": "FishBig",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219793,7 +220051,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 12
                 },
-                "dropChance": 0.0001
+                "dropChance": 0.0001,
+                "dropSource": "FishBig",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219879,7 +220139,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 13
                 },
-                "dropChance": 2.5e-05
+                "dropChance": 2.5e-05,
+                "dropSource": "FishBig",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -219965,7 +220227,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 7
                 },
-                "dropChance": 4e-08
+                "dropChance": 4e-08,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220035,7 +220299,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 8
                 },
-                "dropChance": 4e-08
+                "dropChance": 4e-08,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220105,7 +220371,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 28
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220159,7 +220427,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 17
                 },
-                "dropChance": 5e-06
+                "dropChance": 5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220229,7 +220499,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 18
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220299,7 +220571,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 3
                 },
-                "dropChance": 2e-06
+                "dropChance": 2e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220433,7 +220707,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 9
                 },
-                "dropChance": 1e-08
+                "dropChance": 1e-08,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220487,7 +220763,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 30
                 },
-                "dropChance": 0.0002
+                "dropChance": 0.0002,
+                "dropSource": "Spelunking0",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220541,7 +220819,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 31
                 },
-                "dropChance": 8e-05
+                "dropChance": 8e-05,
+                "dropSource": "Spelunking1",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220595,7 +220875,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 32
                 },
-                "dropChance": 3e-05
+                "dropChance": 3e-05,
+                "dropSource": "Spelunking2",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220649,7 +220931,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 4
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -220703,7 +220987,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 29
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -220740,7 +221026,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 19
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "Bug15",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220794,7 +221082,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 25
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -220831,7 +221121,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 33
                 },
-                "dropChance": 5e-06
+                "dropChance": 5e-06,
+                "dropSource": "Spelunking3",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220885,7 +221177,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 34
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "Spelunking4",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220939,7 +221233,9 @@ export const initItemRepo = () => {
                     "category": "Hard Resources",
                     "order": 35
                 },
-                "dropChance": 3e-07
+                "dropChance": 3e-07,
+                "dropSource": "Spelunking5",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -220975,7 +221271,9 @@ export const initItemRepo = () => {
                 "kind": "Quest",
                 "craftCategory": undefined,
                 "cardData": undefined,
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [],
@@ -221012,7 +221310,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 1
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221082,7 +221382,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 2
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221152,7 +221454,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 3
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221222,7 +221526,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 4
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221292,7 +221598,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 6
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221362,7 +221670,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 5
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221432,7 +221742,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 7
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221502,7 +221814,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 8
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221572,7 +221886,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 9
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221642,7 +221958,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 10
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221712,7 +222030,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 11
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221782,7 +222102,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 12
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221852,7 +222174,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 13
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221922,7 +222246,9 @@ export const initItemRepo = () => {
                     "category": "Hyperion Nebula",
                     "order": 14
                 },
-                "dropChance": 0.008
+                "dropChance": 0.008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -221992,7 +222318,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 1
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222062,7 +222390,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 2
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222132,7 +222462,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 3
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222202,7 +222534,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 4
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222272,7 +222606,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 5
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222342,7 +222678,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 6
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222412,7 +222750,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 7
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222482,7 +222822,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 8
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222552,7 +222894,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 9
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222622,7 +222966,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 10
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222692,7 +223038,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 11
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222762,7 +223110,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 12
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222832,7 +223182,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 13
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222902,7 +223254,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 17
                 },
-                "dropChance": 0.006
+                "dropChance": 0.006,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -222972,7 +223326,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 14
                 },
-                "dropChance": 5e-05
+                "dropChance": 5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223042,7 +223398,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 15
                 },
-                "dropChance": 5e-05
+                "dropChance": 5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223112,7 +223470,9 @@ export const initItemRepo = () => {
                     "category": "Smolderin' Plateau",
                     "order": 16
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223166,7 +223526,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 1
                 },
-                "dropChance": 2.5e-05
+                "dropChance": 2.5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223252,7 +223614,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 2
                 },
-                "dropChance": 2e-05
+                "dropChance": 2e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223322,7 +223686,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 3
                 },
-                "dropChance": 1.5e-05
+                "dropChance": 1.5e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223392,7 +223758,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 4
                 },
-                "dropChance": 1e-05
+                "dropChance": 1e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223462,7 +223830,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 5
                 },
-                "dropChance": 8e-06
+                "dropChance": 8e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223532,7 +223902,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 6
                 },
-                "dropChance": 6e-06
+                "dropChance": 6e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223602,7 +223974,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 7
                 },
-                "dropChance": 5e-06
+                "dropChance": 5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223672,7 +224046,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 8
                 },
-                "dropChance": 3e-06
+                "dropChance": 3e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223742,7 +224118,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 9
                 },
-                "dropChance": 2e-06
+                "dropChance": 2e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223812,7 +224190,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 10
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223882,7 +224262,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 11
                 },
-                "dropChance": 8e-07
+                "dropChance": 8e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -223952,7 +224334,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 12
                 },
-                "dropChance": 6e-07
+                "dropChance": 6e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224022,7 +224406,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 13
                 },
-                "dropChance": 5e-07
+                "dropChance": 5e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224092,7 +224478,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 14
                 },
-                "dropChance": 4e-07
+                "dropChance": 4e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224162,7 +224550,9 @@ export const initItemRepo = () => {
                     "category": "Spirited Valley",
                     "order": 15
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224232,7 +224622,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 1
                 },
-                "dropChance": 1e-05
+                "dropChance": 1e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224286,7 +224678,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 2
                 },
-                "dropChance": 6e-06
+                "dropChance": 6e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224340,7 +224734,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 3
                 },
-                "dropChance": 2.5e-06
+                "dropChance": 2.5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224394,7 +224790,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 4
                 },
-                "dropChance": 1.5e-06
+                "dropChance": 1.5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224448,7 +224846,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 5
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224502,7 +224902,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 6
                 },
-                "dropChance": 1e-05
+                "dropChance": 1e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224556,7 +224958,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 7
                 },
-                "dropChance": 5e-07
+                "dropChance": 5e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224610,7 +225014,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 8
                 },
-                "dropChance": 4e-07
+                "dropChance": 4e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224664,7 +225070,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 9
                 },
-                "dropChance": 3e-07
+                "dropChance": 3e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224718,7 +225126,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 10
                 },
-                "dropChance": 2e-07
+                "dropChance": 2e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224772,7 +225182,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 11
                 },
-                "dropChance": 1.5e-07
+                "dropChance": 1.5e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224826,7 +225238,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 12
                 },
-                "dropChance": 1e-07
+                "dropChance": 1e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224880,7 +225294,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 13
                 },
-                "dropChance": 1e-05
+                "dropChance": 1e-05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224934,7 +225350,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 14
                 },
-                "dropChance": 7e-06
+                "dropChance": 7e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -224988,7 +225406,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 15
                 },
-                "dropChance": 5e-06
+                "dropChance": 5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225042,7 +225462,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 16
                 },
-                "dropChance": 3e-06
+                "dropChance": 3e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225096,7 +225518,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 17
                 },
-                "dropChance": 1.5e-06
+                "dropChance": 1.5e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225150,7 +225574,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 18
                 },
-                "dropChance": 7e-07
+                "dropChance": 7e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225204,7 +225630,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 19
                 },
-                "dropChance": 5e-07
+                "dropChance": 5e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225258,7 +225686,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 20
                 },
-                "dropChance": 2e-07
+                "dropChance": 2e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225312,7 +225742,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 21
                 },
-                "dropChance": 1.5e-07
+                "dropChance": 1.5e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225366,7 +225798,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 22
                 },
-                "dropChance": 1e-07
+                "dropChance": 1e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225420,7 +225854,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 23
                 },
-                "dropChance": 1e-07
+                "dropChance": 1e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225474,7 +225910,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 24
                 },
-                "dropChance": 3e-08
+                "dropChance": 3e-08,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225528,7 +225966,9 @@ export const initItemRepo = () => {
                     "category": "Shimmerfin Deep",
                     "order": 25
                 },
-                "dropChance": 1e-06
+                "dropChance": 1e-06,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225582,7 +226022,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 1
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "frogP",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -225608,7 +226050,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.004,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -225652,7 +226094,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 2
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "frogD",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -225678,7 +226122,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -225722,7 +226166,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 3
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "frogY",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -225748,7 +226194,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -225792,7 +226238,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 7
                 },
-                "dropChance": 0.04
+                "dropChance": 0.04,
+                "dropSource": "frogGR",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -225818,7 +226266,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.04,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -225862,7 +226310,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 8
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -225932,7 +226382,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 9
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -226002,7 +226454,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 10
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -226072,7 +226526,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 6
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "frogGG",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226098,7 +226554,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.004,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226142,7 +226598,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 11
                 },
-                "dropChance": 0.005
+                "dropChance": 0.005,
+                "dropSource": "target",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226168,7 +226626,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.005,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226212,7 +226670,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 12
                 },
-                "dropChance": 0.008
+                "dropChance": 0.008,
+                "dropSource": "rocky",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226238,7 +226698,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.008,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226282,7 +226742,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 15
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "cactus",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226308,7 +226770,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226352,7 +226814,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 13
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "steakR",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226378,7 +226842,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226422,7 +226886,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 16
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "potatoB",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226448,7 +226914,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226492,7 +226958,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 17
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "snakeZ",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226518,7 +226986,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.02,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226562,7 +227030,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 18
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -226632,7 +227102,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 19
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -226702,7 +227174,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 4
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "frogR",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226728,7 +227202,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226772,7 +227246,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 5
                 },
-                "dropChance": 0.0025
+                "dropChance": 0.0025,
+                "dropSource": "frogW",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226798,7 +227274,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.0025,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226842,7 +227318,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 14
                 },
-                "dropChance": 0.07
+                "dropChance": 0.07,
+                "dropSource": "totem",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226868,7 +227346,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.07,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226912,7 +227390,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 20
                 },
-                "dropChance": 0.017
+                "dropChance": 0.017,
+                "dropSource": "iceknight",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -226938,7 +227418,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.017,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -226982,7 +227462,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 21
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "iceBossZ",
+                "dropSourceKind": "Dungeon"
             },
             "recipe": undefined,
             "sources": [
@@ -227008,7 +227490,7 @@ export const initItemRepo = () => {
                     "name": "",
                     "page": "",
                     "quantity": undefined,
-                    "chance": undefined,
+                    "chance": 0.02,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -227052,7 +227534,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 22
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -227122,7 +227606,9 @@ export const initItemRepo = () => {
                     "category": "Dungeons",
                     "order": 23
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -227192,7 +227678,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 1
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -227419,7 +227907,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 2
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -227582,7 +228072,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 3
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "SummerEvent2",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -227889,7 +228381,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 4
                 },
-                "dropChance": 0.085
+                "dropChance": 0.085,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228062,7 +228556,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 5
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228190,7 +228686,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 6
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228318,7 +228816,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 8
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228479,7 +228979,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 9
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228589,7 +229091,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 10
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228701,7 +229205,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 11
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228813,7 +229319,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 13
                 },
-                "dropChance": 0.03
+                "dropChance": 0.03,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228886,7 +229394,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 14
                 },
-                "dropChance": 0.05
+                "dropChance": 0.05,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -228980,7 +229490,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 15
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229058,7 +229570,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 12
                 },
-                "dropChance": 0.03
+                "dropChance": 0.03,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229131,7 +229645,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 16
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229205,7 +229721,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 7
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229262,7 +229780,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 17
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229334,7 +229854,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 18
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229406,7 +229928,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 19
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229481,7 +230005,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 20
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229538,7 +230064,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 21
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229595,7 +230123,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 22
                 },
-                "dropChance": 0
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229667,7 +230197,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 23
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229723,7 +230255,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 24
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229779,7 +230313,9 @@ export const initItemRepo = () => {
                     "category": "Event",
                     "order": 25
                 },
-                "dropChance": undefined
+                "dropChance": undefined,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229835,7 +230371,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 2
                 },
-                "dropChance": 0.03
+                "dropChance": 0.03,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -229937,7 +230475,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 3
                 },
-                "dropChance": 0.03
+                "dropChance": 0.03,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230039,7 +230579,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 5
                 },
-                "dropChance": 0.045
+                "dropChance": 0.04,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230157,7 +230699,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 10
                 },
-                "dropChance": 0.025
+                "dropChance": 0.025,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230259,7 +230803,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 6
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230345,7 +230891,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 8
                 },
-                "dropChance": 0.024
+                "dropChance": 0.024,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230447,7 +230995,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 9
                 },
-                "dropChance": 0.04
+                "dropChance": 0.04,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230565,7 +231115,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 11
                 },
-                "dropChance": 0.016
+                "dropChance": 0.016,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230667,7 +231219,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 14
                 },
-                "dropChance": 0.007
+                "dropChance": 0.007,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230753,7 +231307,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 15
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230855,7 +231411,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 18
                 },
-                "dropChance": 0.004
+                "dropChance": 0.004,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -230941,7 +231499,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 19
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231027,7 +231587,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 13
                 },
-                "dropChance": 0.2
+                "dropChance": 0.2,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231129,7 +231691,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 17
                 },
-                "dropChance": 0.2
+                "dropChance": 0.2,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231231,7 +231795,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 7
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231301,7 +231867,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 12
                 },
-                "dropChance": 0.02
+                "dropChance": 0.02,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231387,7 +231955,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 16
                 },
-                "dropChance": 0.002
+                "dropChance": 0.002,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231489,7 +232059,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 20
                 },
-                "dropChance": 0.003
+                "dropChance": 0.003,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231591,7 +232163,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 22
                 },
-                "dropChance": 0.0008
+                "dropChance": 0.0008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231677,7 +232251,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 23
                 },
-                "dropChance": 0.0008
+                "dropChance": 0.0008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231763,7 +232339,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 24
                 },
-                "dropChance": 0.0008
+                "dropChance": 0.0008,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231833,7 +232411,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 26
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -231903,7 +232483,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 27
                 },
-                "dropChance": 0.001
+                "dropChance": 0.0005,
+                "dropSource": "Boss6A",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -231973,7 +232555,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 28
                 },
-                "dropChance": 0.001
+                "dropChance": 0.0001,
+                "dropSource": "Boss6A",
+                "dropSourceKind": "Drop"
             },
             "recipe": undefined,
             "sources": [
@@ -232043,7 +232627,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 21
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -232097,7 +232683,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 25
                 },
-                "dropChance": 0.001
+                "dropChance": 0.001,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -232151,7 +232739,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 1
                 },
-                "dropChance": 0.99
+                "dropChance": 0.99,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [
@@ -232205,7 +232795,9 @@ export const initItemRepo = () => {
                     "category": "Bosses",
                     "order": 29
                 },
-                "dropChance": 1e-07
+                "dropChance": 1e-07,
+                "dropSource": "",
+                "dropSourceKind": ""
             },
             "recipe": undefined,
             "sources": [

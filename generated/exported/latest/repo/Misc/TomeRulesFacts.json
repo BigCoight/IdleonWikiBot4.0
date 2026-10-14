@@ -90,6 +90,7 @@
         "beside": 2
       }
     ],
-    "epilogue": {"step": 100, "power": 0.7, "half": 25}
+    "epilogue": {"step": 100, "power": 0.7, "half": 25},
+    "nametagResetSeconds": 2628000
   }
 }

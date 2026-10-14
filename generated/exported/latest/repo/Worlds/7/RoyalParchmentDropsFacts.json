@@ -1,0 +1,11 @@
+{
+  "parchments": {
+    "monster": "fm_rat",
+    "royalClass": 16,
+    "item": "RGenh",
+    "chance": 0.001,
+    "doubleRow": 39,
+    "otherItem": "RGenhB",
+    "otherQuantity": 1
+  }
+}

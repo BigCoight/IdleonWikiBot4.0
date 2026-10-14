@@ -103,7 +103,8 @@ export const initTomeRulesFacts = () => {
                 "step": 100,
                 "power": 0.7,
                 "half": 25
-            }
+            },
+            "nametagResetSeconds": 2628000
         })    
 ]
 }
