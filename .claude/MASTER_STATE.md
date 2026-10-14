@@ -93,7 +93,7 @@ open questions before writing code.
 
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W55 | [Skilling Bonus hand rows read from the game](tasks/W55-skilling-bonus-hand-rows-read-from-the-game.md) | [dispatch](prompts/W55-skilling-bonus-hand-rows-read-from-the-game.md) | **Opus** | **high** | L | ✅ **Ready.** From W54: `Data:Skilling Bonus Notes` holds 151 hand rows for bonus sources no list reads; each traced into `StatBonusRepo` and drawn, the hand row deleted | `StatBonusRepo`, facts, `Module:Bonuses/data.json`, Skilling Bonus notes |
+| W55 | [Skilling Bonus hand rows read from the game](tasks/W55-skilling-bonus-hand-rows-read-from-the-game.md) | [dispatch](prompts/W55-skilling-bonus-hand-rows-read-from-the-game.md) | **Opus** | **high** | L | ✅ **Ready.** From W54: `Data:Skilling Bonus Notes` holds 151 hand rows for bonus sources no list reads; each traced into `StatBonusRepo` and drawn, the hand row deleted; also 3D Printer, Coins and Crystal Monster's 4 hand rows and the 584 `?` stacking tags | `StatBonusRepo`, facts, `Module:Bonuses/data.json`, Skilling Bonus notes |
 
 
 Effort: S under an hour, M a session, L more than one session.
