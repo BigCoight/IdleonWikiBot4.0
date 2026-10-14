@@ -1056,7 +1056,9 @@
   table.fixed tbody tr:last-child td { border-bottom: none; }
   /* Any other table cell wraps a long unbroken value rather than widening
      the page. */
-  td { overflow-wrap: anywhere; }
+  td { overflow-wrap: break-word; }
+  /* Code in a cell is one long word as often as not; it breaks anywhere. */
+  td .mono, td.mono, td code { overflow-wrap: anywhere; }
 
   /* --- Callouts by tone -------------------------------------------------- */
   .note.warn-note { border-left-color: var(--warn); }
@@ -1143,6 +1145,23 @@
   .sticky-actions { padding: var(--s-2) 0; }
   section.result { margin-top: var(--s-5); }
   .inline-bar { display: inline-block; width: 6rem; height: 6px; vertical-align: middle; }
+  /* A placeholder while a page script reads: a bar sweeping under its words. */
+  .loading::after {
+    content: "";
+    display: block;
+    width: 12rem;
+    max-width: 100%;
+    height: 6px;
+    margin: var(--s-3) auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent) var(--panel);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: sweep 1.4s ease-in-out infinite;
+  }
+  #state .loading::after { margin-left: 0; }
+  @keyframes sweep { 0% { background-position: -40% 0; } 100% { background-position: 140% 0; } }
+  @media (prefers-reduced-motion: reduce) { .loading::after { animation: none; } }
   /* A value being prepared that a page script waits on: a bar under the header. */
   #waiting {
     position: fixed;

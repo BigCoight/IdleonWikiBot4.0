@@ -250,8 +250,12 @@ function renderColumns() {
 }
 
 // --- The rows -----------------------------------------------------------
+// A column whose values are all short (a key, a level, a count) is drawn
+// narrow, so the width goes to the text.
 function tableHtml(head, body) {
-  return `<div class="table-box"><table class="fixed">
+  const short = head.map((_, i) => body.every(cells => String(cells[i] ?? "").length <= 8));
+  const cols = short.map(narrow => `<col${narrow ? ' style="width:6.5rem"' : ""}>`).join("");
+  return `<div class="table-box"><table class="fixed"><colgroup>${cols}</colgroup>
     <thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead>
     <tbody>${body.map(cells => `<tr>${cells.map(v => `<td title="${esc(v)}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
   </table></div>`;

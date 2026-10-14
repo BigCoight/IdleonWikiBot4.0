@@ -217,19 +217,24 @@ rows of three numbers each.
 ### Open it
 
 Open `/label?version=1.22&section=BugNestInfo`. You can also go to `/label` and
-pick the section from the list there, where unread sections come first.
+pick the section from the list there. The list shows each section's levels
+(`15 x 3`) and the shape it most likely is.
 
-Under each column the screen shows:
+On the left, **Detected shape** lists the section's levels, from the top: here
+a list of 15 entries, each a list of 3 values. Under it are the presets the
+section fits, and how rows are keyed. `BugNestInfo` is **Flat rows**.
 
-- its values and how often each occurs;
-- **a suggested type, with its evidence** ("all 15 values are whole numbers, 0
-  to 15"). A suggestion is only applied when you press its **use** button;
-- **Refers to**: repositories whose keys the column's values are. Links are
-  only suggested from repositories keyed by names. Every repository keyed by
-  position has the keys 0, 1, 2…, so a column of small numbers always matches
-  them all; they are shown with their share and are not suggested;
-- **Read by**: the game's code that reads this column. **This is the evidence
-  for naming it.**
+Each column is a card:
+
+- its name and type, and a **suggested type** as a badge (`Count?`). Hover the
+  badge for why ("all 15 values are whole numbers, 0 to 15"); click it to use
+  the type;
+- its commonest values, wrapped, with **more** for the rest;
+- under **more**: **asked**, **Refers to** (repositories whose keys the
+  column's values are; only name-keyed ones are suggested, since every
+  position-keyed repository has the keys 0, 1, 2…), an optional **note**, the
+  bonus field for a text column, and **Read by**: the game's code that reads
+  this column. **Read by is what you name a column from.**
 
 ### Name and type the columns from the evidence
 
@@ -247,11 +252,11 @@ save.MonsterHP[floor(CustomLists.BugNestInfo[r][2])] = 0
 
 The handler alone settles columns 1 and 2. Column 0 needs the helper's own
 code: `CreateMonster(type, node, x)` reads the spawn height from `NodeY[node]`.
-That helper is neither a rule nor a handler. `/capture?find=` can reach it,
-but its list of matching functions has no names, so finding the right one
-means opening them in turn. So:
+That helper is neither a rule nor a handler. `/capture?find=` reaches it; the
+functions it lists are named by their class and member
+(`scripts.ItemDefinitions3.make`). So:
 
-| Column | Name | Type | Evidence (written into the model) |
+| Column | Name | Type | Why (an optional note, written beside the field) |
 | --- | --- | --- | --- |
 | 0 | `spawn_node` | Count | `CreateMonster(type, node, x)` spawns the swarm at this node; its height is `NodeY[node]` |
 | 1 | `spawn_x` | Count | `CreateMonster`'s third argument: the swarm's x |
@@ -262,11 +267,28 @@ settles what a column is, tick **asked**. The column then goes on the list of
 questions for the game's developer, and you do not guess.
 
 Fill in the model's name (`BugNest`), one line saying what a row is ("One bug
-nest: where its swarm spawns."), its area and category. **Key** is the row's
-index unless a column is a name. **Rows the game never shows** leaves out rows
-whose field holds a given value, and records the reason with them.
+nest: where its swarm spawns."), its area and category. **Key rows by** is the
+row's place unless a column is a name. **Rows the game never shows** leaves out
+rows whose field holds a given value, and records the reason with them.
 
-![Labelling BugNestInfo](images/label-columns.png)
+### Nested tables
+
+`Hints` is four worlds, each a list of `[title, text]` hints: its levels read
+`list of 4 entries`, `4 lists of 10-26 entries`, `62 lists of 2 entries`. The
+screen offers **Nested levels, 2 deep** first. Name what each level means --
+`world`, `position` -- and each becomes an `int` field of the model, filled by
+the generated `build()`; rows are keyed `world:position` (`"0:1"`) unless a
+column is chosen as the key. **+ level** and **- level** set the depth; any
+depth works.
+
+The other presets are the shapes the existing repositories read
+(`.claude/context/state/table_shapes.md`): **a dict keyed by id**, **one element**
+of a ragged section (with **split on** for packed strings like `"a|b|c"`),
+**a flat list cut into groups** of N values, and **parallel lists** -- several
+entries of one section read side by side as columns. Changing the shape reads
+the section again, and the cards and rows follow.
+
+![Labelling Hints](images/label-columns.png)
 
 ### Preview, then save
 
@@ -277,8 +299,9 @@ whose field holds a given value, and records the reason with them.
 - a test, `tests/test_bug_nest.py`, made from row 0;
 - a change note.
 
-It also shows the 15 rows it would export (`"0": {"spawnNode": 1, "spawnX":
-905, "monsterSlot": 17}`) and the TypeScript interface.
+It also shows the rows it would export as a table, key first (`0:1`, world
+`0`, position `1`, title, text), cells cut to one line and opened by a click,
+and the TypeScript interface.
 
 **Save** asks you to confirm, writes those files into the checkout, and then
 checks them. Each check runs in its own process: ruff, mypy, the new test, an
@@ -287,14 +310,16 @@ reads the repository. All five passed on 1.22.
 
 ### Reopen an existing repository
 
-Open `/label?version=1.22&repo=BugNestRepo`, or any repository by its class
-name. The screen opens already labelled. A save then rewrites only the field
-lines you changed, and keeps a hand-written `build()` as it is. A renamed field
+Open `/label?version=1.22&repo=GemShopEvolvingBundleRepo`, or any repository
+by its class name. The screen opens already labelled, with its shape. A save
+then rewrites only the field lines you changed, and keeps a hand-written
+`build()` as it is. A `build()` the screen wrote has its key changed here; its
+shape is changed by hand, with the model's level fields. A renamed field
 is recorded in `overrides/names/renamed.toml`. Code elsewhere that reads the
 old name is listed, not rewritten.
 
-A save makes the app read the list of repositories again, so
-`?repo=BugNestRepo` opens the repository just saved without a restart.
+A save makes the app read the list of repositories again, so `?repo=` opens
+the repository just saved without a restart.
 
 ![The repository reopened](images/label-reopened.png)
 
@@ -326,10 +351,12 @@ You can reach the code three ways:
   function's body, and a fact captured from it is declared on that function.
 - **By a string the code holds**: `/capture?version=1.22&find=<the string>`
   lists the functions holding it, each with its name (a handler's name, the
-  `_customBlock_` or event it is assigned to, or the variable holding it) and
-  its size. It lists the first 200 and says how many there are in all;
-  `?find=_NumberOfEnemiesTEMP` reaches 319 functions, `CreateMonster` the
-  second. Choose a string few functions hold.
+  `_customBlock_` or event it is assigned to, named by its class where the
+  bundle names one -- `scripts.DialogueDefinitions.make` -- or the variable
+  holding it) and its size. It lists the first 200 and says how many there are
+  in all; `?find=_NumberOfEnemiesTEMP` reaches 319 functions, `CreateMonster`
+  the second. Choose a string few functions hold. The string is highlighted
+  wherever it is drawn, and the code opens scrolled to it.
 - **From a "Not yet read: code" entry**, which names its rule or handler.
 
 Here: `/capture?version=1.22&rule=Tower2Stats.BaseTowerCost`.
@@ -338,10 +365,20 @@ Here: `/capture?version=1.22&rule=Tower2Stats.BaseTowerCost`.
 
 ### Click, choose a shape, name the holes
 
-Click a piece of the code: the innermost expression under the pointer is
-selected. Here that is the outer `?` of the chain, which selects the whole
-chain. The view offers each shape that could read the selection, already read
-on the build:
+Click a piece of the code. The view looks outward from the click and offers
+the largest structure around it first -- a threshold chain, an equality chain,
+a screen's fills -- with one line saying what it reads ("Threshold chain: 26
+steps, AnvilPAstats[2] to text"), then the clicked pieces themselves. A click
+inside a dispatch branch is declared on that branch (`Branch(block, key)`), so
+it needs no anchor: one click on any string of the Anvil's
+`Costs2TypeAnvilPA` chain, opened by `?find=Grasslands2`, offers the whole
+chain on `RunCodeOfType.Costs2TypeAnvilPA`.
+
+Code a fact already reads is tinted. A click there says which fact captures it
+("Already captured by `anvil_point_costs`"), linked to the fact drawn on its
+code. Untinted literals are what is left to capture.
+
+Each shape is already read on the build:
 
 - **equality chain, read by key** reads a chain of `S == n ? value` tests as
   the game's own list. On this chain it reads on 1.22 as
@@ -351,7 +388,9 @@ on the build:
   chain**; save it;
 - **pieces** turns the code into a pattern whose numbers are holes. On this
   chain it makes 16 holes: `0` and `1` stay written by default, because they
-  are usually arguments, not values. Use it for code that is not a chain;
+  are usually arguments, not values. A selection with no number holes its
+  strings instead, except a string that is the whole piece. Use it for code no
+  structure fits;
 - **threshold chain** runs a chain of `number > input` tests. It refuses this
   one because the tests are `==`: "compares nothing against a number";
 - **screen fills** is offered where the selection tests a term and fills `$`
