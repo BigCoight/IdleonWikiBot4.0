@@ -2,7 +2,7 @@
 | label = BOT
 | class = warn
 | title = Generated. Do not edit.
-| content = Stores one '''Talents''' row per talent from [[Module:Talent/data.json]]. Tab membership is [[Data:Talent tabs]]; notes are [[Data:Talent notes]]. Blanking this page empties the table.
+| content = Stores one '''Talents''' row per talent from [[Module:Talent/data.json]]. Tab membership is [[Data:Talent tabs]]; notes are [[Data:Talent Notes]]. Blanking this page empties the table.
 }}
 
 {{#invoke:Talent|store}}

@@ -7,7 +7,7 @@
 }}
 
 Declares and fills the '''CompanionNotes''' Cargo table, and renders one row of
-the table shown on [[Data:Companion notes]]. Entries belong on that page.
+the table shown on [[Data:Companion Notes]]. Entries belong on that page.
 
 === Usage ===
 <pre>{{CompanionNote|Whallamus|image=World 7 Embargo.gif}}
@@ -41,7 +41,7 @@ A companion needing none of these has no entry.
 
 === It emits table syntax ===
 Each call renders a row, so it '''must sit inside a wikitable''' —
-[[Data:Companion notes]] opens one.
+[[Data:Companion Notes]] opens one.
 
 === Why image and colour live here ===
 Both were decisions the wiki made rather than facts the game states. The

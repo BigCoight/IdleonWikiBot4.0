@@ -5,7 +5,7 @@ Presentation only; safe to edit.
 Tournament power comes from the game: <code>PetTournyPOW</code> reads one
 column for a companion and another for its upgraded copy.
 
-The Pet Mart column is kept by hand on [[Data:Companion notes]]: the game's
+The Pet Mart column is kept by hand on [[Data:Companion Notes]]: the game's
 files hold no Pet Mart stock or price, which come from the game's server. A
 companion shows its price where its note sets <code>inPetMart</code> and a
 <code>petMartPrice</code>, and a dash otherwise. The price is drawn by

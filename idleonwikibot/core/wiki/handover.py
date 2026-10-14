@@ -15,7 +15,7 @@ holds characters Windows refuses, so ``:`` and ``/`` become ``_`` -- and a space
 is already ``_`` in a wiki title. Three different characters arrive as the same
 one: ``Template_TomeStore.wiki`` is ``Template:TomeStore``,
 ``Template_TomeTable_row.wiki`` is ``Template:TomeTable/row``, and
-``Data_Talent_notes.wiki`` is ``Data:Talent notes``. No rule recovers that, so
+``Data_Talent_Notes.wiki`` is ``Data:Talent Notes``. No rule recovers that, so
 the titles are declared in :data:`MANIFEST` and a test holds the two in step.
 
 **Nothing here may name an article.** Every page in the folder is a template, a

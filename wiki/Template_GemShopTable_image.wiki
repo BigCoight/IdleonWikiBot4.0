@@ -8,7 +8,7 @@ be compared with <code>{{#ifeq:}}</code>, cannot be switched on, and a file
 link built around one renders as the marker. <code>format=template</code>
 delivers the value as an ordinary template parameter, which can.
 
-Called only where [[Data:Gem shop notes]] names an <code>image</code> for the
+Called only where [[Data:Gem Shop Notes]] names an <code>image</code> for the
 purchase. Everything else draws its file directly in the row.
 
 Give <code>Image</code> the full filename, extension included.

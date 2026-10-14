@@ -62,7 +62,7 @@ function p.store(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
--- A talent's note, level cap or source from Data:Talent notes (the TalentNotes
+-- A talent's note, level cap or source from Data:Talent Notes (the TalentNotes
 -- table): the row naming this page first, then the `*` row. Returned through
 -- frame:preprocess, so tags in the text (<math>, <ref>) render in this page's
 -- own parse; a #cargo_query renders them apart, and they reach the page as
@@ -201,7 +201,7 @@ local function held(class, talents)
     return false
 end
 
--- Every note, cap and source of the tab's talents from Data:Talent notes (the
+-- Every note, cap and source of the tab's talents from Data:Talent Notes (the
 -- TalentNotes table), by NameKey and field: a row naming this page over the
 -- `*` row, field by field, as p.note reads them. One query for the tab.
 local function notesFor(talents)

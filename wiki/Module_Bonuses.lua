@@ -42,6 +42,11 @@ local p = {}
 
 local DATA = 'Module:Bonuses/data.json'
 local SHARED = 'Data:Bonus Notes'
+-- A notes page may have a second one for the rows that are no bonus to the stat
+-- (a slot, an automation, an active skill, an unlock), keyed like the first:
+-- the rows are drawn after the list, in a section of their own.
+local MECHANICS = 'Mechanics, not bonuses to this stat'
+local MECHANICS_PAGE = { ['Data:Skilling Bonus Notes'] = 'Data:Skilling Mechanics Notes' }
 
 local function split(list)
     local out = {}
@@ -223,6 +228,18 @@ local function added(page, title, seen)
                 ('[[File:' .. picture .. '|32px|link=]] ' .. key) or key, system = '', text = '' } }
         end
     end
+    -- The second page's rows say all they say themselves: name, category and text.
+    local second = MECHANICS_PAGE[page]
+    if second then
+        for _, one in ipairs(readNotes(second, 'TableNote').notes) do
+            local key = mw.text.trim(one.args[2] or '')
+            if mw.text.trim(one.args[1] or '') == title and key ~= '' and not seen[key] then
+                seen[key] = true
+                out[#out + 1] = { key = key, family = MECHANICS, cells = { name = one.args.name or key,
+                    system = one.args.system or '', text = one.args.text or '' } }
+            end
+        end
+    end
     return out
 end
 
@@ -238,7 +255,7 @@ local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World
     'World 6', 'World 7', 'Account' }
 local NOTED = 'Not yet read from the game'
 local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
-    Account = 'Account Wide icon', [NOTED] = 'WikiIcon' }
+    Account = 'Account Wide icon', [NOTED] = 'WikiIcon', [MECHANICS] = 'WikiIcon' }
 for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end
 
 --- The columns with fixed widths: a family opening or closing leaves the table
@@ -256,10 +273,10 @@ end
 
 --- A bonus's row, saying which monsters it counts against where the formula
 --- reads it for some only.
-local function aimedRow(name, data, aimed)
+local function aimedRow(name, data, aimed, aim)
     local one = row(name, data)
     if aimed and aimed[name] then
-        one.cells.text = (one.cells.text or '') .. " ''(only against " .. aimed[name] .. ")''"
+        one.cells.text = (one.cells.text or '') .. " ''(" .. (aim or 'only against') .. ' ' .. aimed[name] .. ")''"
     end
     return one
 end
@@ -292,19 +309,20 @@ end
 
 --- The rows in families, in the families' order; rows the notes add come last,
 --- as their own family.
-local function familyRows(names, data, extra, title, width, aimed)
+local function familyRows(names, data, extra, title, width, aimed, aim)
     local rank = {}
     for i, one in ipairs(FAMILIES) do rank[one] = i end
     local order, byFamily = {}, {}
     for _, name in ipairs(names) do
         local family = (data.bonuses[name] or {}).family or 'Other'
         if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
-        table.insert(byFamily[family], aimedRow(name, data, aimed))
+        table.insert(byFamily[family], aimedRow(name, data, aimed, aim))
     end
     table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
-    if #extra > 0 then
-        order[#order + 1] = NOTED
-        byFamily[NOTED] = extra
+    for _, one in ipairs(extra) do
+        local family = one.family or NOTED
+        if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
+        table.insert(byFamily[family], one)
     end
     local sections = {}
     for _, family in ipairs(order) do
@@ -404,10 +422,11 @@ function p.list(frame)
     -- Notes column only where a note on that list says something there.
     -- The bonuses some of these stats read for a hit on some monsters only, and
     -- the monsters a whole list (a view) counts against.
-    local aimed, only = {}, nil
+    local aimed, only, aim = {}, nil, nil
     for _, stat in ipairs(split(args.stat)) do
         for name, words in pairs((data.stats[stat] or {}).targets or {}) do aimed[name] = words end
         only = only or (data.stats[stat] or {}).only
+        aim = aim or (data.stats[stat] or {}).aim
     end
     local function draw(name, listed, shown, sections)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
@@ -421,7 +440,7 @@ function p.list(frame)
         end
         if args.style == 'cards' then
             local rows = {}
-            for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed, aim) end
             for _, one in ipairs(added(page, name, shown)) do rows[#rows + 1] = one end
             return T.draw(frame, { name = name, caption = name, form = 'upgrade', notes = reader,
                 class = 'wikitable mw-collapsible', columns = columns, rows = rows })
@@ -430,7 +449,7 @@ function p.list(frame)
         if sections then
             rows = sectionRows(sections, name, #columns)
         else
-            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed)
+            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed, aim)
         end
         return T.draw(frame, { name = name, caption = name, form = 'table', class = 'wikitable mw-collapsible',
             style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns), notes = reader,
@@ -558,7 +577,7 @@ function p.list(frame)
         local sections, lines = {}, {}
         for _, place in ipairs(adding) do
             local rows = {}
-            for _, one in ipairs(place.names) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            for _, one in ipairs(place.names) do rows[#rows + 1] = aimedRow(one, data, aimed, aim) end
             sections[#sections + 1] = { label = place.label, icon = place.icon, rows = rows }
             if #place.includes > 0 then
                 lines[#lines + 1] = 'In ' .. place.label .. ', also raised by everything that raises: ' ..

@@ -7,7 +7,7 @@
 }}
 
 Declares and fills the '''TalentNotes''' Cargo table, and renders one row of the
-table shown on [[Data:Talent notes]]. Entries belong on that page.
+table shown on [[Data:Talent Notes]]. Entries belong on that page.
 
 === Usage ===
 <pre>{{TalentNote|Monster Decimator|note=Decimator kills give no extra exp or drops.}}
@@ -33,7 +33,7 @@ A talent needing none of these has no entry.
 
 === It emits table syntax ===
 Each call renders a row, so it '''must sit inside a wikitable''' —
-[[Data:Talent notes]] opens one. Called anywhere else it produces stray pipes.
+[[Data:Talent Notes]] opens one. Called anywhere else it produces stray pipes.
 
 === NameKey ===
 The name with apostrophes removed, which is what queries join on: an apostrophe

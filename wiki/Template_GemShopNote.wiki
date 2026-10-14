@@ -7,7 +7,7 @@
 }}
 
 Declares and fills the '''GemShopNotes''' Cargo table, and renders one row of
-the table shown on [[Data:Gem shop notes]]. Entries belong on that page.
+the table shown on [[Data:Gem Shop Notes]]. Entries belong on that page.
 
 === Usage ===
 <pre>{{GemShopNote|Cosmic Candy|image=Cosmic Time Candy.png}}
@@ -35,7 +35,7 @@ A purchase needing none of these has no entry.
 
 === It emits table syntax ===
 Each call renders a row, so it '''must sit inside a wikitable''' —
-[[Data:Gem shop notes]] opens one.
+[[Data:Gem Shop Notes]] opens one.
 
 === Why image lives here ===
 The table draws the item's own picture where the game names an item, and the
