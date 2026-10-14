@@ -32,11 +32,16 @@ wiki = Wiki(DEFAULT_API)
 report = {}
 import os
 for module, name in [(m, n) for m, n in SUBJECTS.items() if not os.environ.get("ONLY") or n in os.environ["ONLY"].split(",")]:
-    mod = importlib.import_module(f"idleonwikibot.subjects.{module}")
-    cls = next(v for v in vars(mod).values() if isinstance(v, type) and v.__module__ == mod.__name__
-               and hasattr(v, "wiki_name") and v.wiki_name() == name)
-    page = cls.title()
-    new = cls(source, "1.22").payload()
+    if module == "npc":
+        from idleonwikibot.subjects.npc import npc_data
+        built = npc_data(source, "1.22")
+        page, new = built.title, json.loads(built.text)
+    else:
+        mod = importlib.import_module(f"idleonwikibot.subjects.{module}")
+        cls = next(v for v in vars(mod).values() if isinstance(v, type) and v.__module__ == mod.__name__
+                   and hasattr(v, "wiki_name") and v.wiki_name() == name)
+        page = cls.title()
+        new = cls(source, "1.22").payload()
     live = json.loads(wiki.read(page) or "{}")
     out = []
     walk({k: v for k, v in live.items() if k != "_generated"}, {k: v for k, v in new.items() if k != "_generated"}, "", out)
