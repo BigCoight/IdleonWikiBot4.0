@@ -115,7 +115,8 @@ class Source:
     normalise: str = "same"
     #: Only the rows whose field equals a value (``cauldron=Vials``), or with
     #: ``!=`` every row but those: one repository may hold two of the game's
-    #: tables, and a key is only ever read in its own.
+    #: tables, and a key is only ever read in its own. Values joined with ``|``
+    #: are each compared (``skill!=0|2|18``).
     where: str = ""
     #: The field holding the game's words for this effect, as the export
     #: writes it. ``a,b`` picks by the slot (a prayer's ``bonus,curse``); a
@@ -131,7 +132,7 @@ class Source:
         negate = "!=" in self.where
         path, _, value = self.where.partition("!=" if negate else "=")
         held = {_same(one) for one, _ in _values(row, path.strip())}
-        return (value.strip() in held) != negate
+        return any(one.strip() in held for one in value.split("|")) != negate
 
     def reads(self, term: Term) -> bool:
         """Whether this source describes ``term``."""

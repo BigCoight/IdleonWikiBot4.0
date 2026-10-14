@@ -3,20 +3,30 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world3.salt_lick import SaltLick
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 
 
 class SaltLickRepo(Repository[SaltLick]):
+    """`SaltLicks`, one row per upgrade, keyed by its place in the table.
+
+    The game reads an upgrade by that place (`SaltLick(3)` is row 3), and two
+    upgrades are fed the same salt (rows 2 and 3 both take `Refinery2`), so the
+    salt is not a key: keyed by it, every second upgrade was lost. Each row's
+    name is its salt's.
+    """
+
     sections = ("SaltLicks",)
     category = "Worlds/3"
-    names_from = NameSource.ITEM
 
     def build(self) -> None:
+        names = Loader.for_version(self.version).get(DisplayNameRepo)
         for index, raw in enumerate(self.section()):
             try:
                 row = SaltLick.from_row(raw)
             except ValueError as error:
                 self.version.problem(f"SaltLicks row {index}: {error}")
                 continue
-            self.add(str(row.item), row)
+            row.display_name = names.resolved(NameSource.ITEM, str(row.item))
+            self.add(str(index), row)

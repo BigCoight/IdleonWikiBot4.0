@@ -127,18 +127,19 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
 
 
 def _field(row: Any, path: str, slot: int | None) -> Any:
-    """The value at ``path`` in an exported row; ``[]`` takes the slot's entry."""
+    """The value at ``path`` in an exported row; ``[]`` takes the slot's entry,
+    ``[n]`` entry ``n`` (a building's ``bonusIncrement[0]``)."""
     value = row
     for part in path.split("."):
-        listed = part.endswith("[]")
-        name = part[:-2] if listed else part
+        name, _, index = part.partition("[")
         if not isinstance(value, dict) or name not in value:
             return None
         value = value[name]
-        if listed:
-            if not isinstance(value, list) or slot is None or slot >= len(value):
+        if index:
+            at = slot if index == "]" else int(index.rstrip("]"))
+            if not isinstance(value, list) or at is None or at >= len(value):
                 return None
-            value = value[slot]
+            value = value[at]
     return value
 
 

@@ -1,0 +1,372 @@
+
+### % All Stats
+  [Percentage All Stats] ArbitraryCode.AllStatPCT heads: AchieveStatus×2, CardBonusREAL×4, Companions×1, DNSM.AlchVials['AllStatPCT']×1, DNSM.FamBonusQTYs[72]×1, FarmingStuffs×1, GetSetBonus×1, GetTalentNumber×1, GoldFoodBonuses×1, Holes×1, MainframeBonus×1, Sailing×1, StampBonusOfTypeX×1, Summoning×2
+  - BobGoldPickle Chain
+  - Keychains
+  - Strung Tooth of the Divine
+  - Slush Skull
+  - Dreadnaught Skull
+  - Hyper Pyre Obol
+  - Magma Core Wavemaille
+  - Magma Core Lavarunners
+
+### Alchemy EXP Gain
+  - Sharing Some Smarts
+
+### Anvil Production
+  [Anvil Production Speed] AnvilProduceStats.ProdSpdBonus heads: ArbitraryCode×1, DNSM.AlchBubbles['AnvilACTIVE']×1, DNSM.BoxRewards['ProdSpd']×1, StampBonusOfTypeX×1, Summoning×1
+  - Infinity Hammer
+  - Anvil Production Pipeline  TWIN? ['Anvil']
+  - Acme Anvil  TWIN? ['Anvil']
+
+### Artifact Chance
+  [Artifact Chance] Sailing.BoatArtiMulti heads: ArcadeBonus×2, Breeding×3, CompLV2×1, Companions×3, DNSM.AlchVials['6turtle']×1, DNSM.StarSigns[61]×1, FarmingStuffs×2, GamingStatType×2, GetBribeBonus×1, GetSetBonus×1, Holes×2, JellyOperation×1, MainframeBonus×1, Ninja×1, RandomEvent×1, ResearchStuff×4, Sailing×1, Summoning×4, SushiStuff×1, Thingies×1
+  - Ender Captain
+  - Skull Shop
+
+### Bonuses Multipliers
+  - W6 Merit
+  - Emperor Bonuses
+
+### Breedability & Fenceyard Slots
+  [Breedability Speed] Breeding.BreedabilitySpdMulti heads: AchieveStatus×1, ArcadeBonus×1, Breeding×1, FarmingStuffs×1, Holes×1, MealBonus×1
+  - Breedability Pulse
+  - Breedabilli
+  - Fenceyard Extension
+  - Fenceyard Space
+
+### Breeding XP
+  [Breeding EXP] skillstats2.BreedingEXPmulti heads: ArbitraryCode×1, DNSM.AlchVials['BreedXP']×1, MainframeBonus×1, MealBonus×1, RiftStuff×1, RunCodeOfTypeXforThingY×1, StampBonusOfTypeX×1, Summoning×2, getbonus2×1
+  - Breeding Upgrade
+
+### Bubble Cauldrons
+  [Bubble Cauldron Speed] CauldronStats.SpecificSpdBonuses heads: DNSM.AlchVials['GreenBrew']×1, DNSM.AlchVials['OrangeBrew']×1, DNSM.AlchVials['PurpleBrew']×1, DNSM.AlchVials['YellowBrew']×1
+  - Cranium Cooking
+  - Ch-13 (Bob Build Guy)
+  - Ivory Bubble Cauldrons
+
+### Bucket Fill Rate
+  [Bucket Fill Rate] Holes.BucketFillRate heads: Holes×12, Holes2×3, StampBonusOfTypeX×1
+  - Infinite Resources
+
+### Buildings
+  [Build Speed] WorkbenchStuff.PlayerBuildSpd heads: AchieveStatus×1, ArcadeBonus×1, AtomCollider×1, Companions×1, DNSM.AlchBubbles['Construction']×1, DNSM.AlchVials['6turtle']×1, DNSM.AlchVials['Contspd']×1, EtcBonuses×5, GamingStatType×1, GuildBonuses×1, StampBonusOfTypeX×1, Summoning×3
+  - Redox Rates
+  - Tower Building Slots
+
+### Catching EXP Gain
+  [Catching EXP] SkillStats.CatchingEXPmulti heads: AchieveStatus×1, ArcadeBonus×1, CardBonusREAL×2, DNSM.CalcTalentMAP[42]×1, GetTalentNumber×3, RiftStuff×1, StampBonusOfTypeX×1, Summoning×2
+  - Yea I Already Know
+
+### Choppin AFK Gain and Capacity
+  [Choppin AFK Gains] AFKgainrates.Choppin heads: ArcadeBonus×1, ArcaneType×1, CardBonusREAL×8, CardSetBonuses×1, Companions×2, DNSM.AlchBubbles['ChoppinAFK']×1, DNSM.BoxRewards['ChopAFK']×1, DNSM.FamBonusQTYs[50]×1, DNSM.StarSigns['SkillAFK']×3, Divinity×2, EtcBonuses×62, FlurboShop×1, GetBribeBonus×1, GetSetBonus×1, GetTalentNumber×4, GoldFoodBonuses×1, GuildBonuses×1, Labb×1, RunCodeOfTypeXforThingY×1, Shrine×1, Summoning×5, TalentCalc×1, Windwalker×1, chipBonuses×1, getbonus2×3, prayersReal×2, save.Tasks[2, 1, 2]×1
+  - Choppin' Bag Stamp
+
+### Choppin Prowess, Multi-Log Chance
+  [Multi-Log Chance] SkillStats.ChoppinMultiOre heads: DNSM.AlchBubbles['MultiLogACTIVE']×1, DNSM.AlchBubbles['ToolM']×1, DNSM.StarSigns['MultiLog']×1, Holes×1, StampBonusOfTypeX×1
+  - Log On Logs
+
+### Cogs
+  [Cog Build Speed] WorkbenchStuff.CogBuildSpdBonus heads: DNSM.AlchBubbles['CogMakeSpd']×1, DNSM.AlchVials['CogSpd']×1, RunCodeOfTypeXforThingY×1
+  - Zen Cogs
+  - Cog Inventory Space
+  - Fluorescent Flaggies
+
+### Coins
+  [Coins] ArbitraryCode.MonsterCash heads: AchieveStatus×3, ArbitraryCode×1, ArcadeBonus×2, Breeding×2, CardBonusREAL×8, CompLV2×1, Companions×6, DNSM.AlchBubbles['CashAGI']×1, DNSM.AlchBubbles['CashSTR']×1, DNSM.AlchBubbles['CashWIS']×1, DNSM.AlchVials['MonsterCash']×1, DNSM.BoxRewards['13c']×1, Divinity×1, EtcBonuses×41, FarmingStuffs×1, FlurboShop×1, GetSetBonus×1, GetTalentNumber×2, GoldFoodBonuses×1, GuildBonuses×1, Holes×1, MainframeBonus×1, MealBonus×2, Ninja×1, ResearchStuff×2, RunCodeOfTypeXforThingY×1, Sailing×1, Summoning×12, SushiStuff×2, TalentCalc×2, getbonus2×1, prayersReal×1
+  - Flurbo Shop Upgrade  TWIN? ['Flurbo']
+
+### Construction EXP Gain
+  [Construction EXP] WorkbenchStuff.PlayerConExp heads: ArbitraryCode×1, ArcadeBonus×1, ArcaneType×1, Companions×2, DNSM.AlchBubbles['Opassz']×1, DNSM.AlchBubbles['conEXPACTIVE']×1, DNSM.AlchVials['ConsExp']×1, DNSM.StarSigns['ConstExp']×1, FarmingStuffs×1, GamingStatType×1, GetTalentNumber×2, JellyOperation×1, StampBonusOfTypeX×1, Summoning×1, SushiStuff×1, Thingies×1
+  - Hy-9 (Sawsaw Salala)  TWIN? ['Sawsaw Salala']
+  - Geared for Success
+
+### Cooking Speed
+  [Cooking Speed] CookingR.CookingSPEED heads: AchieveStatus×2, ArcadeBonus×1, AtomCollider×1, Companions×1, DNSM.AlchBubbles['MealSpdz']×1, DNSM.AlchVials['6CookSpd']×1, DNSM.AlchVials['6turtle']×1, DNSM.AlchVials['MealCook']×2, DNSM.StarSigns[58]×1, FarmingStuffs×1, GamingStatType×1, GetTalentNumber×2, Holes×3, MainframeBonus×2, MealBonus×6, ResearchStuff×1, RunCodeOfTypeXforThingY×2, Sailing×1, StampBonusOfTypeX×1, Summoning×4, TalentCalc×1, getbonus2×2, save.GemItemsPurchased[120]×1
+  - Cook SPD multi
+
+### Crafting
+  [Crafted Item Stats] Screen.CraftedStatRoll heads: GetBribeBonus×1
+  - Godly Creation
+  - Blacksmith Box (Bonus 3)
+
+### Critter Percentage, Utility
+  [Critter Quantity] TrappingStuffs.TotalQTY heads: ArcadeBonus×1, Breeding×2, Companions×1, DNSM.AlchVials['CritterBASED']×1, DNSM.BoxRewards['16c']×1, DNSM.StarSigns['pctCritter']×1, FarmingStuffs×1, MealBonus×1, Summoning×1, TalentCalc×1, Windwalker×1
+  - Eagle Eye
+  - Trapper Drone
+
+### Crop EVO
+  [Crop Evolution] FarmingStuffs.NextCropChance heads: AchieveStatus×1, Companions×1, DNSM.AlchBubbles['W10AllCharz']×1, DNSM.AlchBubbles['Y6']×1, DNSM.AlchVials['6FarmEvo']×1, DNSM.StarSigns[65]×1, FarmingStuffs×26, Holes×2, MealBonus×2, ResearchStuff×1, RiftStuff×1, RunCodeOfTypeXforThingY×1, StampBonusOfTypeX×1, Summoning×4, SushiStuff×1, getbonus2×1
+  - Evolution GMO
+  - Skull Shop
+
+### Crop Value
+  [Crop Value] FarmingStuffs.CropsBonusValue heads: FarmingStuffs×21, Summoning×1
+  - Value GMO
+
+### DNA Gains
+  - Genetic Splicing
+  - DNA Stamp
+
+### Divinity EXP
+  [Divinity EXP] Divinity.DivPerHr_EXP heads: ArbitraryCode×1, ArcadeBonus×1, Companions×1, DNSM.AlchBubbles['M3ACTIVE']×1, DNSM.AlchVials['DivXP']×1, DNSM.BoxRewards['22c']×1, DNSM.StarSigns[62]×1, Divinity×1, EtcBonuses×3, GetSetBonus×1, GetTalentNumber×1, GuildBonuses×1, Labb×1, MealBonus×2, RiftStuff×1, RunCodeOfTypeXforThingY×1, StampBonusOfTypeX×1, Summoning×2, Thingies×2, getbonus2×1, save.Tasks[2, 4, 4]×1
+  - Divinity Sparkie
+
+### Divinity Gain
+  [Divinity Gain] Divinity.DivPTSPerHr heads: AchieveStatus×2, CompLV2×1, Companions×1, DNSM.BoxRewards['22c']×1, Divinity×6, GetBribeBonus×1, Holes×1, RiftStuff×1, Sailing×2, Summoning×2, SushiStuff×1, Thingies×1, getbonus2×1
+  - Divinity Sparkie
+
+### Egg Cap & Incubator Time
+  [Egg Incubation Time] Breeding.TotalTimeForEgg heads: AchieveStatus×1, DNSM.AlchBubbles['EggInc']×1, MainframeBonus×1, MealBonus×1, RiftStuff×1, Summoning×1
+  - Royal Egg Cap
+  - W4 Merit Shop Upgrade
+  - Egg Capacity
+
+### Farming Speed
+  [Farming Speed] FarmingStuffs.GrowthRate heads: DNSM.AlchVials['6FarmSpd']×1, FarmingStuffs×3, Summoning×1
+  - Speed GMO
+
+### Fishing EXP Gain
+  [Fishing EXP] SkillStats.FishingEXPmulti heads: AchieveStatus×1, ArcadeBonus×1, CardBonusREAL×3, DNSM.AlchBubbles['MinFishEXP']×1, DNSM.CalcTalentMAP[42]×1, EtcBonuses×3, GetBribeBonus×1, GetTalentNumber×3, RiftStuff×1, StampBonusOfTypeX×1, Summoning×3
+  - Whatamelon Chain
+  - Keychains
+  - Fishing EXP
+
+### Forge Cap and Speed
+  [Forge Capacity] ForgeStats.ForgeStats heads: AchieveStatus×1, ArcadeBonus×1, GetBribeBonus×1, Holes×1, RiftStuff×1, RunCodeOfTypeXforThingY×1, StampBonusOfTypeX×1, Summoning×1
+  - Forge Upgrades
+
+### Forging
+  - Smeltin' Erryday
+  - Forge Upgrades
+  - Brimstone Forge Slot
+  - Forge Conveyor Belt
+  - Crude Oil
+  - Eco Friendly Oil
+  - Radioactive Waste
+  - Glumlee's Special Tutorial Oil
+  - Toxic Sludge
+  - Magma Barrel
+  - Plasma Barrel
+  - Fossil Fuel Legislation Bribe
+
+### Gallery Bonus Multi
+  [Gallery Bonus Multi] Gallery.GalleryBonusMulti heads: Companions×1, DNSM.AlchBubbles['Y13']×1, RunCodeOfTypeXforThingY×1, SushiStuff×1, Thingies×1, chipBonuses×1
+  - Paragorgia Coral
+
+### General AGI
+  [AGI] TotalStats.AGI heads: ArcadeBonus×1, Breeding×3, CardBonusREAL×4, Companions×1, DNSM.AlchBubbles['A4']×1, DNSM.AlchBubbles['A9']×1, DNSM.AlchBubbles['TotalAGI']×1, DNSM.BoxRewards['21b']×1, DNSM.FamBonusQTYs[38]×1, DNSM.StarSigns['AGI']×4, DNSM.StarSigns['pctAGI']×2, EtcBonuses×35, GetTalentNumber×6, Labb×1, Ninja×1, Sailing×1, StampBonusOfTypeX×5, Summoning×1, TalentCalc×1, getbonus2×1
+  - Dumbphone Chain
+  - Keychains
+
+### General All Stat
+  [All Stats] ArbitraryCode.AllStat heads: DNSM.BoxRewards['20a']×1, GuildBonuses×1
+  - Will Of The Eldest
+
+### General STR
+  [STR] TotalStats.STR heads: ArcadeBonus×1, Breeding×3, CardBonusREAL×4, Companions×1, DNSM.AlchBubbles['TotalSTR']×1, DNSM.AlchBubbles['W4']×1, DNSM.AlchBubbles['W8']×1, DNSM.BoxRewards['23b']×1, DNSM.FamBonusQTYs[14]×1, DNSM.StarSigns['STR']×4, DNSM.StarSigns['pctSTR']×2, EtcBonuses×33, GetBuffBonuses×1, GetTalentNumber×6, Labb×1, Ninja×1, Sailing×1, StampBonusOfTypeX×5, Summoning×1, TalentCalc×1, getbonus2×1
+  - Dumbphone Chain
+  - Keychains
+
+### General WIS
+  [WIS] TotalStats.WIS heads: ArcadeBonus×1, Breeding×2, CardBonusREAL×4, Companions×1, DNSM.AlchBubbles['M4']×1, DNSM.AlchBubbles['M9']×1, DNSM.AlchBubbles['TotalWIS']×1, DNSM.BoxRewards['22b']×1, DNSM.FamBonusQTYs[62]×1, DNSM.StarSigns['WIS']×4, DNSM.StarSigns['pctWIS']×2, EtcBonuses×33, GetTalentNumber×6, Labb×1, Ninja×1, Sailing×1, StampBonusOfTypeX×5, Summoning×1, TalentCalc×1, getbonus2×1
+  - Horn Chain
+  - Keychains
+
+### Guaranteed Crystal Spawns
+  [Guaranteed Crystal Spawns] Thingies.GuaranteedCrystalMobs heads: AchieveStatus×1, Labb×1, Summoning2×1, Thingies×1, save.Tasks[2, 3, 0]×1
+  - Skull Shop
+
+### Laboratory Connection Range
+  [Laboratory Connection Range] Labb.Dist heads: Breeding×2, Divinity×1, MainframeBonus×2, MealBonus×3, RunCodeOfTypeXforThingY×1, Summoning×1, chipBonuses×1, save.Tasks[2, 3, 4]×1
+  - Dream_Upgrade_7
+
+### Laboratory Line Width
+  - Console Jewel Sapphire Rhombol
+  - Lab - Conductive Motherboard
+  - Laboratory
+  - Wild Boar
+
+### Library
+  [Library Checkout Speed] WorkbenchStuff.BookReqTime heads: AchieveStatus×1, AtomCollider×1, DNSM.AlchBubbles['booksSpeed']×1, DNSM.AlchVials['TalBookSpd']×1, GamingStatType×1, MealBonus×1, StampBonusOfTypeX×1
+  [Max Book Level] WorkbenchStuff.maxBookLv heads: AchieveStatus×1, Sailing×1, SaltLick×1, Summoning×1, save.Tasks[2, 2, 2]×1
+  - Talent Book Library
+  - Burning Bad Books
+  - Superbit Upgrade
+  - Skull Shop Purchase
+  - Burning Bad Books (2)
+
+### Liquid Cauldrons
+  [Liquid Capacity] CauldronStats.LiquidCap heads: ArcadeBonus×1, DNSM.AlchBubbles['LqdCap']×1, DNSM.AlchVials['Liquid1Cap']×1, DNSM.AlchVials['Liquid2Cap']×1, DNSM.AlchVials['Liquid3Cap']×1, MainframeBonus×1, MealBonus×2, RiftStuff×1, StampBonusOfTypeX×1
+  [Liquid Rate] CauldronStats.LiquidHRrate heads: DNSM.AlchVials['LiquidRegen']×1, Labb×1, MainframeBonus×1, StampBonusOfTypeX×1, Summoning×2
+  - Cranium Cooking
+  - Salt Lick
+  - Bleach Liquid Cauldrons
+
+### Meal Bonuses
+  - Summoning_Skill_Icon
+
+### Mining AFK Gain and Capacity
+  [Mining AFK Gains] AFKgainrates.Mining heads: ArcadeBonus×1, ArcaneType×1, CardBonusREAL×6, CardSetBonuses×1, Companions×2, DNSM.AlchBubbles['MinFshAFK']×1, DNSM.BoxRewards['MinAFK']×1, DNSM.FamBonusQTYs[50]×1, DNSM.StarSigns['SkillAFK']×3, Divinity×2, EtcBonuses×62, FlurboShop×1, GetBribeBonus×1, GetSetBonus×1, GetTalentNumber×4, GoldFoodBonuses×1, GuildBonuses×1, Labb×1, RunCodeOfTypeXforThingY×1, Shrine×1, Summoning×5, TalentCalc×1, Windwalker×1, chipBonuses×1, getbonus2×3, prayersReal×2, save.Tasks[2, 1, 2]×1
+  - Lil' Mining Baggy Stamp
+
+### Mining EXP Gain
+  [Mining EXP] SkillStats.MiningEXPmulti heads: AchieveStatus×1, ArcadeBonus×1, CardBonusREAL×2, DNSM.AlchBubbles['MinFishEXP']×1, DNSM.CalcTalentMAP[42]×1, EtcBonuses×2, GetTalentNumber×2, RiftStuff×1, StampBonusOfTypeX×1, Summoning×1
+  - Taco Chain
+  - Keychains
+  - Mining EXP
+
+### Mining Power & Efficiency
+  [Mining Efficiency] SkillStats.MiningEfficiency heads: AtomCollider×1, CardBonusREAL×2, DNSM.AlchBubbles['MinEff']×1, DNSM.AlchBubbles['ToolW']×1, DNSM.AlchVials['MinEff']×1, DNSM.BoxRewards['MinEffPct']×1, DNSM.CalcTalentMAP[43]×1, DNSM.StarSigns['MiningEff']×1, EtcBonuses×18, GetSetBonus×1, GetTalentNumber×4, GoldFoodBonuses×1, Holes×1, RiftStuff×1, StampBonusOfTypeX×2, Summoning×1
+  [Mining Power] TotalStats.Mining_Power heads: ArbitraryCode×1, DNSM.AlchBubbles['W2']×1, DNSM.AlchBubbles['W7']×1
+  - Big Pick
+
+### Multi-Fish Chance & Prowess
+  [Multi-Fish Chance] SkillStats.FishingMultiOre heads: DNSM.AlchBubbles['FishingACTIVE']×1, DNSM.AlchBubbles['ToolW']×1, DNSM.StarSigns['MultiFish']×1, GetTalentNumber×1, Holes×1, StampBonusOfTypeX×1
+  - Sealed Fishheads (Bonus 2)
+
+### New Pet Odds
+  [New Pet Odds] Breeding.TotalBreedChance heads: Breeding×1, DNSM.AlchBubbles['NewPetRift']×1, DNSM.AlchVials['NewPet']×1, MealBonus×4, StampBonusOfTypeX×1
+  - Royal Egg Cap
+
+### OverGrowth
+  [Overgrowth Chance] FarmingStuffs.NextOGchance heads: AchieveStatus×1, DNSM.StarSigns[67]×1, FarmingStuffs×16, Ninja×1, save.Tasks[2, 5, 2]×1
+  - Overgrowth  TWIN? ['Overgrowth Boost', 'Overgrowth Megaboost', 'Overgrowth Superboost']
+  - OG Fertilizer
+
+### Percentage AGI
+  [AGI] TotalStats.AGI heads: ArcadeBonus×1, Breeding×3, CardBonusREAL×4, Companions×1, DNSM.AlchBubbles['A4']×1, DNSM.AlchBubbles['A9']×1, DNSM.AlchBubbles['TotalAGI']×1, DNSM.BoxRewards['21b']×1, DNSM.FamBonusQTYs[38]×1, DNSM.StarSigns['AGI']×4, DNSM.StarSigns['pctAGI']×2, EtcBonuses×35, GetTalentNumber×6, Labb×1, Ninja×1, Sailing×1, StampBonusOfTypeX×5, Summoning×1, TalentCalc×1, getbonus2×1
+  - Garb Of Un'Agi'Ng Quality
+  - Shoeful Of Obol
+  - Shoeful Of Obol (2)
+  - Sushi Chain
+  - Keychains
+
+### Percentage STR
+  [STR] TotalStats.STR heads: ArcadeBonus×1, Breeding×3, CardBonusREAL×4, Companions×1, DNSM.AlchBubbles['TotalSTR']×1, DNSM.AlchBubbles['W4']×1, DNSM.AlchBubbles['W8']×1, DNSM.BoxRewards['23b']×1, DNSM.FamBonusQTYs[14]×1, DNSM.StarSigns['STR']×4, DNSM.StarSigns['pctSTR']×2, EtcBonuses×33, GetBuffBonuses×1, GetTalentNumber×6, Labb×1, Ninja×1, Sailing×1, StampBonusOfTypeX×5, Summoning×1, TalentCalc×1, getbonus2×1
+  - 'Str'Ess Tested Garb
+  - Fistful Of Obol
+  - Fistful Of Obol (2)
+  - Sushi Chain
+  - Keychains
+
+### Percentage WIS
+  [WIS] TotalStats.WIS heads: ArcadeBonus×1, Breeding×2, CardBonusREAL×4, Companions×1, DNSM.AlchBubbles['M4']×1, DNSM.AlchBubbles['M9']×1, DNSM.AlchBubbles['TotalWIS']×1, DNSM.BoxRewards['22b']×1, DNSM.FamBonusQTYs[62]×1, DNSM.StarSigns['WIS']×4, DNSM.StarSigns['pctWIS']×2, EtcBonuses×33, GetTalentNumber×6, Labb×1, Ninja×1, Sailing×1, StampBonusOfTypeX×5, Summoning×1, TalentCalc×1, getbonus2×1
+  - Unt'Wis'Ted Robes
+  - Occult Obols
+  - Occult Obols (2)
+  - Mmm Donut Chain
+  - Keychains
+
+### Pet Damage
+  [Pet Damage] PetStuff.PetBonusDMG heads: AchieveStatus×1, ArcadeBonus×1, Breeding×1, DNSM.AlchVials['PetDmg']×1, DNSM.StarSigns[59]×1, GamingStatType×1, MealBonus×2, Summoning×1, SushiStuff×1
+  - Curviture of the Paw
+
+### Printer and Samples
+  [Printer Output] WorkbenchStuff.AdditionExtraPrinting heads: Companions×1, Ninja×1, Sailing×1, Summoning×2, Windwalker×1, getbonus2×1
+  [Printer Sample Size] WorkbenchStuff.SampleSizeBONUS heads: AchieveStatus×1, ArcadeBonus×1, DNSM.AlchBubbles['SampleSize']×1, DNSM.AlchVials['SampleSize']×1, DNSM.BoxRewards['13a']×1, DNSM.FamBonusQTYs[6]×1, GetTalentNumber×2, SaltLick×1, StampBonusOfTypeX×2, prayersReal×1, save.Tasks[2, 2, 4]×1
+  - More Sample Spaces
+  - Harriep
+  - Printer Go Brrr
+  - Skill Mastery
+
+### Prowess
+  - Prowesessary
+  - Leek
+
+### Refinery
+  [Refinery Cycle Time] Refinery.CycleInitialTime heads: ArcadeBonus×1, Breeding×3, DNSM.AlchVials['RefSpd']×1, DNSM.FamBonusQTYs[24]×1, DNSM.MealBonusesS['PolyRefSpd']×1, Labb×1, MainframeBonus×1, ResearchStuff×2, SaltLick×1, StampBonusOfTypeX×1, Summoning×1, Thingies×1
+  - Frostbite Merit
+  - Consturction Mastery
+  - Skull Shop Purchase
+
+### Sample Output
+  [Printer Output] WorkbenchStuff.AdditionExtraPrinting heads: Companions×1, Ninja×1, Sailing×1, Summoning×2, Windwalker×1, getbonus2×1
+  - Skill Mastery
+
+### Sample Size Bonuses
+  [Printer Sample Size] WorkbenchStuff.SampleSizeBONUS heads: AchieveStatus×1, ArcadeBonus×1, DNSM.AlchBubbles['SampleSize']×1, DNSM.AlchVials['SampleSize']×1, DNSM.BoxRewards['13a']×1, DNSM.FamBonusQTYs[6]×1, GetTalentNumber×2, SaltLick×1, StampBonusOfTypeX×2, prayersReal×1, save.Tasks[2, 2, 4]×1
+  - More Sample Spaces
+
+### Shiny Chance/Speed
+  [Shiny Speed] Breeding.ShinySpdMulti heads: Breeding×5, FarmingStuffs×1, Holes×1, MainframeBonus×1, Summoning×1
+  - Paint Bucket
+  - Giant's Eye
+  - Breedabilli
+
+### Shiny Critters
+  [Shiny Critter Chance] TrappingStuffs.TotalRareChance heads: DNSM.AlchBubbles['CritShiny']×1, DNSM.AlchVials['Shiny1']×1, DNSM.AlchVials['Shiny2']×1, GetTalentNumber×1, StampBonusOfTypeX×2
+  - Shiny Chance
+  - Shiny Snitch
+  - Come 'ere Critters!
+
+### Sigil Speed
+  [Sigil Speed] Labb.SigilBonusSpeed heads: AchieveStatus×1, ArcadeBonus×1, DNSM.AlchVials['6turtle']×1, DNSM.AlchVials['SigSpd']×1, GamingStatType×1, Labb×1, StampBonusOfTypeX×1, Summoning×2, SushiStuff×1, Thingies×1
+  - Sigil Supercharge
+
+### Skill AFK
+  - Amarok Card
+  - Bunny Card
+  - Time Candy Chain
+  - Keychains
+  - Persephones Bouquet
+  - Blunder Hero
+  - Zerg Rushogen
+  - Comatose Major (Hy-16)
+  - AFKeylogging Bribe
+  - Flurbo Shop Stats
+  - Sleepy Skiller
+
+### Skilling EXP Gain
+  [Skill EXP] SkillStats.AllSkillxpz heads: AchieveStatus×4, ArbitraryCode×1, ArcadeBonus×1, Breeding×3, CardBonusREAL×1, CardSetBonuses×1, CompLV2×1, Companions×4, DNSM.BoxRewards['20c']×1, DNSM.StarSigns['SkillEXP']×1, Divinity×1, EtcBonuses×13, FlurboShop×1, GamingStatType×1, GetBuffBonuses×1, GetSetBonus×1, GetTalentNumber×2, GoldFoodBonuses×1, GuildBonuses×1, Holes×1, RunCodeOfTypeXforThingY×2, Shrine×1, Summoning×3, getbonus2×2, prayersReal×4
+  - Crystal Countdown
+  - Salt Lick (Bonus 4)
+  - Flurbo Shop Stats  TWIN? ['Flurbo']
+  - Double EXP Scheme
+  - Salt Lick Bonus
+  - Black Pearl
+
+### Skilling Efficiency
+  [All Skill Efficiency] SkillStats.AllEfficiencies heads: CardBonusREAL×1, CardSetBonuses×1, CompLV2×1, Companions×4, DNSM.AlchVials['6SkillEff']×1, DNSM.FamBonusQTYs[42]×1, EtcBonuses×15, GamingStatType×1, GetBuffBonuses×1, GetTalentNumber×2, GuildBonuses×1, Holes×1, MealBonus×3, RunCodeOfTypeXforThingY×1, Sailing×2, Summoning×3, chipBonuses×1, prayersReal×2
+  [Base Skill Efficiency] SkillStats.AllBaseSkillEff heads: Breeding×4, DNSM.BoxRewards['20b']×1, Divinity×1, GetTalentNumber×1, MainframeBonus×1, StampBonusOfTypeX×1, chipBonuses×1
+  - Skill Mastery
+
+### Skilling Speed (Tool swing speed)
+  - Diamond Honker Chain
+  - Keychains
+
+### Smithing EXP
+  [Smithing EXP] SkillStats.SmithingEXPmulti heads: DNSM.BoxRewards['SmithExp']×1, DNSM.CalcTalentMAP[42]×1, GetTalentNumber×2, RiftStuff×1, RunCodeOfTypeXforThingY×2
+  - Yea I Already Know
+
+### Trapping EXP Gain
+  [Trapping EXP] skillstats2.TrappingEXPmulti heads: ArcadeBonus×1, CardBonusREAL×2, DNSM.BoxRewards['16b']×1, DNSM.CalcTalentMAP[42]×1, GetTalentNumber×3, RiftStuff×1, StampBonusOfTypeX×1, Summoning×1
+  - Yea I Already Know
+
+### Trapping Power & Efficiency
+  [Trapping Efficiency] skillstats2.TrappingEfficiency heads: ArbitraryCode×1, AtomCollider×1, CardBonusREAL×2, DNSM.AlchBubbles['ToolA']×1, DNSM.AlchBubbles['TrapACTIVE']×1, DNSM.BoxRewards['16a']×1, DNSM.CalcTalentMAP[43]×1, DNSM.StarSigns['TrapEff']×1, GetTalentNumber×3, RiftStuff×1, StampBonusOfTypeX×1
+  [Trapping Power] TotalStats.Trapping_Power heads: DNSM.AlchBubbles['A2']×1, DNSM.AlchBubbles['A8']×1
+  - Trapping Obols
+  - Arcade Bonus
+
+### Utility
+  - Miniature Soul Apparatus
+  - Prayer Slots
+
+### Utility & Minigame
+  [Fishing Minigame] SkillStats.FishingMinigame heads: DNSM.StarSigns['Minigame']×1, GetTalentNumber×1, prayersReal×1
+  - Fuscismatia
+
+### Worship Power & Efficiency
+  [Worship Efficiency] skillstats2.WorshipEfficiency heads: ArbitraryCode×1, AtomCollider×1, DNSM.AlchBubbles['ToolM']×1, DNSM.BoxRewards['18a']×1, DNSM.CalcTalentMAP[43]×1, DNSM.StarSigns['WorshEff']×1, GetTalentNumber×3, RiftStuff×1, StampBonusOfTypeX×1
+  [Worship Power] TotalStats.Worship_Power heads: DNSM.AlchBubbles['M2']×1, DNSM.AlchBubbles['M7']×1
+  - Worship Obols
+
+### Worship Tower Defense
+  [Worship Totem HP] WorshipStuff.TotemHPtotal heads: GamingStatType×2
+  [Worship Tower Defence Starting Points] Screen.WorshipStartPoints heads: ArcadeBonus×1, CardBonusREAL×3, DNSM.AlchVials['TDpts']×2, DNSM.BoxRewards['18c']×1, Dreamstuff×1, StampBonusOfTypeX×1
+  - Dream_Upgrade_6
+  - Carbon  TWIN? ['CALCIUM CARBONATE']
+  - Cannoli
+  - Salt Lick (Bonus 7)
+  - Fat Souls

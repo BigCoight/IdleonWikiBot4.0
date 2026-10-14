@@ -72,3 +72,66 @@ def test_build_122_monument_cards_say_how_each_reward_stacks(extracted: Callable
     assert bravery[9]["stacks"].startswith("Additive")
     assert bravery[5]["stacks"] == "Multiplicative"
     assert bravery[0]["stacks"] == "Additive (Mining Efficiency)"
+
+
+DNSM = 'a.engine.getGameAttribute("DNSM")'
+
+
+def _named(code: str) -> dict[str, set[str]]:
+    found = term_stacking("function _(){" + code + "}")
+    return {str(term): {one.kind for one in ways} for term, ways in found.items()}
+
+
+def test_a_map_read_is_looked_through_its_h_step() -> None:
+    # DNSM.h.AlchBubbles.h.W6 is one bubble's value; stopping at the `.h` left
+    # 420 bonuses in 122 stats with no place in their formula.
+    found = _named(f"return 10*(1+(c.asNumber({DNSM}.h.AlchBubbles.h.W6)+{A})/100)")
+    assert found["DNSM.AlchBubbles['W6']"] == found["Bonus('A', 0, 0)"] == {"percent group"}
+
+
+def test_the_last_value_of_a_comma_sequence_is_the_value() -> None:
+    # Critical Damage returns `e.h.CritDmgSTR=t, ..., 1.2+(...)/100`.
+    found = _named(f'var e={DNSM};return e.h.Held=2,1.2+({A}+{B})/100')
+    assert found["Bonus('A', 0, 0)"] == found["Bonus('B', 0, 0)"] == {"added"}
+
+
+def test_a_map_entry_written_through_a_local_holding_the_field_is_followed() -> None:
+    # The total stats are cached in DNSM.h.TotStatMAP under a computed key and
+    # the rule returns that entry: the sum's terms are the stat's.
+    code = (f"return (t={DNSM}.h.TotStatMAP,i=Math.floor({A}+{B}*(1+{C}/100)),"
+            f"t.h[e]=i,{DNSM}.h.TotStatMAP.h[e])")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == {"added"}
+    assert found["Bonus('C', 0, 0)"] == {"percent"}
+
+
+def test_a_value_only_stored_where_the_rule_never_reads_it_is_not_the_stats() -> None:
+    # Talent Points also writes each talent's max level and never reads it:
+    # those bonuses add no points, and a '?' or 'added' would say they do.
+    found = _named(f'var t=a.engine.getGameAttribute("SkillLevelsMAX");t[10]=100+{A};return {B}')
+    assert found["Bonus('A', 0, 0)"] == {"stored"}
+    assert found["Bonus('B', 0, 0)"] == {"added"}
+
+
+def test_a_value_pushed_onto_a_returned_list_is_the_stats() -> None:
+    # Talent Points pushes one entry per tab, tab 4 in one branch of a test or
+    # the other, and returns the list: every pushed term is part of the value.
+    code = (f"return {DNSM}.h.L=[],{DNSM}.h.L.push(5+{A}),"
+            f"1==x?{DNSM}.h.L.push({B}):{DNSM}.h.L.push(2+{C}),{DNSM}.h.L")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == found["Bonus('C', 0, 0)"] == {"added"}
+
+
+def test_values_pushed_and_multiplied_back_are_numbered_by_push() -> None:
+    # Max MP pushes a base and a percent factor and returns L[0]*L[1].
+    code = (f"return {DNSM}.h.L=[],{DNSM}.h.L.push(10+{A}),{DNSM}.h.L.push(1+{B}/100),"
+            f"c.asNumber({DNSM}.h.L[0])*c.asNumber({DNSM}.h.L[1])")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == {"multiplier"}
+    assert found["Bonus('B', 0, 0)"] == {"percent"}
+
+
+def test_a_term_that_picks_an_entry_is_a_gate() -> None:
+    # Egg Capacity reads Breeding[0][3 + capacity - 1]: the term picks a slot.
+    found = _named(f'return a.engine.getGameAttribute("Breeding")[0][3+{A}-1]')
+    assert found["Bonus('A', 0, 0)"] == {"gate"}
