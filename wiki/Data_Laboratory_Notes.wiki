@@ -24,7 +24,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|nodes|No Bubble Left Behind|after=It works only on bubbles that have a level between 2 and 10000, despite the description stating at least level 5. This bonus can only upgrade a maximum of 10 bubbles per day, and currently does not affect World 7 bubbles.}}
 {{TableNote|nodes|Sigils of Olden Alchemy|after='''Sigils''' can be upgraded a third time after purchasing the [[Sneaking#Ionized_Sigils|Ionized Sigils]] upgrade from the [[Sneaking#Jade_Emporium|Jade emporium]].}}
 {{TableNote|nodes|Unadulterated Banking Fury|after=Amount of greenstacks shown at the bottom of storage chest with icon - [[File:Greenstack.png]]}}
 {{TableNote|nodes|before Artifact Attraction|raw={{!}} colspan="3" style="text-align:center;" {{!}}'''The following are added by [[Sneaking#Jade_Emporium|Jade Emporium]] purchases in World 6.'''<br/>In order: [[Sneaking#The_Artifact_Matrix|The Artifact Matrix]], [[Sneaking#The_Slab_Matrix|The Slab Matrix]], [[Sneaking#The_Spirit_Matrix|The Spirit Matrix]], and [[Sneaking#The_Crop_Matrix|The Crop Matrix]]}}

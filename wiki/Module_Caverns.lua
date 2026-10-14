@@ -699,11 +699,22 @@ end
 
 function p.harpStrings(frame)
     local rows = {}
-    for _, one in ipairs(T.values('Caverns', 'values').harp.strings) do
+    local harp = T.values('Caverns', 'values').harp
+    local rules, makers = harp.rules, -1
+    for _, one in ipairs(harp.strings) do
         local names = STRINGS[one.string] or { '?', '?' }
+        -- Each string that creates notes makes 1 / divisor of the one before; the opal string's chance
+        -- falls with each opal found.
+        local more = ''
+        if rules and one.made and tostring(one.strum):find('^Creates') then
+            makers = makers + 1
+            if makers > 0 then more = ' (1/' .. math.floor(rules.divisor ^ makers) .. " of the first string's notes)" end
+        elseif rules and one.made and tostring(one.strum):find('opal') then
+            more = ' (× ' .. rules.opalBase .. ' for each opal found)'
+        end
         rows[#rows + 1] = {
             picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png|link=]]',
-            one.made and said(one.strum) or 'N/A', one.made and said(one.bonus, nil, true) or 'N/A',
+            one.made and (said(one.strum) .. more) or 'N/A', one.made and said(one.bonus, nil, true) or 'N/A',
             noteAt = 3,
         }
     end
@@ -903,13 +914,33 @@ local function notes_problems(out, lists)
     end
 end
 
+-- What the game says under a Bell action: a ring's bonuses, each a level, and a clean's chance to
+-- unlock a new method for each number already unlocked.
+local function bellMore(action)
+    if action == 0 then
+        local lines = {}
+        for _, one in ipairs(T.rows('Caverns', 'bellBonuses')) do lines[#lines + 1] = perLevel(one.text, one.perLevel) end
+        return #lines > 0 and ('<br><small>' .. table.concat(lines, '<br>') .. '</small>') or ''
+    end
+    local odds = T.values('Caverns', 'values').bellOdds
+    if action == 2 and odds then
+        local chances, methods = {}, 0
+        for _ in ipairs(T.rows('Caverns', 'bellMethods')) do methods = methods + 1 end
+        for owned = 0, methods - 1 do
+            chances[#chances + 1] = '{{Chancedisplay|' .. math.min(odds.base / math.max(1, odds.per * owned + 1), odds.most) .. '}}'
+        end
+        return '<br><small>With 0, 1, 2 … methods unlocked: ' .. table.concat(chances, ', ') .. '</small>'
+    end
+    return ''
+end
+
 -- The Bell's four actions: picture and what each does.
 function p.bellActions(frame)
     local rows, keys = {}, {}
     for _, one in ipairs(T.rows('Caverns', 'bellActions')) do
         keys[tostring(one.action)] = true
         local note = note_for('bell', one.action)
-        local text = given(note, 'display') or one.text
+        local text = given(note, 'display') or (one.text .. bellMore(one.action))
         if given(note, 'note') then text = text .. given(note, 'note') end
         rows[#rows + 1] = { key = one.action, cells = { action = picture('HoleBellAction' .. one.action), text = text } }
     end

@@ -133,3 +133,13 @@ def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[st
                      "North Winds Jewel": 100, "Eternal Energy Jewel": 100}
     assert board["ring"] == {"jewel": "Sapphire Rhombol", "radius": 150, "width": 3, "colour": "#0099cc"}
     assert (board["width"], board["height"]) == (2100, 416)
+
+
+def test_no_bubble_left_behind_names_the_bubbles_it_levels(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.laboratory import Laboratory
+
+    rows = {one["name"]: one for one in Laboratory(Source.for_version(extracted("1.22")), "1.22").node_rows()}
+    node = rows["No Bubble Left Behind"]
+    assert (node["bubbles_least"], node["bubbles_most"], node["least_level"], node["below_level"]) == (3, 10, 2, 10000)
+    assert (node["first_bubbles"], node["wide_bubbles"], node["wide_chance"]) == (15, 30, 0.15)

@@ -23,9 +23,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|CardPack4:0|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
-{{TableNote|CardPack4:2|Vengeful Grandfrogger Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Vengeful Grandfrogger Card is not yet Silver Rank.}}
-{{TableNote|CardPack4:2|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
 {{TableNote|sets|Yum Yum Desert|set=Yum Yum Desert Cards*}}
 {{TableNote|bosses|Radiant Amarok Card|card={{ItemDisplay|Radiant Amarok Card}}*}}
 {{TableNote|bosses|Gilded Efaunt Card|card={{ItemDisplay|Gilded Efaunt Card}}*}}

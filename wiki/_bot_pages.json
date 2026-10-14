@@ -1,5 +1,29 @@
 [
  {
+  "title": "Arcane Cultist/Enemies Drops",
+  "revid": 103972,
+  "summary": "Arcane Cultist: each monster's tachyon drop in Arcane Form, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Data:Event Pets Notes",
+  "revid": 103955,
+  "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Death Bringer/Enemies Drops",
+  "revid": 103971,
+  "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Friend Bonuses",
+  "revid": 103974,
+  "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Help:Bot Data/Modules",
   "revid": 103330,
   "summary": "How to change how a table looks",
@@ -109,8 +133,14 @@
  },
  {
   "title": "Module:Caverns/sandbox",
-  "revid": 103338,
-  "summary": "Draft: monument reward cards titled with their bonus, buff type as a tag",
+  "revid": 103914,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox/data.json",
+  "revid": 104297,
+  "summary": "Sandbox: draft module and data for review",
   "how": "created by the bot"
  },
  {
@@ -210,6 +240,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:EventPets",
+  "revid": 103950,
+  "summary": "Event pet gambles by event, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:EventPets/data.json",
+  "revid": 103954,
+  "summary": "Data: Event pet gambles by event, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:EventShop/doc",
   "revid": 103377,
   "summary": "What this module is, and where its help is",
@@ -225,6 +267,18 @@
   "title": "Module:Forging/doc",
   "revid": 103498,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:FriendBonuses",
+  "revid": 103949,
+  "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:FriendBonuses/data.json",
+  "revid": 103953,
+  "summary": "Data: Friend bonuses: their worth by account level and when each was offered, from the game's data",
   "how": "created by the bot"
  },
  {
@@ -312,6 +366,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Laboratory/sandbox",
+  "revid": 104294,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Laboratory/sandbox/data.json",
+  "revid": 104295,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:LegendTalents/doc",
   "revid": 103389,
   "summary": "What this module is, and where its help is",
@@ -321,6 +387,18 @@
   "title": "Module:LimitedSpecials/doc",
   "revid": 103392,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops",
+  "revid": 103947,
+  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops/data.json",
+  "revid": 103951,
+  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
   "how": "created by the bot"
  },
  {
@@ -345,6 +423,18 @@
   "title": "Module:MultiMeritocracy/doc",
   "revid": 103401,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:NPC/sandbox",
+  "revid": 104301,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:NPC/sandbox/data.json",
+  "revid": 104302,
+  "summary": "Sandbox: draft module and data for review",
   "how": "created by the bot"
  },
  {
@@ -375,6 +465,18 @@
   "title": "Module:PostOffice/doc",
   "revid": 103410,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PostOffice/sandbox",
+  "revid": 104298,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PostOffice/sandbox/data.json",
+  "revid": 104299,
+  "summary": "Sandbox: draft module and data for review",
   "how": "created by the bot"
  },
  {
@@ -420,6 +522,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SkeletonKey",
+  "revid": 103948,
+  "summary": "Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkeletonKey/data.json",
+  "revid": 103952,
+  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SkillMastery/doc",
   "revid": 103660,
   "summary": "What this module is, and where its help is",
@@ -436,6 +550,12 @@
   "revid": 100286,
   "summary": "W26: review sheet sandbox",
   "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Skilling/sandbox/data.json",
+  "revid": 104291,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
  },
  {
   "title": "Module:Sneaking/doc",
@@ -471,6 +591,30 @@
   "title": "Module:Talent/doc",
   "revid": 103708,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/sandbox",
+  "revid": 104286,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/sandbox/data.json",
+  "revid": 104287,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary",
+  "revid": 103969,
+  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary/data.json",
+  "revid": 103970,
+  "summary": "Data: Talent Book Library's least and most level, from the game's data",
   "how": "created by the bot"
  },
  {
@@ -534,6 +678,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Vendors",
+  "revid": 104032,
+  "summary": "Vendors: a section per shop with a picker, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/data.json",
+  "revid": 104030,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/doc",
+  "revid": 104033,
+  "summary": "Vendors module's documentation",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:WeeklyBattles/doc",
   "revid": 103488,
   "summary": "What this module is, and where its help is",
@@ -552,9 +714,27 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Worlds/sandbox",
+  "revid": 104288,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox/data.json",
+  "revid": 104289,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Worship/doc",
   "revid": 103494,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worship/sandbox/data.json",
+  "revid": 104300,
+  "summary": "Sandbox: draft module and data for review",
   "how": "created by the bot"
  },
  {
@@ -576,15 +756,57 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Caverns/sandbox/styles.css",
+  "revid": 103915,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:Caverns/styles.css",
   "revid": 103624,
   "summary": "Styles for the Justice monument's cases: NPC picker, sections, gain and loss colours, a narrow screen's layout",
   "how": "created by the bot"
  },
  {
+  "title": "Template:GameTable/sandbox/styles.css",
+  "revid": 103913,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:NPCInfobox/Box/sandbox",
+  "revid": 104285,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box",
+  "revid": 103936,
+  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box/End",
+  "revid": 103938,
+  "summary": "Closes a Section Box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Picker",
+  "revid": 103940,
+  "summary": "Cards linking to a page's sections",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Skillingbonus/Spelunking",
+  "revid": 104190,
+  "summary": "Spelunking's bonus lists: EXP, Speed, Efficiency, POW Multi and Amber Multi",
   "how": "created by the bot"
  },
  {
@@ -627,6 +849,12 @@
   "title": "Template:TomeTable/sandbox",
   "revid": 103928,
   "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
+  "revid": 103964,
+  "summary": "Sandbox: module calls to check",
   "how": "created by the bot"
  },
  {
@@ -690,6 +918,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Card Chances",
+  "revid": 104194,
+  "summary": "Card drop chances and source rows, before and after",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Caverns Monument Rewards",
   "revid": 103339,
   "summary": "Review page: monument reward cards, live and draft",
@@ -708,6 +942,12 @@
   "how": "named in .claude/archive/finished-tasks.md"
  },
  {
+  "title": "User:BigCoight/sandbox/Cooking Mastery",
+  "revid": 104192,
+  "summary": "Cooking Mastery table drafts",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Declared Tables/Changes",
   "revid": 102987,
   "summary": "Changes made by declared tables, page by page",
@@ -720,10 +960,22 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Event Pets",
+  "revid": 103963,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Farming",
   "revid": 99126,
   "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
   "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Friend Bonuses",
+  "revid": 103962,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/GameTable doc",
@@ -742,6 +994,36 @@
   "revid": 101523,
   "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
   "how": "named in .claude/context/state/wiki-table-sources.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Changes",
+  "revid": 104005,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Bonuses",
+  "revid": 104002,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Imports",
+  "revid": 104001,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Glimbo Bonuses",
+  "revid": 104004,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses",
+  "revid": 104003,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Help Game Tables",
@@ -765,6 +1047,12 @@
   "title": "User:BigCoight/sandbox/Justice Cases/Changes",
   "revid": 103610,
   "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Masterclass Drops",
+  "revid": 103961,
+  "summary": "Sandbox: module calls to check",
   "how": "created by the bot"
  },
  {
@@ -801,6 +1089,96 @@
   "title": "User:BigCoight/sandbox/Notes From The Game/Upgrade Vault",
   "revid": 103930,
   "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Beginner",
+  "revid": 104303,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Catching",
+  "revid": 104309,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Changes",
+  "revid": 104317,
+  "summary": "Sandbox: the notes sweep's changes, line by line",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Elemental Sorcerer",
+  "revid": 104306,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Journeyman",
+  "revid": 104304,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Killroy's Slaughterhouse",
+  "revid": 104311,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Laboratory",
+  "revid": 104312,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Maestro",
+  "revid": 104305,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Mining",
+  "revid": 104310,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/NPCs",
+  "revid": 104316,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Post Office/calculator",
+  "revid": 104313,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Special Talents",
+  "revid": 104307,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/The Caverns/Glowshroom Tunnels",
+  "revid": 104315,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/The Caverns/Shallow Caverns",
+  "revid": 104314,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Worlds",
+  "revid": 104308,
+  "summary": "Sandbox: review page calling the draft module",
   "how": "created by the bot"
  },
  {
@@ -861,6 +1239,36 @@
   "title": "User:BigCoight/sandbox/Research",
   "revid": 102984,
   "summary": "Preview of Research's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Box",
+  "revid": 103916,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Box/End",
+  "revid": 103917,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Picker",
+  "revid": 103918,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Sections",
+  "revid": 103919,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Spelunking Bonuses",
+  "revid": 104193,
+  "summary": "Spelunking bonus list draft",
   "how": "created by the bot"
  },
  {
@@ -969,246 +1377,6 @@
   "title": "User:BigCoight/sandbox/ZenithMarket",
   "revid": 102986,
   "summary": "Preview of ZenithMarket's declared tables",
-  "how": "created by the bot"
- },
- {
-  "title": "Arcane Cultist/Enemies Drops",
-  "revid": 103972,
-  "summary": "Arcane Cultist: each monster's tachyon drop in Arcane Form, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Data:Event Pets Notes",
-  "revid": 103955,
-  "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
-  "how": "created by the bot"
- },
- {
-  "title": "Death Bringer/Enemies Drops",
-  "revid": 103971,
-  "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Friend Bonuses",
-  "revid": 103974,
-  "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Caverns/sandbox",
-  "revid": 103914,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:EventPets",
-  "revid": 103950,
-  "summary": "Event pet gambles by event, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:EventPets/data.json",
-  "revid": 103954,
-  "summary": "Data: Event pet gambles by event, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:FriendBonuses",
-  "revid": 103949,
-  "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:FriendBonuses/data.json",
-  "revid": 103953,
-  "summary": "Data: Friend bonuses: their worth by account level and when each was offered, from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:MasterclassDrops",
-  "revid": 103947,
-  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:MasterclassDrops/data.json",
-  "revid": 103951,
-  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:SkeletonKey",
-  "revid": 103948,
-  "summary": "Skeleton Key prizes, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:SkeletonKey/data.json",
-  "revid": 103952,
-  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:TalentBookLibrary",
-  "revid": 103969,
-  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:TalentBookLibrary/data.json",
-  "revid": 103970,
-  "summary": "Data: Talent Book Library's least and most level, from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Vendors",
-  "revid": 104032,
-  "summary": "Vendors: a section per shop with a picker, from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Vendors/data.json",
-  "revid": 104030,
-  "summary": "Generated from 1.22",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Vendors/doc",
-  "revid": 104033,
-  "summary": "Vendors module's documentation",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Caverns/sandbox/styles.css",
-  "revid": 103915,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:GameTable/sandbox/styles.css",
-  "revid": 103913,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Section Box",
-  "revid": 103936,
-  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Section Box/End",
-  "revid": 103938,
-  "summary": "Closes a Section Box",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Section Picker",
-  "revid": 103940,
-  "summary": "Cards linking to a page's sections",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
-  "revid": 103964,
-  "summary": "Sandbox: module calls to check",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Event Pets",
-  "revid": 103963,
-  "summary": "Sandbox: module calls to check",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Friend Bonuses",
-  "revid": 103962,
-  "summary": "Sandbox: module calls to check",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Changes",
-  "revid": 104005,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Bonuses",
-  "revid": 104002,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Imports",
-  "revid": 104001,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Glimbo Bonuses",
-  "revid": 104004,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses",
-  "revid": 104003,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Masterclass Drops",
-  "revid": 103961,
-  "summary": "Sandbox: module calls to check",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Section Box",
-  "revid": 103916,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Section Box/End",
-  "revid": 103917,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Section Picker",
-  "revid": 103918,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Sections",
-  "revid": 103919,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Skillingbonus/Spelunking",
-  "revid": 104190,
-  "summary": "Spelunking's bonus lists: EXP, Speed, Efficiency, POW Multi and Amber Multi",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Card Chances",
-  "revid": 104194,
-  "summary": "Card drop chances and source rows, before and after",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Cooking Mastery",
-  "revid": 104192,
-  "summary": "Cooking Mastery table drafts",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Spelunking Bonuses",
-  "revid": 104193,
-  "summary": "Spelunking bonus list draft",
   "how": "created by the bot"
  }
 ]

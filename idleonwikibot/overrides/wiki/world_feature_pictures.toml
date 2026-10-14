@@ -1,0 +1,696 @@
+# The wiki file that pictures a feature of an area on the Worlds tables, where Module:Worlds' rule
+# names another file or none (a portal, a scenery sprite).
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+#
+# Module:Worlds names a feature's picture by its kind (an enemy `<Name> Idle.gif`, a vendor
+# `<Area> Vendor.gif` ...). Where the wiki holds the picture under another name, the entry here
+# names it, with the page the picture links to where it links somewhere; `none = true` marks a
+# feature the wiki has no picture of yet. The Worlds subject publishes each on its feature.
+#
+# WHAT AN ENTRY NEEDS
+#
+#   area      the area's name, as the Worlds data names it.
+#   feature   the feature's key: its name, `vendor`, `portal <world>`, or a sprite's name.
+#   file      the wiki's file name, without `File:`; or `none = true`.
+#   link      the page the picture links to, where it links (optional).
+#
+# EVIDENCE: each is the picture Data:Worlds Notes drew for the feature on 2026-10-14, moved here.
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Furnace"
+file = "Forge.gif"
+link = "Forging"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "AnvilG"
+file = "Anvil.gif"
+link = "Smithing"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Doggy"
+file = "Dog_Idle.gif"
+link = "Companions"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Town Marble"
+file = "Town Marble.gif"
+link = "Statues"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Mr Pigibank"
+file = "Mr Pigibank.gif"
+link = "Stamps"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Grasslands Gary"
+file = "Grasslands Gary.gif"
+link = "Tasks/Blunder Hills"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "vendor"
+file = "Blunder Hills Vend.gif"
+link = "Bulder Hills Vendor"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "portal Yum-Yum Desert"
+file = "Desert Portal.gif"
+link = "Worlds"
+
+[[picture]]
+area = "Pet Park"
+feature = "Pet Dog"
+file = "Dog_Idle.gif"
+link = "Companions"
+
+[[picture]]
+area = "Spore Meadows"
+feature = "Oak Tree"
+file = "Oak Tree.png"
+link = "Oak Tree"
+
+[[picture]]
+area = "Froggy Fields"
+feature = "Colosseum"
+file = "Dewdrop Colosseum Sprite.png"
+
+[[picture]]
+area = "Grandfrog's Backyard"
+feature = "Chest"
+file = "Grandfrog's_Gazebo_Entrance.png"
+
+[[picture]]
+area = "Grand Owl Perch"
+feature = "Owl"
+file = "Orion.gif"
+
+[[picture]]
+area = "Spike Surprise"
+feature = "SpikeTrap"
+file = "Spike Trap.gif"
+
+[[picture]]
+area = "Encroaching Forest Villas"
+feature = "Dog Bone"
+file = "Dog Bone (NPC).gif"
+
+[[picture]]
+area = "Tunnels Entrance"
+feature = "Furnace"
+file = "Forge.gif"
+
+[[picture]]
+area = "The Ol' Straightaway"
+feature = "Plat"
+file = "Platinum Node.png"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "DesFurn"
+file = "Alchemy Cauldron.gif"
+link = "Alchemy"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "vendor"
+file = "Yum Yum Grotto Vendor.gif"
+link = "Yum Yum Grotto Vendor"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Obol Altar"
+file = "Obol Altar.gif"
+link = "Obols"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Postboy Pablob"
+file = "Postboy Pablob.gif"
+link = "Post Office"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Clown"
+file = "Clown.gif"
+link = "Arcade"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Vote"
+file = "Voter Slime.gif"
+link = "Bonus Ballot"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Skulls"
+file = "Killroy.gif"
+link = "Killroy"
+
+[[picture]]
+area = "YumYum Grotto"
+feature = "Skull"
+file = "Eclectic_Lazlo.gif"
+link = "Weekly Battles"
+
+[[picture]]
+area = "Salty Shores"
+feature = "Small Fish"
+file = "Fishing Spot.gif"
+
+[[picture]]
+area = "Salty Shores"
+feature = "FishTK"
+file = "Fishing Rack.gif"
+
+[[picture]]
+area = "Faraway Piers"
+feature = "Small Fish"
+file = "Fishing Spot.gif"
+
+[[picture]]
+area = "Faraway Piers"
+feature = "FishTK"
+file = "Fishing Rack.gif"
+
+[[picture]]
+area = "Deepwater Docks"
+feature = "Medium Fish"
+file = "Big_Fishing_Spot.gif"
+
+[[picture]]
+area = "Deepwater Docks"
+feature = "FishTK"
+file = "Fishing Rack.gif"
+link = "Fishing"
+
+[[picture]]
+area = "Deepwater Docks"
+feature = "IslandBoard"
+file = "Island_Expeditions_Board.gif"
+
+[[picture]]
+area = "Deepwater Docks"
+feature = "Raft"
+file = "Island_Expeditions_Boat.gif"
+
+[[picture]]
+area = "Jar Bridge"
+feature = "Flies"
+file = "Fly Nest.png"
+
+[[picture]]
+area = "The Mimic Hole"
+feature = "Colosseum"
+file = "Sandstone Colosseum Sprite.png"
+
+[[picture]]
+area = "Bandit Bob's Hideout"
+feature = "Butterflies"
+file = "Butterfly Bar.png"
+
+[[picture]]
+area = "Heaty Hole"
+feature = "Chest"
+file = "Crypt_of_Snakenhotep_Entrance.png"
+
+[[picture]]
+area = "The Oasis"
+feature = "Kangaroo"
+file = "Poppy.gif"
+
+[[picture]]
+area = "Pincer Plateau"
+feature = "Sentient Cereal"
+file = "Sentient Bowl.png"
+
+[[picture]]
+area = "Up Up Down Down"
+feature = "Fruitflies"
+file = "Grocery Bag.png"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Workbench"
+file = "Construction Table.gif"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Refinery"
+file = "Refinery.gif"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Printer"
+file = "3D Printer.png"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Books"
+file = "Talent Book Library.png"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Deathnote"
+file = "Death Note.png"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "SaltLick"
+file = "Salt Lick.png"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "AutoArm"
+file = "Auto Arm.gif"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "TotemMini"
+file = "EZ Totem.gif"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Drone"
+file = "Critter Drone.gif"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "AC"
+file = "Atom_Collider.png"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "PrayRock"
+file = "Prayer Stone.gif"
+
+[[picture]]
+area = "Inside the Igloo"
+feature = "Chest"
+file = "Frostbite_Towndra_Vendor.gif"
+
+[[picture]]
+area = "Snowfield Outskirts"
+feature = "Colosseum"
+file = "Chillsnap Colosseum Sprite.png"
+
+[[picture]]
+area = "Mamooooth Mountain"
+feature = "Mosquisnow"
+file = "Snowden.png"
+
+[[picture]]
+area = "Overpass of Sound"
+feature = "Flycicle"
+file = "Icicle Nest.png"
+
+[[picture]]
+area = "Equinox Valley"
+feature = "Mirror"
+file = "Equinox Valley Mirror.gif"
+
+[[picture]]
+area = "Outer World Town"
+feature = "PetNest"
+file = "Egg Nest.gif"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Lab"
+file = "Laboratory Mainframe.gif"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Kitchen"
+file = "Cooking Table.gif"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Menu"
+file = "Cooking Menu.gif"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Tome"
+file = "Tome.gif"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Toucan"
+file = "Architect Toucan.gif"
+
+[[picture]]
+area = "TV Outpost"
+feature = "Colosseum"
+file = "Astro Colosseum Sprite.png"
+
+[[picture]]
+area = "Jelly Cube Bridge"
+feature = "Bumble Bee"
+file = "Bee Hive.png"
+
+[[picture]]
+area = "Shelled Shores"
+feature = "Fairy"
+file = "Fairy Hovel.png"
+
+[[picture]]
+area = "Magma Rivertown"
+feature = "Slab"
+file = "The Slab Icon.png"
+
+[[picture]]
+area = "Magma Rivertown"
+feature = "Map"
+file = "Sailing Skill Icon.png"
+
+[[picture]]
+area = "Magma Rivertown"
+feature = "Computer"
+file = "Gaming Skill Icon.png"
+
+[[picture]]
+area = "Magma Rivertown"
+feature = "Altare"
+file = "Divinity Skill Icon.png"
+
+[[picture]]
+area = "Magma Rivertown"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "Magma Rivertown"
+feature = "Toucan2"
+file = "Portale Peacock.gif"
+
+[[picture]]
+area = "Niagrilled Falls"
+feature = "Colosseum"
+file = "Molten Colosseum Sprite.png"
+
+[[picture]]
+area = "The Hole"
+feature = "bonfire"
+file = "Cavern Camp.png"
+
+[[picture]]
+area = "The Great Molehill"
+feature = "Scarab"
+file = "Scarab Nest.png"
+
+[[picture]]
+area = "Mount Doomish"
+feature = "Dust Mote"
+file = "Mote Hovel.png"
+
+[[picture]]
+area = "KattleKruk's Volcano"
+feature = "Kattlekruk"
+file = "Kattlecruk (boss).png"
+
+[[picture]]
+area = "Spirit Village"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "Spirit Village"
+feature = "W6shop"
+file = "Jade_Vendor.gif"
+
+[[picture]]
+area = "Spirit Village"
+feature = "SummStonePed"
+file = "Summoning_Skill_Icon.png"
+
+[[picture]]
+area = "Picnic Bridgeways"
+feature = "Colosseum"
+file = "Whimsical Colosseum Sprite.png"
+
+[[picture]]
+area = "Irrigation Station"
+feature = "Bamboo"
+file = "Bamboo Tree.png"
+link = "Bamboo Tree"
+
+[[picture]]
+area = "Troll Playground"
+feature = "Ladybug"
+file = "Ladybug Nest.png"
+
+[[picture]]
+area = "Lightway Path"
+feature = "Firefly"
+file = "Firefly Nest.png"
+
+[[picture]]
+area = "Dozey Dogpark"
+feature = "Effervescent Eucalyptus"
+file = "Effervescent Eucalyptus Tree.png"
+link = "Effervescent Eucalyptus Tree"
+
+[[picture]]
+area = "Shimmerfin Grove"
+feature = "Chest"
+file = "Storage Chest.gif"
+link = "Storage"
+
+[[picture]]
+area = "Shimmerfin Grove"
+feature = "butler"
+file = "Codfrey.gif"
+
+[[picture]]
+area = "Shimmerfin Grove"
+feature = "Ballot2"
+file = "Meritocracy Slime.gif"
+
+[[picture]]
+area = "Shimmerfin Grove"
+feature = "Whale"
+file = "Whallamus.gif"
+
+[[picture]]
+area = "Shimmerfin Grove"
+feature = "Wavey Wayne"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Refraction Bend"
+feature = "Equinox Broadbass"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Doodle Reef"
+feature = "Doodlefish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Doodle Reef"
+feature = "Ancient Seaweed"
+file = "Ancient Seaweed_Tree.png"
+
+[[picture]]
+area = "Seaweed Street"
+feature = "Eamsy Earl"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Barnacle Curb"
+feature = "Shellslug"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Barnacle Curb"
+feature = "D. Coral"
+file = "Dancing Coral.gif"
+
+[[picture]]
+area = "Balloon Bay"
+feature = "Balloonfish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Balloon Bay"
+feature = "Prehistrium"
+file = "Prehistrium_Ore.png"
+
+[[picture]]
+area = "The Clamworks"
+feature = "Noble Clam"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "The Clamworks"
+feature = "Musselini"
+file = "Mr._Musselini.png"
+
+[[picture]]
+area = "Plastic Basin"
+feature = "Litterfish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Plastic Basin"
+feature = "Litterbug"
+file = "Litterbug Nest.png"
+
+[[picture]]
+area = "Plastic Basin"
+feature = "Skull"
+file = "Billroy.gif"
+
+[[picture]]
+area = "Puffpuff Overpass"
+feature = "Pufferblob"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Pinpoint Summit"
+feature = "Demonblub"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Middle of Nowhere"
+feature = "Spearfish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Coralcave Outskirts"
+feature = "Coralcave Crab"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Coralcave Perimeter"
+feature = "Coralcave Guardian"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Ancient Fissure"
+feature = "Ancientfish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Minefield"
+feature = "Boomy Mine"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Blunder Hills"
+feature = "Bort"
+none = true
+
+[[picture]]
+area = "Dreadnaught Chamber"
+feature = "Dreadnaught Captain"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Sushi Perimeter"
+feature = "Eggroll"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Pirate Upper Deck"
+feature = "Glimbo"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "The Glowing Underbelly"
+feature = "Glowfish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Jellofish Fields"
+feature = "Jellofish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Jellofish Fields"
+feature = "Jelly"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Where the Kelp Meets Trench"
+feature = "Kelpfish"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Trench Precipice"
+feature = "Mantaray"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "YumYum Islands"
+feature = "Medium Fish"
+none = true
+
+[[picture]]
+area = "Minefield"
+feature = "Minehead"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Pirate Mess Hall"
+feature = "Pirate Deckhand"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Pirate Upper Deck"
+feature = "Pirate Underling"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Seaweed Street"
+feature = "Snootie"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Sushi Perimeter"
+feature = "Sushi Station"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Trench Precipice"
+feature = "The Button"
+file = "World 7 Embargo.gif"
+
+[[picture]]
+area = "Deep End of the Koipond"
+feature = "Trench Fish"
+file = "World 7 Embargo.gif"

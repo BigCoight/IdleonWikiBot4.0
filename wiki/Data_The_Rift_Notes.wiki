@@ -22,7 +22,7 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|challenges|41|picture=[[File:Ghost (Event) Idle.gif|40px]]|name=[[Ghost (Event)|Ghost]]}}
+{{TableNote|challenges|41|name=[[Ghost (Event)|Ghost]]}}
 {{TableNote|bonuses|Trap Box Vacuum|link=Trapping}}
 {{TableNote|bonuses|Infinite Stars|link=Star Signs}}
 {{TableNote|bonuses|Skill Mastery|link=The_Rift#Skill_Mastery|description=No in game description. Gain various account wide bonuses based on each skill's total skill level across all players. Bonuses can be seen by going into the rift map and pressing the bonus.}}

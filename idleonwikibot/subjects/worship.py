@@ -6,8 +6,8 @@
   out (the repository keys none of them).
 - **Totems** (`WorshipTotemRepo`, `MapNameRepo`): each totem's map, the Worship
   level and charge it needs, and the soul its waves drop (`WorshipScreenFacts`:
-  ``Soul`` and the totem's number from 1). The game names totems only in their
-  pictures; the names are Data:Worship Notes'.
+  ``Soul`` and the totem's number from 1), and its name (`WorshipTotemRepo`: the
+  game's totem list, and an achievement for a totem the list leaves a placeholder).
 - **Towers** (`ConstructionBuildingRepo`, `WorshipTowerTraitRepo`): tower ``t``
   is the building the screen names it from and its traits: its description,
   level-up materials and two traits with their values.
@@ -60,6 +60,7 @@ def _totems(source: Source, soul: Callable[[str], str]) -> list[dict[str, Any]]:
     return [
         {
             "area": str(maps[one.map_index].name),
+            "name": one.name,
             "level": one.level_requirement,
             "charge": one.charge_cost,
             "soul": soul(f"{screen.soul_prefix}{screen.soul_from + one.index}"),
@@ -139,8 +140,9 @@ class Worship(Subject):
 
     # A prayer is held at level 1 or more: its box starts there.
     prayers = Table("prayer_rows", key="name", files={"prayer_file": "{name}.png"})
-    # The game names a totem only in its picture: a note's totem= names it and its picture.
-    totems = Table("totem_rows", key="number", files={"image_file": lambda _row: None})
+    # The game's name for a totem, from its list and achievements; a note's totem= names one it does not.
+    totems = Table("totem_rows", key="number",
+                   files={"image_file": lambda row: f"{row['name']} Totem.gif" if row.get("name") else None})
     towers = Table("tower_rows", key="name", files={"image_file": "{name}.png"})
     # A note's name= names a rank.
     ranks = Table("rank_rows", key="number", files={"skull_file": "Status Skull{number}.png"})
@@ -158,7 +160,7 @@ class Worship(Subject):
         ]
 
     def totem_rows(self) -> list[dict[str, Any]]:
-        return [one | {"number": at, "default_name": f"Totem {at}"}
+        return [one | {"number": at, "default_name": one["name"] or f"Totem {at}"}
                 for at, one in enumerate(_totems(self.source, _soul(self.source)), 1)]
 
     def tower_rows(self) -> list[dict[str, Any]]:
@@ -172,5 +174,7 @@ class Worship(Subject):
         return _enemies(self.source, "size")
 
     def module_keys(self) -> dict[str, Any]:
-        """The totems, which ``Module:Worlds`` names by their areas."""
-        return {"totems": _totems(self.source, _soul(self.source))}
+        """The totems, which ``Module:Worlds`` names by their areas, each with its picture."""
+        files = {row["number"]: row.get("image_file") for row in self.declare("totems", Worship.totems)["rows"]}
+        return {"totems": [one | ({"file": files[at]} if files.get(at) else {})
+                           for at, one in enumerate(_totems(self.source, _soul(self.source)), 1)]}

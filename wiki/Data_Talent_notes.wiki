@@ -16,13 +16,8 @@ row. See [[Template:TalentNote]] for the parameters.
 |note='''Tool swing speed, therefore only applies to skills that use tools'''
 }}
 {{TalentNote|Arcane Crystals|note=Leveling Up Arcane Crystal's Bonus Calculations are found [[#Leveling Up Arcane Crystal's Bonus|'''HERE''']].}}
-{{TalentNote|Auspicious Aura|note='''The Aura increases in width by 1 initial aura space for every 35 points invested'''}}
 {{TalentNote|Big Pick|note='''This is an active, it must be equipped to your attack bar.'''}}
 {{TalentNote|Blocky Bottles|note='''Investing talent points in one preset will affect 'Meat Shank' for ''both'' presets.'''}}
-{{TalentNote|Blood Marrow|note='''The talent's effect has a hidden cap at talent level 294, making further invested points unnecessary.'''<br>'''Exponential, the formula is'''<br>''Multiplier% = (1 + Bonus%)<sup>TotalLevel</sup>''}}
-{{TalentNote|Book of the Wise
-|max=200
-}}
 {{TalentNote|Bored To Death
 |note='''Respawn Timer means the time left to respawn when a character dies. Not Mob Respawn.'''
 }}
@@ -30,10 +25,8 @@ row. See [[Template:TalentNote]] for the parameters.
 |note='''Five difficulties exists, doesn't stack. Resets every weekly rotation.'''
 }}
 {{TalentNote|Bubble Breakthrough|note='''Brewing on this player means playing as this character when attempting to unlock new bubbles. It does not matter which cauldron the Shaman is in.'''}}
-{{TalentNote|Chaotic Force|note='''Must have the talent leveled for it to cast. 45% chance for Fireball, 40% chance for Tornado, and 15% chance for Volcano.'''}}
 {{TalentNote|Coin Toss|note='''Manual-only skill. Click/tap to activate throwing mode, then click and drag to aim a visible flight path. Launches up to 3 coins per use.'''}}
 {{TalentNote|Colloquial Containers|note='''Unlike most other "each level of this alchemy bubble raises this other talent's max level" cases, this particular talent does not apply across multiple presets and must be invested for all presets where a higher max level for 'Sleepin On The Job' is desired.'''}}
-{{TalentNote|Copper Collector|note='''This is a log10 scaling bonus, which means you get efficiency for every Copper Ore in storage, not just when you hit a power of 10 breakpoint.'''}}
 {{TalentNote|Cranium Cooking|note='''Bonus time is credited upon each kill, and the total progress in seconds is stated above the character sprite once the skill effect ends. The progress score counter is reset upon changing maps.'''}}
 {{TalentNote|Crazy Concoctions|note='''A single activation of the skill lets you throw 3 potions. Hold down and drag behind your character to aim, release when the potion is the color you want to throw.'''
 *'''Red Potion''': Deals AoE damage to enemies
@@ -41,8 +34,8 @@ row. See [[Template:TalentNote]] for the parameters.
 *'''Purple Potion''': Marks enemies, causing them to take more damage
 *'''Yellow Potion''': Debuffs enemies, increasing EXP gained
 *'''Black Potion''': Drop on yourself for temporary invincibility}}
-{{TalentNote|Crystal Countdown|note='''Counts [[Mining]], [[Smithing]], [[Choppin]], [[Fishing]], [[Alchemy]], [[Catching]], [[Trapping]], [[Construction]], and [[Worship]]. Does not affect W4 or later skills. If the level up threshold drops below the current Exp, that skill levels up immediately. The reduction resets to 0% and can begin accumulating again.'''}}
-{{TalentNote|Daggerang|note='''Hits +1 additional target every 30 levels. Launches a projectile that flies in a loop, hitting mobs below and above the player's level. Intercepting the projectile by standing in its path when it returns will reduce its remaining cooldown to 2 seconds.'''}}
+{{TalentNote|Crystal Countdown|note='''If the level up threshold drops below the current Exp, that skill levels up immediately. The reduction resets to 0% and can begin accumulating again.'''}}
+{{TalentNote|Daggerang|note='''Launches a projectile that flies in a loop, hitting mobs below and above the player's level. Intercepting the projectile by standing in its path when it returns will reduce its remaining cooldown to 2 seconds.'''}}
 {{TalentNote|Dimensional Wormhole|note='''Wormhole monsters have progressively larger size, HP, experience and drop rate for the primary loot table only as weaker mobs are killed, but do not trigger crystal/giant monster spawns and do not count toward death note/portal kills.''' <br>
 '''For every wormhole mob killed, one regular monster immediately respawns on the map. The respawn mechanic remains in effect even after the wormhole duration ends - regular monsters will continue to respawn at once until an equal number has been killed.'''}}
 {{TalentNote|Divine Intervention|note='''Has 100% uptime from level 1, with the skill cooldown ending before its effect wears off.'''}}
@@ -51,35 +44,26 @@ row. See [[Template:TalentNote]] for the parameters.
 }}
 {{TalentNote|Energy Bolt|note='''This attack requires a wand in active play.'''}}
 {{TalentNote|Firebomb|note='''Bombs are launched in random upward directions and will explode on higher ledges when they begin to fall.'''}}
-{{TalentNote|Fist of Rage
-|max=200
-}}
 {{TalentNote|Flatulent Spirit|note='''The summoned monster has 2 attacks: it leaves poison clouds that deal damage based on the Chemical Warfare talent level and deals touch damage to poisoned enemies based on its own talent investment.'''}}
 {{TalentNote|Flax Instastring|note=*'''Single target only, damage is based on the current level of the Magic Shortbow skill'''}}
-{{TalentNote|Floor Is Lava|note='''Gain 1 additional volcano every 40 points.'''}}
 {{TalentNote|Godly Creation|note='''The special bonus is up to 4 (12 with [[Stamps#Bribes|Godlier Creation Bribe]]) additional STR, AGI, WIS, or LUK.'''}}
 {{TalentNote|Happy Dude|note=*'''This talent is replaced with one for specialized skills only when you class promote to [[Warrior]], [[Archer]] or [[Mage]].'''}}
-{{TalentNote|Homing Arrows|note='''*The amount of arrows fired increases with 1 every 15 levels invested'''}}
 {{TalentNote|Idle Skilling|note=If you are looking for the cross-over event, go [[Events/Idle_Skilling_Crossover|HERE]]}}
 {{TalentNote|Imbued Shockwaves|note='''Damage and amount of pierced enemies depends on {{Icons|Shockwave Slash|link=Squire#Shockwave Slash|text=Squire's Shockwave Slash}} Talent Lv.}}
 {{TalentNote|Its Your Birthday!|note=*'''See [[#It's_Your_Birthday_Droptable|Droptable]]'''}}
-{{TalentNote|King Of The Remembered|note='''Not breakpointed. Bonus is multiplied by log10(kill count), so intermediate values of 500 and 999 for example will contribute differently to the final effect. Orb kills from separate Divine Knight characters are tracked and added to a cumulative total.'''}}
+{{TalentNote|King Of The Remembered|note='''Orb kills from separate Divine Knight characters are tracked and added to a cumulative total.'''}}
 {{TalentNote|Knightly Disciple|note='''Extra Attacks at levels 24,50,77,110,137,164,190,224,unknown - shockwaves will persist if they were created before the turret begins to despawn. Duration extended further by Voidwalker skill {{Icons|Enhancement Eclipse|link=Voidwalker#Enhancement Eclipse|text=Enhancement Eclipse}}.'''}}
-{{TalentNote|Leaf Thief|note='''This is a log10 scaling bonus, which means you get increased efficiency for every Grass Leaf in storage, not just when you hit a power of 10 breakpoint.'''}}
-{{TalentNote|Lightning Barrage|note='''+1 additional target every 20 levels.'''}}
 {{TalentNote|Log On Logs|note='''This Active buff acts as a Prowess multiplier, so you must have 100% chop chance to see an effect.'''}}
 {{TalentNote|Maestro Transfusion|note='''Affects [[Mining]], [[Smithing]], [[Choppin]], [[Fishing]], [[Alchemy]], [[Catching]], [[Trapping]], [[Worship]], and [[Cooking]]. Reduces [[Laboratory]] Efficiency while not raising EXP. Has no effect on [[Construction]], [[Breeding]], [[Sailing]], [[Divinity]], and [[Gaming]]. Skill effect can be deactivated immediately by entering and exiting a party dungeon, such as the Glacial Basement dungeon in the W3 town.'''}}
 {{TalentNote|Magic Shortbow|note=*'''Cannot be fired "cold" from a neutral stance at nearby enemies. You need to be actively attacking or approaching to attack an enemy on the same floor as you for this to fire.'''}}
-{{TalentNote|Meat Shank|note='''This is a log10 scaling bonus, which means you get increased damage for all of your HP, not just when you hit a power of 10 breakpoint.'''}}
 {{TalentNote|Mega Mongorang|note='''This only affects the dagger's damaging hitbox. The center of the dagger's flight path, and the hitbox for catching the dagger, remain the same as before.'''}}
-{{TalentNote|Meteor Shower|note='''+1 additional meteor every 10 levels. Meteor targeting is completely random and is not guaranteed to hit a monster.'''}}
+{{TalentNote|Meteor Shower|note='''Meteor targeting is completely random and is not guaranteed to hit a monster.'''}}
 {{TalentNote|Mini Fireball|note=Can be upgraded with buying {{Icons|Upgrade Vault Dual Fireballs|text='''Dual Fireballs Upgrade'''}} from [[Upgrade Vault]]}}
 {{TalentNote|Monster Decimator|note='''Additional kills are both Active/AFK and count for opening portals, codex/Apocalypse Zow, and Death Note. Decimator kills do not give any additional exp, drops or money.'''}}
 {{TalentNote|One Step Ahead|note=Bonus Void Talent points for the Voidwalker talent tab.}}
 {{TalentNote|Orb Of Remembrance|note='''Always works while buff active, even if it visually doesn't appear on the map. Though score resets when you switch maps. That way, you can, for example, complete Colloseums without waiting for the Talent's cooldown to reset.'''}}
-{{TalentNote|Overclocked Energy|note='''This is a log10 scaling bonus, which means you get increased damage for all of your MP, not just when you hit a power of 10 breakpoint.'''}}
 {{TalentNote|Piercing Arrow|note=Can be upgraded with buying {{Icons|Upgrade Vault Rapid Arrows|text='''Rapid Arrows Upgrade'''}} from [[Upgrade Vault]]}}
-{{TalentNote|Pirate Flag|note='''Lasts for 6 minutes. Plunderous mobs linger after the Pirate Flag buff expires and give the additional reward based on this skill's level.'''}}
+{{TalentNote|Pirate Flag|note='''Plunderous mobs linger after the Pirate Flag buff expires and give the additional reward based on this skill's level.'''}}
 {{TalentNote|Plunder Ye Deceased|note='''Skull coins auto-loot a few seconds after dropping, and add +1 to a counter shown above the pirate flag. As long as the flag's counter is more than 0 and the number of regular monsters on the map is below its maximum, the number will decrease by 1 after <1 second and respawn one monster. This buff does not expire after Pirate Flag times out and monsters will continue to drop skull coins, but the respawn effect will not take place without Pirate Flag active.'''}}
 {{TalentNote|Polytheism|note='''Allows the Elemental Sorcerer to link to up to 2 gods at a time, with the second determined by the digit in the ones place of this skill, i.e. a level of 11, 21, 31 etc will link to Arctis, with the higher levels only increasing Divinity point gain. Linking to the same god twice through the divinity altar and this skill has no additional effect. '''
 <table class='wikitable mw-collapsible mw-collapsed'>
@@ -96,39 +80,25 @@ row. See [[Template:TalentNote]] for the parameters.
 <tr><td>9</td><td>Bagur</td></tr>
 </table>}}
 {{TalentNote|Precision Power|note='''Clicking this talent in the menu will open a tooltip that indicates whether the squire presently has enough accuracy to trigger this bonus when attacking monsters on the map.'''}}
-{{TalentNote|Printer Go Brrr|note='''Produces all active samples across every character in the account. +1 hour every 40 levels. Capped at 70% chance for no cooldown, even if Talent says more than that.'''}}
-{{TalentNote|Quickness Boots
-|max=200
-}}
-{{TalentNote|Radiant Chainbolt|note='''+1 additional bounce every 10 levels.'''}}
+{{TalentNote|Printer Go Brrr|note='''Produces all active samples across every character in the account.'''}}
 {{TalentNote|Raise Dead|note='''When auto-attacking, this skill is cast immediately once its cooldown ends ''unless'' the talent bar contains enemy-targeting skills (eg tampered injection, energy bolt) and there are no monsters on the map. If the auto-attack feature has a targeting skill selected, the player locks into that skill and will not cast Raise Dead until new monsters spawn. (Last checked 10 August 2024)'''}}
-{{TalentNote|Refinery Throttle|note='''+1 additional cycle every 8 levels. Doesn't affect Polymerization cycles.'''}}
+{{TalentNote|Refinery Throttle|note='''Doesn't affect Polymerization cycles.'''}}
 {{TalentNote|Robbinghood|note='''Directly increases your Drop Rarity stat. This means it applies to all drops, not just monsters.'''}}
-{{TalentNote|Shockwave Slash|note='''Hits +1 additional target every 30 levels.'''}}
 {{TalentNote|Skillage Damage|note='''Counts [[Mining]], [[Smithing]], [[Choppin]], [[Fishing]], [[Alchemy]], [[Catching]], [[Trapping]], [[Construction]], and [[Worship]]'''.}}
 {{TalentNote|Smeltin' Erryday|note='''Both Active and AFK kills count for [[Forging|Forge]] progress. Multikill also counts while AFK, but not active.'''}}
 {{TalentNote|Species Epoch|note='''Uses the levels of the Voidwalker and applies the bonus to all characters.}}
 {{TalentNote|Speedna|note=*'''Only works for each exact threshold of 15% passed. The displayed "Total Bonus" is bugged.'''}}
 {{TalentNote|Teleport|note='''This is an active, it must be equipped to your attack bar. Only works if you are already moving when Teleport activates.'''}}
-{{TalentNote|Tenteyecle|note='''The cooldown reduction increases by 1 second every 200 levels. This has a hidden cap of 4 seconds, despite the in-game text. See [[Talent Book Library]] for different sources of increasing maximum talent book levels. At class level 500 or above, this can also be boosted to a Super Talent by [[Legend Talents]] to increase the level of this talent.'''}}
-{{TalentNote|Tick Tock
-|source=Gives a random max lvl (up to 104(204 With Dream Cloud #9 at [[Equinox]])
-}}
+{{TalentNote|Tenteyecle|note='''See [[Talent Book Library]] for different sources of increasing maximum talent book levels. At class level 500 or above, this can also be boosted to a Super Talent by [[Legend Talents]] to increase the level of this talent.'''}}
 {{TalentNote|Tiptoe Quickness
 |source=Unlock the VIP Library via the Arena in [[Breeding]].
 }}
-{{TalentNote|Toilet Paper Postage
-|note='''Level cap increased by upgrading the [[Alchemy/Kazam_Cauldron#Stamp Tramp|Stamp Tramp Bubble]] (Kazam Cauldron).
-|max=-
-}}
-{{TalentNote|Tornado|note='''Applies 6 tics of damage per second to all enemies it touches. Gain 1 second of duration every 20 points.'''}}
+{{TalentNote|Tornado|note='''Applies 6 tics of damage per second to all enemies it touches.'''}}
 {{TalentNote|Unending Loot Search|note='''[[Elemental Sorcerer]]'s Family Bonus, [[Siege Breaker#Symbols Of Beyond ~g|Symbols Of Beyond]] Talent, [[Pets|Rift Slug Pet]] and [[Equinox|Equinox Symbols]] additional levels don't count as Invested Points. But Passive Bonus still count and will be calculated with them. <br>With this talent invested, when there is 1 empty chest space left in the loot pile, returning boats will deposit their loot and embark on a new voyage right away. Existing chests will have a chance to be upgraded to a higher rarity. If they fail, the loot value of the chest is effectively lost but captains will still gain exp. This skill is more useful for players who cannot frequently check their loot pile.'''}}
-{{TalentNote|Uwu Rawrrr|note='''Lasts for 30 seconds'''}}
 {{TalentNote|Void Trial Rerun|note=<table class='wikitable mw-collapsible mw-collapsed'>
 <tr><th style='width:90%;'>Warning</th></tr>
 <tr><td>Using this skill will set all kills on your VoidWalker to 2 million, but only for mob portals you opened on your '''other''' characters, this means you will gain access to all maps your other characters can access.</br>Kills on portals whose requirement are above 2 million kills will be set to that number instead of 2 million.<tr><td>'''For example:''' The kills on the Green Mushrooms portal will be set to 2 million, but the kills on the Crawlers portal(whose kill requirement is 3M) will be set to 3M.</table>}}
 {{TalentNote|Whirl|note=Can be upgraded with buying {{Icons|Upgrade Vault Massive Whirl|text='''Massive Whirl Upgrade'''}} from [[Upgrade Vault]]}}
-{{TalentNote|Wired In Power|note='''Breakpointed. Talent bonus is multiplied by (total lab level / 10) rounded down to the lower integer.'''}}
 {{TalentNote|Worming Undercover|note='''This is an active, it must be equipped to your attack bar.'''}}
 {{TalentNote|Yea I Already Know|note='''Archer Specialized Skills: [[Smithing]], [[Catching]], and [[Trapping]].'''}}
 {{TalentNote|You're Next|note='''The debuff can only be applied in active play when a wand is equipped. This talent has no effect on AFK combat.'''}}

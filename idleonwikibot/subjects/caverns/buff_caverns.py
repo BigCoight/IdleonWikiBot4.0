@@ -11,8 +11,12 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world5.hole.bell_method_odds import BELL_METHOD_ODDS
+from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world5.hole.bell_action_repo import BellActionRepo
+from idleonwikibot.repos.world5.hole.bell_bonus_repo import BellBonusRepo
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
@@ -36,7 +40,8 @@ def harp_rows(source: Source) -> dict[str, Any]:
     A string's level bonus per level (``HarpStringLVbonus``) is 0 on a string
     the game has not made, whose text is a placeholder. A note's cost (``HarpNewNote_Cost``) is
     ``150 * (1 + k) ** 1.5 * 4.5 ** k`` for the note after the ``k``-th, paid in
-    note ``k - 1`` of the Hole's resources.
+    note ``k - 1`` of the Hole's resources. ``rules`` (`harp_rules`): each later note string makes
+    ``1 / divisor`` of the one before, and the opal string's chance falls as ``opalBase ^ (opals found + 1)``.
     """
     strings = []
     for one in source.repo(HarpStringRepo).as_list:
@@ -51,7 +56,9 @@ def harp_rows(source: Source) -> dict[str, Any]:
     notes = [{"note": 0, "cost": None}] + [
         {"note": k + 1, "cost": round(150 * (1 + k) ** 1.5 * 4.5**k, 2)} for k in range(HARP_NOTES - 1)
     ]
-    return {"strings": strings, "notes": notes}
+    rules = source.repo(published(HARP_RULES)).row()
+    shares = None if rules is None else {"divisor": rules.divisor, "opalBase": rules.opal_base}
+    return {"strings": strings, "notes": notes, "rules": shares}
 
 
 def lamp_rows(source: Source) -> list[dict[str, Any]]:
@@ -198,3 +205,15 @@ def bell_method_rows(source: Source) -> list[dict[str, Any]]:
         {"method": one.index, "text": said(game(one.description)), "baseCost": number(one.base_cost)}
         for one in source.repo(BellMethodRepo).as_list
     ]
+
+
+def bell_bonus_rows(source: Source) -> list[dict[str, Any]]:
+    """The bonuses a ring of the Bell can raise, in the game's order, and what a level of each gives."""
+    return [{"bonus": one.index, "text": said(game(one.description)), "perLevel": number(one.value)}
+            for one in source.repo(BellBonusRepo).as_list]
+
+
+def bell_odds(source: Source) -> dict[str, Any] | None:
+    """A clean's chance to unlock a new method: ``base / max(1, per * owned + 1)``, at most ``most``."""
+    odds = source.repo(published(BELL_METHOD_ODDS)).row()
+    return None if odds is None else {"base": odds.base, "per": odds.per, "most": odds.most}

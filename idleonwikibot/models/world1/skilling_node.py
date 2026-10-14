@@ -29,6 +29,8 @@ class SkillingNode(Model):
     more_items: list[Count | None]
     #: The maps whose characters work this node, by name.
     areas: list[str]
+    #: A catching node's nest: the monster the game draws it as (``BugNest<n>`` for ``Bug<n>``), by name.
+    nest: str = ""
 
     class Meta:
         match_on = "id"

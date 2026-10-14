@@ -27,6 +27,9 @@ this order:
   ``Data:Worlds Notes`` names it.
 
 Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
+
+A feature whose wiki picture is not the one ``Module:Worlds``' rule names carries it: ``file`` and
+``link``, or ``noPicture`` where the wiki has none yet (`overrides/wiki/world_feature_pictures.toml`).
 """
 
 from __future__ import annotations
@@ -47,6 +50,7 @@ from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS, said
@@ -144,6 +148,32 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
     return out
 
 
+def _key(feature: dict[str, Any]) -> str:
+    """A feature's key, as Module:Worlds and its notes name it."""
+    kind = feature["kind"]
+    if kind == "vendor":
+        return "vendor"
+    if kind == "portal":
+        return f"portal {feature['name']}"
+    return str(feature["sprite"] if kind == "sprite" else feature.get("name"))
+
+
+@functools.cache
+def _pictures() -> dict[tuple[str, str], dict[str, Any]]:
+    """Each feature's wiki picture where the module's rule names another (`overrides/wiki/world_feature_pictures.toml`),
+    by area and feature key: ``file`` and ``link``, or ``noPicture``."""
+    found: dict[tuple[str, str], dict[str, Any]] = {}
+    for entry in load("world_feature_pictures").get("picture", []):
+        found[(str(entry["area"]), str(entry["feature"]))] = (
+            {"noPicture": True} if entry.get("none") else
+            {"file": str(entry["file"]), **({"link": str(entry["link"])} if "link" in entry else {})})
+    return found
+
+
+def _pictured(area: str, feature: dict[str, Any]) -> dict[str, Any]:
+    return feature | _pictures().get((area, _key(feature)), {})
+
+
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Every named area's features."""
     monsters = source.repo(MonsterRepo)
@@ -167,7 +197,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                              bosses, critters, spawned.get(int(one.id), []), pictures.get(int(one.id), []),
                              worlds_by_scene)
         if features:
-            areas.append({"map": int(one.id), "name": name, "features": features})
+            areas.append({"map": int(one.id), "name": name, "features": [_pictured(name, f) for f in features]})
     return {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}, "areas": areas}
 
 

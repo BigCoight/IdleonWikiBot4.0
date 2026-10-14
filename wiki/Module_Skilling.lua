@@ -48,7 +48,7 @@ function p.nodes(frame)
     local name = mw.ustring.lower(skill)
     local rows = {}
     for _, one in ipairs(nodes) do
-        local named = (reader().get(name, one.id) or {}).wikiName or one.name
+        local named = (reader().get(name, one.id) or {}).wikiName or one.nest or one.name
         local areas = {}
         for _, area in ipairs(one.areas) do areas[#areas + 1] = T.area(area) end
         rows[#rows + 1] = { key = one.id, cells = {

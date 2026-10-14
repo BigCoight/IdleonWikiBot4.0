@@ -23,5 +23,4 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|opponents|22|image=minehead_Brainhead 2.png}}
 |}

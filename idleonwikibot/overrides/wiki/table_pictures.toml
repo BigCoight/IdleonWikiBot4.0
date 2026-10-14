@@ -1,0 +1,398 @@
+# The wiki file that pictures a row of a bot table, where it is not the file the table's rule names.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+#
+# A table's picture comes from its subject's rule (`files=` on the table, such as
+# `Bubba Bonus {index}.png`). Where the wiki holds a row's picture under another name,
+# or the rule names none (a Post Office shipment), the entry here names the file the wiki
+# already holds, so nothing is uploaded twice and no notes page has to carry it.
+# `Subject.declare` applies each entry to the row it names.
+#
+# WHAT AN ENTRY NEEDS
+#
+#   subject   the subject's wiki name (`Module:<subject>/data.json`).
+#   table     the table's name on its data page.
+#   row       the row's key, as the data page writes it.
+#   field     the row's file field the entry sets (`file_name` where the module adds the extension).
+#   file      the wiki's file name, without `File:`.
+#
+# EVIDENCE: each file is the one the subject's notes page drew for the row on 2026-10-14,
+# moved here from that page.
+
+[[picture]]
+subject = "AtomCollider"
+table = "atoms"
+row = "Silicon - Minehead Currency Printer"
+field = "image_file"
+file = "Silicon - Minehead Money Printer.png"
+
+[[picture]]
+subject = "Bubba"
+table = "bonuses"
+row = "3"
+field = "image_file"
+file = "Bubba Bonus 2.png"
+
+[[picture]]
+subject = "EventShop"
+table = "shop"
+row = "Storage Chest"
+field = "upgrade_file"
+file = "Event Shop Storage Chest.png"
+
+[[picture]]
+subject = "EventShop"
+table = "shop"
+row = "Another Page"
+field = "upgrade_file"
+file = "Extra Page.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Civil War Memory Box"
+field = "image_file"
+file = "Fight Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Locally Sourced Organs"
+field = "image_file"
+file = "Health Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Magician Starterpack"
+field = "image_file"
+file = "Mana Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Box of Unwanted Stats"
+field = "image_file"
+file = "Utility Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Dwarven Supplies"
+field = "image_file"
+file = "Mine Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Blacksmith Box"
+field = "image_file"
+file = "Smith Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Taped Up Timber"
+field = "image_file"
+file = "Chop Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Carepack From Mum"
+field = "image_file"
+file = "Food Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Sealed Fishheads"
+field = "image_file"
+file = "Fish Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Potion Package"
+field = "image_file"
+file = "Alchemy Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Bug Hunting Supplies"
+field = "image_file"
+file = "Catching Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Non Predatory Loot Box"
+field = "image_file"
+file = "Drop Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Deaths Storage Unit"
+field = "image_file"
+file = "DMG Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Utilitarian Capsule"
+field = "image_file"
+file = "Utility2 Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Lazzzy Lootcrate"
+field = "image_file"
+file = "BigZ Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Science Spare Parts"
+field = "image_file"
+file = "Lab Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Trapping Lockbox"
+field = "image_file"
+file = "Trap Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Construction Container"
+field = "image_file"
+file = "Cons Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Crate of the Creator"
+field = "image_file"
+file = "WSP Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Chefs Essentials"
+field = "image_file"
+file = "Cooking Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Myriad Crate"
+field = "image_file"
+file = "Myriad Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Scurvy C'arr'ate"
+field = "image_file"
+file = "Scurvy Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Box of Gosh"
+field = "image_file"
+file = "Divine Shipment.png"
+
+[[picture]]
+subject = "PostOffice"
+table = "boxes"
+row = "Gaming Lootcrate"
+field = "image_file"
+file = "Gaming Shipment.png"
+
+[[picture]]
+subject = "TheRift"
+table = "challenges"
+row = "41"
+field = "picture_file"
+file = "Ghost (Event) Idle.gif"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Civil War Memory Box"
+field = "file_name"
+file = "Fight Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Locally Sourced Organs"
+field = "file_name"
+file = "Health Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Magician Starterpack"
+field = "file_name"
+file = "Mana Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Box of Unwanted Stats"
+field = "file_name"
+file = "Utility Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Dwarven Supplies"
+field = "file_name"
+file = "Mine Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Blacksmith Box"
+field = "file_name"
+file = "Smith Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Taped Up Timber"
+field = "file_name"
+file = "Chop Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Carepack From Mum"
+field = "file_name"
+file = "Food Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Sealed Fishheads"
+field = "file_name"
+file = "Fish Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Potion Package"
+field = "file_name"
+file = "Alchemy Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Bug Hunting Supplies"
+field = "file_name"
+file = "Catching Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Non Predatory Loot Box"
+field = "file_name"
+file = "Drop Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Deaths Storage Unit"
+field = "file_name"
+file = "DMG Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Utilitarian Capsule"
+field = "file_name"
+file = "Utility2 Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Lazzzy Lootcrate"
+field = "file_name"
+file = "BigZ Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Science Spare Parts"
+field = "file_name"
+file = "Lab Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Trapping Lockbox"
+field = "file_name"
+file = "Trap Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Construction Container"
+field = "file_name"
+file = "Cons Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Crate of the Creator"
+field = "file_name"
+file = "WSP Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Chefs Essentials"
+field = "file_name"
+file = "Cooking Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Myriad Crate"
+field = "file_name"
+file = "Myriad Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Scurvy C'arr'ate"
+field = "file_name"
+file = "Scurvy Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Box of Gosh"
+field = "file_name"
+file = "Divine Shipment"
+
+[[picture]]
+subject = "PostOffice"
+table = "calculator"
+row = "Gaming Lootcrate"
+field = "file_name"
+file = "Gaming Shipment"
+
+[[picture]]
+subject = "Worship"
+table = "totems"
+row = "1"
+field = "image_file"
+file = "Goblin Gorfest Totem.gif"

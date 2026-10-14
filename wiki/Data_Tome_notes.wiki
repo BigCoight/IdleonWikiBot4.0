@@ -41,7 +41,6 @@ other, so the join keeps working whatever the page calls a metric.
 {{TomeNote|Gold Bar Sailing Treasure Owned|display=Gold Bar [[Sailing]] Treasure Owned}}
 {{TomeNote|Highest Captain LV|display=Highest [[Sailing|Captain]] LV}}
 {{TomeNote|Highest Crop OG|display=Highest [[Farming|Crop OG]]}}
-{{TomeNote|Highest Drop Rate Multi|display=Highest Drop Rarity Multi}}
 {{TomeNote|Highest Immortal Snail LV|display=Highest [[Gaming|Immortal Snail]] LV}}
 {{TomeNote|Highest Killroy Score on a Mage|display=Highest [[Killroy's Slaughterhouse|Killroy]] Score on a [[Mage]]}}
 {{TomeNote|Highest Killroy Score on a Warrior|display=Highest [[Killroy's Slaughterhouse|Killroy]] Score on a [[Warrior]]}}
@@ -85,7 +84,6 @@ other, so the join keeps working whatever the page calls a metric.
 {{TomeNote|Total Colosseum Score|display=Total [[Colosseum]] Score}}
 {{TomeNote|Total Construct Buildings LV|display=Total [[Construction|Construct]] Buildings LV}}
 {{TomeNote|Total Cooking Meals LV|display=Total [[Cooking]] Meals LV}}
-{{TomeNote|Total Coral Reef upgrades|display=Total Coral Reef Upgrades}}
 {{TomeNote|Total Crops Discovered|display=Total [[Farming|Crops]] Discovered}}
 {{TomeNote|Total Digits of all Cavern Resources|display=Total Digits of all [[Cavern]] Resources}}
 {{TomeNote|Total Digits of all Deathnote Kills|display=Total Digits of all [[Deathnote]] Kills}}
@@ -107,7 +105,7 @@ other, so the join keeps working whatever the page calls a metric.
 {{TomeNote|Total Sigil LV|display=Total [[Alchemy#Sigils|Sigil]] LV}}
 {{TomeNote|Total Summoning Boss Stone victories|display=Total [[Summoning]] Boss Stone victories}}
 {{TomeNote|Total Summoning Upgrades LV|display=Total [[Summoning]] Upgrades LV}}
-{{TomeNote|Total Talent Max LV (Tap for more info)|display=Total Talent Max LV|note=(This includes [[Star Talents]])}}
+{{TomeNote|Total Talent Max LV (Tap for more info)|note=(This includes [[Star Talents]])}}
 {{TomeNote|Total Tasks Completed|display=Total [[Tasks]] Completed}}
 {{TomeNote|Total Vial LV|display=Total [[Alchemy/Vials|Vial]] LV}}
 {{TomeNote|Tournaments Registrations|display=[[Tournament|Tournaments]] Registrations}}

@@ -11,14 +11,19 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
+from idleonwikibot.repos.talent.talent_cap_bubble_facts import TalentCapBubbleFacts
 from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
     TalentEnhancementThresholdFacts,
 )
+from idleonwikibot.repos.talent.talent_pick_facts import TalentPickFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.talent.talent_total_bonus_facts import TalentTotalBonusFacts
 from idleonwikibot.subjects.islands import island_title
 from idleonwikibot.subjects.shared import name_key, scaling
 
@@ -70,6 +75,7 @@ def _book(one: TalentBook, item_name: Callable[[str], str] = str) -> dict[str, A
         "perPurchase": one.per_purchase,
         "island": island_title(one.island) if one.island else None,
         "phrase": one.phrase.replace("_", " "),
+        "dream": one.dream,
         # A liquid by its number, as the Alchemy data writes one (`Liquid1` is 1); another item by its name.
         "liquid": int(one.currency[len(LIQUID):]) if one.currency.startswith(LIQUID) else None,
         "currency": item_name(one.currency) if one.currency and not one.currency.startswith(LIQUID) else None,
@@ -126,12 +132,53 @@ def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
             for talent, pairs in found.items()}
 
 
-def _raised_by(source: Source) -> dict[int, list[str]]:
-    """Each talent whose highest level other talents raise: their names, each once (`TalentCapBoosterFacts`)."""
+def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent whose highest level other talents raise: the level they raise it from and their names,
+    each once (`TalentCapBoosterFacts`)."""
     names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
-    out: dict[int, list[str]] = {}
+    out: dict[int, dict[str, Any]] = {}
     for one in source.repo(TalentCapBoosterFacts).as_list:
-        out[one.talent] = list(dict.fromkeys(names[each] for each in one.boosters if each in names))
+        out[one.talent] = {"capBase": int(one.base),
+                           "capRaisedBy": list(dict.fromkeys(names[each] for each in one.boosters if each in names))}
+    return out
+
+
+def _cap_from(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent whose highest level is a bubble's level plus a meal's bonus (`TalentCapBubbleFacts`)."""
+    return {int(one.talent): {"least": int(one.least), "bubble": one.bubble, "meal": one.meal}
+            for one in source.repo(TalentCapBubbleFacts).as_list}
+
+
+def _rules(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent's bounds, buff time and the attacks its cast picks, names for ids (`TalentBonusRuleFacts`),
+    how the talent screen totals its bonus (`TalentTotalBonusFacts`), and the skills Crystal Countdown
+    picks from and the modulo Polytheism's god is picked by (`TalentPickFacts`)."""
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    out: dict[int, dict[str, Any]] = {}
+    for one in source.repo(TalentBonusRuleFacts).as_list:
+        row: dict[str, Any] = {}
+        if one.bounds:
+            row["bounds"] = [{key: value for key, value in bound.model_dump().items() if value is not None}
+                             for bound in one.bounds]
+        if one.buff is not None:
+            buff = one.buff
+            row["buff"] = {key: value for key, value in {
+                "seconds": buff.seconds, "bonus": buff.bonus,
+                "raisedBy": names.get(int(buff.raised_by)) if buff.raised_by is not None else None,
+                "raisedBonus": buff.raised_bonus}.items() if value is not None}
+        if one.casts:
+            row["casts"] = [{"talent": names.get(int(cast.talent), str(cast.talent)), "chance": cast.chance}
+                            for cast in one.casts]
+        out[int(one.talent)] = row
+    picks = source.repo(TalentPickFacts).row()
+    if picks is not None:
+        skills = [str(one.name).replace("_", " ") for one in source.repo(SkillRepo).as_list]
+        # The pick indexes `Lv0`, whose slot 0 is the class level: skill n is `SkillNames[n - 1]`.
+        out.setdefault(picks.skill_talent, {})["skills"] = skills[picks.first_skill - 1:picks.last_skill]
+        out.setdefault(picks.god_talent, {})["godByLevelModulo"] = picks.digits
+    for total in source.repo(TalentTotalBonusFacts).as_list:
+        out.setdefault(int(total.talent), {})["screenTotal"] = {
+            key: value for key, value in {"scale": total.scale, "per": total.per}.items() if value is not None}
     return out
 
 
@@ -152,6 +199,8 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     shelf = source.repo(TalentBookRepo)
     files = pictures()
     raised = _raised_by(source)
+    cap_from = _cap_from(source)
+    rules = _rules(source)
     feeds = _feeds(source)
     enhanced = _enhanced_at(source)
     item_name = _item_names(source)
@@ -178,7 +227,9 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "enhancement": _talent_said(one.enhancement),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id)), item_name),
-                **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
+                **raised.get(one.id, {}),
+                **({"capFrom": cap_from[one.id]} if one.id in cap_from else {}),
+                **rules.get(one.id, {}),
                 **({"feeds": feeds[one.id]} if one.id in feeds else {}),
                 **({"enhancedAt": enhanced[one.id]} if one.id in enhanced else {}),
             }

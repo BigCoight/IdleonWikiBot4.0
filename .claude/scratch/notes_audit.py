@@ -1,6 +1,7 @@
 """The notes check: every note on the wiki, failing on one that states a game fact the bot can publish.
 
     python .claude/scratch/notes_audit.py [--version 1.22] [--sections-root DIR] [--out REPORT.json] [--render]
+        [--data PAGES.json]
 
 Read-only: pages are read through api.php, nothing is written and no login is
 made. Every ``Data:`` notes page and every page calling a Cargo note template
@@ -19,8 +20,14 @@ is read, and three tests run:
 - **drawn** (``--render``, ``notes_drawn.py``): each note against the cell the
   module draws with the notes page emptied; a note repeating that cell, or
   giving numbers it does not hold, fails.
+- **cargo** (``notes_cargo.py``): each Cargo note template's value against the
+  data page its table draws (TalentNote against ``Module:Talent/data.json``,
+  TomeNote against ``Module:Tome/data.json``); a value the data holds, or one
+  differing from it, fails. ``--data`` names a JSON file of data pages (title to
+  page) read in place of the live ones, to check a branch before it publishes.
 
-A flagged note kept on purpose is listed in ``.claude/scratch/W43/notes_left.json``
+A flagged note kept on purpose is listed in ``.claude/scratch/W43/notes_left.json``,
+``.claude/scratch/W52/notes_kept.json`` or ``.claude/scratch/W54/notes_kept.json``
 (``page``, ``template``, ``row``, ``field``, ``reason``). The check fails on
 any flagged note that file does not list; a listed note no longer flagged is
 reported as stale. Exit status 1 on a failure.
@@ -40,6 +47,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+from notes_cargo import cargo_flags  # noqa: E402
 from notes_drawn import drawn_flags  # noqa: E402
 
 import idleonwikibot.subjects  # noqa: E402
@@ -54,7 +62,7 @@ W43 = ROOT / ".claude" / "scratch" / "W43"
 LEFT = W43 / "notes_left.json"
 BONUS_ROWS = W43 / "bonus_rows.json"
 #: Notes kept on purpose after the drawn test, a row of ``*`` standing for every row of the column.
-KEPT = ROOT / ".claude" / "scratch" / "W52" / "notes_kept.json"
+KEPT = (ROOT / ".claude" / "scratch" / "W52" / "notes_kept.json", ROOT / ".claude" / "scratch" / "W54" / "notes_kept.json")
 #: The note templates: ``TableNote`` names its table first, the Cargo ones are the table.
 TEMPLATES = ("TableNote", "CompanionNote", "EnemyNote", "GemShopNote", "NPCNote", "QuestNote", "SpelunkingNote",
              "TalentNote", "TomeNote", "TasksNote", "CavernsNote", "SkillMasteryNote", "SailingNote",
@@ -162,6 +170,8 @@ def main() -> int:
     parser.add_argument("--out", type=pathlib.Path)
     parser.add_argument("--render", action="store_true",
                         help="also compare every note with the cell the game draws (about 15 minutes)")
+    parser.add_argument("--data", type=pathlib.Path,
+                        help="a JSON file of data pages (title to page) read in place of the live pages")
     args = parser.parse_args()
 
     wiki = Wiki(DEFAULT_API)
@@ -170,7 +180,7 @@ def main() -> int:
     duplicates = {(one["page"], one["list"], one["row"]) for one in
                   json.loads(BONUS_ROWS.read_text(encoding="utf-8"))["duplicates"]} if BONUS_ROWS.exists() else set()
     left = json.loads(LEFT.read_text(encoding="utf-8")) if LEFT.exists() else []
-    kept = json.loads(KEPT.read_text(encoding="utf-8")) if KEPT.exists() else []
+    kept = [one for path in KEPT if path.exists() for one in json.loads(path.read_text(encoding="utf-8"))]
     allowed = {(one["page"], one["template"], one["row"], one["field"]) for one in left + kept}
 
     flagged: list[dict[str, Any]] = []
@@ -183,6 +193,8 @@ def main() -> int:
         elif not MARKUP.search(said) and len(said) >= 8 and " " in said and re.sub(r"\s+", " ", said.replace("_", " ")).lower() in strings:
             flagged.append(one | {"test": "game string", "why": "the value is the game's own string"})
 
+    data = json.loads(args.data.read_text(encoding="utf-8")) if args.data else None
+    flagged += cargo_flags(wiki, list(notes(texts)), data)
     if args.render:
         flagged += drawn_flags(wiki, texts)
 

@@ -71,7 +71,6 @@ A line that matches no row, or a call missing its closing
  <li>Level 4 {{ItemDisplay|Inventory Bag F}}</li>
  <li>Level 5 {{ItemDisplay|Inventory Bag H}}</li>
 </ul>}}
-{{TasksNote|Blunder Hills|Merit Shop|5|note=4-40% To drop 1 Key, depending on Purchase LVL}}
 {{TasksNote|Blunder Hills|Merit Shop|7|note=Although it says "higher," [[Baba Yaga]] & [[Dr Defecaus]] will not drop the books without this merit.}}
 {{TasksNote|Yum Yum Desert|Maximum Efficiency|1|note="Different skills" means that having two characters with high enough efficiency in the same skill will not count.}}
 {{TasksNote|Yum Yum Desert|Maximum Efficiency|8|note=As there are only 6 [[Skills]] with efficiency, this task is not completable.}}

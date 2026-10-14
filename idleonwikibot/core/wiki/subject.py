@@ -36,6 +36,7 @@ sources while the page renders).
 
 from __future__ import annotations
 
+import functools
 import importlib
 import json
 import pkgutil
@@ -72,6 +73,7 @@ from idleonwikibot.core.wiki.table import (
     Table,
     Tabs,
 )
+from idleonwikibot.repos.overrides import load
 
 
 class Subject:
@@ -180,6 +182,7 @@ class Subject:
         rows = self.rows_of(table)
         if isinstance(table, Table) and not table.columns:
             out = self._declare_data(table, rows)
+            _pictured(self.wiki_name(), name, table, out["rows"])
         else:
             out = self._declare_drawn(table, rows)
         out["fields"] = _fields_of(out)
@@ -638,3 +641,20 @@ def discover(package: ModuleType) -> list[type[Subject]]:
 
 __all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
            "Tabs", "discover", "expanded"]
+
+
+@functools.cache
+def _table_pictures() -> dict[tuple[str, str, str], dict[str, str]]:
+    """Each row's wiki file where it is not its table's rule's (`overrides/wiki/table_pictures.toml`),
+    by subject, table and row key: the file field and the file."""
+    found: dict[tuple[str, str, str], dict[str, str]] = {}
+    for entry in load("table_pictures").get("picture", []):
+        key = (str(entry["subject"]), str(entry["table"]), str(entry["row"]))
+        found.setdefault(key, {})[str(entry["field"])] = str(entry["file"])
+    return found
+
+
+def _pictured(subject: str, name: str, table: Table, rows: list[dict[str, Any]]) -> None:
+    """Sets each row's file the picture override names for it."""
+    for row in rows:
+        row.update(_table_pictures().get((subject, name, str(row.get(table.key))), {}))

@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import figure, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.misc.killroy_shop_limits import KILLROY_SHOP_LIMITS
 from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyShopBonus,
     KillroySkullShopOffer,
@@ -31,6 +32,7 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
+from idleonwikibot.repos.published import published
 
 #: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
 PLACES = 9
@@ -81,6 +83,7 @@ def shop_bonus(bonus: KillroyShopBonus) -> dict[str, Any]:
 
 
 def offer_row(source: Source, offer: KillroySkullShopOffer) -> dict[str, Any]:
+    limit = source.repo(published(KILLROY_SHOP_LIMITS)).row()
     return {
         "offer": offer.offer,
         "tier": offer.tier,
@@ -91,6 +94,8 @@ def offer_row(source: Source, offer: KillroySkullShopOffer) -> dict[str, Any]:
         "quantity": offer.quantity,
         "rewards": [{"item": source.item_name(one.item), "share": one.share} for one in offer.rewards],
         "bonus": shop_bonus(offer.bonus) if offer.bonus else None,
+        # How many the shop sells a week, where it limits them (`killroy_shop_limits`).
+        "weeklyLimit": limit.limit if limit is not None and limit.offer == offer.offer else None,
     }
 
 

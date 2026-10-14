@@ -10,8 +10,10 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.npc.npc import Npc
+from idleonwikibot.models.npc.npc_appearance import NpcAppearance
 from idleonwikibot.models.npc.npc_place import PlacementEvidence
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.npc.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.subjects.shared import name_key
@@ -65,6 +67,13 @@ def placed(one: Npc, worlds: dict[str, str]) -> tuple[str, str]:
     return location, world
 
 
+def _appears(shown: NpcAppearance) -> dict[str, Any]:
+    """When the game shows an NPC, as the data page writes it."""
+    said = shown.model_dump(exclude_none=True)
+    names = {"first_level": "firstCharacterLevel", "highest_level": "highestLevel", "talk_level": "talkLevel"}
+    return {names.get(key, key): value for key, value in said.items() if key != "npc" and value != []}
+
+
 def npc_rows(source: Source) -> list[dict[str, Any]]:
     """Each NPC's infobox facts.
 
@@ -80,10 +89,12 @@ def npc_rows(source: Source) -> list[dict[str, Any]]:
     where somebody adding one looks.
 
     ``cardGrant`` is set on an NPC whose first meeting hands over cards; the
-    infobox reads it straight from this page.
+    infobox reads it straight from this page. ``appears`` is set on an NPC the
+    game shows only from a level or to some classes (`NpcAppearanceFacts`).
     """
     rows: list[dict[str, Any]] = []
     grants = card_grants(source)
+    appearance = source.repo(NpcAppearanceFacts)
     worlds = {key: one.world for key, one in source.repo(MapRepo).items()}
     for key, one in source.repo(NpcRepo).items():
         head = one.head
@@ -104,6 +115,10 @@ def npc_rows(source: Source) -> list[dict[str, Any]]:
                 "mothersMaidenName": str(getattr(head, "mothers_maiden_name", "") or ""),
             }
         )
+        shown = appearance.get(str(one.internal_name))
+        if shown is not None:
+            # Read from the JSON by the infobox, like ``cardGrant``, not stored in Cargo.
+            rows[-1]["appears"] = _appears(shown)
         grant = grants.get(str(one.internal_name))
         if grant is not None:
             # Read from the JSON by Module:NPC's p.card, not stored in Cargo.

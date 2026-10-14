@@ -25,5 +25,4 @@ A line that matches no row, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Note
 {{TableNote|upgrades|More Sides|effect=Increase the number of sides of each Dice by +{1 per level}, so your highest possible dice roll is now higher!}}
-{{TableNote|bonuses|3|image=[[File:Bubba Bonus 2.png|link=]]}}
 |}

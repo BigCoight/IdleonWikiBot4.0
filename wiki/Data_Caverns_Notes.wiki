@@ -31,9 +31,7 @@ A line that matches nothing in the tables, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Display !! Text !! Approve !! Reject !! Note !! Description !! Challenge
 <!-- The Bell's actions: the editors' wording, with icons and the tables of bonuses and chances. -->
-{{TableNote|Bell|0|display=Ring the bell to get +1 LV of a random bonus!{{Tooltip|Bonuses scale linearly|*}} <table><tr><td>+10% Bucket Fill Rate</td><td>+10% Harp Note Gains</td><td>+0.5% Extra Rupie Chance</td></tr><tr><td>+0.5% All Villager EXP</td><td>+0.3% Daily Lamp Wished</td><td>+2% Double Torch Chance</td></tr></table>}}
 {{TableNote|Bell|1|display=Ping the bell to find an {{CurrencyIcon|Opal|text=Opal}} instantly!}}
-{{TableNote|Bell|2|display=Clean the bell for a % chance to unlock a new improvement method!<br><table><tr><td colspan = "3"><u>Base Chances<u></td></tr><tr><td></td><td>60%</td><td>33%</td></tr><tr><td>23%</td><td>17%</td><td>14%</td></tr></table>}}
 {{TableNote|Bell|3|display=Renew the bell to reset all bonuses... but you keep improvement methods and opals! (Only Resets Ring cost, used after you get +2 ping from schematic)}}
 <!-- The Justice monument: names the wiki spells differently, and each case's cells the editors wrote. -->
 {{TableNote|JusticeNpc|1|display=Reanimated Hand}}
@@ -73,9 +71,6 @@ your own text in. See [[Template:TableNote]] for the parameters.
 {{TableNote|schematics|6|note='''Capped at 14'''}}
 {{TableNote|majiks2|1|note=if you dont have [[Pets|King Doot pet]]<br>Get the link bonuses from these gods(can pick 1 god per level)<br>if you do have [[Pets|King Doot pet]]<br>+(15 per lvl)% All stat}}
 {{TableNote|studies|4|note=starts at 12% and caps at 32% (lvl 7)}}
-{{TableNote|harpStrings|2|note=This decreases each time an opal is found.}}
-{{TableNote|harpStrings|4|note=(1/4 of C)}}
-{{TableNote|harpStrings|6|note=(1/16 of C)}}
 {{TableNote|justiceRewards|footer|note='''Cap:''' Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount}}
 {{TableNote|braveryRewards|footer|note='''Cap:''' Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount}}
 {{TableNote|rupies|footer|note='''Req:''' In order to obtain the listed rupie, this amount must be held}}

@@ -6,6 +6,14 @@ from typing import Any
 
 from idleonwikibot.models.world3.worship import WorshipTotem
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.overrides import load
+
+#: The `RANDOlist` entry naming the totems, by its name in `overrides/tables/randolist.toml`.
+TOTEM_NAMES = "td_areas"
+#: How that list writes a totem it does not name.
+PLACEHOLDER = "Tower_Defence_"
 
 
 class WorshipTotemRepo(Repository[WorshipTotem]):
@@ -24,8 +32,12 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
     columns_from = "WorshipBASEinfos"
     category = "Worlds/3"
 
+    lists: RandoListRepo
+    achievements: AchievementRepo
+
     def build(self) -> None:
         maps = self._maps(self.section("WorshipMapType"))
+        names = self._names()
         for index, row in enumerate(self.section("WorshipBASEinfos")):
             if index not in maps:
                 self.version.problem(
@@ -33,12 +45,29 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
                 )
             try:
                 totem = WorshipTotem.from_row(
-                    row, index=index, map_index=maps.get(index, 0)
+                    row, index=index, map_index=maps.get(index, 0), name=names.get(index, "")
                 )
             except ValueError as error:
                 self.version.problem(f"WorshipBASEinfos row {index}: {error}")
                 continue
             self.add(str(index), totem)
+
+    def _names(self) -> dict[int, str]:
+        """Each totem's name: the game's totem list, and for a placeholder in it the name its
+        achievement gives (`overrides/names/worship_totem_names.toml`), kept only while that
+        achievement's description still holds it."""
+        found = {at: name for at, name in enumerate(self.lists.elements(TOTEM_NAMES))
+                 if not name.startswith(PLACEHOLDER)}
+        for entry in load("worship_totem_names").get("totem", []):
+            index, name = int(entry["index"]), str(entry["name"])
+            # The achievements are keyed and described with the game's underscores as spaces.
+            achievement = self.achievements.get(str(entry["achievement"]).replace("_", " "))
+            if achievement is None or name.replace("_", " ") not in str(achievement.description):
+                self.version.problem(f"WorshipTotemRepo: achievement {entry['achievement']!r} no longer names "
+                                     f"totem {index} {name!r}")
+                continue
+            found.setdefault(index, name)
+        return {at: name.replace("_", " ") for at, name in found.items()}
 
     def _maps(self, entries: Any) -> dict[int, int]:
         """Totem number to the map it is on, from a table written the other way.

@@ -316,3 +316,12 @@ def test_build_122_chapter_rows_carry_their_read_chances(extracted: Callable[[st
     assert fourth["thresholds"] == [100, 4000, 100000, 2500000]
     assert fourth["readChances"] == [0, 0, 0, 0.125]
     assert (fourth["leastPages"], fourth["tryChance"]) == (2500000, 0.125)
+
+
+def test_the_ball_offer_is_limited_to_fifty_a_week(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.killroy import shop
+
+    rows = {row["offer"]: row for row in shop(Source.for_version(extracted("1.22")))}
+    assert rows[5]["weeklyLimit"] == 50
+    assert rows[4]["weeklyLimit"] is None

@@ -88,6 +88,9 @@ class TalentBook(Model):
     per_purchase: Numeric | None = None
     island: str = ""
     phrase: str = ""
+    #: The dream cloud, numbered as the game shows it, whose completion the
+    #: book's range needs (the Liquid Shop's climbs need Dream Cloud #9).
+    dream: int | None = None
     #: The item ``cost`` is paid in, where the shop takes more than one (the
     #: Liquid Shop's liquids, ``Liquid1``); ``cost`` is then the first purchase's.
     currency: str = ""

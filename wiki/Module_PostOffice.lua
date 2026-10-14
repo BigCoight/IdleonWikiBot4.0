@@ -156,9 +156,8 @@ layout.calculator = {
         {
             kind = 'plain',
             id = 'fileName',
-            field = 'no_file',
+            field = 'file_name',
             empty = '',
-            noted = { note = 'picture', table = 'boxes', key = 'name' },
         },
         { kind = 'plain', field = 'max' },
         { kind = 'plain', field = 'textArr1' },

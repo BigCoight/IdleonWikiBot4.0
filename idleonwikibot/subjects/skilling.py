@@ -5,7 +5,8 @@
   each node's game name, the item it yields (the item with the node's own id),
   the least efficiency for a first chance, for every hit and for two, three and
   four items a hit, from the game's ``ChanceToHarvest`` and ``OreValue`` rules
-  with no other bonus; its EXP and the maps whose characters work it.
+  with no other bonus; its EXP and the maps whose characters work it; a catching
+  node's nest, by the nest monster's name.
 - **Fish** (`FishingPoolRepo`): each pool's fish by depth (the pool's slot,
   from 0), the efficiency it needs, its EXP and its attack.
 - **Anvil points** (`AnvilPointCostFacts`): each step's drop, the points it
@@ -41,7 +42,7 @@ def _nodes(source: Source) -> dict[str, list[dict[str, Any]]]:
             "id": one.id, "name": one.name, "product": source.item_name(one.id),
             "firstChance": one.first_chance, "everyHit": one.every_hit,
             "twoItems": two, "threeItems": three, "fourItems": four,
-            "exp": one.exp, "areas": one.areas,
+            "exp": one.exp, "areas": one.areas, **({"nest": one.nest} if one.nest else {}),
         })
     return out
 

@@ -54,3 +54,10 @@ def test_build_122_draws_pictures_the_code_makes(extracted: Callable[[str], Vers
     assert {"Raft", "IslandBoard"} <= set(sprites)
     portals = [one["world"] for one in areas["Blunder Hills"] if one["kind"] == "portal"]
     assert portals == ["Yum-Yum Desert"]
+
+
+def test_a_feature_carries_the_wiki_s_picture_where_the_rule_names_another(extracted: Callable[[str], Version]) -> None:
+    areas = {one["name"]: one for one in worlds._payload(Source.for_version(extracted("1.22")), "1.22")["areas"]}
+    furnace = next(one for one in areas["Blunder Hills"]["features"] if one.get("sprite") == "Furnace")
+    assert (furnace["file"], furnace["link"]) == ("Forge.gif", "Forging")
+    assert sum("file" in one or "noPicture" in one for area in areas.values() for one in area["features"]) == 130

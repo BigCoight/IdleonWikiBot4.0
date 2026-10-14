@@ -144,6 +144,32 @@ function p.card(frame)
     return ''
 end
 
+-- When the game shows an NPC: from a level, or to some classes; and the level it talks from.
+function p.appears(frame)
+    local name = mw.text.trim(frame.args[1] or '')
+    for _, one in ipairs(data.npcs) do
+        if one.name == name and one.appears then
+            local shown, lines = one.appears, {}
+            if shown.firstCharacterLevel then
+                lines[#lines + 1] = "From the first character's class level {{Numdisplay|" .. shown.firstCharacterLevel .. '}}'
+            end
+            if shown.highestLevel then
+                lines[#lines + 1] = 'From a character at class level {{Numdisplay|' .. shown.highestLevel .. '}}'
+            end
+            if shown.classes then
+                local classes = {}
+                for _, class in ipairs(shown.classes) do classes[#classes + 1] = '[[' .. class .. ']]' end
+                lines[#lines + 1] = 'To a ' .. mw.text.listToText(classes, ', ', ' or ')
+            end
+            if shown.talkLevel then
+                lines[#lines + 1] = 'Talks from class level {{Numdisplay|' .. shown.talkLevel .. '}}'
+            end
+            return frame:preprocess(table.concat(lines, '<br>'))
+        end
+    end
+    return ''
+end
+
 local function byName(name)
     for _, one in ipairs(data.npcs) do
         if one.name == name or one.nameKey == name then return one end

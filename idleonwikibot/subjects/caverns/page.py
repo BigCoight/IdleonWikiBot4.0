@@ -31,7 +31,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     - ``justiceCases``: every case the Justice monument can bring;
     - ``justiceEndings``: its judge's two end-of-run lines, with no chest and with some;
     - ``justiceChanges``: the Justice changes no one case makes (a speaker's arrival, a mark, each case);
-    - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellActions``, ``bellMethods``:
+    - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellActions``, ``bellMethods``, ``bellBonuses`` (what a
+      ring raises), ``bellOdds`` (a clean's chance to unlock a method):
       the buff caverns.
     """
     villagers, layers = villager_rows(), layer_rows()
@@ -67,6 +68,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "gambit": buff_caverns.gambit_rows(source),
         "bellActions": buff_caverns.bell_action_rows(source),
         "bellMethods": buff_caverns.bell_method_rows(source),
+        "bellBonuses": buff_caverns.bell_bonus_rows(source),
+        "bellOdds": buff_caverns.bell_odds(source),
     }
 
 
@@ -89,6 +92,7 @@ class Caverns(Subject):
     gambit = Table("_gambit_rows", key="bonus", notes=False)
     bellActions = Table("_bellActions_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
     bellMethods = Table("_bellMethods_rows", key="method", notes=False)  # noqa: N815 - the module's name for the table
+    bellBonuses = Table("_bellBonuses_rows", key="bonus", notes=False)  # noqa: N815 - the module's name for the table
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
     @functools.cached_property
@@ -145,9 +149,13 @@ class Caverns(Subject):
     def _bellMethods_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["bellMethods"])
 
+    def _bellBonuses_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["bellBonuses"])
+
     def _no_rows(self) -> list[dict[str, Any]]:
         return []
 
     def _page_values(self) -> dict[str, Any]:
         found = self._found()
-        return {name: found[name] for name in ("grids", "majiks", "fountain", "braveryLines", "justiceEndings", "harp", "jars")}
+        return {name: found[name] for name in ("grids", "majiks", "fountain", "braveryLines", "justiceEndings", "harp", "jars",
+                                               "bellOdds")}
