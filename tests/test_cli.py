@@ -35,6 +35,7 @@ COMMANDS = (
     "wiki-prose",
     "wiki-data",
     "wiki-update",
+    "wiki-publish",
     "wiki-preview",
     "wiki-module",
     "wiki-pages",
@@ -50,6 +51,7 @@ COMMANDS = (
     "logic",
     "sections",
     "new-repo",
+    "new-fact",
     "new-subject",
     "sections-diff",
     "assets-diff",
@@ -61,6 +63,7 @@ COMMANDS = (
     "naming",
     "app",
     "update",
+    "update-report",
     "not-yet-read",
     "facts-history",
     "archive",
@@ -98,6 +101,8 @@ READS_THE_EXPORT = (
     "logic-diff",
     "data-diff",
     "update",
+    # Writes the build's update report beside its export.
+    "update-report",
     # Reads the build's rules and handlers and writes its lists beside them.
     "not-yet-read",
     "changelog",
@@ -113,6 +118,8 @@ READS_THE_EXPORT = (
     "wiki-glyphs",
     "wiki-star-maps",
     "wiki-lab-board",
+    # Reads the changelog pages under `exported/<version>/wikitext/`.
+    "wiki-publish",
 )
 
 

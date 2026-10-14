@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
+from typing import cast
 
 from idleonwikibot.core.coverage import not_yet_read as nyr
+from idleonwikibot.core.diff.data import ExportDiff, RepoDiff
 from idleonwikibot.core.export.run import PROBLEMS
+from idleonwikibot.core.store.report import Changelog, Comparison
 from idleonwikibot.core.store.update_report import build_report, load_report, write_report
 
 MANIFEST = {
@@ -118,3 +122,12 @@ def test_update_report_is_a_command() -> None:
     parser = argparse.ArgumentParser()
     update_report.add_parser(parser.add_subparsers())
     assert parser.parse_args(["update-report", "--version", "1.22"]).version == "1.22"
+
+
+def test_the_repositories_the_data_comparison_touched_are_listed_by_name(tmp_path: Path) -> None:
+    sections, exported = _roots(tmp_path, {})
+    moved = ExportDiff("1.21", "1.22", [RepoDiff("TomeRepo", added=["a"]), RepoDiff("ItemRepo"), RepoDiff("ArcadeRepo", removed=["b"])])
+    data = Comparison(None, "2. DATA", "", result=moved)
+    changelog = cast(Changelog, SimpleNamespace(comparisons=[data]))
+    report = build_report("1.22", sections, exported, _lists(), {}, changelog)
+    assert report.changed_repositories == ["ArcadeRepo", "TomeRepo"]

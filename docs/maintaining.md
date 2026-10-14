@@ -129,6 +129,44 @@ system you maintain. A fact whose value moved between the two builds is listed
 here as well, for review: a moved value may be a patch changing a constant, or
 a reader that has started matching the wrong code.
 
+### The checklist
+
+`/report` is the build's update page, and the front page while an update is
+due or half done. Its checklist reads: captured, new tables labelled or set
+aside, facts captured, changelog published, subjects published, images
+uploaded, committed. Captured, tables, facts and committed are measured each
+time the page is drawn; the three publishes are ticked by the run that did
+them, or by hand. The ticks are kept in
+`generated/updates/<label>/checklist.json`, so an update stopped halfway opens
+on the first step left. "Facts captured" means every fact's history holds the
+build: run `facts-history` after the update.
+
+### Publishing from the app
+
+The changelog, the changed subjects' data pages and the images go to the wiki
+from **Publish to the wiki** on the update page, or with `wiki-publish`. Three
+batches, always in this order: changelog, subjects, images. Each batch:
+
+1. **Plan** (`wiki-publish --batch subjects`): every page the batch would change,
+   with its lines removed and added. Nothing is sent. The subjects' plan is
+   also the update page's list of changed wiki subjects.
+2. **Sandbox pass** (`wiki-publish --batch subjects --sandbox`): each changed page
+   under `User:<account>/sandbox/<build>/<title>`, and one
+   `User:<account>/sandbox/<build>/Changes/<Batch>` page with every changed
+   line, removed red, added green, context grey. Read that page.
+3. **Publish** (`wiki-publish --batch subjects --upload`): the go. The app asks for
+   the batch typed back, then runs the batch's own command --
+   `wiki-upload --tree changes`, `wiki-update`, `wiki-files` -- with
+   `--upload`. It is refused if the sandbox pass is missing or is not what
+   would be sent now. Several batches run as a chain that stops at the first
+   that fails; each that succeeds is ticked.
+
+Images have no sandbox: `File:` pages are shared. Their plan is the red file
+links of the changelog's sandbox copies, which link the files the live pages
+will. The sandbox pages are deleted with `wiki-sandbox --page ... --delete`.
+The account and password are the credentials file's; the app never asks for
+them.
+
 ## 2. Working the "Not yet read" lists
 
 Two pages list what a build holds that the bot does not read yet:
@@ -355,7 +393,20 @@ Shapes cover most facts: 106 of 184. Write a reader by hand when:
 
 A hand reader goes in `idleonwikibot/facts/<system>/<name>.py`, beside the
 shape-declared facts, as a function that takes the pointed node and the bundle
-and returns the record. Copy the closest existing reader. A **screen that fills
+and returns the record. `new-fact` drafts one from a string the code holds
+once (**Tools -> Commands -> new-fact**, or "Draft a fact" beside new code on the
+update page):
+
+```bash
+python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --version 1.22
+```
+
+It writes the declaration, its record model, a one-row repository
+(`publish=OneRow(...)`) and a test. The draft's reader returns the code around
+the string -- the largest expression holding it, at most 400 bytes -- as the
+record's one field, `code`; replace it with the values the game holds there.
+A string held more than once is refused, with each place listed. Otherwise copy
+the closest existing reader. A **screen that fills
 a text's `$` place by place** (the Sushi Station's upgrades, the Compass, Mr
 Minehead) is declared with the `Fills` shape in `facts/shapes/fills.py`. That
 is a few lines of declaration (see

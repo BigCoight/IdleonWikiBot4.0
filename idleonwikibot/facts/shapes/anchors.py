@@ -94,6 +94,20 @@ def scope_of(node: Node, within: Node) -> Node:
     return within
 
 
+def around(node: Node, limit: int) -> Node:
+    """The largest expression holding ``node`` -- ``node`` itself at least -- no
+    longer than ``limit`` bytes, without leaving the statement or function it is in."""
+    best = node
+    current = node.parent
+    while current is not None and current.type not in FUNCTIONS and not current.type.endswith(("statement", "declaration")):
+        if current.end_byte - current.start_byte > limit:
+            break
+        if current.type.endswith("expression"):
+            best = current
+        current = current.parent
+    return best
+
+
 def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
     """The canonical tree of each scope ``anchor`` has under ``within``, each once,
     a scope inside another read as part of it.

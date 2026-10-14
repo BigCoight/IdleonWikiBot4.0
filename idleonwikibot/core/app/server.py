@@ -62,6 +62,7 @@ from idleonwikibot.core.app import (
     preparing,
     render,
     runner,
+    update_view,
     views,
 )
 from idleonwikibot.core.app.subject_routes import SubjectRoutes
@@ -69,6 +70,7 @@ from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.core.extract.images import NotAnImage
+from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import picture_bytes
@@ -101,6 +103,7 @@ class ArchiveServer(ThreadingHTTPServer):
         job_logs: Path = paths.JOB_LOGS,
         run_log: Path = paths.RUN_LOG,
         repo_root: Path = paths.REPO_ROOT,
+        updates_root: Path = update_checklist.UPDATES_ROOT,
     ) -> None:
         super().__init__(address, handler)
         self.archive = archive
@@ -112,6 +115,8 @@ class ArchiveServer(ThreadingHTTPServer):
         self.sections_root = sections_root
         #: The checkout the commit view shows, and where jobs run.
         self.repo_root = repo_root
+        #: Each build's checklist, publish plans and sandbox records.
+        self.updates_root = updates_root
         self.jobs = jobs.Jobs(job_logs, run_log, cwd=repo_root)
         #: The touched-tests job for each set of changes, by its fingerprint.
         self.test_runs: dict[str, str] = {}
@@ -285,7 +290,20 @@ class Handler(SubjectRoutes, WorkRoutes):
     # ------------------------------------------------------------------
 
     def _index(self, archive: Archive) -> None:
+        """The update page while an update is due or half done; the captures otherwise.
+
+        Due: a game is installed and its build is not captured. Half done: the
+        newest build with a report has a publish step not ticked.
+        """
         status = build_status.check(archive)
+        page = coverage_view.report_page(archive, self.server.exported_root, None)
+        if page.label is not None:
+            update = self._update(page.label)
+            if (status.found and not status.up_to_date) or update.publishing_left:
+                self._send(HTTPStatus.OK, "text/html; charset=utf-8",
+                           _html("report.html", page=page, update=update, status=status,
+                                 wiki=update_view.page_url()))
+                return
         body = _html(
             "index.html",
             status=status,
@@ -386,7 +404,13 @@ class Handler(SubjectRoutes, WorkRoutes):
     def _report_page(self, archive: Archive, version: str | None) -> None:
         """What the last update of a build found: what broke, what is new, what changed."""
         page = coverage_view.report_page(archive, self.server.exported_root, version)
-        self._send(HTTPStatus.OK, "text/html; charset=utf-8", _html("report.html", page=page))
+        update = self._update(page.label) if page.label else None
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8",
+                   _html("report.html", page=page, update=update, status=None,
+                         wiki=update_view.page_url()))
+
+    def _update(self, label: str) -> update_view.UpdatePage:
+        return update_view.page(label, self.server.exported_root, self.server.repo_root, self.server.updates_root)
 
     def _not_yet_read_page(
         self, archive: Archive, which: str, version: str | None, new_only: bool
@@ -661,6 +685,7 @@ class Handler(SubjectRoutes, WorkRoutes):
             "/capture/offer", "/capture/save",
             "/commit", "/commit/undo", "/commit/push", "/commit/tests",
             "/subjects/draft", "/subjects/preview", "/subjects/write",
+            "/updates/tick", "/questions/add",
         ):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
@@ -670,6 +695,9 @@ class Handler(SubjectRoutes, WorkRoutes):
             self._post(path, body)
 
     def _post(self, path: str, body: str) -> None:
+        if path in ("/updates/tick", "/questions/add"):
+            self._update_post(path, body)
+            return
         if path.startswith("/subjects/"):
             self._subjects_post(path, body)
             return
@@ -690,6 +718,32 @@ class Handler(SubjectRoutes, WorkRoutes):
             self._cancel(values)
             return
         self._run(values)
+
+    def _update_post(self, path: str, body: str) -> None:
+        """Tick a stored checklist step by hand, or file a question; JSON either way.
+
+        Measured steps are not ticked by hand: what they measure is the answer.
+        """
+        try:
+            payload = json.loads(body)
+            if not isinstance(payload, dict) or not payload:
+                raise ValueError("an empty request does nothing here")
+            if path == "/questions/add":
+                answer: dict[str, Any] = {"filed": update_view.file_question(payload)}
+            else:
+                step = str(payload.get("step", ""))
+                if step not in update_checklist.KEYS or any(
+                    one.key == step and one.measured for one in update_checklist.STEPS
+                ):
+                    raise ValueError(f"{step!r} is not a step ticked by hand")
+                label = str(payload.get("label", ""))
+                self.server.archive.by_label(label)
+                held = update_checklist.mark(label, step, payload.get("done") is True, self.server.updates_root)
+                answer = {"ticked": held.ticked}
+        except (KeyError, ValueError) as error:
+            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
+            return
+        self._send(HTTPStatus.OK, "application/json", _json(answer))
 
     def _label(self, path: str, body: str) -> None:
         """Preview or save the labels a labelling page posted, as JSON.

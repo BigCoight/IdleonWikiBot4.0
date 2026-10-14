@@ -5,7 +5,8 @@ from __future__ import annotations
 import threading
 from collections.abc import Iterator
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 import pytest
 
@@ -110,3 +111,16 @@ def test_the_index_links_the_report_and_both_lists(served: str) -> None:
     page = _page(f"{served}/")
     for href in ("/report", "/not-yet-read/tables", "/not-yet-read/code"):
         assert f'href="{href}"' in page
+
+
+def test_the_report_is_the_update_page_with_its_checklist(served: str) -> None:
+    page = _page(f"{served}/report")
+    assert "Checklist" in page and "Publish to the wiki" in page
+    assert 'href="/not-yet-read/code"' in page
+
+
+def test_a_measured_step_is_not_ticked_by_hand(served: str) -> None:
+    request = Request(f"{served}/updates/tick", data=b'{"label": "1.22", "step": "captured", "done": true}', method="POST")
+    with pytest.raises(HTTPError) as refused:
+        urlopen(request)
+    assert refused.value.code == 400

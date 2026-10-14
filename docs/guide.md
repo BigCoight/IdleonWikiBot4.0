@@ -241,6 +241,22 @@ section, with the section's first row beside each column. The start of
 python -m idleonwikibot new-repo ZenithMarketUpgrade --section ZenithMarket --area world7 --category Worlds/7
 ```
 
+### `new-fact`
+
+Writes a first draft of a fact no shape fits, from a string the code holds
+once: its declaration with the record's model, a one-row repository and a test.
+The draft reads the code around the string as one field, `code`, to be
+replaced by the values the game holds there. A string held twice is refused,
+each place listed. See [maintaining.md](maintaining.md#when-a-shape-does-not-fit).
+
+- `--string` -- the string, as the game writes it, without quotes (required).
+- `--system world3` -- the package of `facts/` it goes in. Defaults to `misc`.
+- `--about`, `--category` -- what it is, and where the export files its row.
+
+```bash
+python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --version 1.22
+```
+
 ### `new-subject`
 
 Writes a first draft of a wiki subject: its module, with one table per
@@ -503,6 +519,23 @@ last saved by an editor stops the run, named. See
 ```bash
 python -m idleonwikibot wiki-update
 python -m idleonwikibot wiki-update --upload
+```
+
+### `wiki-publish`
+
+An update's changelog, changed subjects and images, sandbox first. Without a
+flag it prints each batch's plan and sends nothing. `--sandbox` writes the
+changed pages under `User:<account>/sandbox/<build>/` with one red-and-green
+`Changes` page per batch. `--upload` runs `wiki-upload --tree changes`,
+`wiki-update` and `wiki-files` in that order, each only if its sandbox pass is
+what would be sent now, stopping at the first that fails. See
+[maintaining.md](maintaining.md#publishing-from-the-app).
+
+- `--batch changelog,subjects` -- which batches. Defaults to all three.
+- `--sandbox`, `--upload` -- the sandbox pass, or the publish.
+
+```bash
+python -m idleonwikibot wiki-publish --version 1.22 --batch subjects --sandbox
 ```
 
 ### `wiki-preview`

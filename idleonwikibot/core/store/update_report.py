@@ -75,6 +75,8 @@ class UpdateReport:
     #: Which "new" comparisons the lists could make.
     compared: list[str] = field(default_factory=list)
     changes: list[Change] = field(default_factory=list)
+    #: Repositories whose rows or fields moved, by class name.
+    changed_repositories: list[str] = field(default_factory=list)
     #: Facts read on both builds whose values differ, by name.
     changed_facts: list[str] = field(default_factory=list)
     #: Why there is no changelog, when there is none.
@@ -147,6 +149,12 @@ def build_report(
             Change(one.title, summarise(one.result) if one.made else "not made", one.needs_attention)
             for one in changelog.comparisons
         ]
+        report.changed_repositories = sorted(
+            repo.name
+            for one in changelog.comparisons
+            if one.made and isinstance(one.result, ExportDiff)
+            for repo in one.result.touched
+        )
     return report
 
 
