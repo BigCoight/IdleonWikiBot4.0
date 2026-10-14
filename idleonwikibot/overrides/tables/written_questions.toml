@@ -642,3 +642,21 @@ checks the Orblets against that 25, then sets `RoyalG[23][4] = 1` and only then 
 `OrbletMarketCost(4)`, which at level 1 is 32. The level is set to 1 rather than raised, so every
 later purchase also costs 32, and the first takes 32 from a player the check allowed with 25."""
 underived = "the code is unambiguous; which price is the intended one is a question of intent"
+
+[[question]]
+about = "_TOURNAMENT/_TOURNAMENT (S, I, B, A, LI, LB, LA)"
+ask = "When does the Pet Mart's shop day change, and how are its five companions, their prices and their discounts chosen each day?"
+known = """The server sends the day's shop as three columns: the companion (`I`), the full price (`B`) and the
+price asked (`A`), and the same three for the level-ups (`LI`, `LB`, `LA`). The client draws them and shows
+a discount badge where the price is 90, 85, 80, 70 or 50 percent of the full price. The level-ups' full
+price equals the companion's upgrade cost; the shop's full price is in no file the game ships. On
+2026-10-14 the document read shop day 238 and was last changed at 20:27 UTC the day before."""
+underived = "the choice is made on the server, and nothing the client ships holds the pool, the shop's full prices, the discount rule or the hour of the change"
+
+[[question]]
+about = "getCompanionInfoMe().length >= 50 (Pet Mart+)"
+ask = "Does the Pet Mart+ requirement of 50 companions count each companion once, or every copy owned?"
+known = """The screen shows Pet Mart+ when every companion in the day's shop is owned and
+`getCompanionInfoMe().length` is 50 or more. Each entry of that list is one owned companion record, and a
+player may hold more than one copy of a companion, tradeable and untradeable."""
+underived = "the list's length is clear in the code; whether a second copy is meant to count toward 50 is a question of intent"
