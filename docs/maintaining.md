@@ -281,8 +281,8 @@ the generated `build()`; rows are keyed `world:position` (`"0:1"`) unless a
 column is chosen as the key. **+ level** and **- level** set the depth; any
 depth works.
 
-The other presets are the shapes the existing repositories read
-(`.claude/context/state/table_shapes.md`): **a dict keyed by id**, **one element**
+The other presets are the shapes the existing repositories read: **a dict
+keyed by id**, **one element**
 of a ragged section (with **split on** for packed strings like `"a|b|c"`),
 **a flat list cut into groups** of N values, and **parallel lists** -- several
 entries of one section read side by side as columns. Changing the shape reads

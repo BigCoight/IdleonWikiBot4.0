@@ -3,10 +3,10 @@
 **Measured, then chosen.** :func:`dimensions` says what each level of a section
 holds and how many, from the top down; :func:`presets` lists the shapes those
 levels fit; a person picks one and names its levels. The presets are the shapes
-the table-backed repositories already read (``.claude/context/state/
-table_shapes.md``): flat rows, n-level nesting, a dict keyed by id, a flat list
-cut into fixed-size groups, and parallel lists zipped -- each optionally inside
-one element of a ragged section, and with each value split on a separator.
+the table-backed repositories already read: flat rows, n-level nesting, a dict
+keyed by id, a flat list cut into fixed-size groups, and parallel lists zipped
+-- each optionally inside one element of a ragged section, and with each value
+split on a separator.
 
 **One reading.** :func:`rows` is the only place a shape turns a section into
 rows: the screen's columns, the preview and the generated test all take their
