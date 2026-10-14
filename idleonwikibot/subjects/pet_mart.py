@@ -108,12 +108,12 @@ class PetMart(Subject):
     bundles = Table(
         "bundle_rows", key="bundle", caption="Pet Mart Bundles", sortable=True,
         columns=[
-            col.picture("Pet", file="{pet} Idle.gif", size=60, name="pet", id="picture"),
             col.plain("Bundle", "bundle"),
+            col.picture("Pet", file="{pet} Idle.gif", size=60, name="pet", id="picture"),
+            col.amount("Offer Order", "offered", empty="&mdash;"),
             col.amount("Gems", "gems", after="x {{ItemDisplay|Gem}}"),
             col.amount("Pet Crystals", "crystals", after=CURRENCY),
             col.number("Price", "price", format="%.2f", before="$"),
-            col.amount("Offer Order", "offered", empty="&mdash;"),
         ],
     )
 

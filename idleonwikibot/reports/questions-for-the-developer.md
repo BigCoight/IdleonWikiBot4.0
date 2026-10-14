@@ -915,3 +915,19 @@ Why this one is written out rather than found: the choice is made on the server,
 The screen shows Pet Mart+ when every companion in the day's shop is owned and `getCompanionInfoMe().length` is 50 or more. Each entry of that list is one owned companion record, and a player may hold more than one copy of a companion, tradeable and untradeable.
 
 Why this one is written out rather than found: the list's length is clear in the code; whether a second copy is meant to count toward 50 is a question of intent.
+
+### Which actions in the Anvil reset the Pack Mule Crafter count: what are `ClickQuickCraft` and `AnvilProdCFShold` to a player?
+
+*About `TaskProgress(0, 4, "total", 0)`.*
+
+The Pack Mule Crafter task counts the distinct items crafted. Four handlers set its count to 0: opening the Storage Chest, `ClickQuickCraft`, `AnvilProdCFShold`, and picking up an item that is not a card. The first three also empty the map of items crafted; the pick-up leaves the map, so the next new item crafted restores the count. `ClickQuickCraft` runs from a button at (369..459, 78..121) in the inventory menu's first tab and removes the recipe's ingredients; `AnvilProdCFShold` runs on the Anvil's production screen. The task's text also forbids leaving town and dropping items, and no handler tests either.
+
+Why this one is written out rather than found: the handlers' names and positions are in the code; which button and screen they are to a player is not.
+
+### Is the Sneak Mastery rank that rewrites four upgrade prerequisites the highest rank reached, or the rank the account is on?
+
+*About `OptionsListAccount[232]` and `OptionsListAccount[231]`.*
+
+The prerequisites of Gemstone Pilfer, Mastery Loot, Way of Bargain and Centurion Lineage are rewritten at load under `1<=OptionsListAccount[232]`, `3<=` and `5<=`. The mastery screen raises slot 232 when a rank is earned and sets slot 231 to it, and lets the player lower 231 below 232; the floors' loot and rescaling read 231. The wiki reads slot 232 as the highest rank reached.
+
+Why this one is written out rather than found: the two slots' roles are read from the screen's code; their names in the game's interface are not in any file.
