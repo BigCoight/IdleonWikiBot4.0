@@ -74,6 +74,15 @@ world as one long line.
      `/facts/code`. Uncaptured literals stay plain, so what's left shows at a
      glance.
    - **Pieces stay as the fallback**, for code no structure fits.
+   - **The searched string is highlighted** wherever it occurs in the drawn
+     code, and the view opens scrolled to its first occurrence. Today the
+     maintainer's highlight came from the browser's own Ctrl+F.
+   - **Fix what the screenshot of 2026-10-14 shows:**
+     - with 3 pieces selected, the holes table lists only one (the anchor
+       string) and "Preview with these holes" reads `{}`;
+     - the holes table scrolls sideways inside the panel;
+     - the function list names two different functions `make`. Name each one
+       by its behaviour and event, as `/handlers` does.
 6. **Screenshots in `docs/maintaining.md` retaken.**
 
 ## Acceptance
