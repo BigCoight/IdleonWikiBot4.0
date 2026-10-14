@@ -209,8 +209,9 @@ function p.upgrades(frame)
     local function flush()
         if #rows == 0 then return end
         out[#out + 1] = '===' .. heading(at.group, at.step) .. '===\n' ..
-            T.draw(frame, { name = 'upgrades', notes = reader(), form = 'upgrade', title = false, caption = '&#32;',
-                columns = { { id = 'upgrade', head = 'Upgrade' }, { id = 'requires', head = 'Requires' },
+            T.draw(frame, { name = 'upgrades', notes = reader(), form = 'upgrade', caption = '&#32;',
+                columns = { { id = 'name', head = 'Upgrade' }, { id = 'picture', head = 'Picture', role = 'image' },
+                    { id = 'requires', head = 'Requires' },
                     { id = 'bonus', head = 'Bonus' }, { id = 'cost', head = '{{Icons|Jade Coin|24px}} Cost' } },
                 rows = rows })
         rows = {}
@@ -220,7 +221,8 @@ function p.upgrades(frame)
         if at and (at.group ~= group or at.step ~= step) then flush() end
         at = { group = group, step = step }
         rows[#rows + 1] = { key = one.name, cells = {
-            upgrade = '[[File:' .. one.name .. '.png|link=]]<br>' .. one.name,
+            name = one.name,
+            picture = '[[File:' .. one.name .. '.png|link=]]',
             requires = requirement(one),
             -- { is the bonus, } the bonus as a multiplier.
             bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
