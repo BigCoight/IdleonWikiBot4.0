@@ -1,200 +1,332 @@
 {% extends "base.html" %}
 {% from "_job.html" import job_panel %}
 {% block title %}Label {{ context.section }}{% endblock %}
-{% block head %}
-<style>
-  .columns { display: flex; gap: var(--s-3); overflow-x: auto; padding-bottom: var(--s-3); }
-  .column { flex: 0 0 17rem; border: 1px solid var(--border); border-radius: var(--radius);
-            background: var(--panel); padding: var(--s-3); font-size: var(--step--1); }
-  .column.off { opacity: 0.6; }
-  .column h3 { margin: 0 0 var(--s-2); font-size: var(--step-0); }
-  .column label { display: block; margin: var(--s-2) 0 0; }
-  .column input[type=text], .column select, .column textarea { width: 100%; box-sizing: border-box; }
-  .column textarea { min-height: 3.5rem; }
-  .suggest { margin: var(--s-2) 0; padding: var(--s-2); border-left: 3px solid var(--accent);
-             background: var(--bg); }
-  .suggest.none { border-left-color: var(--warn); }
-  .values { margin: var(--s-2) 0 0; padding: 0; list-style: none; font-family: var(--mono); }
-  .values li { display: flex; justify-content: space-between; gap: var(--s-2); }
-  .values li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .table-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-                gap: var(--s-3); margin-bottom: var(--s-4); }
-  .table-form label { display: block; }
-  .table-form input, .table-form select { width: 100%; box-sizing: border-box; }
-  .problems li { color: var(--warn); }
-  pre.diff { max-height: 28rem; overflow: auto; }
-</style>
-{% endblock %}
 {% block content %}
-<h1>Label <code>{{ context.section }}</code> -- {{ label }}</h1>
-
-<form method="get" action="/label" class="toolbar">
-  <input type="hidden" name="{{ 'repo' if context.mode == 'existing' else 'section' }}"
-         value="{{ context.labels.name ~ 'Repo' if context.mode == 'existing' else context.section }}">
-  <label class="dim">version <select name="version" style="width:auto" onchange="this.form.submit()">
-    {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
-  </select></label>
-  <a href="/label?version={{ label|urlencode }}">all sections</a>
-  <a href="/data?version={{ label|urlencode }}&section={{ context.section|urlencode }}">in the data browser</a>
-</form>
+<div class="page-head">
+  <div>
+    <h1>Label <code>{{ context.section }}</code></h1>
+    <p class="dim">{{ "Opened " ~ context.labels.name ~ "Repo" if context.mode == "existing" else "A game table into a repository" }} &middot; {{ label }}</p>
+  </div>
+  <form method="get" action="/label" class="actions">
+    <input type="hidden" name="{{ 'repo' if context.mode == 'existing' else 'section' }}"
+           value="{{ context.labels.name ~ 'Repo' if context.mode == 'existing' else context.section }}">
+    <select name="version" class="narrow" aria-label="version" onchange="this.form.submit()">
+      {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+    </select>
+    <a class="button secondary" href="/label?version={{ label|urlencode }}">All sections</a>
+    <a class="button secondary" href="/data?version={{ label|urlencode }}&section={{ context.section|urlencode }}">Data browser</a>
+  </form>
+</div>
 
 <div id="notice"></div>
-<div class="table-form" id="table-form"></div>
-<div class="table-form" id="key-form"></div>
-<h2>Rows the game never shows</h2>
-<p class="dim">A row whose field holds the value is left out of the repository. The reason is recorded with it.</p>
-<div id="never-shown"></div>
-<h2>Columns</h2>
-<p class="dim">A suggested type is applied only by its button. Every column is named, or marked not exported, before a save.</p>
-<div class="columns" id="columns"></div>
 
-<div class="toolbar">
-  <button type="button" id="preview">Preview</button>
-  <button type="button" id="save" class="destructive">Save</button>
-  <span id="status" class="count"></span>
+<div class="with-side">
+  <aside class="side">
+    <section class="panel">
+      <h2 class="panel-title">Detected shape</h2>
+      <ol class="levels" id="levels"></ol>
+      <div id="shape-form"></div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">Repository</h2>
+      <div id="table-form" class="stack"></div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">Rows the game never shows</h2>
+      <p class="hint">A row whose field holds the value is left out; the reason is recorded with it.</p>
+      <div id="never-shown" class="stack"></div>
+    </section>
+    <div class="actions sticky-actions">
+      <button type="button" id="preview" class="secondary">Preview</button>
+      <button type="button" id="save">Save</button>
+      <span id="status" class="count"></span>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="section-head">
+      <h2>Columns</h2>
+      <span class="count" id="column-count"></span>
+    </div>
+    <p class="hint">A suggested type is applied only by its badge. Every column is named, or marked not exported, before a save.</p>
+    <div class="card-grid" id="columns"></div>
+
+    <div id="result"></div>
+    {{ job_panel("check") }}
+
+    <div class="section-head">
+      <h2>The section's rows</h2>
+      <span class="count" id="row-count"></span>
+    </div>
+    <p class="hint">Click a row to read it whole.</p>
+    <div id="rows"></div>
+  </div>
 </div>
-<div id="result"></div>
-{{ job_panel("check") }}
-
-<h2>The first rows</h2>
-<div class="scrolls"><table id="rows"></table></div>
+<datalist id="repositories">{% for r in context.choices.repositories %}<option value="{{ r }}">{% endfor %}</datalist>
 
 <script>
 const CTX = {{ context|tojson }};
 const LABELS = CTX.labels;
-const EVIDENCE = Object.fromEntries(CTX.evidence.columns.map(c => [c.index, c]));
 const EXISTING = CTX.mode === "existing";
 const DECLARED = new Set(EXISTING ? LABELS.columns.filter(c => c.exported).map(c => c.index) : []);
+const ITEM_REPOS = ["SpecificItemRepo", "ItemDetailRepo", "ItemRepo"];
+const SAMPLES = 4;
+let EVIDENCE = {};
 
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-}
 function options(values, chosen, blank) {
   const head = blank === undefined ? "" : `<option value="">${esc(blank)}</option>`;
-  return head + values.map(v => `<option value="${esc(v)}" ${v === chosen ? "selected" : ""}>${esc(v)}</option>`).join("");
+  return head + values.map(v => `<option value="${esc(v)}" ${String(v) === String(chosen) ? "selected" : ""}>${esc(v)}</option>`).join("");
 }
-function exportedNames() {
-  return LABELS.columns.filter(c => c.exported && c.name).map(c => c.name);
+function exportedNames() { return LABELS.columns.filter(c => c.exported && c.name).map(c => c.name); }
+function column(index) { return LABELS.columns.find(c => c.index === index); }
+function readEvidence() {
+  EVIDENCE = Object.fromEntries(((CTX.evidence || {}).columns || []).map(c => [c.index, c]));
 }
 
+// --- The notice over the page ------------------------------------------
 function renderNotice() {
+  const box = document.getElementById("notice");
+  if (CTX.problem) {
+    box.innerHTML = `<div class="note warn-note"><p>${esc(CTX.problem)}. Pick another shape on the left.</p></div>`;
+    return;
+  }
   if (!EXISTING) {
     const readers = CTX.read_by || [];
-    document.getElementById("notice").innerHTML = readers.length
+    box.innerHTML = readers.length
       ? `<div class="note"><p><code>${esc(CTX.section)}</code> is already read by ${readers.map(r => `<a href="/label?version=${encodeURIComponent(CTX.label)}&repo=${encodeURIComponent(r)}">${esc(r)}</a>`).join(", ")}. Open one to edit it; saving here writes another repository beside them.</p></div>`
-      : `<div class="note"><p>No repository reads <code>${esc(CTX.section)}</code>. Saving writes a model, a repository and a test.</p></div>`;
+      : "";
     return;
   }
   const build = CTX.generated_build
-    ? `<p><code>build()</code> has the generated shape; its key can be changed here.</p>`
-    : `<p><code>build()</code> is hand-written and is kept as written; the key is changed by hand.</p>
-       <pre>${esc(CTX.build_source)}</pre>`;
+    ? `<p><code>build()</code> is the generated one; its key can be changed here.</p>`
+    : `<details><summary><code>build()</code> is hand-written and kept as written; the key is changed by hand.</summary><pre>${esc(CTX.build_source)}</pre></details>`;
   const others = CTX.other_fields.length
     ? `<p>Fields that are not columns, kept as written: ${CTX.other_fields.map(f => `<code>${esc(f)}</code>`).join(", ")}.</p>` : "";
-  document.getElementById("notice").innerHTML =
-    `<div class="note"><p>Opened <code>${esc(LABELS.name)}Repo</code>. Only the field lines you change are rewritten.</p>${build}${others}</div>`;
+  box.innerHTML = `<div class="note"><p>Only the field lines you change are rewritten.</p>${build}${others}</div>`;
 }
 
-function renderTableForm() {
-  document.getElementById("table-form").innerHTML = `
-    <label>Model name <input type="text" data-table="name" value="${esc(LABELS.name)}" ${EXISTING ? "disabled" : ""} placeholder="EvolvingBundle"></label>
-    <label>One row is <input type="text" data-table="about" value="${esc(LABELS.about)}" ${EXISTING ? "disabled" : ""} placeholder="One gem-shop evolving bundle."></label>
-    <label>Area <select data-table="area" ${EXISTING ? "disabled" : ""}>${options(EXISTING ? [LABELS.area] : CTX.choices.areas, LABELS.area)}</select></label>
-    <label>Category <input type="text" data-table="category" value="${esc(LABELS.category)}" ${EXISTING ? "disabled" : ""} placeholder="Worlds/6"></label>`;
+// --- The shape panel ----------------------------------------------------
+function levelText(level, last) {
+  if (level.kind === "value") return `${level.count} values`;
+  const size = level.smallest === level.largest ? level.smallest : `${level.smallest}-${level.largest}`;
+  const what = level.kind.includes("dict") ? "keys" : "entries";
+  return level.count === 1 ? `${level.kind} of ${size} ${what}` : `${level.count} ${level.kind}s of ${size} ${what}`;
 }
 
-function renderKeyForm() {
+const PRESET_NAMES = {
+  flat: "Flat rows", nested: "Nested levels", dict: "A dict keyed by id",
+  groups: "A flat list cut into groups", parallel: "Parallel lists, zipped",
+};
+function presetLabel(shape) {
+  let text = PRESET_NAMES[shape.preset] || shape.preset;
+  if (shape.preset === "nested") text += `, ${shape.levels.length} deep`;
+  if (shape.preset === "groups") text += ` of ${shape.group}`;
+  if (shape.element !== null && shape.element !== undefined) text += `, in element ${shape.element}`;
+  if (shape.separator) text += `, split on "${shape.separator}"`;
+  if (shape.single) text += ", one value per row";
+  return text;
+}
+
+// The same preset with the same parameters, whatever its levels are called.
+function sameShape(a, b) {
+  const plain = s => JSON.stringify({...s, levels: s.levels.length});
+  return plain(a) === plain(b);
+}
+
+function renderShape() {
+  document.getElementById("levels").innerHTML = CTX.dimensions.map((level, i) =>
+    `<li><span class="level-depth">${i}</span>${esc(levelText(level))}</li>`).join("");
+  const shape = LABELS.shape;
+  const locked = EXISTING ? "disabled" : "";
+  const offered = CTX.presets.map((one, i) => `
+    <label class="choice"><input type="radio" name="offered" value="${i}" ${locked}
+      ${sameShape(one, shape) ? "checked" : ""}> ${esc(presetLabel(one))}</label>`).join("");
+  const levelInputs = shape.levels.map((name, i) => `
+    <label class="inline-field"><span>${shape.preset === "dict" ? "key" : `level ${i + 1}`}</span>
+      <input type="text" data-level="${i}" value="${esc(name)}" ${locked} placeholder="world"></label>`).join("");
+  const params = [];
+  if (shape.preset === "nested") params.push(`<p class="hint">Name what each level means; each becomes a field and part of the key.</p>${levelInputs}
+      <div class="actions"><button type="button" class="small secondary" data-depth="1" ${locked}>+ level</button>
+      <button type="button" class="small secondary" data-depth="-1" ${locked || shape.levels.length <= 2 ? "disabled" : ""}>- level</button></div>`);
+  if (shape.preset === "dict") params.push(levelInputs);
+  if (shape.preset === "groups") params.push(`<label class="inline-field"><span>values per row</span><input type="number" min="1" data-shape="group" value="${shape.group}" ${locked}></label>`);
+  if (shape.preset === "parallel") params.push(`<label class="inline-field"><span>elements</span><input type="text" data-shape="columns" value="${shape.columns.join(", ")}" ${locked} placeholder="3, 5, 9"></label>`);
+  if (shape.preset !== "parallel") params.push(`<label class="inline-field"><span>in element</span><input type="number" min="0" data-shape="element" value="${shape.element ?? ""}" ${locked} placeholder="the whole section"></label>`);
+  if (["flat", "nested", "dict"].includes(shape.preset)) params.push(`<label class="inline-field"><span>split on</span><select data-shape="separator" ${locked}>${options(CTX.choices.separators, shape.separator, "(values are rows)")}</select></label>`,
+    `<label class="choice"><input type="checkbox" data-shape="single" ${shape.single ? "checked" : ""} ${locked}> one value per row</label>`);
   const keyChoices = exportedNames();
-  const items = LABELS.columns.some(c => c.exported && ["SpecificItemRepo", "ItemDetailRepo", "ItemRepo"].includes(c.refers));
+  const placeName = shape.preset === "nested" ? shape.levels.join(":") : shape.preset === "dict" ? `its ${shape.levels[0] || "key"}` : "row number";
+  document.getElementById("shape-form").innerHTML = `
+    ${offered ? `<p class="field-label">Presets it fits</p><div class="stack tight">${offered}</div>` : ""}
+    <label class="inline-field"><span>shape</span><select data-shape="preset" ${locked}>${options(CTX.choices.presets, shape.preset)}</select></label>
+    ${params.join("")}
+    <label class="inline-field"><span>key rows by</span><select data-table="key" ${CTX.generated_build || !EXISTING ? "" : "disabled"}>${options(keyChoices, LABELS.key, `the row's place (${placeName})`)}</select></label>`;
+}
+
+// --- The repository panel -----------------------------------------------
+function renderTableForm() {
+  const off = EXISTING ? "disabled" : "";
+  const items = LABELS.columns.some(c => c.exported && ITEM_REPOS.includes(c.refers));
   const route = LABELS.route || {verdict: "", reason: ""};
-  document.getElementById("key-form").innerHTML = `
-    <label>Key <select data-table="key" ${CTX.generated_build ? "" : "disabled"}>${options(keyChoices, LABELS.key, CTX.generated_build ? "(the row's index)" : "(set in build())")}</select></label>
-    ${items ? `<label>Item route <select data-route="verdict">${options(CTX.choices.route_verdicts, route.verdict, "-- verdict --")}</select></label>
-      <label>Why <input type="text" data-route="reason" value="${esc(route.reason)}" placeholder="the prize handed to a winner"></label>` : ""}`;
+  document.getElementById("table-form").innerHTML = `
+    <label class="stacked">Model name <input type="text" data-table="name" value="${esc(LABELS.name)}" ${off} placeholder="Hint"></label>
+    <label class="stacked">One row is <input type="text" data-table="about" value="${esc(LABELS.about)}" ${off} placeholder="One in-game hint."></label>
+    <div class="two-fields">
+      <label class="stacked">Area <select data-table="area" ${off}>${options(EXISTING ? [LABELS.area] : CTX.choices.areas, LABELS.area)}</select></label>
+      <label class="stacked">Category <input type="text" data-table="category" value="${esc(LABELS.category)}" ${off} placeholder="Worlds/6"></label>
+    </div>
+    ${items ? `<label class="stacked">Item route <select data-route="verdict">${options(CTX.choices.route_verdicts, route.verdict, "-- verdict --")}</select></label>
+      <label class="stacked">Why <input type="text" data-route="reason" value="${esc(route.reason)}" placeholder="the prize handed to a winner"></label>` : ""}`;
 }
 
 function renderNeverShown() {
   const names = exportedNames();
-  const rows = LABELS.never_shown.map((row, i) => `
-    <div class="toolbar">
-      <select data-never="${i}" data-part="field">${options(names, row.field, "-- field --")}</select>
+  document.getElementById("never-shown").innerHTML = LABELS.never_shown.map((row, i) => `
+    <div class="never-row">
+      <select data-never="${i}" data-part="field">${options(names, row.field, "field")}</select>
       <input type="text" data-never="${i}" data-part="value" value="${esc(row.value)}" placeholder="value">
-      <input type="text" data-never="${i}" data-part="reason" value="${esc(row.reason)}" placeholder="why the game never shows it" style="flex:1">
-      <button type="button" data-never-remove="${i}">remove</button>
-    </div>`).join("");
-  document.getElementById("never-shown").innerHTML = rows + `<button type="button" id="never-add">add a row</button>`;
+      <button type="button" class="small secondary" data-never-remove="${i}" aria-label="remove">&times;</button>
+      <input type="text" class="wide" data-never="${i}" data-part="reason" value="${esc(row.reason)}" placeholder="why the game never shows it">
+    </div>`).join("") + `<button type="button" class="small secondary" id="never-add">+ add a row</button>`;
+}
+
+// --- One column card ----------------------------------------------------
+function sampleList(e, index) {
+  const values = e.values || [];
+  const item = ([v, n]) => `<li><span class="sample">${esc(v)}</span><span class="tally">${n}</span></li>`;
+  const more = values.length > SAMPLES
+    ? `<details class="more"><summary>${values.length - SAMPLES} more</summary><ul class="samples">${values.slice(SAMPLES).map(item).join("")}</ul></details>` : "";
+  return `<ul class="samples">${values.slice(0, SAMPLES).map(item).join("")}</ul>${more}`;
 }
 
 function renderColumn(c) {
-  const e = EVIDENCE[c.index] || {values: [], links: [], readers: [], suggestion: {type: "", evidence: ""}, count: 0, distinct: 0};
+  const e = EVIDENCE[c.index] || {values: [], links: [], readers: [], suggestion: {type: "", evidence: ""}, count: 0, distinct: 0, texts: 0, marked: 0};
   const s = e.suggestion;
-  const suggest = s.type
-    ? `<div class="suggest">Suggests <strong>${esc(s.type)}</strong>: ${esc(s.evidence)} <button type="button" data-use-type="${c.index}">use</button></div>`
-    : `<div class="suggest none">Nothing settles the type: ${esc(s.evidence)}</div>`;
-  const links = e.links.map(l => `<li>${Math.round(100 * l.matched / l.of)}% (${l.matched}/${l.of}) keys of
-      <code>${esc(l.repository)}</code>${l.suggested ? ` <button type="button" data-use-refers="${c.index}" data-repo="${esc(l.repository)}">use</button>`
-      : ` <span class="dim">keyed by number: not suggested</span>`}</li>`).join("");
+  const badge = s.type
+    ? `<button type="button" class="badge badge-accent" data-use-type="${c.index}" title="${esc(s.evidence)}. Click to use.">${esc(s.type)}?</button>`
+    : `<span class="badge badge-warn" title="${esc(s.evidence)}">no type settles</span>`;
+  const declared = DECLARED.has(c.index);
+  const off = `<label class="choice small"><input type="checkbox" data-col="${c.index}" data-part="off" ${c.exported ? "" : "checked"}
+      ${declared ? "disabled title=\"exported today; a field is removed by hand\"" : ""}> not exported</label>`;
+  const head = `<div class="col-head"><span class="col-index">${c.index}</span>
+      <span class="col-name">${c.exported && c.name ? esc(c.name) : `<span class="dim">${c.exported ? "unnamed" : "not exported"}</span>`}</span>
+      ${c.exported ? badge : ""}</div>
+      <p class="col-meta">${e.count} rows &middot; ${e.distinct} distinct</p>`;
+  if (!c.exported) return `<article class="col-card off">${head}${sampleList(e, c.index)}${off}</article>`;
+  const links = e.links.map(l => `<li>${Math.round(100 * l.matched / l.of)}% keys of <code>${esc(l.repository)}</code>
+      ${l.suggested ? `<button type="button" class="badge badge-accent" data-use-refers="${c.index}" data-repo="${esc(l.repository)}">use</button>`
+      : `<span class="dim">number-keyed</span>`}</li>`).join("");
   const readers = e.readers.length
-    ? e.readers.map(r => `<a href="/handlers?version=${encodeURIComponent(CTX.label)}#${esc(r)}">${esc(r)}</a>`).join("<br>")
-    : (CTX.evidence.readers_known ? `<span class="dim">no handler names this column</span>`
-       : `<span class="dim">no handler record for this build: run <code>logic --markdown --version ${esc(CTX.label)}</code></span>`);
+    ? e.readers.map(r => `<a href="/handlers?version=${encodeURIComponent(CTX.label)}#${esc(r)}">${esc(r)}</a>`).join(", ")
+    : (CTX.evidence && CTX.evidence.readers_known ? `<span class="dim">no handler names this column</span>`
+       : `<span class="dim">no handler record: <code>logic --markdown --version ${esc(CTX.label)}</code></span>`);
   const text = c.type === "DisplayText" || c.type === "str";
   const bonus = c.bonus || {verdict: "", shape: "", reason: ""};
-  const declared = DECLARED.has(c.index);
-  return `<div class="column ${c.exported ? "" : "off"}">
-    <h3>Column ${c.index} <span class="count">${e.count} rows, ${e.distinct} distinct</span></h3>
-    <label><input type="checkbox" data-col="${c.index}" data-part="off" ${c.exported ? "" : "checked"} ${declared ? "disabled title=\"exported today; a field is removed by hand\"" : ""}> not exported</label>
-    ${c.exported ? `
-    <label>Name <input type="text" data-col="${c.index}" data-part="name" value="${esc(c.name)}" placeholder="snake_case"></label>
-    <label>Type <select data-col="${c.index}" data-part="type">${options(CTX.choices.types, c.type, "-- pick --")}</select></label>
-    ${suggest}
-    <label><input type="checkbox" data-col="${c.index}" data-part="asked" ${c.asked ? "checked" : ""}> asked: nothing settles what it is</label>
-    <label>Evidence <textarea data-col="${c.index}" data-part="comment" placeholder="what the game does with it">${esc(c.comment)}</textarea></label>
-    <label>Refers to <input type="text" list="repositories" data-col="${c.index}" data-part="refers" value="${esc(c.refers)}" placeholder="a repository, if its keys"></label>
-    ${links ? `<ul class="values">${links}</ul>` : ""}
-    ${text ? `<details ${c.bonus ? "open" : ""}><summary>Bonus field</summary>
-      <label>Verdict <select data-col="${c.index}" data-part="bonus-verdict">${options(CTX.choices.bonus_verdicts, bonus.verdict, "-- none --")}</select></label>
-      <label>Shape <select data-col="${c.index}" data-part="bonus-shape">${options(CTX.choices.bonus_shapes, bonus.shape, "-- pick --")}</select></label>
-      <label>Reason <input type="text" data-col="${c.index}" data-part="bonus-reason" value="${esc(bonus.reason)}"></label>
-      <span class="dim">${e.texts} texts, ${e.marked} with a marker</span></details>` : ""}
-    ` : ""}
-    <p><strong>Read by</strong><br>${readers}</p>
-    <ul class="values">${e.values.map(([v, n]) => `<li><span title="${esc(v)}">${esc(v)}</span><span>${n}</span></li>`).join("")}</ul>
-  </div>`;
+  return `<article class="col-card">${head}
+    <div class="two-fields">
+      <input type="text" data-col="${c.index}" data-part="name" value="${esc(c.name)}" placeholder="name" aria-label="name">
+      <select data-col="${c.index}" data-part="type" aria-label="type">${options(CTX.choices.types, c.type, "type")}</select>
+    </div>
+    ${sampleList(e, c.index)}
+    <details class="col-more"><summary>more</summary>
+      <label class="choice small"><input type="checkbox" data-col="${c.index}" data-part="asked" ${c.asked ? "checked" : ""}> asked: nothing settles what it is</label>
+      <label class="stacked small">Refers to <input type="text" list="repositories" data-col="${c.index}" data-part="refers" value="${esc(c.refers)}" placeholder="a repository, if its keys"></label>
+      ${links ? `<ul class="plain small">${links}</ul>` : ""}
+      <label class="stacked small">Note <input type="text" data-col="${c.index}" data-part="comment" value="${esc(c.comment)}" placeholder="optional, written beside the field"></label>
+      ${text ? `<label class="stacked small">Bonus field <select data-col="${c.index}" data-part="bonus-verdict">${options(CTX.choices.bonus_verdicts, bonus.verdict, "none")}</select></label>
+        ${c.bonus ? `<div class="two-fields"><select data-col="${c.index}" data-part="bonus-shape">${options(CTX.choices.bonus_shapes, bonus.shape, "shape")}</select>
+        <input type="text" data-col="${c.index}" data-part="bonus-reason" value="${esc(bonus.reason)}" placeholder="reason"></div>` : ""}
+        <p class="hint">${e.texts} texts, ${e.marked} with a marker</p>` : ""}
+      <p class="small"><strong>Read by</strong> ${readers}</p>
+    </details>
+    ${off}
+  </article>`;
 }
 
 function renderColumns() {
-  document.getElementById("columns").innerHTML = LABELS.columns.map(renderColumn).join("")
-    + `<datalist id="repositories">${CTX.choices.repositories.map(r => `<option value="${esc(r)}">`).join("")}</datalist>`;
+  document.getElementById("columns").innerHTML = LABELS.columns.map(renderColumn).join("");
+  const named = LABELS.columns.filter(c => !c.exported || c.name).length;
+  document.getElementById("column-count").textContent = `${named} of ${LABELS.columns.length} decided`;
+}
+
+// --- The rows -----------------------------------------------------------
+function tableHtml(head, body) {
+  return `<div class="table-box"><table class="fixed">
+    <thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+    <tbody>${body.map(cells => `<tr>${cells.map(v => `<td title="${esc(v)}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
 }
 
 function renderRows() {
-  const width = CTX.evidence.width;
-  const head = `<tr>${Array.from({length: width}, (_, i) => {
-    const c = LABELS.columns[i];
-    return `<th>${i}${c && c.exported && c.name ? `<br><code>${esc(c.name)}</code>` : ""}</th>`;
-  }).join("")}</tr>`;
-  document.getElementById("rows").innerHTML = head + CTX.rows.map(row =>
-    `<tr>${Array.from({length: width}, (_, i) => `<td>${esc(row[i])}</td>`).join("")}</tr>`).join("");
+  const width = (CTX.evidence || {}).width || 0;
+  const head = ["place", ...Array.from({length: width}, (_, i) => {
+    const c = column(i);
+    return c && c.exported && c.name ? `${i} <code>${esc(c.name)}</code>` : String(i);
+  })];
+  const body = CTX.rows.map(row => [row.place.join(":"), ...Array.from({length: width}, (_, i) => row.cells[i] ?? "")]);
+  document.getElementById("rows").innerHTML = body.length ? tableHtml(head, body)
+    : `<div class="empty"><p>No rows in this shape.</p></div>`;
+  document.getElementById("row-count").textContent = CTX.evidence ? `${CTX.evidence.rows} rows, the first ${CTX.rows.length} shown` : "";
 }
 
-function renderDependants() {
-  renderKeyForm(); renderNeverShown(); renderRows();
+function renderDependants() { renderShape(); renderNeverShown(); renderRows(); renderColumnCount(); renderTableForm(); }
+function renderColumnCount() {
+  const named = LABELS.columns.filter(c => !c.exported || c.name).length;
+  document.getElementById("column-count").textContent = `${named} of ${LABELS.columns.length} decided`;
+}
+function render() { renderNotice(); renderShape(); renderTableForm(); renderNeverShown(); renderColumns(); renderRows(); }
+
+// --- A new shape: its rows and columns from the server -------------------
+async function reshape() {
+  const status = document.getElementById("status");
+  status.textContent = "reading the section...";
+  const response = await fetch("/label/rows", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({label: CTX.label, section: CTX.section, shape: LABELS.shape}),
+  });
+  status.textContent = "";
+  const answer = await response.json();
+  if (!answer.ok) { CTX.problem = answer.problems.join("; "); CTX.evidence = null; CTX.rows = []; readEvidence(); render(); return; }
+  CTX.problem = null;
+  CTX.evidence = answer.evidence;
+  CTX.rows = answer.rows;
+  readEvidence();
+  const width = answer.evidence.width;
+  const kept = Object.fromEntries(LABELS.columns.map(c => [c.index, c]));
+  LABELS.columns = Array.from({length: width}, (_, i) => kept[i] || {index: i, exported: true, name: "", type: "", comment: "", asked: false, refers: "", bonus: null});
+  LABELS.width = width;
+  render();
 }
 
-function render() {
-  renderNotice(); renderTableForm(); renderColumns(); renderDependants();
-}
-
-function typed(t) {
-  return t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && t.type === "text");
-}
-
-function column(index) { return LABELS.columns.find(c => c.index === index); }
+function typed(t) { return t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && (t.type === "text" || t.type === "number")); }
 
 document.addEventListener("change", event => {
   const t = event.target;
-  if (t.dataset.table) { LABELS[t.dataset.table] = t.value.trim(); if (typed(t)) return; }
+  if (t.name === "offered") {
+    LABELS.shape = JSON.parse(JSON.stringify(CTX.presets[+t.value]));
+    LABELS.key = "";
+    reshape();
+    return;
+  }
+  if (t.dataset.level !== undefined) { LABELS.shape.levels[+t.dataset.level] = t.value.trim(); return; }
+  if (t.dataset.shape) {
+    const shape = LABELS.shape;
+    const part = t.dataset.shape;
+    if (part === "preset") {
+      shape.preset = t.value;
+      shape.levels = t.value === "nested" ? ["group", "position"] : t.value === "dict" ? ["name"] : [];
+      if (t.value === "groups" && !shape.group) shape.group = 2;
+      if (t.value === "parallel") { shape.element = null; if (!shape.columns.length) shape.columns = [0, 1]; }
+      LABELS.key = "";
+    } else if (part === "single") shape.single = t.checked;
+    else if (part === "element") shape.element = t.value === "" ? null : +t.value;
+    else if (part === "group") shape.group = +t.value;
+    else if (part === "columns") shape.columns = t.value.split(/[ ,]+/).filter(Boolean).map(Number);
+    else shape[part] = t.value;
+    reshape();
+    return;
+  }
+  if (t.dataset.table) { LABELS[t.dataset.table] = t.value.trim(); if (typed(t)) { renderNotice(); return; } }
   else if (t.dataset.route) { LABELS.route = LABELS.route || {verdict: "", reason: ""}; LABELS.route[t.dataset.route] = t.value; if (typed(t)) return; }
   else if (t.dataset.never !== undefined) { LABELS.never_shown[+t.dataset.never][t.dataset.part] = t.value; return; }
   else if (t.dataset.col !== undefined) {
@@ -206,20 +338,33 @@ document.addEventListener("change", event => {
       c.bonus = c.bonus || {verdict: "", shape: "", reason: ""};
       c.bonus[part.slice(6)] = t.value;
       if (!c.bonus.verdict) c.bonus = null;
+      if (part !== "bonus-verdict") return;
     } else c[part] = t.value.trim();
     // A typed field keeps its card and its focus; what depends on names is redrawn.
-    if (typed(t)) { renderDependants(); return; }
+    if (typed(t)) {
+      const name = t.closest(".col-card").querySelector(".col-name");
+      if (part === "name") name.innerHTML = c.name ? esc(c.name) : `<span class="dim">unnamed</span>`;
+      renderDependants();
+      return;
+    }
   } else return;
   render();
 });
 
 document.addEventListener("click", event => {
-  const t = event.target;
+  const t = event.target.closest("button, tr") || event.target;
+  if (t.tagName === "TR" && t.closest("#rows, #result")) { t.classList.toggle("open"); return; }
   if (t.dataset.useType !== undefined) {
     const c = column(+t.dataset.useType);
     c.type = EVIDENCE[c.index].suggestion.type;
   } else if (t.dataset.useRefers !== undefined) {
     column(+t.dataset.useRefers).refers = t.dataset.repo;
+  } else if (t.dataset.depth !== undefined) {
+    const levels = LABELS.shape.levels;
+    if (+t.dataset.depth > 0) levels.splice(levels.length - 1, 0, `level_${levels.length}`);
+    else levels.splice(levels.length - 2, 1);
+    reshape();
+    return;
   } else if (t.id === "never-add") {
     LABELS.never_shown.push({field: "", value: "", reason: ""});
   } else if (t.dataset.neverRemove !== undefined) {
@@ -247,11 +392,13 @@ async function send(what) {
   const answer = JSON.parse(text);
   if (answer.problems) { showProblems(answer.problems); return; }
   document.getElementById("result").innerHTML = what === "save" ? savedHtml(answer) : previewHtml(answer);
+  document.getElementById("result").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
 function showProblems(problems) {
   document.getElementById("result").innerHTML =
-    `<div class="note"><p><strong>These labels cannot be saved yet.</strong></p><ul class="problems">${problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
+    `<div class="note warn-note"><p><strong>These labels cannot be saved yet.</strong></p><ul class="problems">${problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
+  document.getElementById("result").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
 function readersHtml(readers) {
@@ -262,28 +409,38 @@ function readersHtml(readers) {
 
 function previewHtml(answer) {
   const p = answer.preview;
+  const fields = p.table.length ? Object.keys(p.table[0]) : [];
+  const table = p.table.length
+    ? tableHtml(fields.map(f => f === "key" ? "key" : `<code>${esc(f)}</code>`),
+                p.table.map(row => fields.map(f => typeof row[f] === "string" ? row[f] : JSON.stringify(row[f]))))
+    : `<div class="empty"><p>No row exports.</p></div>`;
   const diffs = Object.entries(answer.diffs).map(([name, diff]) =>
-    `<h3><code>${esc(name)}</code></h3><pre class="diff">${esc(diff)}</pre>`).join("");
+    `<details class="file"><summary><code>${esc(name)}</code></summary><pre class="diff">${esc(diff)}</pre></details>`).join("");
   const hand = EXISTING && !CTX.generated_build
-    ? `<p class="dim">Rows below are built by <code>from_row</code> alone; what the hand-written <code>build()</code> adds appears in the export the save checks.</p>` : "";
-  return `${readersHtml(answer.readers)}
-    <h2>Files</h2>${diffs}
-    <h2>Exported rows</h2>${hand}
-    <p class="count">${p.rows} rows, ${p.left_out} left out as never shown, ${p.problems.length} refused</p>
+    ? `<p class="hint">Rows are built by <code>from_row</code> alone; what the hand-written <code>build()</code> adds appears in the export the save checks.</p>` : "";
+  return `<section class="panel result">
+    <div class="section-head"><h2>Preview</h2>
+      <span class="badge badge-ok">${p.rows} rows</span>
+      ${p.left_out ? `<span class="badge">${p.left_out} never shown</span>` : ""}
+      ${p.problems.length ? `<span class="badge badge-warn">${p.problems.length} refused</span>` : ""}</div>
+    ${readersHtml(answer.readers)}${hand}
     ${p.problems.length ? `<pre class="warn">${esc(p.problems.join("\n"))}</pre>` : ""}
-    <pre class="diff">${esc(p.json)}</pre>
-    <h2>TypeScript</h2><pre>${esc(p.typescript)}</pre>`;
+    ${table}
+    <h3>Files</h3>${diffs}
+    <details class="file"><summary>TypeScript</summary><pre>${esc(p.typescript)}</pre></details>
+  </section>`;
 }
 
 // The files are written; the check -- ruff, mypy, the test, the export, the
 // wiki data -- runs as a job, followed in the panel under the result.
 function savedHtml(answer) {
   if (answer.job) followJob(document.getElementById("check"), answer.job.id);
-  return `<div class="note"><p><strong>Saved.</strong> The check runs below; the
+  return `<div class="note ok-note"><p><strong>Saved.</strong> The check runs below; the
     files are listed on <a href="/commit">Commit</a>.</p>
     <pre>${esc(answer.written.join("\n"))}</pre></div>${readersHtml(answer.readers)}`;
 }
 
+readEvidence();
 render();
 </script>
 {% endblock %}

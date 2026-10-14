@@ -45,7 +45,7 @@ HANDLERS = {
 #: The routes that only take a POST. A page's script sends to them; the
 #: crawl sends each an empty body instead of a GET.
 POSTS = (
-    "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
+    "/run", "/jobs/cancel", "/review/decide", "/label/rows", "/label/preview", "/label/save",
     "/capture/offer", "/capture/save", "/commit", "/commit/undo", "/commit/push",
     "/commit/tests", "/subjects/draft", "/subjects/preview", "/subjects/write",
     "/updates/tick", "/questions/add",

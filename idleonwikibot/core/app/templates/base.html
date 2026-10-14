@@ -52,8 +52,8 @@
     --s-6: 2rem;
     --s-7: 3rem;
 
-    --radius: 6px;
-    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-sm: 5px;
     --shadow: 0 1px 2px rgba(27, 31, 36, 0.06);
     --shadow-lift: 0 2px 8px rgba(27, 31, 36, 0.10);
 
@@ -220,7 +220,7 @@
 
   main {
     padding: var(--s-6) var(--s-5) var(--s-7);
-    max-width: 1100px;
+    max-width: 1440px;
     margin: 0 auto;
   }
 
@@ -877,12 +877,255 @@
   .marked-rule .line-changed { border-left-color: var(--danger); }
   .marked-rule .line-removed { border-left-color: var(--dim); }
 
+  /* --- Page layout ----------------------------------------------------- */
+  /* The title on the left, the page's own controls on the right. */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--s-3) var(--s-5);
+    margin-bottom: var(--s-5);
+  }
+  .page-head h1 { margin-bottom: var(--s-1); }
+  .page-head p { margin: 0; }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-3);
+    margin: var(--s-6) 0 var(--s-2);
+  }
+  .section-head h2 { margin: 0; }
+  .hint { color: var(--dim); font-size: var(--step--1); margin: 0 0 var(--s-3); }
+
+  /* A side panel of settings and the work beside it. `minmax(0, 1fr)` so a
+     long value in the work column cannot widen the page past the screen. */
+  .with-side {
+    display: grid;
+    grid-template-columns: 21rem minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .with-side > .side {
+    position: sticky;
+    top: 64px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding-right: var(--s-1);
+  }
+  .main-col > .section-head:first-child { margin-top: 0; }
+  @media (max-width: 1000px) {
+    .with-side { grid-template-columns: minmax(0, 1fr); }
+    .with-side > .side { position: static; max-height: none; }
+  }
+
+  /* --- Panels and cards -------------------------------------------------- */
+  .panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-4);
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: var(--step--1);
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin: 0 0 var(--s-3);
+  }
+  .stack { display: flex; flex-direction: column; gap: var(--s-3); }
+  .stack.tight { gap: var(--s-1); }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--s-3);
+  }
+
+  /* --- Badges ------------------------------------------------------------ */
+  /* A short state beside a name: a suggestion, a count, a verdict. A badge
+     that does something is a button and looks like the same pill. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.5;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--dim);
+    background: var(--panel);
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  button.badge { cursor: pointer; }
+  button.badge:hover { filter: brightness(0.97); box-shadow: none; }
+  .badge-accent { color: var(--accent); border-color: var(--accent); background: var(--bg); }
+  .badge-ok { color: var(--safe); border-color: var(--safe); background: var(--safe-bg); }
+  .badge-warn { color: var(--warn); border-color: var(--warn); background: var(--bg); }
+  .badge-danger { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
+
+  /* --- Small form pieces ------------------------------------------------- */
+  label.stacked { display: block; font-size: var(--step--1); font-weight: 600; }
+  label.stacked > input, label.stacked > select { margin-top: var(--s-1); font-weight: 400; max-width: none; }
+  .inline-field {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-2);
+    margin: var(--s-2) 0;
+    font-size: var(--step--1);
+  }
+  .inline-field > span { color: var(--dim); }
+  .inline-field input, .inline-field select { max-width: none; padding: 0.3rem 0.5rem; font-size: var(--step--1); }
+  .two-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2); }
+  .two-fields input, .two-fields select { max-width: none; }
+  label.choice { display: flex; align-items: baseline; gap: var(--s-2); font-size: var(--step--1); cursor: pointer; }
+  label.choice input { width: auto; }
+  .field-label { font-size: var(--step--1); font-weight: 600; margin: 0 0 var(--s-1); }
+  .small { font-size: var(--step--1); }
+  select.narrow, input.narrow { width: auto; }
+  input[type="number"] {
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.65rem;
+    width: 100%;
+  }
+  button.small, .button.small { font-size: var(--step--1); padding: 0.2rem 0.65rem; }
+  ul.plain { list-style: none; padding: 0; margin: var(--s-2) 0; }
+
+  /* --- Tables that never scroll sideways -------------------------------- */
+  /* Fixed layout shares the width out evenly and every cell is cut to one
+     line; a click on a row opens it whole. The full value is also the
+     cell's title. */
+  .table-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  table.fixed { table-layout: fixed; }
+  table.fixed th { position: static; background: var(--panel); }
+  table.fixed td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  table.fixed tbody tr { cursor: pointer; }
+  table.fixed tr.open td { white-space: normal; overflow-wrap: anywhere; }
+  table.fixed tbody tr:last-child td { border-bottom: none; }
+  /* Any other table cell wraps a long unbroken value rather than widening
+     the page. */
+  td { overflow-wrap: anywhere; }
+
+  /* --- Callouts by tone -------------------------------------------------- */
+  .note.warn-note { border-left-color: var(--warn); }
+  .note.ok-note { border-left-color: var(--safe); background: var(--safe-bg); }
+  .problems { margin: 0; padding-left: var(--s-5); }
+  .problems li { color: var(--warn); }
+
+  /* --- The labelling screen ---------------------------------------------- */
+  ol.levels { list-style: none; margin: 0 0 var(--s-3); padding: 0; font-size: var(--step--1); }
+  ol.levels li { display: flex; gap: var(--s-2); align-items: baseline; padding: 0.15rem 0; }
+  .level-depth {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--dim);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 0.35rem;
+  }
+  .col-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-3);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    min-width: 0;
+  }
+  .col-card.off { background: var(--panel); box-shadow: none; opacity: 0.75; }
+  .col-head { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+  .col-index {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 650;
+    color: var(--bg);
+    background: var(--dim);
+    border-radius: var(--radius-sm);
+    padding: 0 0.4rem;
+  }
+  .col-name {
+    font-family: var(--mono);
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+  }
+  .col-meta { margin: 0; color: var(--dim); font-size: 0.75rem; }
+  .col-card input, .col-card select { font-size: var(--step--1); padding: 0.3rem 0.5rem; max-width: none; }
+  ul.samples { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 0.75rem; }
+  ul.samples li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-2);
+    padding: 0.2rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  ul.samples li:last-child { border-bottom: none; }
+  /* A sample wraps -- the point is to read the game's text without scrolling
+     sideways -- up to three lines; "more" holds the rest. */
+  .sample {
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  ul.samples .tally { color: var(--dim); flex: none; }
+  details.more > summary, details.col-more > summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--accent);
+    list-style: none;
+  }
+  details.col-more[open] { display: flex; flex-direction: column; gap: var(--s-2); }
+  details.file { margin: var(--s-2) 0; }
+  details.file > summary { cursor: pointer; font-size: var(--step--1); }
+  .never-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--s-1); }
+  .never-row .wide { grid-column: 1 / -1; }
+  .never-row input, .never-row select { font-size: var(--step--1); padding: 0.3rem 0.5rem; max-width: none; }
+  .sticky-actions { padding: var(--s-2) 0; }
+  section.result { margin-top: var(--s-5); }
+
   /* --- The key to all of it -------------------------------------------- */
   .colour-key td:first-child { white-space: nowrap; }
   .colour-key pre.marked-rule { background: none; border: 0; padding: 0; }
   .colour-key code.rule { white-space: pre; }
 </style>
 <script>
+function esc(text) {
+  return String(text ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
 // An /api route answers 202 while what it reads is being prepared in the
 // background; ask again until it is ready.
 async function fetchReady(url) {
@@ -942,9 +1185,6 @@ document.addEventListener("keydown", (event) => {
 // Jobs. Every long action is a job the server runs; a page follows one over
 // server-sent events and draws its bar from the progress the command reports.
 // ---------------------------------------------------------------------
-function esc(text) {
-  return String(text).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-}
 
 // An error, a warning and an ending read differently in a log. Classified from
 // what the command wrote: `error:` is what `cli.common.fail` prints.
