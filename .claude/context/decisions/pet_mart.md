@@ -54,3 +54,26 @@ automatically.
 share of recorded days (`{{Chancedisplay}}`), times discounted, the deepest
 discount, last seen, and the mean and longest gap. A gap counts only where
 every day inside it was recorded.
+
+## Tournament seasons and raids
+
+**774. Seasons and raids are part of this task.** *(The maintainer,
+2026-10-14, overruling a separate task.)* The daily recorder, the
+repositories and the pages for them are built here.
+
+**775. Two more pages: `Tournament` and `Tournament/Raids`.** *(The
+maintainer, 2026-10-14.)* `Tournament`: seasons (number, start, end), the
+divisions and their points, the division reward pets. `Tournament/Raids`:
+the latest roster and loot odds per difficulty, and when each changed.
+
+**776. The recorder keeps the raids every day.** *(The maintainer,
+2026-10-14.)* Each day's line adds the three lineups (`RL`: companion, plus),
+the three loot tables (`RR`: companion, 1 in N), the raid day (`RD`), the
+tournament day (`T`), the division points (`R`) and reward pets (`P`), and
+from `_vars` the season (`tgt_season`), its end (`tgt_EoS`) and the division
+points (`tgt_req`).
+
+**777. A season starts at the previous season's end.** *(The maintainer,
+2026-10-14.)* The server sends only the end (`tgt_EoS`, season 5:
+2026-10-18 20:00 UTC). A season whose predecessor's end was never recorded
+shows no start.
