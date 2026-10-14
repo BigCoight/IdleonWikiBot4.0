@@ -174,5 +174,7 @@ class Worship(Subject):
         return _enemies(self.source, "size")
 
     def module_keys(self) -> dict[str, Any]:
-        """The totems, which ``Module:Worlds`` names by their areas."""
-        return {"totems": _totems(self.source, _soul(self.source))}
+        """The totems, which ``Module:Worlds`` names by their areas, each with its picture."""
+        files = {row["number"]: row.get("image_file") for row in self.declare("totems", Worship.totems)["rows"]}
+        return {"totems": [one | ({"file": files[at]} if files.get(at) else {})
+                           for at, one in enumerate(_totems(self.source, _soul(self.source)), 1)]}

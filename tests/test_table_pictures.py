@@ -16,7 +16,7 @@ def test_an_override_names_a_row_s_file(extracted: Callable[[str], Version]) -> 
     boxes = {row["name"]: row for row in office.declare("boxes", PostOffice.boxes)["rows"]}
     assert boxes["Civil War Memory Box"]["image_file"] == "Fight Shipment.png"
     sums = {row["name"]: row for row in office.declare("calculator", PostOffice.calculator)["rows"]}
-    assert sums["Civil War Memory Box"]["image_file"] == "Fight Shipment.png"
+    assert sums["Civil War Memory Box"]["file_name"] == "Fight Shipment"
     bonuses = {str(row["index"]): row for row in Bubba(source, "1.22").declare("bonuses", Bubba.bonuses)["rows"]}
     assert bonuses["3"]["image_file"] == "Bubba Bonus 2.png"
     assert bonuses["1"]["image_file"] == "Bubba Bonus 1.png"
