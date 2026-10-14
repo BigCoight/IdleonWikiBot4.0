@@ -12,7 +12,6 @@ The purchase draws the level in steps, and a completed dream lets it climb twice
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
@@ -21,8 +20,8 @@ from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-#: The dream flag the climb tests: ``WeeklyBoss``'s ``d_<n>``.
-DREAM = re.compile(r"^WeeklyBoss\.(?:h\.)?d_(\d+)$")
+#: The dream flags' object, and the start of a flag's name: ``WeeklyBoss.h.d_<n>``.
+DREAMS, FLAG = "WeeklyBoss", "d_"
 
 
 class LiquidShopBookLevelsRecord(Model):
@@ -44,10 +43,12 @@ class LiquidShopBookLevelsRecord(Model):
 
 def _record(holes: dict[str, Any]) -> Record:
     """The holes, the dream read as its number."""
-    found = DREAM.match(str(holes["dream"]))
-    if found is None:
+    owner, _, flag = str(holes["dream"]).removeprefix(f"{DREAMS}.").rpartition(".")
+    number = flag.removeprefix(FLAG)
+    if not str(holes["dream"]).startswith(f"{DREAMS}.") or owner not in {"", "h"} or not flag.startswith(FLAG) \
+            or not number.isdigit():
         raise FactNotFound(f"the book's climb tests {holes['dream']!r}, not a dream")
-    return {**holes, "dream": int(found.group(1))}
+    return {**holes, "dream": int(number)}
 
 
 LIQUID_SHOP_BOOK_LEVELS = Fact(

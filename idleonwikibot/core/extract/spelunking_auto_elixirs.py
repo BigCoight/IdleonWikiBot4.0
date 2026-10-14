@@ -12,7 +12,6 @@ elixir no rule tests is never used by Auto.
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from tree_sitter import Node
@@ -31,8 +30,20 @@ from idleonwikibot.core.extract.facts import FactNotFound, walk
 #: The dispatch function answering Spelunking's account-wide questions.
 SPELUNK = "Spelunk"
 
-#: An elixir slot's elixir, ``Spelunk[7][slot]``, however the slot is named.
-EQUIPPED = re.compile(r'a\.engine\.getGameAttribute\("Spelunk"\)\[7\]\[\w+\]')
+#: The attribute an elixir slot's elixir is read from, ``Spelunk[7][slot]``.
+EQUIPPED = 'a.engine.getGameAttribute("Spelunk")'
+
+
+def _equipped(node: Node, source: bytes) -> bool:
+    """Whether ``node`` reads an elixir slot's elixir, however the slot is named."""
+    if node.type != "subscript_expression":
+        return False
+    slot, held = node.child_by_field_name("index"), node.child_by_field_name("object")
+    if slot is None or slot.type not in {"identifier", "number"} or held is None or held.type != "subscript_expression":
+        return False
+    seven, owner = held.child_by_field_name("index"), held.child_by_field_name("object")
+    return seven is not None and text_of(seven, source) == "7" and owner is not None and text_of(owner, source) == EQUIPPED
+
 
 #: The cave's list of per-delve flags, one per elixir rule that waits on one.
 FLAGS = "this._GenINFO[110]"
@@ -61,7 +72,7 @@ def _elixirs(body: Node, source: bytes) -> list[dict[str, Any]]:
     for node in walk(body):
         if node.type != "binary_expression" or operator_of(node, source) not in ("==", "!="):
             continue
-        if not EQUIPPED.fullmatch(text_of(bare(field(node, "right")), source)):
+        if not _equipped(bare(field(node, "right")), source):
             continue
         elixir = literal(field(node, "left"), source)
         if not isinstance(elixir, int) or elixir < 0:

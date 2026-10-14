@@ -15,28 +15,110 @@ The record: ``{"scenes": {"<scene id>": [ids]}, "drops": {"<map index>": [ids]}}
 each list in the order the code first names the monster. It holds everything
 the code spawns -- nodes, critters, boss parts, tutorial monsters too; which of
 them a table shows is the reader's choice.
+
+Each scene's body is walked on the syntax tree. A drop is the first call
+after a ``N == CurrentMap &&`` test, within :data:`REACH` bytes and before the
+code reads ``CurrentMap`` again.
 """
 
 from __future__ import annotations
 
-import re
-from typing import cast
+from bisect import bisect_left, bisect_right
+from collections.abc import Callable
 
-from tree_sitter import Node, Tree
+from tree_sitter import Node
 
+from idleonwikibot.core.extract.code_literals import (
+    literal,
+    matches,
+    strings_equal_to,
+    text_of,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.scene_code import _scene_bodies
-from idleonwikibot.facts.misc.scene_portals import _Tree
+from idleonwikibot.facts.misc.scene_portals import (
+    called,
+    in_order,
+    property_of,
+    scene_nodes,
+)
 from idleonwikibot.models.base import Model
 
-#: A monster set to be made, or made, by its id.
-SPAWN = re.compile(rb'(?:dummyMonsterTYPE="|_customBlock_CreateMonster\(")(\w+)"')
-#: A drop handler's map test, then the first monster it makes before any other map test.
-DROPPED = re.compile(rb'(\d+)==a\.engine\.getGameAttribute\("CurrentMap"\)&&(?:(?!CurrentMap).){0,1500}?_customBlock_CreateMonster\("(\w+)"', re.S)
+#: Every call of the block that makes a monster.
+CREATED = (
+    "((call_expression function: (member_expression property: (property_identifier) @p)"
+    ' arguments: (arguments . (string) @id)) @call (#eq? @p "_customBlock_CreateMonster"))'
+)
 
 
 def _ordered(ids: list[str]) -> list[str]:
     return list(dict.fromkeys(ids))
+
+
+def _word(value: object) -> str | None:
+    """A literal that is one word, as the game names a monster or a picture."""
+    return value if isinstance(value, str) and value and value.replace("_", "").isalnum() else None
+
+
+def _assigned(node: Node, source: bytes, name: str) -> str | None:
+    """``<x>.<name> = "<word>"``: the word."""
+    if node.type != "assignment_expression":
+        return None
+    left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+    if left is None or right is None or right.type != "string" or property_of(left, source) != name:
+        return None
+    return _word(literal(right, source))
+
+
+def _first_word(node: Node, source: bytes, method: str) -> str | None:
+    """``<x>.<method>("<word>", ...)``: the word."""
+    name, arguments = called(node, source)
+    if name != method or not arguments or arguments[0].type != "string":
+        return None
+    return _word(literal(arguments[0], source))
+
+
+def _spawned(node: Node, source: bytes) -> str | None:
+    return _assigned(node, source, "dummyMonsterTYPE") or _first_word(node, source, "_customBlock_CreateMonster")
+
+
+def _pictured(node: Node, source: bytes) -> str | None:
+    return _first_word(node, source, "setAnimation") or _assigned(node, source, "DummyText3")
+
+
+def _per_scene(root: Node, source: bytes, named: Callable[[Node, bytes], str | None]) -> dict[str, list[str]]:
+    scenes: dict[str, list[str]] = {}
+    for scene, body in scene_nodes(root):
+        found = _ordered([one for node in in_order(body) if (one := named(node, source)) is not None])
+        if found:
+            scenes[str(scene)] = found
+    return scenes
+
+
+#: How far past a map test its drop is looked for.
+REACH = 1500
+
+#: ``N == a.engine.getGameAttribute("CurrentMap")``: a map test.
+MAP_TEST = '(binary_expression left: (number) @map operator: "==" right: (_) @read) @test'
+
+
+def _then(test: Node) -> bool:
+    """Whether ``&&`` follows ``test``: it ends the left side of an ``&&``."""
+    node = test
+    while node.parent is not None and node.parent.type == "binary_expression" and node.parent.child_by_field_name("right") == node:
+        node = node.parent
+    parent = node.parent
+    operator = parent.child_by_field_name("operator") if parent is not None and parent.type == "binary_expression" else None
+    return operator is not None and operator.type == "&&" and parent is not None and parent.child_by_field_name("left") == node
+
+
+def _map_test(test: Node, source: bytes) -> int | None:
+    """``N == a.engine.getGameAttribute("CurrentMap")``: ``N``."""
+    if test.type != "binary_expression" or text_of(test.child_by_field_name("operator") or test, source) != "==":
+        return None
+    left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
+    if left is None or right is None or left.type != "number" or not strings_equal_to(right, "CurrentMap"):
+        return None
+    return int(literal(left, source))
 
 
 def read_scene_monsters(root: Node, source: bytes) -> Record:
@@ -45,29 +127,30 @@ def read_scene_monsters(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If no scene behaviour spawns a monster.
     """
-    bodies = _scene_bodies(cast(Tree, _Tree(root)))
-    scenes: dict[str, list[str]] = {}
-    for scene, start, end in bodies:
-        found = _ordered([match.group(1).decode() for match in SPAWN.finditer(source, start, end)])
-        if found:
-            scenes[str(scene)] = found
+    scenes = _per_scene(root, source, _spawned)
     if not scenes:
         raise FactNotFound("no scene behaviour spawns a monster in the known shape")
-    inside = sorted((start, end) for _scene, start, end in bodies)
+    inside = [(body.start_byte, body.end_byte) for _scene, body in scene_nodes(root)]
+    calls = sorted((one["call"].start_byte, _word(literal(one["id"], source))) for one in matches(root, CREATED))
+    reads = sorted(one.start_byte for one in strings_equal_to(root, "CurrentMap"))
     drops: dict[str, list[str]] = {}
-    for match in DROPPED.finditer(source):
-        if any(start <= match.start() < end for start, end in inside):
+    tests = {(one["test"].start_byte, one["test"].end_byte): one for one in matches(root, MAP_TEST)}
+    for (start, end), one in sorted(tests.items()):
+        if any(low <= start < high for low, high in inside) or not strings_equal_to(one["read"], "CurrentMap") \
+                or not _then(one["test"]):
             continue
-        drops.setdefault(match.group(1).decode(), []).append(match.group(2).decode())
+        after = bisect_right(reads, end)
+        stop = min(end + REACH, reads[after] if after < len(reads) else end + REACH)
+        found = next((monster for at, monster in calls[bisect_left(calls, (end, "")):] if at < stop), None)             if calls else None
+        first = calls[bisect_left(calls, (end, ""))][0] if bisect_left(calls, (end, "")) < len(calls) else None
+        if found is None or first is None or first >= stop:
+            continue
+        drops.setdefault(str(int(literal(one["map"], source))), []).append(found)
     return {"scenes": scenes, "drops": {key: _ordered(ids) for key, ids in drops.items()}}
 
 
-#: A picture a scene gives an actor it placed (``setAnimation``) or one it is about to make (``DummyText3``).
-PICTURE = re.compile(rb'(?:setAnimation\("|DummyText3=")(\w+)"')
-
-
 def read_scene_pictures(root: Node, source: bytes) -> Record:
-    """``{"scenes": {scene: [pictures]}}``: every picture a map's own behaviour names.
+    """``{"scenes": {scene: [pictures]}}``.
 
     A placed actor's picture is set with ``getActor(n).setAnimation("Woodsman")``;
     an actor the scene makes takes the picture written to ``DummyText3`` before
@@ -78,11 +161,7 @@ def read_scene_pictures(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If no scene behaviour names a picture.
     """
-    scenes: dict[str, list[str]] = {}
-    for scene, start, end in _scene_bodies(cast(Tree, _Tree(root))):
-        found = _ordered([match.group(1).decode() for match in PICTURE.finditer(source, start, end)])
-        if found:
-            scenes[str(scene)] = found
+    scenes = _per_scene(root, source, _pictured)
     if not scenes:
         raise FactNotFound("no scene behaviour names a picture in the known shape")
     return {"scenes": scenes}

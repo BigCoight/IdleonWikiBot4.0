@@ -33,7 +33,6 @@ during which every gift also drops ``also``.
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from tree_sitter import Node
@@ -52,23 +51,35 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.core.logic.canonical import text
+from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrences
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
 
 #: The first band's item, which anchors the chain.
 FIRST = "EquipmentHats21"
 TEXT = "this._DummyText"
 ROLL = "this._DummyNumber4"
-LEVEL = r'c\.asNumber\(a\.engine\.getGameAttribute\("Lv0"\)\[(0|i)\]\)'
-NUMBER = r"(\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
+NUMBER = Number(0, 1e12)
+COUNT = Int(0, 10**6)
 
-#: A condition's text (without spaces) and what it is named.
-CONDITIONS: tuple[tuple[str, str], ...] = (
-    (NUMBER + "<" + LEVEL.replace("(0|i)", "0"), "class_level_above"),
-    (NUMBER + ">" + LEVEL.replace("(0|i)", "i"), "skill_level_below"),
-    (r"(\d+)==i", "skill"),
-    (r'0==a\.engine\.getGameAttribute\("StampLevel"\)\[(\d+)\]\[(\d+)\]', "stamp_unowned"),
-    (NUMBER + r'>c\.asNumber\(a\.engine\.getGameAttribute\("OptionsList"\)\[32\]\)', "gifts_below"),
+#: A condition's pattern, its holes in the order its value lists them, and what it is named.
+CONDITIONS: tuple[tuple[str, tuple[str, ...], str], ...] = (
+    ("$n < Lv0[0]", ("n",), "class_level_above"),
+    ("$n > Lv0[i]", ("n",), "skill_level_below"),
+    ("$n == i", ("n",), "skill"),
+    ("StampLevel[$row][$index] == 0", ("row", "index"), "stamp_unowned"),
+    ("$n > OptionsList[32]", ("n",), "gifts_below"),
 )
+#: How a band picks the number after its prefix: alike, or one tier per class levels.
+RANDOM = ("random.randomInt($low, $high)", {"low": COUNT, "high": COUNT})
+TIER = ("min(ceil(Lv0[0] / $per), $most)", {"per": COUNT, "most": COUNT})
+#: The quest during which every gift also drops an item.
+QUEST = ("$quest == 0 && $drop", {"quest": Code(), "drop": Code()})
+QUEST_READ = "QuestComplete.h."
+#: How far after the chain its quest drop may be written.
+QUEST_WITHIN = 3000
 
 
 def _field(node: Node, name: str) -> Node:
@@ -83,13 +94,13 @@ def _operator(node: Node, source: bytes) -> str:
 
 
 def _named(node: Node, source: bytes) -> tuple[str, Any]:
-    text = text_of(node, source)
-    for pattern, name in CONDITIONS:
-        found = re.fullmatch(pattern, text)
-        if found:
-            values = [float(parse_number(one)) for one in found.groups()]
+    tree = canonical_of(node)
+    for wanted, holes, name in CONDITIONS:
+        found = read_on(wanted, tree, dict.fromkeys(holes, NUMBER))
+        if found is not None:
+            values = [float(found[hole]) for hole in holes]
             return name, values if len(values) > 1 else values[0]
-    raise FactNotFound(f"a gift condition of another kind: `{text[:80]}`")
+    raise FactNotFound(f"a gift condition of another kind: `{text(tree)[:80]}`")
 
 
 def _roll(node: Node, source: bytes) -> float | None:
@@ -135,14 +146,14 @@ def _items(node: Node, source: bytes) -> dict[str, Any]:
             raise FactNotFound(f"`{text_of(node, source)[:80]}` is not an item")
         return {"items": [value]}
     prefix = literal(_field(node, "left"), source)
-    pick = text_of(unwrapped(_field(node, "right")), source)
-    random = re.fullmatch(r"c\.randomInt\((\d+),(\d+)\)", pick)
+    picked = canonical_of(unwrapped(_field(node, "right")))
+    random = read_on(RANDOM[0], picked, RANDOM[1])
     if random:
-        low, high = int(random.group(1)), int(random.group(2))
+        low, high = random["low"], random["high"]
         return {"items": [f"{prefix}{n}" for n in range(low, high + 1)], "pick": "random"}
-    tier = re.fullmatch(r"Math\.min\(Math\.ceil\(" + LEVEL.replace("(0|i)", "0") + r"/(\d+)\),(\d+)\)", pick)
+    tier = read_on(TIER[0], picked, TIER[1])
     if tier:
-        per, most = int(tier.group(1)), int(tier.group(2))
+        per, most = tier["per"], tier["most"]
         return {"items": [f"{prefix}{n}" for n in range(1, most + 1)], "pick": "class_level", "per": per}
     raise FactNotFound(f"`{text_of(node, source)[:80]}` picks its item another way")
 
@@ -179,6 +190,32 @@ def _bands(node: Node, source: bytes) -> list[dict[str, Any]]:
     return bands
 
 
+def _quest(root: Node, source: bytes, chain: Node) -> tuple[str, str] | None:
+    """The first ``0 == QuestComplete.h.QUEST && (... DropSomething("ITEM", ...))``
+    after the chain: the quest and the item."""
+    for one in occurrences(root, source, Literal("QuestComplete")):
+        if one.start_byte < chain.end_byte:
+            continue
+        if one.start_byte > chain.end_byte + QUEST_WITHIN:
+            break
+        test = one.parent
+        while test is not None and not (test.type == "binary_expression" and _operator(test, source) == "&&"):
+            test = test.parent
+        found = read_on(QUEST[0], canonical_of(test), QUEST[1]) if test is not None else None
+        if test is None or found is None or not str(found["quest"]).startswith(QUEST_READ):
+            continue
+        dropped = canonical_of(_field(test, "right"))
+        item = next(
+            (str(call.children[0].value) for call in sorted(dropped.walk(), key=lambda node: node.start)
+             if call.kind == "call" and call.label == "DropSomething" and call.children
+             and call.children[0].kind == "str"),
+            None,
+        )
+        if item is not None:
+            return str(found["quest"]).removeprefix(QUEST_READ), item
+    return None
+
+
 def read_level_up_gift(root: Node, source: bytes) -> Record:
     """The bands, and the quest drop beside them.
 
@@ -200,14 +237,10 @@ def read_level_up_gift(root: Node, source: bytes) -> Record:
     if len(chains) != 1:
         raise FactNotFound(f"{len(chains)} gift chains start with {FIRST}")
     chain = chains[0]
-    after = source[chain.end_byte : chain.end_byte + 3000].decode("utf-8", "replace")
-    quest = re.search(
-        r'0==a\.engine\.getGameAttribute\("QuestComplete"\)\.h\.(\w+)&&\([^;]*?_customBlock_DropSomething\("(\w+)"',
-        after,
-    )
+    quest = _quest(root, source, chain)
     if quest is None:
         raise FactNotFound("the gift's quest drop is not after its chain")
-    return {"bands": _bands(chain, source), "while_quest": quest.group(1), "also": quest.group(2)}
+    return {"bands": _bands(chain, source), "while_quest": quest[0], "also": quest[1]}
 
 
 LEVEL_UP_GIFT = Fact(

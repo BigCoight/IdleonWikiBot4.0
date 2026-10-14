@@ -64,9 +64,10 @@ STAT_BLOCKS: tuple[str, ...] = (
 #: Every ``_customBlock_<name> = function (...) {...}`` in the bundle, in one query.
 _FUNCTIONS = (
     "((assignment_expression left: (member_expression property: (property_identifier) @name)"
-    " right: (function_expression body: (statement_block) @body))"
-    ' (#match? @name "^_customBlock_"))'
+    " right: (function_expression body: (statement_block) @body)))"
 )
+#: What a block's name starts with.
+BLOCK = "_customBlock_"
 
 
 def function_bodies(root: Node, source: bytes) -> dict[str, Node]:
@@ -77,7 +78,10 @@ def function_bodies(root: Node, source: bytes) -> dict[str, Node]:
     """
     found: dict[str, Node] = {}
     for one in matches(root, _FUNCTIONS):
-        name = text_of(one["name"], source).removeprefix("_customBlock_")
+        named = text_of(one["name"], source)
+        if not named.startswith(BLOCK):
+            continue
+        name = named.removeprefix(BLOCK)
         body = one["body"]
         held = found.get(name)
         if held is None or body.end_byte - body.start_byte > held.end_byte - held.start_byte:
@@ -126,7 +130,7 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
             rule = rule_of_branch(branch, source)
         except FactNotFound:
             rule = _setting_rule(branch, source)
-        said = ";".join([*rule.get("statements", []), str(rule.get("expression") or "")]) if isinstance(rule, dict) else ""
+        said = [*branch.prelude, branch.body] if isinstance(rule, dict) else []
         before = shared_for(shared, branch.key, branch.body.start_byte, said, param, source)
         if before and isinstance(rule, dict):
             rule = {**rule, "statements": [*before, *rule.get("statements", [])]}

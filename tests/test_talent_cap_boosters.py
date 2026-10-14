@@ -13,7 +13,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.talent_cap_boosters import read_talent_cap_boosters
+from idleonwikibot.facts.misc.talent_cap_boosters import TALENT_CAP_BOOSTERS
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.talent import talent_rows
 
@@ -22,7 +22,7 @@ CAP = 'a.engine.getGameAttribute("SkillLevelsMAX")'
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_talent_cap_boosters(parse(source).root_node, source))
+    return dict(TALENT_CAP_BOOSTERS.read(parse(source).root_node, source))
 
 
 def test_each_kind_of_booster() -> None:
@@ -39,7 +39,7 @@ def test_each_kind_of_booster() -> None:
 
 
 def test_a_term_of_no_known_kind_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="none of the known kinds"):
+    with pytest.raises(FactNotFound, match="none of the kinds read"):
         read(f"{CAP}[10]=100+(k._customBlock_GetTalentNumber(1,81)+Lv0[3]);")
 
 

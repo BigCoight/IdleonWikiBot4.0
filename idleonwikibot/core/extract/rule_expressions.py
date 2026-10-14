@@ -24,6 +24,7 @@ sum it names. A branch that returns nothing is refused.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
 from tree_sitter import Node
@@ -45,7 +46,7 @@ def branch_rule(body: Node, source: bytes, key: str) -> dict[str, Any]:
     Raises:
         FactNotFound: If no branch has that key, or it ends in no ``return``.
     """
-    return rule_of_branch(_branch(body, source, key), source)
+    return rule_of_branch(find_branch(body, source, key), source)
 
 
 def rule_of_branch(branch: Branch, source: bytes) -> dict[str, Any]:
@@ -80,10 +81,15 @@ def branch_node(body: Node, source: bytes, key: str) -> Node:
     Raises:
         FactNotFound: If no branch has that key.
     """
-    return _branch(body, source, key).body
+    return find_branch(body, source, key).body
 
 
-def _branch(body: Node, source: bytes, key: str) -> Branch:
+def find_branch(body: Node, source: bytes, key: str) -> Branch:
+    """The branch ``key`` of the dispatch function ``body`` belongs to.
+
+    Raises:
+        FactNotFound: If no branch has that key.
+    """
     function = body.parent
     parameters = function.child_by_field_name("parameters") if function else None
     if parameters is None:
@@ -109,7 +115,24 @@ def rules_fact(name: str, block: str, keys: tuple[str, ...], about: str) -> Fact
     rules would be published as whole.
     """
 
-    def read(body: Node, source: bytes) -> Record:
-        return {"block": block, "rules": {key: branch_rule(body, source, key) for key in keys}}
+    return Fact(name=name, about=about, at=Block(block), read=RulesRead(block, keys), gives=Rules)
 
-    return Fact(name=name, about=about, at=Block(block), read=read, gives=Rules)
+
+@dataclass(frozen=True, slots=True)
+class RulesRead:
+    """A rules fact's reader: the branches ``keys`` of ``_customBlock_<block>``,
+    each as :func:`branch_rule` reads it."""
+
+    block: str
+    keys: tuple[str, ...]
+
+    def __call__(self, body: Node, source: bytes) -> Record:
+        return {"block": self.block, "rules": {key: branch_rule(body, source, key) for key in self.keys}}
+
+    def branches(self, body: Node, source: bytes) -> list[Branch]:
+        """Each branch the fact captures, in the order of ``keys``.
+
+        Raises:
+            FactNotFound: If a key has no branch.
+        """
+        return [find_branch(body, source, key) for key in self.keys]

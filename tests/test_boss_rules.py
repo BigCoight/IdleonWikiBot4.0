@@ -9,10 +9,12 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.enemy.boss_rules import (
     BOSS_RULES,
     _emperor_hit,
@@ -31,40 +33,50 @@ GA = 'a.engine.getGameAttribute'
 INFO = f'{GA}("BossInfo")'
 
 
+def read(reader: Callable[..., Any], code: str, *more: Any) -> Any:
+    """``reader`` on ``code``, parsed."""
+    source = code.encode()
+    return reader(parse(source).root_node, source, *more)
+
+
 def own(boss: int, place: int, row: int | None = None) -> str:
     """A scene whose health is the row's, with its map and, optionally, the damage row it loads."""
     load = (
         f't={GA}("DNSM"),i={GA}("CustomLists").h.BossDetails[{row}][Math.round(4+c.asNumber({INFO}[{row}][0]))],'
-        "t.h.BossDmgValuesZ=i," if row is not None else ""
+        "t.h.BossDmgValuesZ=i;" if row is not None else ""
     )
-    return (f"init:function(){{var e=this,t=a.engine,i=c.asNumber({INFO}[{boss}][1]);"
-            f"for(t.gameAttributes.h.BossHP=i,t=1;a.engine.gameAttributes.h.CurrentMap={place};{load}}}")
+    return (f"s{boss}:{{init:function(){{var e=this,t=a.engine,i=c.asNumber({INFO}[{boss}][1]);"
+            f"for(t.gameAttributes.h.BossHP=i,t=1;0>t;)t++;a.engine.gameAttributes.h.CurrentMap={place};{load}}}}},")
 
 
 TIMES = (
-    f"init:function(){{var e=this;if(0=={INFO}[4][0])var t=a.engine,i=100*c.asNumber({INFO}[4][1]);"
+    f"s4:{{init:function(){{var e=this;if(0=={INFO}[4][0])var t=a.engine,i=100*c.asNumber({INFO}[4][1]);"
     f"else 1=={INFO}[4][0]?(t=a.engine,i=2500*c.asNumber({INFO}[4][1])):"
-    f"(t=a.engine,i=1e6*c.asNumber({INFO}[4][1]));for(t.gameAttributes.h.BossHP=i,t=1;"
-    "a.engine.gameAttributes.h.CurrentMap=214;}"
+    f"(t=a.engine,i=1e6*c.asNumber({INFO}[4][1]));for(t.gameAttributes.h.BossHP=i,t=1;0>t;)t++;"
+    "a.engine.gameAttributes.h.CurrentMap=214;}},"
 )
 FORMULA = (
-    'init:function(){var e=this,t=a.engine,i=m._customBlock_Thingies("Boss6HP",0,0);'
-    "for(t.gameAttributes.h.BossHP=i,t=1;a.engine.gameAttributes.h.CurrentMap=266;}"
-    f'"Boss6HP"==e)return 135e12*Math.pow(1.52,c.asNumber({GA}("OptionsListAccount")[369]));'
+    's6:{init:function(){var e=this,t=a.engine,i=m._customBlock_Thingies("Boss6HP",0,0);'
+    "for(t.gameAttributes.h.BossHP=i,t=1;0>t;)t++;a.engine.gameAttributes.h.CurrentMap=266;}}"
+)
+THINGIES = (
+    'm._customBlock_Thingies=function(e,t,i){if("Boss6HP"==e)return '
+    f'135e12*Math.pow(1.52,c.asNumber({GA}("OptionsListAccount")[369]));return 0}};'
 )
 DOOR = (
-    "&&(0==this._GeneralInfo[4][6]||1==this._GeneralInfo[4][6]||2==this._GeneralInfo[4][6]||"
+    "c.getMouseX()>1&&(0==this._GeneralInfo[4][6]||1==this._GeneralInfo[4][6]||2==this._GeneralInfo[4][6]||"
     "3==this._GeneralInfo[4][6]||4==this._GeneralInfo[4][6])&&2>c.asNumber("
-    f"{INFO}[0|c.asNumber(this._GeneralInfo[4][6])][0])"
+    f"{INFO}[0|c.asNumber(this._GeneralInfo[4][6])][0])&&(x=1);"
 )
 
 
 def fights_text(gap: str = "") -> str:
-    return own(0, 29) + gap + own(1, 66, 1) + gap + own(2, 114, 2) + gap + own(3, 165, 2) + TIMES + FORMULA + DOOR
+    scenes = own(0, 29) + gap + own(1, 66, 1) + gap + own(2, 114, 2) + gap + own(3, 165, 2) + TIMES + FORMULA
+    return f"z={{{scenes}}};{THINGIES}{DOOR}"
 
 
 def test_each_fight_s_health_map_damage_row_and_difficulties_are_read() -> None:
-    fights = {one["boss"]: one for one in _fights(fights_text())["fights"]}
+    fights = {one["boss"]: one for one in read(_fights, fights_text())["fights"]}
     assert [one["map"] for one in fights.values()] == [29, 66, 114, 165, 214, 266]
     # Amarok loads no list in its scene: the door's, its own. The Troll loads Chizoar's.
     assert [one["damage_row"] for one in fights.values()] == [0, 1, 2, 2, 4, 5]
@@ -76,31 +88,31 @@ def test_each_fight_s_health_map_damage_row_and_difficulties_are_read() -> None:
 
 def test_a_fight_missing_its_multiplied_scene_is_refused() -> None:
     with pytest.raises(FactNotFound, match="multiplied"):
-        _fights(fights_text().replace(TIMES, ""))
+        read(_fights, fights_text().replace(TIMES, ""))
 
 
 def test_the_emperor_s_hit_and_the_mole_s_heal_are_read() -> None:
     hit = (
-        "_customEvent_Boss_HIT:function(){var t=a.engine,i=x._customBlock_PlayerHPmax()/10;"
+        "z={_customEvent_Boss_HIT:function(){var t=a.engine,i=x._customBlock_PlayerHPmax()/10;"
         f't.gameAttributes.h.dummyDamageDealt=i,9999999<{GA}("dummyDamageDealt")&&(x=1),'
-        f'i=Math.min(m._customBlock_Thingies("Boss6HP",0,0),{GA}("BossHP")+.02*m._customBlock_Thingies("Boss6HP",0,0))'
+        f'i=Math.min(m._customBlock_Thingies("Boss6HP",0,0),{GA}("BossHP")+.02*m._customBlock_Thingies("Boss6HP",0,0))}}}};'
     )
-    assert _emperor_hit(hit, "Boss6HP") == {"max_hp_divisor": 10.0, "cap": 9999999.0, "heal": 0.02}
+    assert read(_emperor_hit, hit, "Boss6HP") == {"max_hp_divisor": 10.0, "cap": 9999999.0, "heal": 0.02}
     heal = (
         f'"w5b6"==this._MonsterType&&214=={GA}("CurrentMap")&&(i=1,'
         f"c.runLater(15e3,(function(t){{if(.5<c.asNumber({GA}(\"MonsterHP\")[0]))"
         f"0=={INFO}[4][0]?(a.engine.gameAttributes.h.DummyNumber=1.5,i=a.engine,s=1):"
         f"1=={INFO}[4][0]?(a.engine.gameAttributes.h.DummyNumber=2,i=a.engine,s=2):"
-        "(a.engine.gameAttributes.h.DummyNumber=2,i=a.engine,s=3)"
+        "(a.engine.gameAttributes.h.DummyNumber=2,i=a.engine,s=3)}),this.actor));"
     )
-    assert _minion_heal(heal) == {"monster": "w5b6", "map": 214, "boss": 4, "delay": 15000.0,
-                                  "percent": [1.5, 2.0, 2.0]}
+    assert read(_minion_heal, heal) == {"monster": "w5b6", "map": 214, "boss": 4, "delay": 15000.0,
+                                        "percent": [1.5, 2.0, 2.0]}
 
 
 def test_the_map_where_a_hit_ends_the_round_is_read() -> None:
     text = (f'165=={GA}("CurrentMap")&&(n.__cast(c.engine.behaviors.getBehavior("SceneEvents_94"),zd)'
-            '._STUFF[6]=-1,c.shoutToScene("_customEvent_Minigame_over"))')
-    assert _round_ends(text) == 165
+            '._STUFF[6]=-1,c.shoutToScene("_customEvent_Minigame_over"));')
+    assert read(_round_ends, text) == 165
 
 
 def kill(keys: list[str], crystal: str, key: str | None) -> str:
@@ -123,7 +135,7 @@ def kill(keys: list[str], crystal: str, key: str | None) -> str:
 
 
 def test_each_kill_s_lists_rolls_and_splices_are_read() -> None:
-    kills = _kills(kill(["wolfA", "wolfB", "wolfC"], "Crystal1", "Key1") + kill(["Boss6"], "Crystal6", None))
+    kills = read(_kills, kill(["wolfA", "wolfB", "wolfC"], "Crystal1", "Key1") + kill(["Boss6"], "Crystal6", None))
     assert [one["monsters"] for one in kills] == [["wolfA", "wolfB", "wolfC"], ["Boss6"]]
     assert [one["rolls"] for one in kills] == [3, 3]
     amarok = kills[0]["splices"]
@@ -140,10 +152,10 @@ def test_each_kill_s_lists_rolls_and_splices_are_read() -> None:
 def test_world_boss_spawns_are_read_once_per_monster() -> None:
     save = f'c.asNumber({GA}("OptionsListAccount")[96])'
     text = (f"for(i=0,_=0|Math.min(10,Math.floor(Math.pow({save}-3,.55)));i<_;)"
-            'k._customBlock_CreateMonster("mini3a",1,2)'
+            'k._customBlock_CreateMonster("mini3a",1,2);'
             f"this._FadeRockWall2=Math.min(6,Math.max(0,Math.floor(Math.pow(c.asNumber({GA}"
-            '("OptionsListAccount")[226])-3,.5)))),k._customBlock_CreateMonster("mini6a",1,2)')
-    assert _spawns(text) == [
+            '("OptionsListAccount")[226])-3,.5)))),k._customBlock_CreateMonster("mini6a",1,2);')
+    assert read(_spawns, text) == [
         {"monster": "mini3a", "counter": 96, "offset": 3.0, "power": 0.55, "cap": 10},
         {"monster": "mini6a", "counter": 226, "offset": 3.0, "power": 0.5, "cap": 6},
     ]

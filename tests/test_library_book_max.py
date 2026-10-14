@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.library_book_max import read_library_book_max
+from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.version import Version
 
@@ -25,7 +25,7 @@ SUM = ('125+m._customBlock_Sailing("ArtifactBonus",21,0)+m._customBlock_Summonin
 
 def read(total: str) -> dict[str, object]:
     source = f'function f(e){{return"maxBookLv"==e?Math.round({total}):0}}'.encode()
-    return read_library_book_max(parse(source).root_node, source)
+    return dict(LIBRARY_BOOK_MAX.read(parse(source).root_node, source))
 
 
 def test_each_term_is_read_with_what_it_reads() -> None:
@@ -37,7 +37,7 @@ def test_each_term_is_read_with_what_it_reads() -> None:
 
 
 def test_a_term_of_another_kind_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="none of the known kinds"):
+    with pytest.raises(FactNotFound, match="none of the kinds read"):
         read("125+m._customBlock_Other(3)")
 
 

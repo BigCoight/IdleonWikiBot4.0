@@ -40,8 +40,8 @@ from idleonwikibot.core.logic.report import RENAME
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.facts.shapes.anchors import Literal, occurrences, scope_of
+from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain
-from idleonwikibot.facts.shapes.keyed import Keyed
 from idleonwikibot.facts.shapes.offer import Offer, Where, body_tree, offers
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write

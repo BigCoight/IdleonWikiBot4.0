@@ -36,6 +36,7 @@ from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedCons
 from idleonwikibot.core.extract.evaluate import Evaluator, parse_number, unescape
 from idleonwikibot.core.extract.facts import FactNotFound, remembered
 from idleonwikibot.core.extract.locate import JAVASCRIPT, Definition
+from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.dispatch import scan
 
 #: A literal the game writes: a string, or a number.
@@ -44,7 +45,133 @@ Literal = str | int | float
 
 def text_of(node: Node, source: bytes) -> str:
     """The source text a node spans."""
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
+    text = source[node.start_byte : node.end_byte].decode("utf-8", "replace")
+    log(node, text)
+    return text
+
+
+def tokens(node: Node, source: bytes) -> list[str]:
+    """The text of each leaf under ``node``, in the code's order: what a test on
+    how a node is written reads, in place of a pattern over its text."""
+    found: list[str] = []
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        if one.child_count == 0:
+            found.append(source[one.start_byte : one.end_byte].decode("utf-8", "replace"))
+        else:
+            stack.extend(reversed(one.children))
+    return found
+
+
+def holds_token(node: Node, source: bytes, part: str) -> bool:
+    """Whether a leaf under ``node`` holds ``part`` in its text: a name or a
+    string it is written with."""
+    return any(part in one for one in tokens(node, source))
+
+
+#: One leaf a run names: its text, any leaf (``None``), or a test on the text.
+Piece = str | None | Callable[[str], bool]
+#: Leaves written one after another.
+Run = tuple[Piece, ...]
+
+
+def _piece_fits(piece: Piece, token: str, how: str) -> bool:
+    """Whether ``token`` is ``piece``: ``how`` is ``"whole"``, or ``"ends"``,
+    ``"starts"`` or ``"holds"`` for a piece at a run's edge, which may be part
+    of a longer name."""
+    if piece is None:
+        return True
+    if callable(piece):
+        return piece(token)
+    if how == "ends":
+        return token.endswith(piece)
+    if how == "starts":
+        return token.startswith(piece)
+    if how == "holds":
+        return piece in token
+    return token == piece
+
+
+def _run_at(run: Run, written: list[str], at: int, anchored: bool) -> bool:
+    if at + len(run) > len(written):
+        return False
+    for offset, piece in enumerate(run):
+        token = written[at + offset]
+        if len(run) == 1:
+            how = "starts" if anchored else "holds"
+        elif offset == 0:
+            how = "whole" if anchored else "ends"
+        elif offset == len(run) - 1:
+            how = "starts"
+        else:
+            how = "whole"
+        if not _piece_fits(piece, token, how):
+            return False
+    return True
+
+
+def _leading(node: Node, source: bytes, count: int) -> list[str]:
+    """The text of the first ``count`` leaves under ``node``."""
+    found: list[str] = []
+    stack = [node]
+    while stack and len(found) < count:
+        one = stack.pop()
+        if one.child_count == 0:
+            found.append(source[one.start_byte : one.end_byte].decode("utf-8", "replace"))
+        else:
+            stack.extend(reversed(one.children))
+    return found
+
+
+def written(node: Node, source: bytes, *runs: Run, anchored: bool = False) -> bool:
+    """Whether ``node`` is written with each run of leaves, in order, anything
+    between them: ``Math.min(2, ... KillroyDMG`` is
+    ``("Math", ".", "min", "(", "2", ","), ("KillroyDMG",)``. ``anchored``: the
+    first run starts the node. A run's edge pieces may be part of a longer
+    name, as a name a run ends with may go on (``_customBlock_KillroyDMG``)."""
+    if anchored and runs and not _run_at(runs[0], _leading(node, source, len(runs[0])), 0, True):
+        return False
+    leaves = tokens(node, source)
+    at = 0
+    for number, run in enumerate(runs):
+        first = anchored and number == 0
+        if first:
+            if not _run_at(run, leaves, 0, True):
+                return False
+            at = len(run)
+            continue
+        start = next((one for one in range(at, len(leaves)) if _run_at(run, leaves, one, False)), None)
+        if start is None:
+            return False
+        at = start + len(run)
+    return True
+
+
+def find_written(root: Node, source: bytes, kinds: tuple[str, ...], *runs: Run, anchored: bool = False) -> list[Node]:
+    """Every node of ``kinds`` under ``root`` written with ``runs`` (see
+    :func:`written`), in the code's order. The nodes are found from where the
+    runs' longest name is written, not by walking the tree."""
+    names = [piece for run in runs for piece in run if isinstance(piece, str) and piece[:1].isalnum()]
+    if not names:
+        raise ValueError("written runs need a name to find them by")
+    needle = max(names, key=len).encode()
+    found: dict[tuple[int, int], Node] = {}
+    checked: set[tuple[int, int]] = set()
+    at = source.find(needle, root.start_byte, root.end_byte)
+    while at != -1:
+        node = root.descendant_for_byte_range(at, at + len(needle))
+        while node is not None and root.start_byte <= node.start_byte and node.end_byte <= root.end_byte:
+            span = (node.start_byte, node.end_byte)
+            if node.type in kinds and span not in checked:
+                checked.add(span)
+                if written(node, source, *runs, anchored=anchored):
+                    found[span] = node
+            if node == root:
+                break
+            node = node.parent
+        at = source.find(needle, at + 1, root.end_byte)
+    return [found[span] for span in sorted(found)]
 
 
 def unwrapped(node: Node) -> Node:
@@ -62,16 +189,20 @@ def literal(node: Node, source: bytes) -> Literal:
             literal, and reading it as one would publish its source text.
     """
     node = unwrapped(node)
+    value: Literal
     if node.type == "string":
-        return unescape(text_of(node, source)[1:-1])
-    if node.type == "number":
-        return parse_number(text_of(node, source))
-    if node.type == "unary_expression" and text_of(node, source).startswith("-"):
-        value = literal(node.named_children[-1], source)
-        if isinstance(value, str):
+        value = unescape(text_of(node, source)[1:-1])
+    elif node.type == "number":
+        value = parse_number(text_of(node, source))
+    elif node.type == "unary_expression" and text_of(node, source).startswith("-"):
+        inner = literal(node.named_children[-1], source)
+        if isinstance(inner, str):
             raise FactNotFound(f"`{text_of(node, source)}` is not a literal")
-        return -value
-    raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a literal")
+        value = -inner
+    else:
+        raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a literal")
+    log(node, value)
+    return value
 
 
 @cache
@@ -110,6 +241,9 @@ def matches(root: Node, pattern: str) -> list[dict[str, Node]]:
         ]
 
     found = remembered(("matches", pattern, root.type, root.start_byte, root.end_byte), run)
+    for one in found:
+        for node in one.values():
+            log(node, node.text.decode("utf-8", "replace") if node.text is not None else None)
     return [dict(one) for one in found]
 
 
@@ -153,11 +287,39 @@ def branch_value(body: Node, source: bytes, key: str) -> Node:
         while node.type == "statement_block" and len(node.named_children) == 1:
             node = node.named_children[0]
         if node.type == "return_statement" and node.named_children:
-            return node.named_children[0]
-        if branch.returns_expression:
-            return node
-        raise FactNotFound(f"branch {key!r} does not return a value")
+            node = node.named_children[0]
+        elif not branch.returns_expression:
+            raise FactNotFound(f"branch {key!r} does not return a value")
+        log(node, text_of(node, source))
+        return node
     raise FactNotFound(f"no branch {key!r}")
+
+
+def function_body(root: Node, source: bytes, block: str) -> Node:
+    """The body of ``_customBlock_<block> = function (...) {...}``; the longest if several.
+
+    Raises:
+        FactNotFound: If no such function is defined.
+    """
+    name = f"_customBlock_{block}".encode()
+    found: list[Node] = []
+    at = source.find(name, root.start_byte, root.end_byte)
+    while at != -1:
+        named = root.descendant_for_byte_range(at, at + len(name))
+        member = named.parent if named is not None else None
+        assigned = member.parent if member is not None else None
+        right = assigned.child_by_field_name("right") if assigned is not None else None
+        body = right.child_by_field_name("body") if right is not None else None
+        if (named is not None and named.type == "property_identifier" and named.start_byte == at
+                and named.end_byte == at + len(name) and member is not None and member.type == "member_expression"
+                and assigned is not None and assigned.type == "assignment_expression"
+                and assigned.child_by_field_name("left") == member and right is not None
+                and right.type == "function_expression" and body is not None and body.type == "statement_block"):
+            found.append(body)
+        at = source.find(name, at + 1, root.end_byte)
+    if not found:
+        raise FactNotFound(f"_customBlock_{block} is not defined as a function")
+    return max(found, key=lambda body: body.end_byte - body.start_byte)
 
 
 # ----------------------------------------------------------------------

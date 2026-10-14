@@ -28,7 +28,6 @@ after.
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from tree_sitter import Node
@@ -42,7 +41,7 @@ from idleonwikibot.core.extract.facts import (
 )
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text, Words
+from idleonwikibot.facts.shapes.holes import Int, Number, Strings, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
 from idleonwikibot.models.world7.armory_fills import ArmoryFills, MarbleDrops
 
@@ -63,10 +62,6 @@ ROWS = Int(0, 999)
 CONSTANT = Number(0, 1e9)
 
 
-def _strings(listed: str) -> list[str]:
-    return re.findall(r'"([^"]*)"', listed)
-
-
 def _outposting(holes: dict[str, Any]) -> Record:
     """Compounding Outposting's four choices and the curve each follows.
 
@@ -74,7 +69,7 @@ def _outposting(holes: dict[str, Any]) -> Record:
         FactNotFound: If the choices and the curves differ in number, or the
             curves share no one offset and half.
     """
-    names = _strings(holes["outpost_names"])
+    names = holes["outpost_names"]
     curves = sorted(
         list(zip(holes["choice"], holes["offset"], holes["half"], holes["most"], strict=True))
         + [(choice, offset, half, 1.0) for choice, offset, half in zip(
@@ -100,7 +95,7 @@ def _record(holes: dict[str, Any]) -> Record:
         "rows": sorted(set(holes["row"])),
         "ranges": sorted([low, high] for low, high in set(zip(holes["low"], holes["high"], strict=True))),
         "units": {
-            "kinds": _strings(holes["kinds"]),
+            "kinds": holes["kinds"],
             "kind_by_level": [int(one) for one in holes["kind_by_level"]],
             "world_by_level": [int(one) for one in holes["world_by_level"]],
             "all_recruited": holes["all_recruited"],
@@ -108,7 +103,7 @@ def _record(holes: dict[str, Any]) -> Record:
         "outposting": _outposting(holes),
         "rank_line": {"text": holes["rank_head"] + "X" + holes["rank_tail"], "step_from": holes["step_from"]},
         "rank_exp_rows": {"first": holes["first"], "rate": [int(one) for one in holes["rate"]]},
-        "rate_units": [int(one) for one in _strings(holes["rate_units"])],
+        "rate_units": [int(one) for one in holes["rate_units"]],
         "unit_rows": {str(unit): row for unit, row in zip(holes["unit"], holes["unit_row"], strict=True)},
         **{
             name: holes[name]
@@ -175,13 +170,13 @@ CONSTANTS = Pieces(
     ),
     holes={
         "all_recruited": Int(0, 999),
-        "kind_by_level": Words(","), "world_by_level": Words(","), "kinds": Code(),
-        "outpost_names": Code(),
+        "kind_by_level": Words(","), "world_by_level": Words(","), "kinds": Strings(),
+        "outpost_names": Strings(),
         "choice": Int(0, 9), "offset": Int(0, 999), "half": Int(1, 9999), "most": Number(0, 1000),
         "choice_one": Int(0, 9), "offset_one": Int(0, 999), "half_one": Int(1, 9999),
         "rank_head": Text(), "step_from": Int(0, 999), "rank_tail": Text(),
         "rate": Text(), "first": ROWS,
-        "rate_units": Code(),
+        "rate_units": Strings(),
         "unit": Int(0, 9), "unit_row": ROWS,
         "peacetime_rate": Int(0, 99), "peacetime_divisor": CONSTANT,
         "worker_base": CONSTANT, "guard_base": CONSTANT,

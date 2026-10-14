@@ -19,53 +19,57 @@ list's (``ArcadeRewardPossibilities``).
 bucket's own (``.35>this._DN3``, each item ``below`` a threshold, the last
 taking the rest up to the branch's ``upper`` bound) or a fresh one
 (``.08>c.randomFloat()``, each item at a ``chance`` of what is left).
+
+What a branch does is read on its canonical tree: each grant is an assignment
+or a call a pattern matches.
 """
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.base import Model
 
 #: The event that grants a bucket's reward.
 GRANTS = "_customEvent_PachiStuff2"
 
-ITEM = re.compile(r'givReward\("(\w+)",(\d+)')
+AT = Number(0, 1)
+ITEM = ("givReward($name, $qty, $$$)", {"name": Text(), "qty": Int(0, 10**9)})
 #: An item picked by the branch's own draw: ``.35>this._DN3?...givReward("StonePremSTR"``.
-BELOW = re.compile(r'(\.?\d+(?:\.\d+)?)>this\._DN3\?(?:\(?\s*)p\._customBlock_givReward\("(\w+)"')
+BELOW = ("$at > $_._DN3", {"at": AT})
 #: An item picked by a fresh draw: ``.08>c.randomFloat()?...givReward("StampC4"``.
-FRESH = re.compile(r'(\.?\d+(?:\.\d+)?)>c\.randomFloat\(\)\?(?:\(?\s*)p\._customBlock_givReward\("(\w+)"')
-#: The branch's own upper bound on the bucket's draw: ``.41>this._DN3?(...)``.
-UPPER = re.compile(r'^(\.?\d+(?:\.\d+)?)>this\._DN3')
-SLOT = re.compile(r'getGameAttribute\("OptionsListAccount"\)\[(\d+)\]=')
-PORTAL = re.compile(r'_TRIGGEREDtext="(d\d+)"')
-CURRENCY = re.compile(r'CurrenciesOwned"\)\.h\.(\w+)')
-MONEY = re.compile(r'\.h\.Money=')
+FRESH = ("$at > random.randomFloat()", {"at": AT})
+SLOT = ("OptionsListAccount[$slot] = $_", {"slot": Int(0, 10**4)})
+PORTAL = ("$_._TRIGGEREDtext = $portal", {"portal": Text()})
 #: A picture the branch places on the board instead of granting at once.
-PLACED = re.compile(r'addImgInst\("(\w+)\.png"\)')
+PLACED = ("addImgInst($picture)", {"picture": Text()})
 
 
-def _branch(named: Node, source: bytes) -> str:
-    """The text of what runs before ``named`` in its own branch."""
+def _branch(named: Node) -> list[Node]:
+    """What runs before ``named`` in its own branch."""
     holder = named.parent
     if holder is not None and holder.type == "sequence_expression":
         items = holder.named_children
-        return ",".join(text_of(one, source) for one in items[: items.index(named)])
+        return items[: items.index(named)]
     statement = holder
     while statement is not None and statement.type != "expression_statement":
         statement = statement.parent
     block = statement.parent if statement is not None else None
     if statement is None or block is None or block.type != "statement_block":
-        return ""
+        return []
     items = block.named_children
-    return ";".join(text_of(one, source) for one in items[: items.index(statement)])
+    return items[: items.index(statement)]
 
 
-def _upper(named: Node, source: bytes) -> float | None:
+def _upper(named: Node) -> float | None:
     """The bucket draw's upper bound for ``named``'s branch: its condition's
     number where the branch is a conditional's consequence, 1 where it is the
     last alternative, None where neither."""
@@ -74,43 +78,77 @@ def _upper(named: Node, source: bytes) -> float | None:
         child, at = at, at.parent
         if at is not None and at.type == "ternary_expression":
             if at.child_by_field_name("consequence") == child:
-                found = UPPER.match(text_of(at.child_by_field_name("condition") or at, source))
-                return float(found.group(1)) if found else None
+                found = read_on(BELOW[0], canonical_of(at.child_by_field_name("condition") or at), BELOW[1])
+                return found["at"] if found else None
             return 1.0 if at.child_by_field_name("alternative") == child else None
     return None
 
 
-def _grant(before: str) -> dict[str, object]:
+def _first_call(arm: Canon) -> Canon:
+    """The first thing an arm does: its sequence's first item, or the arm."""
+    return arm.children[0] if arm.kind == "seq" and arm.children else arm
+
+
+def _picks(nodes: list[Canon]) -> tuple[dict[str, float], dict[str, float]]:
+    """Each item a draw picks, ``below`` the bucket's draw or at a fresh draw's chance."""
+    below: dict[str, float] = {}
+    fresh: dict[str, float] = {}
+    for one in nodes:
+        if one.kind != "ternary" or len(one.children) != 3:
+            continue
+        item = read_on(ITEM[0], _first_call(one.children[1]), ITEM[1])
+        if item is None:
+            continue
+        if (found := read_on(BELOW[0], one.children[0], BELOW[1])) is not None:
+            below[item["name"]] = found["at"]
+        elif (found := read_on(FRESH[0], one.children[0], FRESH[1])) is not None:
+            fresh[item["name"]] = found["at"]
+    return below, fresh
+
+
+def _found(wanted: tuple[str, dict[str, Any]], nodes: list[Canon]) -> list[dict[str, Any]]:
+    return [found for one in nodes if (found := read_on(wanted[0], one, wanted[1])) is not None]
+
+
+def _grant(before: list[Node]) -> dict[str, object]:
+    nodes = sorted((one for node in before for one in canonical_of(node).walk()), key=lambda one: one.start)
+    calls = [one for one in nodes if one.kind in ("call", "method")]
+    assigned = [one for one in nodes if one.kind == "assign"]
     found: dict[str, object] = {}
-    below = {name: float(at) for at, name in BELOW.findall(before)}
-    fresh = {name: float(at) for at, name in FRESH.findall(before)}
+    below, fresh = _picks(nodes)
     items: list[dict[str, object]] = []
-    for name, qty in ITEM.findall(before):
-        one: dict[str, object] = {"item": name, "qty": int(qty)}
-        if name in below:
-            one["below"] = below[name]
-        if name in fresh:
-            one["chance"] = fresh[name]
+    for read in _found(ITEM, calls):
+        one: dict[str, object] = {"item": read["name"], "qty": read["qty"]}
+        if read["name"] in below:
+            one["below"] = below[read["name"]]
+        if read["name"] in fresh:
+            one["chance"] = fresh[read["name"]]
         items.append(one)
     if items:
         found["items"] = items
-    slots = sorted({int(one) for one in SLOT.findall(before)})
+    slots = sorted({read["slot"] for read in _found(SLOT, assigned)})
     if slots:
         found["slots"] = slots
-    if "GemsOwned" in before:
+    if any(one.label == "GemsOwned" or one.value == "GemsOwned" for one in nodes):
         found["gems"] = True
-    if MONEY.search(before):
+    if any(one.children[0].kind in ("member", "attr") and one.children[0].label == "Money" for one in assigned if one.children):
         found["money"] = True
-    currencies = sorted(set(CURRENCY.findall(before)))
+    currencies = sorted({one.label for one in nodes if one.kind == "member" and one.children
+                         and text(one.children[0]) == "CurrenciesOwned.h"})
     if currencies:
         found["currencies"] = currencies
-    placed = PLACED.findall(before)
+    placed = [str(read["picture"]).removesuffix(".png") for read in _found(PLACED, calls)
+              if str(read["picture"]).endswith(".png")]
     if placed:
         found["placed"] = placed[-1]
-    portal = PORTAL.findall(before)
+    portal = [str(read["portal"]) for read in _found(PORTAL, assigned) if _portal_id(str(read["portal"]))]
     if portal:
         found["portal"] = portal[-1]
     return found
+
+
+def _portal_id(said: str) -> bool:
+    return said[:1] == "d" and said[1:].isdigit()
 
 
 def read_arcade_grants(root: Node, source: bytes) -> Record:
@@ -120,23 +158,28 @@ def read_arcade_grants(root: Node, source: bytes) -> Record:
         FactNotFound: If the grant event is not found once, or a reward id is
             granted two different ways.
     """
-    events = [one["body"] for one in matches(
-        root, "((pair key: (property_identifier) @name value: (function_expression body: (_) @body))"
-        f' (#eq? @name "{GRANTS}"))')]
+    events = [
+        body for one in occurrences(root, source, Name(GRANTS))
+        if (pair := one.parent) is not None and pair.type == "pair" and pair.child_by_field_name("key") == one
+        and (value := pair.child_by_field_name("value")) is not None and value.type == "function_expression"
+        and (body := value.child_by_field_name("body")) is not None
+    ]
     if len(events) != 1:
         raise FactNotFound(f"{GRANTS} is defined {len(events)} times, not once")
     grants: dict[str, dict[str, object]] = {}
     for one in matches(
         events[0],
         "(assignment_expression left: (member_expression property: (property_identifier) @field)"
-        ' right: (string (string_fragment) @id) (#eq? @field "_TRIGGEREDtext") (#match? @id "^a[0-9]+$")) @named',
+        ' right: (string (string_fragment) @id) (#eq? @field "_TRIGGEREDtext")) @named',
     ):
         reward = text_of(one["id"], source)
-        grant = _grant(_branch(one["named"], source))
+        if reward[:1] != "a" or not reward[1:].isdigit():
+            continue
+        grant = _grant(_branch(one["named"]))
         if not grant:
             continue
         if len(grant.get("items", [])) > 1:  # type: ignore[arg-type]
-            grant["upper"] = _upper(one["named"], source)
+            grant["upper"] = _upper(one["named"])
         known = grants.setdefault(reward, grant)
         if {k: v for k, v in known.items() if k not in ("items", "upper")} != {
             k: v for k, v in grant.items() if k not in ("items", "upper")

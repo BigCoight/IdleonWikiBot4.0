@@ -56,12 +56,11 @@ def read_card_packs(root: Node, source: bytes) -> Record:
     prototype = behaviour_prototype(root, source, INVENTORY)
     tests = matches(
         prototype,
-        "((binary_expression left: (string (string_fragment) @pack) right: (_) @slot)"
-        ' (#match? @pack "^' + PACK + '"))',
+        "((binary_expression left: (string (string_fragment) @pack) right: (_) @slot))",
     )
     packs: dict[str, str] = {}
     for test in tests:
-        if strings_equal_to(test["slot"], INVENTORY_ORDER):
+        if text_of(test["pack"], source).startswith(PACK) and strings_equal_to(test["slot"], INVENTORY_ORDER):
             packs.setdefault(text_of(test["pack"], source), text_of(test["slot"], source))
     found: list[dict[str, Any]] = []
     for pack, slot in sorted(packs.items()):

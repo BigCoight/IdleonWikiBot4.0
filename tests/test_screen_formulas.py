@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.screen_formulas import enclosing
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_names
@@ -12,11 +13,13 @@ from idleonwikibot.repos.world2.fractal_island_bonus_facts import FractalIslandB
 
 
 def test_a_site_reads_the_expression_around_its_term() -> None:
-    code = 'x=Math.round(c.asNumber(A.h.T)+(5+p._customBlock_ArcadeBonus(15))),y=1'
-    at = code.index("p._customBlock_ArcadeBonus")
+    code = b'x=Math.round(c.asNumber(A.h.T)+(5+p._customBlock_ArcadeBonus(15))),y=1'
+    at = code.index(b"p._customBlock_ArcadeBonus")
+    site = parse(code).root_node.descendant_for_byte_range(at, at + len(b"p._customBlock_ArcadeBonus(15)"))
+    assert site is not None
     # Out through the grouping bracket and the wrapper, to the assignment and the separator.
-    assert enclosing(code, at, at + len("p._customBlock_ArcadeBonus(15)")) == (
-        "Math.round(c.asNumber(A.h.T)+(5+p._customBlock_ArcadeBonus(15)))")
+    found = enclosing(site, code)
+    assert code[found.start_byte : found.end_byte] == b"Math.round(c.asNumber(A.h.T)+(5+p._customBlock_ArcadeBonus(15)))"
 
 
 def test_fractal_island_bonuses_by_their_hours(extracted: Callable[[str], Version]) -> None:

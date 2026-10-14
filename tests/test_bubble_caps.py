@@ -10,7 +10,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world2.bubble_caps import read_bubble_caps
+from idleonwikibot.facts.world2.bubble_caps import BUBBLE_CAPS
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.alchemy import cauldrons
 
@@ -20,7 +20,7 @@ VIALS = 'a.engine.getGameAttribute("DNSM").h.AlchVials.h.'
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_bubble_caps(parse(source).root_node, source))
+    return dict(BUBBLE_CAPS.read(parse(source).root_node, source))
 
 
 def test_each_capped_read() -> None:

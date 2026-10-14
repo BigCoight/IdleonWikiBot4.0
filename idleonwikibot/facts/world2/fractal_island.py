@@ -10,43 +10,62 @@ island each opens at, then fills ``DNSM.FracIsBn``::
 ``RandomEvent("FractalIslandBonus", t)`` is ``FracIsBn[t]``: 1 once the
 island's hours reach bonus ``t``'s.
 
-**A hand reader**: the lists are statements pushed one by one, which no shape
-reads as a list; the two runs of pushes before ``FracIsBn`` is filled are read.
+The hours list is the one the filling loop compares the island's hours with
+(``GenINFO[25]``), and the texts the list pushed just before it, each found by
+counting the screen's pushes (:func:`core.extract.pushed.pushed_at`).
 """
 
 from __future__ import annotations
 
-import re
-
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.code_literals import (
+    behaviour_prototypes,
+    enclosing_behaviour,
+    literal,
+    matches,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.pushed import pushed_at
 from idleonwikibot.models.base import Model
 
-FILLED = 'a.engine.getGameAttribute("DNSM").h.FracIsBn=this._DL1'
-#: One run of pushes into the screen's list, then the list kept.
-RUN = re.compile(r'this\._DL1=\[\],((?:this\._DL1\.push\([^()]*\),)+)this\._GenINFO\.push\(this\._DL1\)')
-PUSH = re.compile(r'this\._DL1\.push\(([^()]*)\)')
+#: ``DNSM.h.FracIsBn = this._DL1``: the screen filling the bonuses' states.
+FILLED = (
+    "((assignment_expression left: (member_expression property: (property_identifier) @p)"
+    ' right: (member_expression object: (this))) @fill (#eq? @p "FracIsBn"))'
+)
+#: ``this._GenINFO[N][...]``: a list the screen reads by index.
+LIST = (
+    "((subscript_expression object: (subscript_expression object: (member_expression object: (this)"
+    ' property: (property_identifier) @g) index: (number) @at)) (#eq? @g "_GenINFO"))'
+)
 
 
 def read_fractal_island(root: Node, source: bytes) -> Record:
     """The island's bonuses in order, each with its text and the hours it needs.
 
     Raises:
-        FactNotFound: If the screen's two lists are not where ``FracIsBn`` is filled.
+        FactNotFound: If ``FracIsBn`` is not filled once from a loop over one
+            list, or the two lists differ in length.
     """
-    text = source.decode("utf-8", errors="replace")
-    at = text.find(FILLED)
-    if at < 0:
-        raise FactNotFound("fractal island: DNSM.FracIsBn is not filled from the screen's list")
-    runs = list(RUN.finditer(text, max(0, at - 6000), at))
-    if len(runs) < 2:
-        raise FactNotFound("fractal island: the bonuses' texts and hours are not pushed before FracIsBn")
-    texts = [one.strip('"') for one in PUSH.findall(runs[-2].group(1))]
-    hours = [float(one) for one in PUSH.findall(runs[-1].group(1))]
-    if not texts or len(texts) != len(hours):
-        raise FactNotFound(f"fractal island: {len(texts)} texts against {len(hours)} hours")
-    return {"bonuses": [{"text": said, "hours": need} for said, need in zip(texts, hours, strict=True)]}
+    fills = [one["fill"] for one in matches(root, FILLED)]
+    if len(fills) != 1:
+        raise FactNotFound(f"fractal island: DNSM.FracIsBn is filled {len(fills)} times, not once")
+    statement = fills[0]
+    while statement.parent is not None and not statement.type.endswith("statement"):
+        statement = statement.parent
+    loop = statement.prev_named_sibling
+    if loop is None or loop.type != "for_statement":
+        raise FactNotFound("fractal island: FracIsBn is not filled after a loop")
+    read = {int(literal(one["at"], source)) for one in matches(loop, LIST)}
+    if len(read) != 1:
+        raise FactNotFound(f"fractal island: the filling loop reads {len(read)} lists, not one")
+    hours_at = read.pop()
+    prototype = behaviour_prototypes(root, source)[enclosing_behaviour(behaviour_prototypes(root, source), statement)]
+    texts, hours = pushed_at(prototype, source, hours_at - 1), pushed_at(prototype, source, hours_at)
+    if not isinstance(texts, list) or not isinstance(hours, list) or not texts or len(texts) != len(hours):
+        raise FactNotFound("fractal island: the texts and hours are not two lists of one length")
+    return {"bonuses": [{"text": str(said), "hours": float(need)} for said, need in zip(texts, hours, strict=True)]}
 
 
 class FractalIslandBonusRecord(Model):

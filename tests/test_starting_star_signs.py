@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.starting_star_signs import read_starting_star_signs
+from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.version import Version
 
@@ -21,7 +21,7 @@ SIGNS = 'a.engine.getGameAttribute("StarSignsUnlocked")'
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return read_starting_star_signs(parse(source).root_node, source)
+    return dict(STARTING_STAR_SIGNS.read(parse(source).root_node, source))
 
 
 def test_the_signs_unlocked_for_a_player_with_none() -> None:
@@ -30,7 +30,7 @@ def test_the_signs_unlocked_for_a_player_with_none() -> None:
 
 
 def test_no_such_run_is_refused() -> None:
-    with pytest.raises(FactNotFound, match="0 different ways"):
+    with pytest.raises(FactNotFound, match="matches nothing"):
         read(f"{SIGNS}.h.The_Buff_Guy=1;")
 
 

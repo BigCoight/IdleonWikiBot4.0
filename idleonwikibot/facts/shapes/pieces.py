@@ -28,9 +28,10 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Anchor, scopes
-from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Raw
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.pattern import (
     Binding,
     Near,
@@ -263,7 +264,8 @@ def candidates(
 
 def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"") -> dict[str, Any]:
     """Each hole's value from the code it matched; a hole that reads the code as
-    written (:class:`~facts.shapes.holes.Raw`) is given the bundle.
+    written (:class:`~facts.shapes.holes.Raw`, :class:`~facts.shapes.holes.Formula`)
+    is given the bundle.
 
     Raises:
         HoleRefused: If a hole's code is not its type, naming the hole.
@@ -272,9 +274,12 @@ def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = 
     for name, node in binding.items():
         try:
             hole = holes[name]
-            values[name] = hole.read_from(node, source) if isinstance(hole, Raw) else hole.read(node)
+            reading = getattr(hole, "read_from", None)
+            values[name] = reading(node, source) if reading is not None else hole.read(node)
         except HoleRefused as error:
             raise HoleRefused(f"hole {name} holds {error}") from error
+    for name, node in binding.items():
+        log(node, values[name])
     return values
 
 

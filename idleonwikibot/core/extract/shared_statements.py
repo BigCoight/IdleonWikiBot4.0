@@ -14,7 +14,6 @@ out: what the statement adds is not known to be there for that key.
 from __future__ import annotations
 
 import bisect
-import re
 from dataclasses import dataclass
 
 from tree_sitter import Node
@@ -28,15 +27,38 @@ from idleonwikibot.core.logic.dispatch import (
     settled_by,
 )
 
-#: A ``DNSM`` value written: ``t.h.AFKgainzzALL = i`` (not ``==``).
-_WRITES = re.compile(r"\.h\.(\w+)\s*=(?!=)")
-#: A ``DNSM`` value read.
-_READS = re.compile(r"\.h\.(\w+)\b(?!\s*=(?!=))")
 
-#: A local variable written: ``i = ...`` or ``var t = ..., i = ...`` (not a member).
-_LOCAL_WRITES = re.compile(r"(?<![.\w$])([A-Za-z_$][\w$]*)\s*=(?!=)")
-#: A name read where it is not a member: a local, or a module alias (``a``, ``c``).
-_NAMES = re.compile(r"(?<![.\w$])([A-Za-z_$][\w$]*)\b(?!\s*=(?!=))")
+def _assigned(node: Node) -> bool:
+    """Whether ``node`` is what an assignment (``=``, not ``+=``) or a declaration writes."""
+    parent = node.parent
+    if parent is None:
+        return False
+    if parent.type == "assignment_expression":
+        return parent.child_by_field_name("left") == node
+    return parent.type == "variable_declarator" and parent.child_by_field_name("name") == node
+
+
+def _names(nodes: list[Node], source: bytes) -> tuple[set[str], set[str], set[str], set[str]]:
+    """The ``DNSM`` values (``x.h.<name>``) written and read, and the locals written
+    and the names read, in ``nodes``."""
+    writes: set[str] = set()
+    reads: set[str] = set()
+    locals_written: set[str] = set()
+    names: set[str] = set()
+    stack = list(nodes)
+    while stack:
+        node = stack.pop()
+        stack.extend(node.children)
+        if node.type == "member_expression":
+            owner = node.child_by_field_name("object")
+            named = node.child_by_field_name("property")
+            held = owner.child_by_field_name("property") if owner is not None and owner.type == "member_expression" else None
+            if named is not None and held is not None and _text(held, source) == "h":
+                (writes if _assigned(node) else reads).add(_text(named, source))
+        elif node.type == "identifier":
+            (locals_written if _assigned(node) else names).add(_text(node, source))
+    return writes, reads, locals_written, names
+
 
 _STATEMENTS = frozenset({"expression_statement", "variable_declaration", "lexical_declaration"})
 
@@ -92,9 +114,8 @@ def shared_statements(body: Node, param: str, source: bytes) -> list[Shared]:
     out: list[Shared] = []
 
     def keep(node: Node, guards: tuple[tuple[Node, bool], ...]) -> None:
-        text = _text(node, source)
-        out.append(Shared(node, guards, frozenset(_WRITES.findall(text)), frozenset(_READS.findall(text)),
-                          frozenset(_LOCAL_WRITES.findall(text)), frozenset(_NAMES.findall(text))))
+        writes, reads, locals_written, names = _names([node], source)
+        out.append(Shared(node, guards, frozenset(writes), frozenset(reads), frozenset(locals_written), frozenset(names)))
 
     stack: list[tuple[Node, tuple[tuple[Node, bool], ...]]] = [(body, ())]
     while stack:
@@ -138,9 +159,9 @@ def shared_statements(body: Node, param: str, source: bytes) -> list[Shared]:
     return sorted(out, key=lambda one: one.node.start_byte)
 
 
-def shared_for(shared: list[Shared], key: str, start: int, reads: str, param: str, source: bytes) -> list[str]:
+def shared_for(shared: list[Shared], key: str, start: int, reads: list[Node], param: str, source: bytes) -> list[str]:
     """The statements, before ``start``, that the branch ``key`` reads through
-    the ``DNSM`` values in ``reads``, in source order.
+    the ``DNSM`` values read in ``reads``, the branch's code, in source order.
 
     A value read is what its last write before the read left, so each name
     read -- a ``DNSM`` value or a local -- brings the nearest statement before
@@ -157,7 +178,7 @@ def shared_for(shared: list[Shared], key: str, start: int, reads: str, param: st
                 return other
         return None
 
-    queue = [found for name in set(_READS.findall(reads))
+    queue = [found for name in _names(reads, source)[1]
              if (found := nearest(len(reachable), name, local=False)) is not None]
     taken: set[int] = set()
     while queue:

@@ -28,7 +28,6 @@ Three kinds of rule, each read wherever the bundle writes it:
 
 from __future__ import annotations
 
-import re
 from collections import defaultdict
 from typing import Any
 
@@ -36,16 +35,22 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.base import Model
 
+COUNT = Int(0, 10**6)
 #: A read of a talent's bonus: ``GetTalentNumber(k, t)`` or, across the account, ``getbonus2(k, t, -1)``.
-READ = re.compile(r"^\w+\._customBlock_(?:GetTalentNumber\((\d+),\s*(\d+)\)|getbonus2\((\d+),\s*(\d+),\s*-1\))$")
-#: A call of the block that starts a buff, and of the one that casts a talent's attack.
-BUFF = re.compile(r"_customBlock_AddBuffType$")
-CAST = re.compile(r"^\w+\._customBlock_CastAttackofID1\((\d+)\)$")
-#: The draw a cast's chance is compared with.
-DRAW = re.compile(r"^c\.randomFloat\(\)$")
-CALLS = "(call_expression function: (_) @function arguments: (arguments) @arguments) @call"
+READS = ((Name("_customBlock_GetTalentNumber"), "GetTalentNumber($bonus, $talent)"),
+         (Name("_customBlock_getbonus2"), "getbonus2($bonus, $talent, -1)"))
+#: A buff's seconds raised by another talent's bonus in percent.
+RAISED = "ceil($seconds * (1 + GetTalentNumber($bonus, $talent) / 100))"
+#: The block that starts a buff, and the one that casts a talent's attack.
+BUFF = Name("_customBlock_AddBuffType")
+CAST = "CastAttackofID1($talent)"
+#: A cast's chance: the draw it is compared with.
+DRAW = "$chance > random.randomFloat()"
 IFS = "(if_statement condition: (parenthesized_expression (binary_expression) @test) consequence: (_) @then) @if"
 
 
@@ -102,16 +107,38 @@ def _bound(read: Node, source: bytes) -> tuple[str, float] | None:
 def _tested(read: Node, source: bytes) -> bool:
     """Whether a read is only compared with something."""
     parent = _up(read)
-    return parent is not None and parent.type == "binary_expression"         and text_of(_field(parent, "operator"), source) in ("<", ">", "<=", ">=", "==", "!=")
+    return parent is not None and parent.type == "binary_expression" \
+        and text_of(_field(parent, "operator"), source) in ("<", ">", "<=", ">=", "==", "!=")
+
+
+def _called(root: Node, source: bytes, name: Name) -> list[Node]:
+    """Each call of the block ``name`` on a receiver, in the code's order."""
+    found = []
+    for one in occurrences(root, source, name):
+        member = one.parent
+        call = member.parent if member is not None and member.type == "member_expression" else None
+        if call is not None and call.type == "call_expression" and call.child_by_field_name("function") == member:
+            found.append(call)
+    return found
+
+
+def _read(node: Node) -> tuple[int, int] | None:
+    """``(talent, bonus)`` of a read of a bonus, or None for anything else."""
+    tree = canonical_of(node)
+    for _, wanted in READS:
+        found = read_on(wanted, tree, {"bonus": COUNT, "talent": COUNT})
+        if found is not None:
+            return found["talent"], found["bonus"]
+    return None
 
 
 def _reads(root: Node, source: bytes) -> dict[tuple[int, int], list[Node]]:
     found: dict[tuple[int, int], list[Node]] = defaultdict(list)
-    for one in matches(root, CALLS):
-        m = READ.match(text_of(one["call"], source))
-        if m is not None:
-            bonus, talent = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
-            found[(int(talent), int(bonus))].append(one["call"])
+    calls = sorted((call for name, _ in READS for call in _called(root, source, name)), key=lambda one: one.start_byte)
+    for call in calls:
+        read = _read(call)
+        if read is not None:
+            found[read].append(call)
     return found
 
 
@@ -135,22 +162,20 @@ def _bounds(root: Node, source: bytes) -> tuple[dict[str, list[Record]], list[st
 
 def _buffs(root: Node, source: bytes) -> tuple[dict[str, Record], list[str]]:
     found: dict[str, list[Record]] = defaultdict(list)
-    for one in matches(root, CALLS):
-        if not BUFF.search(text_of(one["function"], source)):
-            continue
-        args = one["arguments"].named_children
+    for call in _called(root, source, BUFF):
+        args = _field(call, "arguments").named_children
         talent = _number(args[0], source) if len(args) == 2 else None
         if talent is None:
             continue
-        said = re.sub(r"\s+", "", text_of(args[1], source))
         seconds = _number(args[1], source)
+        own = _read(unwrapped(args[1]))
+        raised = read_on(RAISED, canonical_of(args[1]), {"seconds": Number(0, 1e12), "bonus": COUNT, "talent": COUNT})
         if seconds is not None:
             read: Record = {"seconds": seconds}
-        elif (m := READ.match(said)) is not None and (m.group(2) or m.group(4)) == str(int(talent)):
-            read = {"bonus": int(m.group(1) or m.group(3))}
-        elif (m := re.match(r"^Math\.ceil\(([\d.]+)\*\(1\+\w+\._customBlock_GetTalentNumber\((\d+),(\d+)\)/100\)\)$",
-                            said)) is not None:
-            read = {"seconds": float(m.group(1)), "raised_by": int(m.group(3)), "raised_bonus": int(m.group(2))}
+        elif own is not None and own[0] == int(talent):
+            read = {"bonus": own[1]}
+        elif raised is not None:
+            read = {"seconds": raised["seconds"], "raised_by": raised["talent"], "raised_bonus": raised["bonus"]}
         else:
             continue
         if read not in found[str(int(talent))]:
@@ -166,30 +191,32 @@ def _chain(node: Node, source: bytes) -> list[Record] | None:
     node = unwrapped(node)
     while node.type == "ternary_expression":
         test = unwrapped(_field(node, "condition"))
-        if test.type != "binary_expression" or text_of(_field(test, "operator"), source) != ">" \
-                or not DRAW.match(text_of(_field(test, "right"), source)):
+        if test.type != "binary_expression" or _field(test, "operator").type != ">":
             return None
-        chance = _number(_field(test, "left"), source)
-        cast = _cast(_field(node, "consequence"), source)
+        drawn = read_on(DRAW, canonical_of(test), {"chance": Number(-1e12, 1e12)})
+        if drawn is None:
+            return None
+        chance = drawn["chance"]
+        cast = _cast(_field(node, "consequence"))
         if chance is None or cast is None:
             return None
         out.append({"talent": cast, "chance": round(left * chance, 6)})
         left *= 1 - chance
         node = unwrapped(_field(node, "alternative"))
-    cast = _cast(node, source)
-    if cast is None or not out:
+    cast = _cast(node) if out else None
+    if cast is None:
         return None
     out.append({"talent": cast, "chance": round(left, 6)})
     return out
 
 
-def _cast(node: Node | None, source: bytes) -> int | None:
+def _cast(node: Node | None) -> int | None:
     if node is None:
         return None
-    for one in matches(node, CALLS):
-        m = CAST.match(text_of(one["call"], source))
-        if m is not None:
-            return int(m.group(1))
+    for one in sorted(canonical_of(node).walk(), key=lambda one: one.start):
+        found = read_on(CAST, one, {"talent": COUNT}) if one.kind == "call" else None
+        if found is not None:
+            return int(found["talent"])
     return None
 
 

@@ -25,12 +25,21 @@ its whole Deathnote list.
 
 from __future__ import annotations
 
-import re
-
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import (
+    branch_value,
+    function_body,
+    literal,
+    matches,
+    text_of,
+    unwrapped,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.links import number_of, read_on
 from idleonwikibot.models.base import Model
 
 #: The screen's current opponent and current stone, as `_GenINFO` entries.
@@ -40,13 +49,8 @@ OPPONENT, STONE = 132, 146
 ENEMIES, DEATHNOTE = "SummonEnemies", "DeathNoteMobs"
 
 #: The screen's count of a stone's fights: its branches, then the Deathnote list's length.
-FIGHTS = re.compile(
-    r"this\._DN5=((?:\d+==\w\?[^:;?]*:)+)a\.engine\.getGameAttribute\(\"CustomLists\"\)\.h\."
-    + DEATHNOTE
-    + r"\[\w-1\]\.length"
-)
-#: One branch of that count: the stone, and its count or the constant it reads.
-FIGHT_BRANCH = re.compile(r'(\d+)==\w\?(?:(\d+)|m\._customBlock_Thingies\("(\w+)",0,0\)):')
+COUNTED = Name("_DN5")
+LAST_FIGHTS = f"CustomLists.h.{DEATHNOTE}[$_ - 1].length"
 
 
 def read_summoning_stones(root: Node, source: bytes) -> Record:
@@ -92,10 +96,10 @@ def read_summoning_stones(root: Node, source: bytes) -> Record:
     offset = _offset(offsets[0]["index"], source) if len(offsets) == 1 else None
     if offset is None:
         raise FactNotFound(f"the last branch does not read {DEATHNOTE}[stone - k]")
-    return {"first_opponent": first, "deathnote_offset": offset, "fights": _fights(text_of(root, source))}
+    return {"first_opponent": first, "deathnote_offset": offset, "fights": _fights(root, source)}
 
 
-def _fights(text: str) -> dict[str, int]:
+def _fights(root: Node, source: bytes) -> dict[str, int]:
     """Each stone the screen gives its own count of fights, and that count.
 
     Raises:
@@ -103,24 +107,48 @@ def _fights(text: str) -> dict[str, int]:
             branch is another shape, or a branch reads a constant the bundle
             does not return one number for.
     """
-    counts = [_fight_branches(text, one.group(1)) for one in FIGHTS.finditer(text)]
+    counts = []
+    for one in occurrences(root, source, COUNTED):
+        member = one.parent
+        assigned = member.parent if member is not None else None
+        if (member is None or assigned is None or assigned.type != "assignment_expression"
+                or assigned.child_by_field_name("left") != member):
+            continue
+        right = assigned.child_by_field_name("right")
+        if right is not None:
+            branches, last = _fight_branches(canonical_of(unwrapped(right)))
+            if read_on(LAST_FIGHTS, last, {}) is not None:
+                counts.append(_fight_counts(root, source, branches))
     if not counts or any(one != counts[0] for one in counts):
         raise FactNotFound(f"{len(counts)} counts of a stone's fights, not one alike")
     return counts[0]
 
 
-def _fight_branches(text: str, branches: str) -> dict[str, int]:
+def _fight_branches(node: Canon) -> tuple[list[tuple[Canon, Canon]], Canon]:
+    """Each ``n == stone ? count :`` link of one copy of the count, and the code after the last."""
+    branches = []
+    while node.kind == "ternary" and len(node.children) == 3:
+        test, arm, rest = node.children
+        branches.append((test, arm))
+        node = rest
+    return branches, node
+
+
+def _fight_counts(root: Node, source: bytes, branches: list[tuple[Canon, Canon]]) -> dict[str, int]:
     """``{stone: fights}`` of one copy of the count's branches."""
-    if FIGHT_BRANCH.sub("", branches):
-        raise FactNotFound(f"a stone's fights: another shape: {branches[:120]}")
     fights: dict[str, int] = {}
-    for stone, number, constant in FIGHT_BRANCH.findall(branches):
-        if constant:
-            found = set(re.findall(r'if\("' + re.escape(constant) + r'"==e\)return (\d+);', text))
-            if len(found) != 1:
-                raise FactNotFound(f"{constant}: {len(found)} different numbers returned")
-            number = found.pop()
-        fights[stone] = int(number)
+    for test, arm in branches:
+        stone = read_on("$stone == $_", test, {"stone": Int(0, 999)})
+        number = number_of(arm)
+        constant = read_on("Thingies($constant, 0, 0)", arm, {"constant": Text()})
+        if stone is None or (number is None and constant is None):
+            raise FactNotFound(f"a stone's fights: another shape: {text(test)} ? {text(arm)}")
+        if constant is not None:
+            returned = branch_value(function_body(root, source, "Thingies"), source, str(constant["constant"]))
+            number = number_of(canonical_of(returned))
+            if number is None:
+                raise FactNotFound(f"{constant['constant']}: returns no one number")
+        fights[str(stone["stone"])] = int(number or 0)
     return fights
 
 

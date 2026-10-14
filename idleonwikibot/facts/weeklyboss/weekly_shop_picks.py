@@ -14,40 +14,87 @@ ladder: each map whose portal raises ``DummyNumber2`` to a level.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import canonical_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Text
+from idleonwikibot.facts.shapes.pattern import matches as matched
+from idleonwikibot.facts.shapes.pattern import pattern
 from idleonwikibot.models.base import Model
 
 #: The shop's list, whose screen holds the picks.
 SHOP = "WeeklySHOP"
-
-SEED = re.compile(r"this\._GenINFO\.push\(Math\.floor\((\d+(?:e\d+)?)\*u\.getRandom\(\)\)\)")
-DEFAULT = re.compile(r"a\.engine\.gameAttributes\.h\.DummyNumber2=(\d+),0>=")
-LADDER = re.compile(
-    r'0>=c\.asNumber\(a\.engine\.getGameAttribute\("KillsLeft2Advance"\)\[(\d+)\]\[0\]\)'
-    r"&&\(a\.engine\.gameAttributes\.h\.DummyNumber2=(\d+)\)"
+#: A behaviour's methods, by its ``init``.
+BEHAVIOURS = '((object (pair key: (property_identifier) @name)) @object (#eq? @name "init"))'
+#: ``this._GenINFO.push(...)`` and ``this._GenINFO = []``, the screen's own list.
+PUSH = (
+    "((call_expression function: (member_expression object: (member_expression object: (this)"
+    ' property: (property_identifier) @list) property: (property_identifier) @push) arguments: (arguments (_) @value))'
+    ' @call (#eq? @list "_GenINFO") (#eq? @push "push"))'
 )
-PICK = re.compile(r"this\._GenINFO\.push\((Math\.max\(1,Math\.min\(\d+,Math\.floor\([^;]*?DummyNumber2\"\)\)\)\)\))\)")
-GIVE = re.compile(r'GiveItem\("(\w+)"\+h\.string\(this\._GenINFO\[(\d+)\]\)')
+RESET = (
+    "((assignment_expression left: (member_expression object: (this) property: (property_identifier) @list)"
+    ' right: (array) @empty) @set (#eq? @list "_GenINFO"))'
+)
+PICK = "max(1, min($_, floor($$$)))"
+SEED = "floor(engine.getRandom() * $seed)"
+LADDER = "0 >= KillsLeft2Advance[$map][0] && (DummyNumber2 = $level)"
+GIVE = "GiveItem($prefix + this._GenINFO[$at], $_)"
 
 
-def _screen(root: Node, source: bytes) -> str:
-    """The text of the behaviour whose code reads the shop's list and hands out its picks."""
-    found = [
-        text_of(one["object"], source)
-        for one in matches(root, '((object (pair key: (property_identifier) @name)) @object (#eq? @name "init"))')
-        if SHOP.encode() in source[one["object"].start_byte : one["object"].end_byte]
-        and b"DummyNumber2" in source[one["object"].start_byte : one["object"].end_byte]
-    ]
-    found = [text for text in found if GIVE.search(text) and PICK.search(text)]
+def _read(wanted: str, node: Canon, holes: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every reading of ``wanted`` in ``node``: each match whose holes read."""
+    found = []
+    shape = pattern(wanted)
+    for one in node.walk():
+        for binding in matched(shape, one):
+            try:
+                found.append({"at": one.start, **{name: holes[name].read(code) for name, code in binding.items()}})
+            except HoleRefused:
+                continue
+    return found
+
+
+def _names_dummy(node: Canon) -> bool:
+    return any(one.label == "DummyNumber2" for one in node.walk())
+
+
+def _screen(root: Node, source: bytes) -> Node:
+    """The behaviour whose code reads the shop's list and hands out its picks."""
+    found = []
+    for one in matches(root, BEHAVIOURS):
+        methods = one["object"]
+        if not matches(methods, f'((property_identifier) @p (#eq? @p "{SHOP}"))'):
+            continue
+        tree = canonical_of(methods)
+        if _read(GIVE, tree, {"prefix": Text(), "at": Int(0, 9999)}) and any(
+            _names_dummy(value) for value in (canonical_of(push["value"]) for push in matches(methods, PUSH))
+            if matched(pattern(PICK), value)
+        ):
+            found.append(methods)
     if len(found) != 1:
         raise FactNotFound(f"{len(found)} behaviours pick the {SHOP} items, not one")
     return found[0]
+
+
+def _default(tree: Canon, start: int) -> set[int]:
+    """``DummyNumber2 = n`` straight before the ladder's first ``0 >= ...`` test."""
+    found = set()
+    for one in tree.walk():
+        if one.kind != "seq" or one.start < start:
+            continue
+        for set_, following in zip(one.children, one.children[1:], strict=False):
+            test = following.children[0] if following.kind == "binary" and following.label == "&&" else following
+            if set_.kind == "assign" and len(set_.children) == 2 and text(set_.children[0]) == "DummyNumber2" \
+                    and set_.children[1].kind == "num" and test.kind == "binary" and test.label in {">=", "<="}:
+                found.add(int(set_.children[1].value or 0))
+    return found
 
 
 def read_weekly_shop_picks(root: Node, source: bytes) -> Record:
@@ -57,26 +104,31 @@ def read_weekly_shop_picks(root: Node, source: bytes) -> Record:
         FactNotFound: If the seed, the ladder or a pick is not found as above.
     """
     screen = _screen(root, source)
-    start = screen.rfind("this._GenINFO=[]", 0, PICK.search(screen).start())  # type: ignore[union-attr]
-    if start < 0:
+    pushes = sorted(matches(screen, PUSH), key=lambda one: one["call"].start_byte)
+    picks = [one for one in pushes if matched(pattern(PICK), canonical_of(one["value"])) and _names_dummy(canonical_of(one["value"]))]
+    resets = [one["set"].start_byte for one in matches(screen, RESET) if one["set"].start_byte < picks[0]["call"].start_byte]
+    if not resets:
         raise FactNotFound("the weekly screen's _GenINFO is not built before its picks")
-    seeds = SEED.findall(screen[start:])
-    defaults = DEFAULT.findall(screen[start:])
-    ladder = [{"map": int(at), "level": int(level)} for at, level in LADDER.findall(screen[start:])]
-    if len(set(seeds)) != 1 or len(set(defaults)) != 1 or not ladder:
+    start = max(resets)
+    listed = [one for one in pushes if one["call"].start_byte > start]
+    tree = canonical_of(screen)
+    seeds = {one["seed"] for push in listed for one in _read(SEED, canonical_of(push["value"]), {"seed": Number(0, 1e9)})}
+    defaults = _default(tree, start)
+    ladder = [{"map": one["map"], "level": one["level"]} for one in _read(LADDER, tree, {"map": Int(0, 9999), "level": Int(0, 99)})
+              if one["at"] > start]
+    if len(seeds) != 1 or len(defaults) != 1 or not ladder:
         raise FactNotFound("the weekly screen's seed or progress ladder is not found once")
-    pushes = [m.start() for m in re.finditer(r"this\._GenINFO\.push\(", screen[start:])]
-    entries = {}
-    for found in PICK.finditer(screen[start:]):
-        entries[pushes.index(found.start())] = found.group(1)
-    picks = {}
-    for prefix, at in dict.fromkeys(GIVE.findall(screen)):
-        if int(at) not in entries:
-            raise FactNotFound(f"the shop hands out {prefix} by _GenINFO[{at}], which no pick fills")
-        picks[prefix] = entries[int(at)]
-    if not picks:
+    entries = {index: text_of(one["value"], source) for index, one in enumerate(listed) if one in picks}
+    picked: dict[str, str] = {}
+    for one in _read(GIVE, tree, {"prefix": Text(), "at": Int(0, 9999)}):
+        if one["prefix"] in picked:
+            continue
+        if one["at"] not in entries:
+            raise FactNotFound(f"the shop hands out {one['prefix']} by _GenINFO[{one['at']}], which no pick fills")
+        picked[one["prefix"]] = entries[one["at"]]
+    if not picked:
         raise FactNotFound("the weekly shop hands out no picked item")
-    return {"seed": float(seeds[0]), "default": int(defaults[0]), "ladder": ladder, "picks": picks}
+    return {"seed": float(seeds.pop()), "default": defaults.pop(), "ladder": ladder, "picks": picked}
 
 
 class Ladder(Model):

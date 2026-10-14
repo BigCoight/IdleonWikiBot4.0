@@ -7,10 +7,12 @@ them; the repositories on build 1.22.
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
 from idleonwikibot.facts.enemy.enemy_rules import (
     ENEMY_RULES,
@@ -63,7 +65,7 @@ HATS = (
     '(t=a.engine.getGameAttribute("DNSM")).h.AddLewtzL=_,'
     f'{PUSH}"EquipmentHats"+Math.round(90+e)),14==e?{PUSH}4e-7):{PUSH}5e-7*Math.pow(.68,e)),'
     f'{PUSH}1),{PUSH}"N/A"),r=a.engine.getGameAttribute("CustomMaps").h.MonsterDrops,'
-    'i=""+h.string(a.engine.getGameAttribute("CustomLists").h.RANDOlist[98][e]),r=r.h[i]'
+    'i=""+h.string(a.engine.getGameAttribute("CustomLists").h.RANDOlist[98][e]),r=r.h[i])'
 )
 HELD = (
     '"babaMummy"==this._MonsterType&&(D.contains(a.engine.getGameAttribute("InventoryOrder"),"Quest56")'
@@ -78,6 +80,12 @@ MEETING = (
 )
 
 
+def read(reader: Callable[..., Any], snippet: str) -> Any:
+    """``reader`` on ``snippet``, written inside a function as the bundle writes it."""
+    source = f"function f(){{{snippet.rstrip(',')}}}".encode()
+    return reader(parse(source).root_node, source)
+
+
 REDUX = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.MonsterDmgRedux'
 DAMAGE = (
     'q._customBlock_MonsterDamage=function(e){var t=a.engine.getGameAttribute("DNSM"),'
@@ -89,7 +97,7 @@ DAMAGE = (
 
 
 def test_the_damage_rule_is_read_and_solves_for_no_damage() -> None:
-    record = _damage(DAMAGE)
+    record = read(_damage, DAMAGE)
     assert record == {"defence_times": 2.5, "defence_power": 0.8, "scale_power": 1.5, "scale_divide": 100.0,
                       "zero_below": 0.5}
     rule = DamageRule(**record)
@@ -99,7 +107,7 @@ def test_the_damage_rule_is_read_and_solves_for_no_damage() -> None:
 
 
 def test_the_crystal_copies_its_spawner_at_the_game_s_multipliers() -> None:
-    assert _crystal(CRYSTAL) == {
+    assert read(_crystal, CRYSTAL) == {
         "prefix": "Crystal", "maps_per_world": 50, "coins": 100.0, "hp": 15.0, "exp": 30.0,
         "exp_bonus": "CrystalEmbiggener", "defence": 2.5, "damage": 2.5,
     }
@@ -107,7 +115,7 @@ def test_the_crystal_copies_its_spawner_at_the_game_s_multipliers() -> None:
 
 def test_a_crystal_rule_missing_a_multiplier_is_refused() -> None:
     with pytest.raises(FactNotFound, match="defence"):
-        _crystal(CRYSTAL.replace("r=2.5*c.asNumber(_.h[o].h.Defence)", "r=c.asNumber(_.h[o].h.Defence)"))
+        read(_crystal, CRYSTAL.replace("r=2.5*c.asNumber(_.h[o].h.Defence)", "r=c.asNumber(_.h[o].h.Defence)"))
 
 
 def test_every_player_scaled_monster_is_collected_under_one_formula() -> None:
@@ -116,7 +124,7 @@ def test_every_player_scaled_monster_is_collected_under_one_formula() -> None:
         + scaled('38>c.randomInt(1,100)?a.engine.gameAttributes.h.DummyText="sheepB"'
                  ':a.engine.gameAttributes.h.DummyText="snakeY"')
     )
-    assert _player_scaled(text) == {
+    assert read(_player_scaled, text) == {
         "monsters": ["slimeR", "sheepB", "snakeY"], "hp_power": 2.4, "exp_times": 3.5, "exp_power": 1.15,
     }
 
@@ -125,11 +133,11 @@ def test_two_player_scaled_formulas_are_refused() -> None:
     text = scaled('a.engine.gameAttributes.h.DummyText="slimeR"') + scaled(
         'a.engine.gameAttributes.h.DummyText="sheepB"').replace("2.4", "2.5")
     with pytest.raises(FactNotFound, match="2 formulas"):
-        _player_scaled(text)
+        read(_player_scaled, text)
 
 
 def test_the_hat_rule_is_read_with_its_list_and_override() -> None:
-    assert _ninja_hats(HATS) == {
+    assert read(_ninja_hats, HATS) == {
         "emporium_bonus": 4, "count": 15, "owned_slot": 106, "owned_prefix": "NjItem",
         "item_prefix": "EquipmentHats", "first": 90, "base": 5e-07, "ratio": 0.68,
         "overrides": [{"index": 14, "chance": 4e-07}], "quantity": 1.0, "monster_list": 98,
@@ -137,7 +145,7 @@ def test_the_hat_rule_is_read_with_its_list_and_override() -> None:
 
 
 def test_both_kinds_of_code_drop_are_read() -> None:
-    assert _code_drops(HELD + MEETING) == [
+    assert read(_code_drops, HELD + ";" + MEETING) == [
         {"monster": "babaMummy", "item": "Quest56", "quantity": 1.0, "chance": 1.0, "condition": "none_held"},
         {"monster": "Bandit_Bob", "item": "CardsB14", "quantity": 10.0, "chance": 1.0,
          "condition": "first_meeting", "node": 0},

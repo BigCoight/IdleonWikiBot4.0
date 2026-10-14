@@ -15,48 +15,47 @@ a base plus each source's value times its multiplier.
 
 from __future__ import annotations
 
-import re
-
-from tree_sitter import Node
+from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.holes import Called, Int, Terms
+from idleonwikibot.facts.shapes.join import InBranch, Join
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-AVAILABLE = re.compile(r"\"AtomsAvailableAtAll\"==e\)return Math\.round\((\d+)\+(.*?)\);if\(")
-MAX_LEVEL = re.compile(r"\"AtomMaxLv\"==e\)return Math\.round\((\d+)\+(.*?)\);if\(")
-#: One source: ``Math.min(1, <Block>("<bonus>", <number>, 0))``.
-OPENS = re.compile(r"Math\.min\(1,\w\._customBlock_(\w+)\(\"(\w+)\",(\d+),0\)\)")
-#: One source: ``[<times> *] <Block>("<bonus>", <number>, 0)``.
-RAISES = re.compile(r"(?:(\d+)\*)?\w\._customBlock_(\w+)\(\"(\w+)\",(\d+),0\)")
+#: ``Math.round(11 + (Math.min(1, <Block>("<bonus>", n, 0)) + ...))``: each source opens one more atom.
+AVAILABLE = InBranch("AtomCollider", "AtomsAvailableAtAll", Pieces(
+    ("round($sum)",), holes={"sum": Terms(kinds=(("min(1, $call)", {"call": Called()}),))},
+))
+
+#: ``Math.round(20 + ([<times> *] <Block>("<bonus>", n, 0) + ...))``: each source raises every atom's cap.
+MAX_LEVEL = InBranch("AtomCollider", "AtomMaxLv", Pieces(
+    ("round($sum)",),
+    holes={"sum": Terms(kinds=(
+        ("$call * $times", {"call": Called(), "times": Int(1, 9999)}),
+        ("$times * $call", {"call": Called(), "times": Int(1, 9999)}),
+        ("$call", {"call": Called()}),
+    ))},
+))
 
 
-def _one(pattern: re.Pattern[str], text: str, what: str) -> tuple[str, str]:
-    found = set(pattern.findall(text))
-    if len(found) != 1:
-        raise FactNotFound(f"the Atom Collider's {what} rule is written {len(found)} ways, not one")
-    base, terms = found.pop()
-    return base, terms
-
-
-def read_atom_rules(root: Node, source: bytes) -> Record:
+def _record(parts: dict[str, Any]) -> Record:
     """``{"available": n, "opens": [...], "maxLevel": {"base": n, "sources": [...]}}``.
 
-    Each source is ``{"block", "bonus", "number"}``; a level source also has
-    ``times``, its multiplier.
-
     Raises:
-        FactNotFound: If either rule is not found once, or holds no source.
+        FactNotFound: If either rule has no base or holds no source.
     """
-    text = source.decode("utf-8", "replace")
-    available, opens_text = _one(AVAILABLE, text, "available atoms")
-    base, raises_text = _one(MAX_LEVEL, text, "max level")
-    opens = [{"block": block, "bonus": bonus, "number": int(number)}
-             for block, bonus, number in OPENS.findall(opens_text)]
-    raises = [{"block": block, "bonus": bonus, "number": int(number), "times": int(times or 1)}
-              for times, block, bonus, number in RAISES.findall(raises_text)]
-    if not opens or not raises:
-        raise FactNotFound(f"the Atom Collider's rules name {len(opens)} opening and {len(raises)} level sources")
-    return {"available": int(available), "opens": opens, "maxLevel": {"base": int(base), "sources": raises}}
+    opened, raised = parts["available"]["sum"], parts["most"]["sum"]
+    if opened["base"] is None or raised["base"] is None or not opened["terms"] or not raised["terms"]:
+        raise FactNotFound("the Atom Collider's rules are not a base and sources")
+    return {
+        "available": int(opened["base"]),
+        "opens": [one["call"] for one in opened["terms"]],
+        "maxLevel": {
+            "base": int(raised["base"]),
+            "sources": [{**one["call"], "times": one.get("times", 1)} for one in raised["terms"]],
+        },
+    }
 
 
 class Open(Model):
@@ -95,6 +94,6 @@ ATOM_RULES = Fact(
     name="atom_rules",
     at=WHOLE_FILE,
     about="how many atoms the Atom Collider offers and every atom's level cap",
-    read=read_atom_rules,
+    read=Join({"available": AVAILABLE, "most": MAX_LEVEL}, record=_record),
     gives=AtomRulesRecord,
 )

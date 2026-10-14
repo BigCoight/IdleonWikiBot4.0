@@ -33,6 +33,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.code_literals import literal
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -123,11 +124,11 @@ def _only_number(node: Node, source: bytes) -> float | None:
     # array's index, looks like data).
     if len(numbers) < 2:
         return None
-    raw = source[numbers[-1].start_byte : numbers[-1].end_byte]
     try:
-        return float(raw)
-    except ValueError:
+        value = literal(numbers[-1], source)
+    except FactNotFound:
         return None
+    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
 
 
 def _multipliers(root: Node, source: bytes) -> list[float]:

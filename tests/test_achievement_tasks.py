@@ -13,7 +13,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.misc.achievement_tasks import read_achievement_tasks
+from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.tasks import Tasks
 
@@ -24,7 +24,7 @@ LOOP = ('for(e=0;420>e;){var t=e++;-1==a.engine.getGameAttribute("AchieveReg")[t
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return dict(read_achievement_tasks(parse(source).root_node, source))
+    return dict(ACHIEVEMENT_TASKS.read(parse(source).root_node, source))
 
 
 def test_the_count_its_block_its_loop_and_its_filler() -> None:

@@ -1,0 +1,92 @@
+"""The join shape: several readers' records composed into one.
+
+A fact often holds more than one reading: a rule and the labels the screen
+writes beside it (``tiny_cog_bonus``), five rules about monsters
+(``enemy_rules``). ``Join`` runs each named part on the node the fact is
+pointed at and puts each part's record under its name; ``record`` reshapes the
+whole where a fact's record is laid out otherwise.
+
+**Any part refusing refuses the fact**, naming the part: a record missing one
+of its readings would be published as whole.
+
+A part pointed elsewhere than the fact is wrapped in :class:`InBlock` or
+:class:`InBranch`.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import function_body
+from idleonwikibot.core.extract.facts import FactNotFound, Reader, Record
+from idleonwikibot.core.extract.rule_expressions import find_branch
+
+
+@dataclass(frozen=True, eq=False)
+class InBlock:
+    """A part read on the body of ``_customBlock_<block>``, found from the whole
+    bundle the fact is pointed at."""
+
+    block: str
+    read: Reader
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        return self.read(self.body(node, source), source)
+
+    def body(self, node: Node, source: bytes) -> Node:
+        """The block's body.
+
+        Raises:
+            FactNotFound: If the block is not defined.
+        """
+        return function_body(node, source, self.block)
+
+
+@dataclass(frozen=True, eq=False)
+class InBranch:
+    """A part read on the branch ``key`` of ``_customBlock_<block>``: the
+    expression it returns, or its statements where it runs more than a
+    return. Found from the whole bundle the fact is pointed at."""
+
+    block: str
+    key: str
+    read: Reader
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        return self.read(self.body(node, source), source)
+
+    def body(self, node: Node, source: bytes) -> Node:
+        """The branch's expression, or its statements.
+
+        Raises:
+            FactNotFound: If the block or the branch is missing.
+        """
+        branch = find_branch(function_body(node, source, self.block), source, self.key).body
+        while branch.type == "statement_block" and len(branch.named_children) == 1:
+            branch = branch.named_children[0]
+        if branch.type == "return_statement" and branch.named_children:
+            branch = branch.named_children[0]
+        return branch
+
+
+@dataclass(frozen=True, eq=False)
+class Join:
+    """Named parts, each read on the fact's node, as one record. Compared and
+    hashed as itself."""
+
+    parts: Mapping[str, Reader]
+    #: The record from each part's record, by name; None is that itself.
+    record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        read: dict[str, Any] = {}
+        for name, part in self.parts.items():
+            try:
+                read[name] = part(node, source)
+            except FactNotFound as error:
+                raise FactNotFound(f"{name}: {error}") from error
+        return self.record(read) if self.record is not None else read

@@ -17,7 +17,14 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import (
+    holds_token,
+    literal,
+    matches,
+    text_of,
+    unwrapped,
+    written,
+)
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
@@ -68,9 +75,10 @@ def _nametag_list(node: Node, source: bytes) -> str:
         one["read"].start_byte
         for one in matches(
             node,
-            "((subscript_expression object: (_) @split index: (_) @index) @read"
-            ' (#match? @split "GalleryDT.*split") (#match? @index "Spelunk.{3}17"))',
+            "((subscript_expression object: (_) @split index: (_) @index) @read)",
         )
+        if written(one["split"], source, ("GalleryDT",), ("split",))
+        and written(one["index"], source, ("Spelunk", '"', ")", "[", "17"))
     ]
     if len(splits) != 1:
         raise FactNotFound(f"the nametag list is split by the count {len(splits)} times, not once")
@@ -94,13 +102,18 @@ def _podium_chain(node: Node, source: bytes) -> tuple[Node, int]:
         (one["chain"], int(parse_number(text_of(one["first"], source))))
         for one in matches(
             node,
-            "((binary_expression left: (binary_expression left: (number) @first) right: (_) @chain)"
-            f' (#match? @chain "{PODIUM}"))',
+            "((binary_expression left: (binary_expression left: (number) @first) right: (_) @chain))",
         )
+        if holds_token(one["chain"], source, PODIUM)
     ]
     if len(found) != 1:
         raise FactNotFound(f"the podium chain is guarded {len(found)} times, not once")
     return unwrapped(found[0][0]), found[0][1]
+
+
+def _podium_level(said: str) -> bool:
+    """Whether a string names a podium level: ``PodiumsOwned_Lv`` and one digit."""
+    return said.startswith(PODIUM) and len(said) == len(PODIUM) + 1 and said[-1].isdigit()
 
 
 def _steps(chain: Node, source: bytes) -> tuple[list[dict[str, Any]], float]:
@@ -110,7 +123,8 @@ def _steps(chain: Node, source: bytes) -> tuple[list[dict[str, Any]], float]:
         condition = node.child_by_field_name("condition")
         levels = [
             int(text_of(one["name"], source)[len(PODIUM) :])
-            for one in matches(condition, f'((string (string_fragment) @name) (#match? @name "^{PODIUM}[0-9]$"))')
+            for one in matches(condition, "((string (string_fragment) @name))")
+            if _podium_level(text_of(one["name"], source))
         ] if condition is not None else []
         then, rest = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
         if len(levels) != 1 or then is None or rest is None:

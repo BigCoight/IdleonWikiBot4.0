@@ -14,63 +14,54 @@ while the level is under ``Divinity("BlessingMaxLV")``, ``round(100 + ...)``:
 
 from __future__ import annotations
 
-import re
+from dataclasses import dataclass
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.branches import PerBranch
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int
+from idleonwikibot.facts.shapes.join import InBranch, Join
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
 #: The game's store each currency is taken from, as the purchase reads it.
 CURRENCIES = {
-    'getGameAttribute("Gaming")[0]': "Bits",
-    'getGameAttribute("Sailing")[1][0]': "Treasure",
-    'getGameAttribute("Money")': "Coins",
-    'getGameAttribute("Divinity")[39]': "Atoms",
+    "Gaming[0]": "Bits",
+    "Sailing[1][0]": "Treasure",
+    "Money": "Coins",
+    "Divinity[39]": "Atoms",
 }
 
-_GUARD = '"BlessingMaxLV",0,0)&&('
-_BRANCH = re.compile(r"((?:\d+==\w+\._GenINFO\[\d+\]\|\|)*\d+==\w+\._GenINFO\[\d+\])\?\(\w+\._DN2=([^,]+?),")
-_OTHERWISE = re.compile(r":\(\w+\._DN2=([^,]+?),")
-_MOST = re.compile(r'"BlessingMaxLV"==\w+\)return Math\.round\((\d+)\+')
+
+@dataclass(frozen=True, slots=True)
+class Currency:
+    """The currency an arm of the purchase takes: the store it first reads into
+    ``this._DN2``."""
+
+    def read(self, node: Canon) -> str:
+        reads = sorted(
+            (one for one in node.walk() if one.kind == "assign" and len(one.children) == 2 and one.children[0].label == "_DN2"),
+            key=lambda one: one.start,
+        )
+        if not reads:
+            raise HoleRefused(f"`{text(node)[:60]}` reads no store into _DN2")
+        store = text(reads[0].children[1])
+        if store not in CURRENCIES:
+            raise HoleRefused(f"a blessing is paid from {store[:80]!r}, which is no currency named here")
+        return CURRENCIES[store]
+
+    def describe(self) -> str:
+        return "the currency a blessing is paid in"
 
 
-def _currency(read: str) -> str:
-    for store, name in CURRENCIES.items():
-        if read.endswith(store) or read.endswith(store + ")"):
-            return name
-    raise FactNotFound(f"a blessing is paid from {read[:80]!r}, which is no currency named here")
-
-
-def read_divinity_blessings(root: Node, source: bytes) -> Record:
-    """``{"currencies": {"0": "Bits", ...}, "otherwise": "Atoms", "maxLevel": 100}``.
-
-    Raises:
-        FactNotFound: If the purchase or the max level is not where it is read.
-    """
-    return read_blessings_in(text_of(root, source))
-
-
-def read_blessings_in(text: str) -> Record:
-    """:func:`read_divinity_blessings` on the code's text."""
-    at = text.find(_GUARD)
-    most = _MOST.search(text)
-    if at < 0 or most is None:
-        raise FactNotFound("the blessing purchase or BlessingMaxLV is not in this build's code")
-    purchase = text[at + len(_GUARD):at + len(_GUARD) + 2500]
-    currencies: dict[str, str] = {}
-    last = 0
-    for branch in _BRANCH.finditer(purchase):
-        name = _currency(branch.group(2))
-        for god in re.findall(r"(\d+)==", branch.group(1)):
-            currencies[god] = name
-        last = branch.end()
-    otherwise = _OTHERWISE.search(purchase, last)
-    if not currencies or otherwise is None:
-        raise FactNotFound("the blessing purchase picks no currency by god")
-    return {"currencies": dict(sorted(currencies.items(), key=lambda one: int(one[0]))),
-            "otherwise": _currency(otherwise.group(1)), "maxLevel": int(most.group(1))}
+def _record(parts: dict[str, Any]) -> Record:
+    pay = parts["pay"]
+    return {
+        "currencies": dict(sorted(pay["keys"].items(), key=lambda one: int(one[0]))),
+        "otherwise": pay["otherwise"], "maxLevel": parts["most"]["most"],
+    }
 
 
 class DivinityBlessingsRecord(Model):
@@ -85,6 +76,15 @@ DIVINITY_BLESSINGS = Fact(
     name="divinity_blessings",
     at=WHOLE_FILE,
     about="what a Divinity blessing is paid in, and the most level it is bought to",
-    read=read_divinity_blessings,
+    read=Join(
+        {
+            "pay": PerBranch(
+                anchor=Literal("BlessingMaxLV"), around='Divinity("BlessingMaxLV", 0, 0) > $_ && $chain',
+                arm=Currency(), record=lambda read: {"keys": read.keys, "otherwise": read.otherwise},
+            ),
+            "most": InBranch("Divinity", "BlessingMaxLV", Pieces(("round($most + $$$)",), holes={"most": Int(1, 9999)})),
+        },
+        record=_record,
+    ),
     gives=DivinityBlessingsRecord,
 )

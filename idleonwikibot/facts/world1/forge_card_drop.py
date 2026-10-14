@@ -31,15 +31,17 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototype,
     branch_value,
+    function_body,
+    holds_token,
     literal,
     matches,
     text_of,
     threshold_chain,
     unwrapped,
+    written,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which takes bars out of the forge and rolls.
@@ -165,8 +167,9 @@ def _roll(prototype: Node, source: bytes) -> dict[str, Any]:
         one["test"]
         for one in matches(
             prototype,
-            '((binary_expression operator: ">") @test (#match? @test "CardChanceBONUS"))',
+            '((binary_expression operator: ">") @test)',
         )
+        if holds_token(one["test"], source, "CardChanceBONUS")
     ]
     if len(found) != 1:
         raise FactNotFound(f"{INVENTORY}: {len(found)} card rolls on CardChanceBONUS, not one")
@@ -279,10 +282,11 @@ def _slots_per_tab(prototype: Node, source: bytes) -> int:
     found = set()
     for one in matches(
         prototype,
-        '((subscript_expression object: (_) @of index: (binary_expression) @at)'
-        ' (#match? @of "ForgeIntervalProgress")'
-        ' (#match? @at "MenuType2TabSelected"))',
+        "((subscript_expression object: (_) @of index: (binary_expression) @at))",
     ):
+        if not holds_token(one["of"], source, "ForgeIntervalProgress") \
+                or not holds_token(one["at"], source, "MenuType2TabSelected"):
+            continue
         for node in walk(one["at"]):
             if node.type == "binary_expression" and operator_of(node, source) == "*":
                 width = literal(field(node, "left"), source)
@@ -305,8 +309,10 @@ def _max_levels_list(prototype: Node, source: bytes) -> int:
     found = set()
     for one in matches(
         prototype,
-        '((binary_expression operator: ">=") @cap (#match? @cap "FurnaceLevels.*>=.*RANDOlist"))',
+        '((binary_expression operator: ">=") @cap)',
     ):
+        if not written(one["cap"], source, ("FurnaceLevels",), (">=",), ("RANDOlist",)):
+            continue
         for node in walk(field(one["cap"], "right")):
             if node.type == "subscript_expression" and text_of(field(node, "object"), source).endswith(
                 ".RANDOlist"

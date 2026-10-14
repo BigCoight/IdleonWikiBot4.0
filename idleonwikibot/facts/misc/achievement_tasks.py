@@ -9,92 +9,27 @@ one block per world.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.models.base import Model
 
-#: A call adding to a task's count, its world computed.
-PATTERN = """(call_expression
-  function: (member_expression property: (property_identifier) @name)
-  arguments: (arguments . (call_expression) @world . (number) @task . (string) @how)) @call"""
-
-#: The world: the achievement's place divided by the block size.
-WORLD = re.compile(r"^Math\.floor\((\w+)\s*/\s*(\d+)\)$")
-#: The test leaving a filler row out.
-SKIPPED = re.compile(r'^"(\w+)"\s*!=\s*a\.engine\.getGameAttribute\("CustomLists"\)\.h\.RegAchieves\[\w+\]\[0\]$')
-#: The test counting a completed achievement only.
-COMPLETED = re.compile(r'^-1\s*==\s*a\.engine\.getGameAttribute\("AchieveReg"\)\[\w+\]$')
-#: The loop's bound: the achievements it reads.
-BOUND = re.compile(r"^(\d+)\s*>\s*\w+$")
+NUMBER = Int(0, 99999)
 
 
-def read_achievement_tasks(root: Node, source: bytes) -> Record:
+def _record(found: list[dict[str, Any]]) -> Record:
     """The task, the block size, the achievements read and the filler name.
 
     Raises:
-        FactNotFound: If the count is not found once, or lacks its tests or its loop.
+        FactNotFound: If the count is not found once.
     """
-    found: list[Record] = []
-    for one in matches(root, PATTERN):
-        if text_of(one["name"], source) != "_customBlock_TaskProgress" or literal(one["how"], source) != "add":
-            continue
-        world = WORLD.match(text_of(one["world"], source))
-        if world is None:
-            continue
-        tests = _tests(one["call"], source)
-        skipped = next((m.group(1) for t in tests if (m := SKIPPED.match(t))), None)
-        if skipped is None or not any(COMPLETED.match(t) for t in tests):
-            continue
-        bound = _bound(one["call"], source)
-        found.append({"task": int(literal(one["task"], source)), "per_world": int(world.group(2)),
-                      "counted": bound, "skipped": skipped})
     if len(found) != 1:
         raise FactNotFound(f"the achievement count is in {len(found)} places, not one")
-    return found[0]
-
-
-def _tests(node: Node, source: bytes) -> list[str]:
-    """The tests an ``&&`` chain puts before a node, each on its own."""
-    out: list[str] = []
-    child, parent = node, node.parent
-    while parent is not None and parent.type in ("binary_expression", "parenthesized_expression"):
-        if parent.type == "binary_expression" and text_of(_field(parent, "operator"), source) == "&&" \
-                and parent.child_by_field_name("right") == child:
-            out += _conjoined(unwrapped(_field(parent, "left")), source)
-        child, parent = parent, parent.parent
-    return out
-
-
-def _conjoined(node: Node, source: bytes) -> list[str]:
-    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "&&":
-        return _conjoined(unwrapped(_field(node, "left")), source) + _conjoined(unwrapped(_field(node, "right")), source)
-    return [text_of(node, source)]
-
-
-def _bound(node: Node, source: bytes) -> int:
-    """The bound of the nearest ``for`` loop around the node: ``M > e``."""
-    loop = node.parent
-    while loop is not None and loop.type != "for_statement":
-        loop = loop.parent
-    if loop is None:
-        raise FactNotFound("the achievement count is in no loop")
-    condition = loop.child_by_field_name("condition")
-    said = text_of(unwrapped(condition), source).rstrip(";").strip() if condition is not None else ""
-    bound = BOUND.match(said)
-    if bound is None:
-        raise FactNotFound(f"the achievement loop's bound is not a number: `{said[:60]}`")
-    return int(bound.group(1))
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
+    one = found[0]
+    return {"task": one["task"], "per_world": one["per_world"], "counted": one["counted"], "skipped": one["skipped"]}
 
 
 class AchievementTasksRecord(Model):
@@ -115,6 +50,17 @@ ACHIEVEMENT_TASKS = Fact(
     name="achievement_tasks",
     at=WHOLE_FILE,
     about="how each world's achievement task counts its world's completed achievements",
-    read=read_achievement_tasks,
+    read=Collect(
+        'TaskProgress(floor($_ / $per_world), $task, "add", $$$)',
+        holes={"per_world": NUMBER, "task": NUMBER},
+        anchor=Name("_customBlock_TaskProgress"),
+        tests=(
+            ("$skipped != CustomLists.h.RegAchieves[$_][0]", {"skipped": Text()}),
+            ("AchieveReg[$_] == -1", {}),
+            ("$counted > $_", {"counted": NUMBER}),
+        ),
+        least=0,
+        record=_record,
+    ),
     gives=AchievementTasksRecord,
 )

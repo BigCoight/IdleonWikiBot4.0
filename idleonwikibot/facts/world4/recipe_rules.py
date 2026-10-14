@@ -25,74 +25,69 @@ fire level), and the first success ends the roll. With no bonus, the meal at
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.join import InBranch, Join
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-N = r"(\d+(?:\.\d+)?)"
+#: The spices' sum, the window's width and the spices counted, as the branch keeps them.
+X, W, C = (f"DNSM.h.CookinPossibleRecpsDN{n}" for n in (1, 2, 3))
+NUMBER = Int(0, 9999)
+
+#: ``PossibleRecipes2``: each spice's meal, the sum's bands, the window and the last meal.
+POSSIBLE = InBranch("CookingR", "PossibleRecipes2", Pieces(
+    (
+        f"DNSM.h.CookinPossibleRecps.push(CustomLists.h.RANDOlist[$singles][{X}])",
+        f"$first_below > {X} ? $r = min($first_most, {X}) : $second_below > {X}"
+        f" ? $r = min($second_most, round({X} - $second_less)) : $r = round({X} - $third_less)",
+        f"{W} = min({C}, $window)",
+        Same(f"round(min($last_meal, max(0, $_ - floor(({W} - 1) / 2) + {X})))"),
+    ),
+    holes={
+        "singles": NUMBER, "first_below": NUMBER, "r": Code(), "first_most": NUMBER, "second_below": NUMBER,
+        "second_most": NUMBER, "second_less": NUMBER, "third_less": NUMBER, "window": NUMBER, "last_meal": NUMBER,
+    },
+))
+
+#: ``CookingFireREQ``: the last meal's fire, capped, then grown past the cap.
+FIRE = InBranch("CookingR", "CookingFireREQ", Pieces(
+    (f"pow($fire_growth, max(0, {X} - $over)) * CustomLists.h.MealINFO[min($fire_cap, {X})][$fire_column] * $fire_times",),
+    holes={"fire_growth": Number(0, 1e6), "over": NUMBER, "fire_cap": NUMBER, "fire_column": NUMBER,
+           "fire_times": Number(0, 1e6)},
+))
+
+#: ``CookingNewRecipeOdds``: each meal's odds, from one list.
+ODDS = InBranch("CookingR", "CookingNewRecipeOdds", Pieces(
+    (Same("CustomLists.h.RANDOlist[$odds][$_]"),), holes={"odds": NUMBER},
+))
+
+#: The roll runs from the last possible meal down.
+DOWNWARD = Pieces(
+    ('random.randomFloat() < CookingR("CookingNewRecipeOdds", this._GenINFO[69].length - (1 + $_), $$$)',),
+    holes={}, anchor=Literal("CookingNewRecipeOdds"),
+)
 
 
-def _plain(code: str) -> str:
-    return (
-        code.replace("a.engine.getGameAttribute(", "GA(").replace("c.asNumber", "")
-        .replace('(GA("DNSM").h.CookinPossibleRecpsDN1)', "X")
-        .replace('(GA("DNSM").h.CookinPossibleRecpsDN2)', "W")
-        .replace('(GA("DNSM").h.CookinPossibleRecpsDN3)', "C")
-        .replace('GA("CustomLists").h.', "CL.")
-    )
-
-
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} matches of the known shape")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_recipe_rules(root: Node, source: bytes) -> Record:
+def _record(parts: dict[str, Any]) -> Record:
     """The constants of ``PossibleRecipes2``, ``CookingFireREQ`` and the roll.
 
     Raises:
-        FactNotFound: If a rule is missing or not the shape above.
+        FactNotFound: If the fire's cap and the point it grows past differ.
     """
-    code = _plain(text_of(root, source))
-    at = code.find('if("PossibleRecipes2"==e)')
-    if at < 0:
-        raise FactNotFound("PossibleRecipes2 is not in the code")
-    body = code[at:at + 3000]
-    singles = _one(r"CPR\.push\(\(CL\.RANDOlist\[(\d+)\]\[0\|X\]\)\)", body.replace(
-        'GA("DNSM").h.CookinPossibleRecps.push', "CPR.push"), "the spices' own meals")[0]
-    bands = _one(r"if\((\d+)>X\?\(s=GA\(\"DNSM\"\),r=Math\.min\((\d+),X\)\):(\d+)>X\?\(s=GA\(\"DNSM\"\),"
-                 r"r=Math\.min\((\d+),Math\.round\(X-(\d+)\)\)\):\(s=GA\(\"DNSM\"\),r=Math\.round\(X-(\d+)\)\)",
-                 body, "the sum's bands")
-    window = _one(r"r=Math\.min\(C,(\d+)\)", body, "the window")[0]
-    last = _one(r"Math\.round\(Math\.min\((\d+),Math\.max\(0,X\+\(i-Math\.floor\(\(W-1\)/2\)\)\)\)\)", body,
-                "the last meal")[0]
-    fire = _one(r'"CookingFireREQ"==e\)return .*?' + N + r"\*\(CL\.MealINFO\[0\|Math\.min\((\d+),X\)\]\[(\d+)\]\)"
-                r"\*Math\.pow\(" + N + r",Math\.max\(0,X-(\d+)\)\);", code, "CookingFireREQ")
-    odds = _one(r'"CookingNewRecipeOdds"==e\?[^?]*\?\(CL\.RANDOlist\[(\d+)\]\[0\|t\]\)\*', code,
-                "the odds list")[0]
-    downward = re.search(r"c\.randomFloat\(\)<p\._customBlock_CookingR\(\"CookingNewRecipeOdds\",this\._GenINFO\[69\]"
-                         r"\.length-\(1\+n\)", code)
-    if downward is None:
-        raise FactNotFound("the roll does not run from the last possible meal down")
-    first_below, first_most, second_below, second_most, second_less, third_less = bands
-    times, cap, column, growth, over = fire
-    if cap != over:
-        raise FactNotFound(f"CookingFireREQ caps at {cap} but grows past {over}")
+    possible, fire = parts["possible"], parts["fire"]
+    if fire["fire_cap"] != fire["over"]:
+        raise FactNotFound(f"CookingFireREQ caps at {fire['fire_cap']} but grows past {fire['over']}")
+    names = ("first_below", "first_most", "second_below", "second_most", "second_less", "third_less")
     return {
-        "singles": int(singles), "odds": int(odds),
-        "first_below": int(first_below), "first_most": int(first_most),
-        "second_below": int(second_below), "second_most": int(second_most),
-        "second_less": int(second_less), "third_less": int(third_less),
-        "window": int(window), "last_meal": int(last),
-        "fire_times": float(times), "fire_cap": int(cap), "fire_column": int(column),
-        "fire_growth": float(growth),
+        "singles": possible["singles"], "odds": parts["odds"]["odds"],
+        **{name: possible[name] for name in names},
+        "window": possible["window"], "last_meal": possible["last_meal"],
+        "fire_times": fire["fire_times"], "fire_cap": fire["fire_cap"], "fire_column": fire["fire_column"],
+        "fire_growth": fire["fire_growth"],
     }
 
 
@@ -119,6 +114,6 @@ RECIPE_RULES = Fact(
     name="recipe_rules",
     at=WHOLE_FILE,
     about="which meals a Cooking table's spices can unlock, their fire and odds",
-    read=read_recipe_rules,
+    read=Join({"possible": POSSIBLE, "fire": FIRE, "odds": ODDS, "downward": DOWNWARD}, record=_record),
     gives=RecipeRulesRecord,
 )

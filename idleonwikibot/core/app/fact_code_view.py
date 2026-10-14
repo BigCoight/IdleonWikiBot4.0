@@ -4,8 +4,10 @@
 (:func:`facts.shapes.trace.trace`), and draws the function it reads as the
 capture view does. A piece is outlined, a hole is filled and labelled with the
 value it read, a threshold or key with the value it gives. Where the build
-refuses, the refusal is printed and the nearest candidate is marked; a reader
-written by hand is shown the function and said to be read by hand.
+refuses, the refusal is printed and the nearest candidate is marked. A rules
+fact's branches are outlined as formulas run as code. A reader written by hand
+has each value marked where a shared helper read it, and its functions are
+drawn one at a time, picked by ``&fn=<start byte>``.
 
 A build is parsed once and kept (:func:`core.app.capture_view.loaded`), so the
 first view of a build costs a parse and the next does not.
@@ -63,19 +65,30 @@ def page_context(archive: Archive, query: dict[str, str]) -> dict[str, Any]:
     except KeyError as error:
         context["error"] = str(error).strip("\"'")
         return context
+    picked = query.get("fn", "")
     with remembering():
         context.update(drawn(
             fact, bundle.tree, bundle.source,
             None if isinstance(fact.at, WholeFile) else bundle.definitions,
+            int(picked) if picked.isdigit() else None,
         ))
     return context
 
 
-def drawn(fact: Fact[Any], tree: Tree, source: bytes, definitions: list[Definition] | None) -> dict[str, Any]:
-    """``fact`` read on ``tree``, and its function drawn, as the
-    page's context."""
-    found = trace(fact, tree, source, definitions)
-    shown: dict[str, Any] = {"how": found.how, "refused": found.refused, "reader": found.reader, "html": "", "nodes": []}
+def drawn(
+    fact: Fact[Any], tree: Tree, source: bytes, definitions: list[Definition] | None, at: int | None = None
+) -> dict[str, Any]:
+    """``fact`` read on ``tree``, and its function drawn -- the one starting at
+    ``at`` where its marks lie in several -- as the page's context."""
+    found = trace(fact, tree, source, definitions, at)
+    shown: dict[str, Any] = {
+        "how": found.how, "refused": found.refused, "reader": found.reader, "html": "", "nodes": [],
+        "functions": [
+            {"start": one.start, "name": one.name, "marks": one.marks} for one in found.functions
+        ],
+        "picked": found.body.start if found.body is not None else None,
+        "value_count": found.values, "unplaced": list(found.unplaced),
+    }
     if found.body is not None:
         shown["html"], shown["nodes"] = capture_view.drawn_html(found.body)
     return {**shown, **_marked(shown["nodes"], found.marks)}

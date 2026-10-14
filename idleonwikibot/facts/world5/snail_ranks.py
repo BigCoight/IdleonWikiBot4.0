@@ -16,7 +16,13 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import behaviour_prototype, matches, text_of
+from idleonwikibot.core.extract.code_literals import (
+    behaviour_prototype,
+    holds_token,
+    matches,
+    text_of,
+    written,
+)
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import pushed_at
@@ -53,10 +59,9 @@ def _drawn_index(prototype: Node, source: bytes) -> int:
         int(parse_number(text_of(one["at"], source)))
         for one in matches(
             prototype,
-            "((binary_expression left: (_) @name right: (_) @rest)"
-            ' (#match? @name "_GenINFO.*[.]split") (#match? @rest "_Snail_-_Lv"))'
-            " @drawn",
+            "((binary_expression left: (_) @name right: (_) @rest)) @drawn",
         )
+        if written(one["name"], source, ("_GenINFO",), (".", "split")) and holds_token(one["rest"], source, "_Snail_-_Lv")
         for one in _indexes(one["name"])
     }
     if len(found) != 1:

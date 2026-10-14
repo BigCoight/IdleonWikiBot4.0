@@ -8,12 +8,14 @@ from pydantic import RootModel
 from test_fact_shapes import FILLED, ROLL
 
 from idleonwikibot.core.app import fact_code_view, server
+from idleonwikibot.core.extract.code_literals import literal, matches
 from idleonwikibot.core.extract.facts import Fact, WholeFile
 from idleonwikibot.core.extract.locate import find_definitions, parse
+from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.branches import Keyed
 from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.facts.shapes.keyed import Keyed
 from idleonwikibot.facts.shapes.trace import Trace, trace
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 
@@ -116,3 +118,56 @@ def test_a_published_repository_names_the_fact_it_is_read_from() -> None:
     from idleonwikibot.core.app import catalogue
 
     assert catalogue.entries()["TinyCogRollFacts"].fact == "tiny_cog_roll"
+
+
+def _returned_numbers(root: Any, source: bytes) -> dict[str, Any]:
+    """A hand reader: every number a function returns, through the shared helpers."""
+    found = matches(root, "(return_statement (number) @n)")
+    return {"values": [literal(one["n"], source) for one in found]}
+
+
+TWO = "o.f=function(){return 5};o.g=function(){return 6;return 5}"
+
+
+def test_a_hand_readers_values_are_marked_where_a_helper_read_them() -> None:
+    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free)
+    found = traced(fact, TWO)
+    assert found.how == "hand" and found.values == 3 and found.unplaced == ()
+    assert [(one.name, one.marks) for one in found.functions] == [("o.f", 1), ("o.g", 2)]
+    # The first function is drawn: its 5 is also the second function's, so it is ambiguous.
+    assert [(TWO[one.start : one.end], one.kind) for one in found.marks] == [("5", "maybe")]
+    assert found.marks[0].label == "values.0 = 5, values.2 = 5"
+
+
+def test_a_picked_function_is_drawn_with_its_own_marks() -> None:
+    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free)
+    first = traced(fact, TWO)
+    raw = TWO.encode()
+    tree = parse(raw)
+    second = trace(fact, tree, raw, None, first.functions[1].start)
+    assert second.body is not None and second.body.start == first.functions[1].start
+    assert sorted((TWO[one.start : one.end], one.kind, one.label) for one in second.marks) == [
+        ("5", "maybe", "values.0 = 5, values.2 = 5"), ("6", "value", "values.1 = 6"),
+    ]
+
+
+def test_the_page_offers_each_function_holding_a_mark() -> None:
+    fact = Fact(name="hand_y", about="x", at=WholeFile(), read=_returned_numbers, gives=Free)
+    raw = TWO.encode()
+    context = {
+        "name": "hand_y", "error": None, "label": "1.22", "about": "x",
+        "builds": [{"label": "1.22", "state": "read"}], **fact_code_view.drawn(fact, parse(raw), raw, None),
+    }
+    page = server._html("fact_code.html", context=context).decode()
+    assert 'name="fn"' in page and "o.g (2 marked)" in page and "3 of its 3 values are marked, in 2 functions" in page
+    assert context["undrawn"] == []
+
+
+def test_a_rules_fact_outlines_each_branch_as_a_formula_run_as_code() -> None:
+    code = 'q._customBlock_X=function(e,t){if("A"==e)return 2*t;if("B"==e)return t+1;return 0};'
+    fact = rules_fact("rules_x", "X", ("A", "B"), "x")
+    found = traced(fact, code)
+    assert found.how == "rules" and found.refused is None, found.refused
+    assert [(code[one.start : one.end], one.label) for one in found.marks if one.kind == "rule"] == [
+        ("return 2*t;", "A: a formula, run as code"), ("return t+1;", "B: a formula, run as code"),
+    ]

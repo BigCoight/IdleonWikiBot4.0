@@ -14,42 +14,83 @@ class level on names itself in its early line (``"Agent_L150"`` below level 150)
 
 from __future__ import annotations
 
-import re
+from dataclasses import dataclass
 from typing import Any
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Name, Prefix
+from idleonwikibot.facts.shapes.collect import Collect
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Text
+from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.models.base import Model
 
-CHAIN = re.compile(r'"(\w+)"==""\+this\.actor\.getAnimation\(\)&&(.{1,300}?)&&c\.recycleActor\(this\.actor\)')
-FIRST_LEVEL = re.compile(r'GetPlayersUsernames"\)\[0\]\),(\d+)>c\.asNumber\(i\.h\[r\]\.h\.Lv0\[0\]\)\)?$')
-CLASS = re.compile(r'(\d+)!=a\.engine\.getGameAttribute\("CharacterClass"\)')
-HIGHEST = re.compile(r'^(\d+)>\w+\._customBlock_Summoning\("HighestLvPlayer",0,0\)$')
-TALK = re.compile(r'if\((\d+)>c\.asNumber\(a\.engine\.getGameAttribute\("Lv0"\)\[0\]\)\)\{[^{}]{0,200}?'
-                  r'DialogueETC\("Agent_L(\d+)"')
+#: An actor removed while a condition holds: the name test, the condition, the removal.
+REMOVED = '"" + this.actor.getAnimation() == $name && $$$ && engine.recycleActor(this.actor)'
+
+#: A run of code an NPC's early line is said in, below a class level.
+EARLY = ("if ($level > Lv0[0]) { $$$ }", "if ($level > Lv0[0]) { $$$ } else { $$$ }")
 
 
-def read_npc_appearance(root: Any, source: bytes) -> Record:
-    """Each NPC's conditions, by its animation's name.
+def _whole(node: Canon) -> int | None:
+    if node.kind == "num" and isinstance(node.value, float) and node.value.is_integer():
+        return int(node.value)
+    return None
 
-    Raises:
-        FactNotFound: If no NPC's actor is removed under a condition this reads.
-    """
-    text = source.decode("utf-8", "replace")
+
+@dataclass(frozen=True, slots=True)
+class Condition:
+    """What the conditions between an actor's name test and its removal say:
+    ``{"first_level"}``, ``{"classes"}`` or ``{"highest_level"}``."""
+
+    def read(self, node: Canon) -> dict[str, Any]:
+        tests = node.children[1:-1]
+        if len(tests) == 1 and tests[0].kind == "binary" and tests[0].label == ">":
+            bound, read = tests[0].children
+            number = _whole(bound)
+            if number is not None and text(read).startswith("PlayerDATABASE.h[") and text(read).endswith(".h.Lv0[0]"):
+                return {"first_level": number}
+            if number is not None and text(read) == 'Summoning("HighestLvPlayer", 0, 0)':
+                return {"highest_level": number}
+        classes = []
+        for one in tests:
+            sides = one.children if one.kind == "binary" and one.label == "!=" else ()
+            numbers = [_whole(side) for side in sides if _whole(side) is not None]
+            if len(sides) != 2 or len(numbers) != 1 or "CharacterClass" not in {text(side) for side in sides}:
+                raise HoleRefused(f"`{text(node)[:60]}` is no condition this reads")
+            classes.append(numbers[0])
+        return {"classes": classes}
+
+    def describe(self) -> str:
+        return "an NPC's condition"
+
+
+@dataclass(frozen=True, slots=True)
+class Agent:
+    """The class level an NPC names itself by in its early line, said where
+    the test holds: ``"Agent_L150"``."""
+
+    def read(self, node: Canon) -> int:
+        said_in = node.children[1] if node.kind == "if" and len(node.children) > 1 else node
+        for one in said_in.walk():
+            if one.kind == "call" and one.label == "DialogueETC" and one.children and one.children[0].kind == "str":
+                said = str(one.children[0].value)
+                if said.startswith("Agent_L") and said[len("Agent_L"):].isdigit():
+                    return int(said[len("Agent_L"):])
+        raise HoleRefused("no early line names an agent")
+
+    def describe(self) -> str:
+        return "an agent's early line"
+
+
+def _record(parts: dict[str, Any]) -> Record:
+    """Each NPC's conditions, by its animation's name."""
     found: dict[str, dict[str, Any]] = {}
-    for one in CHAIN.finditer(text):
-        name, condition = one.group(1), one.group(2)
-        if (m := FIRST_LEVEL.search(condition)) is not None:
-            found[name] = {"first_level": int(m.group(1))}
-        elif (classes := CLASS.findall(condition)) and len(classes) == condition.count("&&") + 1:
-            found[name] = {"classes": [int(each) for each in classes]}
-        elif (m := HIGHEST.match(condition)) is not None:
-            found[name] = {"highest_level": int(m.group(1))}
-    for one in TALK.finditer(text):
-        if one.group(1) == one.group(2):
-            found.setdefault("Nebulyte" if "Nebulyte" in found else f"Agent_L{one.group(2)}", {})["talk_level"] = \
-                int(one.group(1))
-    if not found:
-        raise FactNotFound("no NPC's actor is removed under a condition this reads")
+    for one in parts["removed"]:
+        found[one["name"]] = one["condition"]
+    for one in parts["talks"]:
+        if one["level"] == one["agent"]:
+            found.setdefault("Nebulyte" if "Nebulyte" in found else f"Agent_L{one['agent']}", {})["talk_level"] = one["level"]
     return {"npcs": found}
 
 
@@ -63,6 +104,16 @@ NPC_APPEARANCE = Fact(
     name="npc_appearance",
     at=WHOLE_FILE,
     about="the conditions an NPC is shown under, and the level an NPC talks at",
-    read=read_npc_appearance,
+    read=Join(
+        {
+            "removed": Collect(
+                REMOVED, holes={"name": Text()}, anchor=Name("recycleActor"), whole=("condition", Condition()),
+            ),
+            "talks": Collect(
+                EARLY, holes={"level": Int(0, 9999)}, anchor=Prefix("Agent_L"), least=0, whole=("agent", Agent()),
+            ),
+        },
+        record=_record,
+    ),
     gives=NpcAppearanceRecord,
 )

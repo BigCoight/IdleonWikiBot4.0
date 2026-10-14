@@ -17,12 +17,16 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of
+from idleonwikibot.core.extract.code_literals import (
+    Run,
+    find_written,
+    function_body,
+    text_of,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.world7.table_rules import (
-    function_body,
     function_rule,
     sub_expression,
 )
@@ -34,12 +38,15 @@ def read_obol_rules(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If a rule is not found once.
     """
-    success = _bounds(root, source, "^1==[a-z]+[.]randomInt[(]1,Math[.]round[(]4[+].*[.]ID")
-    loss = _bounds(root, source, "^1==[a-z]+[.]randomInt[(]1[+]Math[.]floor[(].*[.]ID")
+    success = _bounds(root, source, "the success roll", ("1", "==", str.islower, ".", "randomInt", "(", "1", ",",
+                                                          "Math", ".", "round", "(", "4", "+"), (".", "ID"))
+    loss = _bounds(root, source, "the loss roll", ("1", "==", str.islower, ".", "randomInt", "(", "1", "+",
+                                                    "Math", ".", "floor", "("), (".", "ID"))
     costs = function_body(root, source, "RunCodeOfTypeXforThingY")
     fragments = sub_expression(
         root, source, "an obol's fragments",
-        "^Math[.]floor[(].*sellPrice[)][*][(]1[+][a-z]+[.]_customBlock_AchieveStatus[(]99",
+        ("Math", ".", "floor", "("),
+        ("sellPrice", ")", "*", "(", "1", "+", str.islower, ".", "_customBlock_AchieveStatus", "(", "99"),
     )
     return {
         "block": "Obols",
@@ -60,18 +67,16 @@ def _rule(expression: str) -> dict[str, object]:
     return {"inputs": [], "statements": [], "expression": expression}
 
 
-def _bounds(root: Node, source: bytes, pattern: str) -> tuple[str, str]:
-    """The two bounds of the one ``1 == randomInt(low, high)`` matching ``pattern``."""
+def _bounds(root: Node, source: bytes, what: str, *runs: Run) -> tuple[str, str]:
+    """The two bounds of the one ``1 == randomInt(low, high)`` written with ``runs``."""
     found = {
-        tuple(text_of(arg, source) for arg in one["args"].named_children)
-        for one in matches(
-            root,
-            "((binary_expression right: (call_expression arguments: (arguments) @args)) @test"
-            f' (#match? @test "{pattern}"))',
-        )
+        tuple(text_of(arg, source) for arg in arguments.named_children)
+        for test in find_written(root, source, ("binary_expression",), *runs, anchored=True)
+        if (drawn := test.child_by_field_name("right")) is not None and drawn.type == "call_expression"
+        and (arguments := drawn.child_by_field_name("arguments")) is not None
     }
     if len(found) != 1 or len(next(iter(found))) != 2:
-        raise FactNotFound(f"`{pattern}`: {len(found)} draws, not one")
+        raise FactNotFound(f"{what}: {len(found)} draws, not one")
     low, high = found.pop()
     return low, high
 

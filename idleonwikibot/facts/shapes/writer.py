@@ -285,7 +285,7 @@ Captured from {capture.label or "the newest build"}'s code, {how}::
 
 from __future__ import annotations
 
-{imports}from idleonwikibot.facts.shapes.{reader.lower()} import {reader}
+{imports}from idleonwikibot.facts.shapes.{"branches" if keyed else "chain"} import {reader}
 from idleonwikibot.models.base import Model
 
 

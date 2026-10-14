@@ -19,7 +19,12 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import (
+    holds_token,
+    matches,
+    text_of,
+    unwrapped,
+)
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.run_rule import term_name
@@ -42,10 +47,9 @@ def read_colosseum_chests(root: Node, source: bytes) -> Record:
     found: dict[str, dict[str, object]] = {}
     for one in matches(
         root,
-        '((binary_expression left: (_) @score operator: ">" right: (_) @needed) @compared'
-        f' (#match? @needed "{INFO}"))',
+        '((binary_expression left: (_) @score operator: ">" right: (_) @needed) @compared)',
     ):
-        if SCORE not in text_of(one["score"], source):
+        if not holds_token(one["needed"], source, INFO) or SCORE not in text_of(one["score"], source):
             continue
         chest = _chest(one["compared"], source)
         if chest is None:
@@ -63,6 +67,11 @@ def read_colosseum_chests(root: Node, source: bytes) -> Record:
     return {"chests": [found[key] for key in sorted(found)]}
 
 
+def _chest_kind(said: str) -> bool:
+    """Whether a string, quotes and all, is a chest kind: ``"ChestA"``."""
+    return len(said) == 8 and said[1:6] == "Chest" and "A" <= said[6] <= "Z"
+
+
 def _chest(compared: Node, source: bytes) -> str | None:
     """The chest kind the comparison spawns: the ``"Chest?"`` its branch creates."""
     node = compared.parent
@@ -72,7 +81,8 @@ def _chest(compared: Node, source: bytes) -> str | None:
         return None
     named = {
         text_of(one["kind"], source).strip('"')
-        for one in matches(node, '((string) @kind (#match? @kind "^.Chest[A-Z].$"))')
+        for one in matches(node, "((string) @kind)")
+        if _chest_kind(text_of(one["kind"], source))
     }
     return named.pop() if len(named) == 1 else None
 

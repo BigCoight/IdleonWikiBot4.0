@@ -19,7 +19,6 @@ last full sentence: the wiki has no save to fill the readout from.
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
@@ -42,7 +41,7 @@ def _line(text: str, readout: bool) -> str:
         if cut < 0:
             raise FactNotFound(f"the guild bonus screen's line {text!r} runs into a readout with no sentence before it")
         words = words[:cut + 1]
-    return re.sub(r"\s+", " ", words).strip()
+    return " ".join(words.split())
 
 
 def _record(holes: dict[str, Any]) -> Record:

@@ -14,60 +14,69 @@ A reward ``k`` can be offered from the first counter value at which the
 expression, with ``c.randomFloat()`` at its largest (just below 1), is at
 least ``k``; its wave is that counter plus 1. The record:
 ``{"<monument>": [first wave of reward 0, ..., of reward 9]}``.
+
+The rolls and the screen's reads are found on the syntax tree; a roll is run on
+its canonical tree with the counter bound and the draw at its largest.
 """
 
 from __future__ import annotations
 
-import ast
 import math
-import re
 from collections.abc import Callable
 
 from pydantic import RootModel
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import canonical_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Within
 
-ROLL = re.compile(
-    r"this\._DN1=c\.randomInt\(0,0\|(Math\.min\(9,[^;]{0,400}?)\);this\._GenINFO\[(\d+)\]\[\w\]=this\._DN1"
-)
-SCREEN = re.compile(
-    r"this\._DN2=c\.asNumber\(this\._GenINFO\[(\d+)\]\[i\]\),this\._DT1=10==this\._DN2\?[^;]{0,200}?"
-    r"HolesInfo\[32\]\[(?:0\|this\._DN2|this\._DN2\+(\d+)\|0)\]"
-)
-COUNTER = re.compile(r"c\.asNumber\(this\._GenINFO\[\d+\]\)")
 #: The rewards a monument rolls among, and the waves searched for each.
 REWARDS, LAST_WAVE = 10, 1000
 #: ``c.randomFloat()`` at its largest: ``floor(r ** 2 * x)`` reaches ``ceil(x) - 1``.
 LARGEST_RANDOM = 1 - 1e-12
 CALLS: dict[str, Callable[..., float]] = {"min": min, "max": max, "floor": math.floor, "pow": pow}
 
-
-def _evaluate(node: ast.AST, w: float) -> float:
-    """The roll's expression at counter ``w``: numbers, ``+ - * /`` and the four calls above."""
-    if isinstance(node, ast.Expression):
-        return _evaluate(node.body, w)
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
-        return float(node.value)
-    if isinstance(node, ast.Name) and node.id in ("w", "R"):
-        return w if node.id == "w" else LARGEST_RANDOM
-    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
-        left, right = _evaluate(node.left, w), _evaluate(node.right, w)
-        if isinstance(node.op, ast.Add):
-            return left + right
-        if isinstance(node.op, ast.Sub):
-            return left - right
-        return left * right if isinstance(node.op, ast.Mult) else left / right
-    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in CALLS:
-        return float(CALLS[node.func.id](*(_evaluate(one, w) for one in node.args)))
-    raise FactNotFound(f"a monument reward roll holds {ast.dump(node)[:60]}, not a known shape")
+#: ``this.<name> = <value>``.
+SET = (
+    "((assignment_expression left: (member_expression object: (this) property: (property_identifier) @p)"
+    ' right: (_) @value) @set (#eq? @p "{}"))'
+)
+#: Where the screen reads a choice's reward.
+REWARD = Within("CustomLists.h.HolesInfo[32][this._DN2 + $offset]", {"offset": Int(0, 999)})
 
 
-def _waves(expression: str) -> list[int]:
-    text = COUNTER.sub("w", expression).replace("c.randomFloat()", "R").replace("Math.", "")
-    tree = ast.parse(text, mode="eval")
-    highest = [math.floor(_evaluate(tree, w)) for w in range(LAST_WAVE)]
+def _value(node: Canon, w: float) -> float:
+    """A roll's value at counter ``w``: numbers, ``+ - * /``, the four calls above,
+    a scratch-list read (the counter) and the draw.
+
+    Raises:
+        FactNotFound: If the roll holds anything else.
+    """
+    if node.kind == "num" and isinstance(node.value, float):
+        return node.value
+    if node.kind == "binary" and node.label in {"+", "-", "*", "/"}:
+        values = [_value(one, w) for one in node.children]
+        if node.label == "+":
+            return sum(values)
+        if node.label == "*":
+            return math.prod(values)
+        first, second = values
+        return first - second if node.label == "-" else first / second
+    if node.kind == "call" and node.label in CALLS:
+        return float(CALLS[node.label](*(_value(one, w) for one in node.children)))
+    said = text(node)
+    if said == "random.randomFloat()":
+        return LARGEST_RANDOM
+    if said.startswith("this._GenINFO[") and said.endswith("]") and said[len("this._GenINFO["):-1].isdigit():
+        return w
+    raise FactNotFound(f"a monument reward roll holds `{said[:60]}`, not a known shape")
+
+
+def _waves(roll: Canon) -> list[int]:
+    highest = [math.floor(_value(roll, w)) for w in range(LAST_WAVE)]
     out = []
     for reward in range(REWARDS):
         first = next((w for w, top in enumerate(highest) if top >= reward), None)
@@ -77,17 +86,69 @@ def _waves(expression: str) -> list[int]:
     return out
 
 
-def _read(code: str) -> Record:
-    rolls: dict[str, str] = {}
-    for m in ROLL.finditer(code):
-        rolls.setdefault(m.group(2), m.group(1))
+def _following(node: Node) -> Node | None:
+    """The comma element, or the statement, after the one ``node`` is: out of
+    a sequence it ends, to what follows the sequence."""
+    item = node
+    while item.next_named_sibling is None and item.parent is not None and item.parent.type in {
+        "parenthesized_expression", "expression_statement", "sequence_expression", "for_statement",
+    }:
+        item = item.parent
+    return item.next_named_sibling
+
+
+def _rolls(root: Node, source: bytes) -> dict[str, Canon]:
+    """Each roll ``this._DN1 = randomInt(0, 0 | <roll>)`` stored next in ``_GenINFO[slot]``, by slot."""
+    rolls: dict[str, Canon] = {}
+    for one in matches(root, SET.format("_DN1")):
+        value = unwrapped(one["value"])
+        called = value.child_by_field_name("function") if value.type == "call_expression" else None
+        arguments = value.child_by_field_name("arguments") if called is not None else None
+        if called is None or arguments is None or not text_of(called, source).endswith(".randomInt"):
+            continue
+        bounds = arguments.named_children
+        if len(bounds) != 2 or text_of(bounds[0], source) != "0":
+            continue
+        top = unwrapped(bounds[1])
+        floored, right = top.child_by_field_name("left"), top.child_by_field_name("right")
+        if top.type == "binary_expression" and floored is not None and right is not None and text_of(floored, source) == "0":
+            top = unwrapped(right)
+        stored = _following(one["set"])
+        target = stored.named_children[0] if stored is not None and stored.type == "expression_statement" else stored
+        while target is not None and target.type == "sequence_expression" and target.named_children:
+            target = target.named_children[0]
+        if target is None or target.type != "assignment_expression":
+            continue
+        left, right = target.child_by_field_name("left"), target.child_by_field_name("right")
+        slot = left.child_by_field_name("object") if left is not None and left.type == "subscript_expression" else None
+        index = slot.child_by_field_name("index") if slot is not None and slot.type == "subscript_expression" else None
+        if right is None or text_of(right, source) != "this._DN1" or index is None or index.type != "number":
+            continue
+        rolls.setdefault(str(literal(index, source)), canonical_of(top))
+    return rolls
+
+
+def _monuments(root: Node, source: bytes) -> dict[str, int]:
+    """Each slot the screen reads a choice from, by the monument its reward belongs to."""
     monuments: dict[str, int] = {}
-    for m in SCREEN.finditer(code):
-        monuments.setdefault(m.group(1), int(m.group(2) or 0) // 10)
-    found = {str(monuments[slot]): _waves(rolls[slot]) for slot in rolls if slot in monuments}
-    if len(found) != len(rolls) or len(found) < 3:
-        raise FactNotFound(f"the monument reward rolls: {len(rolls)} rolls, {len(found)} tied to a monument")
-    return dict(sorted(found.items()))
+    for one in matches(root, SET.format("_DN2")):
+        value = canonical_of(unwrapped(one["value"]))
+        said = text(value)
+        if not (said.startswith("this._GenINFO[") and said.count("[") == 2):
+            continue
+        slot = said[len("this._GenINFO["):said.index("]")]
+        drawn = _following(one["set"])
+        if drawn is None or not slot.isdigit():
+            continue
+        shown = canonical_of(drawn)
+        if "HolesInfo[32]" not in text(shown):
+            continue
+        try:
+            offset = REWARD.read(shown)["offset"]
+        except HoleRefused:
+            offset = 0
+        monuments.setdefault(slot, offset // 10)
+    return monuments
 
 
 def read_monument_reward_waves(root: Node, source: bytes) -> Record:
@@ -96,7 +157,11 @@ def read_monument_reward_waves(root: Node, source: bytes) -> Record:
     Raises:
         FactNotFound: If a roll or its screen is not in the shape above.
     """
-    return _read(text_of(root, source))
+    rolls, monuments = _rolls(root, source), _monuments(root, source)
+    found = {str(monuments[slot]): _waves(rolls[slot]) for slot in rolls if slot in monuments}
+    if len(found) != len(rolls) or len(found) < 3:
+        raise FactNotFound(f"the monument reward rolls: {len(rolls)} rolls, {len(found)} tied to a monument")
+    return dict(sorted(found.items()))
 
 
 class MonumentRewardWavesRecord(RootModel[dict[str, list[int]]]):

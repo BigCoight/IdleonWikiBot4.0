@@ -12,36 +12,22 @@ three labels, each kind's.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.core.extract.rule_expressions import RulesRead
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.world7.table_rules import function_body
-
-LABELS = re.compile(
-    r'_customBlock_ResearchStuff\("SmallCogBonus",.{0,400}?"MultiplierInfo"\),"#",""\)\+'
-    r'\[((?:"\w+",?)+)\]\[\w+\.engine\.getGameAttribute\("Number2Letter"\)\.indexOf',
-    re.S,
-)
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Strings
+from idleonwikibot.facts.shapes.join import InBlock, Join
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 
 
-def read_tiny_cog_bonus(root: Node, source: bytes) -> Record:
-    """``{"block": "ResearchStuff", "rules": {"SmallCogBonus": ...}, "labels": [...]}``.
-
-    Raises:
-        FactNotFound: If the branch is missing or the labels are not written once.
-    """
-    labels = {m.group(1) for m in LABELS.finditer(source.decode("utf-8", "replace"))}
-    if len(labels) != 1:
-        raise FactNotFound(f"the Tiny Cogs' labels are written {len(labels)} ways, not one")
-    rule = branch_rule(function_body(root, source, "ResearchStuff"), source, "SmallCogBonus")
+def _record(parts: dict[str, Any]) -> Record:
+    """``{"block": "ResearchStuff", "rules": {"SmallCogBonus": ...}, "labels": [...]}``."""
     return {
-        "block": "ResearchStuff",
-        "rules": {"SmallCogBonus": rule},
-        "labels": [one.strip('"').replace("_", " ").strip() for one in labels.pop().split(",")],
+        **parts["rules"],
+        "labels": [one.replace("_", " ").strip() for one in parts["labels"]["labels"]],
     }
 
 
@@ -55,6 +41,15 @@ TINY_COG_BONUS = Fact(
     name="tiny_cog_bonus",
     at=WHOLE_FILE,
     about="a Tiny Cog's bonus by its kind and tier, and each kind's label",
-    read=read_tiny_cog_bonus,
+    read=Join(
+        {
+            "rules": InBlock("ResearchStuff", RulesRead("ResearchStuff", ("SmallCogBonus",))),
+            "labels": Pieces(
+                (Same("$labels[Number2Letter.indexOf($_)]"),), holes={"labels": Strings()},
+                anchor=Literal("MultiplierInfo"),
+            ),
+        },
+        record=_record,
+    ),
     gives=TinyCogBonusRulesRecord,
 )

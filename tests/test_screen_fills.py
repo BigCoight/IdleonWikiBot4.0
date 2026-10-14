@@ -284,22 +284,25 @@ def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
 
 
 def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> None:
-    from idleonwikibot.facts.world5.hole.monument_reward_waves import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.monument_reward_waves import (
+        MONUMENT_REWARD_WAVES,
+    )
 
     w = "c.asNumber(this._GenINFO[{}])"
     def roll(slot: int, counter: int, body: str) -> str:
         return (f"this._DN1=c.randomInt(0,0|Math.min(9,{body.format(c=w.format(counter))}));"
-                f"this._GenINFO[{slot}][s]=this._DN1,")
+                f"this._GenINFO[{slot}][s]=this._DN1;")
     def screen(slot: int, offset: str) -> str:
         return (f'this._DN2=c.asNumber(this._GenINFO[{slot}][i]),this._DT1=10==this._DN2?"+1_Opal":'
-                f'"+"+h.string(a.engine.getGameAttribute("CustomLists").h.HolesInfo[32][{offset}]),')
+                f'"+"+h.string(a.engine.getGameAttribute("CustomLists").h.HolesInfo[32][{offset}]);')
     bravery = "2+(Math.min(1,{c}/2)+(Math.min(3,{c}/4)+Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*{c}/15))))"
     justice = "2+(Math.min(1,{c}/11)+(Math.min(3,{c}/16)+Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*{c}/25))))"
     wisdom = ("Math.max(2,2+(Math.min(1,{c}/4)+(Math.min(3,({c}+2)/4)+"
               "Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*({c}+2)/3)))))")
-    code = (roll(91, 76, bravery) + roll(138, 131, justice) + roll(207, 196, wisdom)
-            + screen(91, "0|this._DN2") + screen(138, "this._DN2+10|0") + screen(207, "this._DN2+20|0"))
-    assert _read(code) == {
+    code = ("function f(){" + roll(91, 76, bravery) + roll(138, 131, justice) + roll(207, 196, wisdom)
+            + screen(91, "0|this._DN2") + screen(138, "this._DN2+10|0") + screen(207, "this._DN2+20|0") + "}").encode()
+    assert MONUMENT_REWARD_WAVES.read(parse(code).root_node, code) == {
         "0": [1, 1, 1, 3, 5, 9, 13, 17, 32, 47],
         "1": [1, 1, 1, 8, 17, 27, 33, 49, 52, 77],
         "2": [1, 1, 1, 2, 3, 4, 6, 7, 9, 11],
@@ -335,12 +338,16 @@ def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> Non
 
 
 def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
-    from idleonwikibot.facts.world5.hole.amp_debuffs import _read
+    from idleonwikibot.core.extract.code_literals import branch_value, function_body
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.amp_debuffs import AMP_DEBUFFS
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[12][{}])'
-    code = ('"AmpDebuff"==e)return 0==t?(5e3+800*' + level.format(0) + ')*Math.pow(1.25,' + level.format(0) + '):1==t?5*'
-            + level.format(1) + ':' + level.format(2) + '/10;if(')
-    assert _read(code) == {"0": "(5000 + 800 * L) * pow(1.25, L)", "1": "5 * L", "2": "L / 10"}
+    code = ('q._customBlock_Holes=function(e,t){if("AmpDebuff"==e)return 0==t?(5e3+800*' + level.format(0)
+            + ')*Math.pow(1.25,' + level.format(0) + '):1==t?5*' + level.format(1) + ':' + level.format(2)
+            + '/10;return 0};').encode()
+    branch = branch_value(function_body(parse(code).root_node, code, "Holes"), code, "AmpDebuff")
+    assert AMP_DEBUFFS.read(branch, code) == {"0": "(5000 + 800 * L) * pow(1.25, L)", "1": "5 * L", "2": "L / 10"}
 
 
 def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Version]) -> None:

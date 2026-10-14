@@ -34,18 +34,20 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import (
     account_slot,
     behaviour_prototypes,
+    function_body,
+    holds_token,
     literal,
     matches,
     raised_by,
     text_of,
     unwrapped,
+    written,
 )
 from idleonwikibot.core.extract.code_shapes import bare, conjuncts, field, operator_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.core.extract.rule_readers import calls_of, readers, which
 from idleonwikibot.facts.rules import RuleBranch
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models.base import Model
 
 #: The shop's behaviour: its clicks, purchases and text.
@@ -120,7 +122,9 @@ def _tier_first_offers(shop: Node, source: bytes) -> dict[str, int]:
         FactNotFound: If a tier key has no click, or clicks of two offsets.
     """
     found: dict[str, set[int]] = {key: set() for key in TIER_KEYS}
-    for one in matches(shop, '((if_statement condition: (_) @test) @if (#match? @test "KillroyXtra"))'):
+    for one in matches(shop, "((if_statement condition: (_) @test) @if)"):
+        if not holds_token(one["test"], source, "KillroyXtra"):
+            continue
         test = text_of(one["test"], source)
         key = next((k for k in reversed(TIER_KEYS) if f'"{k}"' in test), None)
         consequence = one["if"].child_by_field_name("consequence")
@@ -304,7 +308,9 @@ def _candy(shop: Node, source: bytes) -> dict[str, Any]:
         FactNotFound: If no ternary, or two different ones, fill it.
     """
     found = set()
-    for one in matches(shop, '((ternary_expression condition: (_) @test) @pick (#match? @pick "\\"#\\""))'):
+    for one in matches(shop, "((ternary_expression condition: (_) @test) @pick)"):
+        if not written(one["pick"], source, ('"', "#", '"')):
+            continue
         test = unwrapped(one["test"])
         if test.type != "binary_expression" or operator_of(test, source) != ">":
             continue

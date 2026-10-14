@@ -21,9 +21,13 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import (
+    function_body,
+    literal,
+    text_of,
+    unwrapped,
+)
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.facts.world7.table_rules import function_body
 from idleonwikibot.models.base import Model
 
 #: The kill function's block name.

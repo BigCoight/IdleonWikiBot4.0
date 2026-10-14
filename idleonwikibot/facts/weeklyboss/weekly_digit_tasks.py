@@ -12,19 +12,12 @@ definition (no string sits in it for a shape to anchor on).
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.join import InBlock, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.weeklyboss.weekly_digit_tasks import WeeklyDigitTasks
 
@@ -36,27 +29,21 @@ TASKS = Pieces(
     ),
     holes={"first": Int(0, 200), "task": Int(0, 200)},
 )
-GET_LOG = re.compile(rb"_customBlock_getLOG=function\((\w)\)\{return Math\.log\(Math\.max\(\1,1\)\)/([\d.]+)\}")
+#: ``getLOG``: ``Math.log(Math.max(e, 1)) / divisor``.
+GET_LOG = InBlock("getLOG", Pieces(("log(max($_, 1)) / $divisor",), holes={"divisor": Number(1, 10)}))
 
 
-def read_weekly_digit_tasks(root: Node, source: bytes) -> Record:
-    """The digit tasks by their place in ``WeeklyTASK``, and ``getLOG``'s divisor.
-
-    Raises:
-        FactNotFound: If the block's digit tasks or ``getLOG`` are not as written above.
-    """
-    holes = TASKS(root, source)
-    divisor = GET_LOG.search(source)
-    if divisor is None:
-        raise FactNotFound("weekly digit tasks: getLOG is not ln(max(e, 1)) / a number")
-    return {"tasks": sorted({*holes["first"], *holes["task"]}), "log_divisor": float(divisor.group(2))}
+def _record(parts: dict[str, Any]) -> Record:
+    """The digit tasks by their place in ``WeeklyTASK``, and ``getLOG``'s divisor."""
+    tasks = parts["tasks"]
+    return {"tasks": sorted({*tasks["first"], *tasks["task"]}), "log_divisor": parts["log"]["divisor"]}
 
 
 WEEKLY_DIGIT_TASKS = Fact(
     name="weekly_digit_tasks",
     at=WHOLE_FILE,
     about="which Weekly Battles tasks count digits, and getLOG's divisor",
-    read=read_weekly_digit_tasks,
+    read=Join({"tasks": TASKS, "log": GET_LOG}, record=_record),
     gives=WeeklyDigitTasks,
     publish=OneRow("digit_tasks", category="Misc/WeeklyBoss"),
 )

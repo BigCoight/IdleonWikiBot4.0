@@ -4,17 +4,28 @@ The dungeon screen draws ``"Dung_Rank" + rank + ".png"``; the bundle's asset
 list holds ``Dung_Rank0`` to ``Dung_Rank<most>``. Rank 0 is the blank icon of a
 player with no rank, so the ranks are 1 to ``most``. No table in the game lists
 them.
+
+The icons are read from the asset manifest (:mod:`core.extract.manifest`).
 """
 
 from __future__ import annotations
 
-import re
-
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.code_literals import strings_equal_to
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    remembered,
+)
+from idleonwikibot.core.extract.manifest import read_manifest
+from idleonwikibot.core.extract.reading import log
 from idleonwikibot.models.base import Model
+
+#: A rank icon's path, around its rank.
+PREFIX, SUFFIX = "assets/data/Dung_Rank", ".png"
 
 
 def read_dungeon_ranks(root: Node, source: bytes) -> Record:
@@ -24,12 +35,24 @@ def read_dungeon_ranks(root: Node, source: bytes) -> Record:
         FactNotFound: If the screen does not draw the icon by rank, or the
             icons are not numbered from 0 without a gap.
     """
-    text = text_of(root, source)
-    if '"Dung_Rank"+' not in text:
+    drawn = [
+        one for one in strings_equal_to(root, "Dung_Rank")
+        if one.parent is not None and one.parent.type == "binary_expression"
+    ]
+    if not drawn:
         raise FactNotFound("the dungeon screen does not draw Dung_Rank by rank")
-    ranks = sorted({int(one) for one in re.findall(r"assets%2Fdata%2FDung_Rank(\d+)\.png", text)})
+    assets = remembered(("manifest",), lambda: read_manifest(source))
+    ranks = sorted({
+        int(rank)
+        for rank in (one.id.removeprefix(PREFIX).removesuffix(SUFFIX) for one in assets if one.id.startswith(PREFIX))
+        if rank.isdigit()
+    })
     if not ranks or ranks != list(range(ranks[-1] + 1)):
         raise FactNotFound(f"the rank icons are not 0 to n without a gap: {ranks[:3]}...{ranks[-3:]}")
+    # The value is the manifest's; the trace shows it where the screen draws the icon.
+    parent = drawn[0].parent
+    if parent is not None:
+        log(parent, ranks[-1])
     return {"most": ranks[-1]}
 
 

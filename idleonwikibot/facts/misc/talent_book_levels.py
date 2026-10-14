@@ -15,35 +15,72 @@ and the Summoning winner bonus the most reads, ``WinBonus``'s arm for it::
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Terms, Text
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-N = r"(\d+(?:\.\d+)?)"
-ATTR = r'c\.asNumber\(a\.engine\.getGameAttribute\("{}"\)\[{}\]\)'
-LEAST = re.compile(
-    r'"minBookLv"==e\?Math\.round\(' + N + r"\+" + N + r"\*" + ATTR.format("GemItemsPurchased", r"(\d+)")
-    + r'\+\(\w\._customBlock_GetBribeBonus\("(\d+)"\)\+' + ATTR.format("Atoms", r"(\d+)") + r"\)\)"
+INDEX = Int(0, 9999)
+
+#: ``minBookLv``: a base, gem purchases, a bribe and an atom.
+LEAST = (
+    '$_ == "minBookLv" ? round(GemItemsPurchased[$least_gem] * $least_gem_each + GetBribeBonus($bribe)'
+    " + Atoms[$least_atom] + $least_base) : $_"
 )
-MOST = re.compile(
-    r'"maxBookLv"==e\?Math\.round\(' + N + r'\+\w\._customBlock_Sailing\("ArtifactBonus",(\d+),0\)'
-    r'\+\w\._customBlock_Summoning\("WinBonus",(\d+),0\)\+' + N + r"\*Math\.min\(" + ATTR.format("Atoms", r"(\d+)")
-    + r",1\)\+\(Math\.min\(" + N + r",Math\.max\(0," + N + r"\*\w\._customBlock_AchieveStatus\((\d+)\)\)\)"
-    r"\+\w\._customBlock_SaltLick\((\d+)\)\+c\.asNumber\(a\.engine\.getGameAttribute\(\"CustomLists\"\)\.h\."
-    r"TaskShopDesc\[(\d+)\]\[(\d+)\]\[(\d+)\]\)\*" + ATTR.format("Tasks", r"(\d+)\]\[(\d+)\]\[(\d+)") + r"\)\)"
+
+#: ``maxBookLv``: a base, a merit, an atom, an artifact, the Salt Lick, a winner bonus and an achievement.
+MOST = (
+    '$_ == "maxBookLv" ? round(CustomLists.h.TaskShopDesc[$shop][$row][$_] * Tasks[$_][$_][$_]'
+    " + min(Atoms[$most_atom], 1) * $atom_each + Sailing(\"ArtifactBonus\", $most_artifact, 0) + SaltLick($salt)"
+    " + Summoning(\"WinBonus\", $winner, 0) + min($achievement_most, max(0, AchieveStatus($achievement) * $achievement_each))"
+    " + $most_base) : $_"
 )
+
+#: The winner bonus ``maxBookLv`` reads: its multipliers, the last a sum of sources.
 WINNER = (
-    r"{bonus}==t\?" + N + r'\*c\.asNumber\(a\.engine\.getGameAttribute\("DNSM"\)\.h\.SummWinBonus\[0\|t\]\)'
-    r'\*\(1\+\w\._customBlock_Ninja\("PristineBon",(\d+),0\)/100\)\*\(1\+' + N + r"\*"
-    + ATTR.format("GemItemsPurchased", r"(\d+)") + r'/100\)\*\(1\+\(\w\._customBlock_Sailing\("ArtifactBonus",(\d+),0\)'
-    r"\+\(Math\.min\(" + N + "," + ATTR.format("Tasks", r"(\d+)\]\[(\d+)\]\[(\d+)") + r"\)"
-    r"((?:\+\(\w\._customBlock_AchieveStatus\(\d+\))+)"
-    r'\+\(\w\._customBlock_GetSetBonus\("(\w+)","Bonus",0,0\)\+' + N + r'\*\w\._customBlock_Thingies\("Have_ban_(\w+)",0,0\)'
+    "$winner == $t ? (Ninja(\"PristineBon\", $charm, 0) / 100 + 1) * ($sources / 100 + 1)"
+    " * (GemItemsPurchased[$win_gem] * $win_gem_each / 100 + 1) * DNSM.h.SummWinBonus[$t] * $times : $_"
 )
+
+#: The winner bonus's sources, in the code's order.
+SOURCES = Terms(kinds=(
+    ('Sailing("ArtifactBonus", $artifact, 0)', {"artifact": INDEX}),
+    ("min($merit_most, Tasks[$_][$merit_shop][$merit_row])",
+     {"merit_most": Number(0, 1e6), "merit_shop": INDEX, "merit_row": INDEX}),
+    ("AchieveStatus($achievement)", {"achievement": INDEX}),
+    ('GetSetBonus($set, "Bonus", 0, 0)', {"set": Text()}),
+    ("Thingies($bundle, 0, 0) * $bundle_each", {"bundle": Text(), "bundle_each": Number(0, 1e6)}),
+))
+
+
+def _one(terms: list[dict[str, Any]], kind: int) -> dict[str, Any]:
+    found = [one for one in terms if one["kind"] == kind]
+    if len(found) != 1:
+        raise FactNotFound(f"the winner bonus has {len(found)} sources of kind {kind}, not one")
+    return found[0]
+
+
+def _record(v: dict[str, Any]) -> Record:
+    """The two formulas and the winner bonus the most reads."""
+    terms = v["sources"]["terms"]
+    merit, sailed, sets, bundle = _one(terms, 1), _one(terms, 0), _one(terms, 3), _one(terms, 4)
+    return {
+        "least": {"base": v["least_base"], "gem_each": v["least_gem_each"], "gem": v["least_gem"],
+                  "bribe": int(v["bribe"]), "atom": v["least_atom"]},
+        "most": {"base": v["most_base"], "artifact": v["most_artifact"], "winner": v["winner"],
+                 "atom_each": v["atom_each"], "atom": v["most_atom"], "achievement_most": v["achievement_most"],
+                 "achievement_each": v["achievement_each"], "achievement": v["achievement"], "salt": v["salt"],
+                 "merit": [v["shop"], v["row"]]},
+        "winner": {"bonus": v["winner"], "times": v["times"], "charm": v["charm"], "gem_each": v["win_gem_each"],
+                   "gem": v["win_gem"], "artifact": sailed["artifact"], "merit_most": merit["merit_most"],
+                   "merit": [merit["merit_shop"], merit["merit_row"]],
+                   "achievements": [one["achievement"] for one in terms if one["kind"] == 2],
+                   "set": sets["set"], "bundle_each": bundle["bundle_each"],
+                   "bundle": str(bundle["bundle"]).removeprefix("Have_ban_")},
+    }
 
 
 class BookLeast(Model):
@@ -101,39 +138,22 @@ class TalentBookLevelsRecord(Model):
     winner: WinnerMultipliers
 
 
-def read_talent_book_levels(root: Node, source: bytes) -> Record:
-    """The two formulas and the winner bonus the most reads.
-
-    Raises:
-        FactNotFound: If a formula is not the shape above.
-    """
-    text = text_of(root, source)
-    least, most = LEAST.search(text), MOST.search(text)
-    if least is None or most is None:
-        raise FactNotFound("minBookLv or maxBookLv is not the shape it was")
-    winner_bonus = most.group(3)
-    winner = re.search(WINNER.format(bonus=winner_bonus), text)
-    if winner is None:
-        raise FactNotFound(f"WinBonus {winner_bonus} is not the shape it was")
-    w = winner.groups()
-    return {
-        "least": {"base": float(least[1]), "gem_each": float(least[2]), "gem": int(least[3]),
-                  "bribe": int(least[4]), "atom": int(least[5])},
-        "most": {"base": float(most[1]), "artifact": int(most[2]), "winner": int(most[3]),
-                 "atom_each": float(most[4]), "atom": int(most[5]), "achievement_most": float(most[6]),
-                 "achievement_each": float(most[7]), "achievement": int(most[8]), "salt": int(most[9]),
-                 "merit": [int(most[10]), int(most[11])]},
-        "winner": {"bonus": int(winner_bonus), "times": float(w[0]), "charm": int(w[1]), "gem_each": float(w[2]),
-                   "gem": int(w[3]), "artifact": int(w[4]), "merit_most": float(w[5]), "merit": [int(w[7]), int(w[8])],
-                   "achievements": [int(one) for one in re.findall(r"AchieveStatus\((\d+)\)", w[9])],
-                   "set": w[10], "bundle_each": float(w[11]), "bundle": w[12]},
-    }
-
-
 TALENT_BOOK_LEVELS = Fact(
     name="talent_book_levels",
     at=WHOLE_FILE,
     about="the least and most Talent Book Library level, each source raising them, and the winner bonus's multipliers",
-    read=read_talent_book_levels,
+    read=Pieces(
+        (LEAST, MOST, WINNER),
+        holes={
+            "least_gem": INDEX, "least_gem_each": Number(0, 1e6), "bribe": Text(), "least_atom": INDEX,
+            "least_base": Number(0, 1e6), "shop": INDEX, "row": INDEX, "most_atom": INDEX,
+            "atom_each": Number(0, 1e6), "most_artifact": INDEX, "salt": INDEX, "winner": INDEX,
+            "achievement_most": Number(0, 1e6), "achievement": INDEX, "achievement_each": Number(0, 1e6),
+            "most_base": Number(0, 1e6), "t": Code(), "charm": INDEX, "sources": SOURCES, "win_gem": INDEX,
+            "win_gem_each": Number(0, 1e6), "times": Number(0, 1e6),
+        },
+        anchor=(Literal("minBookLv"), Literal("PristineBon")),
+        record=_record,
+    ),
     gives=TalentBookLevelsRecord,
 )
