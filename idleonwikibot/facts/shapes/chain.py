@@ -84,16 +84,23 @@ class Chain:
     record: Callable[[ChainRead], Record] = field(default=_default_record)
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        trees = scopes(node, source, self.anchor)
-        if not trees:
-            raise FactNotFound(f"{self.anchor} is not in this build")
-        if self.holds is not None:
-            chain = chain_holding(self.holds, trees)
-        elif isinstance(self.anchor, Literal):
-            chain = chain_holding(self.anchor.value, trees)
-        else:
-            chain = trees[0]
-        return self.record(run_chain(chain, node, source))
+        return self.record(run_chain(find_chain(node, source, self.anchor, self.holds), node, source))
+
+
+def find_chain(node: Node, source: bytes, anchor: Anchor | None, holds: str | float | None) -> Canon:
+    """The chain a reader with this ``anchor`` and ``holds`` reads, in the scopes under ``node``.
+
+    Raises:
+        FactNotFound: If the anchor is absent, or the chain is not one.
+    """
+    trees = scopes(node, source, anchor)
+    if not trees:
+        raise FactNotFound(f"{anchor} is not in this build")
+    if holds is not None:
+        return chain_holding(holds, trees)
+    if isinstance(anchor, Literal):
+        return chain_holding(anchor.value, trees)
+    return trees[0]
 
 
 def chain_holding(value: str | float, trees: list[Canon]) -> Canon:
@@ -193,6 +200,21 @@ def _steps(thresholds: list[float], at: Callable[[float], Any]) -> list[Step]:
                 f"{banded(point)!r}: a step no literal names"
             )
     return steps
+
+
+def limit_nodes(chain: Canon) -> list[Canon]:
+    """The numbers the chain's input is compared against, as the code writes
+    them, in the order written."""
+    subject, _thresholds = _subject(chain)
+    limits = []
+    for one in chain.walk():
+        if one.kind != "binary" or one.label not in STEPS:
+            continue
+        first, second = one.children
+        limit, term = (first, second) if first.kind == "num" else (second, first)
+        if limit.kind == "num" and term.digest == subject.digest:
+            limits.append(limit)
+    return sorted(limits, key=lambda one: one.start)
 
 
 def _subject(chain: Canon) -> tuple[Canon, set[float]]:

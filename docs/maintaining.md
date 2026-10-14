@@ -437,10 +437,41 @@ has one more term added (`+ JellyOperation(...)`). So the reader was too
 narrow. The fix is a pattern that allows any other terms, `... * $support_base
 + $$$`, not a new reading of the game.
 
+### See where a fact reads: show in code
+
+`/facts?fact=<name>` has a **Show in code** link (and each run of builds has
+an **in code** link), and a published repository's page in `/catalogue` has one
+beside its declaration. It opens `/facts/code?fact=<name>&version=<build>`: the
+function the fact reads, drawn as `/capture` draws code, read live on that
+build.
+
+- A **piece** is outlined with a dashed line. A **hole** is filled and labelled
+  with the value it read: `climbChance = 0.5` sits on the `.5` in the code.
+- A **threshold chain** marks each number the input is compared against with
+  the value below it, and the chain's outline says what it gives from the
+  last threshold up. A **keyed chain** marks each arm with its keys; a
+  **screen's fills** mark the arm each key is filled in.
+- The build picker lists every archived build; where `facts-history` has read
+  the fact, a build is marked `read` or `refused`, and the page opens on the
+  newest build that read. A build is parsed on its first view (7 to 9
+  seconds) and kept.
+- Where the build **refuses**, the refusal is printed as in the report, the
+  pieces that did match are marked, and the **nearest candidate** is marked in
+  orange. The parts of the pattern that differ from it are in the refusal's
+  `differs:` text, not marked in the code: a part the code lacks has no code to
+  mark.
+- A fact with a **hand-written reader** shows the function it is pointed at and
+  says it is read by hand, with the reader's file. No span is guessed. A hand
+  reader pointed at the whole bundle has no one function to show.
+
+Use it first on a refusal: open the last build that read and the first that
+refused, and compare the marked code.
+
 ### A changed value
 
 A value that changes between two builds is listed on `/facts` and in the
-update report. Open both builds' code on `/rules`:
+update report. Open both builds' code with **in code** on the fact's runs, or
+on `/rules`:
 
 - if the constant moved, the patch changed it, and the new value is right;
 - if the code around it moved, the reader may now be matching something else.

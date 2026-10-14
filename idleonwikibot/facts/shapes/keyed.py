@@ -25,8 +25,31 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.facts.shapes.anchors import Anchor, Literal, scopes
-from idleonwikibot.facts.shapes.chain import chain_holding
+from idleonwikibot.facts.shapes.anchors import Anchor
+from idleonwikibot.facts.shapes.chain import find_chain
+
+
+def keyed_arms(chain: Canon) -> tuple[tuple[Canon, ...], list[tuple[list[str], Canon]], Canon]:
+    """The terms a chain tests, each arm as ``(its keys, the code it gives)``,
+    and the code given for any other key.
+
+    Raises:
+        FactNotFound: If the chain is not a run of equality tests on whole
+            numbers.
+    """
+    subjects: list[Canon] = []
+    arms: list[tuple[list[str], Canon]] = []
+    node = chain
+    while node.kind == "ternary" and len(node.children) == 3:
+        test, arm, rest = node.children
+        found = _tested(test, subjects, bool(arms))
+        if found is None:
+            raise FactNotFound(f"`{text(test)[:80]}` is not a test of a term against whole numbers")
+        arms.append((found, arm))
+        node = rest
+    if not arms:
+        raise FactNotFound(f"`{text(chain)[:80]}` tests nothing against a whole number")
+    return tuple(subjects), arms, node
 
 
 def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Any], Any]:
@@ -36,23 +59,15 @@ def read_keyed(chain: Canon) -> tuple[tuple[str, ...], dict[str, Any], Any]:
         FactNotFound: If the chain is not a run of equality tests on whole
             numbers giving numbers or strings.
     """
-    subjects: list[Canon] = []
+    subjects, arms, otherwise = keyed_arms(chain)
     keys: dict[str, Any] = {}
-    node = chain
-    while node.kind == "ternary" and len(node.children) == 3:
-        test, arm, rest = node.children
-        found = _tested(test, subjects, bool(keys))
-        if found is None:
-            raise FactNotFound(f"`{text(test)[:80]}` is not a test of a term against whole numbers")
+    for found, arm in arms:
         value = _value(arm)
         for key in found:
             if key in keys:
                 raise FactNotFound(f"the chain tests {key} twice")
             keys[key] = value
-        node = rest
-    if not keys:
-        raise FactNotFound(f"`{text(chain)[:80]}` tests nothing against a whole number")
-    return tuple(text(one) for one in subjects), keys, _value(node)
+    return tuple(text(one) for one in subjects), keys, _value(otherwise)
 
 
 def _value(node: Canon) -> Any:
@@ -112,16 +127,7 @@ class Keyed:
     record: Callable[[tuple[tuple[str, ...], dict[str, Any], Any]], Record] = field(default=_record)
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        trees = scopes(node, source, self.anchor)
-        if not trees:
-            raise FactNotFound(f"{self.anchor} is not in this build")
-        if self.holds is not None:
-            chain = chain_holding(self.holds, trees)
-        elif isinstance(self.anchor, Literal):
-            chain = chain_holding(self.anchor.value, trees)
-        else:
-            chain = trees[0]
-        return self.record(read_keyed(chain))
+        return self.record(read_keyed(find_chain(node, source, self.anchor, self.holds)))
 
 
-__all__ = ["Keyed", "read_keyed"]
+__all__ = ["Keyed", "keyed_arms", "read_keyed"]
