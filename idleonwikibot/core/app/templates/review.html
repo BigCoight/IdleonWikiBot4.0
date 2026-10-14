@@ -10,6 +10,13 @@
   </select></label>
 </form>
 
+{% if context.unbuilt %}
+<h3>Repositories not built for this build <span class="count">{{ context.unbuilt|length }}</span></h3>
+<table>
+{% for name, why in context.unbuilt.items() %}<tr><td class="mono">{{ name }}</td><td class="dim">{{ why }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
 <table>
   <tr><th>Subject</th><th>Rows</th><th>Confirmed</th><th>Proposed</th>
       <th>Rejected</th><th>Nothing reaches</th></tr>

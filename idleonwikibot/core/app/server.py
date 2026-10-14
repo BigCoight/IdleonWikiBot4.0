@@ -69,6 +69,7 @@ from idleonwikibot.core.app.subject_routes import SubjectRoutes
 from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.export.find_index import INDEX_FILE
+from idleonwikibot.core.extract.fact_history import HISTORY_ROOT
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
@@ -104,6 +105,7 @@ class ArchiveServer(ThreadingHTTPServer):
         run_log: Path = paths.RUN_LOG,
         repo_root: Path = paths.REPO_ROOT,
         updates_root: Path = update_checklist.UPDATES_ROOT,
+        history_root: Path = HISTORY_ROOT,
     ) -> None:
         super().__init__(address, handler)
         self.archive = archive
@@ -117,6 +119,8 @@ class ArchiveServer(ThreadingHTTPServer):
         self.repo_root = repo_root
         #: Each build's checklist, publish plans and sandbox records.
         self.updates_root = updates_root
+        #: Where the facts pages read each fact's history over the builds.
+        self.history_root = history_root
         self.jobs = jobs.Jobs(job_logs, run_log, cwd=repo_root)
         #: The touched-tests job for each set of changes, by its fingerprint.
         self.test_runs: dict[str, str] = {}
@@ -591,13 +595,13 @@ class Handler(SubjectRoutes, WorkRoutes):
 
     def _fact_code_page(self, archive: Archive, query: dict[str, str]) -> None:
         """One fact drawn on the code it reads, on one build."""
-        context = fact_code_view.page_context(archive, query)
+        context = fact_code_view.page_context(archive, query, self.server.history_root)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", _html("fact_code.html", context=context))
 
     def _facts_page(self, fact: str | None) -> None:
         """Every fact's history over the archived builds, or one fact's."""
-        detail = facts_view.detail(fact) if fact else None
-        body = _html("facts.html", rows=facts_view.rows(), detail=detail)
+        detail = facts_view.detail(fact, self.server.history_root) if fact else None
+        body = _html("facts.html", rows=facts_view.rows(self.server.history_root), detail=detail)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     # ------------------------------------------------------------------
