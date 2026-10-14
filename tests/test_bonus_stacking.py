@@ -72,3 +72,34 @@ def test_build_122_monument_cards_say_how_each_reward_stacks(extracted: Callable
     assert bravery[9]["stacks"].startswith("Additive")
     assert bravery[5]["stacks"] == "Multiplicative"
     assert bravery[0]["stacks"] == "Additive (Mining Efficiency)"
+
+
+DNSM = 'a.engine.getGameAttribute("DNSM")'
+
+
+def _named(code: str) -> dict[str, set[str]]:
+    found = term_stacking("function _(){" + code + "}")
+    return {str(term): {one.kind for one in ways} for term, ways in found.items()}
+
+
+def test_a_map_read_is_looked_through_its_h_step() -> None:
+    # DNSM.h.AlchBubbles.h.W6 is one bubble's value; stopping at the `.h` left
+    # 420 bonuses in 122 stats with no place in their formula.
+    found = _named(f"return 10*(1+(c.asNumber({DNSM}.h.AlchBubbles.h.W6)+{A})/100)")
+    assert found["DNSM.AlchBubbles['W6']"] == found["Bonus('A', 0, 0)"] == {"percent group"}
+
+
+def test_the_last_value_of_a_comma_sequence_is_the_value() -> None:
+    # Critical Damage returns `e.h.CritDmgSTR=t, ..., 1.2+(...)/100`.
+    found = _named(f'var e={DNSM};return e.h.Held=2,1.2+({A}+{B})/100')
+    assert found["Bonus('A', 0, 0)"] == found["Bonus('B', 0, 0)"] == {"added"}
+
+
+def test_a_map_entry_written_through_a_local_holding_the_field_is_followed() -> None:
+    # The total stats are cached in DNSM.h.TotStatMAP under a computed key and
+    # the rule returns that entry: the sum's terms are the stat's.
+    code = (f"return (t={DNSM}.h.TotStatMAP,i=Math.floor({A}+{B}*(1+{C}/100)),"
+            f"t.h[e]=i,{DNSM}.h.TotStatMAP.h[e])")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == {"added"}
+    assert found["Bonus('C', 0, 0)"] == {"percent"}
