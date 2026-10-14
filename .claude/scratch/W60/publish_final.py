@@ -3,7 +3,7 @@
     python .claude/scratch/W60/publish_final.py [--go]
 
 In order, stopping at the first failure: the data page, the three guide pages (new), the guide section of
-Tasks/Blunder Hills (a link to them), then the module. The subpages are made while the old module still
+Tasks/Blunder Hills (links to them), then the module. The subpages are made while the old module still
 draws; the module is updated last.
 """
 import json
@@ -35,8 +35,8 @@ start, end = "==Pack Mule Crafter Guide==", "{{#invoke:Tasks|task|world=0|positi
 assert tasks.count(start) == 1 and tasks.count(end) == 1
 section = chr(10).join([
     "==Pack Mule Crafter Guide==",
-    "The items to craft for each level of the task, and the materials they take, worked out from the game's anvil recipes: "
-    f"[[{BASE}/Items to Craft|Items to Craft]] and [[{BASE}/Materials Needed|Materials Needed]], with the levels on [[{BASE}|the guide's page]].",
+    "The items to craft for each level of the task, and the materials they take, worked out from the game's anvil recipes. "
+    f"See [[{BASE}/Fewest Materials|Fewest Materials]] and [[{BASE}/Lowest Level First|Lowest Level First]], with the levels on [[{BASE}|the guide's page]].",
     "", ""])
 new_tasks = tasks[: tasks.index(start)] + section + tasks[tasks.index(end):]
 print("Tasks/Blunder Hills", len(tasks), "->", len(new_tasks))

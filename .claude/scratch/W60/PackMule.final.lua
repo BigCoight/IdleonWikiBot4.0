@@ -59,7 +59,7 @@ layout.crafts = {
 layout.materials = {
     caption = '{list}',
     form = 'upgrade',
-    across = 5,
+    across = 6,
     columns = {
         { kind = 'item', head = 'Material', id = 'item', field = 'item' },
         { kind = 'number', head = 'Quantity', id = 'quantity', field = 'quantity', commas = true },
