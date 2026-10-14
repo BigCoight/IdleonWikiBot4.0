@@ -9,6 +9,7 @@
   .sb-hits { max-height: 16rem; overflow-y: auto; margin: var(--s-2) 0 0; padding: 0; list-style: none; }
   .sb-hits li { display: flex; gap: var(--s-2); align-items: baseline; padding: 0.15rem 0; }
   .sb-cols td { vertical-align: top; }
+  .sb-cols td:first-child .actions { flex-wrap: nowrap; white-space: nowrap; }
   .sb-cols input[type="text"], .sb-cols select { min-width: 8rem; }
   .sb-sample { font-family: var(--mono); font-size: var(--step--1); color: var(--dim); max-width: 22rem; overflow-wrap: anywhere; }
   .sb-opts { display: grid; gap: var(--s-2); padding: var(--s-2) 0 0 var(--s-3); border-left: 2px solid var(--border); }
@@ -18,8 +19,12 @@
   .sb-part { border: 1px dashed var(--border); padding: var(--s-2); border-radius: 4px; display: grid; gap: var(--s-2); }
   .sb-frames { display: grid; grid-template-columns: 395px 1fr; gap: var(--s-3); align-items: start; }
   .sb-frames figure { margin: 0; }
-  .sb-frames iframe { width: 100%; height: 70vh; border: 1px solid var(--border); background: #fff; }
+  .sb-frames iframe { height: 70vh; border: 1px solid var(--border); background: #fff; }
   .sb-frames .phone iframe { width: 375px; }
+  /* The desktop frame is a laptop window's width, so the wiki's own rules draw
+     its desktop layout, scaled down to the column it sits in. */
+  .sb-desk { overflow: hidden; position: relative; }
+  .sb-desk iframe { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
   @media (max-width: 900px) { .sb-frames { grid-template-columns: 1fr; } }
 </style>
 {% endblock %}
@@ -73,7 +78,8 @@
   <div id="sb-report" hidden></div>
   <div class="sb-frames" id="sb-frames" hidden>
     <figure class="phone"><figcaption class="dim">Phone, 375 px</figcaption><iframe title="Phone width"></iframe></figure>
-    <figure><figcaption class="dim">Desktop</figcaption><iframe title="Desktop width"></iframe></figure>
+    <figure><figcaption class="dim" id="sb-desk-said">Desktop</figcaption>
+      <div class="sb-desk" id="sb-desk"><iframe title="Desktop width"></iframe></div></figure>
   </div>
 </section>
 {% endblock %}
@@ -336,6 +342,22 @@ async function send(url) {
   return JSON.parse(text);
 }
 
+// The desktop frame's width and height: a laptop window, well past the wiki's
+// narrow layout (850 px and under).
+const DESKTOP = {width: 1366, height: 900};
+
+function fitDesktop() {
+  const holder = $("sb-desk");
+  const frame = holder.querySelector("iframe");
+  const scale = Math.min(1, holder.clientWidth / DESKTOP.width);
+  frame.style.width = DESKTOP.width + "px";
+  frame.style.height = DESKTOP.height + "px";
+  frame.style.transform = `scale(${scale})`;
+  holder.style.height = Math.round(DESKTOP.height * scale) + "px";
+  $("sb-desk-said").textContent = `Desktop, ${DESKTOP.width} px` + (scale < 1 ? `, shown at ${Math.round(scale * 100)}%` : "");
+}
+window.addEventListener("resize", () => { if (!$("sb-frames").hidden) fitDesktop(); });
+
 async function showPreview(job) {
   if (job.status !== "done" && job.status !== "failed") return;
   const name = draft.name;
@@ -351,6 +373,7 @@ async function showPreview(job) {
     const stamp = Date.now();
     document.querySelectorAll("#sb-frames iframe").forEach((frame) => { frame.src = `/subjects/rendered/${name}?at=${stamp}`; });
     $("sb-frames").hidden = false;
+    fitDesktop();
   } catch (error) {
     $("sb-said").textContent = "No render to show: " + error;
   }
