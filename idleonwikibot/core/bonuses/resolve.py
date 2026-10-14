@@ -55,6 +55,18 @@ def _misc_text(value: Any) -> str:
 NORMALISE: dict[str, Callable[[Any], str]] = {"same": _same, "misc": _misc_text}
 
 
+def _keeps(where: str, row: Mapping[str, Any]) -> bool:
+    """Whether ``row`` meets every condition of ``where``: ``path=a|b``, or
+    ``path!=a|b`` for all but those, conditions joined with ``&``."""
+    for condition in filter(None, (one.strip() for one in where.split("&"))):
+        negate = "!=" in condition
+        path, _, value = condition.partition("!=" if negate else "=")
+        held = {_same(one) for one, _ in _values(row, path.strip())}
+        if any(one.strip() in held for one in value.split("|")) == negate:
+            return False
+    return True
+
+
 @dataclass(frozen=True, slots=True)
 class Source:
     """One kind of term, and the rows its key reads."""
@@ -134,12 +146,7 @@ class Source:
 
     def keeps(self, row: Mapping[str, Any]) -> bool:
         """Whether ``row`` is in the table this source reads."""
-        if not self.where:
-            return True
-        negate = "!=" in self.where
-        path, _, value = self.where.partition("!=" if negate else "=")
-        held = {_same(one) for one, _ in _values(row, path.strip())}
-        return any(one.strip() in held for one in value.split("|")) != negate
+        return _keeps(self.where, row)
 
     def reads(self, term: Term, rule: str = "") -> bool:
         """Whether this source describes ``term``, read in ``rule``."""
@@ -217,7 +224,30 @@ class Working:
         return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
 
 
+@dataclass(frozen=True, slots=True)
+class Total:
+    """A total the game builds before a stat's rule runs, from the rows that carry
+    a field: ``TotalStats`` sums ``ItemDefinitions[item].STR`` over what the
+    character wears into ``TotalStatsDN``, and ``TotalStats.STR`` reads the sum
+    back. The rule's own code never reads an item, so no term names the rows;
+    this does, and each row carrying the field is one bonus to the stat."""
+
+    #: The rule that reads the total back (``TotalStats.STR``).
+    rule: str
+    repository: str
+    #: The field the loop adds, as the repository's export writes it.
+    field: str
+    #: The stat's name in the row's words, for the row's text (``STR``).
+    label: str
+    #: The ``DNSM`` field the total is kept in.
+    total: str = "TotalStatsDN"
+    #: Which rows count, in :func:`_keeps`' grammar.
+    where: str = ""
+    evidence: str = ""
+
+
 _SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
+_TOTAL_FIELDS = frozenset(Total.__dataclass_fields__)
 _WORKING_FIELDS = frozenset(Working.__dataclass_fields__)
 
 
@@ -252,6 +282,25 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
             raise ValueError(f"bonus_terms working {entry}: needs call, table or save, and a reason")
         working.append(one)
     return tuple(sources), tuple(working)
+
+
+def equipment_totals() -> tuple[Total, ...]:
+    """The ``[[total]]`` entries in ``overrides/names/bonus_terms.toml``.
+
+    Raises:
+        ValueError: If an entry names a field the file does not define or has
+            no evidence.
+    """
+    found: list[Total] = []
+    for entry in load("bonus_terms").get("total", []):
+        unknown = set(entry) - _TOTAL_FIELDS
+        if unknown:
+            raise ValueError(f"bonus_terms total {entry}: unknown field(s) {sorted(unknown)}")
+        one = Total(**entry)
+        if not (one.rule and one.repository and one.field and one.label and one.evidence):
+            raise ValueError(f"bonus_terms total {entry}: needs rule, repository, field, label, evidence")
+        found.append(one)
+    return tuple(found)
 
 
 @dataclass(frozen=True, slots=True)
@@ -382,6 +431,19 @@ class Resolver:
         for source in sources:
             found.extend(self._rows_of(source, term))
         return (sources[0] if sources else None), list(dict.fromkeys(found))
+
+    def carriers(self, total: Total) -> list[tuple[str, float]]:
+        """The rows of ``total``'s repository that carry its field, each with the
+        amount: a row whose field is a nonzero number and that meets ``where``."""
+        found: list[tuple[str, float]] = []
+        for key, row in self.repositories.get(total.repository, {}).items():
+            if not _keeps(total.where, row):
+                continue
+            amount = next((value for value, _ in _values(row, total.field)
+                           if isinstance(value, int | float) and not isinstance(value, bool)), 0)
+            if amount:
+                found.append((key, float(amount)))
+        return found
 
     def _rows_of(self, source: Source, term: Term) -> list[Row]:
         key = "*" if source.match == "#all" else source.key_of(term)

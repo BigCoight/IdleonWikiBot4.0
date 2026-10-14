@@ -49,7 +49,14 @@ from idleonwikibot.core.bonuses.flow import (
     _replaced,
     _write_index,
 )
-from idleonwikibot.core.bonuses.terms import Term, _aliases, _walk, term_nodes
+from idleonwikibot.core.bonuses.terms import (
+    Term,
+    _aliases,
+    _is_written,
+    _table_field,
+    _walk,
+    term_nodes,
+)
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
 
@@ -418,4 +425,20 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
     for places in found.values():
         if any(one.kind != "stored" for one in places):
             places.difference_update({one for one in places if one.kind == "stored"})
+    return found
+
+
+def field_stacking(code: str, field: str) -> set[Stacking]:
+    """How the rule reads the ``DNSM`` field ``field`` into its value, every
+    place: for a total the game builds before the rule runs (``TotalStatsDN``,
+    which the equipment loop sums), where the rule resets it and so reads it
+    back as no term."""
+    source = code.encode()
+    root = parse(source).root_node
+    walk = _Walk(source, root)
+    found: set[Stacking] = set()
+    for node in _walk(root):
+        hit = _table_field(node, source, walk.names.tables)
+        if hit is not None and hit[0] == field and not _is_written(node):
+            found |= {Stacking("added") if one.kind == "whole" else one for one in walk.place(node)}
     return found

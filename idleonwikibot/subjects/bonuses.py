@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
+from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, scaling_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
@@ -367,6 +368,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             if stat.name and stat.name not in feeds[_identity(grant)]:
                 feeds[_identity(grant)].append(stat.name)
             feeds.setdefault(_identity(grant), [])
+    worn = {_identity(grant) for stat in stats for grant in stat.grants if grant.equipment}
     rows = _rows(source, {one.repository for one in feeds})
     places = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
     drawn: dict[_Bonus, dict[str, Any]] = {}
@@ -387,6 +389,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if system.icon:
             entry["icon"] = system.icon
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
+        if bonus in worn and not text:
+            text = _worn_text(row)
         if system.cut_from and system.cut_from in text:
             text = text[:text.find(system.cut_from)].rstrip(" @")
         if system.strip:
@@ -443,8 +447,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if vial:
             entry["vial"] = vial
         drawn[bonus] = entry
-    read = {_identity(grant) for stat in stats for grant in stat.grants if not grant.into}
-    names = _distinct(drawn, feeds, {one for one in feeds if one not in read})
+    read = {_identity(grant) for stat in stats for grant in stat.grants if not (grant.into or grant.equipment)}
+    names = _distinct(drawn, feeds, {one for one in feeds if one not in read}, worn)
     out = {}
     for bonus, entry in sorted(drawn.items(), key=lambda pair: names[pair[0]].lower()):
         base = entry.pop("base")
@@ -454,45 +458,76 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     return out, names
 
 
+def _worn_text(row: dict[str, Any]) -> str:
+    """What a worn item adds to the stats the game totals over what is worn: each
+    field that has an amount, in the order ``bonus_terms.toml`` lists the totals."""
+    said: dict[str, str] = {}
+    for total in equipment_totals():
+        found = _field(row, total.field, None)
+        if isinstance(found, int | float) and not isinstance(found, bool) and found:
+            said.setdefault(total.label, f"{'+' if found > 0 else ''}{found:g} {total.label}")
+    return ", ".join(said.values())
+
+
 def _distinct(drawn: dict[_Bonus, dict[str, Any]], feeds: dict[_Bonus, list[str]],
-              stored: set[_Bonus]) -> dict[_Bonus, str]:
+              secondary: set[_Bonus], worn: set[_Bonus]) -> dict[_Bonus, str]:
     """Each bonus's name, told apart where a base name is shared.
 
-    A bonus the formula reads keeps the base name when the others sharing it
-    are only stored (a talent's second effect that raises another talent's max
-    level): the name an article already uses stays, and the stored one takes
-    the stat it feeds as its qualifier."""
+    A bonus the formula reads is named among the bonuses it shares a base name
+    with as it always was. One that is only stored (a talent's second effect
+    that raises another talent's max level) or is a field the game sums over
+    what is worn (an item's STR) is named after those: it keeps the base name
+    where nothing else has it, and otherwise takes the stat it feeds as its
+    qualifier, so a name an article already uses never moves.
+    """
     by_base: dict[str, list[_Bonus]] = defaultdict(list)
     for bonus, entry in drawn.items():
         by_base[entry["base"]].append(bonus)
     names: dict[_Bonus, str] = {}
     for base, group in by_base.items():
-        if len(group) == 1:
-            names[group[0]] = base
+        plain = [one for one in group if one not in secondary]
+        names.update(_told_apart(base, plain, feeds))
+        other = [one for one in group if one in secondary]
+        if not other:
             continue
-        plain = [one for one in group if one not in stored]
-        if len(plain) == 1:
-            names[plain[0]] = base
-            for bonus in group:
-                if bonus in stored:
-                    names[bonus] = f"{base} ({feeds[bonus][0] if feeds[bonus] else bonus.key})"
+        if not plain and len(other) == 1:
+            names[other[0]] = base
             continue
-        chosen: dict[_Bonus, str] = {}
-        for bonus in group:
-            if bonus.slot is not None and len({one.key for one in group}) < len(group):
-                chosen[bonus] = f"Bonus {bonus.slot + 1}"
-            elif feeds[bonus]:
-                chosen[bonus] = feeds[bonus][0]
-            else:
-                chosen[bonus] = bonus.key
+        chosen = {bonus: f"{base} ({'Stats' if bonus in worn else feeds[bonus][0] if feeds[bonus] else bonus.key})"
+                  for bonus in other}
         counted: dict[str, int] = defaultdict(int)
-        for qualifier in chosen.values():
-            counted[qualifier] += 1
-        for bonus in group:
-            qualifier = chosen[bonus]
-            if counted[qualifier] > 1:
-                qualifier = f"{qualifier}, {bonus.key}" if qualifier != bonus.key else qualifier
-            names[bonus] = f"{base} ({qualifier})"
+        for name in chosen.values():
+            counted[name] += 1
+        taken = {names[one] for one in plain}
+        for bonus in other:
+            name = chosen[bonus]
+            if counted[name] > 1 or name in taken:
+                name = f"{name[:-1]}, {bonus.key})"
+            names[bonus] = name
+    return names
+
+
+def _told_apart(base: str, group: list[_Bonus], feeds: dict[_Bonus, list[str]]) -> dict[_Bonus, str]:
+    """The names of the bonuses of one base name, qualified where there are several."""
+    if len(group) <= 1:
+        return dict.fromkeys(group, base)
+    chosen: dict[_Bonus, str] = {}
+    for bonus in group:
+        if bonus.slot is not None and len({one.key for one in group}) < len(group):
+            chosen[bonus] = f"Bonus {bonus.slot + 1}"
+        elif feeds[bonus]:
+            chosen[bonus] = feeds[bonus][0]
+        else:
+            chosen[bonus] = bonus.key
+    counted: dict[str, int] = defaultdict(int)
+    for qualifier in chosen.values():
+        counted[qualifier] += 1
+    names: dict[_Bonus, str] = {}
+    for bonus in group:
+        qualifier = chosen[bonus]
+        if counted[qualifier] > 1:
+            qualifier = f"{qualifier}, {bonus.key}" if qualifier != bonus.key else qualifier
+        names[bonus] = f"{base} ({qualifier})"
     return names
 
 

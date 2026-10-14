@@ -12,8 +12,16 @@ from idleonwikibot.core.bonuses.places import (
     cavern_names,
     rule_places,
 )
-from idleonwikibot.core.bonuses.resolve import POSITION, Resolver, Row, Rows, bonus_terms
-from idleonwikibot.core.bonuses.stacking import Stacking, term_stacking
+from idleonwikibot.core.bonuses.resolve import (
+    POSITION,
+    Resolver,
+    Row,
+    Rows,
+    Total,
+    bonus_terms,
+    equipment_totals,
+)
+from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
 from idleonwikibot.facts.misc.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
@@ -166,8 +174,10 @@ class StatBonusRepo(Repository[StatBonus]):
             merged["refused"].update(screens.refused)
         formulas = Formulas.from_record(merged)
         sources, working = bonus_terms()
+        totals = equipment_totals()
         resolver = Resolver(self._repositories({one.repository for one in sources}
-                                               | {one.via_repository for one in sources}),
+                                               | {one.via_repository for one in sources}
+                                               | {one.repository for one in totals}),
                             sources, working)
         for rule, reason in sorted(formulas.refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
@@ -176,7 +186,7 @@ class StatBonusRepo(Repository[StatBonus]):
 
         def own(rule: str) -> _Direct:
             if rule not in direct:
-                direct[rule] = self._direct(rule, formulas, resolver)
+                direct[rule] = self._direct(rule, formulas, resolver, totals)
             return direct[rule]
 
         place_names = self._place_names()
@@ -312,7 +322,8 @@ class StatBonusRepo(Repository[StatBonus]):
                 names[("map", one.id)] = one.name
         return names
 
-    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver) -> _Direct:
+    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver,
+                totals: tuple[Total, ...] = ()) -> _Direct:
         """The rule's own grants, the rules it reads, and its unresolved terms.
 
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
@@ -364,7 +375,26 @@ class StatBonusRepo(Repository[StatBonus]):
                     grants.extend(self._grant(term, row, resolver, term in percent)
                                   .model_copy(update={"where": where, "target": aimed, **stacks})
                                   for row in rows)
+        for total in totals:
+            if total.rule == rule:
+                grants.extend(self._carriers(total, resolver, formulas, rule))
         return _Direct(grants, includes, unresolved, found, stored)
+
+    @staticmethod
+    def _carriers(total: Total, resolver: Resolver, formulas: Formulas, rule: str) -> list[StatBonusGrant]:
+        """One grant per row carrying the field the game sums into the stat's total,
+        stacking as the rule reads the total."""
+        ways = field_stacking(rule_code(formulas.rules[rule]), total.total)
+        stacks = _stacks(ways, rule)
+        held = resolver.repositories.get(total.repository, {})
+        out: list[StatBonusGrant] = []
+        for key, _ in resolver.carriers(total):
+            row = held[key]
+            shown = row.get("displayName") or row.get("name") or key
+            out.append(StatBonusGrant(
+                repository=total.repository, key=key, name=str(shown), term=f"{total.total}[{total.field}]",
+                text="", equipment=total.label, **stacks))
+        return out
 
     @staticmethod
     def _grant(term: Term, row: Row, resolver: Resolver, percent: bool) -> StatBonusGrant:

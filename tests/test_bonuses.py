@@ -219,7 +219,7 @@ def test_every_source_in_the_file_has_evidence_and_a_repository() -> None:
     # RNG items), or one table by either of two arguments (NinjaBonus's charm
     # number); one table described twice by the same argument is a duplicate.
     described = [(one.call, one.table, one.dispatch, one.prefix, str(one.key), one.key_min, one.key_max,
-                  one.repository) for one in sources]
+                  one.repository, one.rule, one.where) for one in sources]
     assert len(described) == len(set(described)), "a term is described twice"
 
 
@@ -586,3 +586,19 @@ def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(extracted: Call
     assert terms <= mining and mining - terms
     assert "ArcadeBonus(6)" in terms and "DNSM.AlchBubbles['MinFshAFK']" not in terms
     assert "DNSM.AlchBubbles['MinFshAFK']" in mining
+
+
+def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    strength = [one for one in repo.require("TotalStats.STR").grants if one.equipment]
+    names = {one.name for one in strength}
+    assert {"Farmer Brim", "Demon Horns"} <= names
+    assert all(one.equipment == "STR" and one.stacks for one in strength)
+    # Bags and obols are not worn in the rows the loop sums; the obols have a
+    # list of their own.
+    assert not {one.key for one in strength} & {"InvBag1", "ObolBronzeEXP"}
+    # The stat that is the equipment total alone reads only that term.
+    power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.equipment]
+    assert len(power) > 300 and all(one.stacks == ["multiplier"] for one in power)

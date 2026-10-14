@@ -50,7 +50,7 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
     drawn = {one: {"base": "Dwarven Supplies"} for one in box}
     drawn.update({one: {"base": "Bonus Ballot"} for one in ballots})
     feeds = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
-    names = _distinct(drawn, feeds)
+    names = _distinct(drawn, feeds, set(), set())
     assert [names[one] for one in box] == ["Dwarven Supplies (Bonus 1)", "Dwarven Supplies (Bonus 3)"]
     assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot (8)"]
 
@@ -274,7 +274,8 @@ def test_a_stat_list_says_how_each_bonus_stacks_and_grows(page: dict[str, Any]) 
     stacks = dict(zip(speed["bonuses"], speed["stacks"], strict=True))
     assert stacks["Chartreuse"] == "/%"
     assert stacks["Autumn Squirrel (Upgrade 2)"] == stacks["Purrmep (Gaming Speed)"] == "/%1"
-    assert all(len(one["stacks"]) == len(one["bonuses"]) for one in page["stats"].values())
+    # A list of what a rule only stores has no formula to stack in.
+    assert all(len(one["stacks"]) == len(one["bonuses"]) for one in page["stats"].values() if "aim" not in one)
     assert page["bonuses"]["Kitsune Roxie"]["growth"] == "Linear"
 
 
@@ -297,3 +298,37 @@ def test_a_vial_row_names_the_item_its_picture_layers(page: dict[str, Any]) -> N
 def test_spelunking_has_its_five_lists(page: dict[str, Any]) -> None:
     for stat in ("Spelunking EXP", "Spelunking Speed", "Spelunking Efficiency", "Spelunking POW", "Amber Gain"):
         assert page["stats"][stat]["bonuses"], stat
+
+
+def test_a_name_an_article_uses_stays_with_the_bonus_the_formula_reads() -> None:
+    # A helmet's misc text is read by Class EXP, its STR by the equipment total:
+    # the first keeps the item's name and the second is "(Stats)". A talent that
+    # raises a max level keeps its name beside the second effect it adds to STR.
+    read = _Bonus("ItemRepo", "EquipmentHats61", None, "15% XP From Monsters")
+    worn = _Bonus("ItemRepo", "EquipmentHats61", None, "")
+    alone = _Bonus("ItemRepo", "EquipmentHats1", None, "")
+    drawn = {one: {"base": "Hat"} for one in (read, worn)}
+    drawn[alone] = {"base": "Cap"}
+    feeds = {read: ["Class EXP"], worn: ["STR"], alone: ["STR"]}
+    names = _distinct(drawn, feeds, {worn, alone}, {worn, alone})
+    assert (names[read], names[worn], names[alone]) == ("Hat", "Hat (Stats)", "Cap")
+
+
+def test_a_worn_item_is_one_bonus_in_every_stat_it_adds_to(page: dict[str, Any]) -> None:
+    # TotalStats sums an item's STR, AGI, WIS, LUK, Defence and Weapon Power over
+    # what is worn: Demon Horns carries all six, once.
+    horns = page["bonuses"]["Demon Horns"]
+    assert horns["text"].startswith("+3000 STR") and "+400 Weapon Power" in horns["text"]
+    for stat in ("STR", "AGI", "WIS", "LUK", "Defence", "Weapon Power"):
+        assert "Demon Horns" in page["stats"][stat]["bonuses"]
+    # A name a list already used is not moved by the new rows.
+    assert "Mark of Member" in page["stats"]["Class EXP"]["bonuses"]
+    assert "Mark of Member (Stats)" in page["stats"]["Defence"]["bonuses"]
+
+
+def test_the_talents_that_raise_a_max_level_say_which_talent(page: dict[str, Any]) -> None:
+    raised = page["stats"]["Talent Max Level"]
+    assert raised["aim"] == "raises the max level of"
+    assert raised["targets"]["Str Summore"] == "Fist of Rage"
+    assert "stacks" not in raised
+    assert "Beefy Bottles" not in page["stats"]["Talent Points"]["bonuses"]
