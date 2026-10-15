@@ -507,7 +507,12 @@ end
 -- A raw row (a group's heading) as text: its last cell's content.
 local function rawText(raw)
     local text = tostring(raw):gsub('^|%-[^\n]*\n', '')
+    -- A note writes the cell's pipes as {{!}}.
+    text = text:gsub('{{!}}', '|')
     text = text:gsub('^%s*[!|]%s*', '')
+    -- A cell's attributes before its own | (colspan="5" style="…" |text) are not text.
+    local rest = text:match('^[^|%[{\n]-=[^|%[{\n]*|([^|].*)$')
+    if rest then text = rest end
     return headText(text)
 end
 
