@@ -19,6 +19,8 @@
 6. Every `Data:<Subject> notes` page with `notes` lowercase moved to `Notes`, nothing breaking (readers, Cargo, links; redirects left).
 7. Gaming, the Mutation upgrade card: the Chance to Evolve chip shows the level-0 chance by default, not nothing.
 
+8. **Hand-listed bonuses get their stacking** (the maintainer, 2026-10-15): a list's `bonuses=` names a bonus its stat's formula does not read, so it draws no Stacks chip. Broken Time is read by `Town Skill Production`, but `Anvil Production Speed` and `Bubble Cauldron Speed` neither list it nor `include` that stat, though `Template:Skillingbonus/Smithing` (Anvil Production) and `/Alchemy` (Bubble Cauldrons) name it. Trace whether those speeds read the town-skill term; where they do, the stat `includes` it and the chip follows. Then list every `bonuses=` name on the Skillingbonus subpages that draws no chip, and resolve each the same way.
+
 ## How it runs
 
 1. **Read-only, a stop**: each item's code lines (the stat's formula branch, the store the max-level talents write), the pages and readers item 6 moves, with counts.
