@@ -20,6 +20,27 @@ layout.levels = {
         { kind = 'amount', head = 'Items', id = 'items', field = 'items' },
         { kind = 'amount', head = 'Smithing Level, Fewest Materials', id = 'fewest', field = 'fewest' },
         { kind = 'amount', head = 'Smithing Level, Lowest Level First', id = 'lowest', field = 'lowest' },
+        {
+            kind = 'amount',
+            head = 'Smithing Level, Up to Tab 2',
+            id = 'tab2',
+            field = 'tab2',
+            empty = '&mdash;',
+        },
+        {
+            kind = 'amount',
+            head = 'Smithing Level, Up to Tab 3',
+            id = 'tab3',
+            field = 'tab3',
+            empty = '&mdash;',
+        },
+        {
+            kind = 'amount',
+            head = 'Smithing Level, Up to Tab 4',
+            id = 'tab4',
+            field = 'tab4',
+            empty = '&mdash;',
+        },
     },
 }
 
@@ -66,7 +87,7 @@ layout.materials = {
     },
 }
 
--- A material's card: the item on the left, how many on the right.
+-- A material's card: the item on the left, how many on the right, never wrapped.
 layout.materials.card = function(row, cells, level)
     return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' .. cells.item ..
         '<span style="white-space:nowrap;flex-shrink:0">' .. cells.quantity .. '</span></div>'

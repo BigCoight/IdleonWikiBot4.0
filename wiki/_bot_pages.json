@@ -12,6 +12,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Pack Mule Hard Items",
+  "revid": 104525,
+  "summary": "The items the Pack Mule Crafter lists up to tab 2, 3 and 4 are chosen without",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Tournament Notes",
   "revid": 104414,
   "summary": "Notes page for the Tournament tables",
@@ -879,6 +885,24 @@
   "title": "Tasks/Blunder Hills/Pack Mule Guide/Lowest Level First",
   "revid": 104516,
   "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 2",
+  "revid": 104529,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 3",
+  "revid": 104530,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 4",
+  "revid": 104531,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
   "how": "created by the bot"
  },
  {
