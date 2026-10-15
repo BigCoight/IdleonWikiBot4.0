@@ -61,14 +61,15 @@ layout.materials = {
     form = 'upgrade',
     across = 6,
     columns = {
-        {
-            kind = 'item',
-            head = 'Material',
-            id = 'item',
-            field = 'item',
-            quantity = { kind = 'amount', field = 'quantity' },
-        },
+        { kind = 'item', head = 'Material', id = 'item', field = 'item' },
+        { kind = 'amount', head = 'Quantity', id = 'quantity', field = 'quantity', before = 'x' },
     },
 }
+
+-- A material's card: the item on the left, how many on the right.
+layout.materials.card = function(row, cells, level)
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' .. cells.item ..
+        '<span style="font-size:1.5em;font-weight:bold;color:var(--accent-1)">' .. cells.quantity .. '</span></div>'
+end
 
 return T.subject('PackMule', layout)

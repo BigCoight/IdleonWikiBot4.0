@@ -4700,11 +4700,14 @@
      "kind": "item",
      "head": "Material",
      "id": "item",
-     "field": "item",
-     "quantity": {
-      "kind": "amount",
-      "field": "quantity"
-     }
+     "field": "item"
+    },
+    {
+     "kind": "amount",
+     "head": "Quantity",
+     "id": "quantity",
+     "field": "quantity",
+     "before": "x"
     }
    ],
    "rows": [
