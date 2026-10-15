@@ -166,7 +166,7 @@ local function draw(frame, rows, columns, caption, collapsed)
     end
     -- A card per item at every width; an item with no description is its fields alone.
     return T.draw(frame, { name = 'items', form = 'upgrade', title = 'name', caption = caption, rows = drawn, columns = spec,
-        class = 'wikitable sortable' .. (collapsed and ' mw-collapsible mw-collapsed' or '') })
+        class = 'wikitable sortable mw-collapsible' .. (collapsed and ' mw-collapsed' or '') })
 end
 
 --- What to order the query by, from `sort=`.
