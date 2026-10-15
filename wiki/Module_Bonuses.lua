@@ -42,6 +42,11 @@ local p = {}
 
 local DATA = 'Module:Bonuses/data.json'
 local SHARED = 'Data:Bonus Notes'
+-- A notes page may have a second one for the rows that are no bonus to the stat
+-- (a slot, an automation, an active skill, an unlock), keyed like the first:
+-- the rows are drawn after the list, in a section of their own.
+local MECHANICS = 'Mechanics, not bonuses to this stat'
+local MECHANICS_PAGE = { ['Data:Skilling Bonus Notes'] = 'Data:Skilling Mechanics Notes' }
 
 local function split(list)
     local out = {}
@@ -63,33 +68,50 @@ local listStacks = {}
 -- What each stacking code says, for its tooltip. A number after `%` or `x` is
 -- the group the bonus is summed in; a leading `/` is a factor that divides.
 local STACKS = {
-    ['+'] = 'Added to the stat',
-    ['%'] = 'Its own percentage factor: the stat times (1 + bonus/100)',
-    ['x'] = 'Its own multiplier: the stat times the bonus',
-    cap = 'Caps the stat: the smaller of the two counts',
-    floor = 'A floor under the stat: the larger of the two counts',
-    pow = 'A power in the stat\'s formula',
+    ['+'] = 'Adds to the stat',
+    ['%'] = 'Multiplies the stat by its own percentage',
+    ['x'] = 'Multiplies the stat',
+    cap = 'Caps the stat',
+    floor = 'Sets a minimum for the stat',
+    pow = 'Raises the stat to a power',
     gate = 'Turns part of the stat on or off',
-    ['?'] = 'Not read from the formula yet',
+    ['?'] = "Not read from the game's formula yet",
 }
 
--- One code as a chip with its tooltip.
-local function chip(code, sizes)
+-- A group's chip colour, by its letter: the same colour marks the bonuses
+-- added together before they multiply.
+local GROUP_COLOURS = { 'rgba(31,159,176,0.35)', 'rgba(230,140,40,0.35)', 'rgba(150,90,210,0.35)',
+    'rgba(70,170,80,0.35)', 'rgba(220,80,140,0.35)', 'rgba(60,110,220,0.35)' }
+
+-- A group's mark: % or × and its letter in this list (%A, ×B).
+local function groupMark(kind, letter)
+    return (kind == '%' and '%' or '×') .. letter
+end
+
+-- A group's mark as a coloured chip, without a tooltip (the line above a list).
+local function groupChip(kind, letter)
+    local colour = GROUP_COLOURS[(letter:byte() - 64 - 1) % #GROUP_COLOURS + 1]
+    return '<span style="white-space:nowrap;padding:0 4px;border-radius:8px;background-color:' .. colour .. '">' ..
+        groupMark(kind, letter) .. '</span>'
+end
+
+-- One code as a chip with its tooltip. `letters` holds each group's letter in
+-- this list (`%2` = A).
+local function chip(code, letters)
     local divides = code:sub(1, 1) == '/'
     local bare = divides and code:sub(2) or code
-    local kind, group = bare:match('^([%%x])(%d+)$')
-    local said
+    local kind = bare:match('^([%%x])%d+$')
     if kind then
-        local others = (sizes[bare] or 1) - 1
-        said = 'Summed with ' .. (others > 0 and (others .. ' other bonus' .. (others == 1 and '' or 'es') .. ' of this list')
-            or 'other terms of the formula') .. ' (group ' .. group .. '), the sum then ' ..
-            (kind == '%' and 'one percentage factor' or 'one multiplier')
-    else
-        said = STACKS[bare] or bare
+        local letter = letters[bare] or '?'
+        local mark = groupMark(kind, letter)
+        local said = 'Added together with the other ' .. mark .. ' bonuses, then ' ..
+            (divides and 'divides' or 'multiplies') .. ' the stat' .. (kind == '%' and ' as one percentage' or '')
+        local colour = GROUP_COLOURS[(letter:byte() - 64 - 1) % #GROUP_COLOURS + 1]
+        return '<abbr title="' .. said .. '" style="cursor:help;white-space:nowrap;padding:0 4px;border-radius:8px;' ..
+            'background-color:' .. colour .. ';text-decoration:none">' .. (divides and '÷' or '') .. mark .. '</abbr>'
     end
-    if divides then said = said .. ', dividing the stat' end
-    local shown = (divides and '÷' or '') .. (kind and (kind == '%' and 'Σ%' or 'Σ×') .. group or
-        (bare == 'x' and '×' or bare))
+    local said = (STACKS[bare] or bare) .. (divides and ', but divides instead' or '')
+    local shown = (divides and '÷' or '') .. (bare == 'x' and '×' or bare)
     return '<abbr title="' .. said .. '" style="cursor:help;white-space:nowrap">' .. shown .. '</abbr>'
 end
 -- A notes page read once per page render: Module:Notes parses the page on
@@ -191,9 +213,8 @@ local function row(name, data)
         text = textCell(bonus),
     }
     if listStacks[name] then
-        local sizes = listStacks['\0sizes'] or {}
         local chips = {}
-        for code in listStacks[name]:gmatch('%S+') do chips[#chips + 1] = chip(code, sizes) end
+        for code in listStacks[name]:gmatch('%S+') do chips[#chips + 1] = chip(code, listStacks['\0letters'] or {}) end
         cells.stack = table.concat(chips, ' ') ..
             (bonus.growth and ('<br><small>' .. bonus.growth .. '</small>') or '')
     end
@@ -223,6 +244,18 @@ local function added(page, title, seen)
                 ('[[File:' .. picture .. '|32px|link=]] ' .. key) or key, system = '', text = '' } }
         end
     end
+    -- The second page's rows say all they say themselves: name, category and text.
+    local second = MECHANICS_PAGE[page]
+    if second then
+        for _, one in ipairs(readNotes(second, 'TableNote').notes) do
+            local key = mw.text.trim(one.args[2] or '')
+            if mw.text.trim(one.args[1] or '') == title and key ~= '' and not seen[key] then
+                seen[key] = true
+                out[#out + 1] = { key = key, family = MECHANICS, cells = { name = one.args.name or key,
+                    system = one.args.system or '', text = one.args.text or '' } }
+            end
+        end
+    end
     return out
 end
 
@@ -238,7 +271,7 @@ local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World
     'World 6', 'World 7', 'Account' }
 local NOTED = 'Not yet read from the game'
 local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
-    Account = 'Account Wide icon', [NOTED] = 'WikiIcon' }
+    Account = 'Account Wide icon', [NOTED] = 'WikiIcon', [MECHANICS] = 'WikiIcon' }
 for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end
 
 --- The columns with fixed widths: a family opening or closing leaves the table
@@ -256,10 +289,10 @@ end
 
 --- A bonus's row, saying which monsters it counts against where the formula
 --- reads it for some only.
-local function aimedRow(name, data, aimed)
+local function aimedRow(name, data, aimed, aim)
     local one = row(name, data)
     if aimed and aimed[name] then
-        one.cells.text = (one.cells.text or '') .. " ''(only against " .. aimed[name] .. ")''"
+        one.cells.text = (one.cells.text or '') .. " ''(" .. (aim or 'only against') .. ' ' .. aimed[name] .. ")''"
     end
     return one
 end
@@ -292,19 +325,20 @@ end
 
 --- The rows in families, in the families' order; rows the notes add come last,
 --- as their own family.
-local function familyRows(names, data, extra, title, width, aimed)
+local function familyRows(names, data, extra, title, width, aimed, aim)
     local rank = {}
     for i, one in ipairs(FAMILIES) do rank[one] = i end
     local order, byFamily = {}, {}
     for _, name in ipairs(names) do
         local family = (data.bonuses[name] or {}).family or 'Other'
         if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
-        table.insert(byFamily[family], aimedRow(name, data, aimed))
+        table.insert(byFamily[family], aimedRow(name, data, aimed, aim))
     end
     table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
-    if #extra > 0 then
-        order[#order + 1] = NOTED
-        byFamily[NOTED] = extra
+    for _, one in ipairs(extra) do
+        local family = one.family or NOTED
+        if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
+        table.insert(byFamily[family], one)
     end
     local sections = {}
     for _, family in ipairs(order) do
@@ -393,7 +427,18 @@ function p.list(frame)
             end
         end
     end
-    if next(listStacks) then listStacks['\0sizes'] = sizes end
+    if next(listStacks) then
+        -- Each group's letter in this list, in the formula's order: %2 = A.
+        local order = {}
+        for group in pairs(sizes) do order[#order + 1] = group end
+        table.sort(order, function(x, y)
+            if x:sub(1, 1) ~= y:sub(1, 1) then return x:sub(1, 1) < y:sub(1, 1) end
+            return tonumber(x:sub(2)) < tonumber(y:sub(2))
+        end)
+        local letters = {}
+        for at, group in ipairs(order) do letters[group] = string.char(64 + at) end
+        listStacks['\0sizes'], listStacks['\0order'], listStacks['\0letters'] = sizes, order, letters
+    end
     listPictures = {}
     for _, one in ipairs(readNotes(page, 'TableNote').notes) do
         if mw.text.trim(one.args[1] or '') == title and mw.text.trim(one.args.picture or '') ~= '' then
@@ -404,10 +449,11 @@ function p.list(frame)
     -- Notes column only where a note on that list says something there.
     -- The bonuses some of these stats read for a hit on some monsters only, and
     -- the monsters a whole list (a view) counts against.
-    local aimed, only = {}, nil
+    local aimed, only, aim = {}, nil, nil
     for _, stat in ipairs(split(args.stat)) do
         for name, words in pairs((data.stats[stat] or {}).targets or {}) do aimed[name] = words end
         only = only or (data.stats[stat] or {}).only
+        aim = aim or (data.stats[stat] or {}).aim
     end
     local function draw(name, listed, shown, sections)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
@@ -421,7 +467,7 @@ function p.list(frame)
         end
         if args.style == 'cards' then
             local rows = {}
-            for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed, aim) end
             for _, one in ipairs(added(page, name, shown)) do rows[#rows + 1] = one end
             return T.draw(frame, { name = name, caption = name, form = 'upgrade', notes = reader,
                 class = 'wikitable mw-collapsible', columns = columns, rows = rows })
@@ -430,7 +476,7 @@ function p.list(frame)
         if sections then
             rows = sectionRows(sections, name, #columns)
         else
-            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed)
+            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed, aim)
         end
         return T.draw(frame, { name = name, caption = name, form = 'table', class = 'wikitable mw-collapsible',
             style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns), notes = reader,
@@ -473,47 +519,32 @@ function p.list(frame)
         heads[#heads + 1] = 'These count everywhere except ' .. spoken(outside) .. '; what counts there is below.'
     end
     if drawn and next(listStacks) then
-        local count, groups, divides = {}, {}, 0
+        -- How the list's bonuses combine, in words: the added ones, each group
+        -- added up, then each bonus that multiplies on its own.
+        local count, divides = {}, 0
         for name, code in pairs(listStacks) do
-            if name ~= '\0sizes' then
+            if name:sub(1, 1) ~= '\0' then
                 for one in code:gmatch('%S+') do
                     if one:sub(1, 1) == '/' then divides = divides + 1 end
                     local bare = one:gsub('^/', '')
-                    local kind, group = bare:match('^([%%x])(%d+)$')
-                    if kind then groups[bare] = true else count[bare] = (count[bare] or 0) + 1 end
+                    if not bare:match('^[%%x]%d+$') then count[bare] = (count[bare] or 0) + 1 end
                 end
             end
         end
         local parts = {}
-        local function say(n, one, many) if n and n > 0 then parts[#parts + 1] = n .. ' ' .. (n == 1 and one or many) end end
-        say(count['+'], 'added', 'added')
-        local sizes = listStacks['\0sizes'] or {}
-        local named = {}
-        for group in pairs(groups) do named[#named + 1] = group end
-        table.sort(named)
-        -- Each kind of group once: how many bonuses, in how many groups, and each group's size.
-        for _, kind in ipairs({ '%', 'x' }) do
-            local each, total = {}, 0
-            for _, group in ipairs(named) do
-                if group:sub(1, 1) == kind then each[#each + 1] = sizes[group]; total = total + sizes[group] end
-            end
-            table.sort(each, function(a, b) return a > b end)
-            if #each > 0 then
-                parts[#parts + 1] = total .. ' summed into ' .. (#each == 1 and 'one ' or (#each .. ' ')) ..
-                    (kind == '%' and 'percentage factor' or 'multiplier') .. (#each == 1 and '' or 's') ..
-                    (#each > 1 and (' (' .. table.concat(each, ', ') .. ')') or '')
-            end
+        if count['+'] then parts[#parts + 1] = '(all + added up)' end
+        for _, group in ipairs(listStacks['\0order'] or {}) do
+            local kind = group:sub(1, 1)
+            parts[#parts + 1] = '(all ' .. groupChip(kind, listStacks['\0letters'][group]) .. ' added up)'
         end
-        say(count['%'], 'own percentage factor', 'own percentage factors')
-        say(count['x'], 'own multiplier', 'own multipliers')
-        say(count.cap, 'cap', 'caps')
-        say(count.floor, 'floor', 'floors')
-        say(count.pow, 'power', 'powers')
-        say(count.gate, 'switch', 'switches')
-        say(count['?'], 'not read yet', 'not read yet')
+        if count['%'] then parts[#parts + 1] = 'each %' end
+        if count['x'] then parts[#parts + 1] = 'each ×' end
+        local extra = {}
+        for _, one in ipairs({ 'cap', 'floor', 'pow', 'gate' }) do if count[one] then extra[#extra + 1] = one end end
         if #parts > 0 then
-            heads[#heads + 1] = 'How these stack: ' .. table.concat(parts, '; ') .. '.' ..
-                (divides > 0 and (' ' .. divides .. ' of the factors divide the stat.') or '')
+            heads[#heads + 1] = 'How these combine: ' .. table.concat(parts, ' × ') .. '.' ..
+                (#extra > 0 and (' Then ' .. table.concat(extra, ', ') .. ' as their tips say.') or '') ..
+                (divides > 0 and ' A ÷ bonus divides instead of multiplying.' or '')
         end
     end
     if drawn and #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
@@ -558,7 +589,7 @@ function p.list(frame)
         local sections, lines = {}, {}
         for _, place in ipairs(adding) do
             local rows = {}
-            for _, one in ipairs(place.names) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            for _, one in ipairs(place.names) do rows[#rows + 1] = aimedRow(one, data, aimed, aim) end
             sections[#sections + 1] = { label = place.label, icon = place.icon, rows = rows }
             if #place.includes > 0 then
                 lines[#lines + 1] = 'In ' .. place.label .. ', also raised by everything that raises: ' ..
