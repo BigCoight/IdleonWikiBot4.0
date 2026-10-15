@@ -13,6 +13,8 @@ GitHub issues on `BigCoight/IdleonWikiBot4.0`, read 2026-10-15:
 3. **#6 and #4 (the same item)**: the Pet Mart bundles, shown one at a time in the Pet Mart's leftmost panel: each bundle's cost and contents (gems, pet crystals, pet), as a Pet Mart section on `Gem Shop`.
 4. **#6**: World 1 task `Pack Mule Crafter` (all 10 levels: craft 110 different items, no storage chest, leaving town or dropping items): from the game's recipes, the items to craft and the order, so all ten levels are met; a `Pack Mule Crafter Guide` section on `Tasks/Blunder Hills`. The guide is the wiki's text, labelled as worked out from the recipes, and a one-off article edit.
 
+5. **#6, added 2026-10-15**: Pet Mart and Tournament pages give dates in Pacific time (the game's day), not UTC: Shop Day 238 is October 13, not October 14. Every date and time those subjects draw (shop days, season start and end, leaderboard days), and their column headings.
+
 ## How it runs
 
 1. **Read-only, a stop**: each item's code lines (the mastery gates, the raid combat formula, the bundle list, the recipes and the task's counter), and the plan for each page.
