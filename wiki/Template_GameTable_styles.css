@@ -339,6 +339,17 @@
 		flex-wrap: wrap;
 		row-gap: 4px;
 	}
+
+	/* Six to a row (spec.across = 6): cards holding a name and a figure, a list of
+	   materials, each at least 180px wide. */
+	.gt-across-6 .gt-list {
+		grid-template-columns: repeat(auto-fill, minmax(max(180px, calc((100% - 40px) / 6)), 1fr));
+	}
+
+	.gt-across-6 .gt-head {
+		flex-wrap: wrap;
+		row-gap: 4px;
+	}
 }
 
 .gt-body {
@@ -618,6 +629,11 @@
 }
 .gt-section > .mw-collapsible-content {
 	clear: both;
+}
+/* Cards in a section sit inside its border with a gap, not against it. */
+.gt-section > .mw-collapsible-content > .gt-up {
+	margin: 0;
+	padding: 4px 8px 8px;
 }
 .gt-section-head::after {
 	content: "\25BE";

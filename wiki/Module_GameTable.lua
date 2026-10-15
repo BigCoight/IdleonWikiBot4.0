@@ -1984,7 +1984,8 @@ local function drawDeclared(frame, args, name, declared, only)
     -- class_name for those the options give.
     local class = (not filters.class and args.class and args.class ~= '') and args.class or declared.class_name or ('wikitable' ..
         (declared.sortable and ' sortable' or '') ..
-        ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
+        -- Every subject table folds (open unless collapsed); `collapsible = false` opts out.
+        ((declared.collapsible ~= false or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
         ((declared.collapsed or collapsed) and ' mw-collapsed' or '') ..
         (declared.classes and (' ' .. declared.classes) or ''))
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
