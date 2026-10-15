@@ -18,6 +18,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.pacific import LABEL, pacific_date, pacific_minute
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineup
@@ -52,8 +53,8 @@ class Tournament(Subject):
         "season_rows", key="season", caption="Seasons", form="table",
         columns=[
             col.amount("Season", "season"),
-            col.plain("Start (UTC)", "start", empty="Not recorded"),
-            col.plain("End (UTC)", "end"),
+            col.plain(f"Start ({LABEL})", "start", empty="Not recorded"),
+            col.plain(f"End ({LABEL})", "end"),
             col.plain("Major Championship Winner", "major_winner", empty=""),
             col.plain("Gold Division Winner", "gold_winner", empty=""),
             col.plain("Raid First Places", "raid_first", empty=""),
@@ -177,7 +178,7 @@ class Tournament(Subject):
                               self.source.repo(TournamentRaidLootRepo).as_list)
         return [
             {**self._difficulty(one.difficulty), "name": self._name(one.companion_id, one.companion),
-             "chance": 1 / one.one_in, "date": one.taken[:10]}
+             "chance": 1 / one.one_in, "date": pacific_date(one.taken)}
             for one in latest
         ]
 
@@ -209,7 +210,7 @@ class Tournament(Subject):
             if before.get(difficulty) != loot:
                 rows.append({
                     **self._difficulty(difficulty),
-                    "date": entries[0].taken[:10],
+                    "date": pacific_date(entries[0].taken),
                     "loot": [{"name": name, "chance": 1 / one_in} for name, one_in in loot],
                 })
             before[difficulty] = loot
@@ -239,5 +240,5 @@ def raid_seasons(
 
 
 def _shown(moment: str | None) -> str | None:
-    """An ISO 8601 UTC moment as the page shows it: ``2026-10-18 20:00``."""
-    return moment[:16].replace("T", " ") if moment else None
+    """An ISO 8601 UTC moment as the page shows it, in Pacific time: ``2026-10-18 13:00``."""
+    return pacific_minute(moment) if moment else None

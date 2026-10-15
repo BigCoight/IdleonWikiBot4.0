@@ -20,6 +20,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.pacific import pacific_date
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.pet_mart_rules import PET_MART_RULES
 from idleonwikibot.models.server.tournament_level_up_history import (
@@ -131,11 +132,11 @@ class PetMart(Subject):
 
     @functools.cached_property
     def _recorded(self) -> dict[int, str]:
-        """Every recorded shop day and the date it was read, UTC."""
+        """Every recorded shop day and the Pacific date it was read."""
         found: dict[int, str] = {}
         for offers in self._days.values():
             for one in offers:
-                found.setdefault(one.shop_day, one.taken[:10])
+                found.setdefault(one.shop_day, pacific_date(one.taken))
         return dict(sorted(found.items()))
 
     def _name(self, one: Offered) -> str:
@@ -169,7 +170,7 @@ class PetMart(Subject):
                     "was": one.base_price if one.price != one.base_price else None,
                     "discount": self._badge(one),
                     "day": one.shop_day,
-                    "date": one.taken[:10],
+                    "date": pacific_date(one.taken),
                 })
         return rows
 
@@ -222,7 +223,7 @@ class PetMart(Subject):
                     "mart": mart,
                     "name": name,
                     "base": latest[name].base_price,
-                    "first": first[name].taken[:10],
+                    "first": pacific_date(first[name].taken),
                     "since": since,
                 })
         return rows
@@ -245,7 +246,7 @@ class PetMart(Subject):
                     "share": len(seen) / len(days),
                     "discounted": len(badges),
                     "deepest": max(badges, default=None),
-                    "last": seen[-1].taken[:10],
+                    "last": pacific_date(seen[-1].taken),
                     "mean_gap": round(sum(gaps) / len(gaps), 1) if gaps else None,
                     "longest_gap": max(gaps, default=None),
                     "days": len(days),
