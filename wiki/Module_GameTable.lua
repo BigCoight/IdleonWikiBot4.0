@@ -931,6 +931,19 @@ function p.draw(frame, spec)
         spec.rows = kept
     end
     if not spec.caption or spec.caption == '' then spec.caption = defaultTitle(frame, spec.name) end
+    -- A table that folds is drawn inside a section box, its caption the box's
+    -- head (▾/▸): the head stays put as it opens and closes, for a table and
+    -- for cards alike. With no caption it folds as the table it is.
+    local box
+    local folds = ' ' .. (spec.class or '') .. ' '
+    if folds:find(' mw-collapsible ', 1, true) and spec.caption and spec.caption ~= '' then
+        box = { name = spec.caption, collapsed = folds:find(' mw-collapsed ', 1, true) ~= nil,
+            id = 'gt-' .. mw.uri.anchorEncode(mw.text.killMarkers(spec.caption)) }
+        folds = folds:gsub(' mw%-collapsible ', ' ')
+        folds = folds:gsub(' mw%-collapsed ', ' ')
+        spec.class = mw.text.trim(folds)
+        spec.caption = ''
+    end
     local role, title, filled = roles(spec)
     if spec.title == false then title = nil elseif spec.title then title = spec.title end
     local form = formOf(frame, spec, role, title)
@@ -941,6 +954,7 @@ function p.draw(frame, spec)
     else
         drawn = drawTable(frame, spec, role, title, filled, form == 'numbers')
     end
+    if box then drawn = p.sectionStart(box) .. drawn .. p.sectionEnd() end
     local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
     -- The GameCalculator gadget loads only on pages in its category: a table
     -- with a level box, or a cell holding a calculator field (a tier slider).
