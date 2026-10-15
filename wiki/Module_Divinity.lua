@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:Divinity|<table>}}. The tables: styles, offerings, links, blessings.
+-- An article draws a table with {{#invoke:Divinity|<table>}}. The tables: styles, offerings, links, blessings, divines (each god's links and blessing in one card).
 
 local T = require('Module:GameTable')
 
@@ -57,6 +57,47 @@ layout.blessings = {
     wide = true,
     columns = {
         { kind = 'picture', head = 'Name', id = 'name', field = 'name_file', link = { field = 'name' } },
+        {
+            kind = 'text',
+            head = 'Blessing (by Blessing Level)',
+            id = 'blessing',
+            field = 'blessing_bonus',
+            fill = { ['{'] = { kind = 'perLevel', field = 'blessing_curve' } },
+        },
+        {
+            kind = 'costs',
+            head = 'Blessing Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            max = { field = 'blessing_max_level' },
+            format = { field = 'cost_format' },
+            unit = { field = 'cost_unit' },
+            today = {
+                kind = 'price',
+                field = 'total_cost',
+                before = "'''Total:''' ",
+                currency = { field = 'blessing_currency' },
+            },
+        },
+    },
+}
+
+-- Each god once: its banner, then its link bonuses, then its blessing.
+layout.divines = {
+    caption = 'The Divines',
+    max_level = 'blessing_max_level',
+    wide = true,
+    columns = {
+        { kind = 'picture', head = 'Name', id = 'name', field = 'name_file', link = { field = 'name' } },
+        { kind = 'text', head = 'Major Link Bonus', id = 'major', field = 'granted_major' },
+        {
+            kind = 'text',
+            head = 'Minor Link Bonus (by Divinity Level)',
+            id = 'minor',
+            field = 'granted_passive',
+            fill = { ['{'] = { kind = 'perLevel', field = 'passive_curve' } },
+            under = { { kind = 'amount', field = 'granted_passive_max', before = 'Approaches ', small = true } },
+        },
         {
             kind = 'text',
             head = 'Blessing (by Blessing Level)',

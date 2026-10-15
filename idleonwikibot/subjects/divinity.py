@@ -41,7 +41,7 @@ def said(text: object) -> str:
 
 
 class Divinity(Subject):
-    """Divinity's styles, offerings, links and blessings."""
+    """Divinity's styles, offerings, links and blessings, and each god's links and blessing together (divines)."""
 
     styles = Table(
         DivinityStyleRepo,
@@ -59,6 +59,14 @@ class Divinity(Subject):
         "gods",
         key="name",
         fields=("granted_major", "granted_passive", "passive_curve", "granted_passive_max"),
+        files={"name_file": "Divine Name- {god_file}.png"},
+    )
+    divines = Table(
+        "gods",
+        key="name",
+        fields=("granted_major", "granted_passive", "passive_curve", "granted_passive_max",
+                "blessing_max_level", "blessing_bonus", "blessing_curve", "cost_formula", "cost_format", "cost_unit",
+                "total_cost", "blessing_currency"),
         files={"name_file": "Divine Name- {god_file}.png"},
     )
     blessings = Table(
