@@ -24,12 +24,13 @@ layout.levels = {
 }
 
 layout.crafts = {
-    caption = 'Items to Craft',
-    form = 'table',
+    caption = '{list}',
+    form = 'upgrade',
     columns = {
+        { kind = 'item', head = 'Item', id = 'item', field = 'item' },
         { kind = 'amount', head = '#', id = 'order', field = 'order' },
-        { kind = 'link', head = 'Item', id = 'item', field = 'item' },
         { kind = 'amount', head = 'Smithing Level', id = 'smithing', field = 'smithing' },
+        { kind = 'amount', head = 'Task Level', id = 'reaches', field = 'reaches', empty = '' },
         {
             kind = 'list',
             head = 'Materials',
@@ -39,22 +40,36 @@ layout.crafts = {
                 kind = 'amount',
                 field = 'quantity',
                 after = 'x&#32;',
-                ['then'] = { { kind = 'link', field = 'item' } },
+                ['then'] = {
+                    {
+                        kind = 'picture',
+                        id = 'ingredient',
+                        field = 'ingredient_file',
+                        size = 24,
+                        name = 'item',
+                        name_link = true,
+                    },
+                },
             },
-            sep = ', ',
+            sep = '<br>',
         },
-        { kind = 'amount', head = 'Task Level', id = 'reaches', field = 'reaches', empty = '' },
     },
 }
 
 layout.materials = {
-    caption = 'Materials Needed',
-    form = 'table',
-    sortable = true,
+    caption = '{list}',
+    form = 'upgrade',
+    across = 6,
     columns = {
-        { kind = 'link', head = 'Material', id = 'item', field = 'item' },
-        { kind = 'number', head = 'Quantity', id = 'quantity', field = 'quantity', commas = true },
+        { kind = 'item', head = 'Material', id = 'item', field = 'item' },
+        { kind = 'amount', head = 'Quantity', id = 'quantity', field = 'quantity', before = 'x' },
     },
 }
+
+-- A material's card: the item on the left, how many on the right.
+layout.materials.card = function(row, cells, level)
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' .. cells.item ..
+        '<span style="white-space:nowrap;flex-shrink:0">' .. cells.quantity .. '</span></div>'
+end
 
 return T.subject('PackMule', layout)
