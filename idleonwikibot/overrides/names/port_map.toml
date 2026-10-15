@@ -169,5 +169,5 @@ file, as a discriminated union."""
 
 [dropped.CustomSourceRepo]
 reason = "decision 3 -- hand-written data, not a parsed section"
-evidence = """Not dropped, moved: its 405 lines of Python are now `overrides/custom_sources.toml`, read by `ItemSourceRepo` as its `Custom` route. All 44 of its `addToSource` calls are accounted for -- 49 sources covering 305 items, read out with `ast` rather than by eye -- and 34 of them carry a wiki page. It declares no section and never did: every value is a human's knowledge of where an event box or a contest prize came from, which is the hand-data-in-code pattern `repos/overrides.py` exists to end."""
+evidence = """Not dropped, moved: its 405 lines of Python are on the wiki: each source is written on its item's page (`{{ItemWrittenSourceStore}}`), and the bot reads no file of them. All 44 of its `addToSource` calls are accounted for -- 49 sources covering 305 items, read out with `ast` rather than by eye -- and 34 of them carry a wiki page. It declares no section and never did: every value is a human's knowledge of where an event box or a contest prize came from, which is the hand-data-in-code pattern `repos/overrides.py` exists to end."""
 

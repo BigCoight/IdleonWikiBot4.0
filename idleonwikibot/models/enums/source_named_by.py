@@ -40,7 +40,7 @@ class SourceNamedBy(StrEnum):
     #: The reference is an item id and the item table names it: the event box
     #: opened, the item used.
     Item = "Item"
-    #: A person wrote the name in ``overrides/tables/custom_sources.toml``.
+    #: A person wrote the name.
     Written = "Written"
     #: The kind is the whole answer and there is no second thing to name. An
     #: anvil recipe comes from the anvil; naming it after the item it makes says

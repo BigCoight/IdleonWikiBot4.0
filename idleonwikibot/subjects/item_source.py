@@ -234,11 +234,8 @@ def item_source_data(source: Source, version: str) -> DataPage:
     can be told about the occasion is `Killing a monster` or nothing at all.
     That is not a source a reader can act on, so those rows are not published.
 
-    **The bot's own hand-written sources are here too**, so an item page holds
-    only what its editors wrote. `custom_sources.toml` holds what no route reads
-    from the game, each entry under the kind it is; its rows say so in
-    ``origin``, which names the file, so a query can still tell them from the
-    game's.
+    A source no route reads from the game is written on the item's own page
+    (`{{ItemWrittenSourceStore}}`), not here.
     """
     rows: list[dict[str, Any]] = []
     for item, held in source.repo(ItemSourceRepo).items():
@@ -252,9 +249,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
             # A quest's reference is its NPC, linked by the page's title.
             if one.kind == SourceKind.Quest and one.reference:
                 said["reference"] = source.npc_name(str(one.reference))
-            # A skilling node's page, where the item has not already been given
-            # one by hand: `custom_sources.toml` is a person's decision and
-            # outranks a rule.
+            # A skilling node's page, where the source has none of its own.
             skill = _skilling(source, one)
             if skill and not said.get("page"):
                 said["page"] = skill[0]

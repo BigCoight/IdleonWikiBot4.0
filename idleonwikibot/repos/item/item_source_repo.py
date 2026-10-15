@@ -54,13 +54,11 @@ from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
 from idleonwikibot.repos.item.sources import (
     crafted,
-    custom,
     drops,
     opened,
     rewards,
     shops,
 )
-from idleonwikibot.repos.item.sources.custom import CUSTOM_ORIGIN
 from idleonwikibot.repos.item.sources.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
@@ -99,7 +97,7 @@ from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
 )
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
-__all__ = ["CUSTOM_ORIGIN", "ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
+__all__ = ["ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
 
 #: How the bundle names an actor type's own behaviour and a map's own behaviour.
 #: The number in each is an id one of the game's own tables gives a name to -- a
@@ -241,7 +239,6 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._quests(found)
         self._post_office(found)
         self._code(found)
-        self._custom(found)
 
         for item in sorted(found):
             self.add(item, ItemSources(item=item, sources=_unique(found[item])))
@@ -499,9 +496,6 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _obol_combining(self, found: dict[str, list[ItemSource]]) -> None:
         if self.obols is not None and self.rarities is not None:
             crafted.obol_combining(self.obols, self.rarities, self._item, found)
-
-    def _custom(self, found: dict[str, list[ItemSource]]) -> None:
-        custom.custom(self.version.problem, found)
 
 
 def _numbered(handler: str) -> int | None:

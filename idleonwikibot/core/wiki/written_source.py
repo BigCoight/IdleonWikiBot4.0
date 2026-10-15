@@ -76,33 +76,6 @@ def from_table(rows: list[dict[str, str]]) -> list[Written]:
     return out
 
 
-def from_override(named: dict[str, str]) -> list[Written]:
-    """The bot's own hand-written sources, read from its override file.
-
-    ``overrides/tables/custom_sources.toml`` records where an item comes from
-    when the game says nothing, and its own header says its evidence is the
-    wiki. It is published here rather than to ``ItemSourceData``, which holds
-    what the game states.
-
-    Args:
-        named: internal name to the item's name, from ``ItemData``. An item the
-            wiki does not name is skipped: there is no page to write a call on.
-    """
-    from idleonwikibot.repos.overrides import load
-
-    out = []
-    for entry in load("custom_sources").get("source", []):
-        name = str(entry.get("name", ""))
-        page = str(entry.get("page", "")) or name
-        for internal in entry.get("items", []):
-            item = named.get(str(internal))
-            if item:
-                out.append(Written(item, {
-                    "Item": item, "Source": name, "Link": page,
-                }))
-    return out
-
-
 def block(rows: list[Written]) -> str:
     """The calls for one item, one per line, in a settled order.
 

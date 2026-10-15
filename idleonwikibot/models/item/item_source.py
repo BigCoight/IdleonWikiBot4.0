@@ -39,8 +39,7 @@ class ItemSource(Model):
     #: ``named_by`` is `SourceNamedBy.Kind` or `SourceNamedBy.Unnamed`.
     name: str = ""
     #: The wiki page the source links to. **Written by hand and never derived.**
-    #: Only `overrides/tables/custom_sources.toml` fills it, because only a
-    #: person can say that a source is one page. A monster's display name is not
+    #: Only a person can say that a source is one page. A monster's display name is not
     #: reliably its page title -- the wiki writes a skilling node as a section
     #: link -- so deriving this would publish broken links that read as answers.
     page: str = ""

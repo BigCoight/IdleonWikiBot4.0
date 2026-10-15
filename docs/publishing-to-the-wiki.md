@@ -409,7 +409,7 @@ going empty is traced to the right place:
 editors' table in the same way: `wiki-item-migrate` writes its rows onto the
 item pages, one `{{ItemWrittenSourceStore}}` call per source. It holds where an
 item comes from when the game's own files do not say — transcribed from the hub
-pages that record it, and from `overrides/tables/custom_sources.toml`. It is
+pages that record it, or written on the item's page by an editor. It is
 separate from `ItemSourceData` so that one table answers *what the game says*
 and the other *what a person wrote down*, and a query can tell which it has.
 

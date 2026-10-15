@@ -349,7 +349,6 @@ ROUTES = (
     ("_quests", "NpcRepo"),
     ("_post_office", "PostOfficeOrderRepo"),
     ("_code", "ItemCodeGrantRepo"),
-    ("_custom", "overrides/tables/custom_sources.toml"),
     ("_timely", "TimelySourceRepo"),
     ("_item_uses", "ItemUseOutcomeRepo"),
     ("_random_events", "RandomEventRewardRepo"),
@@ -675,23 +674,12 @@ def test_a_task_shop_is_referenced_by_position_and_named_by_its_world() -> None:
     assert written[0].named_by is SourceNamedBy.World
 
 
-def test_a_hand_written_source_says_a_person_named_it() -> None:
-    written = _run("_custom")
-    assert {one.named_by for one in written} == {SourceNamedBy.Written}
-    assert all(one.name for one in written)
-
-
-def test_page_is_filled_only_by_the_hand_written_table() -> None:
+def test_no_route_derives_a_page() -> None:
     # Deriving a page means asserting a monster's display name is also its wiki
     # title. It is, until the wiki writes a skilling node as a section link or
     # moves a page, and then the export publishes broken links that read as
     # answers. Only a person may say a source is one page.
-    derived = [
-        one
-        for route, _ in ROUTES
-        if route != "_custom"
-        for one in _run(route)
-    ]
+    derived = [one for route, _ in ROUTES for one in _run(route)]
     assert derived, "no derived routes ran"
     assert {one.page for one in derived} == {""}
 
@@ -874,14 +862,6 @@ def test_a_random_event_drop_from_a_later_world_says_so_and_a_statue_states_no_c
 def test_an_obol_stack_is_an_item_used() -> None:
     [one] = _run("_obol_stacks")
     assert (one.kind, one.name, one.chance) == (SourceKind.ItemUse, "Hyper Obol Stack", 0.25)
-
-
-def test_a_hand_written_entry_is_published_under_the_kind_it_names() -> None:
-    # The table holds a quest's reward, a drop, a bundle; read as one kind
-    # `Custom`, every one would say Other where the game's own word exists.
-    kinds = {one.kind for one in _run("_custom")}
-    assert SourceKind.Quest in kinds
-    assert SourceKind.Drop in kinds
 
 
 def test_a_grant_from_a_place_is_published_as_that_place() -> None:

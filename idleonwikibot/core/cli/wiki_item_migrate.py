@@ -129,9 +129,8 @@ def _written(wiki: Wiki, items: dict[str, list[dict[str, str]]]
              ) -> dict[str, list[written_source.Written]]:
     """Every hand-written source, by the item it is about.
 
-    Two feeds, both a person's word rather than the game's: `ExtraSourceData`,
-    which the wiki's hub pages fill, and the bot's own `custom_sources.toml`.
-    The hub pages are not touched -- they keep their calls, and the old table
+    A person's word rather than the game's: `ExtraSourceData`, which the
+    wiki's hub pages fill. The hub pages are not touched -- they keep their calls, and the old table
     goes on holding what it holds.
 
     The table is read rather than the pages: `{{Skilling/row}}` makes a call for
@@ -152,10 +151,6 @@ def _written(wiki: Wiki, items: dict[str, list[dict[str, str]]]
         if len(page) < 500:
             break
     for row in written_source.from_table(rows):
-        found.setdefault(row.item, []).append(row)
-    named = {one["InternalName"]: name
-             for name, rivals in items.items() for one in rivals}
-    for row in written_source.from_override(named):
         found.setdefault(row.item, []).append(row)
     return found
 

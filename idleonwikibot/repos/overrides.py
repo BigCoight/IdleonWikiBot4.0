@@ -77,7 +77,6 @@ FOLDER_OF: dict[str, str] = {
     "cauldrons": "tables",
     "colosseums": "tables",
     "companion_groups": "tables",
-    "custom_sources": "tables",
     "flurbo_keychains": "tables",
     "random_event_loot": "tables",
     "ability_drops": "tables",

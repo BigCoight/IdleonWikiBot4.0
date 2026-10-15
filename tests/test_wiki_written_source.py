@@ -45,28 +45,6 @@ class TestReadingTheTable:
         assert got[0].item == "Adam's Leaf"
 
 
-class TestTheOverride:
-    def test_an_entry_becomes_a_call_per_item_it_names(self, monkeypatch):
-        monkeypatch.setattr(
-            "idleonwikibot.repos.overrides.load",
-            lambda name: {"source": [
-                {"items": ["CardsY1", "Nope"], "name": "Choco Box",
-                 "page": "Choco Box"}]},
-        )
-        got = written_source.from_override({"CardsY1": "Valenslime Card"})
-        assert len(got) == 1
-        assert "|Item=Valenslime Card" in got[0].call()
-        assert "|Source=Choco Box" in got[0].call()
-
-    def test_an_entry_with_no_page_links_its_name(self, monkeypatch):
-        monkeypatch.setattr(
-            "idleonwikibot.repos.overrides.load",
-            lambda name: {"source": [{"items": ["A"], "name": "Somewhere"}]},
-        )
-        got = written_source.from_override({"A": "Thing"})
-        assert "|Link=Somewhere" in got[0].call()
-
-
 class TestTheBlock:
     def test_one_line_per_source(self):
         said = written_source.block(rows(
