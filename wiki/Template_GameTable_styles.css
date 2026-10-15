@@ -656,6 +656,17 @@
 	margin: 0;
 	border-width: 1px 0 0 0;
 }
+/* A table's section box is as wide as its table, on the left; cards keep
+   the full width. */
+.gt-section.gt-section-fit {
+	width: fit-content;
+	max-width: 100%;
+}
+.gt-section.gt-section-fit .gt-scroll table.gt-table,
+.gt-section.gt-section-fit .mw-collapsible-content > table,
+.gt-section.gt-section-fit .mw-collapsible-content > .content-table-wrapper > .content-table > table {
+	width: auto;
+}
 @media screen and (max-width: 850px) {
 	.gt-picker {
 		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

@@ -954,7 +954,11 @@ function p.draw(frame, spec)
     else
         drawn = drawTable(frame, spec, role, title, filled, form == 'numbers')
     end
-    if box then drawn = p.sectionStart(box) .. drawn .. p.sectionEnd() end
+    -- A table's box is as wide as the table; cards fill the width.
+    if box then
+        if form ~= 'upgrade' and form ~= 'numbers' then box.class = 'gt-section-fit' end
+        drawn = p.sectionStart(box) .. drawn .. p.sectionEnd()
+    end
     local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
     -- The GameCalculator gadget loads only on pages in its category: a table
     -- with a level box, or a cell holding a calculator field (a tier slider).
@@ -1103,6 +1107,7 @@ function p.sectionStart(spec)
     local marks = tonumber(spec.heading)
     local heading = marks and (string.rep('=', marks) .. spec.name .. string.rep('=', marks) .. '\n') or ''
     return heading .. '<div class="gt-section mw-collapsible' .. (spec.collapsed and ' mw-collapsed' or '') ..
+        (spec.class and (' ' .. spec.class) or '') ..
         '" id="' .. id .. '"><div class="gt-section-head mw-collapsible-toggle">' ..
         (spec.image and spec.image ~= '' and (picture(spec.image, spec.headSize or 32) .. ' ') or '') ..
         '<span>' .. (spec.name or '') .. '</span>' ..
