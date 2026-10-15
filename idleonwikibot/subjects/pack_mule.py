@@ -5,21 +5,25 @@ threshold of them (``TaskRepo``). Two lists of recipes are worked out from the a
 (``AnvilRecipeRepo``): one orders them by the raw materials each takes in all, the other by the
 Smithing level each needs. A list stops when the count of distinct items crafted reaches the
 last threshold; a recipe's ingredients that are recipes themselves are crafted before it, and
-count as items. Neither the game nor the server holds these lists: they are worked out here, and
-the wiki says so.
+count as items. Three more lists are chosen from the recipes of the anvil's first tabs, without the
+hard items the wiki lists by hand (``pack_mule_hard``), to need the fewest different materials and,
+among those, the smallest quantity of any one (``pack_mule_search``). Neither the game nor the
+server holds these lists: they are worked out here, and the wiki says so.
 """
 
 from __future__ import annotations
 
 import functools
 from collections.abc import Callable
-from typing import Any
+from typing import Any, ClassVar
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.item.recipe import Recipe
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.misc.task_repo import TaskRepo
+from idleonwikibot.subjects import pack_mule_hard, pack_mule_search
 
 #: The task, by the name the game gives it.
 TASK = "Pack Mule Crafter"
@@ -31,6 +35,16 @@ LISTS: tuple[tuple[str, Order], ...] = (
     ("Fewest Materials", lambda name, one, cost: (cost, one.level_req_to_craft, name)),
     ("Lowest Level First", lambda name, one, cost: (one.level_req_to_craft, cost, name)),
 )
+
+#: The lists chosen by search: each one's name and the last anvil tab (from 1) it may craft from, and
+#: the field its smithing level has in the levels table.
+TAB_LISTS: tuple[tuple[str, int, str], ...] = (
+    ("Up to Tab 2", 2, "tab2"),
+    ("Up to Tab 3", 3, "tab3"),
+    ("Up to Tab 4", 4, "tab4"),
+)
+#: The levels table's field for each ordered list's smithing level.
+LEVEL_FIELDS = {"Fewest Materials": "fewest", "Lowest Level First": "lowest"}
 
 #: A material of a recipe: its quantity before its picture and a link to its page. An item display
 #: carries a hover card that costs about 4.6 KB of the wiki's 2 MB include cap, and a list holds
@@ -51,6 +65,9 @@ class PackMule(Subject):
             col.amount("Items", "items"),
             col.amount("Smithing Level, Fewest Materials", "fewest"),
             col.amount("Smithing Level, Lowest Level First", "lowest"),
+            col.amount("Smithing Level, Up to Tab 2", "tab2", empty="&mdash;"),
+            col.amount("Smithing Level, Up to Tab 3", "tab3", empty="&mdash;"),
+            col.amount("Smithing Level, Up to Tab 4", "tab4", empty="&mdash;"),
         ],
     )
     crafts = Table(
@@ -102,6 +119,28 @@ class PackMule(Subject):
                 out += [one for one in [*self._made(part.item), part.item] if one not in out]
         return out
 
+    #: The hard items' names, where a test sets them; otherwise the wiki's list is read.
+    hard_names: ClassVar[frozenset[str] | None] = None
+
+    @functools.cached_property
+    def _hard(self) -> frozenset[str]:
+        """The internal names of the hard items: recipes and the materials they and other recipes take."""
+        names = type(self).hard_names
+        if names is None:
+            names, problem = pack_mule_hard.read(Wiki(DEFAULT_API).read)
+            if problem:
+                self.source.version.problem(f"Pack Mule: {problem}")
+        items = set(self._recipes) | {part.item for one in self._recipes.values() for part in one.components}
+        return frozenset(item for item in items if self.source.item_name(item) in names)
+
+    def _in_order(self, chosen: frozenset[str]) -> list[str]:
+        """``chosen`` in the order to craft it: by Smithing level, each recipe after the recipes it takes."""
+        out: list[str] = []
+        ranked = sorted(chosen, key=lambda k: (self._recipes[k].level_req_to_craft, self._cost(k), self._name(k)))
+        for key in ranked:
+            out += [one for one in [*self._made(key), key] if one not in out]
+        return out
+
     @functools.cached_property
     def _lists(self) -> dict[str, list[str]]:
         """Each list's recipes in the order to craft them, to the last threshold."""
@@ -115,6 +154,18 @@ class PackMule(Subject):
                     break
                 crafted += [one for one in [*self._made(key), key] if one not in crafted]
             out[title] = crafted[:last]
+        searchable = {
+            key: pack_mule_search.Recipe(
+                one.tab, one.level_req_to_craft, tuple((part.item, int(part.quantity)) for part in one.components)
+            )
+            for key, one in self._recipes.items()
+        }
+        for title, max_tab, _field in TAB_LISTS:
+            found = pack_mule_search.choose(searchable, max_tab, self._hard, last) if last else None
+            if found is None:
+                self.source.version.problem(f"Pack Mule: fewer than {last} items can be crafted on tabs up to {max_tab}")
+                continue
+            out[title] = self._in_order(found.recipes)[:last]
         return out
 
     def _smithing(self, crafted: list[str]) -> list[int]:
@@ -147,12 +198,12 @@ class PackMule(Subject):
 
     def level_rows(self) -> list[dict[str, Any]]:
         needed = {title: self._smithing(crafted) for title, crafted in self._lists.items()}
+        fields = {**LEVEL_FIELDS, **{title: field for title, _tab, field in TAB_LISTS}}
         return [
             {
                 "level": at + 1,
                 "items": count,
-                "fewest": needed["Fewest Materials"][count - 1],
-                "lowest": needed["Lowest Level First"][count - 1],
+                **{field: needed[title][count - 1] for title, field in fields.items() if title in needed},
             }
             for at, count in enumerate(self._thresholds)
         ]
