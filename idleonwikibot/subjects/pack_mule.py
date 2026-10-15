@@ -66,8 +66,7 @@ class PackMule(Subject):
     materials = Table(
         "material_rows", key="item", filters=("list",), caption="{list}", form="upgrade",
         columns=[
-            col.item("Material", "item"),
-            col.number("Quantity", "quantity", commas=True),
+            col.item("Material", "item", quantity=col.amount(field="quantity")),
         ],
     )
 

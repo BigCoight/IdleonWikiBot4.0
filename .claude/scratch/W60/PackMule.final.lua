@@ -61,8 +61,13 @@ layout.materials = {
     form = 'upgrade',
     across = 6,
     columns = {
-        { kind = 'item', head = 'Material', id = 'item', field = 'item' },
-        { kind = 'number', head = 'Quantity', id = 'quantity', field = 'quantity', commas = true },
+        {
+            kind = 'item',
+            head = 'Material',
+            id = 'item',
+            field = 'item',
+            quantity = { kind = 'amount', field = 'quantity' },
+        },
     },
 }
 
