@@ -69,7 +69,7 @@ layout.materials = {
 -- A material's card: the item on the left, how many on the right.
 layout.materials.card = function(row, cells, level)
     return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' .. cells.item ..
-        '<span style="color:var(--accent-1)">' .. cells.quantity .. '</span></div>'
+        '<span>' .. cells.quantity .. '</span></div>'
 end
 
 return T.subject('PackMule', layout)
