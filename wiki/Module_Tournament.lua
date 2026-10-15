@@ -84,6 +84,21 @@ layout.changes = {
     },
 }
 
+layout.odds = {
+    caption = '{raid} Win Chance',
+    form = 'table',
+    columns = {
+        { kind = 'amount', head = 'Total Pet Power', id = 'power', field = 'power' },
+        {
+            kind = 'spread',
+            field = 'chances',
+            empty = '&mdash;',
+            each = { kind = 'chance' },
+            heads = { '10 Pets', '20 Pets', '30 Pets', '50 Pets', '75 Pets', '100 Pets', '150 Pets' },
+        },
+    },
+}
+
 local module = T.subject('Tournament', layout)
 
 -- Every raid difficulty in a tab of its own, easiest first, each with its
@@ -92,7 +107,7 @@ function module.raids(frame)
     local tabs = {}
     for _, raid in ipairs(T.values('Tournament', 'loot').raids or {}) do
         local parts = {}
-        for _, name in ipairs({ 'loot', 'roster', 'changes' }) do
+        for _, name in ipairs({ 'loot', 'roster', 'odds', 'changes' }) do
             -- A table with no rows yet (no loot change recorded) is left out.
             local any = next(T.rows('Tournament', name, { difficulty = raid.difficulty })) ~= nil
             parts[#parts + 1] = any and frame:preprocess(
