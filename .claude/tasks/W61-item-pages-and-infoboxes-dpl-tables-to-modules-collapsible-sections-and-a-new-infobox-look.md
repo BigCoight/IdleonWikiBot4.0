@@ -9,7 +9,8 @@
 1. **Old DPL tables become modules.** For example Smithing's "Production Items": `{{Producible/head}}` plus `#dpl` over `Category:Producible` and `{{ProductionSlot}}/row`. DPL is also in `Template:InfoItem`, `Template:Boss`, `Template:InfoEnemy` and `Template:ItemInfoboxLayout` (four user sandboxes too, left alone). Each becomes a subject table drawn from bot data (a repository first; data gaps go to the Master Architect), or is removed where nothing calls it.
 2. **`Template:Usedin/datarow` and the `Usedin` family's data rows go**: `Module:ItemUsedIn` replaced them. Every caller listed first; removed only with no reader left.
 3. **Item pages' sections fold like the rest of the wiki**: Sources, Recipe and Totals in the section box every GameTable now uses (full-width head, ▾/▸). Recipe and Totals sit in a tabber today, which cannot fold: restyle the tabber, or replace it, so a section both folds and holds tabs.
-4. **A proposed new infobox look** in line with the section boxes and cards: drafted on the sandbox at 375 px and desktop, shown beside today's before any change.
+4. **A sitewide option to turn tabs off** (the maintainer, 2026-10-16): a reader's setting, or one switch for the whole wiki, that draws every tabber's tabs as plain sections one under another. Ask which in the round.
+5. **A proposed new infobox look** in line with the section boxes and cards: drafted on the sandbox at 375 px and desktop, shown beside today's before any change.
 
 ## How it runs
 
