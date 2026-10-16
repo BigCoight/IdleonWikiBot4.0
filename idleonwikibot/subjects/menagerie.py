@@ -15,17 +15,16 @@ here, in the game's order:
 - **ranks** (``MenagerieRankRepo``): the Shells each rank takes, those spent
   reaching it, and what opens there, with a box computing the same at any rank.
 
-A row's picture is its icon on the screen, by its place from 1.
+A row's picture is its icon on the screen, by its place from 1. How the tables
+look is ``Module:Menagerie``'s, the wiki's own since its first version.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.table import AtLevel
 from idleonwikibot.models.world7.menagerie import (
     MenagerieBoost,
     MenagerieMission,
@@ -38,70 +37,27 @@ from idleonwikibot.repos.world7.menagerie_rank_repo import MenagerieRankRepo
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 
 #: Each list's pictures, by the row's place from 1.
-PICTURES = {"mission": "Menagerie Mission {}.png", "unlock": "Menagerie Unlock {}.png", "boost": "Menagerie Boost {}.png"}
-#: The Lumi a price is in.
-LUMI = " Lumi"
-
-
-def picture(kind: str) -> Any:
-    """The rule naming a ``kind`` row's picture."""
-    return lambda one: PICTURES[kind].format(one.position + 1)
-
-
-def boost_fills() -> dict[str, Any]:
-    """A boost's marks: ``{`` the bonus a level, ``}`` the same as a multiplier."""
-    return {"{": col.per_level(field="per_level"), "}": col.per_level(field="per_level", form="multi")}
+MISSION_PICTURE = "Menagerie Mission {number}.png"
+UNLOCK_PICTURE = "Menagerie Unlock {number}.png"
+BOOST_PICTURE = "Menagerie Boost {number}.png"
 
 
 class Menagerie(Subject):
-    """The Luminous Menagerie's missions, unlocks, boosts and ranks."""
+    """The Luminous Menagerie's missions, unlocks, boosts and ranks. ``Module:Menagerie`` lays them out."""
 
     missions = Table(
-        MenagerieMissionRepo, key="number", caption="Missions", form="table",
-        columns=[
-            col.amount("Slot", "number"),
-            col.picture("Icon", file=picture("mission"), size=40, id="picture"),
-            col.text("Mission", "text", fill={
-                "{": col.per_level(field="requirement"),
-                "$": col.per_level(field="requirement", before="10<sup>", after="</sup>"),
-            }),
-            col.amount("Requirement", "base", under=[col.plain(field="unit", small=True)]),
-            col.amount("Increase per Claim", "step"),
-        ],
+        MenagerieMissionRepo, key="number", fields=("text", "requirement", "base", "step", "unit"),
+        files={"picture_file": MISSION_PICTURE},
     )
     unlocks = Table(
-        MenagerieUnlockRepo, key="number", caption="Unlocks", title="text",
-        columns=[
-            col.picture("Icon", file=picture("unlock"), size=56, id="picture"),
-            col.text("Unlock", "text", fill={"$": col.number(field="odds", commas=True)}),
-            col.amount("Lumi Rank", "rank"),
-            col.text("Details", "hover", empty=""),
-            col.number("Cost", "cost", commas=True, after=LUMI),
-        ],
+        MenagerieUnlockRepo, key="number", fields=("text", "odds", "rank", "hover", "cost"),
+        files={"picture_file": UNLOCK_PICTURE},
     )
     boosts = Table(
-        MenagerieBoostRepo, key="number", caption="Boosts", title="text",
-        columns=[
-            col.picture("Icon", file=picture("boost"), size=56, id="picture"),
-            col.text("Boost", "text", fill=boost_fills()),
-            col.amount("Lumi Rank", "rank"),
-            col.costs("Cost", formula="cost_formula", format="full", unit=LUMI,
-                      today=col.number(field="first_cost", commas=True, after=LUMI)),
-        ],
+        MenagerieBoostRepo, key="number", fields=("text", "per_level", "rank", "cost_formula", "first_cost"),
+        files={"picture_file": BOOST_PICTURE},
     )
-    ranks = Table(
-        "rank_rows", key="rank", caption="Menagerie Rank", form="table", level=False,
-        at_level=AtLevel("menagerieRank", "Rank", "rank_calculator", least=0),
-        columns=[
-            col.amount("Rank", "rank"),
-            col.amount("Shells to Next Rank", "shells"),
-            col.amount("Shells Spent", "total_shells"),
-            col.text("Unlock Opened", "unlock_text", empty="", fill={"$": col.number(field="unlock_odds", commas=True)}),
-            col.text("Boost Opened", "boost_text", empty="", fill={
-                "{": col.per_level(field="boost_per_level"), "}": col.per_level(field="boost_per_level", form="multi"),
-            }),
-        ],
-    )
+    ranks = Table("rank_rows", key="rank", values="rank_values")
 
     def number(self, one: MenagerieMission | MenagerieUnlock | MenagerieBoost) -> int:
         """The row's place in the game's order, from 1: its slot, and its key."""
@@ -128,7 +84,7 @@ class Menagerie(Subject):
             })
         return rows
 
-    def rank_calculator(self) -> tuple[tuple[str, str], ...]:
-        """The rank box's outputs: the game's rules as formulas of the rank."""
+    def rank_values(self) -> dict[str, str]:
+        """The rank box's outputs, by the names the module reads: the game's rules as formulas of the rank."""
         repo: MenagerieRankRepo = self.source.repo(MenagerieRankRepo)
-        return repo.calculator()
+        return {label.lower().replace(" ", "_"): formula for label, formula in repo.calculator()}

@@ -68,7 +68,7 @@ class MenagerieBoost(Model):
     growth: Numeric
     #: The next level's Lumi cost at level ``L``, in the calculator's language.
     cost_formula: str
-    #: The first level's Lumi cost.
+    #: The first level's Lumi cost, as the screen shows it.
     first_cost: Numeric
 
     class Meta:

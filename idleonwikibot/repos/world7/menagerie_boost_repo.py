@@ -23,7 +23,8 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
 
     A level's cost is ``MenagerieStuff("Cost", 2, i)`` written as a formula of
     the level, with the boost's growth (``menagerie_cost_growth``) put in; the
-    rank each opens at is ``("UpgUnlocked", 2)``.
+    rank each opens at is ``("UpgUnlocked", 2)``. The first level's cost is as
+    the screen writes it below a billion: rounded.
     """
 
     sections = ("Research",)
@@ -50,7 +51,7 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
                 formula = level_formula(cost, terms, INPUTS, (BOOSTS, position))
                 one = MenagerieBoost(
                     position=position, text=texts[position], per_level=amounts[position], rank=rank,
-                    growth=growth, cost_formula=formula, first_cost=at(formula, 0),
+                    growth=growth, cost_formula=formula, first_cost=round(at(formula, 0)),
                 )
             except (ValueError, RuleRefused) as error:
                 self.version.problem(f"Menagerie boost {position}: {error}")

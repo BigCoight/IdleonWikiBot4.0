@@ -91,6 +91,7 @@ def test_build_123_boosts_cost_as_the_screen_shows(build: Loader) -> None:
     # The screen: Lv 2 costs 31, Lv 1 costs 32, then 37, 100 and 253 at Lv 0.
     shown = [(0, 2), (1, 1), (2, 0), (3, 0), (4, 0)]
     assert [round(at(boosts[one].cost_formula, level)) for one, level in shown] == [31, 32, 37, 100, 253]
+    assert [one.first_cost for one in boosts[:5]] == [5, 13, 37, 100, 253]
     # Levels 0 and 1 of the first boost, by hand: 5 + (3 + 1 + 5 × 2.1).
     assert total(boosts[0].cost_formula, 0, 2) == pytest.approx(19.5)
     assert [one.rank for one in boosts[4:8]] == [5, 6, 8, 10]
@@ -116,5 +117,18 @@ def test_build_123_page(extracted: Callable[[str], Version]) -> None:
     assert first["picture_file"] == "Menagerie Mission 1.png"
     rank_one = next(one for one in tables["ranks"]["rows"] if one["rank"] == 1)
     assert rank_one["unlock_text"] == "You can now find the Verisimilitude Artifacts"
-    labels = [one[0] for one in tables["ranks"]["atLevel"]["outputs"]]
-    assert labels == ["Shells for the next rank", "Shells spent reaching it", "Unlocks open", "Boosts open"]
+    # The rank box's formulas, under the names Module:Menagerie reads them by.
+    assert sorted(tables["ranks"]["values"]) == [
+        "boosts_open", "shells_for_the_next_rank", "shells_spent_reaching_it", "unlocks_open",
+    ]
+
+
+def test_build_123_rank_box_agrees_with_every_rank(build: Loader) -> None:
+    repo = build.get(MenagerieRankRepo)
+    outputs = dict(repo.calculator())
+    shells, unlocks, boosts = outputs["Shells for the next rank"], outputs["Unlocks open"], outputs["Boosts open"]
+    for one in repo.as_list:
+        assert at(shells, one.rank) == one.shells
+        assert total(shells, 0, one.rank) == one.total_shells
+        assert (at(unlocks, one.rank), at(boosts, one.rank)) == (one.unlocks, one.boosts)
+    assert outputs["Shells spent reaching it"] == f"sumlevels(0, L, {shells})"
