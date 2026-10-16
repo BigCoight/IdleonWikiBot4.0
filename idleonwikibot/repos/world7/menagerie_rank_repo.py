@@ -7,7 +7,14 @@ from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.menagerie import MenagerieRank
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
-from idleonwikibot.repos.world7.menagerie_rules import BOOSTS, MISSIONS, RANKS_SEARCHED, UNLOCKS, rank_formula, run
+from idleonwikibot.repos.world7.menagerie_rules import (
+    BOOSTS,
+    MISSIONS,
+    RANKS_SEARCHED,
+    UNLOCKS,
+    rank_formula,
+    run,
+)
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 
 
