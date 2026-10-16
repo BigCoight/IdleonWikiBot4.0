@@ -125,7 +125,7 @@ local RANK_OUTPUTS = {
 
 local function rankBox(values)
     local box = 'atmenagerieRank'
-    local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0">',
+    local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0.75em">',
         "<div class=\"gt-level\">'''Menagerie Rank''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
         '" data-calculator-type="number" data-calculator-placeholder="Rank" data-calculator-min="0"' ..
         ' data-calculator-size="6" style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
@@ -145,8 +145,15 @@ end
 
 local p = T.subject('Menagerie', layout)
 local drawRanks = p.ranks
+-- The box sits inside the table's frame, under its caption, and folds with it;
+-- where the frame is not found it is drawn above the table.
+local FRAME = '<div class="mw-collapsible-content">'
 function p.ranks(frame)
-    return rankBox(T.values('Menagerie', 'ranks')) .. drawRanks(frame)
+    local box, drawn = rankBox(T.values('Menagerie', 'ranks')), drawRanks(frame)
+    local at = drawn:find(FRAME, 1, true)
+    if not at then return box .. drawn end
+    local after = at + #FRAME
+    return drawn:sub(1, after - 1) .. box .. drawn:sub(after)
 end
 
 return p
