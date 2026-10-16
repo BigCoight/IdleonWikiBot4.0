@@ -667,7 +667,19 @@
 .gt-section.gt-section-fit .mw-collapsible-content > .content-table-wrapper > .content-table > table {
 	width: auto;
 }
+/* A folded table box is as wide as the card boxes, so every folded head
+   looks the same; open, it fits its table. On a phone a table box is always
+   full width. A table's sticky header stays in place inside a box. */
+.gt-section.gt-section-fit.mw-collapsed {
+	width: auto;
+}
+.gt-section .stickyHeader th {
+	position: static;
+}
 @media screen and (max-width: 850px) {
+	.gt-section.gt-section-fit {
+		width: auto;
+	}
 	.gt-picker {
 		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 	}
