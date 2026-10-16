@@ -119,9 +119,16 @@ def test_build_123_page(extracted: Callable[[str], Version]) -> None:
     rank_one = next(one for one in tables["ranks"]["rows"] if one["rank"] == 1)
     assert rank_one["unlock_text"] == "You can now find the Verisimilitude Artifacts"
     # The rank box's formulas, under the names Module:Menagerie reads them by.
-    assert sorted(tables["ranks"]["values"]) == [
-        "boosts_open", "shells_for_the_next_rank", "shells_spent_reaching_it", "unlocks_open",
+    values = tables["ranks"]["values"]
+    assert sorted(values) == [
+        "boosts_open", "boosts_open_note", "shells_for_the_next_rank", "shells_for_the_next_rank_note",
+        "shells_spent_reaching_it", "shells_spent_reaching_it_note", "unlocks_open", "unlocks_open_note",
     ]
+    # Each formula as the box shows it until a rank is typed.
+    assert values["unlocks_open_note"] == "min(25, min(7, Rank) + ⌊max(0, Rank − 7) ÷ 2⌋)"
+    assert values["shells_spent_reaching_it_note"] == (
+        "the Shells for the next rank, summed over Ranks 0 to Rank − 1"
+    )
 
 
 def test_build_123_rank_box_agrees_with_every_rank(build: Loader) -> None:

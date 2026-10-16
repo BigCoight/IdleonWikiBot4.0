@@ -21,9 +21,6 @@
       "base": 4000,
       "counter": "claim"
      },
-     "base": 4000,
-     "step": 2000,
-     "unit": "Account LV",
      "picture_file": "Menagerie Mission 1.png"
     },
     {
@@ -35,9 +32,6 @@
       "base": 1,
       "counter": "claim"
      },
-     "base": 1,
-     "step": 1,
-     "unit": "Sneaking Mastery",
      "picture_file": "Menagerie Mission 2.png"
     },
     {
@@ -49,9 +43,6 @@
       "base": 500,
       "counter": "claim"
      },
-     "base": 500,
-     "step": 500,
-     "unit": "Total Depths, including Manic",
      "picture_file": "Menagerie Mission 3.png"
     },
     {
@@ -63,9 +54,6 @@
       "base": 200,
       "counter": "claim"
      },
-     "base": 200,
-     "step": 25,
-     "unit": "Crops Discovered",
      "picture_file": "Menagerie Mission 4.png"
     },
     {
@@ -77,9 +65,6 @@
       "base": 50,
       "counter": "claim"
      },
-     "base": 50,
-     "step": 50,
-     "unit": "Victories",
      "picture_file": "Menagerie Mission 5.png"
     },
     {
@@ -91,9 +76,6 @@
       "base": 500,
       "counter": "claim"
      },
-     "base": 500,
-     "step": 200,
-     "unit": "Best Waves",
      "picture_file": "Menagerie Mission 6.png"
     },
     {
@@ -105,9 +87,6 @@
       "base": 5,
       "counter": "claim"
      },
-     "base": 5,
-     "step": 5,
-     "unit": "God Ranks",
      "picture_file": "Menagerie Mission 7.png"
     },
     {
@@ -119,9 +98,6 @@
       "base": 100,
       "counter": "claim"
      },
-     "base": 100,
-     "step": 10,
-     "unit": "Turkey Meal LVs",
      "picture_file": "Menagerie Mission 8.png"
     },
     {
@@ -133,9 +109,6 @@
       "base": 3,
       "counter": "claim"
      },
-     "base": 3,
-     "step": 1,
-     "unit": "Worker Class",
      "picture_file": "Menagerie Mission 9.png"
     },
     {
@@ -147,9 +120,6 @@
       "base": 9,
       "counter": "claim"
      },
-     "base": 9,
-     "step": 3,
-     "unit": "Minehead wins",
      "picture_file": "Menagerie Mission 10.png"
     },
     {
@@ -161,9 +131,6 @@
       "base": 40,
       "counter": "claim"
      },
-     "base": 40,
-     "step": 5,
-     "unit": "Sushi Types Cooked",
      "picture_file": "Menagerie Mission 11.png"
     },
     {
@@ -175,9 +142,6 @@
       "base": 14,
       "counter": "claim"
      },
-     "base": 14,
-     "step": 4,
-     "unit": "Successful Operations",
      "picture_file": "Menagerie Mission 12.png"
     },
     {
@@ -189,9 +153,6 @@
       "base": 400,
       "counter": "claim"
      },
-     "base": 400,
-     "step": 50,
-     "unit": "Opals Earned",
      "picture_file": "Menagerie Mission 13.png"
     },
     {
@@ -203,9 +164,6 @@
       "base": 1000,
       "counter": "claim"
      },
-     "base": 1000,
-     "step": 200,
-     "unit": "Glimbo Trades",
      "picture_file": "Menagerie Mission 14.png"
     },
     {
@@ -217,9 +175,6 @@
       "base": 150,
       "counter": "claim"
      },
-     "base": 150,
-     "step": 25,
-     "unit": "Button Presses",
      "picture_file": "Menagerie Mission 15.png"
     },
     {
@@ -231,9 +186,6 @@
       "base": 80,
       "counter": "claim"
      },
-     "base": 80,
-     "step": 10,
-     "unit": "Farming Stickers",
      "picture_file": "Menagerie Mission 16.png"
     },
     {
@@ -245,9 +197,6 @@
       "base": 35000,
       "counter": "claim"
      },
-     "base": 35000,
-     "step": 5000,
-     "unit": "Tome Score",
      "picture_file": "Menagerie Mission 17.png"
     },
     {
@@ -259,9 +208,6 @@
       "base": 60,
       "counter": "claim"
      },
-     "base": 60,
-     "step": 5,
-     "unit": "Rat King Crowns",
      "picture_file": "Menagerie Mission 18.png"
     },
     {
@@ -273,9 +219,6 @@
       "base": 210,
       "counter": "claim"
      },
-     "base": 210,
-     "step": 15,
-     "unit": "Artifact Findings",
      "picture_file": "Menagerie Mission 19.png"
     },
     {
@@ -287,9 +230,6 @@
       "base": 1700,
       "counter": "claim"
      },
-     "base": 1700,
-     "step": 50,
-     "unit": "Slab Items",
      "picture_file": "Menagerie Mission 20.png"
     },
     {
@@ -301,9 +241,6 @@
       "base": 10,
       "counter": "claim"
      },
-     "base": 10,
-     "step": 2,
-     "unit": "Copper Sample Digits",
      "picture_file": "Menagerie Mission 21.png"
     },
     {
@@ -315,9 +252,6 @@
       "base": 250,
       "counter": "claim"
      },
-     "base": 250,
-     "step": 30,
-     "unit": "Greenstacks",
      "picture_file": "Menagerie Mission 22.png"
     },
     {
@@ -329,9 +263,6 @@
       "base": 100,
       "counter": "claim"
      },
-     "base": 100,
-     "step": 25,
-     "unit": "Emperor Showdown",
      "picture_file": "Menagerie Mission 23.png"
     },
     {
@@ -343,9 +274,6 @@
       "base": 60,
       "counter": "claim"
      },
-     "base": 60,
-     "step": 20,
-     "unit": "Cavern Layer Removals",
      "picture_file": "Menagerie Mission 24.png"
     },
     {
@@ -357,9 +285,6 @@
       "base": 80,
       "counter": "claim"
      },
-     "base": 80,
-     "step": 10,
-     "unit": "Gaming Bits owned",
      "picture_file": "Menagerie Mission 25.png"
     },
     {
@@ -371,9 +296,6 @@
       "base": 20,
       "counter": "claim"
      },
-     "base": 20,
-     "step": 5,
-     "unit": "Fractal Megafeathers",
      "picture_file": "Menagerie Mission 26.png"
     },
     {
@@ -385,9 +307,6 @@
       "base": 6,
       "counter": "claim"
      },
-     "base": 6,
-     "step": 3,
-     "unit": "Eclectic Megafish",
      "picture_file": "Menagerie Mission 27.png"
     },
     {
@@ -399,9 +318,6 @@
       "base": 1,
       "counter": "claim"
      },
-     "base": 1,
-     "step": 2,
-     "unit": "Chromatic Megaflesh",
      "picture_file": "Menagerie Mission 28.png"
     },
     {
@@ -413,9 +329,6 @@
       "base": 1500,
       "counter": "claim"
      },
-     "base": 1500,
-     "step": 150,
-     "unit": "Palette LVs",
      "picture_file": "Menagerie Mission 29.png"
     },
     {
@@ -427,9 +340,6 @@
       "base": 25,
       "counter": "claim"
      },
-     "base": 25,
-     "step": 5,
-     "unit": "Summoning Boss Kills",
      "picture_file": "Menagerie Mission 30.png"
     },
     {
@@ -441,9 +351,6 @@
       "base": 25,
       "counter": "claim"
      },
-     "base": 25,
-     "step": 15,
-     "unit": "Deathnote Boss PTS",
      "picture_file": "Menagerie Mission 31.png"
     },
     {
@@ -455,9 +362,6 @@
       "base": 80,
       "counter": "claim"
      },
-     "base": 80,
-     "step": 10,
-     "unit": "Sigil LVs",
      "picture_file": "Menagerie Mission 32.png"
     },
     {
@@ -469,20 +373,14 @@
       "base": 150000,
       "counter": "claim"
      },
-     "base": 150000,
-     "step": 50000,
-     "unit": "total Killroy Prime kills",
      "picture_file": "Menagerie Mission 33.png"
     }
    ],
    "fields": [
-    "base",
     "number",
     "picture_file",
     "requirement",
-    "step",
-    "text",
-    "unit"
+    "text"
    ]
   },
   "unlocks": {
@@ -979,9 +877,13 @@
    },
    "values": {
     "shells_for_the_next_rank": "jsround(min(15, 1 + (min(1, floor(L / 3)) + (min(1, floor(L / 1)) + (min(8, floor(max(0, L - 5) / 5)) + (min(1, floor(L / 8)) + min(2, floor(L / 22))))))))",
+    "shells_for_the_next_rank_note": "min(15, 1 + min(1, ⌊Rank ÷ 3⌋) + min(1, Rank) + min(8, ⌊max(0, Rank − 5) ÷ 5⌋) + min(1, ⌊Rank ÷ 8⌋) + min(2, ⌊Rank ÷ 22⌋))",
     "shells_spent_reaching_it": "sumlevels(0, L, jsround(min(15, 1 + (min(1, floor(L / 3)) + (min(1, floor(L / 1)) + (min(8, floor(max(0, L - 5) / 5)) + (min(1, floor(L / 8)) + min(2, floor(L / 22)))))))))",
+    "shells_spent_reaching_it_note": "the Shells for the next rank, summed over Ranks 0 to Rank − 1",
     "unlocks_open": "min(25, jsround(min(7, L) + floor(max(0, L - 7) / 2)))",
-    "boosts_open": "min(25, jsround(min(6, L) + floor(max(0, L - 6) / 2)))"
+    "unlocks_open_note": "min(25, min(7, Rank) + ⌊max(0, Rank − 7) ÷ 2⌋)",
+    "boosts_open": "min(25, jsround(min(6, L) + floor(max(0, L - 6) / 2)))",
+    "boosts_open_note": "min(25, min(6, Rank) + ⌊max(0, Rank − 6) ÷ 2⌋)"
    },
    "rows": [
     {

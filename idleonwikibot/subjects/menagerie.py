@@ -21,6 +21,7 @@ look is ``Module:Menagerie``'s, the wiki's own since its first version.
 
 from __future__ import annotations
 
+import ast
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve
@@ -42,11 +43,58 @@ UNLOCK_PICTURE = "Menagerie Unlock {number}.png"
 BOOST_PICTURE = "Menagerie Boost {number}.png"
 
 
+#: What the rank box's formulas count, as a reader reads it.
+COUNTER = "Rank"
+#: The calculator's operators, as a reader writes them, and how tightly each binds.
+OPERATORS: dict[type[ast.operator], tuple[str, int]] = {
+    ast.Add: ("+", 1), ast.Sub: ("−", 1), ast.Mult: ("×", 2), ast.Div: ("÷", 2),
+}
+
+
+def notation(formula: str, named: dict[str, str] | None = None) -> str:
+    """A formula in the calculator's language written for a reader: ``⌊Rank ÷ 3⌋``.
+
+    ``floor`` is ``⌊ ⌋``; ``jsround`` of these whole-number sums is left out;
+    a division by 1 is the number itself; ``sumlevels(0, L, f)`` is the sum of
+    ``f`` over every rank below, ``f`` named by ``named`` where it is another output.
+    """
+    known = {ast.unparse(ast.parse(key, mode="eval").body): name for key, name in (named or {}).items()}
+    return _written(ast.parse(formula, mode="eval").body, 0, known)
+
+
+def _written(node: ast.expr, binding: int, named: dict[str, str] | None = None) -> str:
+    named = named or {}
+    if isinstance(node, ast.Name):
+        return COUNTER if node.id == "L" else node.id
+    if isinstance(node, ast.Constant):
+        return f"{node.value:g}" if isinstance(node.value, float) else str(node.value)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        name, args = node.func.id, node.args
+        if name == "floor":
+            inner = _written(args[0], 0, named)
+            return inner if inner == COUNTER else f"⌊{inner}⌋"
+        if name == "jsround":
+            return _written(args[0], binding, named)
+        if name == "sumlevels":
+            summed = named.get(ast.unparse(args[2]), _written(args[2], 0, named))
+            return f"{summed}, summed over Ranks {_written(args[0], 0, named)} to {COUNTER} − 1"
+        return f"{name}({', '.join(_written(one, 0, named) for one in args)})"
+    if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+        if isinstance(node.op, ast.Div) and isinstance(node.right, ast.Constant) and node.right.value == 1:
+            return _written(node.left, binding, named)
+        sign, strength = OPERATORS[type(node.op)]
+        # A sum or product reads the same however it is grouped; a difference or quotient does not.
+        grouped = isinstance(node.op, ast.Add | ast.Mult) and type(node.right) is ast.BinOp and type(node.right.op) is type(node.op)
+        text = f"{_written(node.left, strength, named)} {sign} {_written(node.right, strength if grouped else strength + 1, named)}"
+        return f"({text})" if strength < binding else text
+    raise ValueError(f"the rank box cannot write {ast.unparse(node)}")
+
+
 class Menagerie(Subject):
     """The Luminous Menagerie's missions, unlocks, boosts and ranks. ``Module:Menagerie`` lays them out."""
 
     missions = Table(
-        MenagerieMissionRepo, key="number", fields=("text", "requirement", "base", "step", "unit"),
+        MenagerieMissionRepo, key="number", fields=("text", "requirement"),
         files={"picture_file": MISSION_PICTURE},
     )
     unlocks = Table(
@@ -85,6 +133,15 @@ class Menagerie(Subject):
         return rows
 
     def rank_values(self) -> dict[str, str]:
-        """The rank box's outputs, by the names the module reads: the game's rules as formulas of the rank."""
+        """The rank box's outputs, by the names the module reads: each the game's rule as a
+        formula of the rank (``<name>``), and the same written for a reader (``<name>_note``),
+        which the box shows until a rank is typed."""
         repo: MenagerieRankRepo = self.source.repo(MenagerieRankRepo)
-        return {label.lower().replace(" ", "_"): formula for label, formula in repo.calculator()}
+        outputs = repo.calculator()
+        named = {formula: f"the {label}" for label, formula in outputs}
+        out: dict[str, str] = {}
+        for label, formula in outputs:
+            name = label.lower().replace(" ", "_")
+            out[name] = formula
+            out[f"{name}_note"] = notation(formula, named)
+        return out

@@ -10,6 +10,10 @@
 
 local T = require('Module:GameTable')
 
+-- Lumi is a currency: its coin, as the game draws it after a price, sits before
+-- every Lumi figure, as a coin does before its count.
+local LUMI = '[[File:Lumi Text Icon.png|link=Luminous Menagerie#Lumi|alt=Lumi]]'
+
 local layout = {}
 
 layout.missions = {
@@ -28,15 +32,6 @@ layout.missions = {
                 ['$'] = { kind = 'perLevel', field = 'requirement', before = '10<sup>', after = '</sup>' },
             },
         },
-        {
-            kind = 'number',
-            head = 'Requirement',
-            id = 'base',
-            field = 'base',
-            commas = true,
-            under = { { kind = 'plain', field = 'unit', small = true } },
-        },
-        { kind = 'number', head = 'Increase per Claim', id = 'step', field = 'step', commas = true },
     },
 }
 
@@ -54,13 +49,13 @@ layout.unlocks = {
         },
         { kind = 'amount', head = 'Lumi Rank', id = 'rank', field = 'rank' },
         { kind = 'text', head = 'Details', id = 'hover', field = 'hover', empty = '' },
-        { kind = 'number', head = 'Cost', id = 'cost', field = 'cost', after = ' Lumi', commas = true },
+        { kind = 'number', head = 'Cost', id = 'cost', field = 'cost', before = LUMI, commas = true },
     },
 }
 
 layout.boosts = {
     caption = 'Boosts',
-    title = 'text',
+    title = false,
     columns = {
         { kind = 'picture', head = 'Icon', id = 'picture', field = 'picture_file', size = 56 },
         {
@@ -80,8 +75,8 @@ layout.boosts = {
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'full',
-            unit = ' Lumi',
-            today = { kind = 'number', field = 'first_cost', after = ' Lumi', commas = true },
+            prefix = LUMI,
+            today = { kind = 'number', field = 'first_cost', before = 'Cost: ' .. LUMI, commas = true },
         },
     },
 }
@@ -90,17 +85,6 @@ layout.ranks = {
     caption = 'Menagerie Rank',
     form = 'table',
     level = false,
-    at_level = {
-        name = 'menagerieRank',
-        label = 'Rank',
-        least = 0,
-        outputs = {
-            { 'Shells for the next rank', { value = 'shells_for_the_next_rank' } },
-            { 'Shells spent reaching it', { value = 'shells_spent_reaching_it' } },
-            { 'Unlocks open', { value = 'unlocks_open' } },
-            { 'Boosts open', { value = 'boosts_open' } },
-        },
-    },
     columns = {
         { kind = 'amount', head = 'Rank', id = 'rank', field = 'rank' },
         { kind = 'amount', head = 'Shells to Next Rank', id = 'shells', field = 'shells' },
@@ -127,4 +111,40 @@ layout.ranks = {
     },
 }
 
-return T.subject('Menagerie', layout)
+-- The rank box over the ranks table: a rank typed in, then each output on its own
+-- line. Until a rank is typed a line shows its formula (the data page's
+-- <name>_note); the GameCalculator gadget then writes the value at that rank.
+local RANK_OUTPUTS = {
+    { 'Shells for the next rank', 'shells_for_the_next_rank' },
+    { 'Shells spent reaching it', 'shells_spent_reaching_it' },
+    { 'Unlocks open', 'unlocks_open' },
+    { 'Boosts open', 'boosts_open' },
+}
+
+local function rankBox(values)
+    local box = 'atmenagerieRank'
+    local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0">',
+        "<div class=\"gt-level\">'''Menagerie Rank''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
+        '" data-calculator-type="number" data-calculator-placeholder="Rank" data-calculator-min="0"' ..
+        ' data-calculator-size="6" style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></div>' }
+    for at, output in ipairs(RANK_OUTPUTS) do
+        local formula, note = values[output[2]], values[output[2] .. '_note'] or ''
+        if formula then
+            out[#out + 1] = "<div>'''" .. output[1] .. ":''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
+                '_' .. at .. '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. box .. ', ' ..
+                mw.text.encode(formula) .. ')" data-calculator-format="game" data-calculator-note="' ..
+                mw.text.encode(note) .. '">' .. mw.text.nowiki(note) .. '</span></div>'
+        end
+    end
+    out[#out + 1] = '</div>[[Category:Pages using gadget GameCalculator]]'
+    return table.concat(out)
+end
+
+local p = T.subject('Menagerie', layout)
+local drawRanks = p.ranks
+function p.ranks(frame)
+    return rankBox(T.values('Menagerie', 'ranks')) .. drawRanks(frame)
+end
+
+return p
