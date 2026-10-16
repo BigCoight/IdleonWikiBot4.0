@@ -36,6 +36,8 @@ Build 1.23 was captured 2026-10-17 (`generated/exported/latest/changelog.md`). T
 
 8. **Hand-listed bonuses get their stacking** (the maintainer, 2026-10-15): a list's `bonuses=` names a bonus its stat's formula does not read, so it draws no Stacks chip. Broken Time is read by `Town Skill Production`, but `Anvil Production Speed` and `Bubble Cauldron Speed` neither list it nor `include` that stat, though `Template:Skillingbonus/Smithing` (Anvil Production) and `/Alchemy` (Bubble Cauldrons) name it. Trace whether those speeds read the town-skill term; where they do, the stat `includes` it and the chip follows. Then list every `bonuses=` name on the Skillingbonus subpages that draws no chip, and resolve each the same way.
 
+6. **Sneaking's Floors redesigned** (the maintainer, 2026-10-17, with phone screenshots): one card per floor: the boss picture beside the floor number; the loot as a grid of item pictures with names under them (not a bulleted list wrapping every name); stealth as one line (Base) with the Mastery Rank values in a fold-out. Drafted at 375 px and desktop for the maintainer's go.
+
 ## How it runs
 
 1. **Read-only, a stop**: the dry run's changed pages and what changes on each; the new content and where each goes; the code lookups for item 3.
