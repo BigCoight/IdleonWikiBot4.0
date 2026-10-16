@@ -352,3 +352,9 @@ sha256 = "49a106e5ea60bd6eb3ec36173b7f43720a2805329d1fe08a4fada822c617165c"
 label = "1.22"
 steam_build = "25394689"
 manifest = "7258034139183582154"
+
+[[version]]
+sha256 = "a2657944c1f9e2dda4d58ed57ef2ede60d139078450fd536a5fb7bbb40b873a2"
+label = "1.23"
+steam_build = "25991044"
+manifest = false
