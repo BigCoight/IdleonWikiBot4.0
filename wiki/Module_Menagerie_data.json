@@ -877,13 +877,13 @@
    },
    "values": {
     "shells_for_the_next_rank": "jsround(min(15, 1 + (min(1, floor(L / 3)) + (min(1, floor(L / 1)) + (min(8, floor(max(0, L - 5) / 5)) + (min(1, floor(L / 8)) + min(2, floor(L / 22))))))))",
-    "shells_for_the_next_rank_note": "min(15, 1 + min(1, ⌊Rank ÷ 3⌋) + min(1, Rank) + min(8, ⌊max(0, Rank − 5) ÷ 5⌋) + min(1, ⌊Rank ÷ 8⌋) + min(2, ⌊Rank ÷ 22⌋))",
+    "shells_for_the_next_rank_note": "min(15, 1 + min(1, floor(Rank / 3)) + min(1, Rank) + min(8, floor(max(0, Rank - 5) / 5)) + min(1, floor(Rank / 8)) + min(2, floor(Rank / 22)))",
     "shells_spent_reaching_it": "sumlevels(0, L, jsround(min(15, 1 + (min(1, floor(L / 3)) + (min(1, floor(L / 1)) + (min(8, floor(max(0, L - 5) / 5)) + (min(1, floor(L / 8)) + min(2, floor(L / 22)))))))))",
-    "shells_spent_reaching_it_note": "the Shells for the next rank, summed over Ranks 0 to Rank − 1",
+    "shells_spent_reaching_it_note": "the Shells for the next rank, summed over Ranks 0 to Rank - 1",
     "unlocks_open": "min(25, jsround(min(7, L) + floor(max(0, L - 7) / 2)))",
-    "unlocks_open_note": "min(25, min(7, Rank) + ⌊max(0, Rank − 7) ÷ 2⌋)",
+    "unlocks_open_note": "min(25, min(7, Rank) + floor(max(0, Rank - 7) / 2))",
     "boosts_open": "min(25, jsround(min(6, L) + floor(max(0, L - 6) / 2)))",
-    "boosts_open_note": "min(25, min(6, Rank) + ⌊max(0, Rank − 6) ÷ 2⌋)"
+    "boosts_open_note": "min(25, min(6, Rank) + floor(max(0, Rank - 6) / 2))"
    },
    "rows": [
     {

@@ -125,10 +125,8 @@ def test_build_123_page(extracted: Callable[[str], Version]) -> None:
         "shells_spent_reaching_it", "shells_spent_reaching_it_note", "unlocks_open", "unlocks_open_note",
     ]
     # Each formula as the box shows it until a rank is typed.
-    assert values["unlocks_open_note"] == "min(25, min(7, Rank) + ⌊max(0, Rank − 7) ÷ 2⌋)"
-    assert values["shells_spent_reaching_it_note"] == (
-        "the Shells for the next rank, summed over Ranks 0 to Rank − 1"
-    )
+    assert values["unlocks_open_note"] == "min(25, min(7, Rank) + floor(max(0, Rank - 7) / 2))"
+    assert values["shells_spent_reaching_it_note"] == "the Shells for the next rank, summed over Ranks 0 to Rank - 1"
 
 
 def test_build_123_rank_box_agrees_with_every_rank(build: Loader) -> None:

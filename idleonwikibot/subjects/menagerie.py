@@ -45,16 +45,17 @@ BOOST_PICTURE = "Menagerie Boost {number}.png"
 
 #: What the rank box's formulas count, as a reader reads it.
 COUNTER = "Rank"
-#: The calculator's operators, as a reader writes them, and how tightly each binds.
+#: The calculator's operators, as the wiki's formulas write them (the game's own
+#: code: ``floor``, ``min``, ``*``, ``/``), and how tightly each binds.
 OPERATORS: dict[type[ast.operator], tuple[str, int]] = {
-    ast.Add: ("+", 1), ast.Sub: ("−", 1), ast.Mult: ("×", 2), ast.Div: ("÷", 2),
+    ast.Add: ("+", 1), ast.Sub: ("-", 1), ast.Mult: ("*", 2), ast.Div: ("/", 2),
 }
 
 
 def notation(formula: str, named: dict[str, str] | None = None) -> str:
-    """A formula in the calculator's language written for a reader: ``⌊Rank ÷ 3⌋``.
+    """A formula in the calculator's language written as the wiki writes formulas: ``floor(Rank / 3)``.
 
-    ``floor`` is ``⌊ ⌋``; ``jsround`` of these whole-number sums is left out;
+    The counter ``L`` is ``Rank``; ``jsround`` of these whole-number sums is left out;
     a division by 1 is the number itself; ``sumlevels(0, L, f)`` is the sum of
     ``f`` over every rank below, ``f`` named by ``named`` where it is another output.
     """
@@ -72,12 +73,12 @@ def _written(node: ast.expr, binding: int, named: dict[str, str] | None = None) 
         name, args = node.func.id, node.args
         if name == "floor":
             inner = _written(args[0], 0, named)
-            return inner if inner == COUNTER else f"⌊{inner}⌋"
+            return inner if inner == COUNTER else f"floor({inner})"
         if name == "jsround":
             return _written(args[0], binding, named)
         if name == "sumlevels":
             summed = named.get(ast.unparse(args[2]), _written(args[2], 0, named))
-            return f"{summed}, summed over Ranks {_written(args[0], 0, named)} to {COUNTER} − 1"
+            return f"{summed}, summed over Ranks {_written(args[0], 0, named)} to {COUNTER} - 1"
         return f"{name}({', '.join(_written(one, 0, named) for one in args)})"
     if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
         if isinstance(node.op, ast.Div) and isinstance(node.right, ast.Constant) and node.right.value == 1:
