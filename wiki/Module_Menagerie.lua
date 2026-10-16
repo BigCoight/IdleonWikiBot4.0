@@ -45,11 +45,11 @@ layout.unlocks = {
             head = 'Unlock',
             id = 'text',
             field = 'text',
-            fill = { ['$'] = { kind = 'number', field = 'odds', commas = true } },
+            fill = { ['$'] = { kind = 'amount', field = 'odds' } },
         },
         { kind = 'amount', head = 'Lumi Rank', id = 'rank', field = 'rank' },
         { kind = 'text', head = 'Details', id = 'hover', field = 'hover', empty = '' },
-        { kind = 'number', head = 'Cost', id = 'cost', field = 'cost', before = LUMI, commas = true },
+        { kind = 'amount', head = 'Cost', id = 'cost', field = 'cost', before = LUMI },
     },
 }
 
@@ -74,9 +74,9 @@ layout.boosts = {
             head = 'Cost',
             id = 'cost',
             formula = { field = 'cost_formula' },
-            format = 'full',
+            format = 'game',
             prefix = LUMI,
-            today = { kind = 'number', field = 'first_cost', before = LUMI, commas = true },
+            today = { kind = 'amount', field = 'first_cost', before = LUMI },
         },
     },
 }
@@ -95,7 +95,7 @@ layout.ranks = {
             id = 'unlock_text',
             field = 'unlock_text',
             empty = '',
-            fill = { ['$'] = { kind = 'number', field = 'unlock_odds', commas = true } },
+            fill = { ['$'] = { kind = 'amount', field = 'unlock_odds' } },
         },
         {
             kind = 'text',
