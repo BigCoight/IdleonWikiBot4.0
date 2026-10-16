@@ -1,24 +1,12 @@
 {
   "9": {"row": 9, "curve": null},
   "10": {"row": 10, "curve": null},
-  "15": {
-    "row": 15,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
-  "17": {
-    "row": 17,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
+  "15": {"row": 15, "curve": null},
+  "17": {"row": 17, "curve": null},
   "23": {"row": 23, "curve": null},
-  "29": {
-    "row": 29,
-    "curve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
+  "29": {"row": 29, "curve": null},
   "32": {"row": 32, "curve": null},
   "33": {"row": 33, "curve": null},
-  "34": {
-    "row": 34,
-    "curve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
+  "34": {"row": 34, "curve": null},
   "38": {"row": 38, "curve": null}
 }

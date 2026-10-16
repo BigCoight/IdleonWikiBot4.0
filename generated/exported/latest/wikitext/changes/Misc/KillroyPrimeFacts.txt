@@ -1,0 +1,762 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Killroy Prime Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|1|0}}
+{{patchnote|Kills required| |1|1}}
+{{patchnote|Damage percent| |1|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Kills required| |6|1}}
+{{patchnote|Damage percent| |2|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Kills required| |16|1}}
+{{patchnote|Damage percent| |3|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Kills required| |32|1}}
+{{patchnote|Damage percent| |4|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Kills required| |56|1}}
+{{patchnote|Damage percent| |5|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Kills required| |89|1}}
+{{patchnote|Damage percent| |6|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Kills required| |130|1}}
+{{patchnote|Damage percent| |7.000000000000001|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Kills required| |182|1}}
+{{patchnote|Damage percent| |8|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Kills required| |243|1}}
+{{patchnote|Damage percent| |9|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Kills required| |317|1}}
+{{patchnote|Damage percent| |10|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Kills required| |402|1}}
+{{patchnote|Damage percent| |11|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Kills required| |499|1}}
+{{patchnote|Damage percent| |12|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Kills required| |610|1}}
+{{patchnote|Damage percent| |13|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Kills required| |734|1}}
+{{patchnote|Damage percent| |14.000000000000002|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Kills required| |872|1}}
+{{patchnote|Damage percent| |15|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Kills required| |1024|1}}
+{{patchnote|Damage percent| |16|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Kills required| |1192|1}}
+{{patchnote|Damage percent| |17|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Kills required| |1375|1}}
+{{patchnote|Damage percent| |18|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Kills required| |1574|1}}
+{{patchnote|Damage percent| |19|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Kills required| |1789|1}}
+{{patchnote|Damage percent| |20|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Kills required| |2021|1}}
+{{patchnote|Damage percent| |21|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Kills required| |2271|1}}
+{{patchnote|Damage percent| |22|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Kills required| |2537|1}}
+{{patchnote|Damage percent| |23|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Kills required| |2822|1}}
+{{patchnote|Damage percent| |24|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Kills required| |3125|1}}
+{{patchnote|Damage percent| |25|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Kills required| |3447|1}}
+{{patchnote|Damage percent| |26|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Kills required| |3788|1}}
+{{patchnote|Damage percent| |27|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Kills required| |4149|1}}
+{{patchnote|Damage percent| |28.000000000000004|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Kills required| |4529|1}}
+{{patchnote|Damage percent| |28.999999999999996|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Kills required| |4930|1}}
+{{patchnote|Damage percent| |30|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Kills required| |5351|1}}
+{{patchnote|Damage percent| |31|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Kills required| |5793|1}}
+{{patchnote|Damage percent| |32|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Kills required| |6256|1}}
+{{patchnote|Damage percent| |33|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Kills required| |6741|1}}
+{{patchnote|Damage percent| |34|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Kills required| |7248|1}}
+{{patchnote|Damage percent| |35|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Kills required| |7776|1}}
+{{patchnote|Damage percent| |36|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Kills required| |8328|1}}
+{{patchnote|Damage percent| |37|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Kills required| |8902|1}}
+{{patchnote|Damage percent| |38|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Kills required| |9499|1}}
+{{patchnote|Damage percent| |39|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Kills required| |10120|1}}
+{{patchnote|Damage percent| |40|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Kills required| |10764|1}}
+{{patchnote|Damage percent| |41|1}}
+{{patchnote/bold|42|0}}
+{{patchnote|Kills required| |11433|1}}
+{{patchnote|Damage percent| |42|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Kills required| |12125|1}}
+{{patchnote|Damage percent| |43|1}}
+{{patchnote/bold|44|0}}
+{{patchnote|Kills required| |12842|1}}
+{{patchnote|Damage percent| |44|1}}
+{{patchnote/bold|45|0}}
+{{patchnote|Kills required| |13585|1}}
+{{patchnote|Damage percent| |45|1}}
+{{patchnote/bold|46|0}}
+{{patchnote|Kills required| |14352|1}}
+{{patchnote|Damage percent| |46|1}}
+{{patchnote/bold|47|0}}
+{{patchnote|Kills required| |15145|1}}
+{{patchnote|Damage percent| |47|1}}
+{{patchnote/bold|48|0}}
+{{patchnote|Kills required| |15963|1}}
+{{patchnote|Damage percent| |48|1}}
+{{patchnote/bold|49|0}}
+{{patchnote|Kills required| |16807|1}}
+{{patchnote|Damage percent| |49|1}}
+{{patchnote/bold|50|0}}
+{{patchnote|Kills required| |17678|1}}
+{{patchnote|Damage percent| |50|1}}
+{{patchnote/bold|51|0}}
+{{patchnote|Kills required| |18575|1}}
+{{patchnote|Damage percent| |51|1}}
+{{patchnote/bold|52|0}}
+{{patchnote|Kills required| |19499|1}}
+{{patchnote|Damage percent| |52|1}}
+{{patchnote/bold|53|0}}
+{{patchnote|Kills required| |20450|1}}
+{{patchnote|Damage percent| |53|1}}
+{{patchnote/bold|54|0}}
+{{patchnote|Kills required| |21429|1}}
+{{patchnote|Damage percent| |54|1}}
+{{patchnote/bold|55|0}}
+{{patchnote|Kills required| |22435|1}}
+{{patchnote|Damage percent| |55.00000000000001|1}}
+{{patchnote/bold|56|0}}
+{{patchnote|Kills required| |23468|1}}
+{{patchnote|Damage percent| |56.00000000000001|1}}
+{{patchnote/bold|57|0}}
+{{patchnote|Kills required| |24530|1}}
+{{patchnote|Damage percent| |56.99999999999999|1}}
+{{patchnote/bold|58|0}}
+{{patchnote|Kills required| |25620|1}}
+{{patchnote|Damage percent| |57.99999999999999|1}}
+{{patchnote/bold|59|0}}
+{{patchnote|Kills required| |26739|1}}
+{{patchnote|Damage percent| |59|1}}
+{{patchnote/bold|60|0}}
+{{patchnote|Kills required| |27886|1}}
+{{patchnote|Damage percent| |60|1}}
+{{patchnote/bold|61|0}}
+{{patchnote|Kills required| |29062|1}}
+{{patchnote|Damage percent| |61|1}}
+{{patchnote/bold|62|0}}
+{{patchnote|Kills required| |30268|1}}
+{{patchnote|Damage percent| |62|1}}
+{{patchnote/bold|63|0}}
+{{patchnote|Kills required| |31503|1}}
+{{patchnote|Damage percent| |63|1}}
+{{patchnote/bold|64|0}}
+{{patchnote|Kills required| |32768|1}}
+{{patchnote|Damage percent| |64|1}}
+{{patchnote/bold|65|0}}
+{{patchnote|Kills required| |34064|1}}
+{{patchnote|Damage percent| |65|1}}
+{{patchnote/bold|66|0}}
+{{patchnote|Kills required| |35389|1}}
+{{patchnote|Damage percent| |66|1}}
+{{patchnote/bold|67|0}}
+{{patchnote|Kills required| |36745|1}}
+{{patchnote|Damage percent| |67|1}}
+{{patchnote/bold|68|0}}
+{{patchnote|Kills required| |38131|1}}
+{{patchnote|Damage percent| |68|1}}
+{{patchnote/bold|69|0}}
+{{patchnote|Kills required| |39548|1}}
+{{patchnote|Damage percent| |69|1}}
+{{patchnote/bold|70|0}}
+{{patchnote|Kills required| |40997|1}}
+{{patchnote|Damage percent| |70|1}}
+{{patchnote/bold|71|0}}
+{{patchnote|Kills required| |42477|1}}
+{{patchnote|Damage percent| |71|1}}
+{{patchnote/bold|72|0}}
+{{patchnote|Kills required| |43988|1}}
+{{patchnote|Damage percent| |72|1}}
+{{patchnote/bold|73|0}}
+{{patchnote|Kills required| |45531|1}}
+{{patchnote|Damage percent| |73|1}}
+{{patchnote/bold|74|0}}
+{{patchnote|Kills required| |47107|1}}
+{{patchnote|Damage percent| |74|1}}
+{{patchnote/bold|75|0}}
+{{patchnote|Kills required| |48714|1}}
+{{patchnote|Damage percent| |75|1}}
+{{patchnote/bold|76|0}}
+{{patchnote|Kills required| |50355|1}}
+{{patchnote|Damage percent| |76|1}}
+{{patchnote/bold|77|0}}
+{{patchnote|Kills required| |52027|1}}
+{{patchnote|Damage percent| |77|1}}
+{{patchnote/bold|78|0}}
+{{patchnote|Kills required| |53733|1}}
+{{patchnote|Damage percent| |78|1}}
+{{patchnote/bold|79|0}}
+{{patchnote|Kills required| |55472|1}}
+{{patchnote|Damage percent| |79|1}}
+{{patchnote/bold|80|0}}
+{{patchnote|Kills required| |57244|1}}
+{{patchnote|Damage percent| |80|1}}
+{{patchnote/bold|81|0}}
+{{patchnote|Kills required| |59049|1}}
+{{patchnote|Damage percent| |81|1}}
+{{patchnote/bold|82|0}}
+{{patchnote|Kills required| |60889|1}}
+{{patchnote|Damage percent| |82|1}}
+{{patchnote/bold|83|0}}
+{{patchnote|Kills required| |62762|1}}
+{{patchnote|Damage percent| |83|1}}
+{{patchnote/bold|84|0}}
+{{patchnote|Kills required| |64670|1}}
+{{patchnote|Damage percent| |84|1}}
+{{patchnote/bold|85|0}}
+{{patchnote|Kills required| |66612|1}}
+{{patchnote|Damage percent| |85|1}}
+{{patchnote/bold|86|0}}
+{{patchnote|Kills required| |68588|1}}
+{{patchnote|Damage percent| |86|1}}
+{{patchnote/bold|87|0}}
+{{patchnote|Kills required| |70599|1}}
+{{patchnote|Damage percent| |87|1}}
+{{patchnote/bold|88|0}}
+{{patchnote|Kills required| |72646|1}}
+{{patchnote|Damage percent| |88|1}}
+{{patchnote/bold|89|0}}
+{{patchnote|Kills required| |74727|1}}
+{{patchnote|Damage percent| |89|1}}
+{{patchnote/bold|90|0}}
+{{patchnote|Kills required| |76844|1}}
+{{patchnote|Damage percent| |90|1}}
+{{patchnote/bold|91|0}}
+{{patchnote|Kills required| |78996|1}}
+{{patchnote|Damage percent| |91|1}}
+{{patchnote/bold|92|0}}
+{{patchnote|Kills required| |81184|1}}
+{{patchnote|Damage percent| |92|1}}
+{{patchnote/bold|93|0}}
+{{patchnote|Kills required| |83408|1}}
+{{patchnote|Damage percent| |93|1}}
+{{patchnote/bold|94|0}}
+{{patchnote|Kills required| |85669|1}}
+{{patchnote|Damage percent| |94|1}}
+{{patchnote/bold|95|0}}
+{{patchnote|Kills required| |87965|1}}
+{{patchnote|Damage percent| |95|1}}
+{{patchnote/bold|96|0}}
+{{patchnote|Kills required| |90298|1}}
+{{patchnote|Damage percent| |96|1}}
+{{patchnote/bold|97|0}}
+{{patchnote|Kills required| |92668|1}}
+{{patchnote|Damage percent| |97|1}}
+{{patchnote/bold|98|0}}
+{{patchnote|Kills required| |95075|1}}
+{{patchnote|Damage percent| |98|1}}
+{{patchnote/bold|99|0}}
+{{patchnote|Kills required| |97519|1}}
+{{patchnote|Damage percent| |99|1}}
+{{patchnote/bold|100|0}}
+{{patchnote|Kills required| |100000|1}}
+{{patchnote|Damage percent| |100|1}}
+{{patchnote/bold|101|0}}
+{{patchnote|Kills required| |102519|1}}
+{{patchnote|Damage percent| |101|1}}
+{{patchnote/bold|102|0}}
+{{patchnote|Kills required| |105076|1}}
+{{patchnote|Damage percent| |102|1}}
+{{patchnote/bold|103|0}}
+{{patchnote|Kills required| |107670|1}}
+{{patchnote|Damage percent| |103|1}}
+{{patchnote/bold|104|0}}
+{{patchnote|Kills required| |110302|1}}
+{{patchnote|Damage percent| |104|1}}
+{{patchnote/bold|105|0}}
+{{patchnote|Kills required| |112973|1}}
+{{patchnote|Damage percent| |105|1}}
+{{patchnote/bold|106|0}}
+{{patchnote|Kills required| |115682|1}}
+{{patchnote|Damage percent| |106|1}}
+{{patchnote/bold|107|0}}
+{{patchnote|Kills required| |118430|1}}
+{{patchnote|Damage percent| |107|1}}
+{{patchnote/bold|108|0}}
+{{patchnote|Kills required| |121216|1}}
+{{patchnote|Damage percent| |108|1}}
+{{patchnote/bold|109|0}}
+{{patchnote|Kills required| |124042|1}}
+{{patchnote|Damage percent| |109.00000000000001|1}}
+{{patchnote/bold|110|0}}
+{{patchnote|Kills required| |126906|1}}
+{{patchnote|Damage percent| |110.00000000000001|1}}
+{{patchnote/bold|111|0}}
+{{patchnote|Kills required| |129810|1}}
+{{patchnote|Damage percent| |111.00000000000001|1}}
+{{patchnote/bold|112|0}}
+{{patchnote|Kills required| |132754|1}}
+{{patchnote|Damage percent| |112.00000000000001|1}}
+{{patchnote/bold|113|0}}
+{{patchnote|Kills required| |135737|1}}
+{{patchnote|Damage percent| |112.99999999999999|1}}
+{{patchnote/bold|114|0}}
+{{patchnote|Kills required| |138760|1}}
+{{patchnote|Damage percent| |113.99999999999999|1}}
+{{patchnote/bold|115|0}}
+{{patchnote|Kills required| |141823|1}}
+{{patchnote|Damage percent| |114.99999999999999|1}}
+{{patchnote/bold|116|0}}
+{{patchnote|Kills required| |144926|1}}
+{{patchnote|Damage percent| |115.99999999999999|1}}
+{{patchnote/bold|117|0}}
+{{patchnote|Kills required| |148070|1}}
+{{patchnote|Damage percent| |117|1}}
+{{patchnote/bold|118|0}}
+{{patchnote|Kills required| |151254|1}}
+{{patchnote|Damage percent| |118|1}}
+{{patchnote/bold|119|0}}
+{{patchnote|Kills required| |154479|1}}
+{{patchnote|Damage percent| |119|1}}
+{{patchnote/bold|120|0}}
+{{patchnote|Kills required| |157745|1}}
+{{patchnote|Damage percent| |120|1}}
+{{patchnote/bold|121|0}}
+{{patchnote|Kills required| |161051|1}}
+{{patchnote|Damage percent| |121|1}}
+{{patchnote/bold|122|0}}
+{{patchnote|Kills required| |164400|1}}
+{{patchnote|Damage percent| |122|1}}
+{{patchnote/bold|123|0}}
+{{patchnote|Kills required| |167789|1}}
+{{patchnote|Damage percent| |123|1}}
+{{patchnote/bold|124|0}}
+{{patchnote|Kills required| |171220|1}}
+{{patchnote|Damage percent| |124|1}}
+{{patchnote/bold|125|0}}
+{{patchnote|Kills required| |174693|1}}
+{{patchnote|Damage percent| |125|1}}
+{{patchnote/bold|126|0}}
+{{patchnote|Kills required| |178208|1}}
+{{patchnote|Damage percent| |126|1}}
+{{patchnote/bold|127|0}}
+{{patchnote|Kills required| |181765|1}}
+{{patchnote|Damage percent| |127|1}}
+{{patchnote/bold|128|0}}
+{{patchnote|Kills required| |185364|1}}
+{{patchnote|Damage percent| |128|1}}
+{{patchnote/bold|129|0}}
+{{patchnote|Kills required| |189006|1}}
+{{patchnote|Damage percent| |129|1}}
+{{patchnote/bold|130|0}}
+{{patchnote|Kills required| |192690|1}}
+{{patchnote|Damage percent| |130|1}}
+{{patchnote/bold|131|0}}
+{{patchnote|Kills required| |196417|1}}
+{{patchnote|Damage percent| |131|1}}
+{{patchnote/bold|132|0}}
+{{patchnote|Kills required| |200187|1}}
+{{patchnote|Damage percent| |132|1}}
+{{patchnote/bold|133|0}}
+{{patchnote|Kills required| |204000|1}}
+{{patchnote|Damage percent| |133|1}}
+{{patchnote/bold|134|0}}
+{{patchnote|Kills required| |207856|1}}
+{{patchnote|Damage percent| |134|1}}
+{{patchnote/bold|135|0}}
+{{patchnote|Kills required| |211756|1}}
+{{patchnote|Damage percent| |135|1}}
+{{patchnote/bold|136|0}}
+{{patchnote|Kills required| |215699|1}}
+{{patchnote|Damage percent| |136|1}}
+{{patchnote/bold|137|0}}
+{{patchnote|Kills required| |219686|1}}
+{{patchnote|Damage percent| |137|1}}
+{{patchnote/bold|138|0}}
+{{patchnote|Kills required| |223717|1}}
+{{patchnote|Damage percent| |138|1}}
+{{patchnote/bold|139|0}}
+{{patchnote|Kills required| |227792|1}}
+{{patchnote|Damage percent| |139|1}}
+{{patchnote/bold|140|0}}
+{{patchnote|Kills required| |231911|1}}
+{{patchnote|Damage percent| |140|1}}
+{{patchnote/bold|141|0}}
+{{patchnote|Kills required| |236074|1}}
+{{patchnote|Damage percent| |141|1}}
+{{patchnote/bold|142|0}}
+{{patchnote|Kills required| |240282|1}}
+{{patchnote|Damage percent| |142|1}}
+{{patchnote/bold|143|0}}
+{{patchnote|Kills required| |244535|1}}
+{{patchnote|Damage percent| |143|1}}
+{{patchnote/bold|144|0}}
+{{patchnote|Kills required| |248832|1}}
+{{patchnote|Damage percent| |144|1}}
+{{patchnote/bold|145|0}}
+{{patchnote|Kills required| |253175|1}}
+{{patchnote|Damage percent| |145|1}}
+{{patchnote/bold|146|0}}
+{{patchnote|Kills required| |257563|1}}
+{{patchnote|Damage percent| |146|1}}
+{{patchnote/bold|147|0}}
+{{patchnote|Kills required| |261996|1}}
+{{patchnote|Damage percent| |147|1}}
+{{patchnote/bold|148|0}}
+{{patchnote|Kills required| |266474|1}}
+{{patchnote|Damage percent| |148|1}}
+{{patchnote/bold|149|0}}
+{{patchnote|Kills required| |270998|1}}
+{{patchnote|Damage percent| |149|1}}
+{{patchnote/bold|150|0}}
+{{patchnote|Kills required| |275568|1}}
+{{patchnote|Damage percent| |150|1}}
+{{patchnote/bold|151|0}}
+{{patchnote|Kills required| |280184|1}}
+{{patchnote|Damage percent| |151|1}}
+{{patchnote/bold|152|0}}
+{{patchnote|Kills required| |284846|1}}
+{{patchnote|Damage percent| |152|1}}
+{{patchnote/bold|153|0}}
+{{patchnote|Kills required| |289554|1}}
+{{patchnote|Damage percent| |153|1}}
+{{patchnote/bold|154|0}}
+{{patchnote|Kills required| |294308|1}}
+{{patchnote|Damage percent| |154|1}}
+{{patchnote/bold|155|0}}
+{{patchnote|Kills required| |299109|1}}
+{{patchnote|Damage percent| |155|1}}
+{{patchnote/bold|156|0}}
+{{patchnote|Kills required| |303957|1}}
+{{patchnote|Damage percent| |156|1}}
+{{patchnote/bold|157|0}}
+{{patchnote|Kills required| |308852|1}}
+{{patchnote|Damage percent| |157|1}}
+{{patchnote/bold|158|0}}
+{{patchnote|Kills required| |313793|1}}
+{{patchnote|Damage percent| |158|1}}
+{{patchnote/bold|159|0}}
+{{patchnote|Kills required| |318782|1}}
+{{patchnote|Damage percent| |159|1}}
+{{patchnote/bold|160|0}}
+{{patchnote|Kills required| |323818|1}}
+{{patchnote|Damage percent| |160|1}}
+{{patchnote/bold|161|0}}
+{{patchnote|Kills required| |328901|1}}
+{{patchnote|Damage percent| |161|1}}
+{{patchnote/bold|162|0}}
+{{patchnote|Kills required| |334032|1}}
+{{patchnote|Damage percent| |162|1}}
+{{patchnote/bold|163|0}}
+{{patchnote|Kills required| |339211|1}}
+{{patchnote|Damage percent| |163|1}}
+{{patchnote/bold|164|0}}
+{{patchnote|Kills required| |344437|1}}
+{{patchnote|Damage percent| |164|1}}
+{{patchnote/bold|165|0}}
+{{patchnote|Kills required| |349712|1}}
+{{patchnote|Damage percent| |165|1}}
+{{patchnote/bold|166|0}}
+{{patchnote|Kills required| |355035|1}}
+{{patchnote|Damage percent| |166|1}}
+{{patchnote/bold|167|0}}
+{{patchnote|Kills required| |360406|1}}
+{{patchnote|Damage percent| |167|1}}
+{{patchnote/bold|168|0}}
+{{patchnote|Kills required| |365825|1}}
+{{patchnote|Damage percent| |168|1}}
+{{patchnote/bold|169|0}}
+{{patchnote|Kills required| |371293|1}}
+{{patchnote|Damage percent| |169|1}}
+{{patchnote/bold|170|0}}
+{{patchnote|Kills required| |376810|1}}
+{{patchnote|Damage percent| |170|1}}
+{{patchnote/bold|171|0}}
+{{patchnote|Kills required| |382376|1}}
+{{patchnote|Damage percent| |171|1}}
+{{patchnote/bold|172|0}}
+{{patchnote|Kills required| |387991|1}}
+{{patchnote|Damage percent| |172|1}}
+{{patchnote/bold|173|0}}
+{{patchnote|Kills required| |393655|1}}
+{{patchnote|Damage percent| |173|1}}
+{{patchnote/bold|174|0}}
+{{patchnote|Kills required| |399368|1}}
+{{patchnote|Damage percent| |174|1}}
+{{patchnote/bold|175|0}}
+{{patchnote|Kills required| |405131|1}}
+{{patchnote|Damage percent| |175|1}}
+{{patchnote/bold|176|0}}
+{{patchnote|Kills required| |410944|1}}
+{{patchnote|Damage percent| |176|1}}
+{{patchnote/bold|177|0}}
+{{patchnote|Kills required| |416806|1}}
+{{patchnote|Damage percent| |177|1}}
+{{patchnote/bold|178|0}}
+{{patchnote|Kills required| |422718|1}}
+{{patchnote|Damage percent| |178|1}}
+{{patchnote/bold|179|0}}
+{{patchnote|Kills required| |428680|1}}
+{{patchnote|Damage percent| |179|1}}
+{{patchnote/bold|180|0}}
+{{patchnote|Kills required| |434692|1}}
+{{patchnote|Damage percent| |180|1}}
+{{patchnote/bold|181|0}}
+{{patchnote|Kills required| |440755|1}}
+{{patchnote|Damage percent| |181|1}}
+{{patchnote/bold|182|0}}
+{{patchnote|Kills required| |446868|1}}
+{{patchnote|Damage percent| |182|1}}
+{{patchnote/bold|183|0}}
+{{patchnote|Kills required| |453031|1}}
+{{patchnote|Damage percent| |183|1}}
+{{patchnote/bold|184|0}}
+{{patchnote|Kills required| |459246|1}}
+{{patchnote|Damage percent| |184|1}}
+{{patchnote/bold|185|0}}
+{{patchnote|Kills required| |465511|1}}
+{{patchnote|Damage percent| |185|1}}
+{{patchnote/bold|186|0}}
+{{patchnote|Kills required| |471827|1}}
+{{patchnote|Damage percent| |186|1}}
+{{patchnote/bold|187|0}}
+{{patchnote|Kills required| |478194|1}}
+{{patchnote|Damage percent| |187|1}}
+{{patchnote/bold|188|0}}
+{{patchnote|Kills required| |484613|1}}
+{{patchnote|Damage percent| |188|1}}
+{{patchnote/bold|189|0}}
+{{patchnote|Kills required| |491083|1}}
+{{patchnote|Damage percent| |189|1}}
+{{patchnote/bold|190|0}}
+{{patchnote|Kills required| |497605|1}}
+{{patchnote|Damage percent| |190|1}}
+{{patchnote/bold|191|0}}
+{{patchnote|Kills required| |504178|1}}
+{{patchnote|Damage percent| |191|1}}
+{{patchnote/bold|192|0}}
+{{patchnote|Kills required| |510803|1}}
+{{patchnote|Damage percent| |192|1}}
+{{patchnote/bold|193|0}}
+{{patchnote|Kills required| |517480|1}}
+{{patchnote|Damage percent| |193|1}}
+{{patchnote/bold|194|0}}
+{{patchnote|Kills required| |524209|1}}
+{{patchnote|Damage percent| |194|1}}
+{{patchnote/bold|195|0}}
+{{patchnote|Kills required| |530991|1}}
+{{patchnote|Damage percent| |195|1}}
+{{patchnote/bold|196|0}}
+{{patchnote|Kills required| |537824|1}}
+{{patchnote|Damage percent| |196|1}}
+{{patchnote/bold|197|0}}
+{{patchnote|Kills required| |544711|1}}
+{{patchnote|Damage percent| |197|1}}
+{{patchnote/bold|198|0}}
+{{patchnote|Kills required| |551650|1}}
+{{patchnote|Damage percent| |198|1}}
+{{patchnote/bold|199|0}}
+{{patchnote|Kills required| |558641|1}}
+{{patchnote|Damage percent| |199|1}}
+{{patchnote/bold|200|0}}
+{{patchnote|Kills required| |565686|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|201|0}}
+{{patchnote|Kills required| |572784|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|202|0}}
+{{patchnote|Kills required| |579934|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|203|0}}
+{{patchnote|Kills required| |587138|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|204|0}}
+{{patchnote|Kills required| |594396|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|205|0}}
+{{patchnote|Kills required| |601707|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|206|0}}
+{{patchnote|Kills required| |609072|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|207|0}}
+{{patchnote|Kills required| |616490|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|208|0}}
+{{patchnote|Kills required| |623963|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|209|0}}
+{{patchnote|Kills required| |631489|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|210|0}}
+{{patchnote|Kills required| |639070|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|211|0}}
+{{patchnote|Kills required| |646705|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|212|0}}
+{{patchnote|Kills required| |654395|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|213|0}}
+{{patchnote|Kills required| |662139|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|214|0}}
+{{patchnote|Kills required| |669938|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|215|0}}
+{{patchnote|Kills required| |677792|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|216|0}}
+{{patchnote|Kills required| |685701|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|217|0}}
+{{patchnote|Kills required| |693665|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|218|0}}
+{{patchnote|Kills required| |701684|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|219|0}}
+{{patchnote|Kills required| |709758|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|220|0}}
+{{patchnote|Kills required| |717889|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|221|0}}
+{{patchnote|Kills required| |726074|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|222|0}}
+{{patchnote|Kills required| |734316|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|223|0}}
+{{patchnote|Kills required| |742613|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|224|0}}
+{{patchnote|Kills required| |750966|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|225|0}}
+{{patchnote|Kills required| |759375|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|226|0}}
+{{patchnote|Kills required| |767841|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|227|0}}
+{{patchnote|Kills required| |776363|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|228|0}}
+{{patchnote|Kills required| |784942|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|229|0}}
+{{patchnote|Kills required| |793577|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|230|0}}
+{{patchnote|Kills required| |802269|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|231|0}}
+{{patchnote|Kills required| |811017|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|232|0}}
+{{patchnote|Kills required| |819823|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|233|0}}
+{{patchnote|Kills required| |828686|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|234|0}}
+{{patchnote|Kills required| |837606|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|235|0}}
+{{patchnote|Kills required| |846584|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|236|0}}
+{{patchnote|Kills required| |855619|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|237|0}}
+{{patchnote|Kills required| |864711|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|238|0}}
+{{patchnote|Kills required| |873862|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|239|0}}
+{{patchnote|Kills required| |883070|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|240|0}}
+{{patchnote|Kills required| |892336|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|241|0}}
+{{patchnote|Kills required| |901660|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|242|0}}
+{{patchnote|Kills required| |911043|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|243|0}}
+{{patchnote|Kills required| |920483|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|244|0}}
+{{patchnote|Kills required| |929983|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|245|0}}
+{{patchnote|Kills required| |939540|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|246|0}}
+{{patchnote|Kills required| |949157|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|247|0}}
+{{patchnote|Kills required| |958832|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|248|0}}
+{{patchnote|Kills required| |968566|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|249|0}}
+{{patchnote|Kills required| |978360|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|250|0}}
+{{patchnote|Kills required| |988212|1}}
+{{patchnote|Damage percent| |200|1}}
+{{patchnote/bold|251|0}}
+{{patchnote|Kills required| |998124|1}}
+{{patchnote|Damage percent| |200|1}}
+|}
+
+</div></div>

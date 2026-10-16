@@ -61,15 +61,7 @@ export const initSushiUpgradeFillsRepo = () => {
         }),
         new SushiUpgradeFillBase(5, <SushiUpgradeFillModel>{
             "row": 6,
-            "curve": {
-                "kind": "add",
-                "per": 1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new SushiUpgradeFillBase(6, <SushiUpgradeFillModel>{
             "row": 8,
@@ -161,15 +153,7 @@ export const initSushiUpgradeFillsRepo = () => {
         }),
         new SushiUpgradeFillBase(14, <SushiUpgradeFillModel>{
             "row": 22,
-            "curve": {
-                "kind": "add",
-                "per": 1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new SushiUpgradeFillBase(15, <SushiUpgradeFillModel>{
             "row": 25,
@@ -209,27 +193,11 @@ export const initSushiUpgradeFillsRepo = () => {
         }),
         new SushiUpgradeFillBase(20, <SushiUpgradeFillModel>{
             "row": 36,
-            "curve": {
-                "kind": "cheaper",
-                "per": 1,
-                "base": 0,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new SushiUpgradeFillBase(21, <SushiUpgradeFillModel>{
             "row": 37,
-            "curve": {
-                "kind": "add",
-                "per": 0.1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         })    
 ]
 }

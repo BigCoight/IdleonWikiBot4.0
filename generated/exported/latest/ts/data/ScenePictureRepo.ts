@@ -1296,171 +1296,179 @@ export const initScenePictureRepo = () => {
         }),
         new ScenePictureBase(322, <ScenePictureModel>{
             "map": 300,
-            "picture": "Fishie5"
+            "picture": "LilMena"
         }),
         new ScenePictureBase(323, <ScenePictureModel>{
             "map": 300,
-            "picture": "Fishie1"
+            "picture": "Fishie5"
         }),
         new ScenePictureBase(324, <ScenePictureModel>{
             "map": 300,
-            "picture": "Fishie2"
+            "picture": "Fishie1"
         }),
         new ScenePictureBase(325, <ScenePictureModel>{
             "map": 300,
-            "picture": "Fishie3"
+            "picture": "Fishie2"
         }),
         new ScenePictureBase(326, <ScenePictureModel>{
             "map": 300,
-            "picture": "Fishie4"
+            "picture": "Fishie3"
         }),
         new ScenePictureBase(327, <ScenePictureModel>{
             "map": 300,
-            "picture": "Fishie0"
+            "picture": "Fishie4"
         }),
         new ScenePictureBase(328, <ScenePictureModel>{
             "map": 300,
-            "picture": "butler"
+            "picture": "Fishie0"
         }),
         new ScenePictureBase(329, <ScenePictureModel>{
             "map": 300,
-            "picture": "Whale"
+            "picture": "butler"
         }),
         new ScenePictureBase(330, <ScenePictureModel>{
             "map": 300,
-            "picture": "Ballot2"
+            "picture": "Whale"
         }),
         new ScenePictureBase(331, <ScenePictureModel>{
             "map": 300,
-            "picture": "Research_Desk"
+            "picture": "Ballot2"
         }),
         new ScenePictureBase(332, <ScenePictureModel>{
             "map": 300,
-            "picture": "Research_Paper"
+            "picture": "Research_Desk"
         }),
         new ScenePictureBase(333, <ScenePictureModel>{
             "map": 300,
-            "picture": "Coolral"
+            "picture": "Research_Paper"
         }),
         new ScenePictureBase(334, <ScenePictureModel>{
             "map": 300,
-            "picture": "9"
+            "picture": "Coolral"
         }),
         new ScenePictureBase(335, <ScenePictureModel>{
+            "map": 300,
+            "picture": "9"
+        }),
+        new ScenePictureBase(336, <ScenePictureModel>{
             "map": 301,
             "picture": "KillDialogueEarly"
         }),
-        new ScenePictureBase(336, <ScenePictureModel>{
+        new ScenePictureBase(337, <ScenePictureModel>{
             "map": 302,
             "picture": "Zenelith"
         }),
-        new ScenePictureBase(337, <ScenePictureModel>{
+        new ScenePictureBase(338, <ScenePictureModel>{
             "map": 303,
             "picture": "Snootie"
         }),
-        new ScenePictureBase(338, <ScenePictureModel>{
+        new ScenePictureBase(339, <ScenePictureModel>{
             "map": 304,
             "picture": "CoralRed"
         }),
-        new ScenePictureBase(339, <ScenePictureModel>{
-            "map": 305,
-            "picture": "KillDialogueEarly"
-        }),
         new ScenePictureBase(340, <ScenePictureModel>{
             "map": 305,
-            "picture": "Volcane"
+            "picture": "KillDialogueEarly"
         }),
         new ScenePictureBase(341, <ScenePictureModel>{
             "map": 305,
-            "picture": "CoralBoi"
+            "picture": "Volcane"
         }),
         new ScenePictureBase(342, <ScenePictureModel>{
-            "map": 306,
-            "picture": "KillDialogueEarly"
+            "map": 305,
+            "picture": "CoralBoi"
         }),
         new ScenePictureBase(343, <ScenePictureModel>{
-            "map": 307,
+            "map": 306,
             "picture": "KillDialogueEarly"
         }),
         new ScenePictureBase(344, <ScenePictureModel>{
             "map": 307,
-            "picture": "Skull"
+            "picture": "KillDialogueEarly"
         }),
         new ScenePictureBase(345, <ScenePictureModel>{
             "map": 307,
-            "picture": "Sad_Urie"
+            "picture": "Skull"
         }),
         new ScenePictureBase(346, <ScenePictureModel>{
-            "map": 308,
-            "picture": "fire"
+            "map": 307,
+            "picture": "Sad_Urie"
         }),
         new ScenePictureBase(347, <ScenePictureModel>{
             "map": 308,
-            "picture": "Worship"
+            "picture": "fire"
         }),
         new ScenePictureBase(348, <ScenePictureModel>{
             "map": 308,
-            "picture": "Bloo_Radley"
+            "picture": "Worship"
         }),
         new ScenePictureBase(349, <ScenePictureModel>{
             "map": 308,
-            "picture": "Bloohome"
+            "picture": "Bloo_Radley"
         }),
         new ScenePictureBase(350, <ScenePictureModel>{
-            "map": 309,
-            "picture": "Bloo_Radley"
+            "map": 308,
+            "picture": "Bloohome"
         }),
         new ScenePictureBase(351, <ScenePictureModel>{
             "map": 309,
-            "picture": "Bloohome"
+            "picture": "Bloo_Radley"
         }),
         new ScenePictureBase(352, <ScenePictureModel>{
+            "map": 309,
+            "picture": "Bloohome"
+        }),
+        new ScenePictureBase(353, <ScenePictureModel>{
             "map": 310,
             "picture": "Construb"
         }),
-        new ScenePictureBase(353, <ScenePictureModel>{
+        new ScenePictureBase(354, <ScenePictureModel>{
             "map": 312,
             "picture": "KillDialogueEarly"
         }),
-        new ScenePictureBase(354, <ScenePictureModel>{
+        new ScenePictureBase(355, <ScenePictureModel>{
             "map": 312,
             "picture": "Coralcave_Prince"
         }),
-        new ScenePictureBase(355, <ScenePictureModel>{
-            "map": 316,
-            "picture": "KillDialogueEarly"
-        }),
         new ScenePictureBase(356, <ScenePictureModel>{
-            "map": 317,
+            "map": 316,
             "picture": "KillDialogueEarly"
         }),
         new ScenePictureBase(357, <ScenePictureModel>{
             "map": 317,
-            "picture": "PirateShop"
+            "picture": "KillDialogueEarly"
         }),
         new ScenePictureBase(358, <ScenePictureModel>{
+            "map": 317,
+            "picture": "PirateShop"
+        }),
+        new ScenePictureBase(359, <ScenePictureModel>{
             "map": 318,
             "picture": "SushiKitchen"
         }),
-        new ScenePictureBase(359, <ScenePictureModel>{
+        new ScenePictureBase(360, <ScenePictureModel>{
             "map": 319,
             "picture": "JellyCube"
         }),
-        new ScenePictureBase(360, <ScenePictureModel>{
+        new ScenePictureBase(361, <ScenePictureModel>{
             "map": 321,
             "picture": "ButtonG"
         }),
-        new ScenePictureBase(361, <ScenePictureModel>{
+        new ScenePictureBase(362, <ScenePictureModel>{
             "map": 321,
             "picture": "ButtongGglow"
         }),
-        new ScenePictureBase(362, <ScenePictureModel>{
+        new ScenePictureBase(363, <ScenePictureModel>{
             "map": 43,
             "picture": "RGstat"
         }),
-        new ScenePictureBase(363, <ScenePictureModel>{
+        new ScenePictureBase(364, <ScenePictureModel>{
             "map": 43,
             "picture": "RGstatC"
+        }),
+        new ScenePictureBase(365, <ScenePictureModel>{
+            "map": 324,
+            "picture": "Jelliefish"
         })    
 ]
 }

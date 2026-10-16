@@ -1,0 +1,272 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Rift Level}}
+{{patchnote/bold|1|0}}
+{{patchnote|Monster| |slimeG|1}}
+{{patchnote|Health| |5000000|1}}
+{{patchnote|Task| |DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR...|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Monster| |frogG|1}}
+{{patchnote|Health| |5560000.000000001|1}}
+{{patchnote|Task| |COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WITHIN_60_MINUTES._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Monster| |crabcakeB|1}}
+{{patchnote|Health| |6204980.000000001|1}}
+{{patchnote|Task| |DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Monster| |potato|1}}
+{{patchnote|Health| |6949644.480000002|1}}
+{{patchnote|Task| |DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR...|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Monster| |rift1|1}}
+{{patchnote|Health| |7811550.028880003|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Monster| |bloque|1}}
+{{patchnote|Health| |8811708.416000003|1}}
+{{patchnote|Task| |GET_1000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Monster| |glass|1}}
+{{patchnote|Health| |9975327.10816876|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Monster| |snakeG|1}}
+{{patchnote|Health| |11332720.633476583|1}}
+{{patchnote|Task| |GET_AN_ORB_SCORE_OF_180_ON_YOUR_DIVINE_KNIGHT._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Monster| |w4b2|1}}
+{{patchnote|Health| |12920434.788825355|1}}
+{{patchnote|Task| |GET_A_WORMHOLE_SCORE_OF_60_ON_YOUR_ELEMENTAL_SORCERER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Monster| |rift2|1}}
+{{patchnote|Health| |14782636.611686725|1}}
+{{patchnote|Task| |KILL_200000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Monster| |mamoth|1}}
+{{patchnote|Health| |16972836.94961113|1}}
+{{patchnote|Task| |COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WITHIN_60_MINUTES._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Monster| |w5a1|1}}
+{{patchnote|Health| |19939469.727906752|1}}
+{{patchnote|Task| |GET_5000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Monster| |sandcastle|1}}
+{{patchnote|Health| |23587241.25100469|1}}
+{{patchnote|Task| |DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR...|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Monster| |frogBIG|1}}
+{{patchnote|Health| |28095020.619197227|1}}
+{{patchnote|Task| |DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Monster| |rift1|1}}
+{{patchnote|Health| |33694161.346321|1}}
+{{patchnote|Task| |KILL_1000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Monster| |jarSand|1}}
+{{patchnote|Health| |40685308.14581172|1}}
+{{patchnote|Task| |GET_A_PIRATE_FLAG_SCORE_OF_75_ON_YOUR_SIEGE_BREAKER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Monster| |flake|1}}
+{{patchnote|Health| |49461006.01255254|1}}
+{{patchnote|Task| |GET_5000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Monster| |w4c2|1}}
+{{patchnote|Health| |60536249.92978099|1}}
+{{patchnote|Task| |GET_AN_ORB_SCORE_OF_180_ON_YOUR_DIVINE_KNIGHT._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Monster| |eye|1}}
+{{patchnote|Health| |74589948.84634334|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Monster| |rift3|1}}
+{{patchnote|Health| |92521456.80442667|1}}
+{{patchnote|Task| |KILL_1000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Monster| |w5b1|1}}
+{{patchnote|Health| |115527995.81824854|1}}
+{{patchnote|Task| |DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Monster| |sheepB|1}}
+{{patchnote|Health| |166953304.26178175|1}}
+{{patchnote|Task| |GET_A_PIRATE_FLAG_SCORE_OF_75_ON_YOUR_SIEGE_BREAKER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Monster| |moonman|1}}
+{{patchnote|Health| |245630027.90127695|1}}
+{{patchnote|Task| |GET_5000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Monster| |carrotO|1}}
+{{patchnote|Health| |367820398.5938999|1}}
+{{patchnote|Task| |DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR...|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Monster| |rift2|1}}
+{{patchnote|Health| |560467147.1911659|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Monster| |w4c1|1}}
+{{patchnote|Health| |868799007.5383245|1}}
+{{patchnote|Task| |COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WITHIN_60_MINUTES._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Monster| |beanG|1}}
+{{patchnote|Health| |1369748125.4859018|1}}
+{{patchnote|Task| |GET_A_WORMHOLE_SCORE_OF_60_ON_YOUR_ELEMENTAL_SORCERER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Monster| |snowball|1}}
+{{patchnote|Health| |2195908963.365249|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Monster| |sandgiant|1}}
+{{patchnote|Health| |3578842530.350407|1}}
+{{patchnote|Task| |GET_AN_ORB_SCORE_OF_180_ON_YOUR_DIVINE_KNIGHT._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Monster| |rift4|1}}
+{{patchnote|Health| |5928301434.779775|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Monster| |mushG|1}}
+{{patchnote|Health| |9978941306.084757|1}}
+{{patchnote|Task| |GET_1000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Monster| |snakeB|1}}
+{{patchnote|Health| |15510590955.429903|1}}
+{{patchnote|Task| |DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR...|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Monster| |ram|1}}
+{{patchnote|Health| |24373963479.664547|1}}
+{{patchnote|Task| |KILL_200000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Monster| |w4b3|1}}
+{{patchnote|Health| |38720116161.09003|1}}
+{{patchnote|Task| |DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Monster| |rift1|1}}
+{{patchnote|Health| |62175491020.21317|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Monster| |coconut|1}}
+{{patchnote|Health| |100909927505.55731|1}}
+{{patchnote|Task| |GET_A_PIRATE_FLAG_SCORE_OF_75_ON_YOUR_SIEGE_BREAKER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Monster| |w5a4|1}}
+{{patchnote|Health| |165516502080.22507|1}}
+{{patchnote|Task| |COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WITHIN_60_MINUTES._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Monster| |w4b1|1}}
+{{patchnote|Health| |274348556098.81378|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Monster| |w5b5|1}}
+{{patchnote|Health| |459494015390.0627|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Monster| |rift3|1}}
+{{patchnote|Health| |777562388539.8655|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Monster| |ghost|1}}
+{{patchnote|Health| |1329326934272.277|1}}
+{{patchnote|Task| |DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|42|0}}
+{{patchnote|Monster| |potatoB|1}}
+{{patchnote|Health| |2295794742748.022|1}}
+{{patchnote|Task| |GET_5000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Monster| |penguin|1}}
+{{patchnote|Health| |4005005012977.93|1}}
+{{patchnote|Task| |GET_AN_ORB_SCORE_OF_180_ON_YOUR_DIVINE_KNIGHT._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|44|0}}
+{{patchnote|Monster| |w5c2|1}}
+{{patchnote|Health| |7056777352219.238|1}}
+{{patchnote|Task| |GET_A_WORMHOLE_SCORE_OF_60_ON_YOUR_ELEMENTAL_SORCERER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|45|0}}
+{{patchnote|Monster| |rift5|1}}
+{{patchnote|Health| |9808920519584.74|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|46|0}}
+{{patchnote|Monster| |w5b4|1}}
+{{patchnote|Health| |13634399522222.791|1}}
+{{patchnote|Task| |KILL_1000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|47|0}}
+{{patchnote|Monster| |w5a5|1}}
+{{patchnote|Health| |18951815335889.684|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|48|0}}
+{{patchnote|Monster| |w4b4|1}}
+{{patchnote|Health| |26343023316886.656|1}}
+{{patchnote|Task| |COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WITHIN_60_MINUTES._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|49|0}}
+{{patchnote|Monster| |w4c4|1}}
+{{patchnote|Health| |36616802410472.46|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|50|0}}
+{{patchnote|Monster| |rift4|1}}
+{{patchnote|Health| |50897355350556.73|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|51|0}}
+{{patchnote|Monster| |w6a1|1}}
+{{patchnote|Health| |70747323937273.86|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|52|0}}
+{{patchnote|Monster| |w5a2|1}}
+{{patchnote|Health| |98338780272810.66|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|53|0}}
+{{patchnote|Monster| |ratB|1}}
+{{patchnote|Health| |136690904579206.83|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|54|0}}
+{{patchnote|Monster| |frogG|1}}
+{{patchnote|Health| |190000357365097.5|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|55|0}}
+{{patchnote|Monster| |rift2|1}}
+{{patchnote|Health| |264100496737485.56|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|56|0}}
+{{patchnote|Monster| |w4a3|1}}
+{{patchnote|Health| |367099690465104.94|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|57|0}}
+{{patchnote|Monster| |w6a4|1}}
+{{patchnote|Health| |510268569746496|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|58|0}}
+{{patchnote|Monster| |w6a2|1}}
+{{patchnote|Health| |709273311947629.5|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|59|0}}
+{{patchnote|Monster| |w4c3|1}}
+{{patchnote|Health| |985889903607205|1}}
+{{patchnote|Task| |KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR...|1}}
+{{patchnote/bold|60|0}}
+{{patchnote|Monster| |rift1|1}}
+{{patchnote|Health| |1370386966014015|1}}
+{{patchnote|Task| |DEFEAT_ANY_MONSTER_HERE_ON_11_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|61|0}}
+{{patchnote|Monster| |w6a3|1}}
+{{patchnote|Health| |1904837882759481.2|1}}
+{{patchnote|Task| |DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR...|1}}
+{{patchnote/bold|62|0}}
+{{patchnote|Monster| |w5b2|1}}
+{{patchnote|Health| |2647724657035679|1}}
+{{patchnote|Task| |GET_5000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR...|1}}
+{{patchnote/bold|63|0}}
+{{patchnote|Monster| |w6b2|1}}
+{{patchnote|Health| |3680337273279594|1}}
+{{patchnote|Task| |DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|64|0}}
+{{patchnote|Monster| |w6b3|1}}
+{{patchnote|Health| |5115668809858637|1}}
+{{patchnote|Task| |DEFEAT_ANY_MONSTER_HERE_ON_11_CHARS._YOU'VE_DONE_{_SO_FAR...|1}}
+{{patchnote/bold|65|0}}
+{{patchnote|Monster| |rift3|1}}
+{{patchnote|Health| |7110779645703505|1}}
+{{patchnote|Task| |GET_A_PIRATE_FLAG_SCORE_OF_75_ON_YOUR_SIEGE_BREAKER._YOUR_BEST_IS_{_SO_FAR...|1}}
+{{patchnote/bold|66|0}}
+{{patchnote|Monster| |w6b4|1}}
+{{patchnote|Health| |9.883983707527874x10^15|1}}
+{{patchnote|Task| |YOU_CANNOT_PROGRESS_FURTHER._BUT_THERE_WILL_BE_MORE...|1}}
+|}
+
+</div></div>

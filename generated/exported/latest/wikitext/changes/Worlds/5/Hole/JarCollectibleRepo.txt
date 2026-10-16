@@ -1,0 +1,328 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Jar Collectible}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Name| |ABNORMAL RUPIE|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Rupies found are worth +{% more. @ Current Rupie Value:$|1}}
+{{patchnote/bold|1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Name| |SAPPHIRE DROPLET|1}}
+{{patchnote|Bonus per level| |10|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Jar production rate is +{% faster.|1}}
+{{patchnote/bold|2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Name| |EFFERVESCENT DIAMOND|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to find Opals in Tall Jars.|1}}
+{{patchnote/bold|3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Name| |TORTOLE ROCK|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All rupies found are worth a whopping }x more!|1}}
+{{patchnote/bold|4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Name| |NATURAL PEARL|1}}
+{{patchnote|Bonus per level| |15|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All villagers gain +{% more EXP.|1}}
+{{patchnote/bold|5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Name| |AMETHYST HEARTSTONE|1}}
+{{patchnote|Bonus per level| |10|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All skilling caverns require {% less Resources to get opals!|1}}
+{{patchnote/bold|6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Name| |AMBER SQUARE|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Rupies found are worth +{% more.|1}}
+{{patchnote/bold|7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Name| |VERDANT THORNS|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to find new Collectibles.|1}}
+{{patchnote/bold|8|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Name| |VIOLENT VIOLETS|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All buckets get }x Bucket Fill Rate!|1}}
+{{patchnote/bold|9|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Name| |BLUE FABERGE EGG|1}}
+{{patchnote|Bonus per level| |15|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to enchant a Collectible|1}}
+{{patchnote/bold|10|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Name| |SHADOW PRISM|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All villagers gain +{% more EXP.|1}}
+{{patchnote/bold|11|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Name| |BIG BEEF ROCK|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x faster Bell Ring Rate!|1}}
+{{patchnote/bold|12|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |30|2}}
+{{patchnote|Name| |EMERALD ORE|1}}
+{{patchnote|Bonus per level| |30|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All villagers gain +{% more EXP.|1}}
+{{patchnote/bold|13|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |30|2}}
+{{patchnote|Name| |DAWN PRISM|1}}
+{{patchnote|Bonus per level| |30|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Rupies found are worth +{% more.|1}}
+{{patchnote/bold|14|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Name| |SWAMPSTONE|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to find Opals in Tall Jars.|1}}
+{{patchnote/bold|15|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |12|2}}
+{{patchnote|Name| |FROST SPIRESTONE|1}}
+{{patchnote|Bonus per level| |12|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Jar production rate is +{% faster.|1}}
+{{patchnote/bold|16|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Name| |ROSEMERALD|1}}
+{{patchnote|Bonus per level| |10|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x Faster study rate for villager Bolaia|1}}
+{{patchnote/bold|17|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |40|2}}
+{{patchnote|Name| |BLOOD GLASS|1}}
+{{patchnote|Bonus per level| |40|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All rupies found are worth a whopping }x more!|1}}
+{{patchnote/bold|18|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Name| |SUNRISE DIAMOND|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to enchant a Collectible|1}}
+{{patchnote/bold|19|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Name| |MINCERAFT GEM|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |+{% Monument AFK Gain rate.|1}}
+{{patchnote/bold|20|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Name| |CRIMSON SPADE|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |The harp produces }x more Notes!|1}}
+{{patchnote/bold|21|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |35|2}}
+{{patchnote|Name| |STAINED GLASSDROP|1}}
+{{patchnote|Bonus per level| |35|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Rupies found are worth +{% more.|1}}
+{{patchnote/bold|22|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |32|2}}
+{{patchnote|Name| |TABULA RASASTONE|1}}
+{{patchnote|Bonus per level| |32|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All villagers gain +{% more EXP.|1}}
+{{patchnote/bold|23|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |DEEP BLUE SQUARE|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |+{% Gambit PTS|1}}
+{{patchnote/bold|24|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Name| |EARTHBOUND GEODE|1}}
+{{patchnote|Bonus per level| |15|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Jar production rate is +{% faster.|1}}
+{{patchnote/bold|25|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |40|2}}
+{{patchnote|Name| |INFERNO DROPLET|1}}
+{{patchnote|Bonus per level| |40|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to find new Collectibles.|1}}
+{{patchnote/bold|26|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |30|2}}
+{{patchnote|Name| |OCTOGONAL GEM|1}}
+{{patchnote|Bonus per level| |30|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to enchant a Collectible|1}}
+{{patchnote/bold|27|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |32|2}}
+{{patchnote|Name| |SOLARFANG|1}}
+{{patchnote|Bonus per level| |32|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to find Opals in Tall Jars.|1}}
+{{patchnote/bold|28|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |50|2}}
+{{patchnote|Name| |MYSTIC ORE|1}}
+{{patchnote|Bonus per level| |50|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All rupies found are worth a whopping }x more!|1}}
+{{patchnote/bold|29|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |38|2}}
+{{patchnote|Name| |ARCANE PRISM|1}}
+{{patchnote|Bonus per level| |38|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All villagers gain +{% more EXP.|1}}
+{{patchnote/bold|30|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |MURKY FABREGE EGG|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |+{% Gambit PTS|1}}
+{{patchnote/bold|31|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |CORPORE ROCK|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Boosts a future cavern... futuuure..!|1}}
+{{patchnote/bold|32|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |TWILIGHT PRISM|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Boosts a future cavern... futuuure..!|1}}
+{{patchnote/bold|33|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |40|2}}
+{{patchnote|Name| |TEWBALL ORBSTONE|1}}
+{{patchnote|Bonus per level| |40|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Rupies found are worth +{% more.|1}}
+{{patchnote/bold|34|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |40|2}}
+{{patchnote|Name| |MAD MUSCLE ROCK|1}}
+{{patchnote|Bonus per level| |40|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x higher chance to enchant a Collectible|1}}
+{{patchnote/bold|35|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |40|2}}
+{{patchnote|Name| |SUNROOT SPLINTERS|1}}
+{{patchnote|Bonus per level| |40|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |All villagers gain +{% more EXP.|1}}
+{{patchnote/bold|36|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |75|2}}
+{{patchnote|Name| |TWISTED RUPIE|1}}
+{{patchnote|Bonus per level| |75|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |}x faster Bell Ring Rate!|1}}
+{{patchnote/bold|37|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |OVERLOADED RELIC|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Boosts a future cavern... futuuure..!|1}}
+{{patchnote/bold|38|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |SUNBURST PEARL|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Boosts a future cavern... futuuure..!|1}}
+{{patchnote/bold|39|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Name| |BLOODFANG SPIRES|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Unread value 2| |Filler|1}}
+{{patchnote|Description| |Boosts a future cavern... futuuure..!|1}}
+|}
+
+</div></div>

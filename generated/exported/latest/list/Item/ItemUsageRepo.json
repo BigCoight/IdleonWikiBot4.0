@@ -8687,6 +8687,7 @@
     "item": "w7B10",
     "displayName": "Magmaspike",
     "uses": [
+      {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "SPIKED DRINK", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery9", "quantity": 50}
     ]
   },

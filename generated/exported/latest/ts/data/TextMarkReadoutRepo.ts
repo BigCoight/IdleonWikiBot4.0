@@ -352,14 +352,6 @@ export const initTextMarkReadoutRepo = () => {
                     "source": "RoyalG(\"ArmoryUpgBonus\", t) = save.RoyalG[2][t] * CustomLists.ArmoryUpg[t][5]",
                     "occurrence": 0,
                     "covers": 4
-                },
-                {
-                    "mark": "$",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "the same running total; this table writes most of its bonuses with `$` and four with `}`",
-                    "source": "RoyalG(\"ArmoryUpgBonus\", t) = save.RoyalG[2][t] * CustomLists.ArmoryUpg[t][5]",
-                    "occurrence": 0,
-                    "covers": 32
                 }
             ]
         }),
@@ -497,23 +489,6 @@ export const initTextMarkReadoutRepo = () => {
             ]
         }),
         new TextMarkReadoutBase(24, <TextMarkReadoutModel>{
-            "at": "NinjaUpg[6]",
-            "section": "NinjaUpg",
-            "column": 6,
-            "row": "",
-            "named": "",
-            "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "the knowledge upgrade's running total, which reads the level out of the save",
-                    "source": "Ninja(\"NLbonuses\", t) = save.Ninja[103][t] * CustomLists.NinjaUpg[t][5]",
-                    "occurrence": 0,
-                    "covers": 14
-                }
-            ]
-        }),
-        new TextMarkReadoutBase(25, <TextMarkReadoutModel>{
             "at": "GamingPalette[10]",
             "section": "GamingPalette",
             "column": 10,
@@ -538,7 +513,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(26, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(25, <TextMarkReadoutModel>{
             "at": "ZenithMarket[6]",
             "section": "ZenithMarket",
             "column": 6,
@@ -555,7 +530,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(27, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(26, <TextMarkReadoutModel>{
             "at": "OrbletMarket[6]",
             "section": "OrbletMarket",
             "column": 6,
@@ -580,7 +555,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(28, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(27, <TextMarkReadoutModel>{
             "at": "MarketExoticInfo[1]",
             "section": "MarketExoticInfo",
             "column": 1,
@@ -605,21 +580,13 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(29, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(28, <TextMarkReadoutModel>{
             "at": "LegendTalents[4]",
             "section": "LegendTalents",
             "column": 4,
             "row": "",
             "named": "",
             "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "the legend talent's running total, which reads its level out of the save",
-                    "source": "Thingies(\"LegendPTS_bonus\", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])",
-                    "occurrence": 0,
-                    "covers": 19
-                },
                 {
                     "mark": "$",
                     "verdict": MarkVerdictEnum.Unsayable,
@@ -630,21 +597,13 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(30, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(29, <TextMarkReadoutModel>{
             "at": "LegendTalents[5]",
             "section": "LegendTalents",
             "column": 5,
             "row": "",
             "named": "",
             "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "the same bonus in the fuller of the row's two wordings",
-                    "source": "Thingies(\"LegendPTS_bonus\", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])",
-                    "occurrence": 0,
-                    "covers": 19
-                },
                 {
                     "mark": "$",
                     "verdict": MarkVerdictEnum.Unsayable,
@@ -655,7 +614,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(31, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(30, <TextMarkReadoutModel>{
             "at": "SushiUPG[5]",
             "section": "SushiUPG",
             "column": 5,
@@ -680,21 +639,13 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(32, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(31, <TextMarkReadoutModel>{
             "at": "ResGridSquares[5]",
             "section": "ResGridSquares",
             "column": 5,
             "row": "",
             "named": "",
             "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "the grid bonus's running total, which reads the square's level out of the save",
-                    "source": "ResearchStuff(\"Grid_Bonus\", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168. On 1.22, rows 185 Cellular_Warfare and 187 Jelly_Operator_Linguistics carry it too: JellyOperation CellDMG and CurrencyMulti read them as 1 + Grid_Bonus(t) / 100",
-                    "occurrence": 0,
-                    "covers": 21
-                },
                 {
                     "mark": "$",
                     "verdict": MarkVerdictEnum.Unsayable,
@@ -713,7 +664,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(33, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(32, <TextMarkReadoutModel>{
             "at": "ArtifactInfo[4]",
             "section": "ArtifactInfo",
             "column": 4,
@@ -738,7 +689,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(34, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(33, <TextMarkReadoutModel>{
             "at": "JewelDesc[3]",
             "section": "JewelDesc",
             "column": 3,
@@ -755,24 +706,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(35, <TextMarkReadoutModel>{
-            "at": "DreamUpg[1]",
-            "section": "DreamUpg",
-            "column": 1,
-            "row": "",
-            "named": "",
-            "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "the running total the sentence calls Total Bonus, which needs the upgrade's level",
-                    "source": "Dreamstuff reads CustomLists.DreamUpg[t][2] beside save.Dream, and every one of these sentences writes the mark after the words Total Bonus",
-                    "occurrence": 0,
-                    "covers": 9
-                }
-            ]
-        }),
-        new TextMarkReadoutBase(36, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(34, <TextMarkReadoutModel>{
             "at": "PetUpgradeINFO[10]",
             "section": "PetUpgradeINFO",
             "column": 10,
@@ -789,7 +723,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(37, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(35, <TextMarkReadoutModel>{
             "at": "CosmoUpgrades[3]",
             "section": "CosmoUpgrades",
             "column": 3,
@@ -814,7 +748,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(38, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(36, <TextMarkReadoutModel>{
             "at": "TowerInfo[1]",
             "section": "TowerInfo",
             "column": 1,
@@ -839,7 +773,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(39, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(37, <TextMarkReadoutModel>{
             "at": "ShrineInfo[1]",
             "section": "ShrineInfo",
             "column": 1,
@@ -856,7 +790,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(40, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(38, <TextMarkReadoutModel>{
             "at": "AtomInfo[5]",
             "section": "AtomInfo",
             "column": 5,
@@ -873,7 +807,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(41, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(39, <TextMarkReadoutModel>{
             "at": "CoralReef[0]",
             "section": "CoralReef",
             "column": 0,
@@ -890,7 +824,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(42, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(40, <TextMarkReadoutModel>{
             "at": "GuildBonuses[3]",
             "section": "GuildBonuses",
             "column": 3,
@@ -915,7 +849,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(43, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(41, <TextMarkReadoutModel>{
             "at": "MarketInfo[1]",
             "section": "MarketInfo",
             "column": 1,
@@ -940,7 +874,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(44, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(42, <TextMarkReadoutModel>{
             "at": "TraitDescriptions[0]",
             "section": "TraitDescriptions",
             "column": 0,
@@ -957,7 +891,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(45, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(43, <TextMarkReadoutModel>{
             "at": "HolesBuildings[0]",
             "section": "HolesBuildings",
             "column": 0,
@@ -974,7 +908,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(46, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(44, <TextMarkReadoutModel>{
             "at": "HolesBuildings[5]",
             "section": "HolesBuildings",
             "column": 5,
@@ -1007,7 +941,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(47, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(45, <TextMarkReadoutModel>{
             "at": "LampWishes[4]",
             "section": "LampWishes",
             "column": 4,
@@ -1048,7 +982,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(48, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(46, <TextMarkReadoutModel>{
             "at": "Owlz[5]",
             "section": "Owlz",
             "column": 5,
@@ -1081,7 +1015,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(49, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(47, <TextMarkReadoutModel>{
             "at": "GodsInfo[1]",
             "section": "GodsInfo",
             "column": 1,
@@ -1106,7 +1040,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(50, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(48, <TextMarkReadoutModel>{
             "at": "GamingUpg[0]",
             "section": "GamingUpg",
             "column": 0,
@@ -1123,7 +1057,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(51, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(49, <TextMarkReadoutModel>{
             "at": "AlchemyDescription[9]",
             "section": "AlchemyDescription",
             "column": 9,
@@ -1140,7 +1074,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(52, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(50, <TextMarkReadoutModel>{
             "at": "TalentDescriptions[0]",
             "section": "TalentDescriptions",
             "column": 0,
@@ -1157,7 +1091,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(53, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(51, <TextMarkReadoutModel>{
             "at": "StarQuests[7]",
             "section": "StarQuests",
             "column": 7,
@@ -1174,7 +1108,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(54, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(52, <TextMarkReadoutModel>{
             "at": "TaskShopDesc[0]",
             "section": "TaskShopDesc",
             "column": 0,
@@ -1191,7 +1125,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(55, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(53, <TextMarkReadoutModel>{
             "at": "NinjaInfo[31]",
             "section": "NinjaInfo",
             "column": 0,
@@ -1208,7 +1142,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(56, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(54, <TextMarkReadoutModel>{
             "at": "NinjaInfo[38]",
             "section": "NinjaInfo",
             "column": 0,
@@ -1225,7 +1159,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(57, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(55, <TextMarkReadoutModel>{
             "at": "NinjaInfo[41]",
             "section": "NinjaInfo",
             "column": 0,
@@ -1242,7 +1176,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(58, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(56, <TextMarkReadoutModel>{
             "at": "Research[4]",
             "section": "Research",
             "column": 0,
@@ -1259,7 +1193,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(59, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(57, <TextMarkReadoutModel>{
             "at": "Research[19]",
             "section": "Research",
             "column": 0,
@@ -1284,7 +1218,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(60, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(58, <TextMarkReadoutModel>{
             "at": "Research[24]",
             "section": "Research",
             "column": 0,
@@ -1301,7 +1235,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(61, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(59, <TextMarkReadoutModel>{
             "at": "Research[34]",
             "section": "Research",
             "column": 0,
@@ -1326,7 +1260,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(62, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(60, <TextMarkReadoutModel>{
             "at": "Research[36]",
             "section": "Research",
             "column": 0,
@@ -1343,7 +1277,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(63, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(61, <TextMarkReadoutModel>{
             "at": "Research[40]",
             "section": "Research",
             "column": 0,
@@ -1360,7 +1294,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(64, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(62, <TextMarkReadoutModel>{
             "at": "Spelunky[2]",
             "section": "Spelunky",
             "column": 0,
@@ -1377,7 +1311,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(65, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(63, <TextMarkReadoutModel>{
             "at": "Spelunky[18]",
             "section": "Spelunky",
             "column": 0,
@@ -1394,7 +1328,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(66, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(64, <TextMarkReadoutModel>{
             "at": "Spelunky[20]",
             "section": "Spelunky",
             "column": 0,
@@ -1411,7 +1345,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(67, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(65, <TextMarkReadoutModel>{
             "at": "Spelunky[23]",
             "section": "Spelunky",
             "column": 0,
@@ -1428,29 +1362,13 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(68, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(66, <TextMarkReadoutModel>{
             "at": "Spelunky[25]",
             "section": "Spelunky",
             "column": 0,
             "row": "25",
             "named": "",
             "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-                    "source": "no rule reads CustomLists.Spelunky[25] and section_indexes does not name it. Six divinity sentences",
-                    "occurrence": 0,
-                    "covers": 1
-                },
-                {
-                    "mark": "$",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-                    "source": "the same purpose: Total_Bonus:$x_Class_EXP and Your_Divinity_LV_of_$ are running totals of a table nobody has identified",
-                    "occurrence": 0,
-                    "covers": 3
-                },
                 {
                     "mark": "^",
                     "verdict": MarkVerdictEnum.Unsayable,
@@ -1461,32 +1379,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(69, <TextMarkReadoutModel>{
-            "at": "Spelunky[27]",
-            "section": "Spelunky",
-            "column": 0,
-            "row": "27",
-            "named": "",
-            "readings": [
-                {
-                    "mark": "}",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-                    "source": "no rule reads CustomLists.Spelunky[27] and section_indexes does not name it. Nine pearl and clam sentences",
-                    "occurrence": 0,
-                    "covers": 4
-                },
-                {
-                    "mark": "$",
-                    "verdict": MarkVerdictEnum.Unsayable,
-                    "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-                    "source": "the same purpose: Pearls_you_find_are_worth_$_instead_of_just_1 is a running total of a table nobody has identified",
-                    "occurrence": 0,
-                    "covers": 5
-                }
-            ]
-        }),
-        new TextMarkReadoutBase(70, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(67, <TextMarkReadoutModel>{
             "at": "Spelunky[30]",
             "section": "Spelunky",
             "column": 0,
@@ -1499,11 +1392,11 @@ export const initTextMarkReadoutRepo = () => {
                     "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
                     "source": "no rule reads CustomLists.Spelunky[30] and section_indexes does not name it. Nine reward sentences, eight of them written with plain numbers",
                     "occurrence": 0,
-                    "covers": 1
+                    "covers": 0
                 }
             ]
         }),
-        new TextMarkReadoutBase(71, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(68, <TextMarkReadoutModel>{
             "at": "Spelunky[35]",
             "section": "Spelunky",
             "column": 0,
@@ -1528,7 +1421,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(72, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(69, <TextMarkReadoutModel>{
             "at": "Spelunky[38]",
             "section": "Spelunky",
             "column": 0,
@@ -1545,7 +1438,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(73, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(70, <TextMarkReadoutModel>{
             "at": "Spelunky[40]",
             "section": "Spelunky",
             "column": 0,
@@ -1562,7 +1455,7 @@ export const initTextMarkReadoutRepo = () => {
                 }
             ]
         }),
-        new TextMarkReadoutBase(74, <TextMarkReadoutModel>{
+        new TextMarkReadoutBase(71, <TextMarkReadoutModel>{
             "at": "EmperorBon[0]",
             "section": "EmperorBon",
             "column": 0,

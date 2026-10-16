@@ -1,0 +1,24 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sneaking Mastery}}
+{{patchnote/bold|1|0}}
+{{patchnote|Bonus| |Gemstone Ninja Knowledge { +30% DROP RATE|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Bonus| |New Gold Charms added { +10% ALL STAT|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Bonus| |Bargain Ninja Knowledge { +5 All Talent LV|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Bonus| |+30 Max LV for Sneaking Items { 1.10# DMG MULTI|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Bonus| |Centurion Ninja Knowledge { +10% DAILY CORAL|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Bonus| |Haha yea there's no bonus here yet.|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Bonus| |Haha yea there's no bonus here yet.|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Bonus| |Haha yea there's no bonus here yet.|1}}
+|}
+
+</div></div>

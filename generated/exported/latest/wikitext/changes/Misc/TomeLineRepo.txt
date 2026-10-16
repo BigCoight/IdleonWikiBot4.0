@@ -1,0 +1,268 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Tome Line}}
+{{patchnote/bold|Stamp Total LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Statue Total LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Cards Total LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Talent Max LV (Tap for more info)|0}}
+{{patchnote|Explanation|(no such field)|For each talent, the tome counts the highest Max LV out of all your players.|1}}
+{{patchnote/bold|Unique Quests Completed|0}}
+{{patchnote|Explanation|(no such field)|Doing the same quest on multiple players doesn't count for this.|1}}
+{{patchnote/bold|Account LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Tasks Completed|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Achievements Completed|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most Money held in Storage|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most Spore Caps held in Inventory at once|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Trophies Found|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Account Skills LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Best Spiketrap Surprise round|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total AFK Hours claimed|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|DPS Record on Shimmer Island|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Star Talent Points Owned|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Average kills for a Crystal Spawn|0}}
+{{patchnote|Explanation|(no such field)|This tracks your Crystal Mob spawn chance! While this is capped at 1 in 10, you get BONUS Exp and Drops if your Crystal Spawn is better! For example, if your average kills is 1 in 5, you're getting 2x Exp and Drops from Crystals!|1}}
+{{patchnote/bold|Dungeon Rank|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Drop Rate Multi|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Constellations Completed|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most DMG Dealt to Gravestone in a Weekly Battle|0}}
+{{patchnote|Explanation|(no such field)|Gravestone appears when you defeat all weekly bosses. This is the negative number shown after.|1}}
+{{patchnote/bold|Unique Obols Found|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Bubble LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Vial LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Sigil LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Jackpots Hit in Arcade|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Post Office PO Boxes Earned|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Killroy Score on a Warrior|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Killroy Score on an Archer|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Killroy Score on a Mage|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Fastest Time to kill Chaotic Efaunt (in Seconds)|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Largest Oak Log Printer Sample|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Largest Copper Ore Printer Sample|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Largest Spore Cap Printer Sample|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Largest Goldfish Printer Sample|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Largest Fly Printer Sample|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Best Non Duplicate Goblin Gorefest Wave|0}}
+{{patchnote|Explanation|(no such field)|Non Duplicate means you can only place 1 of each Wizard Type, 2 or more invalidates the attempt.|1}}
+{{patchnote/bold|Total Best Wave in Worship|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Digits of all Deathnote Kills|0}}
+{{patchnote|Explanation|(no such field)|For example, 1,520 kills would be 4 digits, and this is for all monster types.|1}}
+{{patchnote/bold|Equinox Clouds Completed|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Refinery Rank|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Atom Upgrade LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Construct Buildings LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most Tottoise in Storage|0}}
+{{patchnote|Explanation|(no such field)|Tottoise is the 11th Shiny Critter unlocked from the Jade Emporium in World 6|1}}
+{{patchnote/bold|Most Greenstacks in Storage|0}}
+{{patchnote|Explanation|(no such field)|Greenstack is when you have 10,000,000 or more of a single item in your Storage Chest.|1}}
+{{patchnote/bold|Rift Levels Completed|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Power Mob|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Fastest Time reaching Round 100 Arena (in Seconds)|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Kitchen Upgrade LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Shiny Mob LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Cooking Meals LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Mob Breedability LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Lab Chips Owned|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Colosseum Score|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most Giants Killed in a Single Week|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Onyx Statues|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Fastest Time to Kill 200 Tremor Wurms (in Seconds)|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Boat Upgrade LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|God Rank in Divinity|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Gaming Plants Evolved|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Artifacts Found|0}}
+{{patchnote|Explanation|(no such field)|Rarer versions of an artifact count for more, so an Ancient Form Artifact counts as +2, Eldritch Form counts as +3, and so on...|1}}
+{{patchnote/bold|Gold Bar Sailing Treasure Owned|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Captain LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Immortal Snail LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Best Gold Nugget|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Items Found|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most Gaming Bits Owned|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Highest Crop OG|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Crops Discovered|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Golden Food Beanstacks|0}}
+{{patchnote|Explanation|(no such field)|Supersized Gold Food Beanstacks count as 2 Beanstacks!|1}}
+{{patchnote/bold|Total Summoning Upgrades LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Career Summoning Wins|0}}
+{{patchnote|Explanation|(no such field)|Rack up those wins! Endless Summoning wins count for this too, of course!|1}}
+{{patchnote/bold|Ninja Floors Unlocked|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Familiars Owned in Summoning|0}}
+{{patchnote|Explanation|(no such field)|Measured in terms of Grey Slime, so a Vrumbi would count as 3, Bloomy as 12, and so on.|1}}
+{{patchnote/bold|Jade Emporium Upgrades Purchased|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Minigame Highscore|0}}
+{{patchnote|Explanation|(no such field)|This is Choppin game, Mining Cart game, Fishing game, Catching Hoops game, and Trapping game|1}}
+{{patchnote/bold|Total Prayer Upgrade LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Land Rank|0}}
+{{patchnote|Explanation|(no such field)|Land Ranks are from the Farming skill, in World 6. Unlocked from the Night Market!|1}}
+{{patchnote/bold|Largest Magic Bean Trade|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Most Balls earned from LBoFaF|0}}
+{{patchnote|Explanation|(no such field)|LBoFaF means Lava's Ballpit of Fire and Fury, the bonus round in Arcade|1}}
+{{patchnote/bold|Total Arcade Gold Ball Shop Upgrade LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Vault Upgrade bonus LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Gambit Time (in Seconds)|0}}
+{{patchnote|Explanation|(no such field)|Gambit is the 14th Cavern in The Hole.|1}}
+{{patchnote/bold|Total Digits of all Cavern Resources|0}}
+{{patchnote|Explanation|(no such field)|For example, if you had 1273 gravel and 422 gold dust, thats 7 Digits. If you then got 23 quaver notes from harp, thats another 2 digits, making your total 9 Digits.|1}}
+{{patchnote/bold|Total LV of Cavern Villagers|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Megafeathers Earned from Orion|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Megafish Earned from Poppy|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Best Bravery Monument Round|0}}
+{{patchnote|Explanation|(no such field)|Bravery Monument is the 4th Cavern in The Hole. The Hole is found in World 5.|1}}
+{{patchnote/bold|Best Justice Monument Round|0}}
+{{patchnote|Explanation|(no such field)|Justice Monument is the 10th Cavern in The Hole. 'Best Round' here means your highest Court Case reached in a run.|1}}
+{{patchnote/bold|Best Wisdom Monument Round|0}}
+{{patchnote|Explanation|(no such field)|Wisdom Monument is the 13th Cavern in The Hole.|1}}
+{{patchnote/bold|Best Deathbringer Max Damage in Wraith Mode|0}}
+{{patchnote|Explanation|(no such field)|Deathbringer is the Blood Berserker's Master Class, given by Masterius NPC in World 6. You need to open your grimoire to register damage.|1}}
+{{patchnote/bold|Best Dawg Den score|0}}
+{{patchnote|Explanation|(no such field)|The Dawg Den is the 3rd Cavern in The Hole. The Hole is found in World 5.|1}}
+{{patchnote/bold|Total Resource Layers Destroyed|0}}
+{{patchnote|Explanation|(no such field)|Destroying Layers includes the following caverns... Motherlode, Eternal Hive, and Evertree Cavern, with more added later!|1}}
+{{patchnote/bold|Total Opals Found|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Best Pure Memory Round Reached|0}}
+{{patchnote|Explanation|(no such field)|Yea nah, I aint snitchin'. This is a SECRET mode.|1}}
+{{patchnote/bold|Spirited Valley Emperor Boss Kills|0}}
+{{patchnote|Explanation|(no such field)|This counts your current Showdown for the Emperor boss in World 6, not the total amount of kills.|1}}
+{{patchnote/bold|Total Summoning Boss Stone victories|0}}
+{{patchnote|Explanation|(no such field)|This is the TOTAL wins you have against all Summoning Bosses combined. These are the bossfights from the stones, like the one next to Tribal Shaman NPC!|1}}
+{{patchnote/bold|Total Coral Reef upgrades|0}}
+{{patchnote|Explanation|(no such field)|The Coral Reef is a feature in World 7 town, unlocked by rescuing Humble Hugh's missing Fishies!|1}}
+{{patchnote/bold|Deepest Depth reached in a single Delve|0}}
+{{patchnote|Explanation|(no such field)|This is for the Spelunking skill, it's just the deepest you've gone in a single attempt.|1}}
+{{patchnote/bold|Total Ninja Knowledge Upgrades LV|0}}
+{{patchnote|Explanation|(no such field)|Ninja Knowledge is the upgrade tree accessed within Sneaking. This includes mini knowledge upgrades, but you'll unlock those later...|1}}
+{{patchnote/bold|Best Windwalker Max Damage in Tempest Mode|0}}
+{{patchnote|Explanation|(no such field)|Windwalker is the Beast Masters's Master Class, given by Masterius NPC in World 6. You need to open your Compass to register damage.|1}}
+{{patchnote/bold|Best Arcane Cultist Max Damage in Arcanist Mode|0}}
+{{patchnote|Explanation|(no such field)|Arcane Cultist is the Bubonic Conjuror's Master Class, given by Masterius NPC in World 6. You need to open your Tesseract to register damage.|1}}
+{{patchnote/bold|Biggest Haul in a single Delve|0}}
+{{patchnote|Explanation|(no such field)|This is for the Spelunking skill, it's just the most amount of Amber you've gotten in a single attempt.|1}}
+{{patchnote/bold|Total Spelunk Shop Upgrades LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Spelunk Discoveries made|0}}
+{{patchnote|Explanation|(no such field)|A Discovery is when you destroy a rock for the first time in a cave. It's basically how many unique 'things' you've encountered while spelunking!|1}}
+{{patchnote/bold|Highest leveled Spelunker|0}}
+{{patchnote|Explanation|(no such field)|In other words, this is the Spelunking LV of the highest leveled spelunker in your account.|1}}
+{{patchnote/bold|Lava Dev Streams watched|0}}
+{{patchnote|Explanation|(no such field)|To get +1 Stream Watched, you need to tune in at Twitch.tv/ Lava贫Flame2 and keep an eye out for when I enable +1 TOME mode! It'll happen multiple times per stream.|1}}
+{{patchnote/bold|Nametags Found|0}}
+{{patchnote|Explanation|(no such field)|This only counts the amount of unique nametags you found... but don't throw away your duplicate nametags! You'll need them for The Gallery in World 7!|1}}
+{{patchnote/bold|Megaflesh Earned from Bubba|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Premium Hats Found|0}}
+{{patchnote|Explanation|(no such field)|This metric is based on the total hats you've deposited to the Hat Rack in World 3!|1}}
+{{patchnote/bold|Minehead Opponents Defeated|0}}
+{{patchnote|Explanation|(no such field)|Haven't heard of Mr Minehead's Depth Charge game yet? It's great, you'll find it deep in World 7!|1}}
+{{patchnote/bold|Rat King Crowns Reclaimed|0}}
+{{patchnote|Explanation|(no such field)|The Rat King is one of the last Import Items you buy in Gaming, and he unlocks the ROYALE sprout mutation, which, when harvested, has a chance to reclaim Crowns!|1}}
+{{patchnote/bold|Farming Stickers Found|0}}
+{{patchnote|Explanation|(no such field)|You need to unlock the Sticker Depot from Research in World 7, and grow some Megacrops to find Stickers!|1}}
+{{patchnote/bold|Tournaments Registrations|0}}
+{{patchnote|Explanation|(no such field)|This metric tracks how many days you've registered for a Tournament! It currently caps at 365, so you aren't permanently behind if you miss a day!|1}}
+{{patchnote/bold|Total Research Grid Upgrades|0}}
+{{patchnote|Explanation|(no such field)|Research is a World 7 skill, you need to progress past the Ballonfish Map to unlock it!|1}}
+{{patchnote/bold|Total Glimbo Trades|0}}
+{{patchnote|Explanation|(no such field)|Glimbo can be found deep in World 7, he increases your Upgrade Vault max LV's in exchange for valuable items!|1}}
+{{patchnote/bold|Unique Sushi Created|0}}
+{{patchnote|Explanation|(no such field)|Basically, the highest Tier of Sushi you've created over at the Sushi Station in World 7!|1}}
+{{patchnote/bold|Button Presses|0}}
+{{patchnote|Explanation|(no such field)|This is referring to THE BUTTON, found in the Mantaray map in World 7! This map is the 12th map away from town, to give you an idea of where this map is.|1}}
+{{patchnote/bold|Total Royal Statue LV|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Royal Guardian Outposts Built|0}}
+{{patchnote|Explanation|(no such field)| |1}}
+{{patchnote/bold|Total Resource Grade|0}}
+{{patchnote|Explanation|(no such field)|Resource Grade refers to the Royal Guardian resource system, where you increase each resource node's Grade by collecting all its resources.|1}}
+{{patchnote/bold|Successful Jelly Operations|0}}
+{{patchnote|Explanation|(no such field)|This is the number of obstructions you've defeated at the Jelly Operator research game in World 7!|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Tome Line}}
+{{patchnote/bold|Luminous Menagerie Rank|0}}
+{{patchnote|Key quantity| |50|1}}
+{{patchnote|Scaling| |linearToMax|1}}
+{{patchnote|Scaling id| |2|1}}
+{{patchnote|Total value| |1200|1}}
+{{patchnote|Description| |The Luminous Menagerie is a mastery mechanic found in the 15th map away from town in World 7!|1}}
+{{patchnote|Explanation| |The Luminous Menagerie is a mastery mechanic found in the 15th map away from town in World 7!|1}}
+{{patchnote/bold|Total Menagerie Boosts Upg LV|0}}
+{{patchnote|Key quantity| |700|1}}
+{{patchnote|Scaling| |decay|1}}
+{{patchnote|Total value| |750|1}}
+{{patchnote|Description| |This is the total number of purple BOOSTS upgrades you've bought!|1}}
+{{patchnote|Explanation| |This is the total number of purple BOOSTS upgrades you've bought!|1}}
+|}
+
+</div></div>

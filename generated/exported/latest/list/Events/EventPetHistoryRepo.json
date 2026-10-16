@@ -2,7 +2,7 @@
   {
     "kind": "wish",
     "first": "1.04",
-    "last": "1.22",
+    "last": "1.23",
     "published": "2025-12-08",
     "event": "SummerSummer",
     "wish": {"box": 501, "cost": 275, "base": 80, "divide": 100, "pity": 80},
@@ -65,7 +65,7 @@
   {
     "kind": "pet",
     "first": "1.20c",
-    "last": "1.22",
+    "last": "1.23",
     "published": null,
     "event": "CropFun",
     "wish": null,

@@ -1,0 +1,12 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Zenith Market Cost Facts}}
+{{patchnote/bold|zenith|0}}
+{{patchnote|Base column| |1|1}}
+{{patchnote|Growth column| |2|1}}
+{{patchnote|Floor below| |1000000|1}}
+|}
+
+</div></div>

@@ -18,12 +18,12 @@ export const initCoralReefFishRepo = () => {
         }),
         new CoralReefFishBase(1, <CoralReefFishModel>{
             "index": 1,
-            "cageX": 500,
-            "cageY": 500,
-            "mapId": 999,
-            "powMantissa": 4,
-            "powExponent": 4,
-            "fishOffsetX": 0,
+            "cageX": 139,
+            "cageY": 752,
+            "mapId": 324,
+            "powMantissa": 5,
+            "powExponent": 20,
+            "fishOffsetX": 5,
             "fishOffsetY": 0
         }),
         new CoralReefFishBase(2, <CoralReefFishModel>{

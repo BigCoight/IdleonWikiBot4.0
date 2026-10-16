@@ -519,10 +519,6 @@
   "source": "derived",
   "category": "Worlds/5"
  },
- "DivinityOfferingCostRepo": {
-  "source": "derived",
-  "category": "Worlds/5"
- },
  "DivinityStyleRepo": {
   "source": "derived",
   "category": "Worlds/5"
@@ -783,10 +779,6 @@
   "source": "code",
   "category": "Worlds/5"
  },
- "GamingFertilizerRepo": {
-  "source": "derived",
-  "category": "Worlds/5"
- },
  "GamingImportRepo": {
   "source": "derived",
   "category": "Worlds/5"
@@ -882,6 +874,10 @@
  "HarpStringRepo": {
   "source": "table",
   "category": "Worlds/5/Hole"
+ },
+ "HintRepo": {
+  "source": "table",
+  "category": "Misc"
  },
  "HoleBuildingRepo": {
   "source": "table",
@@ -1119,10 +1115,6 @@
   "source": "table",
   "category": "Worlds/7"
  },
- "MineheadOpponentFightRepo": {
-  "source": "derived",
-  "category": "Worlds/7"
- },
  "MineheadOpponentRepo": {
   "source": "table",
   "category": "Worlds/7"
@@ -1251,9 +1243,17 @@
   "source": "code",
   "category": "Worlds/7"
  },
+ "PackMuleResetsRecordFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
  "PenPalsBonusRepo": {
   "source": "derived",
   "category": "Worlds/3"
+ },
+ "PetMartRulesRecordFacts": {
+  "source": "code",
+  "category": "Misc"
  },
  "PoppyBonusRepo": {
   "source": "derived",
@@ -1430,10 +1430,6 @@
  "SceneSpawnFacts": {
   "source": "derived",
   "category": "Enemies"
- },
- "ServerVarRepo": {
-  "source": "server",
-  "category": "Server"
  },
  "ShimmerChallengeFacts": {
   "source": "code",
@@ -1727,16 +1723,32 @@
   "source": "code",
   "category": "Misc"
  },
- "TournamentLevelUpRepo": {
-  "source": "server",
+ "TournamentDivisionRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TournamentLevelUpHistoryRepo": {
+  "source": "table",
+  "category": "Server"
+ },
+ "TournamentRaidLineupHistoryRepo": {
+  "source": "table",
+  "category": "Server"
+ },
+ "TournamentRaidLootHistoryRepo": {
+  "source": "table",
+  "category": "Server"
+ },
+ "TournamentRaidNamesRecordFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "TournamentSeasonRepo": {
+  "source": "table",
   "category": "Server"
  },
  "TournamentShopHistoryRepo": {
   "source": "table",
-  "category": "Server"
- },
- "TournamentShopItemRepo": {
-  "source": "server",
   "category": "Server"
  },
  "TrappingCritterRepo": {

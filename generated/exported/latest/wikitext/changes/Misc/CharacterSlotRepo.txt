@@ -1,0 +1,71 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Character Slot}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|1|0}}
+{{patchnote|Family level required| |8|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Family level required| |30|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Family level required| |70|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Family level required| |150|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Family level required| |300|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Family level required| |500|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Family level required| |750|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Family level required| |1100|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Family level required| |1500|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Family level required| |5000|1}}
+{{patchnote/bold|11|0}}
+{{patchnote/bold|12|0}}
+{{patchnote/bold|13|0}}
+{{patchnote/bold|14|0}}
+{{patchnote/bold|15|0}}
+{{patchnote/bold|16|0}}
+{{patchnote/bold|17|0}}
+{{patchnote/bold|18|0}}
+{{patchnote/bold|19|0}}
+{{patchnote/bold|20|0}}
+{{patchnote/bold|21|0}}
+{{patchnote/bold|22|0}}
+{{patchnote/bold|23|0}}
+{{patchnote|Family level required| |6000|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Family level required| |7000|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Family level required| |8000|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Family level required| |9000|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Family level required| |10000|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Family level required| |12500|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Family level required| |15000|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Family level required| |25000|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Family level required| |50000|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Family level required| |75000|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Family level required| |100000|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Family level required| |150000|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Family level required| |200000|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Family level required| |500000|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Family level required| |1000000|1}}
+|}
+
+</div></div>

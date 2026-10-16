@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Pack Mule Resets Record Facts}}
+{{patchnote/bold|pack_mule|0}}
+{{patchnote|Handlers| |1) ActorEvents_116._event_STORAGECHEST · 2) ActorEvents_201._event_AnvilProdCFShold · 3) ActorEvents_201._event_ClickQuickCraft · 4) ActorEvents_44._customEvent_ItemPickupInTheFirstPlace|1}}
+|}
+
+</div></div>

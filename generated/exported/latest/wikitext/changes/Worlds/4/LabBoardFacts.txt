@@ -1,0 +1,29 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Lab Board Facts}}
+{{patchnote/bold|board|0}}
+{{patchnote/bold|Node ranges|1}}
+{{patchnote|13| |80|2}}
+{{patchnote|8| |80|2}}
+{{patchnote/bold|Jewel ranges|1}}
+{{patchnote|9| |80|2}}
+{{patchnote|19| |80|2}}
+{{patchnote|21| |100|2}}
+{{patchnote|22| |100|2}}
+{{patchnote|23| |100|2}}
+{{patchnote|Base range| |80|1}}
+{{patchnote/bold|Ring|1}}
+{{patchnote|Jewel| |5|2}}
+{{patchnote|Radius| |150|2}}
+{{patchnote|Width| |3|2}}
+{{patchnote|Colour| |#0099cc|2}}
+{{patchnote|Node frame| |38|1}}
+{{patchnote|Node inset| |6|1}}
+{{patchnote|Jewel offset| |34|1}}
+{{patchnote|Background y| |58|1}}
+{{patchnote|Prism y| |205|1}}
+|}
+
+</div></div>

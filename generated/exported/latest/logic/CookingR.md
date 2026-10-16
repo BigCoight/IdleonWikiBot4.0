@@ -147,10 +147,11 @@ round(
         * Spelunk("DoWeHaveLoreN1", 5, 0)
     )
     + min(20, Summoning("GrimoireUpgBonus", 26, 0))
+    + 10 * MenagerieStuff("UnlockOwned", 20, 0)
 )
 ```
 
-**Uses:** `Ninja`, `Sailing`, `Spelunk`, `Summoning`  
+**Uses:** `MenagerieStuff`, `Ninja`, `Sailing`, `Spelunk`, `Summoning`  
 
 ### CookingMenuMealCosts
 
@@ -220,6 +221,7 @@ return 10
     * max(1, FarmingStuffs("CropSCbonus", 3, 0))
     * max(1, TalentEnh(146 = APOCALYPSE CHOW))
     * (1 + Summoning("EventShopOwned", 53, 0))
+    * (1 + 9 * Thingies("ClamWorkBonus", 10, 0))
     * (1 + cache.DNSM.CookinzzDN1)
     * (1 + Summoning("VotingBonusz", 13, 0) / 100)
     * (1 + Summoning("VaultUpgBonus", 54, 0) / 100)
@@ -233,8 +235,12 @@ return 10
     * (1 + GamingStatType("MSA_Bonus", 1, 0) / 100)
     * (1 + save.Cooking[floor(t)][6] / 10)
     * (1 + Sailing("ArtifactBonus", 13, 0) / 100)
+    * (
+        9 * Breeding("PetArenaCrucBonus", "0", 5, 0)
+        + 20 * Breeding("PetArenaCrucBonus", "0", 12, 0) + 1
+    )
     * (1 + Minehead("Button_Bonuses", 7, 0) / 100)
-    * (1 + ArcadeBonus(28 = +{% Cook SPD multi) / 100)
+    * (1 + ArcadeBonus(28 = }x Cooking Speed) / 100)
     * (1 + cache.DNSM.AlchVials["6turtle"] / 100)
     * (1 + cache.DNSM.AlchVials.MealCook / 100)
     * (
@@ -247,6 +253,7 @@ return 10
     * (1 + MealBonus("Mcook") / 100)
     * (1 + cache.DNSM.StarSigns[58] / 100)
     * (1 + Summoning("WinBonus", 15, 0) / 100)
+    * (1 + MenagerieStuff("BoostQTY", 4, 0) / 100)
     * (1 + Holes("MonumentROGbonuses", 0, 2) / 100)
     * max(1, Holes("B_UPG", 56, 0))
     * (1 + 5 * RunCodeOfTypeXforThingY("CardLv", "w6c1") / 100)
@@ -278,7 +285,7 @@ return 10
     )
 ```
 
-**Uses:** `AchieveStatus`, `ArcadeBonus`, `AtomCollider`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MainframeBonus`, `MealBonus`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `StampBonus`, `Summoning`, `TalentCalc`, `TalentEnh`  
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MainframeBonus`, `MealBonus`, `MenagerieStuff`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `StampBonus`, `Summoning`, `TalentCalc`, `TalentEnh`, `Thingies`  
 **Reads:** `Cooking`, `DNSM`, `GemItemsPurchased`, `Lv0`  
 
 ### CookingUpgSpiceCostQty

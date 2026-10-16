@@ -1,0 +1,19 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Gaming Superbit -- removed}}
+{{patchnote/bold|You? Buying THIS?? YOU'RE BROOOOKE!!!|0}}
+{{patchnote|Cost mantissa|2| |1}}
+{{patchnote|Cost exponent|150| |1}}
+{{patchnote|Name|Not Happening| |1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Gaming Superbit}}
+{{patchnote/bold|1.25x hourly Lumi Gains for the Menagerie|0}}
+{{patchnote|Cost mantissa| |5|1}}
+{{patchnote|Cost exponent| |108|1}}
+{{patchnote|Name| |Lumi Gainz|1}}
+|}
+
+</div></div>

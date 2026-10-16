@@ -176,7 +176,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
                     TalentCalc(656 = DREAMER DAMAGE)
                     + getLOG(save.OptionsListAccount[161])
                       * Talent(1, 649 = FILTHY DAMAGE)
-                    + getLOG(save.OptionsListAccount[71])
+                    + getLOG(save.OptionsListAccount[71 = Dungeon XP])
                       * Talent(1, 638 = DUNGEONIC DAMAGE)
                     + min(
                         ArbitraryCode("TotalQuestsComplete"),
@@ -346,6 +346,11 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
         * (1 + Minehead("WepPowDmgPCT", 0, 0) / 100)
         * (1 + JellyOperation("RoG_BonusQTY", 37, 0) / 100)
         * (1 + RoyalG("StatueBon", 0, 0) / 100)
+        * pow(
+            1
+            + Thingies("CoralKidUpgBonus", 11, 0) / 100,
+            max(0, save.Divinity[25] - 35)
+        )
     t = save.WeeklyBoss
     if "g" in save.WeeklyBoss:
         cache.DNSM.DamageDealtLIST[2] *= (1 + min(150, save.WeeklyBoss.g) / 100)
@@ -412,6 +417,8 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
     if Thingies("ReliquariumInPosession", 0, 0) == 1:
         cache.DNSM.DamageDealtLIST[2] = pow(cache.DNSM.DamageDealtLIST[2], 4
           / (5 + save.OptionsListAccount[473]))
+    if save.CurrentMap == 306:
+        cache.DNSM.DamageDealtLIST[2] /= pow(100, save.Menagerie[5][2])
     t = cache.DNSM.TotStatMAP
     t.MaxDmg812 = cache.DNSM.DamageDealtLIST[0]
         * cache.DNSM.DamageDealtLIST[1]
@@ -420,7 +427,7 @@ return cache.DNSM.TotStatMAP.MaxDmg812
 ```
 
 **Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
-**Reads:** `BundlesReceived`, `CharacterClass`, `CustomMaps`, `DNSM`, `Divinity`, `Dream`, `DummyNumbersStatManager`, `EquipmentOrder`, `EquipmentQuantity`, `FamilyValuesMap`, `FoodSlotsOwned`, `GetPlayersUsernames`, `ItemDefinitionsGET`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`, `QuestComplete`, `UserInfo`, `WeeklyBoss`  
+**Reads:** `BundlesReceived`, `CharacterClass`, `CurrentMap`, `CustomMaps`, `DNSM`, `Divinity`, `Dream`, `DummyNumbersStatManager`, `EquipmentOrder`, `EquipmentQuantity`, `FamilyValuesMap`, `FoodSlotsOwned`, `GetPlayersUsernames`, `ItemDefinitionsGET`, `Lv0`, `Menagerie`, `OptionsListAccount`, `PixelHelperActor`, `QuestComplete`, `UserInfo`, `WeeklyBoss`  
 
 **Follows on to:** [AGI](TotalStats.md#agi), [LUK](TotalStats.md#luk), [STR](TotalStats.md#str), [TotalQuestsComplete](ArbitraryCode.md#totalquestscomplete), [WIS](TotalStats.md#wis), [Weapon_Power](TotalStats.md#weapon_power)
 

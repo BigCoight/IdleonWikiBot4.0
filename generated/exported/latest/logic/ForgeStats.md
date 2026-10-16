@@ -83,9 +83,11 @@ elif e == 1:
             ) / 100
         )
 elif e == 2:
-    return 5
-        * save.FurnaceLevels[2] + 30
-        * RunCodeOfTypeXforThingY("CardLv", "Godshard") + 100
+    return (
+        5 * save.FurnaceLevels[2]
+        + 30 * RunCodeOfTypeXforThingY("CardLv", "Godshard") + 100
+    )
+        * (1 + MenagerieStuff("BoostQTY", 11, 0) / 100)
 elif e == 3:
     return save.FurnaceLevels[3]
 elif e == 4:
@@ -96,5 +98,5 @@ else:
     return 1
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode5Inputs`, `ArcadeBonus`, `GetBribeBonus`, `Holes`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `StampBonus`, `Summoning`  
+**Uses:** `AchieveStatus`, `ArbitraryCode5Inputs`, `ArcadeBonus`, `GetBribeBonus`, `Holes`, `MenagerieStuff`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `StampBonus`, `Summoning`  
 **Reads:** `FurnaceLevels`  

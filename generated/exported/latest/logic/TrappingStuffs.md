@@ -196,10 +196,11 @@ TotalFoodBonuses("TrappingSpeedBoosts")
 ### RareBonusOnOpenMULTI
 
 ```python
-1 + Summoning2("MeritocBonusz", 4, 0) / 100
+(1 + Summoning2("MeritocBonusz", 4, 0) / 100)
+    * (1 + MenagerieStuff("BoostQTY", 13, 0) / 100)
 ```
 
-**Uses:** `Summoning2`  
+**Uses:** `MenagerieStuff`, `Summoning2`  
 
 ### TotalEXP
 
@@ -220,7 +221,7 @@ TotalFoodBonuses("TrappingSpeedBoosts")
 ```python
 if (1 + MealBonus("Critter") / 100)
     * (1 + TalentCalc(57 = SPECIES EPOCH) / 100)
-    * (1 + ArcadeBonus(23 = +{% Trapping Critters) / 100)
+    * (1 + ArcadeBonus(23 = }x Trapping Critters) / 100)
     * (1 + Summoning("VaultUpgBonus", 50, 0) / 100)
     * TrappingStuffs("BaseQTY", 1)
     * (
@@ -236,7 +237,7 @@ if (1 + MealBonus("Critter") / 100)
     * TrappingStuffs("TrapQtyBonus", 0) > 1000000
     then (1 + MealBonus("Critter") / 100)
     * (1 + TalentCalc(57 = SPECIES EPOCH) / 100)
-    * (1 + ArcadeBonus(23 = +{% Trapping Critters) / 100)
+    * (1 + ArcadeBonus(23 = }x Trapping Critters) / 100)
     * (1 + Summoning("VaultUpgBonus", 50, 0) / 100)
     * TrappingStuffs("BaseQTY", 1)
     * (
@@ -253,7 +254,7 @@ if (1 + MealBonus("Critter") / 100)
     else floor(
         (1 + MealBonus("Critter") / 100)
         * (1 + TalentCalc(57 = SPECIES EPOCH) / 100)
-        * (1 + ArcadeBonus(23 = +{% Trapping Critters) / 100)
+        * (1 + ArcadeBonus(23 = }x Trapping Critters) / 100)
         * (1 + Summoning("VaultUpgBonus", 50, 0) / 100)
         * TrappingStuffs("BaseQTY", 1)
         * (

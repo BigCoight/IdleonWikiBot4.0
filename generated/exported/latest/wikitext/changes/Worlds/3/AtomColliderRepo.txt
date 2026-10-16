@@ -1,14 +1,84 @@
 <div class="GenericFlex"><div class="GenericChild">
 ==Changes==
+{{patchnote/head|changed=Atom Collider}}
+{{patchnote/bold|Hydrogen - Stamp Decreaser|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Helium - Talent Power Stacker|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Lithium - Bubble Insta Expander|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Beryllium - Post Office Penner|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |7|2}}
+{{patchnote/bold|Boron - Particle Upgrader|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote/bold|Carbon - Wizard Maximizer|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote/bold|Nitrogen - Construction Trimmer|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote/bold|Oxygen - Library Booker|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote/bold|Fluoride - Void Plate Chef|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Neon - Damage N' Cheapener|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Sodium - Snail Kryptonite|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote/bold|Magnesium - Trap Compounder|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Aluminium - Stamp Supercharger|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Silicon - Minehead Currency Printer|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Phosphorus - Sushi Bucks Generator|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Sulfur - Jelly Bloodcell Juicer|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+|}
+
 </div><div class="GenericChild">
 ==New==
 {{patchnote/head|changed=Atom Collider}}
-{{patchnote/bold|Sulfur - Jelly Bloodcell Juicer|0}}
-{{patchnote|Growth factor| |500000|1}}
-{{patchnote|Base exponent| |1.5|1}}
-{{patchnote|Base cost| |1500000|1}}
-{{patchnote|Bonus per lv| |1|1}}
-{{patchnote|Desc| |Boosts your Jelly Operator Bloodcell gain by +{%! Can you guess whether this is a new multiplier? I'll give you a hint, it's always relevant...|1}}
+{{patchnote/bold|Chlorine - Lumi Gainer|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Growth factor| |5000000|1}}
+{{patchnote|Base exponent| |1.65|1}}
+{{patchnote|Base cost| |10000000|1}}
+{{patchnote|Bonus per lv| |2|1}}
+{{patchnote|Desc| |Boosts your hourly Lumi Gain over at the Luminous Menagerie by +{%! This is NOT a new multiplier, you'll have to live with an additive atom bonus, womp womp.|1}}
 |}
 
 </div></div>

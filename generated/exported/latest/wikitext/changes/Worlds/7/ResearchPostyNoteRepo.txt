@@ -1,0 +1,120 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Research Posty Note}}
+{{patchnote/bold|0|0}}
+{{patchnote|Description| |Adds a new Magnifier for you to use! Drag it around just like you do with your other magnifier!|1}}
+{{patchnote|Start x| |-140|1}}
+{{patchnote|Start y| |2|1}}
+{{patchnote|Angle| |-10|1}}
+{{patchnote|X| |20|1}}
+{{patchnote|Y| |34|1}}
+{{patchnote|Research level| |10|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Description| |Adds a new shape to your Research Grid, which boosts the bonuses of all squares it touches!|1}}
+{{patchnote|Start x| |60|1}}
+{{patchnote|Start y| |-129|1}}
+{{patchnote|Angle| |13|1}}
+{{patchnote|X| |125|1}}
+{{patchnote|Y| |69|1}}
+{{patchnote|Research level| |20|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Description| |Adds another shape to your Research Grid! Keep in mind, each grid upgrade can only be boosted by one shape at a time. No point in overlapping shapes!|1}}
+{{patchnote|Start x| |239|1}}
+{{patchnote|Start y| |-127|1}}
+{{patchnote|Angle| |3|1}}
+{{patchnote|X| |244|1}}
+{{patchnote|Y| |29|1}}
+{{patchnote|Research level| |30|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Description| |You can now place TWO magnifiers on the same Observation!|1}}
+{{patchnote|Start x| |-126|1}}
+{{patchnote|Start y| |86|1}}
+{{patchnote|Angle| |5|1}}
+{{patchnote|X| |46|1}}
+{{patchnote|Y| |158|1}}
+{{patchnote|Research level| |40|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Description| |Adds another shape to your Research Grid!|1}}
+{{patchnote|Start x| |-127|1}}
+{{patchnote|Start y| |114|1}}
+{{patchnote|Angle| |-2|1}}
+{{patchnote|X| |181|1}}
+{{patchnote|Y| |180|1}}
+{{patchnote|Research level| |50|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Description| |You now get an additional Grid Point every 10 Research Levels!|1}}
+{{patchnote|Start x| |289|1}}
+{{patchnote|Start y| |-131|1}}
+{{patchnote|Angle| |-5|1}}
+{{patchnote|X| |362|1}}
+{{patchnote|Y| |50|1}}
+{{patchnote|Research level| |60|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Description| |You can now place THREE magnifiers on the same Observation!|1}}
+{{patchnote|Start x| |265|1}}
+{{patchnote|Start y| |-135|1}}
+{{patchnote|Angle| |10|1}}
+{{patchnote|X| |294|1}}
+{{patchnote|Y| |142|1}}
+{{patchnote|Research level| |70|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Description| |Adds another shape to your Research Grid!|1}}
+{{patchnote|Start x| |-130|1}}
+{{patchnote|Start y| |190|1}}
+{{patchnote|Angle| |-3|1}}
+{{patchnote|X| |22|1}}
+{{patchnote|Y| |267|1}}
+{{patchnote|Research level| |80|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Description| |You can now rotate your shapes! You'll find the rotation buttons after selecting a shape.|1}}
+{{patchnote|Start x| |396|1}}
+{{patchnote|Start y| |-128|1}}
+{{patchnote|Angle| |8|1}}
+{{patchnote|X| |473|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Research level| |90|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Description| |Adds yet another Magnifier to your Clipboard! Those Observations wont observe themselves!|1}}
+{{patchnote|Start x| |438|1}}
+{{patchnote|Start y| |-128|1}}
+{{patchnote|Angle| |2|1}}
+{{patchnote|X| |435|1}}
+{{patchnote|Y| |144|1}}
+{{patchnote|Research level| |100|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Description| |Adds another shape to your Research Grid!|1}}
+{{patchnote|Start x| |-128|1}}
+{{patchnote|Start y| |230|1}}
+{{patchnote|Angle| |3|1}}
+{{patchnote|X| |136|1}}
+{{patchnote|Y| |271|1}}
+{{patchnote|Research level| |110|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Description| |You can now place TWENTY magnif.... wait, wait no, I meant four... FOUR magnifiers on the same Observation!|1}}
+{{patchnote|Start x| |-130|1}}
+{{patchnote|Start y| |240|1}}
+{{patchnote|Angle| |-3|1}}
+{{patchnote|X| |273|1}}
+{{patchnote|Y| |267|1}}
+{{patchnote|Research level| |120|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Description| |Adds an additional Magnifier to your Clipboard!|1}}
+{{patchnote|Start x| |272|1}}
+{{patchnote|Start y| |-132|1}}
+{{patchnote|Angle| |4|1}}
+{{patchnote|X| |382|1}}
+{{patchnote|Y| |244|1}}
+{{patchnote|Research level| |130|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Description| |+1 Magnifier! Bro why you even clicking on this one, you absolutely knew what this did from the picture...|1}}
+{{patchnote|Start x| |426|1}}
+{{patchnote|Start y| |-138|1}}
+{{patchnote|Angle| |-11|1}}
+{{patchnote|X| |496|1}}
+{{patchnote|Y| |260|1}}
+{{patchnote|Research level| |140|1}}
+|}
+
+</div></div>

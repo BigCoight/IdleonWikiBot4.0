@@ -70,7 +70,8 @@
       {"name": "Spelunking2", "chance": 0, "rolls": 1, "through": "DropTable4"},
       {"name": "Spelunking3", "chance": 0, "rolls": 1, "through": "DropTable4"},
       {"name": "Spelunking4", "chance": 0, "rolls": 1, "through": "DropTable4"},
-      {"name": "Spelunking5", "chance": 0, "rolls": 1, "through": "DropTable4"}
+      {"name": "Spelunking5", "chance": 0, "rolls": 1, "through": "DropTable4"},
+      {"name": "Spelunking6", "chance": 0, "rolls": 1, "through": "DropTable4"}
     ]
   },
   "DropTable5": {
@@ -528,6 +529,7 @@
       {"name": "Spelunking3", "chance": 0, "rolls": 1, "through": "DropTable4"},
       {"name": "Spelunking4", "chance": 0, "rolls": 1, "through": "DropTable4"},
       {"name": "Spelunking5", "chance": 0, "rolls": 1, "through": "DropTable4"},
+      {"name": "Spelunking6", "chance": 0, "rolls": 1, "through": "DropTable4"},
       {"name": "Crystal0", "chance": 0.003, "rolls": 1, "through": "DropTable5"},
       {"name": "OakTree", "chance": 4.8e-05, "rolls": 1, "through": "DropTable5"},
       {"name": "BirchTree", "chance": 5.1000000000000006e-05, "rolls": 1, "through": "DropTable5"},

@@ -1,0 +1,18 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Orblet Glorification}}
+{{patchnote/bold|4|0}}
+{{patchnote|Name| |GLORIFICATION|1}}
+{{patchnote|Level set| |1|1}}
+{{patchnote|Set before paying| |True|1}}
+{{patchnote|Price| |32|1}}
+{{patchnote|Shown price| |25|1}}
+{{patchnote|Chance| |0.1|1}}
+{{patchnote|Offer| |10% chance to Glorify the current Outpost|1}}
+{{patchnote|Glorified| |This outpost is Glorified! It gets +10 PTS, 2x Rank EXP, and +1 Worker.|1}}
+{{patchnote|No outpost| |This map has no outpost.|1}}
+|}
+
+</div></div>

@@ -422,10 +422,10 @@ export const initGamingSuperbitRepo = () => {
             "name": new GameText("Cooking|Master")
         }),
         new GamingSuperbitBase(69, <GamingSuperbitModel>{
-            "description": new GameText("You?_Buying_THIS??_YOU'RE_BROOOOKE!!!"),
-            "costMantissa": 2,
-            "costExponent": 150,
-            "name": new GameText("Not|Happening")
+            "description": new GameText("1.25x_hourly_Lumi_Gains_for_the_Menagerie"),
+            "costMantissa": 5,
+            "costExponent": 108,
+            "name": new GameText("Lumi|Gainz")
         }),
         new GamingSuperbitBase(70, <GamingSuperbitModel>{
             "description": new GameText("Aint_no_way_I'm_lettin'_ya_buy_this_here_upgrade,_no_way_no_how."),

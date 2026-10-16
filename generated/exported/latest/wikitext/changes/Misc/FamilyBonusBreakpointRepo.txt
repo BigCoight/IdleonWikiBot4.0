@@ -1,0 +1,1608 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Family Bonus Breakpoint}}
+{{patchnote/bold|3:1|0}}
+{{patchnote|Class index| |3|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |49|1}}
+{{patchnote/bold|3:2|0}}
+{{patchnote|Class index| |3|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |79|1}}
+{{patchnote/bold|3:3|0}}
+{{patchnote|Class index| |3|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |129|1}}
+{{patchnote/bold|3:4|0}}
+{{patchnote|Class index| |3|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |229|1}}
+{{patchnote/bold|3:5|0}}
+{{patchnote|Class index| |3|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |529|1}}
+{{patchnote/bold|4:1|0}}
+{{patchnote|Class index| |4|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |132|1}}
+{{patchnote/bold|4:2|0}}
+{{patchnote|Class index| |4|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |236|1}}
+{{patchnote/bold|4:3|0}}
+{{patchnote|Class index| |4|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |444|1}}
+{{patchnote/bold|4:4|0}}
+{{patchnote|Class index| |4|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |1069|1}}
+{{patchnote/bold|6:1|0}}
+{{patchnote|Class index| |6|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |63|1}}
+{{patchnote/bold|6:2|0}}
+{{patchnote|Class index| |6|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |167|1}}
+{{patchnote/bold|6:3|0}}
+{{patchnote|Class index| |6|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |375|1}}
+{{patchnote/bold|6:4|0}}
+{{patchnote|Class index| |6|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |1000|1}}
+{{patchnote/bold|8:1|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |34|1}}
+{{patchnote/bold|8:2|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |38|1}}
+{{patchnote/bold|8:3|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |43|1}}
+{{patchnote/bold|8:4|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |49|1}}
+{{patchnote/bold|8:5|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |54|1}}
+{{patchnote/bold|8:6|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |61|1}}
+{{patchnote/bold|8:7|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |68|1}}
+{{patchnote/bold|8:8|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |77|1}}
+{{patchnote/bold|8:9|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |86|1}}
+{{patchnote/bold|8:10|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |96|1}}
+{{patchnote/bold|8:11|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |108|1}}
+{{patchnote/bold|8:12|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |122|1}}
+{{patchnote/bold|8:13|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |138|1}}
+{{patchnote/bold|8:14|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |157|1}}
+{{patchnote/bold|8:15|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |179|1}}
+{{patchnote/bold|8:16|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |207|1}}
+{{patchnote/bold|8:17|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |242|1}}
+{{patchnote/bold|8:18|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |287|1}}
+{{patchnote/bold|8:19|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |346|1}}
+{{patchnote/bold|8:20|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |429|1}}
+{{patchnote/bold|8:21|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |554|1}}
+{{patchnote/bold|8:22|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |763|1}}
+{{patchnote/bold|8:23|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |1179|1}}
+{{patchnote/bold|8:24|0}}
+{{patchnote|Class index| |8|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |2429|1}}
+{{patchnote/bold|9:1|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |32|1}}
+{{patchnote/bold|9:2|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |35|1}}
+{{patchnote/bold|9:3|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |38|1}}
+{{patchnote/bold|9:4|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |41|1}}
+{{patchnote/bold|9:5|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |44|1}}
+{{patchnote/bold|9:6|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |47|1}}
+{{patchnote/bold|9:7|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |51|1}}
+{{patchnote/bold|9:8|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |54|1}}
+{{patchnote/bold|9:9|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |59|1}}
+{{patchnote/bold|9:10|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |63|1}}
+{{patchnote/bold|9:11|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |67|1}}
+{{patchnote/bold|9:12|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |72|1}}
+{{patchnote/bold|9:13|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |78|1}}
+{{patchnote/bold|9:14|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |83|1}}
+{{patchnote/bold|9:15|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |89|1}}
+{{patchnote/bold|9:16|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |96|1}}
+{{patchnote/bold|9:17|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |103|1}}
+{{patchnote/bold|9:18|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |111|1}}
+{{patchnote/bold|9:19|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |120|1}}
+{{patchnote/bold|9:20|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |129|1}}
+{{patchnote/bold|9:21|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |140|1}}
+{{patchnote/bold|9:22|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |152|1}}
+{{patchnote/bold|9:23|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |165|1}}
+{{patchnote/bold|9:24|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |179|1}}
+{{patchnote/bold|9:25|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |25|1}}
+{{patchnote|Level required| |196|1}}
+{{patchnote/bold|9:26|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |26|1}}
+{{patchnote|Level required| |215|1}}
+{{patchnote/bold|9:27|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |27|1}}
+{{patchnote|Level required| |237|1}}
+{{patchnote/bold|9:28|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |28|1}}
+{{patchnote|Level required| |263|1}}
+{{patchnote/bold|9:29|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |29|1}}
+{{patchnote|Level required| |293|1}}
+{{patchnote/bold|9:30|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |30|1}}
+{{patchnote|Level required| |329|1}}
+{{patchnote/bold|9:31|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |31|1}}
+{{patchnote|Level required| |374|1}}
+{{patchnote/bold|9:32|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |32|1}}
+{{patchnote|Level required| |429|1}}
+{{patchnote/bold|9:33|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |33|1}}
+{{patchnote|Level required| |501|1}}
+{{patchnote/bold|9:34|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |34|1}}
+{{patchnote|Level required| |596|1}}
+{{patchnote/bold|9:35|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |35|1}}
+{{patchnote|Level required| |729|1}}
+{{patchnote/bold|9:36|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |36|1}}
+{{patchnote|Level required| |929|1}}
+{{patchnote/bold|9:37|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |37|1}}
+{{patchnote|Level required| |1263|1}}
+{{patchnote/bold|9:38|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |38|1}}
+{{patchnote|Level required| |1929|1}}
+{{patchnote/bold|9:39|0}}
+{{patchnote|Class index| |9|1}}
+{{patchnote|Points| |39|1}}
+{{patchnote|Level required| |3929|1}}
+{{patchnote/bold|10:1|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |79|1}}
+{{patchnote/bold|10:2|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |89|1}}
+{{patchnote/bold|10:3|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |101|1}}
+{{patchnote/bold|10:4|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |114|1}}
+{{patchnote/bold|10:5|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |129|1}}
+{{patchnote/bold|10:6|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |147|1}}
+{{patchnote/bold|10:7|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |166|1}}
+{{patchnote/bold|10:8|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |189|1}}
+{{patchnote/bold|10:9|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |217|1}}
+{{patchnote/bold|10:10|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |249|1}}
+{{patchnote/bold|10:11|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |289|1}}
+{{patchnote/bold|10:12|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |339|1}}
+{{patchnote/bold|10:13|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |404|1}}
+{{patchnote/bold|10:14|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |489|1}}
+{{patchnote/bold|10:15|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |609|1}}
+{{patchnote/bold|10:16|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |789|1}}
+{{patchnote/bold|10:17|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |1089|1}}
+{{patchnote/bold|10:18|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |1689|1}}
+{{patchnote/bold|10:19|0}}
+{{patchnote|Class index| |10|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |3489|1}}
+{{patchnote/bold|12:1|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |73|1}}
+{{patchnote/bold|12:2|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |76|1}}
+{{patchnote/bold|12:3|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |79|1}}
+{{patchnote/bold|12:4|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |83|1}}
+{{patchnote/bold|12:5|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |86|1}}
+{{patchnote/bold|12:6|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |90|1}}
+{{patchnote/bold|12:7|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |94|1}}
+{{patchnote/bold|12:8|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |98|1}}
+{{patchnote/bold|12:9|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |102|1}}
+{{patchnote/bold|12:10|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |107|1}}
+{{patchnote/bold|12:11|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |112|1}}
+{{patchnote/bold|12:12|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |117|1}}
+{{patchnote/bold|12:13|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |122|1}}
+{{patchnote/bold|12:14|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |128|1}}
+{{patchnote/bold|12:15|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |134|1}}
+{{patchnote/bold|12:16|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |140|1}}
+{{patchnote/bold|12:17|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |147|1}}
+{{patchnote/bold|12:18|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |154|1}}
+{{patchnote/bold|12:19|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |161|1}}
+{{patchnote/bold|12:20|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |169|1}}
+{{patchnote/bold|12:21|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |178|1}}
+{{patchnote/bold|12:22|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |187|1}}
+{{patchnote/bold|12:23|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |197|1}}
+{{patchnote/bold|12:24|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |208|1}}
+{{patchnote/bold|12:25|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |25|1}}
+{{patchnote|Level required| |219|1}}
+{{patchnote/bold|12:26|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |26|1}}
+{{patchnote|Level required| |232|1}}
+{{patchnote/bold|12:27|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |27|1}}
+{{patchnote|Level required| |246|1}}
+{{patchnote/bold|12:28|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |28|1}}
+{{patchnote|Level required| |260|1}}
+{{patchnote/bold|12:29|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |29|1}}
+{{patchnote|Level required| |277|1}}
+{{patchnote/bold|12:30|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |30|1}}
+{{patchnote|Level required| |294|1}}
+{{patchnote/bold|12:31|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |31|1}}
+{{patchnote|Level required| |314|1}}
+{{patchnote/bold|12:32|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |32|1}}
+{{patchnote|Level required| |336|1}}
+{{patchnote/bold|12:33|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |33|1}}
+{{patchnote|Level required| |361|1}}
+{{patchnote/bold|12:34|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |34|1}}
+{{patchnote|Level required| |388|1}}
+{{patchnote/bold|12:35|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |35|1}}
+{{patchnote|Level required| |419|1}}
+{{patchnote/bold|12:36|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |36|1}}
+{{patchnote|Level required| |455|1}}
+{{patchnote/bold|12:37|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |37|1}}
+{{patchnote|Level required| |496|1}}
+{{patchnote/bold|12:38|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |38|1}}
+{{patchnote|Level required| |544|1}}
+{{patchnote/bold|12:39|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |39|1}}
+{{patchnote|Level required| |601|1}}
+{{patchnote/bold|12:40|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |40|1}}
+{{patchnote|Level required| |669|1}}
+{{patchnote/bold|12:41|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |41|1}}
+{{patchnote|Level required| |753|1}}
+{{patchnote/bold|12:42|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |42|1}}
+{{patchnote|Level required| |857|1}}
+{{patchnote/bold|12:43|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |43|1}}
+{{patchnote|Level required| |991|1}}
+{{patchnote/bold|12:44|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |44|1}}
+{{patchnote|Level required| |1169|1}}
+{{patchnote/bold|12:45|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |45|1}}
+{{patchnote|Level required| |1419|1}}
+{{patchnote/bold|12:46|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |46|1}}
+{{patchnote|Level required| |1794|1}}
+{{patchnote/bold|12:47|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |47|1}}
+{{patchnote|Level required| |2419|1}}
+{{patchnote/bold|12:48|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |48|1}}
+{{patchnote|Level required| |3669|1}}
+{{patchnote/bold|12:49|0}}
+{{patchnote|Class index| |12|1}}
+{{patchnote|Points| |49|1}}
+{{patchnote|Level required| |7419|1}}
+{{patchnote/bold|14:1|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |143|1}}
+{{patchnote/bold|14:2|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |157|1}}
+{{patchnote/bold|14:3|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |172|1}}
+{{patchnote/bold|14:4|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |187|1}}
+{{patchnote/bold|14:5|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |202|1}}
+{{patchnote/bold|14:6|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |218|1}}
+{{patchnote/bold|14:7|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |235|1}}
+{{patchnote/bold|14:8|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |253|1}}
+{{patchnote/bold|14:9|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |271|1}}
+{{patchnote/bold|14:10|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |289|1}}
+{{patchnote/bold|14:11|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |309|1}}
+{{patchnote/bold|14:12|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |329|1}}
+{{patchnote/bold|14:13|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |351|1}}
+{{patchnote/bold|14:14|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |373|1}}
+{{patchnote/bold|14:15|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |396|1}}
+{{patchnote/bold|14:16|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |420|1}}
+{{patchnote/bold|14:17|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |446|1}}
+{{patchnote/bold|14:18|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |472|1}}
+{{patchnote/bold|14:19|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |500|1}}
+{{patchnote/bold|14:20|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |529|1}}
+{{patchnote/bold|14:21|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |560|1}}
+{{patchnote/bold|14:22|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |593|1}}
+{{patchnote/bold|14:23|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |627|1}}
+{{patchnote/bold|14:24|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |663|1}}
+{{patchnote/bold|14:25|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |25|1}}
+{{patchnote|Level required| |701|1}}
+{{patchnote/bold|14:26|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |26|1}}
+{{patchnote|Level required| |741|1}}
+{{patchnote/bold|14:27|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |27|1}}
+{{patchnote|Level required| |784|1}}
+{{patchnote/bold|14:28|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |28|1}}
+{{patchnote|Level required| |829|1}}
+{{patchnote/bold|14:29|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |29|1}}
+{{patchnote|Level required| |878|1}}
+{{patchnote/bold|14:30|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |30|1}}
+{{patchnote|Level required| |929|1}}
+{{patchnote/bold|14:31|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |31|1}}
+{{patchnote|Level required| |985|1}}
+{{patchnote/bold|14:32|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |32|1}}
+{{patchnote|Level required| |1044|1}}
+{{patchnote/bold|14:33|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |33|1}}
+{{patchnote|Level required| |1107|1}}
+{{patchnote/bold|14:34|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |34|1}}
+{{patchnote|Level required| |1176|1}}
+{{patchnote/bold|14:35|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |35|1}}
+{{patchnote|Level required| |1249|1}}
+{{patchnote/bold|14:36|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |36|1}}
+{{patchnote|Level required| |1329|1}}
+{{patchnote/bold|14:37|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |37|1}}
+{{patchnote|Level required| |1416|1}}
+{{patchnote/bold|14:38|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |38|1}}
+{{patchnote|Level required| |1511|1}}
+{{patchnote/bold|14:39|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |39|1}}
+{{patchnote|Level required| |1615|1}}
+{{patchnote/bold|14:40|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |40|1}}
+{{patchnote|Level required| |1729|1}}
+{{patchnote/bold|14:41|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |41|1}}
+{{patchnote|Level required| |1856|1}}
+{{patchnote/bold|14:42|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |42|1}}
+{{patchnote|Level required| |1996|1}}
+{{patchnote/bold|14:43|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |43|1}}
+{{patchnote|Level required| |2153|1}}
+{{patchnote/bold|14:44|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |44|1}}
+{{patchnote|Level required| |2329|1}}
+{{patchnote/bold|14:45|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |45|1}}
+{{patchnote|Level required| |2529|1}}
+{{patchnote/bold|14:46|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |46|1}}
+{{patchnote|Level required| |2758|1}}
+{{patchnote/bold|14:47|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |47|1}}
+{{patchnote|Level required| |3022|1}}
+{{patchnote/bold|14:48|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |48|1}}
+{{patchnote|Level required| |3329|1}}
+{{patchnote/bold|14:49|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |49|1}}
+{{patchnote|Level required| |3693|1}}
+{{patchnote/bold|14:50|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |50|1}}
+{{patchnote|Level required| |4129|1}}
+{{patchnote/bold|14:51|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |51|1}}
+{{patchnote|Level required| |4663|1}}
+{{patchnote/bold|14:52|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |52|1}}
+{{patchnote|Level required| |5329|1}}
+{{patchnote/bold|14:53|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |53|1}}
+{{patchnote|Level required| |6187|1}}
+{{patchnote/bold|14:54|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |54|1}}
+{{patchnote|Level required| |7329|1}}
+{{patchnote/bold|14:55|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |55|1}}
+{{patchnote|Level required| |8929|1}}
+{{patchnote/bold|14:56|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |56|1}}
+{{patchnote|Level required| |11329|1}}
+{{patchnote/bold|14:57|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |57|1}}
+{{patchnote|Level required| |15329|1}}
+{{patchnote/bold|14:58|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |58|1}}
+{{patchnote|Level required| |23329|1}}
+{{patchnote/bold|14:59|0}}
+{{patchnote|Class index| |14|1}}
+{{patchnote|Points| |59|1}}
+{{patchnote|Level required| |47329|1}}
+{{patchnote/bold|16:1|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |218|1}}
+{{patchnote/bold|16:2|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |329|1}}
+{{patchnote/bold|16:3|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |472|1}}
+{{patchnote/bold|16:4|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |663|1}}
+{{patchnote/bold|16:5|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |929|1}}
+{{patchnote/bold|16:6|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |1329|1}}
+{{patchnote/bold|16:7|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |1996|1}}
+{{patchnote/bold|16:8|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |3329|1}}
+{{patchnote/bold|16:9|0}}
+{{patchnote|Class index| |16|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |7329|1}}
+{{patchnote/bold|20:1|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |32|1}}
+{{patchnote/bold|20:2|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |35|1}}
+{{patchnote/bold|20:3|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |38|1}}
+{{patchnote/bold|20:4|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |41|1}}
+{{patchnote/bold|20:5|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |45|1}}
+{{patchnote/bold|20:6|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |48|1}}
+{{patchnote/bold|20:7|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |52|1}}
+{{patchnote/bold|20:8|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |56|1}}
+{{patchnote/bold|20:9|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |61|1}}
+{{patchnote/bold|20:10|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |65|1}}
+{{patchnote/bold|20:11|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |70|1}}
+{{patchnote/bold|20:12|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |76|1}}
+{{patchnote/bold|20:13|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |81|1}}
+{{patchnote/bold|20:14|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |88|1}}
+{{patchnote/bold|20:15|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |95|1}}
+{{patchnote/bold|20:16|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |102|1}}
+{{patchnote/bold|20:17|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |110|1}}
+{{patchnote/bold|20:18|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |119|1}}
+{{patchnote/bold|20:19|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |129|1}}
+{{patchnote/bold|20:20|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |141|1}}
+{{patchnote/bold|20:21|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |153|1}}
+{{patchnote/bold|20:22|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |167|1}}
+{{patchnote/bold|20:23|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |183|1}}
+{{patchnote/bold|20:24|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |201|1}}
+{{patchnote/bold|20:25|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |25|1}}
+{{patchnote|Level required| |222|1}}
+{{patchnote/bold|20:26|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |26|1}}
+{{patchnote|Level required| |246|1}}
+{{patchnote/bold|20:27|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |27|1}}
+{{patchnote|Level required| |275|1}}
+{{patchnote/bold|20:28|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |28|1}}
+{{patchnote|Level required| |309|1}}
+{{patchnote/bold|20:29|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |29|1}}
+{{patchnote|Level required| |352|1}}
+{{patchnote/bold|20:30|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |30|1}}
+{{patchnote|Level required| |404|1}}
+{{patchnote/bold|20:31|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |31|1}}
+{{patchnote|Level required| |472|1}}
+{{patchnote/bold|20:32|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |32|1}}
+{{patchnote|Level required| |563|1}}
+{{patchnote/bold|20:33|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |33|1}}
+{{patchnote|Level required| |689|1}}
+{{patchnote/bold|20:34|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |34|1}}
+{{patchnote|Level required| |879|1}}
+{{patchnote/bold|20:35|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |35|1}}
+{{patchnote|Level required| |1196|1}}
+{{patchnote/bold|20:36|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |36|1}}
+{{patchnote|Level required| |1829|1}}
+{{patchnote/bold|20:37|0}}
+{{patchnote|Class index| |20|1}}
+{{patchnote|Points| |37|1}}
+{{patchnote|Level required| |3729|1}}
+{{patchnote/bold|21:1|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |33|1}}
+{{patchnote/bold|21:2|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |37|1}}
+{{patchnote/bold|21:3|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |41|1}}
+{{patchnote/bold|21:4|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |45|1}}
+{{patchnote/bold|21:5|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |49|1}}
+{{patchnote/bold|21:6|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |54|1}}
+{{patchnote/bold|21:7|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |60|1}}
+{{patchnote/bold|21:8|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |66|1}}
+{{patchnote/bold|21:9|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |72|1}}
+{{patchnote/bold|21:10|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |79|1}}
+{{patchnote/bold|21:11|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |87|1}}
+{{patchnote/bold|21:12|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |96|1}}
+{{patchnote/bold|21:13|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |106|1}}
+{{patchnote/bold|21:14|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |117|1}}
+{{patchnote/bold|21:15|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |129|1}}
+{{patchnote/bold|21:16|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |144|1}}
+{{patchnote/bold|21:17|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |160|1}}
+{{patchnote/bold|21:18|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |179|1}}
+{{patchnote/bold|21:19|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |202|1}}
+{{patchnote/bold|21:20|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |229|1}}
+{{patchnote/bold|21:21|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |263|1}}
+{{patchnote/bold|21:22|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |304|1}}
+{{patchnote/bold|21:23|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |358|1}}
+{{patchnote/bold|21:24|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |429|1}}
+{{patchnote/bold|21:25|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |25|1}}
+{{patchnote|Level required| |529|1}}
+{{patchnote/bold|21:26|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |26|1}}
+{{patchnote|Level required| |679|1}}
+{{patchnote/bold|21:27|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |27|1}}
+{{patchnote|Level required| |929|1}}
+{{patchnote/bold|21:28|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |28|1}}
+{{patchnote|Level required| |1429|1}}
+{{patchnote/bold|21:29|0}}
+{{patchnote|Class index| |21|1}}
+{{patchnote|Points| |29|1}}
+{{patchnote|Level required| |2929|1}}
+{{patchnote/bold|22:1|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |78|1}}
+{{patchnote/bold|22:2|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |88|1}}
+{{patchnote/bold|22:3|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |99|1}}
+{{patchnote/bold|22:4|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |112|1}}
+{{patchnote/bold|22:5|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |126|1}}
+{{patchnote/bold|22:6|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |142|1}}
+{{patchnote/bold|22:7|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |161|1}}
+{{patchnote/bold|22:8|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |183|1}}
+{{patchnote/bold|22:9|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |209|1}}
+{{patchnote/bold|22:10|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |239|1}}
+{{patchnote/bold|22:11|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |277|1}}
+{{patchnote/bold|22:12|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |324|1}}
+{{patchnote/bold|22:13|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |385|1}}
+{{patchnote/bold|22:14|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |466|1}}
+{{patchnote/bold|22:15|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |579|1}}
+{{patchnote/bold|22:16|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |749|1}}
+{{patchnote/bold|22:17|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |1033|1}}
+{{patchnote/bold|22:18|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |1599|1}}
+{{patchnote/bold|22:19|0}}
+{{patchnote|Class index| |22|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |3299|1}}
+{{patchnote/bold|23:1|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |74|1}}
+{{patchnote/bold|23:2|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |78|1}}
+{{patchnote/bold|23:3|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |83|1}}
+{{patchnote/bold|23:4|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |89|1}}
+{{patchnote/bold|23:5|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |94|1}}
+{{patchnote/bold|23:6|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |101|1}}
+{{patchnote/bold|23:7|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |108|1}}
+{{patchnote/bold|23:8|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |117|1}}
+{{patchnote/bold|23:9|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |126|1}}
+{{patchnote/bold|23:10|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |136|1}}
+{{patchnote/bold|23:11|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |148|1}}
+{{patchnote/bold|23:12|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |162|1}}
+{{patchnote/bold|23:13|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |178|1}}
+{{patchnote/bold|23:14|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |197|1}}
+{{patchnote/bold|23:15|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |219|1}}
+{{patchnote/bold|23:16|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |247|1}}
+{{patchnote/bold|23:17|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |282|1}}
+{{patchnote/bold|23:18|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |327|1}}
+{{patchnote/bold|23:19|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |386|1}}
+{{patchnote/bold|23:20|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |469|1}}
+{{patchnote/bold|23:21|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |594|1}}
+{{patchnote/bold|23:22|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |803|1}}
+{{patchnote/bold|23:23|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |1219|1}}
+{{patchnote/bold|23:24|0}}
+{{patchnote|Class index| |23|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |2469|1}}
+{{patchnote/bold|24:1|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |74|1}}
+{{patchnote/bold|24:2|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |78|1}}
+{{patchnote/bold|24:3|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |83|1}}
+{{patchnote/bold|24:4|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |89|1}}
+{{patchnote/bold|24:5|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |94|1}}
+{{patchnote/bold|24:6|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |101|1}}
+{{patchnote/bold|24:7|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |108|1}}
+{{patchnote/bold|24:8|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |117|1}}
+{{patchnote/bold|24:9|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |126|1}}
+{{patchnote/bold|24:10|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |136|1}}
+{{patchnote/bold|24:11|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |148|1}}
+{{patchnote/bold|24:12|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |162|1}}
+{{patchnote/bold|24:13|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |178|1}}
+{{patchnote/bold|24:14|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |197|1}}
+{{patchnote/bold|24:15|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |219|1}}
+{{patchnote/bold|24:16|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |247|1}}
+{{patchnote/bold|24:17|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |282|1}}
+{{patchnote/bold|24:18|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |327|1}}
+{{patchnote/bold|24:19|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |386|1}}
+{{patchnote/bold|24:20|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |469|1}}
+{{patchnote/bold|24:21|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |594|1}}
+{{patchnote/bold|24:22|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |803|1}}
+{{patchnote/bold|24:23|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |1219|1}}
+{{patchnote/bold|24:24|0}}
+{{patchnote|Class index| |24|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |2469|1}}
+{{patchnote/bold|25:1|0}}
+{{patchnote|Class index| |25|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |114|1}}
+{{patchnote/bold|25:2|0}}
+{{patchnote|Class index| |25|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |189|1}}
+{{patchnote/bold|25:3|0}}
+{{patchnote|Class index| |25|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |339|1}}
+{{patchnote/bold|25:4|0}}
+{{patchnote|Class index| |25|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |789|1}}
+{{patchnote/bold|34:1|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |88|1}}
+{{patchnote/bold|34:2|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |108|1}}
+{{patchnote/bold|34:3|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |131|1}}
+{{patchnote/bold|34:4|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |157|1}}
+{{patchnote/bold|34:5|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |186|1}}
+{{patchnote/bold|34:6|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |219|1}}
+{{patchnote/bold|34:7|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |258|1}}
+{{patchnote/bold|34:8|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |303|1}}
+{{patchnote/bold|34:9|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |356|1}}
+{{patchnote/bold|34:10|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |419|1}}
+{{patchnote/bold|34:11|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |497|1}}
+{{patchnote/bold|34:12|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |594|1}}
+{{patchnote/bold|34:13|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |719|1}}
+{{patchnote/bold|34:14|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |886|1}}
+{{patchnote/bold|34:15|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |1119|1}}
+{{patchnote/bold|34:16|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |1469|1}}
+{{patchnote/bold|34:17|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |2053|1}}
+{{patchnote/bold|34:18|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |3219|1}}
+{{patchnote/bold|34:19|0}}
+{{patchnote|Class index| |34|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |6719|1}}
+{{patchnote/bold|35:1|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |74|1}}
+{{patchnote/bold|35:2|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |78|1}}
+{{patchnote/bold|35:3|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |83|1}}
+{{patchnote/bold|35:4|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |89|1}}
+{{patchnote/bold|35:5|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote|Level required| |94|1}}
+{{patchnote/bold|35:6|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |6|1}}
+{{patchnote|Level required| |101|1}}
+{{patchnote/bold|35:7|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |7|1}}
+{{patchnote|Level required| |108|1}}
+{{patchnote/bold|35:8|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |8|1}}
+{{patchnote|Level required| |117|1}}
+{{patchnote/bold|35:9|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |9|1}}
+{{patchnote|Level required| |126|1}}
+{{patchnote/bold|35:10|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |10|1}}
+{{patchnote|Level required| |136|1}}
+{{patchnote/bold|35:11|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |11|1}}
+{{patchnote|Level required| |148|1}}
+{{patchnote/bold|35:12|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |12|1}}
+{{patchnote|Level required| |162|1}}
+{{patchnote/bold|35:13|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |13|1}}
+{{patchnote|Level required| |178|1}}
+{{patchnote/bold|35:14|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |14|1}}
+{{patchnote|Level required| |197|1}}
+{{patchnote/bold|35:15|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |15|1}}
+{{patchnote|Level required| |219|1}}
+{{patchnote/bold|35:16|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |16|1}}
+{{patchnote|Level required| |247|1}}
+{{patchnote/bold|35:17|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |17|1}}
+{{patchnote|Level required| |282|1}}
+{{patchnote/bold|35:18|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |18|1}}
+{{patchnote|Level required| |327|1}}
+{{patchnote/bold|35:19|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |19|1}}
+{{patchnote|Level required| |386|1}}
+{{patchnote/bold|35:20|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Level required| |469|1}}
+{{patchnote/bold|35:21|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |21|1}}
+{{patchnote|Level required| |594|1}}
+{{patchnote/bold|35:22|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |22|1}}
+{{patchnote|Level required| |803|1}}
+{{patchnote/bold|35:23|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |23|1}}
+{{patchnote|Level required| |1219|1}}
+{{patchnote/bold|35:24|0}}
+{{patchnote|Class index| |35|1}}
+{{patchnote|Points| |24|1}}
+{{patchnote|Level required| |2469|1}}
+{{patchnote/bold|36:1|0}}
+{{patchnote|Class index| |36|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |114|1}}
+{{patchnote/bold|36:2|0}}
+{{patchnote|Class index| |36|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |189|1}}
+{{patchnote/bold|36:3|0}}
+{{patchnote|Class index| |36|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |339|1}}
+{{patchnote/bold|36:4|0}}
+{{patchnote|Class index| |36|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |789|1}}
+{{patchnote/bold|37:1|0}}
+{{patchnote|Class index| |37|1}}
+{{patchnote|Points| |1|1}}
+{{patchnote|Level required| |74|1}}
+{{patchnote/bold|37:2|0}}
+{{patchnote|Class index| |37|1}}
+{{patchnote|Points| |2|1}}
+{{patchnote|Level required| |78|1}}
+{{patchnote/bold|37:3|0}}
+{{patchnote|Class index| |37|1}}
+{{patchnote|Points| |3|1}}
+{{patchnote|Level required| |83|1}}
+{{patchnote/bold|37:4|0}}
+{{patchnote|Class index| |37|1}}
+{{patchnote|Points| |4|1}}
+{{patchnote|Level required| |89|1}}
+|}
+
+</div></div>

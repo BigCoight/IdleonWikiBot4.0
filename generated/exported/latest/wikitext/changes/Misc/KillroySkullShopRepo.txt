@@ -1,0 +1,405 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Killroy Skull Shop}}
+{{patchnote/bold|0|0}}
+{{patchnote|Offer|(no such field)|0|1}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item| |Timecandy1|3}}
+{{patchnote|Share| |0.45|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item| |Timecandy2|3}}
+{{patchnote|Share| |0.5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item| |Timecandy3|3}}
+{{patchnote|Share| |0.05|3}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Offer|(no such field)|1|1}}
+{{patchnote/bold|Rewards 1|1}}
+{{patchnote|Item| |Pearl4|2}}
+{{patchnote|Share| |1|2}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Offer|(no such field)|2|1}}
+{{patchnote/bold|Rewards 1|1}}
+{{patchnote|Item| |Pearl5|2}}
+{{patchnote|Share| |1|2}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Offer|(no such field)|3|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|1| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Offer|(no such field)|4|1}}
+{{patchnote/bold|Rewards 1|1}}
+{{patchnote|Item| |LootDice|2}}
+{{patchnote|Share| |1|2}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Offer|(no such field)|5|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|6| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Offer|(no such field)|6|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|2| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Offer|(no such field)|7|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|1| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Offer|(no such field)|8|1}}
+{{patchnote/bold|Rewards 1|1}}
+{{patchnote|Item| |PetEgg|2}}
+{{patchnote|Share| |1|2}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Offer|(no such field)|9|1}}
+{{patchnote/bold|Rewards 1|1}}
+{{patchnote|Item| |Ladle|2}}
+{{patchnote|Share| |1|2}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote|Unlocked by|(no such field)| |1}}
+{{patchnote|Unlocked at|(no such field)| |1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Offer|(no such field)|10|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|1| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra|1}}
+{{patchnote|Unlocked at|(no such field)|50|1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Offer|(no such field)|11|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|2| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra|1}}
+{{patchnote|Unlocked at|(no such field)|50|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Slot| |228|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Gain| |1|2}}
+{{patchnote|Half| |300|2}}
+{{patchnote|Cap| |2|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|Base| |1|3}}
+{{patchnote|X1| |1|3}}
+{{patchnote|X2| |300|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |floor|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote/bold|Readers 1|2}}
+{{patchnote|Place| |Sailing.BoatArtiMulti|3}}
+{{patchnote|Term| |max(1, v)|3}}
+{{patchnote|Sum| |none|3}}
+{{patchnote|Reading| |Agrees|3}}
+{{patchnote|Example applied| |1.25|3}}
+{{patchnote|Cap applied| |2|3}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |1.25|2}}
+{{patchnote/bold|12|0}}
+{{patchnote|Offer|(no such field)|12|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|1| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra|1}}
+{{patchnote|Unlocked at|(no such field)|50|1}}
+{{patchnote|Bonus|(no such field)| |1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Offer|(no such field)|13|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|2| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra|1}}
+{{patchnote|Unlocked at|(no such field)|50|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |1|2}}
+{{patchnote|Slot| |229|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Gain| |9|2}}
+{{patchnote|Half| |300|2}}
+{{patchnote|Cap| |10|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|Base| |1|3}}
+{{patchnote|X1| |9|3}}
+{{patchnote|X2| |300|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |floor|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote/bold|Readers 1|2}}
+{{patchnote|Place| |FarmingStuffs.NextCropChance|3}}
+{{patchnote|Term| |max(1, v)|3}}
+{{patchnote|Sum| |none|3}}
+{{patchnote|Reading| |Agrees|3}}
+{{patchnote|Example applied| |3.25|3}}
+{{patchnote|Cap applied| |10|3}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |3.25|2}}
+{{patchnote/bold|14|0}}
+{{patchnote|Offer|(no such field)|14|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|3| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra|1}}
+{{patchnote|Unlocked at|(no such field)|50|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |2|2}}
+{{patchnote|Slot| |230|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Gain| |2|2}}
+{{patchnote|Half| |300|2}}
+{{patchnote|Cap| |3|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|Base| |1|3}}
+{{patchnote|X1| |2|3}}
+{{patchnote|X2| |300|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |floor|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote/bold|Readers 1|2}}
+{{patchnote|Place| |Ninja.coin|3}}
+{{patchnote|Term| |max(1, v)|3}}
+{{patchnote|Sum| |none|3}}
+{{patchnote|Reading| |Agrees|3}}
+{{patchnote|Example applied| |1.5|3}}
+{{patchnote|Cap applied| |3|3}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |1.5|2}}
+{{patchnote/bold|15|0}}
+{{patchnote|Offer|(no such field)|15|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|1| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra2|1}}
+{{patchnote|Unlocked at|(no such field)|3|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |3|2}}
+{{patchnote|Slot| |467|2}}
+{{patchnote|Gain| |10|2}}
+{{patchnote|Half| |200|2}}
+{{patchnote|Cap| |10|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|X1| |10|3}}
+{{patchnote|X2| |200|3}}
+{{patchnote|Mark| |}|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |100|2}}
+{{patchnote|Rounding| |floor|2}}
+{{patchnote|Text| |Multiplier by +}x|2}}
+{{patchnote|First line| |Permanently boosts your Gallery|2}}
+{{patchnote|Text from| |2|2}}
+{{patchnote|Purchase chance| |0.05|2}}
+{{patchnote|Roll while below| |2|2}}
+{{patchnote/bold|Readers|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Place| |Gallery.GalleryBonusMulti|4}}
+{{patchnote|Term| |v|4}}
+{{patchnote|Sum| |percent|4}}
+{{patchnote|Reading| |Agrees|4}}
+{{patchnote|Example applied| |0.03333333333333333|4}}
+{{patchnote|Cap applied| |0.1|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Place| |Gallery.PodiumsOwned_Lv2|4}}
+{{patchnote|Term| |min(2, v)|4}}
+{{patchnote|Sum| |plain|4}}
+{{patchnote|Reading| |Unstated|4}}
+{{patchnote|Example applied| |2|4}}
+{{patchnote|Cap applied| |2|4}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |0.03|2}}
+{{patchnote/bold|16|0}}
+{{patchnote|Offer|(no such field)|16|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|2| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra2|1}}
+{{patchnote|Unlocked at|(no such field)|3|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |4|2}}
+{{patchnote|Slot| |468|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Gain| |1.3|2}}
+{{patchnote|Half| |200|2}}
+{{patchnote|Cap| |2.3|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|Base| |1|3}}
+{{patchnote|X1| |1.3|3}}
+{{patchnote|X2| |200|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |ceil|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote/bold|Readers 1|2}}
+{{patchnote|Place| |Summoning.AllMasterclassDropz|3}}
+{{patchnote|Term| |1 + v / 100|3}}
+{{patchnote|Sum| |none|3}}
+{{patchnote|Reading| |Disagrees|3}}
+{{patchnote|Example applied| |1.0143333333333333|3}}
+{{patchnote|Cap applied| |1.023|3}}
+{{patchnote|Disagrees| |True|2}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |1.44|2}}
+{{patchnote/bold|17|0}}
+{{patchnote|Offer|(no such field)|17|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|1| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra2|1}}
+{{patchnote|Unlocked at|(no such field)|3|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |5|2}}
+{{patchnote|Slot| |469|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Gain| |0.8|2}}
+{{patchnote|Half| |150|2}}
+{{patchnote|Cap| |1.8|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|Base| |1|3}}
+{{patchnote|X1| |0.8|3}}
+{{patchnote|X2| |150|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |ceil|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote/bold|Readers|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Place| |ResearchStuff.ResearchEXPmulti|4}}
+{{patchnote|Term| |1 + v / 100|4}}
+{{patchnote|Sum| |none|4}}
+{{patchnote|Reading| |Disagrees|4}}
+{{patchnote|Example applied| |1.0132|4}}
+{{patchnote|Cap applied| |1.018|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Place| |Spelunk.SpelunkingExpMulti|4}}
+{{patchnote|Term| |v|4}}
+{{patchnote|Sum| |percent|4}}
+{{patchnote|Reading| |Disagrees|4}}
+{{patchnote|Example applied| |0.0132|4}}
+{{patchnote|Cap applied| |0.018000000000000002|4}}
+{{patchnote|Disagrees| |True|2}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |1.32|2}}
+{{patchnote/bold|18|0}}
+{{patchnote|Offer|(no such field)|18|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|2| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra2|1}}
+{{patchnote|Unlocked at|(no such field)|3|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |6|2}}
+{{patchnote|Slot| |470|2}}
+{{patchnote|Gain| |25|2}}
+{{patchnote|Half| |250|2}}
+{{patchnote|Cap| |25|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|X1| |25|3}}
+{{patchnote|X2| |250|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |%|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |ceil|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote/bold|Readers 1|2}}
+{{patchnote|Place| |Thingies.ReefDayGains|3}}
+{{patchnote|Term| |v|3}}
+{{patchnote|Sum| |percent|3}}
+{{patchnote|Reading| |Agrees|3}}
+{{patchnote|Example applied| |0.07142857142857142|3}}
+{{patchnote|Cap applied| |0.25|3}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |7.15|2}}
+{{patchnote/bold|19|0}}
+{{patchnote|Offer|(no such field)|19|1}}
+{{patchnote|Reward id|Timecandy1| |1}}
+{{patchnote|Quantity|3| |1}}
+{{patchnote|Rewards|(no such field)|[]|1}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote|Unlocked by|(no such field)|KillroyXtra2|1}}
+{{patchnote|Unlocked at|(no such field)|3|1}}
+{{patchnote/bold|Bonus|1}}
+{{patchnote|Index| |7|2}}
+{{patchnote|Slot| |471|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Gain| |2|2}}
+{{patchnote|Half| |200|2}}
+{{patchnote|Cap| |3|2}}
+{{patchnote/bold|Bonus curve|2}}
+{{patchnote|Kind| |decay|3}}
+{{patchnote|Base| |1|3}}
+{{patchnote|X1| |2|3}}
+{{patchnote|X2| |200|3}}
+{{patchnote|Mark| |{|2}}
+{{patchnote|Unit| |x|2}}
+{{patchnote|Divisor| |1|2}}
+{{patchnote|Rounding| |ceil|2}}
+{{patchnote|Purchase chance| |1|2}}
+{{patchnote|Example purchases| |100|2}}
+{{patchnote|Example shown| |1.67|2}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

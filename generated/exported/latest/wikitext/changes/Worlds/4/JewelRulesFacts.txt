@@ -1,0 +1,11 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Jewel Rules Facts}}
+{{patchnote/bold|jewels|0}}
+{{patchnote|Node| |8|1}}
+{{patchnote|Exempt| |1) 19|1}}
+|}
+
+</div></div>

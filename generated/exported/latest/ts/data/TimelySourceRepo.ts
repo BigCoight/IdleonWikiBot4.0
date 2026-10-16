@@ -5534,11 +5534,12 @@ export const initTimelySourceRepo = () => {
                 "2023-08-06",
                 "2024-02-16",
                 "2024-03-15",
-                "2024-06-08"
+                "2024-06-08",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(413, <TimelySourceModel>{
@@ -5553,11 +5554,12 @@ export const initTimelySourceRepo = () => {
                 "2023-07-01",
                 "2024-02-16",
                 "2024-05-10",
-                "2025-04-22"
+                "2025-04-22",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(414, <TimelySourceModel>{
@@ -5724,7 +5726,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": undefined,
             "quantity": undefined,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(425, <TimelySourceModel>{
@@ -6068,11 +6070,12 @@ export const initTimelySourceRepo = () => {
                 "2024-03-15",
                 "2024-11-14",
                 "2025-01-19",
-                "2025-04-22"
+                "2025-04-22",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(449, <TimelySourceModel>{
@@ -6123,7 +6126,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(452, <TimelySourceModel>{
@@ -6286,7 +6289,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(463, <TimelySourceModel>{
@@ -6354,11 +6357,12 @@ export const initTimelySourceRepo = () => {
                 "2025-05-30",
                 "2025-11-23",
                 "2026-02-20",
-                "2026-08-25"
+                "2026-08-25",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(468, <TimelySourceModel>{
@@ -6401,7 +6405,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(471, <TimelySourceModel>{
@@ -6423,11 +6427,12 @@ export const initTimelySourceRepo = () => {
             "reference": "",
             "name": "STAMINA BATTERY",
             "when": [
-                "2025-11-06"
+                "2025-11-06",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(473, <TimelySourceModel>{
@@ -6447,14 +6452,15 @@ export const initTimelySourceRepo = () => {
             "item": "EquipmentHats35",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
-            "name": "DEMON HORNS",
+            "name": "DIAMOND HORNS",
             "when": [
                 "2025-11-23",
-                "2026-06-21"
+                "2026-06-21",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(475, <TimelySourceModel>{
@@ -6503,11 +6509,12 @@ export const initTimelySourceRepo = () => {
             "name": "RESEARCH PAPERS",
             "when": [
                 "2026-02-20",
-                "2026-06-16"
+                "2026-06-16",
+                "1.23"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
         new TimelySourceBase(479, <TimelySourceModel>{
@@ -6664,6 +6671,19 @@ export const initTimelySourceRepo = () => {
             "chance": undefined,
             "quantity": 1,
             "available": false,
+            "runtime": false
+        }),
+        new TimelySourceBase(491, <TimelySourceModel>{
+            "item": "EquipmentNametag13",
+            "kind": SourceKindEnum.LimitedSpecial,
+            "reference": "",
+            "name": "TIMELESS NAMETAG",
+            "when": [
+                "1.23"
+            ],
+            "chance": undefined,
+            "quantity": 1,
+            "available": true,
             "runtime": false
         })    
 ]

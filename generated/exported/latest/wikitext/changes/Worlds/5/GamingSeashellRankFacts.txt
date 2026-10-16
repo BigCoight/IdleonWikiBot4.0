@@ -1,0 +1,185 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Gaming Seashell Rank Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|1|0}}
+{{patchnote|Requirement| |10.373310384132594|1}}
+{{patchnote|Evolutions required| |11|1}}
+{{patchnote|Picture| |1|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Requirement| |54.638956132204896|1}}
+{{patchnote|Evolutions required| |55|1}}
+{{patchnote|Picture| |2|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Requirement| |121.2452713160394|1}}
+{{patchnote|Evolutions required| |122|1}}
+{{patchnote|Picture| |3|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Requirement| |218.37911147588284|1}}
+{{patchnote|Evolutions required| |219|1}}
+{{patchnote|Picture| |4|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Requirement| |357.11910543181443|1}}
+{{patchnote|Evolutions required| |358|1}}
+{{patchnote|Picture| |5|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Requirement| |552.2692358972344|1}}
+{{patchnote|Evolutions required| |553|1}}
+{{patchnote|Picture| |6|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Requirement| |823.5012138481803|1}}
+{{patchnote|Evolutions required| |824|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Requirement| |1196.8555300670973|1}}
+{{patchnote|Evolutions required| |1197|1}}
+{{patchnote|Picture| |8|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Requirement| |1706.6972717585008|1}}
+{{patchnote|Evolutions required| |1707|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Requirement| |2398.2566436149905|1}}
+{{patchnote|Evolutions required| |2399|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Requirement| |3330.923119108233|1}}
+{{patchnote|Evolutions required| |3331|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Requirement| |4582.511002248084|1}}
+{{patchnote|Evolutions required| |4583|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Requirement| |6254.776424676121|1}}
+{{patchnote|Evolutions required| |6255|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Requirement| |8480.545391491289|1}}
+{{patchnote|Evolutions required| |8481|1}}
+{{patchnote|Picture| |10|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Requirement| |11432.914317536477|1}}
+{{patchnote|Evolutions required| |11433|1}}
+{{patchnote|Picture| |10|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Requirement| |15337.114759596945|1}}
+{{patchnote|Evolutions required| |15338|1}}
+{{patchnote|Picture| |10|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Requirement| |20485.800629573787|1}}
+{{patchnote|Evolutions required| |20486|1}}
+{{patchnote|Picture| |10|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Requirement| |27258.729104572358|1}}
+{{patchnote|Evolutions required| |27259|1}}
+{{patchnote|Picture| |10|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Requirement| |36148.07851315548|1}}
+{{patchnote|Evolutions required| |36149|1}}
+{{patchnote|Picture| |11|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Requirement| |47790.99394828849|1}}
+{{patchnote|Evolutions required| |47791|1}}
+{{patchnote|Picture| |11|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Requirement| |63011.39495673111|1}}
+{{patchnote|Evolutions required| |63012|1}}
+{{patchnote|Picture| |11|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Requirement| |82873.6457525739|1}}
+{{patchnote|Evolutions required| |82874|1}}
+{{patchnote|Picture| |11|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Requirement| |108751.41055248091|1}}
+{{patchnote|Evolutions required| |108752|1}}
+{{patchnote|Picture| |11|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Requirement| |142415.93751207343|1}}
+{{patchnote|Evolutions required| |142416|1}}
+{{patchnote|Picture| |12|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Requirement| |186149.188631734|1}}
+{{patchnote|Evolutions required| |186150|1}}
+{{patchnote|Picture| |12|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Requirement| |242888.72889764904|1}}
+{{patchnote|Evolutions required| |242889|1}}
+{{patchnote|Picture| |12|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Requirement| |316413.19353223295|1}}
+{{patchnote|Evolutions required| |316414|1}}
+{{patchnote|Picture| |12|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Requirement| |411579.5789901509|1}}
+{{patchnote|Evolutions required| |411580|1}}
+{{patchnote|Picture| |12|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Requirement| |534626.6928285371|1}}
+{{patchnote|Evolutions required| |534627|1}}
+{{patchnote|Picture| |13|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Requirement| |693563.0296189184|1}}
+{{patchnote|Evolutions required| |693564|1}}
+{{patchnote|Picture| |13|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Requirement| |898662.3429865629|1}}
+{{patchnote|Evolutions required| |898663|1}}
+{{patchnote|Picture| |13|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Requirement| |1163096.5475364309|1}}
+{{patchnote|Evolutions required| |1163097|1}}
+{{patchnote|Picture| |13|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Requirement| |1503743.6767819484|1}}
+{{patchnote|Evolutions required| |1503744|1}}
+{{patchnote|Picture| |13|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Requirement| |1942218.9111337895|1}}
+{{patchnote|Evolutions required| |1942219|1}}
+{{patchnote|Picture| |14|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Requirement| |2506189.7659063484|1}}
+{{patchnote|Evolutions required| |2506190|1}}
+{{patchnote|Picture| |14|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Requirement| |3231053.1445831815|1}}
+{{patchnote|Evolutions required| |3231054|1}}
+{{patchnote|Picture| |14|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Requirement| |4162073.070241119|1}}
+{{patchnote|Evolutions required| |4162074|1}}
+{{patchnote|Picture| |14|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Requirement| |5357104.716470783|1}}
+{{patchnote|Evolutions required| |5357105|1}}
+{{patchnote|Picture| |14|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Requirement| |6890064.400341812|1}}
+{{patchnote|Evolutions required| |6890065|1}}
+{{patchnote|Picture| |15|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Requirement| |8855348.41583157|1}}
+{{patchnote|Evolutions required| |8855349|1}}
+{{patchnote|Picture| |15|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Requirement| |11373458.437693136|1}}
+{{patchnote|Evolutions required| |11373459|1}}
+{{patchnote|Picture| |15|1}}
+{{patchnote/bold|42|0}}
+{{patchnote|Requirement| |14598160.831407158|1}}
+{{patchnote|Evolutions required| |14598161|1}}
+{{patchnote|Picture| |15|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Requirement| |18725595.515423335|1}}
+{{patchnote|Evolutions required| |18725596|1}}
+{{patchnote|Picture| |15|1}}
+{{patchnote/bold|44|0}}
+{{patchnote|Requirement| |24005862.041852277|1}}
+{{patchnote|Evolutions required| |24005863|1}}
+{{patchnote|Picture| |15|1}}
+|}
+
+</div></div>

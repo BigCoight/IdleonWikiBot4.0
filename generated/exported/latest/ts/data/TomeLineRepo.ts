@@ -1348,6 +1348,28 @@ export const initTomeLineRepo = () => {
             "description": new GameText("This_is_the_number_of_obstructions_you've_defeated_at_the_Jelly_Operator_research_game_in_World_7!"),
             "explanation": new GameText("This_is_the_number_of_obstructions_you've_defeated_at_the_Jelly_Operator_research_game_in_World_7!"),
             "uiPosition": 121
+        }),
+        new TomeLineBase(122, <TomeLineModel>{
+            "name": new GameText("Luminous Menagerie Rank"),
+            "keyQuantity": 50,
+            "scaling": new GameText("linearToMax"),
+            "scalingId": 2,
+            "totalValue": 1200,
+            "decimalDisplay": undefined,
+            "description": new GameText("The_Luminous_Menagerie_is_a_mastery_mechanic_found_in_the_15th_map_away_from_town_in_World_7!"),
+            "explanation": new GameText("The_Luminous_Menagerie_is_a_mastery_mechanic_found_in_the_15th_map_away_from_town_in_World_7!"),
+            "uiPosition": 122
+        }),
+        new TomeLineBase(123, <TomeLineModel>{
+            "name": new GameText("Total Menagerie Boosts Upg LV"),
+            "keyQuantity": 700,
+            "scaling": new GameText("decay"),
+            "scalingId": 0,
+            "totalValue": 750,
+            "decimalDisplay": undefined,
+            "description": new GameText("This_is_the_total_number_of_purple_BOOSTS_upgrades_you've_bought!"),
+            "explanation": new GameText("This_is_the_total_number_of_purple_BOOSTS_upgrades_you've_bought!"),
+            "uiPosition": 123
         })    
 ]
 }

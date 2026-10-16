@@ -1,0 +1,708 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Armory Upgrade}}
+{{patchnote/bold|Resource Grades|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|21|1}}
+{{patchnote|Shelf cost type|(no such field)|10|1}}
+{{patchnote|Shelf requires|(no such field)|270|1}}
+{{patchnote/bold|Perfect Purification|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.01|2}}
+{{patchnote|Base| |3|2}}
+{{patchnote|Shelf|(no such field)|63|1}}
+{{patchnote|Shelf cost type|(no such field)|34|1}}
+{{patchnote|Shelf requires|(no such field)|2250|1}}
+{{patchnote/bold|Kingdom Expansion 2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|17|1}}
+{{patchnote|Shelf cost type|(no such field)|5|1}}
+{{patchnote|Shelf requires|(no such field)|170|1}}
+{{patchnote/bold|Kingdom Expansion 3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|36|1}}
+{{patchnote|Shelf cost type|(no such field)|15|1}}
+{{patchnote|Shelf requires|(no such field)|710|1}}
+{{patchnote/bold|Kingdom Expansion 4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|54|1}}
+{{patchnote|Shelf cost type|(no such field)|26|1}}
+{{patchnote|Shelf requires|(no such field)|1750|1}}
+{{patchnote/bold|Kingdom Expansion 5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Kingdom Expansion 6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Kingdom Expansion 7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Kingdom Expansion 8|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Blunder Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|4|1}}
+{{patchnote|Shelf cost type|(no such field)|0|1}}
+{{patchnote|Shelf requires|(no such field)|15|1}}
+{{patchnote/bold|Yumyum Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|23|1}}
+{{patchnote|Shelf cost type|(no such field)|11|1}}
+{{patchnote|Shelf requires|(no such field)|300|1}}
+{{patchnote/bold|Tundra Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|39|1}}
+{{patchnote|Shelf cost type|(no such field)|20|1}}
+{{patchnote|Shelf requires|(no such field)|850|1}}
+{{patchnote/bold|Hyperion Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|56|1}}
+{{patchnote|Shelf cost type|(no such field)|30|1}}
+{{patchnote|Shelf requires|(no such field)|1850|1}}
+{{patchnote/bold|Plateau Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Valley Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Shimmerfin Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|World 8 Outpost PTS|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Peacetime Milita|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|51|1}}
+{{patchnote|Shelf cost type|(no such field)|24|1}}
+{{patchnote|Shelf requires|(no such field)|1600|1}}
+{{patchnote/bold|Global Decree - RG|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|38|1}}
+{{patchnote|Shelf cost type|(no such field)|20|1}}
+{{patchnote|Shelf requires|(no such field)|800|1}}
+{{patchnote/bold|Wonderful Workers|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Base| |50|2}}
+{{patchnote|Shelf|(no such field)|15|1}}
+{{patchnote|Shelf cost type|(no such field)|3|1}}
+{{patchnote|Shelf requires|(no such field)|115|1}}
+{{patchnote/bold|Tremendous Traders|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.2|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Shelf|(no such field)|12|1}}
+{{patchnote|Shelf cost type|(no such field)|4|1}}
+{{patchnote|Shelf requires|(no such field)|80|1}}
+{{patchnote/bold|Great Guards|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Base| |25|2}}
+{{patchnote|Shelf|(no such field)|26|1}}
+{{patchnote|Shelf cost type|(no such field)|12|1}}
+{{patchnote|Shelf requires|(no such field)|380|1}}
+{{patchnote/bold|Super Surveyors|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.15|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Shelf|(no such field)|44|1}}
+{{patchnote|Shelf cost type|(no such field)|22|1}}
+{{patchnote|Shelf requires|(no such field)|1200|1}}
+{{patchnote/bold|Mighty Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1000|2}}
+{{patchnote|Base| |4000|2}}
+{{patchnote|Shelf|(no such field)|20|1}}
+{{patchnote|Shelf cost type|(no such field)|5|1}}
+{{patchnote|Shelf requires|(no such field)|260|1}}
+{{patchnote/bold|Charismatic Commanders|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.05|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Shelf|(no such field)|29|1}}
+{{patchnote|Shelf cost type|(no such field)|13|1}}
+{{patchnote|Shelf requires|(no such field)|450|1}}
+{{patchnote/bold|Kingsman Knights|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.05|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Shelf|(no such field)|50|1}}
+{{patchnote|Shelf cost type|(no such field)|24|1}}
+{{patchnote|Shelf requires|(no such field)|1550|1}}
+{{patchnote/bold|Passionate Priests|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.1|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|Shelf|(no such field)|58|1}}
+{{patchnote|Shelf cost type|(no such field)|31|1}}
+{{patchnote|Shelf requires|(no such field)|1950|1}}
+{{patchnote/bold|Trader Profession|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|10|1}}
+{{patchnote|Shelf cost type|(no such field)|1|1}}
+{{patchnote|Shelf requires|(no such field)|70|1}}
+{{patchnote/bold|Guard Profession|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|25|1}}
+{{patchnote|Shelf cost type|(no such field)|12|1}}
+{{patchnote|Shelf requires|(no such field)|340|1}}
+{{patchnote/bold|Surveyor Profession|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|42|1}}
+{{patchnote|Shelf cost type|(no such field)|21|1}}
+{{patchnote|Shelf requires|(no such field)|1000|1}}
+{{patchnote/bold|Collect Resources Tool|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|0|1}}
+{{patchnote|Shelf cost type|(no such field)|0|1}}
+{{patchnote|Shelf requires|(no such field)|0|1}}
+{{patchnote/bold|Upgrade Outposts Tool|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|3|1}}
+{{patchnote|Shelf cost type|(no such field)|0|1}}
+{{patchnote|Shelf requires|(no such field)|10|1}}
+{{patchnote/bold|Move Units Tool|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|14|1}}
+{{patchnote|Shelf cost type|(no such field)|2|1}}
+{{patchnote|Shelf requires|(no such field)|101|1}}
+{{patchnote/bold|Rat Breeding Protocol I|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|52|1}}
+{{patchnote|Shelf cost type|(no such field)|25|1}}
+{{patchnote|Shelf requires|(no such field)|1650|1}}
+{{patchnote/bold|Rat Breeding Protocol II|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Anti-Rodent Power Move I|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|9|1}}
+{{patchnote|Shelf cost type|(no such field)|2|1}}
+{{patchnote|Shelf requires|(no such field)|50|1}}
+{{patchnote/bold|Anti-Rodent Power Move II|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|41|1}}
+{{patchnote|Shelf cost type|(no such field)|22|1}}
+{{patchnote|Shelf requires|(no such field)|950|1}}
+{{patchnote/bold|Parchment of Enchantment|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|7|1}}
+{{patchnote|Shelf cost type|(no such field)|2|1}}
+{{patchnote|Shelf requires|(no such field)|40|1}}
+{{patchnote/bold|Parchment Surplus|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|32|1}}
+{{patchnote|Shelf cost type|(no such field)|14|1}}
+{{patchnote|Shelf requires|(no such field)|560|1}}
+{{patchnote/bold|Parchment Doubleprint|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Shelf|(no such field)|53|1}}
+{{patchnote|Shelf cost type|(no such field)|26|1}}
+{{patchnote|Shelf requires|(no such field)|1700|1}}
+{{patchnote/bold|Parchment Recycling|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Shelf|(no such field)|62|1}}
+{{patchnote|Shelf cost type|(no such field)|33|1}}
+{{patchnote|Shelf requires|(no such field)|2150|1}}
+{{patchnote/bold|Royal Marble|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|5|1}}
+{{patchnote|Shelf cost type|(no such field)|0|1}}
+{{patchnote|Shelf requires|(no such field)|16|1}}
+{{patchnote/bold|Support Camps|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|34|1}}
+{{patchnote|Shelf cost type|(no such field)|14|1}}
+{{patchnote|Shelf requires|(no such field)|630|1}}
+{{patchnote/bold|Super Support|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|35|1}}
+{{patchnote|Shelf cost type|(no such field)|15|1}}
+{{patchnote|Shelf requires|(no such field)|660|1}}
+{{patchnote/bold|Savage Strongholds|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|46|1}}
+{{patchnote|Shelf cost type|(no such field)|22|1}}
+{{patchnote|Shelf requires|(no such field)|1350|1}}
+{{patchnote/bold|Royal Reverence|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost type|23|22|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|67|1}}
+{{patchnote|Shelf cost type|(no such field)|36|1}}
+{{patchnote|Shelf requires|(no such field)|2600|1}}
+{{patchnote/bold|Royal Talent Points I|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|1|1}}
+{{patchnote|Shelf cost type|(no such field)|0|1}}
+{{patchnote|Shelf requires|(no such field)|1|1}}
+{{patchnote/bold|Royal Talent Points II|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost type|22|23|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|22|1}}
+{{patchnote|Shelf cost type|(no such field)|11|1}}
+{{patchnote|Shelf requires|(no such field)|280|1}}
+{{patchnote/bold|Royal Talent Points III|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|48|1}}
+{{patchnote|Shelf cost type|(no such field)|23|1}}
+{{patchnote|Shelf requires|(no such field)|1450|1}}
+{{patchnote/bold|Royal Talent Points IV|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost type|23|24|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|61|1}}
+{{patchnote|Shelf cost type|(no such field)|32|1}}
+{{patchnote|Shelf requires|(no such field)|2100|1}}
+{{patchnote/bold|Global Decree - OL|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost type|23|24|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|30|1}}
+{{patchnote|Shelf cost type|(no such field)|14|1}}
+{{patchnote|Shelf requires|(no such field)|480|1}}
+{{patchnote/bold|Global Decree - PM|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|64|1}}
+{{patchnote|Shelf cost type|(no such field)|35|1}}
+{{patchnote|Shelf requires|(no such field)|2300|1}}
+{{patchnote/bold|Experiential Triumph|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|40|1}}
+{{patchnote|Shelf cost type|(no such field)|21|1}}
+{{patchnote|Shelf requires|(no such field)|900|1}}
+{{patchnote/bold|Tip-Top 'sources|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Description|+{% Collection Rate for every POW 10 'Top of List' Resources you own. Total Bonus:+{%|+{% Collection Rate for every POW 10 'Top of List' Resources you own. Total Bonus:+$%|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|60|1}}
+{{patchnote|Shelf cost type|(no such field)|33|1}}
+{{patchnote|Shelf requires|(no such field)|2050|1}}
+{{patchnote/bold|Guardian Loyalty|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Talent Reattainment|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|68|1}}
+{{patchnote|Shelf cost type|(no such field)|37|1}}
+{{patchnote|Shelf requires|(no such field)|2700|1}}
+{{patchnote/bold|Super Talent Unban|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|31|1}}
+{{patchnote|Shelf cost type|(no such field)|13|1}}
+{{patchnote|Shelf requires|(no such field)|520|1}}
+{{patchnote/bold|Greater Education|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|19|1}}
+{{patchnote|Shelf cost type|(no such field)|10|1}}
+{{patchnote|Shelf requires|(no such field)|230|1}}
+{{patchnote/bold|Solo Militia Status|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|2|1}}
+{{patchnote|Shelf cost type|(no such field)|0|1}}
+{{patchnote|Shelf requires|(no such field)|4|1}}
+{{patchnote/bold|Orblet Pittance|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|66|1}}
+{{patchnote|Shelf cost type|(no such field)|36|1}}
+{{patchnote|Shelf requires|(no such field)|2500|1}}
+{{patchnote/bold|Blunder Hills Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|13|1}}
+{{patchnote|Shelf cost type|(no such field)|2|1}}
+{{patchnote|Shelf requires|(no such field)|100|1}}
+{{patchnote/bold|Yumyum Desert Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|18|1}}
+{{patchnote|Shelf cost type|(no such field)|10|1}}
+{{patchnote|Shelf requires|(no such field)|200|1}}
+{{patchnote/bold|Frostbite Tundra Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|37|1}}
+{{patchnote|Shelf cost type|(no such field)|20|1}}
+{{patchnote|Shelf requires|(no such field)|750|1}}
+{{patchnote/bold|Hyperion Nebula Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|55|1}}
+{{patchnote|Shelf cost type|(no such field)|30|1}}
+{{patchnote|Shelf requires|(no such field)|1800|1}}
+{{patchnote/bold|Smouldering Plateau Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Spirited Valley Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Shimmerfin Deep Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|World 8 Militia|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)| |1}}
+{{patchnote|Shelf cost type|(no such field)| |1}}
+{{patchnote|Shelf requires|(no such field)| |1}}
+{{patchnote/bold|Kingdom Sovereignty|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|27|1}}
+{{patchnote|Shelf cost type|(no such field)|10|1}}
+{{patchnote|Shelf requires|(no such field)|400|1}}
+{{patchnote/bold|Super Savagery|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|47|1}}
+{{patchnote|Shelf cost type|(no such field)|23|1}}
+{{patchnote|Shelf requires|(no such field)|1400|1}}
+{{patchnote/bold|Resource Replenish|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|6|1}}
+{{patchnote|Shelf cost type|(no such field)|1|1}}
+{{patchnote|Shelf requires|(no such field)|25|1}}
+{{patchnote/bold|Trading Rank|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|11|1}}
+{{patchnote|Shelf cost type|(no such field)|2|1}}
+{{patchnote|Shelf requires|(no such field)|75|1}}
+{{patchnote/bold|Intel Rank|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|43|1}}
+{{patchnote|Shelf cost type|(no such field)|21|1}}
+{{patchnote|Shelf requires|(no such field)|1100|1}}
+{{patchnote/bold|Command Rank|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|28|1}}
+{{patchnote|Shelf cost type|(no such field)|13|1}}
+{{patchnote|Shelf requires|(no such field)|420|1}}
+{{patchnote/bold|Military Rank|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|49|1}}
+{{patchnote|Shelf cost type|(no such field)|24|1}}
+{{patchnote|Shelf requires|(no such field)|1500|1}}
+{{patchnote/bold|Purity Rank|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|57|1}}
+{{patchnote|Shelf cost type|(no such field)|31|1}}
+{{patchnote|Shelf requires|(no such field)|1900|1}}
+{{patchnote/bold|Farmer Joe|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|45|1}}
+{{patchnote|Shelf cost type|(no such field)|22|1}}
+{{patchnote|Shelf requires|(no such field)|1300|1}}
+{{patchnote/bold|State-Wide Propoganda|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|59|1}}
+{{patchnote|Shelf cost type|(no such field)|32|1}}
+{{patchnote|Shelf requires|(no such field)|2000|1}}
+{{patchnote/bold|Statue Flair|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|8|1}}
+{{patchnote|Shelf cost type|(no such field)|1|1}}
+{{patchnote|Shelf requires|(no such field)|45|1}}
+{{patchnote/bold|Compounding Outposting|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|16|1}}
+{{patchnote|Shelf cost type|(no such field)|4|1}}
+{{patchnote|Shelf requires|(no such field)|140|1}}
+{{patchnote/bold|Prismatic Guardian|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|24|1}}
+{{patchnote|Shelf cost type|(no such field)|11|1}}
+{{patchnote|Shelf requires|(no such field)|320|1}}
+{{patchnote/bold|Weekly Skull Stipend|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|33|1}}
+{{patchnote|Shelf cost type|(no such field)|15|1}}
+{{patchnote|Shelf requires|(no such field)|590|1}}
+{{patchnote/bold|Ribbonic Guardian|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote|Shelf|(no such field)|65|1}}
+{{patchnote|Shelf cost type|(no such field)|35|1}}
+{{patchnote|Shelf requires|(no such field)|2400|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

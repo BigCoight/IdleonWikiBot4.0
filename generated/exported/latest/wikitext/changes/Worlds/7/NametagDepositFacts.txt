@@ -1,0 +1,18 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Nametag Deposit Facts}}
+{{patchnote/bold|1|0}}
+{{patchnote|Multiplier| |1|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Multiplier| |1.6|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Multiplier| |2|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Multiplier| |2.3|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Multiplier| |2.5|1}}
+|}
+
+</div></div>

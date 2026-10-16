@@ -1340,5 +1340,27 @@
     "description": "This is the number of obstructions you've defeated at the Jelly Operator research game in World 7!",
     "explanation": "This is the number of obstructions you've defeated at the Jelly Operator research game in World 7!",
     "uiPosition": 121
+  },
+  {
+    "name": "Luminous Menagerie Rank",
+    "keyQuantity": 50,
+    "scaling": "linearToMax",
+    "scalingId": 2,
+    "totalValue": 1200,
+    "decimalDisplay": null,
+    "description": "The Luminous Menagerie is a mastery mechanic found in the 15th map away from town in World 7!",
+    "explanation": "The Luminous Menagerie is a mastery mechanic found in the 15th map away from town in World 7!",
+    "uiPosition": 122
+  },
+  {
+    "name": "Total Menagerie Boosts Upg LV",
+    "keyQuantity": 700,
+    "scaling": "decay",
+    "scalingId": 0,
+    "totalValue": 750,
+    "decimalDisplay": null,
+    "description": "This is the total number of purple BOOSTS upgrades you've bought!",
+    "explanation": "This is the total number of purple BOOSTS upgrades you've bought!",
+    "uiPosition": 123
   }
 ]

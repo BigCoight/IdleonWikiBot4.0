@@ -407,11 +407,11 @@
     "costExponent": 100,
     "name": "Cooking Master"
   },
-  "You? Buying THIS?? YOU'RE BROOOOKE!!!": {
-    "description": "You? Buying THIS?? YOU'RE BROOOOKE!!!",
-    "costMantissa": 2,
-    "costExponent": 150,
-    "name": "Not Happening"
+  "1.25x hourly Lumi Gains for the Menagerie": {
+    "description": "1.25x hourly Lumi Gains for the Menagerie",
+    "costMantissa": 5,
+    "costExponent": 108,
+    "name": "Lumi Gainz"
   },
   "Aint no way I'm lettin' ya buy this here upgrade, no way no how.": {
     "description": "Aint no way I'm lettin' ya buy this here upgrade, no way no how.",

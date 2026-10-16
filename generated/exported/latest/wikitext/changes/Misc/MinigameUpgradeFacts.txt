@@ -1,0 +1,46 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Minigame Upgrade Facts}}
+{{patchnote/bold|Hoops:0|0}}
+{{patchnote|Minigame| |Hoops|1}}
+{{patchnote|Text| |+{% Damage to Monsters|1}}
+{{patchnote|Level slot| |419|1}}
+{{patchnote/bold|Hoops:1|0}}
+{{patchnote|Minigame| |Hoops|1}}
+{{patchnote|Index| |1|1}}
+{{patchnote|Text| |+{% Coins dropped by monsters|1}}
+{{patchnote|Level slot| |420|1}}
+{{patchnote/bold|Hoops:2|0}}
+{{patchnote|Minigame| |Hoops|1}}
+{{patchnote|Index| |2|1}}
+{{patchnote|Text| |+{% Class EXP when killing monsters|1}}
+{{patchnote|Level slot| |421|1}}
+{{patchnote/bold|Hoops:3|0}}
+{{patchnote|Minigame| |Hoops|1}}
+{{patchnote|Index| |3|1}}
+{{patchnote|Text| |+{% Efficiency for all Skills, like Mining and Choppin!|1}}
+{{patchnote|Level slot| |422|1}}
+{{patchnote/bold|Darts:0|0}}
+{{patchnote|Minigame| |Darts|1}}
+{{patchnote|Text| |+{% Extra Damage against Monsters!|1}}
+{{patchnote|Level slot| |435|1}}
+{{patchnote/bold|Darts:1|0}}
+{{patchnote|Minigame| |Darts|1}}
+{{patchnote|Index| |1|1}}
+{{patchnote|Text| |+{ Talent PTS for the first page!|1}}
+{{patchnote|Level slot| |436|1}}
+{{patchnote/bold|Darts:2|0}}
+{{patchnote|Minigame| |Darts|1}}
+{{patchnote|Index| |2|1}}
+{{patchnote|Text| |All Vault upgrades are }x Cheaper!|1}}
+{{patchnote|Level slot| |437|1}}
+{{patchnote/bold|Darts:3|0}}
+{{patchnote|Minigame| |Darts|1}}
+{{patchnote|Index| |3|1}}
+{{patchnote|Text| |+{% Movement Speed, so you can run faster!|1}}
+{{patchnote|Level slot| |438|1}}
+|}
+
+</div></div>

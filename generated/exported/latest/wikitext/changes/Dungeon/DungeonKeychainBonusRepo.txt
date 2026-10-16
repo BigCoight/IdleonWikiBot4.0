@@ -1,0 +1,58 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Dungeon Keychain Bonus}}
+{{patchnote/bold|{{ItemDisplay|Simple Key Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Leafy Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Red Sneaker Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Wartooth Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|8 Ball Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Piggy Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Dumbphone Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Horn Chain}}|0}}
+{{patchnote|Tier|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Rustic Key Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Taco Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Cactus Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Relic Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Balloon Dog Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Frozen Tart Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Whatamelon Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|9 Ball Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Pincer Hand Chain}}|0}}
+{{patchnote|Tier|(no such field)|2|1}}
+{{patchnote/bold|{{ItemDisplay|Gilded Key Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|Sushi Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|Time Candy Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|Star Blobulyte Galaxy Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|Mmm Donut Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|Negative 7 Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|Diamond Honker Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+{{patchnote/bold|{{ItemDisplay|BobGoldPickle Chain}}|0}}
+{{patchnote|Tier|(no such field)|3|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

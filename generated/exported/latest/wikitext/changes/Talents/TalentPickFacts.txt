@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Talent Pick Facts}}
+{{patchnote/bold|picks|0}}
+{{patchnote|Skill talent| |41|1}}
+{{patchnote|First skill| |1|1}}
+{{patchnote|Last skill| |9|1}}
+{{patchnote|God talent| |505|1}}
+{{patchnote|Digits| |10|1}}
+|}
+
+</div></div>

@@ -205,6 +205,24 @@ export const initZenithMarketUpgradeRepo = () => {
             "bonusPerLevel": 1,
             "filler": 1,
             "description": new GameText("}x_Resource_gains_for_Royal_Guardian")
+        }),
+        new ZenithMarketUpgradeBase(11, <ZenithMarketUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "name": new GameText("LUMILICIOUS"),
+            "unlockCost": 10000000,
+            "costExponent": 1.25,
+            "maxLevel": 50,
+            "bonusPerLevel": 2,
+            "filler": 1,
+            "description": new GameText("+{%_Lumi/hr_gains_for_the_Menagerie")
         })    
 ]
 }

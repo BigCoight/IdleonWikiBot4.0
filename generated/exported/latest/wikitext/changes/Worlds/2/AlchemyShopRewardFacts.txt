@@ -1,0 +1,183 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Alchemy Shop Reward Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|Steps|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Below| |0.18|3}}
+{{patchnote|Items| |1) ObolBronze0|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Below| |0.36|3}}
+{{patchnote|Items| |1) ObolBronze1|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Below| |0.54|3}}
+{{patchnote|Items| |1) ObolBronze2|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Below| |0.64|3}}
+{{patchnote|Items| |1) ObolBronze3|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Below| |0.74|3}}
+{{patchnote|Items| |1) ObolBronzeMining|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Below| |0.91|3}}
+{{patchnote|Items| |1) ObolBronzeChoppin|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Below| |0.93|3}}
+{{patchnote|Items| |1) ObolBronzeCard|3}}
+{{patchnote|8 → Items| |1) ObolBronzeDamage|2}}
+{{patchnote/bold|1|0}}
+{{patchnote|Index| |1|1}}
+{{patchnote/bold|Steps|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Below| |0.04|3}}
+{{patchnote|Items| |1) StoneA1b|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Below| |0.22|3}}
+{{patchnote|Items| |1) StoneW1|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Below| |0.36|3}}
+{{patchnote|Items| |1) StoneHelm1|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Below| |0.74|3}}
+{{patchnote|Items| |1) StoneA1|3}}
+{{patchnote|5 → Items| |1) StoneT1|2}}
+{{patchnote/bold|2|0}}
+{{patchnote|Index| |2|1}}
+{{patchnote|Item| |PureWater|1}}
+{{patchnote|Quantity| |1|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Index| |3|1}}
+{{patchnote|Item| |PremiumGem|1}}
+{{patchnote|Quantity| |1|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Index| |4|1}}
+{{patchnote|Item| |TalentBook1|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Index| |5|1}}
+{{patchnote|Item| |ExpBalloon1|1}}
+{{patchnote|Quantity| |1|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Index| |7|1}}
+{{patchnote/bold|Steps|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Below| |0.02|3}}
+{{patchnote|Items| |1) ObolSilverDamage|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Below| |0.13|3}}
+{{patchnote|Items| |1) ObolBronze0|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Below| |0.24|3}}
+{{patchnote|Items| |1) ObolBronze1|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Below| |0.35|3}}
+{{patchnote|Items| |1) ObolBronze2|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Below| |0.41|3}}
+{{patchnote|Items| |1) ObolBronze3|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Below| |0.52|3}}
+{{patchnote|Items| |1) ObolBronzeFishing|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Below| |0.63|3}}
+{{patchnote|Items| |1) ObolBronzeCatching|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Below| |0.67|3}}
+{{patchnote|Items| |1) ObolSilverFishing|3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Below| |0.71|3}}
+{{patchnote|Items| |1) ObolSilverChoppin|3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Below| |0.74|3}}
+{{patchnote|Items| |1) ObolSilverCatching|3}}
+{{patchnote/bold|11|2}}
+{{patchnote|Below| |0.78|3}}
+{{patchnote|Items| |1) ObolSilverMining|3}}
+{{patchnote/bold|12|2}}
+{{patchnote|Below| |0.82|3}}
+{{patchnote|Items| |1) ObolSilver0|3}}
+{{patchnote/bold|13|2}}
+{{patchnote|Below| |0.86|3}}
+{{patchnote|Items| |1) ObolSilver1|3}}
+{{patchnote/bold|14|2}}
+{{patchnote|Below| |0.9|3}}
+{{patchnote|Items| |1) ObolSilver2|3}}
+{{patchnote/bold|15|2}}
+{{patchnote|Below| |0.91|3}}
+{{patchnote|Items| |1) ObolSilver3|3}}
+{{patchnote/bold|16|2}}
+{{patchnote|Below| |0.93|3}}
+{{patchnote|Items| |1) ObolSilverCard|3}}
+{{patchnote|17 → Items| |1) ObolBronzeDamage|2}}
+{{patchnote/bold|8|0}}
+{{patchnote|Index| |8|1}}
+{{patchnote|Item| |TalentPoint2|1}}
+{{patchnote|Quantity| |1|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Index| |9|1}}
+{{patchnote/bold|Steps|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Below| |0.02|3}}
+{{patchnote|Items| |1) ObolSilverDamage|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Below| |0.13|3}}
+{{patchnote|Items| |1) ObolBronze0|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Below| |0.24|3}}
+{{patchnote|Items| |1) ObolBronze1|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Below| |0.35|3}}
+{{patchnote|Items| |1) ObolBronze2|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Below| |0.41|3}}
+{{patchnote|Items| |1) ObolBronzeCons|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Below| |0.52|3}}
+{{patchnote|Items| |1) ObolBronzeKill|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Below| |0.63|3}}
+{{patchnote|Items| |1) ObolBronzeDef|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Below| |0.67|3}}
+{{patchnote|Items| |1) ObolBronzeTrapping|3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Below| |0.71|3}}
+{{patchnote|Items| |1) ObolBronzeWorship|3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Below| |0.74|3}}
+{{patchnote|Items| |1) ObolSilverTrapping|3}}
+{{patchnote/bold|11|2}}
+{{patchnote|Below| |0.77|3}}
+{{patchnote|Items| |1) ObolSilverWorship|3}}
+{{patchnote/bold|12|2}}
+{{patchnote|Below| |0.8|3}}
+{{patchnote|Items| |1) ObolSilverCons|3}}
+{{patchnote/bold|13|2}}
+{{patchnote|Below| |0.84|3}}
+{{patchnote|Items| |1) ObolSilver0|3}}
+{{patchnote/bold|14|2}}
+{{patchnote|Below| |0.88|3}}
+{{patchnote|Items| |1) ObolSilver1|3}}
+{{patchnote/bold|15|2}}
+{{patchnote|Below| |0.92|3}}
+{{patchnote|Items| |1) ObolSilver2|3}}
+{{patchnote/bold|16|2}}
+{{patchnote|Below| |0.997|3}}
+{{patchnote|Items| |1) ObolGold0 · 2) ObolGold1 · 3) ObolGold2 · 4) ObolGold3|3}}
+{{patchnote|17 → Items| |1) ObolGoldCard|2}}
+{{patchnote/bold|11|0}}
+{{patchnote|Index| |11|1}}
+{{patchnote|Item| |PureWater2|1}}
+{{patchnote|Quantity| |1|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Index| |12|1}}
+{{patchnote|Item| |PremiumGem|1}}
+{{patchnote|Quantity| |2|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Index| |17|1}}
+{{patchnote|Item| |TalentPoint3|1}}
+{{patchnote|Quantity| |1|1}}
+|}
+
+</div></div>

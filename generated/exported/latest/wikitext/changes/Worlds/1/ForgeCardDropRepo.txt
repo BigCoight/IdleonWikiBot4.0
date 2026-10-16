@@ -1,0 +1,40 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Forge Card Drop}}
+{{patchnote/bold|forge|0}}
+{{patchnote/bold|Tabs|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Tab| |1|3}}
+{{patchnote|First slot| |1|3}}
+{{patchnote|Last slot| |4|3}}
+{{patchnote|Card| |CardsC16|3}}
+{{patchnote|Roll| |100|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Tab| |2|3}}
+{{patchnote|First slot| |5|3}}
+{{patchnote|Last slot| |8|3}}
+{{patchnote|Card| |CardsD16|3}}
+{{patchnote|Roll| |400|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Tab| |3|3}}
+{{patchnote|First slot| |9|3}}
+{{patchnote|Last slot| |12|3}}
+{{patchnote|Card| |CardsD16|3}}
+{{patchnote|Roll| |100000|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Tab| |4|3}}
+{{patchnote|First slot| |13|3}}
+{{patchnote|Last slot| |16|3}}
+{{patchnote|Card| |CardsD16|3}}
+{{patchnote|Roll| |100000|3}}
+{{patchnote|Exponent| |0.6|1}}
+{{patchnote|Bonus rounded up| |True|1}}
+{{patchnote|Bonus per level| |2|1}}
+{{patchnote|Bonus divisor| |100|1}}
+{{patchnote|Bonus upgrade| |5|1}}
+{{patchnote|Bonus max level| |60|1}}
+|}
+
+</div></div>

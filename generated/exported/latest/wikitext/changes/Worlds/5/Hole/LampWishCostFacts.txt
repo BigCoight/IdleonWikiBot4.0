@@ -1,0 +1,17 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Lamp Wish Cost Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote|Base| |1|1}}
+{{patchnote|Per| |2|1}}
+{{patchnote|Power| |2|1}}
+{{patchnote|Below| |11|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Base| |1|1}}
+{{patchnote|Per| |2|1}}
+{{patchnote|Power| |1.7|1}}
+|}
+
+</div></div>

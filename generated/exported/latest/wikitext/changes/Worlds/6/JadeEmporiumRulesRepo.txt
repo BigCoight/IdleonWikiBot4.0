@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Jade Emporium Rules}}
+{{patchnote/bold|jade_emporium|0}}
+{{patchnote|Golden foods| |1) PeanutG · 2) ButterBar · 3) FoodG1 · 4) FoodG2 · 5) FoodG3 · 6) FoodG4 · 7) FoodG5 · 8) FoodG6 · 9) FoodG7 · 10) FoodG8 · 11) FoodG9 · 12) FoodG10 · 13) FoodG11 · 14) FoodG12 · 15) FoodG13 · 16) FoodG14 · 17) FoodG15|1}}
+|}
+
+</div></div>

@@ -109,10 +109,11 @@ round(
     + 10 * GamingStatType("SuperBitType", 23, 0)
     + Windwalker("CompassBonus", 53, 0)
     + 20 * Summoning("EventShopOwned", 28, 0)
+    + MenagerieStuff("BoostQTY", 17, 0)
 )
 ```
 
-**Uses:** `GamingStatType`, `Summoning`, `Windwalker`  
+**Uses:** `GamingStatType`, `MenagerieStuff`, `Summoning`, `Windwalker`  
 
 ### AtomsAvailableAtAll
 
@@ -124,10 +125,11 @@ round(
     + min(1, JellyOperation("RoG_BonusQTY", 17, 0))
     + min(1, Minehead("BonusQTY", 7, 0))
     + min(1, SushiStuff("RoG_BonusQTY", 22, 0))
+    + min(1, MenagerieStuff("UnlockOwned", 16, 0))
 )
 ```
 
-**Uses:** `JellyOperation`, `Minehead`, `SushiStuff`, `Windwalker`  
+**Uses:** `JellyOperation`, `MenagerieStuff`, `Minehead`, `SushiStuff`, `Windwalker`  
 
 ### AtomsUnlocked
 

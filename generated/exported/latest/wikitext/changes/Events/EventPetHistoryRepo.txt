@@ -1,0 +1,79 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Event Pet History}}
+{{patchnote/bold|wish 1.04|0}}
+{{patchnote|Kind| |wish|1}}
+{{patchnote|First| |1.04|1}}
+{{patchnote|Last| |1.23|1}}
+{{patchnote|Published| |2025-12-08|1}}
+{{patchnote|Event| |SummerSummer|1}}
+{{patchnote/bold|Wish|1}}
+{{patchnote|Box| |501|2}}
+{{patchnote|Cost| |275|2}}
+{{patchnote|Base| |80|2}}
+{{patchnote|Divide| |100|2}}
+{{patchnote|Pity| |80|2}}
+{{patchnote/bold|pet 1.09|0}}
+{{patchnote|Kind| |pet|1}}
+{{patchnote|First| |1.09|1}}
+{{patchnote|Last| |1.12a|1}}
+{{patchnote|Published| |2026-03-17|1}}
+{{patchnote|Event| |NowayyyYes|1}}
+{{patchnote/bold|Pet|1}}
+{{patchnote|Box| |601|2}}
+{{patchnote|Pet| |160|2}}
+{{patchnote|Cost| |290|2}}
+{{patchnote|Least| |3000|2}}
+{{patchnote|Base| |100|2}}
+{{patchnote|Cap| |99|2}}
+{{patchnote|Divide| |2|2}}
+{{patchnote|Pity| |60|2}}
+{{patchnote/bold|pet 1.13|0}}
+{{patchnote|Kind| |pet|1}}
+{{patchnote|First| |1.13|1}}
+{{patchnote|Last| |1.18c|1}}
+{{patchnote|Published| |2026-04-17|1}}
+{{patchnote|Event| |EventioG|1}}
+{{patchnote/bold|Pet|1}}
+{{patchnote|Box| |601|2}}
+{{patchnote|Pet| |161|2}}
+{{patchnote|Cost| |295|2}}
+{{patchnote|Least| |3000|2}}
+{{patchnote|Base| |100|2}}
+{{patchnote|Cap| |99|2}}
+{{patchnote|Divide| |2|2}}
+{{patchnote|Pity| |60|2}}
+{{patchnote/bold|pet 1.19|0}}
+{{patchnote|Kind| |pet|1}}
+{{patchnote|First| |1.19|1}}
+{{patchnote|Last| |1.20b|1}}
+{{patchnote|Published| |2026-06-21|1}}
+{{patchnote|Event| |SummerFunner|1}}
+{{patchnote/bold|Pet|1}}
+{{patchnote|Box| |601|2}}
+{{patchnote|Pet| |169|2}}
+{{patchnote|Cost| |295|2}}
+{{patchnote|Least| |3000|2}}
+{{patchnote|Base| |100|2}}
+{{patchnote|Cap| |99|2}}
+{{patchnote|Divide| |2|2}}
+{{patchnote|Pity| |60|2}}
+{{patchnote/bold|pet 1.20c|0}}
+{{patchnote|Kind| |pet|1}}
+{{patchnote|First| |1.20c|1}}
+{{patchnote|Last| |1.23|1}}
+{{patchnote|Event| |CropFun|1}}
+{{patchnote/bold|Pet|1}}
+{{patchnote|Box| |601|2}}
+{{patchnote|Pet| |174|2}}
+{{patchnote|Cost| |375|2}}
+{{patchnote|Least| |3000|2}}
+{{patchnote|Base| |100|2}}
+{{patchnote|Cap| |99|2}}
+{{patchnote|Divide| |2|2}}
+{{patchnote|Pity| |60|2}}
+|}
+
+</div></div>

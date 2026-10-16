@@ -1,0 +1,35 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Orion Upgrade}}
+{{patchnote/bold|Feather Generation|0}}
+{{patchnote|Fill per level|(no such field)|1|1}}
+{{patchnote|Bonus|{/sec|(no such field)|1}}
+{{patchnote/bold|Bonuses of Orion|0}}
+{{patchnote|Fill per level|(no such field)|0|1}}
+{{patchnote|Bonus|+{% Class XP|(no such field)|1}}
+{{patchnote/bold|Feather Multiplier|0}}
+{{patchnote|Fill per level|(no such field)|5|1}}
+{{patchnote|Bonus|+{ Base DMG|(no such field)|1}}
+{{patchnote/bold|Feather Cheapener|0}}
+{{patchnote|Fill per level|(no such field)|10|1}}
+{{patchnote|Bonus|+{% Total DMG|(no such field)|1}}
+{{patchnote/bold|Feather Restart|0}}
+{{patchnote|Fill per level|(no such field)|0|1}}
+{{patchnote|Bonus|+{% Skill XP|(no such field)|1}}
+{{patchnote/bold|Super Feather Production|0}}
+{{patchnote|Fill per level|(no such field)|5|1}}
+{{patchnote|Bonus|+{% Drop Rate|(no such field)|1}}
+{{patchnote/bold|Shiny Feathers|0}}
+{{patchnote|Fill per level|(no such field)|1|1}}
+{{patchnote|Bonus|+{ All Stat|(no such field)|1}}
+{{patchnote/bold|Super Feather Cheapener|0}}
+{{patchnote|Fill per level|(no such field)|20|1}}
+{{patchnote|Bonus|{|(no such field)|1}}
+{{patchnote/bold|The Great Mega Reset|0}}
+{{patchnote|Fill per level|(no such field)|0|1}}
+{{patchnote|Bonus| |(no such field)|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

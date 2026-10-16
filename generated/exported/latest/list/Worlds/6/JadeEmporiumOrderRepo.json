@@ -178,15 +178,26 @@
     "position": 45,
     "upgradeIndex": 45,
     "upgrade": "Depth Charge Disposal",
-    "price": 6.758271491109582e+46
+    "price": 2.0274814473328748e+49
   },
   {
     "position": 46,
     "upgradeIndex": 46,
     "upgrade": "Optimal Optometry",
-    "price": 8.85834161280563e+49
+    "price": 7.972507451525067e+54
   },
-  {"position": 47, "upgradeIndex": 47, "upgrade": null, "price": null},
+  {
+    "position": 47,
+    "upgradeIndex": 47,
+    "upgrade": "Menagerie Maxxing",
+    "price": 3.132038616904392e+60
+  },
   {"position": 48, "upgradeIndex": 48, "upgrade": null, "price": null},
-  {"position": 49, "upgradeIndex": 49, "upgrade": null, "price": null}
+  {"position": 49, "upgradeIndex": 49, "upgrade": null, "price": null},
+  {"position": 50, "upgradeIndex": 50, "upgrade": null, "price": null},
+  {"position": 51, "upgradeIndex": 51, "upgrade": null, "price": null},
+  {"position": 52, "upgradeIndex": 52, "upgrade": null, "price": null},
+  {"position": 53, "upgradeIndex": 53, "upgrade": null, "price": null},
+  {"position": 54, "upgradeIndex": 54, "upgrade": null, "price": null},
+  {"position": 55, "upgradeIndex": 55, "upgrade": null, "price": null}
 ]

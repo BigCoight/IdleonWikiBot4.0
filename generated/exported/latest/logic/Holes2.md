@@ -748,7 +748,7 @@ if t == 0 then 7200 else if t == 1 then 36000 else 90000
 
 ```python
 if t == 0 then (1 + Holes2("Fountain_BonTOT", 0, 9) / 100)
-    * (1 + ArcadeBonus(68 = +{% Fountain Speed) / 100) else 1
+    * (1 + ArcadeBonus(68 = }x Fountain Speed) / 100) else 1
 ```
 
 **Uses:** `ArcadeBonus`, `Holes2`  

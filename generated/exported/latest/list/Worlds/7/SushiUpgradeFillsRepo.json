@@ -16,10 +16,7 @@
     "row": 5,
     "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
-  {
-    "row": 6,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
+  {"row": 6, "curve": null},
   {"row": 8, "curve": null},
   {
     "row": 9,
@@ -49,10 +46,7 @@
     "row": 16,
     "curve": {"kind": "constant", "per": 0, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
-  {
-    "row": 22,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
+  {"row": 22, "curve": null},
   {"row": 25, "curve": null},
   {
     "row": 26,
@@ -64,12 +58,6 @@
   },
   {"row": 28, "curve": null},
   {"row": 29, "curve": null},
-  {
-    "row": 36,
-    "curve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
-  {
-    "row": 37,
-    "curve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  }
+  {"row": 36, "curve": null},
+  {"row": 37, "curve": null}
 ]

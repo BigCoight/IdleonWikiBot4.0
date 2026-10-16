@@ -131,7 +131,7 @@ export const initFriendBonusHistoryRepo = () => {
         }),
         new FriendBonusEraBase(2, <FriendBonusEraModel>{
             "first": "1.20",
-            "last": "1.22",
+            "last": "1.23",
             "published": "2026-08-25",
             "record": {
                 "bonuses": [

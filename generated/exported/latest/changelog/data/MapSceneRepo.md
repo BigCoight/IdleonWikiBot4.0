@@ -1,8 +1,11 @@
 # Map Scene — Misc
 
-1.21 → 1.22. *1 changed.*
+1.22 → 1.23. *1 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-|  | **319** | | |
-| | Main npc |  | Jelly |
+|  | **323** | | |
+| | *1 more, not shown* | | |
+|  | **324** | | |
+| | Afk target side |  | Spelunking6 |
+| | Transitions | -- | -- |

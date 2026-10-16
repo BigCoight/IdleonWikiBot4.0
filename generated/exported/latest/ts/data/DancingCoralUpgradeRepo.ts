@@ -116,7 +116,7 @@ export const initDancingCoralUpgradeRepo = () => {
             },
             "index": 6,
             "cost": 500000,
-            "bonus": new GameText("+{%_who_knows"),
+            "bonus": new GameText("+{%_Lumi_Gains"),
             "bonusPerLevel": 1,
             "shrine": new GameText("Crescent_Shrine")
         }),

@@ -184,7 +184,7 @@ if save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][12] > 0.5:
 return (1 + cache.DNSM.SpelunkyDNamb / 100)
     * (1 + cache.DNSM.SpelunkyDNamb2 / 100)
     * (1 + 14 * Spelunk("ShopUpgBonus", 67, 0))
-    * (1 + ArcadeBonus(55 = +{% Spelunking Amber) / 100)
+    * (1 + ArcadeBonus(55 = }x Spelunking Amber) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 28, 0) / 100)
     * (
         1
@@ -578,7 +578,8 @@ if i == 999 then 0.00004
     )
     * (1 + Holes2("Cglunko_upgBon", 20, 0) / 100)
     * max(1, getbonus2(1, 238, -1))
-    * (1 + Spelunk("ShopUpgBonus", 55, 0) / 100) else 0.00004
+    * (1 + Spelunk("ShopUpgBonus", 55, 0) / 100)
+    * max(1, Spelunk("ChapterBonus", 6, 1)) else 0.00004
     * (1 + Spelunk("ShopUpgBonus", 43, 0) / 100)
     * (1 + Thingies("ZenithMarketBonus", 6, 0) / 100)
     * (1 + Spelunk("ChapterBonus", 4, 0) / 100)
@@ -596,6 +597,7 @@ if i == 999 then 0.00004
     * (1 + Holes2("Cglunko_upgBon", 20, 0) / 100)
     * max(1, getbonus2(1, 238, -1))
     * (1 + Spelunk("ShopUpgBonus", 55, 0) / 100)
+    * max(1, Spelunk("ChapterBonus", 6, 1))
 ```
 
 **Uses:** `Holes2`, `JellyOperation`, `Minehead`, `Spelunk`, `SushiStuff`, `Thingies`, `getbonus2`  
@@ -631,9 +633,7 @@ if t == 0 then round(477 + 36 * (i - 12 * floor(i / 12))
 ### HolesToNextFloor
 
 ```python
-floor(min(3, 1 + (randomFloat()
-  + (Spelunk("ShopUpgBonus", 18, 0) + cache.DNSM.AlchBubbles.M11)
-  / 100)))
+floor(min(3, max(1, 1 + (randomFloat() + (Spelunk("ShopUpgBonus", 18, 0) + cache.DNSM.AlchBubbles.M11) / 100))))
 ```
 
 **Uses:** `Spelunk`  
@@ -830,6 +830,12 @@ return if save.OptionsListAccount[478] < 8 then 2
 ```python
 (1 + Summoning("WinBonus", 27, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 20, 0) / 100)
+    * (1 + Thingies("ClamWorkBonus", 11, 0))
+    * (
+        30 * Breeding("PetArenaCrucBonus", "0", 3, 0)
+        + 50 * Breeding("PetArenaCrucBonus", "0", 8, 0) + 1
+    )
+    * (1 + MenagerieStuff("BoostQTY", 22, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 38, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 21, 0) / 100)
     * (1 + Minehead("Button_Bonuses", 6, 0) / 100)
@@ -839,6 +845,7 @@ return if save.OptionsListAccount[478] < 8 then 2
         max(1, Spelunk("ChapterBonus", 1, 2))
         * max(1, Spelunk("ChapterBonus", 5, 0))
         * max(1, Spelunk("ChapterBonus", 4, 2))
+        * max(1, Spelunk("ChapterBonus", 6, 2))
         * max(1, Companions(143 = Boomy Mine))
         * max(1, 100 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][10])
         / (1 + min(99, 99 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][9]))
@@ -879,7 +886,7 @@ return if save.OptionsListAccount[478] < 8 then 2
     )
 ```
 
-**Uses:** `Companions`, `FarmingStuffs`, `GamingStatType`, `JellyOperation`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `Breeding`, `Companions`, `FarmingStuffs`, `GamingStatType`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `GemItemsPurchased`, `OptionsListAccount`, `PixelHelperActor`, `Tasks`  
 
 **Engine residue:** `engine-behavior`
@@ -1217,6 +1224,7 @@ max(
             + FarmingStuffs("ExoticBonusQTY", 47, 0)
             + CardBonus(97 = +{% Spelunking EXP)
             + Spelunk("ChapterBonus", 1, 1)
+            + Spelunk("ChapterBonus", 6, 0)
             + Spelunk("ChapterBonus", 3, 1)
         ) / 100
     )

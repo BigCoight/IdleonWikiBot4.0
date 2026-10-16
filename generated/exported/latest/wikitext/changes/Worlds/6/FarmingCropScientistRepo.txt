@@ -1,0 +1,28 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Farming Crop Scientist}}
+{{patchnote/bold|0|0}}
+{{patchnote|Description| |+{% DMG|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Description| |}x Gaming Evo|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Description| |+{% Jade|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Description| |}x Meal Spd|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Description| |+{% Cash|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Description| |+{% Mobs|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Description| |+{ Critters|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Description| |+{% DR|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Description| |+{% Spelunky|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Description| |+{% Research XP|1}}
+|}
+
+</div></div>

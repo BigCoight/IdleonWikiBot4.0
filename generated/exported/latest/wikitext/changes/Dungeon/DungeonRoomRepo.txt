@@ -1,0 +1,460 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Dungeon Room}}
+{{patchnote/bold|0|0}}
+{{patchnote|Nodes| |407,566,183,65,400,229,564,907,419,25,552,468,685,1184,616,50,674,674|1}}
+{{patchnote|Node neighbours| |1;0,3;3;1,2,5;5;3,4;|1}}
+{{patchnote|Node neighbour types| |0;0,1;0;1,0,1;0;1,0;|1}}
+{{patchnote|Node connector x| |0;0,127;0;127,0,447;0;447,0;|1}}
+{{patchnote|Layout| |31,1280,800,300,5,9|1}}
+{{patchnote|Description| |Defeat the giant mafioso before it reaches the tree! It has }m to go.|1}}
+{{patchnote|Monster spawn| |5,538,1,458,0,5,650|1}}
+{{patchnote|Wazam score| |10|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote|Background| |9|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Nodes| |514,1039,184,43,512,237,1039,1377,237,21,186,540,1270,1384,536,200,342,576,703,1266,573,576,730,604,730,973,604|1}}
+{{patchnote|Node neighbours| |1,2;0,5;0,4;5;2,6;1,3;4;5;6;|1}}
+{{patchnote|Node neighbour types| |0,0;0,1;0,1;0;1,0;1,0;0;0;0;|1}}
+{{patchnote|Node connector x| |0,0;0,240;0,1345;0;1345,0;240,0;0;0;0;|1}}
+{{patchnote|Layout| |44,1408,736,80,3,11|1}}
+{{patchnote|Description| |Defeat mimics and collect coins, but be careful of skull coins! {s left.|1}}
+{{patchnote|Monster spawn| |2,1164,1,728,6,0,850|1}}
+{{patchnote|Wazam score| |100|1}}
+{{patchnote|Pass score| |20|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Nodes| |527,1053,163,13,223,230,1270,1796,192,37,1849,395,|1}}
+{{patchnote|Node neighbours| |3;3;3;0,1,2;|1}}
+{{patchnote|Node neighbour types| |1;1;1;1,1,1;|1}}
+{{patchnote|Node connector x| |814;144;1424;814,144,1424;|1}}
+{{patchnote|Layout| |43,1920,544,656,0,11|1}}
+{{patchnote|Description| |Defeat all the prisoned sandy pots, but beware of Warden Biggie! {s left.|1}}
+{{patchnote|Monster spawn| |0,900,1,44,1,0,650|1}}
+{{patchnote|Wazam score| |80|1}}
+{{patchnote|Pass score| |20|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Nodes| |60,929,268,623,887,446,31,256,532,11,910,588|1}}
+{{patchnote|Node neighbours| |1,3;0;3; 0,2;|1}}
+{{patchnote|Node neighbour types| |1,1;1;0; 1,0;|1}}
+{{patchnote|Node connector x| |733,449;733;0;449,0;|1}}
+{{patchnote|Layout| |41,960,704,820,3,0|1}}
+{{patchnote|Description| |Defeat Grumblos that randomly appear while mining rocks! {s left.|1}}
+{{patchnote|Monster spawn| |1,800,1,870,0,1,640|1}}
+{{patchnote|Wazam score| |8|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Nodes| |5,297,276,485,822,277,1048,1353,278,296,475,331,845,1043,329,1187,1310,377,1060,1325,533,5,194,610,586,936,615,197,571,667,943,1064,641,1080,1347,668,|1}}
+{{patchnote|Node neighbours| |3;3,4;4,5;0,1,9;1,2;2,6;5,11;9;9,10;3,7,8;8,11;6,10;|1}}
+{{patchnote|Node neighbour types| |0;0,0;0,1;0,0,1;0,0;1,1;1,1;0;0,0;1,0,0;0,0;1,0;|1}}
+{{patchnote|Node connector x| |0;0,0;0,1211; 0,0,397;0,0;1211,1246;1246,1299;0;0,0;397,0,0;0,0;1299,0;|1}}
+{{patchnote|Layout| |42,1376,800,700,8,0|1}}
+{{patchnote|Description| |Defeat the hide-n-seek grumblo before time runs out! {s left.|1}}
+{{patchnote|Monster spawn| |4,900,1,1285,2,0,750|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Nodes| |19,166,259,175,1581,294,1313,1563,452,34,118,489,109,222,535,214,1560,583,|1}}
+{{patchnote|Node neighbours| |1,3;0,2;1,5;0,4;3,5;2,4;|1}}
+{{patchnote|Node neighbour types| |0,1;0,1;1,1;1,0;0,0;1,0;|1}}
+{{patchnote|Node connector x| |0,56;0,1548;1548,1338;56,0;0,0;1338,0;|1}}
+{{patchnote|Layout| |76,1600,750,64,0,11|1}}
+{{patchnote|Description| |Take the top or bottom path, and reach the other side! {s left.|1}}
+{{patchnote|Monster spawn| |2,1390,1,1474,5,2,1480|1}}
+{{patchnote|Wazam score| |50|1}}
+{{patchnote|Pass score| |5|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Nodes| |838,1340,293,5,814,375,835,1463,392,|1}}
+{{patchnote|Node neighbours| |1,2;2;0,1;|1}}
+{{patchnote|Node neighbour types| |0,1;0;1,0;|1}}
+{{patchnote|Node connector x| |0,1154;0;1154,0;|1}}
+{{patchnote|Layout| |33, 1472, 544,1200,0,13|1}}
+{{patchnote|Description| |Reel in the fishies, and grab them as they fall! Avoid Sea Mines! {s left.|1}}
+{{patchnote|Monster spawn| |2,1200,1,1260,0,2,1000|1}}
+{{patchnote|Wazam score| |20|1}}
+{{patchnote|Pass score| |10|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Nodes| |5,297,276,485,822,277,1048,1353,278,296,475,331,845,1043,329,1187,1310,377,1060,1325,533,5,194,610,586,936,615,197,571,667,943,1064,641,1080,1347,668,|1}}
+{{patchnote|Node neighbours| |3;3,4;4,5;0,1,9;1,2;2,6;5,11;9;9,10;3,7,8;8,11;6,10;|1}}
+{{patchnote|Node neighbour types| |0;0,0;0,1;0,0,1;0,0;1,1;1,1;0;0,0;1,0,0;0,0;1,0;|1}}
+{{patchnote|Node connector x| |0;0,0;0,1211; 0,0,397;0,0;1211,1246;1246,1299;0;0,0;397,0,0;0,0;1299,0;|1}}
+{{patchnote|Layout| |42,1376,800,590,1,9|1}}
+{{patchnote|Description| |Clear out the cactopunks! Just don't get pricked! {s left.|1}}
+{{patchnote|Monster spawn| |1,600,0,30,7,1,740|1}}
+{{patchnote|Wazam score| |24|1}}
+{{patchnote|Pass score| |15|1}}
+{{patchnote|Background| |9|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Nodes| |360,839,279,244,342,298,854,955,298,10,1200,410,|1}}
+{{patchnote|Node neighbours| |1,2;0,3;0,3;1,2;|1}}
+{{patchnote|Node neighbour types| |0,0;0,1;0,1;1,1;|1}}
+{{patchnote|Node connector x| |0,0;0,265;0,938;265,938;|1}}
+{{patchnote|Layout| |77, 1200, 540,372,3,20|1}}
+{{patchnote|Description| |Enter the portal to dive into your subconsious...|1}}
+{{patchnote|Monster spawn| |3,572,1,1128,3,0,1350|1}}
+{{patchnote|Background| |20|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Nodes| |360,839,279,244,342,298,854,955,298,10,1190,410,14,277,202|1}}
+{{patchnote|Node neighbours| |1,2;0,3,4;0,3;1,2;1|1}}
+{{patchnote|Node neighbour types| |0,0;0,1,1;0,1;1,1;1|1}}
+{{patchnote|Node connector x| |0,0;0,265,257;0,938;265,938;257|1}}
+{{patchnote|Layout| |80, 1200, 540,372,3,20|1}}
+{{patchnote|Description| |Enter the portal to dive into your subconsious...|1}}
+{{patchnote|Monster spawn| |4,80,0,1128,3,0,1350|1}}
+{{patchnote|Background| |20|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Nodes| |657,1045,126,5,649,183,1424,1789,206,1042,1409,259,784,1085,387,44,766,441,1508,1789,404,500,600,-443,50,120,952,1101,1443,440|1}}
+{{patchnote|Node neighbours| |1;0,7;3,6;2,4;3,5,9;4,8;2;1,8;5,7;4;|1}}
+{{patchnote|Node neighbour types| |0;0,1;0,1;0,1;1,0,0;0,1;1;1,0;1,0;0;|1}}
+{{patchnote|Node connector x| |0;0,549;0,1740;0,1072;1072,0,0;0,92;1740;549,0;92,0;0;|1}}
+{{patchnote|Layout| |45,1824,544,1081,3,13|1}}
+{{patchnote|Description| |Stand on the switches and activate as many as you can! {s left.|1}}
+{{patchnote|Monster spawn| |4,840,0,100,1,4,1020|1}}
+{{patchnote|Wazam score| |4|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Nodes| |289,881,284,273,858,446,273,858,509,467,611,690,775,916,690,254,450,728,614,755,726,443,906,870,267,407,858,57,1040,1036,|1}}
+{{patchnote|Node neighbours| |1;0,2;1,5;5,6;6,7;2,3;3,4;4,8;7,9;8;|1}}
+{{patchnote|Node neighbour types| |1;1,0;0,1;0,0;0,1;1,0;0,0;1,0;0,1;1;|1}}
+{{patchnote|Node connector x| |782;782,0;0,289;0,0;0,895;289,0;0,0;895,0;0,335;335;|1}}
+{{patchnote|Layout| |78,1189,1200,912,9,13|1}}
+{{patchnote|Description| |Climb to the top, and avoid all the obstacles! {s left.|1}}
+{{patchnote|Monster spawn| |0,600,0,72,9,0,400|1}}
+{{patchnote|Wazam score| |100|1}}
+{{patchnote|Pass score| |5|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Nodes| |63,899,261,56,706,454,|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |1;1;|1}}
+{{patchnote|Node connector x| |75;75;|1}}
+{{patchnote|Layout| |79, 960, 540,400,0,11|1}}
+{{patchnote|Description| |Ding Ding! Stay up as long as you can, and dont get hit! Round }.|1}}
+{{patchnote|Monster spawn| |1,400,1,80,0,1,600|1}}
+{{patchnote|Wazam score| |5|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Nodes| |66,493,201,846,1053,232,776,1246,348,704,768,363,632,690,385,0,627,399,|1}}
+{{patchnote|Node neighbours| |5;2;1,3;2,4;3,5;0,4;|1}}
+{{patchnote|Node neighbour types| |1;1;1,0;0,0;0,0;1,0;|1}}
+{{patchnote|Node connector x| |410;876;876,0;0,0;0,0;410,0;|1}}
+{{patchnote|Layout| |29,1248,540,480,5,14|1}}
+{{patchnote|Description| |Defeat as many targets as you can before they disappear!|1}}
+{{patchnote|Monster spawn| |2,950,1,1170,2,1,920|1}}
+{{patchnote|Wazam score| |27|1}}
+{{patchnote|Pass score| |6|1}}
+{{patchnote|Background| |14|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Nodes| |888,1194,331,30,1266,407,|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |0;0;|1}}
+{{patchnote|Node connector x| |0;0;|1}}
+{{patchnote|Layout| |92,1300,540,940,0,18|1}}
+{{patchnote|Description| |Use the switch when there are [ cubes on the ground! } tries left|1}}
+{{patchnote|Monster spawn| |1,725,0,38,1,0,1000|1}}
+{{patchnote|Wazam score| |25000|1}}
+{{patchnote|Pass score| |10000|1}}
+{{patchnote|Background| |18|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Nodes| |195,498,258,195,495,367,28,908,500|1}}
+{{patchnote|Node neighbours| |1;0,2;1;|1}}
+{{patchnote|Node neighbour types| |1;1,1;1;|1}}
+{{patchnote|Node connector x| |221;221,269;269;|1}}
+{{patchnote|Layout| |93,960,650,156,2,14|1}}
+{{patchnote|Description| |Defeat small crabs when their colour matches the big one! {s left.|1}}
+{{patchnote|Monster spawn| |2,624,1,34,2,2,800|1}}
+{{patchnote|Wazam score| |5|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |14|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Nodes| |549,797,238,306,447,297,988,11129,296,39,1518,404,|1}}
+{{patchnote|Node neighbours| |3;3;3;0,1,2;|1}}
+{{patchnote|Node neighbour types| |1;1;1;1,1,1;|1}}
+{{patchnote|Node connector x| |611;374;1055;611,374,1055;|1}}
+{{patchnote|Layout| |94,1550,540,627,0,13|1}}
+{{patchnote|Description| |Take out the Lazlos before they spawn too many mobs! {s left.|1}}
+{{patchnote|Monster spawn| |3,640,0,748,0,3,820|1}}
+{{patchnote|Wazam score| |80|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Nodes| |407,566,183,65,400,229,564,907,419,25,552,468,685,1184,616,50,674,674,779,962,260,979,1239,306|1}}
+{{patchnote|Node neighbours| |1;0,3;3;1,2,5;5,7;3,4;7;4,6;|1}}
+{{patchnote|Node neighbour types| |0;0,1;0;1,0,1;0,1;1,0;0;1,0|1}}
+{{patchnote|Node connector x| |0;0,127;0;127,0,447;0,1109;447,0;0;1109,0;|1}}
+{{patchnote|Layout| |31,1280,800,448,0,11|1}}
+{{patchnote|Description| |Defeat those spuds, and paint the town purple! }% coverage, {s left.|1}}
+{{patchnote|Monster spawn| |3,500,0,60,5,3,300|1}}
+{{patchnote|Wazam score| |95|1}}
+{{patchnote|Pass score| |60|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Nodes| |8,284,210,15,827,360,96,943,524,270,677,661|1}}
+{{patchnote|Node neighbours| |1;0,2;1,3;2;|1}}
+{{patchnote|Node neighbour types| |1;1,1;1,1;1;|1}}
+{{patchnote|Node connector x| |154;154,403;403,469;469;|1}}
+{{patchnote|Layout| |95,960,800,58,0,0|1}}
+{{patchnote|Description| |Defeat Grumblos that randomly appear while mining rocks! {s left.|1}}
+{{patchnote|Monster spawn| |1,628,1,276,3,1,500|1}}
+{{patchnote|Wazam score| |11|1}}
+{{patchnote|Pass score| |5|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Nodes| |40,920,330,250,868,527,21,237,579,597,940,696,449,585,748,28,429,794,678,942,872,10,950,1005|1}}
+{{patchnote|Node neighbours| |1;0,2,3;1;1,4;3,5;4,7;7;5,6|1}}
+{{patchnote|Node neighbour types| |1;1,0,1;0;1,0;0,0;0,1;1;1,1|1}}
+{{patchnote|Node connector x| |416;416,0,829;0;829,0;0,0;0,176;899;176,899|1}}
+{{patchnote|Layout| |30,960,1100,759,6,11|1}}
+{{patchnote|Description| |Reach the surface, but beware the stare of the grey mimics! {s left.|1}}
+{{patchnote|Monster spawn| |0,700,1,70,2,0,550|1}}
+{{patchnote|Wazam score| |300|1}}
+{{patchnote|Pass score| |2|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Nodes| |440,1282,249,13,428,302,5,313,617,508,1119,546,357,686,764,930,1112,768,793,929,821,1106,1297,969,23,910,1051|1}}
+{{patchnote|Node neighbours| |1,7;0,2;1,8;4,5;3;3,6;5,8;0;2,6;|1}}
+{{patchnote|Node neighbour types| |0,1;0,1;1,1;1,1;1;1,0;0,1;1;1,1;|1}}
+{{patchnote|Node connector x| |0,1262;0,54;54,82;654,1088;654;1088,0;0,864;1262;82,864;|1}}
+{{patchnote|Layout| |46,1312,1184,1000,0,13|1}}
+{{patchnote|Description| |Defeat all the mafiosos, but don't get coconut water on you! {s left.|1}}
+{{patchnote|Monster spawn| |3,750,0,1120,7,3,620|1}}
+{{patchnote|Wazam score| |18|1}}
+{{patchnote|Pass score| |12|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Nodes| |706,965,215,150,598,228,962,1116,254,1064,1215,301,1104,1255,358,652,1157,414,71,392,428,405,560,470,101,588,631,605,1251,688|1}}
+{{patchnote|Node neighbours| |2;7;0,3;2,4;3,5;4,9;7,8;1,6;6,9;5,8;|1}}
+{{patchnote|Node neighbour types| |0;1;0,0;0,0;0,0;0,1;0,1;1,0;1,0;1,0|1}}
+{{patchnote|Node connector x| |0;553;0,0;0,0;0,0;0,1053;0,128;553,0;128,0;1053,0|1}}
+{{patchnote|Layout| |96,1280,800,521,1,18|1}}
+{{patchnote|Description| |Stand on the switches and activate as many as you can! {s left.|1}}
+{{patchnote|Monster spawn| |9,786,0,1180,9,9,600|1}}
+{{patchnote|Wazam score| |5|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote|Background| |18|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Nodes| |82,1144,271,282,913,446,|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |1;1;|1}}
+{{patchnote|Node connector x| |587;587;|1}}
+{{patchnote|Layout| |97,1248,600,681,0,14|1}}
+{{patchnote|Description| |You're surrounded! Defeat at least 10 baddies! {s left.|1}}
+{{patchnote|Monster spawn| |1,732,1,390,1,1,400|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |10|1}}
+{{patchnote|Background| |14|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Nodes| |24,1210,427,104,519,575,1000,1166,644,373,747,680,1063,1296,682|1}}
+{{patchnote|Node neighbours| |1,2;0,3;0,4;1;2|1}}
+{{patchnote|Node neighbour types| |1,1;1,1;1,0;1;0|1}}
+{{patchnote|Node connector x| |164,1083;164,447;1083,0;447;0|1}}
+{{patchnote|Layout| |40,1312,790,544,3,11|1}}
+{{patchnote|Description| |Spill some sand, and make sure it gets everywhere! }% coverage.|1}}
+{{patchnote|Monster spawn| |0,600,1,1010,2,0,800|1}}
+{{patchnote|Wazam score| |90|1}}
+{{patchnote|Pass score| |40|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Nodes| |775,1237,341,187,734,385,99,1268,512|1}}
+{{patchnote|Node neighbours| |1;0,2;1;|1}}
+{{patchnote|Node neighbour types| |0;0,1;1|1}}
+{{patchnote|Node connector x| |0;0,694;694|1}}
+{{patchnote|Layout| |98,1400,700,602,2,9|1}}
+{{patchnote|Description| |Defeat as many targets as you can, but leave the grumblos alone!|1}}
+{{patchnote|Monster spawn| |1,500,0,1150,2,1,400|1}}
+{{patchnote|Wazam score| |27|1}}
+{{patchnote|Pass score| |6|1}}
+{{patchnote|Background| |9|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Nodes| |17,168,354,185,1240,365,|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |0;0;|1}}
+{{patchnote|Node connector x| |0;0;|1}}
+{{patchnote|Layout| |99,1248,540,140,0,9|1}}
+{{patchnote|Description| |Use the switch when there are 25 sand piles on the ground! } tries left|1}}
+{{patchnote|Monster spawn| |1,425,1,1200,1,1,257|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |9|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Nodes| |17,168,354,185,1240,365,|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |0;0;|1}}
+{{patchnote|Node connector x| |0;0;|1}}
+{{patchnote|Layout| |99,1248,540,1160,1,11|1}}
+{{patchnote|Description| |Defeat the giant digdoug before it reaches the tree! It has }m to go.|1}}
+{{patchnote|Monster spawn| |1,425,0,70,0,1,520|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Nodes| |10,950,396,|1}}
+{{patchnote|Node neighbours| |0;|1}}
+{{patchnote|Node neighbour types| |0;|1}}
+{{patchnote|Node connector x| |0;|1}}
+{{patchnote|Layout| |81,960,540,480,0,9|1}}
+{{patchnote|Description| |Line up in order, highest lv on the right, lowest on left! {s left.|1}}
+{{patchnote|Monster spawn| |0,900,1,20,0,0,800|1}}
+{{patchnote|Wazam score| |50|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |9|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Nodes| |10,950,440|1}}
+{{patchnote|Node neighbours| |0;|1}}
+{{patchnote|Node neighbour types| |0;|1}}
+{{patchnote|Node connector x| |0;|1}}
+{{patchnote|Layout| |100,960,610,700,0,14|1}}
+{{patchnote|Description| |Reel in them fish, and catch them on their way down! {s left.|1}}
+{{patchnote|Monster spawn| |0,700,1,900,0,0,800|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |15|1}}
+{{patchnote|Background| |14|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Nodes| |514,1039,184,43,512,237,1039,1377,237,21,186,540,1270,1384,536,200,342,576,703,1266,573,576,730,604,730,973,604|1}}
+{{patchnote|Node neighbours| |1,2;0,5;0,4;5;2,6;1,3;4;5;6;|1}}
+{{patchnote|Node neighbour types| |0,0;0,1;0,1;0;1,0;1,0;0;0;0;|1}}
+{{patchnote|Node connector x| |0,0;0,240;0,1345;0;1345,0;240,0;0;0;0;|1}}
+{{patchnote|Layout| |44,1408,736,1300,4,14|1}}
+{{patchnote|Description| |Defeat all the crabby cakes! {s left.|1}}
+{{patchnote|Monster spawn| |0,604,1,50,3,0,700|1}}
+{{patchnote|Wazam score| |17|1}}
+{{patchnote|Pass score| |13|1}}
+{{patchnote|Background| |14|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Nodes| |20,626,337,640,960,309,874,960,430,20,866,478,254,960,601,20,233,614|1}}
+{{patchnote|Node neighbours| |1,3;0,2;1,3;0,2,4;3,5;4;|1}}
+{{patchnote|Node neighbour types| |0,1;0,1;1,0;1,0,1;1,0;0;|1}}
+{{patchnote|Node connector x| |0,41;0,926;926,0;41,0,427;427,0;0;|1}}
+{{patchnote|Layout| |68,960,700,488,3,11|1}}
+{{patchnote|Description| |Don't get hurt! Zzzap! {s left.|1}}
+{{patchnote|Monster spawn| |3,210,0,18,5,3,335|1}}
+{{patchnote|Wazam score| |50|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Nodes| |336,563,315,614,809,373,89,285,393,70,876,535,|1}}
+{{patchnote|Node neighbours| |3;3;3;0,1,2;|1}}
+{{patchnote|Node neighbour types| |1;1;1;1,1,1;|1}}
+{{patchnote|Node connector x| |412;670;211;412,670,211;|1}}
+{{patchnote|Layout| |91,960,680,500,3,14|1}}
+{{patchnote|Description| |Hurt the monsters as much as you can without killing any! {s left.|1}}
+{{patchnote|Monster spawn| |3,500,1,81,3,3,693|1}}
+{{patchnote|Wazam score| |40|1}}
+{{patchnote|Pass score| |15|1}}
+{{patchnote|Background| |14|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Nodes| |775,1237,341,187,734,385,99,1268,512|1}}
+{{patchnote|Node neighbours| |1;0,2;1;|1}}
+{{patchnote|Node neighbour types| |0;0,1;1|1}}
+{{patchnote|Node connector x| |0;0,694;694|1}}
+{{patchnote|Layout| |98,1400,700,558,1,11|1}}
+{{patchnote|Description| |Ar har har, ye best start diggin' for some buried treasure! {s left.|1}}
+{{patchnote|Monster spawn| |1,425,0,1200,2,1,257|1}}
+{{patchnote|Wazam score| |3|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Nodes| |527,1053,163,13,223,230,1270,1796,192,37,1849,395,|1}}
+{{patchnote|Node neighbours| |3;3;3;0,1,2;|1}}
+{{patchnote|Node neighbour types| |1;1;1;1,1,1;|1}}
+{{patchnote|Node connector x| |814;144;1424;814,144,1424;|1}}
+{{patchnote|Layout| |43,1920,544,1300,2,13|1}}
+{{patchnote|Description| |Reach the left platform, but only move when switch is green! {s left.|1}}
+{{patchnote|Monster spawn| |1,50,0,1700,2,3,60|1}}
+{{patchnote|Wazam score| |80|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Nodes| |90,207,363,51,886,413|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |0;0;|1}}
+{{patchnote|Node connector x| |0;0;|1}}
+{{patchnote|Layout| |101,960,650,768,1,0|1}}
+{{patchnote|Description| |Crumblo the giant grumblo! {s left.|1}}
+{{patchnote|Monster spawn| |1,454,1,105,0,1,600|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Nodes| |419,878,280,1049,1284,327,1211,1513,382,41,367,390,630,984,429,10,550,582,658,1092,580,1200,1543,580,|1}}
+{{patchnote|Node neighbours| |4,5;2,6;1,7;5;0,6;0,3;1,4;2;|1}}
+{{patchnote|Node neighbour types| |1,1;0,1;0,1;1;1,1;1,1;1,1;1;|1}}
+{{patchnote|Node connector x| |786,499;0,1079;0,1401;301;786,687;499,301;1079,687;1401;|1}}
+{{patchnote|Layout| |102,1550,710,1468,7,0|1}}
+{{patchnote|Description| |Sneak your way over to the cavern, don't be seen! {s left.|1}}
+{{patchnote|Monster spawn| |3,116,0,14,5,3,230|1}}
+{{patchnote|Wazam score| |30|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Nodes| |63,899,261,56,706,454,|1}}
+{{patchnote|Node neighbours| |1;0;|1}}
+{{patchnote|Node neighbour types| |1;1;|1}}
+{{patchnote|Node connector x| |75;75;|1}}
+{{patchnote|Layout| |79,960,540,150,1,13|1}}
+{{patchnote|Description| |Doot's out for their morning stroll, go ruin their day! {s left.|1}}
+{{patchnote|Monster spawn| |1,200,1,800,0,0,400|1}}
+{{patchnote|Wazam score| |5|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |13|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Nodes| |65,343,226,599,934,276,440,590,326,929,1089,326,5,434,375,635,844,375,1096,1527,375,|1}}
+{{patchnote|Node neighbours| |4;3,2,5;1,4;1,6;0,2;1;3;|1}}
+{{patchnote|Node neighbour types| |1;0,0,1;0,0;0,0;1,0;1;0;|1}}
+{{patchnote|Node connector x| |127;0,0,670;0,0;0,0;127,0;670;0;|1}}
+{{patchnote|Layout| |34,1536,540,714,5,11|1}}
+{{patchnote|Description| |Defeat the giant lazlos before they spawn mobs all over! {s left.|1}}
+{{patchnote|Monster spawn| |1,744,1,65,0,1,876|1}}
+{{patchnote|Wazam score| |100|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Nodes| |40,920,330,250,868,527,21,237,579,597,940,696,449,585,748,28,429,794,678,942,872,10,950,1005|1}}
+{{patchnote|Node neighbours| |1;0,2,3;1;1,4;3,5;4,7;7;5,6|1}}
+{{patchnote|Node neighbour types| |1;1,0,1;0;1,0;0,0;0,1;1;1,1|1}}
+{{patchnote|Node connector x| |416;416,0,829;0;829,0;0,0;0,176;899;176,899|1}}
+{{patchnote|Layout| |30,960,1100,359,0,0|1}}
+{{patchnote|Description| |Defeat Grumblos that randomly appear while mining rocks! {s left.|1}}
+{{patchnote|Monster spawn| |0,700,1,70,2,0,550|1}}
+{{patchnote|Wazam score| |300|1}}
+{{patchnote|Pass score| |2|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Nodes| |8,284,210,15,827,360,96,943,524,270,677,661|1}}
+{{patchnote|Node neighbours| |1;0,2;1,3;2;|1}}
+{{patchnote|Node neighbour types| |1;1,1;1,1;1;|1}}
+{{patchnote|Node connector x| |154;154,403;403,469;469;|1}}
+{{patchnote|Layout| |95,960,800,556,2,11|1}}
+{{patchnote|Description| |Stand on the switches and activate as many as you can! {s left.|1}}
+{{patchnote|Monster spawn| |1,628,1,20,0,1,500|1}}
+{{patchnote|Wazam score| |5|1}}
+{{patchnote|Pass score| |3|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Nodes| |195,498,258,195,495,367,28,908,500|1}}
+{{patchnote|Node neighbours| |1;0,2;1;|1}}
+{{patchnote|Node neighbour types| |1;1,1;1;|1}}
+{{patchnote|Node connector x| |221;221,269;269;|1}}
+{{patchnote|Layout| |93,960,650,156,2,11|1}}
+{{patchnote|Description| |Defeat small cactopunks when their colour matches the big one! {s left.|1}}
+{{patchnote|Monster spawn| |2,624,1,34,2,2,800|1}}
+{{patchnote|Wazam score| |5|1}}
+{{patchnote|Pass score| |1|1}}
+{{patchnote|Background| |11|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Nodes| |838,1340,293,5,814,375,835,1463,392,|1}}
+{{patchnote|Node neighbours| |1,2;2;0,1;|1}}
+{{patchnote|Node neighbour types| |0,1;0;1,0;|1}}
+{{patchnote|Node connector x| |0,1154;0;1154,0;|1}}
+{{patchnote|Layout| |33,1472,544,1200,0,11|1}}
+{{patchnote|Description| |Find the lost footage of the 'Grumblo Beach Massacre'. {s left.|1}}
+{{patchnote|Monster spawn| |0,900,1,44,1,0,1050|1}}
+{{patchnote|Wazam score| |18|1}}
+{{patchnote|Pass score| |10|1}}
+{{patchnote|Background| |11|1}}
+|}
+
+</div></div>

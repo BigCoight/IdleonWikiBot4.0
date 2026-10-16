@@ -1,0 +1,80 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Dancing Coral Upgrade}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Cost| |20|1}}
+{{patchnote|Bonus| |+{% Daily Reef Coral|1}}
+{{patchnote|Bonus per level| |2|1}}
+{{patchnote|Shrine| |Woodular Shrine|1}}
+{{patchnote/bold|1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Cost| |100|1}}
+{{patchnote|Bonus| |+{% Spelunking POW|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote|Shrine| |Isaccian Shrine|1}}
+{{patchnote/bold|2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Cost| |250|1}}
+{{patchnote|Bonus| |+{% Spelunking Amber gain|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Shrine| |Crystal Shrine|1}}
+{{patchnote/bold|3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Cost| |1000|1}}
+{{patchnote|Bonus| |}x Class EXP gain|1}}
+{{patchnote|Bonus per level| |4|1}}
+{{patchnote|Shrine| |Pantheon Shrine|1}}
+{{patchnote/bold|4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Cost| |3000|1}}
+{{patchnote|Bonus| |+{% Research EXP|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Shrine| |Clover Shrine|1}}
+{{patchnote/bold|5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Cost| |25000|1}}
+{{patchnote|Bonus| |+{% Minehead DMG潤Money|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote|Shrine| |Summereading Shrine|1}}
+{{patchnote/bold|6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost| |500000|1}}
+{{patchnote|Bonus| |+{% Lumi Gains|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Shrine| |Crescent Shrine|1}}
+{{patchnote/bold|7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost| |10000000|1}}
+{{patchnote|Bonus| |+{% who knows|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Shrine| |Undead Shrine|1}}
+{{patchnote/bold|8|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Cost| |250000000|1}}
+{{patchnote|Bonus| |+{% who knows|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote|Shrine| |Primordial Shrine|1}}
+|}
+
+</div></div>

@@ -13,7 +13,10 @@
     "unlockId": 0,
     "iconX": 308,
     "iconY": 17,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 0,
+    "needs": "Way of Bargain",
+    "masteryRank": 5
   },
   "Way of Bargain": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -29,15 +32,18 @@
     "unlockId": 0,
     "iconX": 403,
     "iconY": 17,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 1,
+    "needs": "Way of Haste",
+    "masteryRank": 3
   },
-  "Respect for the Art": {
+  "Respectful Minded": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 631,
     "screenY": 47,
     "width": 35,
     "height": 70,
-    "name": "Respect for the Art",
+    "name": "Respectful Minded",
     "bonusPerLevel": 3,
     "bonus": "+{% bonus Sneaking EXP gain.",
     "costBase": 8500,
@@ -45,7 +51,10 @@
     "unlockId": 8,
     "iconX": 557,
     "iconY": 17,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 2,
+    "needs": "Currency Conduit",
+    "masteryRank": null
   },
   "Mastery Loot": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -61,7 +70,10 @@
     "unlockId": 0,
     "iconX": 846,
     "iconY": 16,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 3,
+    "needs": "Mahjong Boosters",
+    "masteryRank": 1
   },
   "Way of Haste": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -77,7 +89,10 @@
     "unlockId": 2,
     "iconX": 474,
     "iconY": 89,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 4,
+    "needs": "Respectful Minded",
+    "masteryRank": null
   },
   "Mahjong Boosters": {
     "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -93,7 +108,10 @@
     "unlockId": 15,
     "iconX": 715,
     "iconY": 89,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 5,
+    "needs": "Thick Skin",
+    "masteryRank": null
   },
   "Gemstone Pilfer": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -109,7 +127,10 @@
     "unlockId": 0,
     "iconX": 93,
     "iconY": 123,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 6,
+    "needs": "Glove Ingenuity",
+    "masteryRank": 1
   },
   "Kunai Knowledge": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -125,7 +146,10 @@
     "unlockId": 12,
     "iconX": 308,
     "iconY": 117,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 7,
+    "needs": "Nunchaku Grip",
+    "masteryRank": null
   },
   "Currency Conduit": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -141,7 +165,10 @@
     "unlockId": 14,
     "iconX": 618,
     "iconY": 117,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 8,
+    "needs": "Looting Ambition",
+    "masteryRank": null
   },
   "Glove Ingenuity": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -157,7 +184,10 @@
     "unlockId": 11,
     "iconX": 93,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 10,
+    "needs": "Charm Collector",
+    "masteryRank": null
   },
   "Charm Collector": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -173,7 +203,10 @@
     "unlockId": 7,
     "iconX": 234,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 11,
+    "needs": "Kunai Knowledge",
+    "masteryRank": null
   },
   "Nunchaku Grip": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -189,7 +222,10 @@
     "unlockId": 13,
     "iconX": 371,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 12,
+    "needs": "Way of Stealth",
+    "masteryRank": null
   },
   "Way of Stealth": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -205,7 +241,10 @@
     "unlockId": 0,
     "iconX": 494,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 13,
+    "needs": null,
+    "masteryRank": null
   },
   "Looting Ambition": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -221,7 +260,10 @@
     "unlockId": 13,
     "iconX": 618,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 14,
+    "needs": "Way of Stealth",
+    "masteryRank": null
   },
   "Thick Skin": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -237,7 +279,10 @@
     "unlockId": 14,
     "iconX": 715,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 15,
+    "needs": "Looting Ambition",
+    "masteryRank": null
   },
   "Star Sweeping": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -253,7 +298,10 @@
     "unlockId": 15,
     "iconX": 863,
     "iconY": 214,
-    "coralLevelRequired": null
+    "coralLevelRequired": null,
+    "position": 16,
+    "needs": "Thick Skin",
+    "masteryRank": null
   },
   "Strange Symbols": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -269,7 +317,10 @@
     "unlockId": 0,
     "iconX": 181,
     "iconY": 195,
-    "coralLevelRequired": 1
+    "coralLevelRequired": 1,
+    "position": 17,
+    "needs": null,
+    "masteryRank": null
   },
   "Cheaper Stealth": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -285,7 +336,10 @@
     "unlockId": 0,
     "iconX": 497,
     "iconY": 169,
-    "coralLevelRequired": 2
+    "coralLevelRequired": 2,
+    "position": 18,
+    "needs": null,
+    "masteryRank": null
   },
   "Admiring the Art": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -301,7 +355,10 @@
     "unlockId": 0,
     "iconX": 673,
     "iconY": 22,
-    "coralLevelRequired": 3
+    "coralLevelRequired": 3,
+    "position": 19,
+    "needs": null,
+    "masteryRank": null
   },
   "Charming Symbols": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -317,7 +374,10 @@
     "unlockId": 0,
     "iconX": 320,
     "iconY": 209,
-    "coralLevelRequired": 4
+    "coralLevelRequired": 4,
+    "position": 20,
+    "needs": null,
+    "masteryRank": null
   },
   "Funeral Flowers": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -333,7 +393,10 @@
     "unlockId": 0,
     "iconX": 804,
     "iconY": 197,
-    "coralLevelRequired": 5
+    "coralLevelRequired": 5,
+    "position": 21,
+    "needs": null,
+    "masteryRank": null
   },
   "Double Gemstones": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -347,9 +410,12 @@
     "costBase": 1e+18,
     "costExponent": 9,
     "unlockId": 0,
-    "iconX": 195,
-    "iconY": 135,
-    "coralLevelRequired": 6
+    "iconX": 169,
+    "iconY": 126,
+    "coralLevelRequired": 6,
+    "position": 22,
+    "needs": null,
+    "masteryRank": null
   },
   "Shhhhhhhhhhh": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -365,7 +431,10 @@
     "unlockId": 0,
     "iconX": 881,
     "iconY": 167,
-    "coralLevelRequired": 7
+    "coralLevelRequired": 7,
+    "position": 23,
+    "needs": null,
+    "masteryRank": null
   },
   "Cheaper Mastery": {
     "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -381,7 +450,10 @@
     "unlockId": 0,
     "iconX": 795,
     "iconY": 72,
-    "coralLevelRequired": 8
+    "coralLevelRequired": 8,
+    "position": 24,
+    "needs": null,
+    "masteryRank": null
   },
   "Cheaper Haste": {
     "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -397,7 +469,10 @@
     "unlockId": 0,
     "iconX": 425,
     "iconY": 157,
-    "coralLevelRequired": 9
+    "coralLevelRequired": 9,
+    "position": 25,
+    "needs": null,
+    "masteryRank": null
   },
   "Cheaper Bargain": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -413,7 +488,10 @@
     "unlockId": 0,
     "iconX": 416,
     "iconY": 97,
-    "coralLevelRequired": 10
+    "coralLevelRequired": 10,
+    "position": 26,
+    "needs": null,
+    "masteryRank": null
   },
   "True Battering": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -429,7 +507,10 @@
     "unlockId": 0,
     "iconX": 696,
     "iconY": 168,
-    "coralLevelRequired": 11
+    "coralLevelRequired": 11,
+    "position": 27,
+    "needs": null,
+    "masteryRank": null
   },
   "Jadevalanche": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -445,6 +526,66 @@
     "unlockId": 0,
     "iconX": 566,
     "iconY": 147,
-    "coralLevelRequired": 12
+    "coralLevelRequired": 12,
+    "position": 28,
+    "needs": null,
+    "masteryRank": null
+  },
+  "Successful Symbols": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "screenX": 0,
+    "screenY": 0,
+    "width": 0,
+    "height": 0,
+    "name": "Successful Symbols",
+    "bonusPerLevel": 5,
+    "bonus": "There is now a 4th symbol type, and all symbols are successful }x more often.",
+    "costBase": 1e+24,
+    "costExponent": 6.3,
+    "unlockId": 0,
+    "iconX": 220,
+    "iconY": 142,
+    "coralLevelRequired": 13,
+    "position": 29,
+    "needs": null,
+    "masteryRank": null
+  },
+  "Grievance Garlands": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "screenX": 0,
+    "screenY": 0,
+    "width": 0,
+    "height": 0,
+    "name": "Grievance Garlands",
+    "bonusPerLevel": 25,
+    "bonus": "Get }x more Funeral Flowers whenever a Ninja gets KO'd.",
+    "costBase": 1e+28,
+    "costExponent": 323.5,
+    "unlockId": 0,
+    "iconX": 902,
+    "iconY": 105,
+    "coralLevelRequired": 14,
+    "position": 30,
+    "needs": null,
+    "masteryRank": null
+  },
+  "Omnijade Usable": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "screenX": 0,
+    "screenY": 0,
+    "width": 0,
+    "height": 0,
+    "name": "Omnijade Usable",
+    "bonusPerLevel": 1,
+    "bonus": "Get +{ Omnijade, apply to upgrades to get +1 LV/day without raising cost.",
+    "costBase": 1e+20,
+    "costExponent": 1000000000000000,
+    "unlockId": 0,
+    "iconX": 668,
+    "iconY": 69,
+    "coralLevelRequired": 15,
+    "position": 31,
+    "needs": null,
+    "masteryRank": null
   }
 }

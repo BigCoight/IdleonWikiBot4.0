@@ -23,19 +23,19 @@ export const initCoralReefUpgradeRepo = () => {
             "descriptionY": 389
         }),
         new CoralReefUpgradeBase(1, <CoralReefUpgradeModel>{
-            "desc": new GameText("Orange..."),
-            "maxLevel": 1,
-            "costBase": 10,
-            "costScaling": 1.5,
-            "descriptionWidth": 300,
-            "backgroundX": 332,
-            "backgroundY": 63,
-            "levelX": 400,
-            "levelY": 300,
+            "desc": new GameText("Instantly_gives_+{_Shells_for_the_Luminous_Menagerie!"),
+            "maxLevel": 13,
+            "costBase": 5000,
+            "costScaling": 2.7,
+            "descriptionWidth": 226,
+            "backgroundX": 329,
+            "backgroundY": 55,
+            "levelX": 342,
+            "levelY": 100,
             "levelOffsetX": 20,
-            "levelOffsetY": 0,
-            "descriptionX": 400,
-            "descriptionY": 400
+            "levelOffsetY": 38,
+            "descriptionX": 480,
+            "descriptionY": 176
         }),
         new CoralReefUpgradeBase(2, <CoralReefUpgradeModel>{
             "desc": new GameText("Adds_a_new_bonus_to_your_Tome's_Epilogue_in_World_4,_which_goes_up_with_your_Tome_Score!"),

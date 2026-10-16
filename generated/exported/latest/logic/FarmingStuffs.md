@@ -1,6 +1,6 @@
 # FarmingStuffs
 
-41 rules, rewritten from the game bundle.
+43 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -17,11 +17,13 @@
 - [CropType](#croptype)
 - [ExoticBonusQTY](#exoticbonusqty)
 - [ExoticLVQTY](#exoticlvqty)
+- [ExoticOrganicsLEFT](#exoticorganicsleft)
 - [ExoticPurchasesAllowed](#exoticpurchasesallowed)
 - [FarmingEXP](#farmingexp)
 - [GrowthRate](#growthrate)
 - [GrowthReq](#growthreq)
 - [LandRank5thColumnMaxLV](#landrank5thcolumnmaxlv)
+- [LandRankEXPmulti](#landrankexpmulti)
 - [LandRankUpgBonusTOTAL](#landrankupgbonustotal)
 - [LankRankEXPreq](#lankrankexpreq)
 - [LankRankPTSleft](#lankrankptsleft)
@@ -330,6 +332,10 @@ if cache.DNSM.ExoticFarmBon is not set or t == -1:
                 CustomLists.MarketExoticInfo[index][3]
                 * save.FarmUpg[round(20 + index)]
             )
+        if index in save.Spelunk[50]:
+            cache.DNSM.ExoticFarmBon[index] = 2 * cache.DNSM.ExoticFarmBon[index]
+        if index == 39:
+            cache.DNSM.ExoticFarmBon[index] = min(50, cache.DNSM.ExoticFarmBon[index])
     cache.DNSM.ExoticFarmBon.push(cache.DNSM.ExoticFarmDN)
     if cache.DNSM.ExoticFarmDN is set:
         deletee.ExoticFarmDN
@@ -339,21 +345,40 @@ return if t == -1 then 0 else if t == 99
 ```
 
 **Uses:** `push`  
-**Reads:** `CustomLists`, `DNSM`, `FarmUpg`  
+**Reads:** `CustomLists`, `DNSM`, `FarmUpg`, `Spelunk`  
 
 ### ExoticLVQTY
 
-**Inputs:** `t`
+**Inputs:** `t`, `i`
 
 ```python
-ceil(
-    (Log2(t) / 2 + getLOG(t))
-    * (1 + FarmingStuffs("ExoticBonusQTY", 38, 0) / 100)
-    * (1 + Thingies("LegendPTS_bonus", 8, 0) / 100)
-)
+if i in save.Spelunk[50]
+    then ceil(
+        1.5 * (Log2(t) / 2 + getLOG(t))
+        * (1 + FarmingStuffs("ExoticBonusQTY", 38, 0) / 100)
+        * (1 + Thingies("LegendPTS_bonus", 8, 0) / 100)
+    )
+    else ceil(
+        (Log2(t) / 2 + getLOG(t))
+        * (1 + FarmingStuffs("ExoticBonusQTY", 38, 0) / 100)
+        * (1 + Thingies("LegendPTS_bonus", 8, 0) / 100)
+    )
 ```
 
 **Uses:** `FarmingStuffs`, `Log2`, `Thingies`, `getLOG`  
+**Reads:** `Spelunk`  
+
+### ExoticOrganicsLEFT
+
+```python
+round(
+    MenagerieStuff("OrganicLabelOwned", 0, 0)
+    - len(save.Spelunk[50])
+)
+```
+
+**Uses:** `MenagerieStuff`  
+**Reads:** `Spelunk`  
 
 ### ExoticPurchasesAllowed
 
@@ -467,6 +492,12 @@ round(
 ```
 
 **Uses:** `FarmingStuffs`, `Summoning`, `Thingies`  
+
+### LandRankEXPmulti
+
+```python
+1
+```
 
 ### LandRankUpgBonusTOTAL
 
@@ -860,7 +891,8 @@ round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
 ### PlotRankGain
 
 ```python
-(1 + getbonus2(1, 206, -1) / 100)
+(1 + MenagerieStuff("BoostQTY", 19, 0) / 100)
+    * (1 + getbonus2(1, 206, -1) / 100)
     * (
         1
         + (
@@ -876,26 +908,32 @@ round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
     * (1 + FarmingStuffs("ExoticBonusQTY", 13, 0) / 100)
 ```
 
-**Uses:** `FarmingStuffs`, `getbonus2`  
+**Uses:** `FarmingStuffs`, `MenagerieStuff`, `getbonus2`  
 
 ### StickerBonus
 
-**Inputs:** `t`
+**Inputs:** `t`, `i`
 
 ```python
-(
-    1
-    + (
-        ResearchStuff("Grid_Bonus", 68, 2) + 30
-        * Summoning("EventShopOwned", 37, 0)
-    ) / 100
-)
+if t != 1 and t != 2
+    or not (
+        i == 99
+        and MenagerieStuff("UnlockOwned", 22, 0) == 1 or i == 100
+        and MenagerieStuff("UnlockOwned", 22, 0) == 0
+    )
+    then (
+        1
+        + (
+            ResearchStuff("Grid_Bonus", 68, 2) + 30
+            * Summoning("EventShopOwned", 37, 0)
+        ) / 100
+    )
     * (1 + 20 * GamingStatType("SuperBitType", 62, 0) / 100)
     * save.Research[9][floor(t)]
-    * CustomLists.Research[25 = StickerBonus][floor(t)]
+    * CustomLists.Research[25 = StickerBonus][floor(t)] else 0
 ```
 
-**Uses:** `GamingStatType`, `ResearchStuff`, `Summoning`  
+**Uses:** `GamingStatType`, `MenagerieStuff`, `ResearchStuff`, `Summoning`  
 **Reads:** `CustomLists`, `Research`  
 
 ### StickerDMGmulti

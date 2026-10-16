@@ -1385,7 +1385,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking6", <ItemDetailModel>{
             "internalName": "Spelunking6",
-            "displayName": new GameText("Chapter_Seven|'FILLER'"),
+            "displayName": new GameText("Chapter_Seven|'Burning_Crusade'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 6,
@@ -14550,6 +14550,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentGown9", <ItemDetailModel>{
+            "internalName": "EquipmentGown9",
+            "displayName": new GameText("Celebration_Gown"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aGown,
+            "ID": 10,
+            "Type": "Attire",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentKeychain0", <ItemDetailModel>{
             "internalName": "EquipmentKeychain0",
             "displayName": new GameText("Simple_Key_Chain"),
@@ -18235,6 +18246,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 15,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("CKsing", <ItemDetailModel>{
+            "internalName": "CKsing",
+            "displayName": new GameText("Singularity|Spiral"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dQuest,
+            "ID": 0,
+            "Type": "Currency",
+            "kind": "Quest",
+            "levelReqToCraft": 15,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentSmithingTabs2", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs2",
             "displayName": new GameText("Anvil_Tab_2"),
@@ -19051,7 +19073,18 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WWcoin", <ItemDetailModel>{
             "internalName": "WWcoin",
-            "displayName": new GameText("Commemorative_Coin"),
+            "displayName": new GameText("Medallion"),
+            "sellPrice": 50,
+            "typeGen": TypeGenEnum.dQuest,
+            "ID": 0,
+            "Type": "Dungeon Evaporate",
+            "kind": "Quest",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("ArcBallOmega", <ItemDetailModel>{
+            "internalName": "ArcBallOmega",
+            "displayName": new GameText("Omega_Arcade|Ball"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23081,6 +23114,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 42,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentNametagReplica43", <ItemDetailModel>{
+            "internalName": "EquipmentNametagReplica43",
+            "displayName": new GameText("Tome_Immortal|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 43,
             "Type": "Replica Nametag",
             "kind": "Equip",
             "levelReqToCraft": 55,

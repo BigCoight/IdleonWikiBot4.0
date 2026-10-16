@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Compass Rules}}
+{{patchnote/bold|compass|0}}
+{{patchnote|Coin monsters| |1) mushG · 2) frogG · 3) beanG · 4) slimeG · 5) snakeG · 6) carrotO · 7) goblinG · 8) plank · 9) frogBIG · 10) branch · 11) acorn · 12) mushW · 13) poopSmall · 14) ratB · 15) poopD · 16) Crystal0 · 17) jarSand · 18) mimicA · 19) crabcake · 20) coconut · 21) sandcastle · 22) pincermin · 23) potato · 24) steak · 25) moonman · 26) sandgiant · 27) snailZ · 28) Crystal1 · 29) sheep · 30) flake · 31) stache · 32) bloque · 33) mamoth · 34) snowball · 35) penguin · 36) thermostat · 37) glass · 38) snakeB · 39) speaker · 40) eye · 41) ram · 42) skele2 · 43) skele · 44) rockS · 45) Crystal2 · 46) mushP · 47) w4a2 · 48) w4a3 · 49) demonP · 50) w4b2 · 51) w4b1 · 52) w4b3 · 53) w4b4 · 54) w4b5 · 55) w4c1 · 56) w4c2 · 57) w4c3 · 58) w4c4 · 59) Crystal3 · 60) w5a1 · 61) w5a2 · 62) w5a3 · 63) w5a4 · 64) w5a5 · 65) w5b1 · 66) w5b2 · 67) w5b3 · 68) w5b4 · 69) w5b5 · 70) w5b6 · 71) w5c1 · 72) w5c2 · 73) caveA · 74) caveB · 75) caveC · 76) Crystal4 · 77) w6a1 · 78) w6a2 · 79) w6a3 · 80) w6a4 · 81) w6a5 · 82) w6b1 · 83) w6b2 · 84) w6b3 · 85) w6b4 · 86) w6c1 · 87) w6c2 · 88) w6d1 · 89) w6d2 · 90) w6d3 · 91) Crystal5 · 92) reindeer · 93) mushR · 94) shovelR · 95) slimeB · 96) babayaga · 97) poopBig · 98) babaHour · 99) babaMummy · 100) mini3a · 101) mini4a · 102) mini5a · 103) mini6a · 104) ghost · 105) slimeR · 106) sheepB · 107) snakeY · 108) crabcakeB · 109) shovelY · 110) Meteor · 111) frogGR · 112) rocky · 113) snakeZ · 114) iceknight · 115) ChestA1 · 116) ChestB1 · 117) ChestC1 · 118) ChestA2 · 119) ChestB2 · 120) ChestC2 · 121) ChestA3 · 122) ChestB3 · 123) ChestC3 · 124) ChestA4 · 125) ChestB4 · 126) ChestC4 · 127) ChestA5 · 128) ChestB5 · 129) ChestC5 · 130) ChestA6 · 131) ChestB6 · 132) ChestC6|1}}
+|}
+
+</div></div>

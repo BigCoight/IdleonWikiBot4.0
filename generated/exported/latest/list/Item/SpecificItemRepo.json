@@ -1238,7 +1238,7 @@
   },
   {
     "internalName": "Spelunking6",
-    "displayName": "Chapter Seven 'FILLER'",
+    "displayName": "Chapter Seven 'Burning Crusade'",
     "sellPrice": 70,
     "typeGen": "bCraft",
     "Type": "Spelunky Page",
@@ -22321,6 +22321,29 @@
     "skillPower": 0
   },
   {
+    "internalName": "EquipmentGown9",
+    "displayName": "Celebration Gown",
+    "sellPrice": 1,
+    "typeGen": "aGown",
+    "Type": "Attire",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 55,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 25,
+    "strength": 15,
+    "agility": 15,
+    "wisdom": 15,
+    "luck": 20,
+    "defence": 20,
+    "misc1": "200% Bonus Drop Rate",
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "skill": "",
+    "skillPower": 0
+  },
+  {
     "internalName": "EquipmentKeychain0",
     "displayName": "Simple Key Chain",
     "sellPrice": 200,
@@ -27408,6 +27431,16 @@
     "description": "Spend these in the Lil' Orblet Shop, opened by using the Royal Guardian talent! "
   },
   {
+    "internalName": "CKsing",
+    "displayName": "Singularity Spiral",
+    "sellPrice": 1,
+    "typeGen": "dQuest",
+    "Type": "Currency",
+    "kind": "Quest",
+    "craftCategory": null,
+    "description": "Give these to the Coral Kid, he wants them real bad... "
+  },
+  {
     "internalName": "EquipmentSmithingTabs2",
     "displayName": "Anvil Tab 2",
     "sellPrice": 100,
@@ -28200,7 +28233,17 @@
   },
   {
     "internalName": "WWcoin",
-    "displayName": "Commemorative Coin",
+    "displayName": "Medallion",
+    "sellPrice": 50,
+    "typeGen": "dQuest",
+    "Type": "Dungeon Evaporate",
+    "kind": "Quest",
+    "craftCategory": null,
+    "description": "You shouldnt be reading this... "
+  },
+  {
+    "internalName": "ArcBallOmega",
+    "displayName": "Omega Arcade Ball",
     "sellPrice": 50,
     "typeGen": "dQuest",
     "Type": "Dungeon Evaporate",
@@ -35781,6 +35824,29 @@
     "skillPower": 0
   },
   {
+    "internalName": "EquipmentNametagReplica43",
+    "displayName": "Tome Immortal Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "Type": "Replica Nametag",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 55,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 0,
+    "strength": 0,
+    "agility": 0,
+    "wisdom": 0,
+    "luck": 0,
+    "defence": 0,
+    "misc1": "100% Best Ever",
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "skill": "",
+    "skillPower": 0
+  },
+  {
     "internalName": "EquipmentHats31",
     "displayName": "Smitty's Bubble Blowing Hat",
     "sellPrice": 1,
@@ -40606,16 +40672,26 @@
   },
   {
     "internalName": "CardsF51",
-    "displayName": null,
+    "displayName": "Burned Tunnel Card",
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
     "kind": "Quest",
     "craftCategory": null,
-    "cardData": null,
-    "dropChance": null,
-    "dropSource": "",
-    "dropSourceKind": ""
+    "cardData": {
+      "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "monster": "SpelunkingCard6",
+      "id": "F51",
+      "tierRequirement": 4000000,
+      "effect": "+{% Spelunking EXP",
+      "bonus": 30,
+      "displayName": "Burned Tunnel Card",
+      "category": "Hard Resources",
+      "order": 36
+    },
+    "dropChance": 2e-07,
+    "dropSource": "Spelunking6",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsG1",
@@ -42167,12 +42243,12 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
       "monster": "w7b10",
       "id": "J22",
       "tierRequirement": 30000000,
-      "effect": "+{% Drop Rate Multi",
-      "bonus": 1,
+      "effect": "+{% Lumi Hourly Gains (Passive)",
+      "bonus": 5,
       "displayName": "Magni Pufferfin Card",
       "category": "Shimmerfin Deep",
       "order": 22

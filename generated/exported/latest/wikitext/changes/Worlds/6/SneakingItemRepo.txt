@@ -1,0 +1,199 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Sneaking Item}}
+{{patchnote/bold|NjTr0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |8|2}}
+{{patchnote|X2| |13|2}}
+{{patchnote/bold|NjTr1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |40|2}}
+{{patchnote/bold|NjTr2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |30|2}}
+{{patchnote/bold|NjTr3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |50|2}}
+{{patchnote/bold|NjTr4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote/bold|NjTr5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |15|2}}
+{{patchnote|X2| |50|2}}
+{{patchnote/bold|NjTr6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |200|2}}
+{{patchnote/bold|NjTr7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |300|2}}
+{{patchnote/bold|NjTr8|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |15|2}}
+{{patchnote|X2| |400|2}}
+{{patchnote/bold|NjTr9|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|NjTr10|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |3|2}}
+{{patchnote|X2| |200|2}}
+{{patchnote/bold|NjTr11|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |3|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|NjTr12|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |3|2}}
+{{patchnote|X2| |125|2}}
+{{patchnote/bold|NjTr13|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |200|2}}
+{{patchnote/bold|NjTr14|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |200|2}}
+{{patchnote/bold|NjTr15|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |250|2}}
+{{patchnote/bold|NjTr16|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |700|2}}
+{{patchnote/bold|NjTr17|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |35|2}}
+{{patchnote|X2| |1700|2}}
+{{patchnote/bold|NjTr18|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |200|2}}
+{{patchnote/bold|NjTr19|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |400|2}}
+{{patchnote/bold|NjTr20|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |500|2}}
+{{patchnote/bold|NjTr21|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |2|2}}
+{{patchnote|X2| |25|2}}
+{{patchnote/bold|NjTr22|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |4|2}}
+{{patchnote|X2| |25|2}}
+{{patchnote/bold|NjTr23|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |50|2}}
+{{patchnote/bold|NjTr24|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |charm|2}}
+{{patchnote|X1| |3|2}}
+{{patchnote|X2| |30|2}}
+{{patchnote/bold|NjGem0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |40|2}}
+{{patchnote|X1| |10000|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|{}% Stealth @ for all Ninjas|1}}
+{{patchnote/bold|NjGem1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |15|2}}
+{{patchnote|X1| |5000|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|{}% Jade @ Gain|1}}
+{{patchnote/bold|NjGem2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |12|2}}
+{{patchnote|X1| |2500|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|{}% Damage @ to Doors|1}}
+{{patchnote/bold|NjGem3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |5|2}}
+{{patchnote|X1| |200|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|+}% Gold @ Charm Bonus|1}}
+{{patchnote/bold|NjGem4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |10|2}}
+{{patchnote|X1| |1000|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|{}% Sneak @ EXP Gain|1}}
+{{patchnote/bold|NjGem5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |3|2}}
+{{patchnote|X1| |300|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|{}% Bonuses @ from Gemstones|1}}
+{{patchnote/bold|NjGem6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|X1| |2500|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|$% Cheaper @ Upgrades|1}}
+{{patchnote/bold|NjGem7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|Base| |1|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |1000|2}}
+{{patchnote|Bonus|(no such field)|{} Higher @ Charm LVs|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sneaking Item}}
+{{patchnote/bold|NjSym3|0}}
+{{patchnote|Kind| |symbol|1}}
+{{patchnote|Name| |Supra Symbol|1}}
+{{patchnote|Particle hue| |4|1}}
+{{patchnote|Description| |Hold down for a { chance to boost this slot to Lv }. Charms here will then give a $x higher bonus!|1}}
+{{patchnote|Chance multiplier| |50|1}}
+{{patchnote|Unread column 5| |1|1}}
+|}
+
+</div></div>

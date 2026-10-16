@@ -46,7 +46,7 @@ export const initRiftBonusDetailRepo = () => {
             "index": 6,
             "name": "Vial Mastery",
             "opensAt": 36,
-            "description": "Each_Gold_Crown_Vial_you_have,_which_is_the_13th_and_final_vial_you_upgrade_to_for_1_Billion_Resource,_now_gives_you_a_1.02x_boost_to_ALL_Vial_Bonuses!"
+            "description": "Each_Lv_13_'Gold_Crown_Vial'_you_have_now_gives_you_a_1.02x_boost_to_ALL_Vial_Bonuses!"
         }),
         new RiftBonusDetailBase(7, <RiftBonusDetailModel>{
             "index": 7,

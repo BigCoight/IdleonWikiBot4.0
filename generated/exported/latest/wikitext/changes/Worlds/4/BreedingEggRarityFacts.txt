@@ -1,0 +1,63 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Breeding Egg Rarity Facts}}
+{{patchnote/bold|1|0}}
+{{patchnote|Exp multiplier| |1.85|1}}
+{{patchnote|Power multiplier| |1.2|1}}
+{{patchnote|Rank up chance| |0.09|1}}
+{{patchnote|Next pet multiplier| |1.2513717421124828|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Exp multiplier| |3.4225000000000003|1}}
+{{patchnote|Power multiplier| |1.4|1}}
+{{patchnote|Rank up chance| |0.026999999999999996|1}}
+{{patchnote|Next pet multiplier| |1.7475454505853496|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Exp multiplier| |6.331625000000001|1}}
+{{patchnote|Power multiplier| |1.9000000000000001|1}}
+{{patchnote|Rank up chance| |0.0081|1}}
+{{patchnote|Next pet multiplier| |3.1638841804365194|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Exp multiplier| |11.713506250000002|1}}
+{{patchnote|Power multiplier| |2.1|1}}
+{{patchnote|Rank up chance| |0.0024299999999999994|1}}
+{{patchnote|Next pet multiplier| |8.359756819322012|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Exp multiplier| |21.669986562500004|1}}
+{{patchnote|Power multiplier| |2.3|1}}
+{{patchnote|Rank up chance| |0.0007289999999999998|1}}
+{{patchnote|Next pet multiplier| |24.813037930939437|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Exp multiplier| |40.08947514062501|1}}
+{{patchnote|Power multiplier| |2.5|1}}
+{{patchnote|Rank up chance| |0.00021869999999999995|1}}
+{{patchnote|Next pet multiplier| |68.07150876661883|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Exp multiplier| |74.16552901015628|1}}
+{{patchnote|Power multiplier| |3|1}}
+{{patchnote|Rank up chance| |0.00006560999999999998|1}}
+{{patchnote|Next pet multiplier| |166.19542403434014|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Exp multiplier| |137.20622866878912|1}}
+{{patchnote|Power multiplier| |3.2|1}}
+{{patchnote|Rank up chance| |0.000019682999999999994|1}}
+{{patchnote|Next pet multiplier| |365.1887577546931|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Exp multiplier| |253.83152303725987|1}}
+{{patchnote|Power multiplier| |3.4|1}}
+{{patchnote|Rank up chance| |0.0000059048999999999975|1}}
+{{patchnote|Next pet multiplier| |735.4185055418816|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Exp multiplier| |469.5883176189308|1}}
+{{patchnote|Power multiplier| |3.6|1}}
+{{patchnote|Rank up chance| |0.0000017714699999999993|1}}
+{{patchnote|Next pet multiplier| |1379.0218285616274|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Exp multiplier| |868.738387595022|1}}
+{{patchnote|Power multiplier| |4.1|1}}
+{{patchnote|Rank up chance| |5.314409999999998x10^-7|1}}
+{{patchnote|Next pet multiplier| |2438.3009497792523|1}}
+|}
+
+</div></div>

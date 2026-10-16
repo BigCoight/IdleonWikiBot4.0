@@ -1,0 +1,16 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Royal Parchment Drops Facts}}
+{{patchnote/bold|parchments|0}}
+{{patchnote|Monster| |fm_rat|1}}
+{{patchnote|Royal class| |16|1}}
+{{patchnote|Item| |RGenh|1}}
+{{patchnote|Chance| |0.001|1}}
+{{patchnote|Double row| |39|1}}
+{{patchnote|Other item| |RGenhB|1}}
+{{patchnote|Other quantity| |1|1}}
+|}
+
+</div></div>

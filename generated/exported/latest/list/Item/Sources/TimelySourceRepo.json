@@ -4595,10 +4595,10 @@
     "kind": "LimitedSpecial",
     "reference": "",
     "name": "WORLD 3 KILL RING",
-    "when": ["2023-01-10", "2023-08-06", "2024-02-16", "2024-03-15", "2024-06-08"],
+    "when": ["2023-01-10", "2023-08-06", "2024-02-16", "2024-03-15", "2024-06-08", "1.23"],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -4613,11 +4613,12 @@
       "2023-07-01",
       "2024-02-16",
       "2024-05-10",
-      "2025-04-22"
+      "2025-04-22",
+      "1.23"
     ],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -4738,7 +4739,7 @@
     "when": ["2023-03-03", "2024-11-28", "2026-09-18"],
     "chance": null,
     "quantity": null,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   {
@@ -5020,10 +5021,10 @@
     "kind": "LimitedSpecial",
     "reference": "",
     "name": "WORLD 5 KILL RING",
-    "when": ["2024-02-16", "2024-03-15", "2024-11-14", "2025-01-19", "2025-04-22"],
+    "when": ["2024-02-16", "2024-03-15", "2024-11-14", "2025-01-19", "2025-04-22", "1.23"],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -5065,7 +5066,7 @@
     ],
     "chance": null,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   {
@@ -5186,7 +5187,7 @@
     "when": ["2025-02-15", "2025-06-07", "2025-07-06", "2026-09-18"],
     "chance": null,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   {
@@ -5238,10 +5239,10 @@
     "kind": "LimitedSpecial",
     "reference": "",
     "name": "WORLD 6 KILLS RING",
-    "when": ["2025-05-30", "2025-11-23", "2026-02-20", "2026-08-25"],
+    "when": ["2025-05-30", "2025-11-23", "2026-02-20", "2026-08-25", "1.23"],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -5274,7 +5275,7 @@
     "when": ["2025-06-23", "2025-11-29", "2026-06-21", "2026-09-18"],
     "chance": null,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   {
@@ -5293,10 +5294,10 @@
     "kind": "LimitedSpecial",
     "reference": "",
     "name": "STAMINA BATTERY",
-    "when": ["2025-11-06"],
+    "when": ["2025-11-06", "1.23"],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -5314,11 +5315,11 @@
     "item": "EquipmentHats35",
     "kind": "LimitedSpecial",
     "reference": "",
-    "name": "DEMON HORNS",
-    "when": ["2025-11-23", "2026-06-21"],
+    "name": "DIAMOND HORNS",
+    "when": ["2025-11-23", "2026-06-21", "1.23"],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -5359,10 +5360,10 @@
     "kind": "LimitedSpecial",
     "reference": "",
     "name": "RESEARCH PAPERS",
-    "when": ["2026-02-20", "2026-06-16"],
+    "when": ["2026-02-20", "2026-06-16", "1.23"],
     "chance": null,
     "quantity": 1,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   {
@@ -5495,6 +5496,17 @@
     "chance": null,
     "quantity": 1,
     "available": false,
+    "runtime": false
+  },
+  {
+    "item": "EquipmentNametag13",
+    "kind": "LimitedSpecial",
+    "reference": "",
+    "name": "TIMELESS NAMETAG",
+    "when": ["1.23"],
+    "chance": null,
+    "quantity": 1,
+    "available": true,
     "runtime": false
   }
 ]

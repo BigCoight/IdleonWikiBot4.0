@@ -1,0 +1,12 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Bell Method Odds Record Facts}}
+{{patchnote/bold|odds|0}}
+{{patchnote|Base| |0.6|1}}
+{{patchnote|Per| |0.8|1}}
+{{patchnote|Most| |0.9|1}}
+|}
+
+</div></div>

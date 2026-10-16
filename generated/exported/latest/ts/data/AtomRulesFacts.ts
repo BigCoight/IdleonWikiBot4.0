@@ -39,6 +39,12 @@ export const initAtomRulesFacts = () => {
                     "bonus": "RoG_BonusQTY",
                     "number": 22,
                     "times": 1
+                },
+                {
+                    "block": "MenagerieStuff",
+                    "bonus": "UnlockOwned",
+                    "number": 16,
+                    "times": 1
                 }
             ],
             "maxBase": 20,
@@ -60,6 +66,12 @@ export const initAtomRulesFacts = () => {
                     "bonus": "EventShopOwned",
                     "number": 28,
                     "times": 20
+                },
+                {
+                    "block": "MenagerieStuff",
+                    "bonus": "BoostQTY",
+                    "number": 17,
+                    "times": 1
                 }
             ]
         })    

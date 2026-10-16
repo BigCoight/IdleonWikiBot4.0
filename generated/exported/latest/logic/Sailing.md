@@ -1,6 +1,6 @@
 # Sailing
 
-33 rules, rewritten from the game bundle.
+37 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -19,6 +19,7 @@
 - [BuyCaptainCost](#buycaptaincost)
 - [BuyCaptainCostType](#buycaptaincosttype)
 - [CaptainEXPgain](#captainexpgain)
+- [CaptainEXPmulti](#captainexpmulti)
 - [CaptainExpReq](#captainexpreq)
 - [CaptainPedastalBonusGen](#captainpedastalbonusgen)
 - [CaptainPedastalBonusQTYGen](#captainpedastalbonusqtygen)
@@ -28,6 +29,7 @@
 - [DaveyJonesBonus](#daveyjonesbonus)
 - [EldritchChances](#eldritchchances)
 - [IslandDistance](#islanddistance)
+- [LootMulti](#lootmulti)
 - [MaxChests](#maxchests)
 - [Minimumtraveltime](#minimumtraveltime)
 - [NewCaptBoatSlot](#newcaptboatslot)
@@ -39,6 +41,8 @@
 - [SovereignChances](#sovereignchances)
 - [TranscendentChances](#transcendentchances)
 - [TreasureGoldBarConvert](#treasuregoldbarconvert)
+- [VerisimilitudeChances](#verisimilitudechances)
+- [VerisimilitudeUnlocked](#verisimilitudeunlocked)
 
 ---
 
@@ -69,6 +73,8 @@ if i == 1:
         return CustomLists.ArtifactInfo[floor(t)][12]
     elif Sailing_entry == 6:
         return CustomLists.ArtifactInfo[floor(t)][14]
+    elif Sailing_entry == 7:
+        return CustomLists.ArtifactInfo[floor(t)][16]
     else:
         return 0
 if t == -1:
@@ -139,6 +145,9 @@ if t == -1:
         elif "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[index][13]
             and Sailing_entry == 6:
             cache.DNSM.SailzArtiBonusL[index] = 6 * cache.DNSM.SailzArtiBonusL[index]
+        elif "The_artifact's_main_bonus_is_seventupled!" == CustomLists.ArtifactInfo[index][13]
+            and Sailing_entry == 7:
+            cache.DNSM.SailzArtiBonusL[index] = 7 * cache.DNSM.SailzArtiBonusL[index]
 if t == 25 and save.Sailing[3][25] != 0:
     cache.DNSM.SailzArtiBonusL[25] = CustomLists.ArtifactInfo[25 = ArtifactBonus][3]
     r = cache.DNSM.SailzArtiBonusL
@@ -163,6 +172,9 @@ if t == 25 and save.Sailing[3][25] != 0:
     if "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][13]
         and save.Sailing[3][25] == 6:
         cache.DNSM.SailzArtiBonusL[25] = 6 * cache.DNSM.SailzArtiBonusL[25]
+    if "The_artifact's_main_bonus_is_seventupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][13]
+        and save.Sailing[3][25] == 7:
+        cache.DNSM.SailzArtiBonusL[25] = 7 * cache.DNSM.SailzArtiBonusL[25]
 s = cache.DNSM
 return if cache.DNSM.SailzArtiBonusL is set
     then cache.DNSM.SailzArtiBonusL[floor(max(0, t))] else 0
@@ -178,100 +190,86 @@ return if cache.DNSM.SailzArtiBonusL is set
 **Inputs:** `t` (read, then reused as a counter)
 
 ```python
+SailChests_entry2 = save.SailChests[0][1]
 SailChests_entry = save.SailChests[0][2]
 if len(save.SailChests) > 0:
     cache.DNSM.SailzDN = 0
-    for temp in range(floor(save.SailChests[0][1])):
+    for temp in range(floor(SailChests_entry2)):
         cache.DNSM.SailzDN += CustomLists.IslandInfobox[temp][2]
     if t == 1:
         cache.DNSM.SailzDN2 = 1
-        for index in range(floor(CustomLists.IslandInfobox[floor(save.SailChests[0][1])][2])):
+        for index in range(floor(CustomLists.IslandInfobox[floor(SailChests_entry2)][2])):
             if save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 0:
                 cache.DNSM.SailzDN2 *= (
                     1 - SailChests_entry
                     / CustomLists.ArtifactInfo[floor(cache.DNSM.SailzDN + index)][2]
                 )
             elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 1:
-                cache.DNSM.SailzDN2 *= (
-                    1 - SailChests_entry
-                    / Sailing(
-                        "AncientChances",
-                        save.SailChests[0][1], 0
-                    )
-                )
+                cache.DNSM.SailzDN2 *= (1
+                  - SailChests_entry / Sailing("AncientChances", SailChests_entry2, 0))
             elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 2
                 and save.Rift[0] > 29:
-                cache.DNSM.SailzDN2 *= (
-                    1 - SailChests_entry
-                    / Sailing(
-                        "EldritchChances",
-                        save.SailChests[0][1], 0
-                    )
-                )
+                cache.DNSM.SailzDN2 *= (1
+                  - SailChests_entry / Sailing("EldritchChances", SailChests_entry2, 0))
             elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 3
                 and Ninja("EmporiumBonus", 35, 0) == 1:
-                cache.DNSM.SailzDN2 *= (
-                    1 - SailChests_entry
-                    / Sailing(
-                        "SovereignChances",
-                        save.SailChests[0][1], 0
-                    )
-                )
+                cache.DNSM.SailzDN2 *= (1
+                  - SailChests_entry / Sailing("SovereignChances", SailChests_entry2, 0))
             elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 4
                 and Spelunk("OmnipotentArtifactsUnlocked", 0, 0) == 1:
-                cache.DNSM.SailzDN2 *= (
-                    1 - SailChests_entry
-                    / Sailing(
-                        "OmnipotentChances",
-                        save.SailChests[0][1], 0
-                    )
-                )
+                cache.DNSM.SailzDN2 *= (1
+                  - SailChests_entry / Sailing("OmnipotentChances", SailChests_entry2, 0))
             elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 5
                 and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1:
-                cache.DNSM.SailzDN2 *= (
-                    1 - SailChests_entry
-                    / Sailing(
-                        "TranscendentChances",
-                        save.SailChests[0][1], 0
-                    )
-                )
+                cache.DNSM.SailzDN2 *= (1
+                  - SailChests_entry / Sailing("TranscendentChances", SailChests_entry2, 0))
+            elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 6
+                and Sailing("VerisimilitudeUnlocked", 0, 0) == 1:
+                cache.DNSM.SailzDN2 *= (1
+                  - SailChests_entry / Sailing("VerisimilitudeChances", SailChests_entry2, 0))
         return if cache.DNSM.SailzDN2 > 1 then 100 else 100
             * min(1, 1 - cache.DNSM.SailzDN2)
     cache.DNSM.SailzDN2 = -1
-    for temp in range(floor(CustomLists.IslandInfobox[floor(save.SailChests[0][1])][2])):
+    for temp in range(floor(CustomLists.IslandInfobox[floor(SailChests_entry2)][2])):
         if save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 0:
             if randomFloat() < SailChests_entry / CustomLists.ArtifactInfo[floor(cache.DNSM.SailzDN + temp)][2]:
                 save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 1
                 cache.DNSM.SailzDN2 = cache.DNSM.SailzDN + temp
                 break
         elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 1:
-            if randomFloat() < SailChests_entry / Sailing("AncientChances", save.SailChests[0][1], 0):
+            if randomFloat() < SailChests_entry / Sailing("AncientChances", SailChests_entry2, 0):
                 save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 2
                 cache.DNSM.SailzDN2 = 100 * (cache.DNSM.SailzDN + temp)
                 break
         elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 2
             and save.Rift[0] > 29:
-            if randomFloat() < SailChests_entry / Sailing("EldritchChances", save.SailChests[0][1], 0):
+            if randomFloat() < SailChests_entry / Sailing("EldritchChances", SailChests_entry2, 0):
                 save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 3
                 cache.DNSM.SailzDN2 = 10000 * (cache.DNSM.SailzDN + temp)
                 break
         elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 3
             and Ninja("EmporiumBonus", 35, 0) == 1:
-            if randomFloat() < SailChests_entry / Sailing("SovereignChances", save.SailChests[0][1], 0):
+            if randomFloat() < SailChests_entry / Sailing("SovereignChances", SailChests_entry2, 0):
                 save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 4
                 cache.DNSM.SailzDN2 = 1000000 * (cache.DNSM.SailzDN + temp)
                 break
         elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 4
             and Spelunk("OmnipotentArtifactsUnlocked", 0, 0) == 1:
-            if randomFloat() < SailChests_entry / Sailing("OmnipotentChances", save.SailChests[0][1], 0):
+            if randomFloat() < SailChests_entry / Sailing("OmnipotentChances", SailChests_entry2, 0):
                 save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 5
                 cache.DNSM.SailzDN2 = 100000000 * (cache.DNSM.SailzDN + temp)
                 break
         elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 5
-            and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1
-            and randomFloat() < SailChests_entry / Sailing("TranscendentChances", save.SailChests[0][1], 0):
-            save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 6
-            cache.DNSM.SailzDN2 = 10000000000 * (cache.DNSM.SailzDN + temp)
+            and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1:
+            if randomFloat() < SailChests_entry / Sailing("TranscendentChances", SailChests_entry2, 0):
+                save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 6
+                cache.DNSM.SailzDN2 = 10000000000 * (cache.DNSM.SailzDN + temp)
+                break
+        elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 6
+            and Sailing("VerisimilitudeUnlocked", 0, 0) == 1
+            and randomFloat() < SailChests_entry / Sailing("VerisimilitudeChances", SailChests_entry2, 0):
+            save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 7
+            cache.DNSM.SailzDN2 = 1000000000000 * (cache.DNSM.SailzDN + temp)
             break
     return cache.DNSM.SailzDN2
 return 0
@@ -302,12 +300,14 @@ max(
             + ArcadeBonus(32 = +{% Artifact Find)
             + ArcadeBonus(66 = +{% Artifact Find)
             + Holes("B_UPG", 55, 0)
-            + FarmingStuffs("StickerBonus", 2, 0)
+            + FarmingStuffs("StickerBonus", 2, 99)
             + ResearchStuff("Grid_Bonus", 109, 0)
             + Summoning("VaultUpgBonus", 63, 0)
         ) / 100
     )
     * (1 + cache.DNSM.StarSigns[61] / 100)
+    * (1 + FarmingStuffs("StickerBonus", 2, 100) / 100)
+    * MenagerieStuff("NightmarinerBon", 0, 0)
     * max(
         1,
         min(2, 1 + 2 * Companions(154 = Glimbo))
@@ -327,6 +327,7 @@ max(
     * (1 + Ninja("PristineBon", 2, 0) / 100)
     * (1 + Summoning("VotingBonusz", 20, 0) / 100)
     * (1 + Companions(43 = Litterfish))
+    * max(1, Companions(56 = Magni Pufferfin) / 5)
     * (1 + Holes("MonumentROGbonuses", 1, 2) / 100)
     * (1 + FarmingStuffs("ExoticBonusQTY", 45, 0) / 100)
     * (1 + GamingStatType("PaletteBonus", 5, 0) / 100)
@@ -338,7 +339,7 @@ max(
 )
 ```
 
-**Uses:** `ArcadeBonus`, `Breeding`, `CaptBonusCalc`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetBribeBonus`, `Holes`, `JellyOperation`, `MainframeBonus`, `Minehead`, `Ninja`, `RandomEvent`, `ResearchStuff`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `Breeding`, `CaptBonusCalc`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetBribeBonus`, `Holes`, `JellyOperation`, `MainframeBonus`, `MenagerieStuff`, `Minehead`, `Ninja`, `RandomEvent`, `ResearchStuff`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `Boats`, `DNSM`, `NONdummies`, `Spelunk`  
 
 ### BoatFrame
@@ -359,11 +360,13 @@ elif cache.DNSM.SailzDN < 300:
     return 4
 elif cache.DNSM.SailzDN < 400 or ResearchStuff("Grid_Bonus", 105, 1) == 0:
     return 5
-else:
+elif cache.DNSM.SailzDN < 600 or MenagerieStuff("UnlockOwned", 13, 0) == 0:
     return 6
+else:
+    return 7
 ```
 
-**Uses:** `ResearchStuff`  
+**Uses:** `MenagerieStuff`, `ResearchStuff`  
 **Reads:** `Boats`, `DNSM`  
 
 ### BoatSlotsUnlocked
@@ -503,48 +506,28 @@ return if i == 6 then (5 + (2 + pow(floor((Boats_entry + 1) / 8), 2))
   * (Boats_entry + 1))
     * (
         1
-        + (
-            Labb("SigilBonus", "Blank", 21, 0)
-            + CaptBonusCalc(
-                1,
-                save.Boats[floor(t)][0]
-            )
-            + Sailing("ArtifactBonus", 5, 0)
-            + 25 * min(30, save.NONdummies[60])
-            + ArcadeBonus(33 = +{% Sailing Loot)
-            + Summoning("VaultUpgBonus", 67, 0)
+        + CaptBonusCalc(
+            1,
+            save.Boats[floor(t)][0]
         ) / 100
     )
-    * (1 + getbonus2(1, 325, -1) / 100)
     * Sailing("DaveyJonesBonus", t, 0)
-    * (1 + Holes("LampBonuses", 1, 0) / 100)
-    * (1 + SushiStuff("RoG_BonusQTY", 57, 0) / 100)
-    * (1 + Holes2("Fountain_BonTOT", 0, 17)
-      / 100) else (5 + (2 + pow(floor(Boats_entry / 8), 2))
+    * Sailing("LootMulti", 0, 0) else (5
+      + (2 + pow(floor(Boats_entry / 8), 2))
       * Boats_entry)
     * (
         1
-        + (
-            Labb("SigilBonus", "Blank", 21, 0)
-            + CaptBonusCalc(
-                1,
-                save.Boats[floor(t)][0]
-            )
-            + Sailing("ArtifactBonus", 5, 0)
-            + 25 * min(30, save.NONdummies[60])
-            + ArcadeBonus(33 = +{% Sailing Loot)
-            + Summoning("VaultUpgBonus", 67, 0)
+        + CaptBonusCalc(
+            1,
+            save.Boats[floor(t)][0]
         ) / 100
     )
-    * (1 + getbonus2(1, 325, -1) / 100)
     * Sailing("DaveyJonesBonus", t, 0)
-    * (1 + Holes("LampBonuses", 1, 0) / 100)
-    * (1 + SushiStuff("RoG_BonusQTY", 57, 0) / 100)
-    * (1 + Holes2("Fountain_BonTOT", 0, 17) / 100)
+    * Sailing("LootMulti", 0, 0)
 ```
 
-**Uses:** `ArcadeBonus`, `CaptBonusCalc`, `Holes`, `Holes2`, `Labb`, `Sailing`, `Summoning`, `SushiStuff`, `getbonus2`  
-**Reads:** `Boats`, `NONdummies`  
+**Uses:** `CaptBonusCalc`, `Sailing`  
+**Reads:** `Boats`  
 
 ### BuyCaptainCost
 
@@ -574,9 +557,20 @@ return pow(8, 1 + cache.DNSM.SailzDL[0])
 
 ```python
 CustomLists.IslandInfo[floor(t)][8]
-    * Sailing("DaveyJonesBonus", 0, 0)
+    * Sailing("CaptainEXPmulti", 0, 0)
+```
+
+**Uses:** `Sailing`  
+**Reads:** `CustomLists`  
+
+### CaptainEXPmulti
+
+```python
+Sailing("DaveyJonesBonus", 0, 0)
     * (1 + Summoning("VotingBonusz", 24, 0) / 100)
+    * max(1, 4 * Companions(56 = Magni Pufferfin))
     * (1 + SushiStuff("RoG_BonusQTY", 45, 0) / 100)
+    * MenagerieStuff("NightmarinerBon", 1, 0)
     * (
         1
         + (
@@ -589,8 +583,7 @@ CustomLists.IslandInfo[floor(t)][8]
     )
 ```
 
-**Uses:** `AchieveStatus`, `Breeding`, `Sailing`, `Summoning`, `SushiStuff`, `getbonus2`  
-**Reads:** `CustomLists`  
+**Uses:** `AchieveStatus`, `Breeding`, `Companions`, `MenagerieStuff`, `Sailing`, `Summoning`, `SushiStuff`, `getbonus2`  
 
 ### CaptainExpReq
 
@@ -732,6 +725,30 @@ CustomLists.IslandInfo[floor(t)][1]
 ```
 
 **Reads:** `CustomLists`  
+
+### LootMulti
+
+```python
+(
+    1
+    + (
+        Labb("SigilBonus", "Blank", 21, 0)
+        + Sailing("ArtifactBonus", 5, 0)
+        + 25 * min(30, save.NONdummies[60])
+        + ArcadeBonus(33 = +{% Sailing Loot)
+        + Summoning("VaultUpgBonus", 67, 0)
+    ) / 100
+)
+    * (1 + getbonus2(1, 325, -1) / 100)
+    * (1 + Holes("LampBonuses", 1, 0) / 100)
+    * max(1, Companions(56 = Magni Pufferfin))
+    * (1 + SushiStuff("RoG_BonusQTY", 57, 0) / 100)
+    * (1 + Holes2("Fountain_BonTOT", 0, 17) / 100)
+    * (1 + MenagerieStuff("BoostQTY", 9, 0) / 100)
+```
+
+**Uses:** `ArcadeBonus`, `Companions`, `Holes`, `Holes2`, `Labb`, `MenagerieStuff`, `Sailing`, `Summoning`, `SushiStuff`, `getbonus2`  
+**Reads:** `NONdummies`  
 
 ### MaxChests
 
@@ -892,3 +909,26 @@ if t < 6 then 40000000 + 60000000
 ```
 
 **Reads:** `Sailing`  
+
+### VerisimilitudeChances
+
+**Inputs:** `t`
+
+```python
+if t < 6 then 5 * pow(10, 14) * pow(3, t) else pow(10, 16)
+  * (1 + 10 * (t - 5) / 100) * max(1, pow(1.4, max(0, t - 7)))
+  * (1 + 10 * max(0, t - 9) / 100)
+    * (
+        (10000 + 1000 * (t - 5) * (FirebaseStorage.getServerVarLoad("AncientOddPerIsland")
+          / 960))
+        / (1 + FirebaseStorage.getServerVarLoad("AncientArtiPCT") / 100)
+    )
+```
+
+### VerisimilitudeUnlocked
+
+```python
+if MenagerieStuff("UnlockOwned", 0, 0) == 1 then 1 else 0
+```
+
+**Uses:** `MenagerieStuff`  

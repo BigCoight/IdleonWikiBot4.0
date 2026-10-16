@@ -321,6 +321,7 @@
   {"map": 300, "picture": "Wavey_Wayne"},
   {"map": 300, "picture": "Chest"},
   {"map": 300, "picture": "Shoppy7"},
+  {"map": 300, "picture": "LilMena"},
   {"map": 300, "picture": "Fishie5"},
   {"map": 300, "picture": "Fishie1"},
   {"map": 300, "picture": "Fishie2"},
@@ -362,5 +363,6 @@
   {"map": 321, "picture": "ButtonG"},
   {"map": 321, "picture": "ButtongGglow"},
   {"map": 43, "picture": "RGstat"},
-  {"map": 43, "picture": "RGstatC"}
+  {"map": 43, "picture": "RGstatC"},
+  {"map": 324, "picture": "Jelliefish"}
 ]

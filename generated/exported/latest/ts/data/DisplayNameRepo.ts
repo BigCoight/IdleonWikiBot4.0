@@ -886,7 +886,7 @@ export const initDisplayNameRepo = () => {
             "key": "item:Spelunking6",
             "namespace": "item",
             "internalName": "Spelunking6",
-            "displayName": "Chapter Seven 'FILLER'",
+            "displayName": "Chapter Seven 'Burning Crusade'",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentHats1", <DisplayNameModel>{
@@ -9261,6 +9261,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Arctic Furcoat",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentGown9", <DisplayNameModel>{
+            "key": "item:EquipmentGown9",
+            "namespace": "item",
+            "internalName": "EquipmentGown9",
+            "displayName": "Celebration Gown",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentKeychain0", <DisplayNameModel>{
             "key": "item:EquipmentKeychain0",
             "namespace": "item",
@@ -11606,6 +11613,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Orblet",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:CKsing", <DisplayNameModel>{
+            "key": "item:CKsing",
+            "namespace": "item",
+            "internalName": "CKsing",
+            "displayName": "Singularity Spiral",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentSmithingTabs2", <DisplayNameModel>{
             "key": "item:EquipmentSmithingTabs2",
             "namespace": "item",
@@ -12128,7 +12142,14 @@ export const initDisplayNameRepo = () => {
             "key": "item:WWcoin",
             "namespace": "item",
             "internalName": "WWcoin",
-            "displayName": "Commemorative Coin",
+            "displayName": "Medallion",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:ArcBallOmega", <DisplayNameModel>{
+            "key": "item:ArcBallOmega",
+            "namespace": "item",
+            "internalName": "ArcBallOmega",
+            "displayName": "Omega Arcade Ball",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:Tach0", <DisplayNameModel>{
@@ -14691,6 +14712,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentNametagReplica42",
             "displayName": "Singed Nametag",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentNametagReplica43", <DisplayNameModel>{
+            "key": "item:EquipmentNametagReplica43",
+            "namespace": "item",
+            "internalName": "EquipmentNametagReplica43",
+            "displayName": "Tome Immortal Nametag",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentHats31", <DisplayNameModel>{
@@ -17857,6 +17885,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Kelp Forest",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("monster:Spelunking6", <DisplayNameModel>{
+            "key": "monster:Spelunking6",
+            "namespace": "monster",
+            "internalName": "Spelunking6",
+            "displayName": "Burned Tunnel",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("monster:SpelunkingCard0", <DisplayNameModel>{
             "key": "monster:SpelunkingCard0",
             "namespace": "monster",
@@ -17897,6 +17932,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "monster",
             "internalName": "SpelunkingCard5",
             "displayName": "Kelp Forest",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:SpelunkingCard6", <DisplayNameModel>{
+            "key": "monster:SpelunkingCard6",
+            "namespace": "monster",
+            "internalName": "SpelunkingCard6",
+            "displayName": "Burned Tunnel",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("monster:ChestA1", <DisplayNameModel>{
@@ -20788,6 +20830,20 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "CardsF50",
             "displayName": "Kelp Forest Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:F51", <DisplayNameModel>{
+            "key": "card:F51",
+            "namespace": "card",
+            "internalName": "F51",
+            "displayName": "Burned Tunnel Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsF51", <DisplayNameModel>{
+            "key": "item:CardsF51",
+            "namespace": "item",
+            "internalName": "CardsF51",
+            "displayName": "Burned Tunnel Card",
             "decidedBy": DecidedByEnum.CARD
         }),
         new DisplayNameBase("card:G1", <DisplayNameModel>{

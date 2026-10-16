@@ -6,9 +6,6 @@ export class ClamworksClassExpBase { constructor(public index: number, public da
 
 export const initClamworksClassExpFacts = () => {
     return [    
-        new ClamworksClassExpBase(0, <ClamworksClassExpModel>{
-            "per": 5,
-            "above": 8
-        })    
+    
 ]
 }

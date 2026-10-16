@@ -308,7 +308,7 @@ export const initJellyUpgradeRepo = () => {
             "costExponent": 10000,
             "bonusPerLevel": 1,
             "costMultiplier": 0,
-            "description": new GameText("Increases_the_total_number_of_Virus_Cells_you_can_place_in_the_Jelly,_letting_you_place_up_to_$"),
+            "description": new GameText("Increases_the_total_number_of_Virus_Cells_you_can_place_in_the_Jelly!_Currently,_you_can_only_place_$_Virus_Cells."),
             "displayOrder": 26,
             "dollarCurve": undefined
         }),
@@ -593,7 +593,7 @@ export const initJellyUpgradeRepo = () => {
             "costExponent": 1.12,
             "bonusPerLevel": 3,
             "costMultiplier": 0,
-            "description": new GameText("Boost_the_EXP_gain_of_all_cells_by_+{%_when_dealing_damage"),
+            "description": new GameText("Boost_the_EXP_gain_of_all_cells_by_+{%"),
             "displayOrder": 32,
             "dollarCurve": undefined
         }),
@@ -612,7 +612,7 @@ export const initJellyUpgradeRepo = () => {
             "costExponent": 1.18,
             "bonusPerLevel": 5,
             "costMultiplier": 0,
-            "description": new GameText("Boost_the_EXP_gain_of_all_cells_by_+{%_when_dealing_damage"),
+            "description": new GameText("Boost_the_EXP_gain_of_all_cells_by_+{%"),
             "displayOrder": 24,
             "dollarCurve": undefined
         }),

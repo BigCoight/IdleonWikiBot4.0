@@ -1,0 +1,12 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Pet Mart Rules Record Facts}}
+{{patchnote/bold|rules|0}}
+{{patchnote|Badges| |1) 90 · 2) 85 · 3) 80 · 4) 70 · 5) 50|1}}
+{{patchnote|Slots| |5|1}}
+{{patchnote|Least companions| |50|1}}
+|}
+
+</div></div>

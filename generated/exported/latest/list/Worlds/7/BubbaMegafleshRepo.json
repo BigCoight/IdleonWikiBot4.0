@@ -1,58 +1,62 @@
 [
   {
     "index": 0,
-    "name": "GLAZED HAM",
+    "name": "GLAZED MEGAFLESH",
     "description": "+1% Meat Slices produced per total upgrade level. @ Current Bonus:$x"
   },
   {
     "index": 1,
-    "name": "MUTTON CHOP",
+    "name": "MUTTON MEGAFLESH",
     "description": "Bubba's IdleOn Bonuses are all 1.20x higher"
   },
   {
     "index": 2,
-    "name": "BACON SIZZLER",
+    "name": "BACON MEGAFLESH",
     "description": "You can now select 2 Gifts at the start of each run"
   },
   {
     "index": 3,
-    "name": "PORK CUBE",
+    "name": "PORK MEGAFLESH",
     "description": "Bubba's IdleOn Bonuses are now all 1.40x higher"
   },
   {
     "index": 4,
-    "name": "SOOSHI",
+    "name": "SOOSHI MEGAFLESH",
     "description": "+1 Dice rolled, +5 max sides per Dice, and worser rolls are ignored"
   },
   {
     "index": 5,
-    "name": "GRAND SALMON",
+    "name": "SALMON MEGAFLESH",
     "description": "Double tap a Charisma Attribute to emulsify it, making it give 3x bonus"
   },
-  {"index": 6, "name": "GOLDEN HAM", "description": "Bubba's IdleOn Bonuses are now 1.60x higher"},
+  {
+    "index": 6,
+    "name": "GOLDEN MEGAFLESH",
+    "description": "Bubba's IdleOn Bonuses are now 1.60x higher"
+  },
   {
     "index": 7,
-    "name": "BEEF PIE",
+    "name": "BEEF MEGAFLESH",
     "description": "Start each new run with 50 Pats to make Bubba happy!"
   },
   {
     "index": 8,
-    "name": "BIG TENDERLOIN",
+    "name": "TENDERLOIN MEGAFLESH",
     "description": "You now have a 75% chance to get free meat when upgrading the Smoke Room"
   },
   {
     "index": 9,
-    "name": "SIRLOIN STEAK",
+    "name": "SIRLOIN MEGAFLESH",
     "description": "Bubba's IdleOn Bonuses are all 1.80x higher"
   },
   {
     "index": 10,
-    "name": "AMBIGUOUS MEAT",
+    "name": "AMBIGUOUS MEGAFLESH",
     "description": "Your chance to find Dollars, Quarters, and Nickels is now double"
   },
   {
     "index": 11,
-    "name": "CHROMATIC MEAT",
+    "name": "CHROMATIC # MEGAFLESH",
     "description": "Bubba's IdleOn Bonuses are all $x higher"
   }
 ]

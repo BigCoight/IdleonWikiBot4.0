@@ -10,26 +10,7 @@ export const initMineheadUpgradeFillRepo = () => {
         new MineheadUpgradeFillBase(0, <MineheadUpgradeFillModel>{
             "row": 1,
             "curve": undefined,
-            "words": [
-                "1",
-                "2",
-                "3",
-                "4",
-                "5",
-                "6",
-                "7",
-                "8",
-                "9",
-                "11",
-                "12",
-                "13",
-                "14",
-                "15",
-                "16",
-                "17",
-                "18",
-                "19"
-            ],
+            "words": undefined,
             "unit": "",
             "sentence": undefined
         }),
@@ -82,17 +63,9 @@ export const initMineheadUpgradeFillRepo = () => {
         }),
         new MineheadUpgradeFillBase(3, <MineheadUpgradeFillModel>{
             "row": 14,
-            "curve": {
-                "kind": "add",
-                "per": 0.01,
-                "base": 1.5,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            },
+            "curve": undefined,
             "words": undefined,
-            "unit": "x",
+            "unit": "",
             "sentence": undefined
         }),
         new MineheadUpgradeFillBase(4, <MineheadUpgradeFillModel>{
@@ -123,30 +96,14 @@ export const initMineheadUpgradeFillRepo = () => {
         }),
         new MineheadUpgradeFillBase(6, <MineheadUpgradeFillModel>{
             "row": 24,
-            "curve": {
-                "kind": "add",
-                "per": 1,
-                "base": 3,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            },
+            "curve": undefined,
             "words": undefined,
             "unit": "",
             "sentence": undefined
         }),
         new MineheadUpgradeFillBase(7, <MineheadUpgradeFillModel>{
             "row": 26,
-            "curve": {
-                "kind": "cheaper",
-                "per": 1,
-                "base": 0,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            },
+            "curve": undefined,
             "words": undefined,
             "unit": "",
             "sentence": undefined

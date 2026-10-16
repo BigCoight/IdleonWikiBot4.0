@@ -1,0 +1,1185 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Hole Building}}
+{{patchnote/bold|Opal Dividends|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|6|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|0|1}}
+{{patchnote|Display order|0|(no such field)|1}}
+{{patchnote|Max level|6|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Better Buckets|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|8|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|1|1}}
+{{patchnote|Display order|1|(no such field)|1}}
+{{patchnote|Max level|8|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Cavern 'Porting|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|60|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|4|1}}
+{{patchnote|Display order|58|(no such field)|1}}
+{{patchnote|Max level|60|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|2nd Bucket!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|130|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|6|1}}
+{{patchnote|Display order|59|(no such field)|1}}
+{{patchnote|Max level|130|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|3rd Bucket!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|1|1}}
+{{patchnote|Flat cost|(no such field)|850|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|13|1}}
+{{patchnote|Display order|2|(no such field)|1}}
+{{patchnote|Max level|850|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|1|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|4th Bucket!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|2|1}}
+{{patchnote|Flat cost|(no such field)|3000|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|22|1}}
+{{patchnote|Display order|12|(no such field)|1}}
+{{patchnote|Max level|3000|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|2|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Five Nights at Bucket|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|2|1}}
+{{patchnote|Flat cost|(no such field)|12500|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|31|1}}
+{{patchnote|Display order|3|(no such field)|1}}
+{{patchnote|Max level|12500|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|2|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|6th Bucket!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|3|1}}
+{{patchnote|Flat cost|(no such field)|75000|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|42|1}}
+{{patchnote|Display order|52|(no such field)|1}}
+{{patchnote|Max level|75000|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|3|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|7rth Barckot?!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|4|1}}
+{{patchnote|Flat cost|(no such field)|1|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|52|1}}
+{{patchnote|Display order|15|(no such field)|1}}
+{{patchnote|Max level|1|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|4|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Last Bucket!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|5|1}}
+{{patchnote|Flat cost|(no such field)|1|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|55|1}}
+{{patchnote|Display order|16|(no such field)|1}}
+{{patchnote|Max level|1|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|5|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|9th Bucket!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|6|1}}
+{{patchnote|Flat cost|(no such field)|1|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|83|1}}
+{{patchnote|Display order|14|(no such field)|1}}
+{{patchnote|Max level|1|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|6|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Bucket Finale!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|7|1}}
+{{patchnote|Flat cost|(no such field)|1|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|88|1}}
+{{patchnote|Display order|26|(no such field)|1}}
+{{patchnote|Max level|1|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|7|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Bar Expand-o-rama|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|100|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|5|1}}
+{{patchnote|Display order|24|(no such field)|1}}
+{{patchnote|Max level|100|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|UBER Bar Expand-o-rama-hala|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|28000|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|21|1}}
+{{patchnote|Display order|4|(no such field)|1}}
+{{patchnote|Max level|28000|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Expander Extravaganza|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|1|1}}
+{{patchnote|Flat cost|(no such field)|350|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|10|1}}
+{{patchnote|Display order|57|(no such field)|1}}
+{{patchnote|Max level|350|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|1|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Motherlode ~ Bucket Synergy|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|180|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|8|1}}
+{{patchnote|Display order|42|(no such field)|1}}
+{{patchnote|Max level|180|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Green Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|1|1}}
+{{patchnote|Flat cost|(no such field)|250|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|9|1}}
+{{patchnote|Display order|17|(no such field)|1}}
+{{patchnote|Max level|250|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|1|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Pink Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|2|1}}
+{{patchnote|Flat cost|(no such field)|3250|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|16|1}}
+{{patchnote|Display order|56|(no such field)|1}}
+{{patchnote|Max level|3250|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|2|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Yellow Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|10000|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|23|1}}
+{{patchnote|Display order|49|(no such field)|1}}
+{{patchnote|Max level|10000|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Cyan Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|3|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|33|1}}
+{{patchnote|Display order|32|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|3|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Purple Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|13|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|43|1}}
+{{patchnote|Display order|27|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|13|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|White Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|6|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|53|1}}
+{{patchnote|Display order|13|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|6|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Dark Amplifier|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|18|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|79|1}}
+{{patchnote|Display order|5|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|18|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Amplifier Stackin'|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|2|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|36|1}}
+{{patchnote|Display order|18|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|2|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|The Story Changes Over Time...|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|1|1}}
+{{patchnote|Flat cost|(no such field)|600|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|12|1}}
+{{patchnote|Display order|55|(no such field)|1}}
+{{patchnote|Max level|600|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|1|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|First Try, I swear!|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|35|1}}
+{{patchnote|Display order|45|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Even Better Buckets|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|1|1}}
+{{patchnote|Flat cost|(no such field)|25|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|11|1}}
+{{patchnote|Display order|43|(no such field)|1}}
+{{patchnote|Max level|25|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|1|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Eee String|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|10|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|20|1}}
+{{patchnote|Display order|39|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|10|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Eff String|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|12|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|32|1}}
+{{patchnote|Display order|33|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|12|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Geez String|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|14|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|37|1}}
+{{patchnote|Display order|37|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|14|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Aye String|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|16|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|54|1}}
+{{patchnote|Display order|41|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|16|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Bee String|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|18|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|105|1}}
+{{patchnote|Display order|6|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|18|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Loaded Harp|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|10|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|19|1}}
+{{patchnote|Display order|28|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|10|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Packed Harp|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|11|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|28|1}}
+{{patchnote|Display order|19|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|11|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Hefty Harp|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|13|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|40|1}}
+{{patchnote|Display order|60|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|13|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Multitudinal Harp|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|15|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|51|1}}
+{{patchnote|Display order|25|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|15|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Sumptuous Harp|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|17|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|65|1}}
+{{patchnote|Display order|23|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|17|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Domino Effect|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|4|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|29|1}}
+{{patchnote|Display order|29|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|4|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Variety Effect|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|6|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|45|1}}
+{{patchnote|Display order|53|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|6|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Stringy Effect|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|3|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|27|1}}
+{{patchnote|Display order|50|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|3|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Reroll Keeper|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|5|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|41|1}}
+{{patchnote|Display order|34|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|5|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Fractalfly ~ Harp Synergy|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|13|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|30|1}}
+{{patchnote|Display order|40|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|13|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Double Dinger Ringer|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|3|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|15|1}}
+{{patchnote|Display order|7|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|3|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|RNG Oxidizing Layer|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|4|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|26|1}}
+{{patchnote|Display order|20|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|4|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Gloomie Mulch|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|14|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|49|1}}
+{{patchnote|Display order|46|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|14|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Improvement Stackin'|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|12|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|25|1}}
+{{patchnote|Display order|38|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|12|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Gloomie Lootie|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|6|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|44|1}}
+{{patchnote|Display order|47|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|6|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Gloomie Expie|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|15|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|46|1}}
+{{patchnote|Display order|48|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|15|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Gloomie Opie|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|16|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|47|1}}
+{{patchnote|Display order|54|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|16|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Motherlode Trickledown|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|3|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|18|1}}
+{{patchnote|Display order|44|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|3|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Fractalfly Trickledown|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|15|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|39|1}}
+{{patchnote|Display order|61|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|15|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Rift Guy|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|104|1}}
+{{patchnote|Display order|35|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|DNA Rock Tumbler|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|7|1}}
+{{patchnote|Display order|8|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Final Ballad of the Snail|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|13|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|38|1}}
+{{patchnote|Display order|21|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|13|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Noise Reduction Therapy|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|15|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|48|1}}
+{{patchnote|Display order|30|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|15|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Tune of Artifaction|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|11|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|24|1}}
+{{patchnote|Display order|9|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|11|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Heavy Redstone Seasoning|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|2|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|17|1}}
+{{patchnote|Display order|62|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|2|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|True Golden Edge|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|1|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|14|1}}
+{{patchnote|Display order|71|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|1|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Loadin' some 'Lode|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|12|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|2|1}}
+{{patchnote|Display order|80|(no such field)|1}}
+{{patchnote|Max level|12|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Hiring the Hounds from Beyond|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|0|1}}
+{{patchnote|Flat cost|(no such field)|30|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|3|1}}
+{{patchnote|Display order|69|(no such field)|1}}
+{{patchnote|Max level|30|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Triple Tap Tinkle|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|6|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|34|1}}
+{{patchnote|Display order|79|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|6|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Compound Interest|0}}
+{{patchnote|Frame|(no such field)|2|1}}
+{{patchnote|Cost resource|(no such field)|12|1}}
+{{patchnote|Flat cost|(no such field)|600|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|50|1}}
+{{patchnote|Display order|63|(no such field)|1}}
+{{patchnote|Max level|600|(no such field)|1}}
+{{patchnote|x1|2|(no such field)|1}}
+{{patchnote|x2|12|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Big Jar Mach II|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|20|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|56|1}}
+{{patchnote|Display order|85|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|20|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Big Jar Mach III|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|21|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|61|1}}
+{{patchnote|Display order|74|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|21|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Big Jar Mach IV|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|22|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|67|1}}
+{{patchnote|Display order|81|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|22|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Big Jar Mach V|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|24|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|73|1}}
+{{patchnote|Display order|36|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|24|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Big Jar Mach VI|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|25|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|77|1}}
+{{patchnote|Display order|89|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|25|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Big Jar Mach VII|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|27|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|82|1}}
+{{patchnote|Display order|64|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|27|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Big Jar Mach VIII|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|29|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|89|1}}
+{{patchnote|Display order|90|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|29|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Break All Button|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|21|1}}
+{{patchnote|Flat cost|(no such field)|200|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|59|1}}
+{{patchnote|Display order|76|(no such field)|1}}
+{{patchnote|Max level|200|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|21|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Max Monument Rewards|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|24|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|70|1}}
+{{patchnote|Display order|70|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|24|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Supergiant Jars|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|20|1}}
+{{patchnote|Flat cost|(no such field)|25|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|57|1}}
+{{patchnote|Display order|87|(no such field)|1}}
+{{patchnote|Max level|25|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|20|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Light Speed|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|25|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|75|1}}
+{{patchnote|Display order|91|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|25|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Dark Luck|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|27|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|80|1}}
+{{patchnote|Display order|65|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|27|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Jar Production Line|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|22|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|63|1}}
+{{patchnote|Display order|78|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|22|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Advanced Collection|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|28|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|84|1}}
+{{patchnote|Display order|72|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|28|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Collect 'Em All|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|23|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|69|1}}
+{{patchnote|Display order|86|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|23|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Roaring Flame|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|26|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|85|1}}
+{{patchnote|Display order|66|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|26|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|The Sicilian|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|25|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|74|1}}
+{{patchnote|Display order|92|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|25|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Evertree Trickledown|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|20|1}}
+{{patchnote|Flat cost|(no such field)|400|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|60|1}}
+{{patchnote|Display order|22|(no such field)|1}}
+{{patchnote|Max level|400|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|20|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Evertree ~ Rupie Synergy|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|20|1}}
+{{patchnote|Flat cost|(no such field)|100|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|58|1}}
+{{patchnote|Display order|73|(no such field)|1}}
+{{patchnote|Max level|100|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|20|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Rock Smart|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|23|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|64|1}}
+{{patchnote|Display order|82|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|23|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Sanctum of LOOT|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|27|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|81|1}}
+{{patchnote|Display order|67|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|27|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Sanctum of EXP|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|28|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|86|1}}
+{{patchnote|Display order|10|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|28|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Sanctum of DMG|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|29|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|91|1}}
+{{patchnote|Display order|75|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|29|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Peer Reviewed Books|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|21|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|62|1}}
+{{patchnote|Display order|77|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|21|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|All This Ringing in my Ears|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|25|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|76|1}}
+{{patchnote|Display order|83|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|25|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Cutting Edge Research|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|24|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|71|1}}
+{{patchnote|Display order|93|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|24|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Billion Dollar Grant|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|29|1}}
+{{patchnote|Flat cost|(no such field)|1000000000|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|90|1}}
+{{patchnote|Display order|11|(no such field)|1}}
+{{patchnote|Max level|1000000000|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|29|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Horsey Gambit|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|22|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|66|1}}
+{{patchnote|Display order|68|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|22|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Bishop Gambit|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|24|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|68|1}}
+{{patchnote|Display order|88|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|24|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Queen Gambit|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|20|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|72|1}}
+{{patchnote|Display order|84|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|20|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Castle Gambit|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|21|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|78|1}}
+{{patchnote|Display order|97|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|21|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Noob Gambit|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|27|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|87|1}}
+{{patchnote|Display order|94|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|27|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Trench ~ Coin Synergy|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|31|1}}
+{{patchnote|Flat cost|(no such field)|500|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|93|1}}
+{{patchnote|Display order|98|(no such field)|1}}
+{{patchnote|Max level|500|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|31|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Size DOES Matter|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|32|1}}
+{{patchnote|Flat cost|(no such field)|7500|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|95|1}}
+{{patchnote|Display order|95|(no such field)|1}}
+{{patchnote|Max level|7500|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|32|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Monument Mogmaxing|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|34|1}}
+{{patchnote|Flat cost|(no such field)|25000|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|96|1}}
+{{patchnote|Display order|96|(no such field)|1}}
+{{patchnote|Max level|25000|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|34|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Triple Decker Extender|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|30|1}}
+{{patchnote|Flat cost|(no such field)|150|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|92|1}}
+{{patchnote|Display order|99|(no such field)|1}}
+{{patchnote|Max level|150|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|30|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Trench Trickledown|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|31|1}}
+{{patchnote|Flat cost|(no such field)|2500|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|94|1}}
+{{patchnote|Display order|100|(no such field)|1}}
+{{patchnote|Max level|2500|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|31|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|2nd Billion Dollar Grant|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|33|1}}
+{{patchnote|Flat cost|(no such field)|1000000000|1}}
+{{patchnote|Flat cost applies|(no such field)|True|1}}
+{{patchnote|Position|(no such field)|97|1}}
+{{patchnote|Display order|101|(no such field)|1}}
+{{patchnote|Max level|1000000000|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|33|(no such field)|1}}
+{{patchnote|x3|1|(no such field)|1}}
+{{patchnote/bold|Glunko Conglomeration|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|34|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|98|1}}
+{{patchnote|Display order|102|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|34|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|More Goo|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|35|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|99|1}}
+{{patchnote|Display order|103|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|35|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Justin Opal|0}}
+{{patchnote|Frame|(no such field)|0|1}}
+{{patchnote|Cost resource|(no such field)|36|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|100|1}}
+{{patchnote|Display order|104|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|0|(no such field)|1}}
+{{patchnote|x2|36|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Even More Goo|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|36|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|101|1}}
+{{patchnote|Display order|105|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|36|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Anotha One|0}}
+{{patchnote|Frame|(no such field)|1|1}}
+{{patchnote|Cost resource|(no such field)|37|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|102|1}}
+{{patchnote|Display order|51|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|37|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|Increasingly More Goo|0}}
+{{patchnote|Frame|(no such field)|4|1}}
+{{patchnote|Cost resource|(no such field)|37|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)|103|1}}
+{{patchnote|Display order|31|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|4|(no such field)|1}}
+{{patchnote|x2|37|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+{{patchnote/bold|NameNameName|0}}
+{{patchnote|Frame|(no such field)|3|1}}
+{{patchnote|Cost resource|(no such field)|24|1}}
+{{patchnote|Flat cost|(no such field)|10|1}}
+{{patchnote|Flat cost applies|(no such field)|False|1}}
+{{patchnote|Position|(no such field)| |1}}
+{{patchnote|Display order|-1|(no such field)|1}}
+{{patchnote|Max level|10|(no such field)|1}}
+{{patchnote|x1|3|(no such field)|1}}
+{{patchnote|x2|24|(no such field)|1}}
+{{patchnote|x3| |(no such field)|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

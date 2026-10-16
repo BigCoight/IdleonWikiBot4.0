@@ -2737,17 +2737,17 @@
     "afkTargetSide": "",
     "transitions": [
       {"toMap": 12, "scene": "uAquaB8"},
-      {"toMap": 13, "scene": "uAquaB9"}
+      {"toMap": 13, "scene": "uAquaB10"}
     ],
     "npcNodes": []
   },
   "324": {
     "mapIndex": 324,
     "mainNpc": "",
-    "afkTargetSide": "",
+    "afkTargetSide": "Spelunking6",
     "transitions": [
-      {"toMap": 15, "scene": "uAquaB9"},
-      {"toMap": 16, "scene": "uAquaB10"}
+      {"toMap": 8, "scene": "uAquaB9"},
+      {"toMap": 9, "scene": "uAquaB10"}
     ],
     "npcNodes": []
   },

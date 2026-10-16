@@ -2500,19 +2500,19 @@ export const initCardRepo = () => {
         new CardBase(131, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 3,
+                "per": 30,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
                 "round": ""
             },
-            "monster": "Blank",
-            "id": "A0",
-            "tierRequirement": 10,
-            "effect": new GameText("+{%"),
-            "bonus": 3,
-            "displayName": "Green Mushroom Card",
+            "monster": "SpelunkingCard6",
+            "id": "F51",
+            "tierRequirement": 4000000,
+            "effect": new GameText("+{%_Spelunking_EXP"),
+            "bonus": 30,
+            "displayName": "Burned Tunnel Card",
             "category": "Hard Resources",
             "order": 36
         }),
@@ -4058,7 +4058,7 @@ export const initCardRepo = () => {
         new CardBase(213, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 1,
+                "per": 5,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
@@ -4068,8 +4068,8 @@ export const initCardRepo = () => {
             "monster": "w7b10",
             "id": "J22",
             "tierRequirement": 30000000,
-            "effect": new GameText("+{%_Drop_Rate_Multi"),
-            "bonus": 1,
+            "effect": new GameText("+{%_Lumi_Hourly_Gains_(Passive)"),
+            "bonus": 5,
             "displayName": "Magni Pufferfin Card",
             "category": "Shimmerfin Deep",
             "order": 22

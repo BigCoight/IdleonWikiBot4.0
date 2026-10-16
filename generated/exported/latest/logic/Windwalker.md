@@ -773,7 +773,7 @@ Windwalker("TempestAllDropBonus", 0, 0)
             + Windwalker("CompassBonus", 72, 0)
         ) / 100
     )
-    * (1 + ArcadeBonus(48 = +{% Medallion Chance) / 100)
+    * (1 + ArcadeBonus(48 = }x Medallion Chance) / 100)
 ```
 
 **Uses:** `ArcadeBonus`, `Windwalker`  

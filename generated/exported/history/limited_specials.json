@@ -18163,6 +18163,118 @@
      ]
     }
    ]
+  },
+  {
+   "build": "1.23",
+   "sha256": "a2657944c1f9e2dda4d58ed57ef2ede60d139078450fd536a5fb7bbb40b873a2",
+   "manifest": null,
+   "published": null,
+   "lineup": [
+    {
+     "slot": 1,
+     "row": [
+      "Quest108",
+      "STAMINA_BATTERY",
+      "FREEBIES!_GET_YOUR_FREEBIES_HERE!_I_think_they're_AA,_more_maybe_AAA,_but_who_cares_they're_basically_freeeeeee!!!!!",
+      "1",
+      "87",
+      "2",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 2,
+     "row": [
+      "EquipmentNametag13",
+      "TIMELESS_NAMETAG",
+      "40%_Damage_Multi_nametag!_Great_for_the_gallery_and_oh_so_very_rare,_good_luck_finding_these_elsewhere!",
+      "2950",
+      "88",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "row": [
+      "Quest115",
+      "RESEARCH_PAPERS",
+      "30%_OFF_NORMAL_PRICE!_Use_these_to_instantly_get_2_hours_of_Research_gains!_That_includes_research_EXP,_Minehead_currency,_and_even_Sushi_Bucks!",
+      "270",
+      "89",
+      "50",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "row": [
+      "EquipmentHats35",
+      "DIAMOND_HORNS",
+      "It_used_to_be_the_most_expensive_item_in_the_gemshop..._it_still_is,_but_it_used_to_be_as_well..._NOTE:This_item_has_no_special_stats,_it's_just_for_looks.",
+      "3000",
+      "90",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 5,
+     "row": [
+      "EquipmentRings31",
+      "WORLD_3_KILL_RING",
+      "All_kills_in_World_3_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_4_faster!",
+      "590",
+      "91",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 6,
+     "row": [
+      "EquipmentRings32",
+      "WORLD_4_KILL_RING",
+      "All_kills_in_World_4_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_5_faster!",
+      "685",
+      "92",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 7,
+     "row": [
+      "EquipmentRings34",
+      "WORLD_5_KILL_RING",
+      "All_kills_in_World_5_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_6_faster!",
+      "810",
+      "93",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 8,
+     "row": [
+      "EquipmentRings37",
+      "WORLD_6_KILLS_RING",
+      "All_kills_in_World_6_count_1.30x_more_for_opening_portals_to_the_next_map._Helps_you_get_to_World_7_faster!",
+      "925",
+      "94",
+      "6",
+      "1",
+      "0"
+     ]
+    }
+   ]
   }
  ]
 }

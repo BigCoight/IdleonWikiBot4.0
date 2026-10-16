@@ -1225,7 +1225,7 @@ export const initResearchGridBonusRepo = () => {
                 "round": ""
             },
             "square": 67,
-            "name": new GameText("Sticky_Crowns"),
+            "name": new GameText("Stickery_Crowns"),
             "maxLevel": 3,
             "bonusPerLevel": 25,
             "unreadColumn3": 0,
@@ -2963,7 +2963,7 @@ export const initResearchGridBonusRepo = () => {
         new ResearchGridBonusBase(164, <ResearchGridBonusModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 1,
+                "per": 8,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
@@ -2971,17 +2971,17 @@ export const initResearchGridBonusRepo = () => {
                 "round": ""
             },
             "square": 164,
-            "name": new GameText("Name"),
-            "maxLevel": 1,
-            "bonusPerLevel": 1,
+            "name": new GameText("Menagerie_Missionary"),
+            "maxLevel": 4,
+            "bonusPerLevel": 8,
             "unreadColumn3": 0,
             "unreadColumn4": 0,
-            "bonus": new GameText("desc")
+            "bonus": new GameText("Unlocks_+|_more_Missions_for_the_Luminous_Menagerie,_so_you_can_claim_more_shells_and_rank_up!_@_Also,_+{%_hourly_Lumi_Gains")
         }),
         new ResearchGridBonusBase(165, <ResearchGridBonusModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 1,
+                "per": 5,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
@@ -2989,12 +2989,12 @@ export const initResearchGridBonusRepo = () => {
                 "round": ""
             },
             "square": 165,
-            "name": new GameText("Name"),
-            "maxLevel": 1,
-            "bonusPerLevel": 1,
+            "name": new GameText("Lil'_Baby_Menagerie"),
+            "maxLevel": 4,
+            "bonusPerLevel": 5,
             "unreadColumn3": 0,
             "unreadColumn4": 0,
-            "bonus": new GameText("desc")
+            "bonus": new GameText("Adds_a_baby_menagerie_jellyfish_here_in_town_for_quick_access_to_the_Luminous_Menagerie!_@_Also_boosts_hourly_Lumi_Gains_by_}x")
         }),
         new ResearchGridBonusBase(166, <ResearchGridBonusModel>{
             "bonusCurve": {

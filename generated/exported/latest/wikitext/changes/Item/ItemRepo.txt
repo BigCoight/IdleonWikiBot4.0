@@ -1,35 +1,451 @@
 <div class="GenericFlex"><div class="GenericChild">
 ==Changes==
-</div><div class="GenericChild">
-==New==
 {{patchnote/head|changed=Item}}
-{{patchnote/bold|{{ItemDisplay|Bronze Tournament Wrapped Hat}}|0}}
-{{patchnote|Sell price| |1|1}}
-{{patchnote|Type| |Premium Helmet|1}}
-{{patchnote|Kind| |Equip|1}}
-{{patchnote|Level req to craft| |69420|1}}
-{{patchnote|Level req to equip| |1|1}}
-{{patchnote|Item class| |All|1}}
-{{patchnote|Luck| |1|1}}
-{{patchnote|Upgrade slots left| |5|1}}
-{{patchnote/bold|{{ItemDisplay|Silver Tournament Wrapped Hat}}|0}}
-{{patchnote|Sell price| |1|1}}
-{{patchnote|Type| |Premium Helmet|1}}
-{{patchnote|Kind| |Equip|1}}
-{{patchnote|Level req to craft| |69420|1}}
-{{patchnote|Level req to equip| |1|1}}
-{{patchnote|Item class| |All|1}}
-{{patchnote|Luck| |1|1}}
-{{patchnote|Upgrade slots left| |5|1}}
-{{patchnote/bold|{{ItemDisplay|Gold Tournament Wrapped Hat}}|0}}
-{{patchnote|Sell price| |1|1}}
-{{patchnote|Type| |Premium Helmet|1}}
-{{patchnote|Kind| |Equip|1}}
-{{patchnote|Level req to craft| |69420|1}}
-{{patchnote|Level req to equip| |1|1}}
-{{patchnote|Item class| |All|1}}
-{{patchnote|Luck| |1|1}}
-{{patchnote|Upgrade slots left| |5|1}}
+{{patchnote/bold|{{ItemDisplay|Crude Oil}}|0}}
+{{patchnote|Key|(no such field)|SpeedForge|1}}
+{{patchnote/bold|{{ItemDisplay|Toxic Sludge}}|0}}
+{{patchnote|Key|(no such field)|DoubleBarsForge|1}}
+{{patchnote/bold|{{ItemDisplay|Radioactive Waste}}|0}}
+{{patchnote|Key|(no such field)|SpeedForge|1}}
+{{patchnote/bold|{{ItemDisplay|Glumlee's Special Tutorial Oil}}|0}}
+{{patchnote|Key|(no such field)|SpeedForge|1}}
+{{patchnote/bold|{{ItemDisplay|Eco Friendly Oil}}|0}}
+{{patchnote|Key|(no such field)|SpeedForge|1}}
+{{patchnote/bold|{{ItemDisplay|Magma Barrel}}|0}}
+{{patchnote|Key|(no such field)|DoubleBarsForge|1}}
+{{patchnote/bold|{{ItemDisplay|Plasma Barrel}}|0}}
+{{patchnote|Key|(no such field)|DoubleBarsForge|1}}
+{{patchnote/bold|{{ItemDisplay|Chapter Seven 'Burning Crusade'}}|0}}
+{{patchnote|Display name|Chapter Seven 'FILLER'|Chapter Seven 'Burning Crusade'|1}}
+{{patchnote/bold|{{ItemDisplay|Mark of Member}}|0}}
+{{patchnote|Misc1|15% Xp From Monsters|15% XP From Monsters|1}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Copper Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Iron Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Gold Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Amarok Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Platinum Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Dementia Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Efaunt Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Void Imperium Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Chizoar Helmet}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Lustre Veil}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Headcase}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Thin Veil of The Troll}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Magma Core Headdress}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Skulled Helmet of the Divine}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Marbiglass Headdress}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Crown of the Gods}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Emperor Kabuto}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Prehistoric Battlehair}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Birthday Hat}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Cowbo Galloneer}}|0}}
+{{patchnote|Misc1|25Base Damage|25 Base Damage|1}}
+{{patchnote/bold|{{ItemDisplay|Grandma Disguise}}|0}}
+{{patchnote|Misc1|7% Xp From Monsters|7% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Santa Hat}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Epic Santa Hat}}|0}}
+{{patchnote|Misc1|10% Xp From Monsters|10% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Big Pretty Bow}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Steam Cap}}|0}}
+{{patchnote|Misc1|3% Xp From Monsters|3% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|3rd Anniversary Ice Cream Topper}}|0}}
+{{patchnote|Misc1|4% Xp From Monsters|4% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Bunny Ears}}|0}}
+{{patchnote|Misc1|4% Xp From Monsters|4% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Summer Shell}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Apple Launch Hat}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Meteorhead}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Ice Guard Helmet}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Bandage Wraps}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Uninflated Glove}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Eclectic Ordeal}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Knuckle Sabers}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Gauntlet}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Molten Core Knucklers}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Crackled Skull Destroyer}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Pentastud Slapper}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Mittens of the Gods}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Talon of the Hawk}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Royal Bayonet}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Enforced Slasher}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|The Ice Breaker}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Deuscythe}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Slimsharp Fin}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Flesh Ripper}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Magma Maul}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Skull Lance}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Elegant Spear}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Massive Godbreaker}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Sabertoothed Gorehacker}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Spiked Menace}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Pharaoh Bow}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Blizzard Bow}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Blackhole Bow}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Shardsure Leif}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Continuit}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Sediment Core Grunkler}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Spine Tingler Sniper}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Pristine Longbow}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Doublestring Godshooter}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Raptor Shardslinger}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Starlight}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Crows Nest}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Spriggly Storm}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Grey Gatsby}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Skullslip Hallow}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Opticule}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Cattle Core Soothsayer Staff}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Staff of the Undead Plague}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Sparky Marble Staff}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Magnifique Godcaster}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Beastly Orblauncher}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Blue Tee}}|0}}
+{{patchnote|Misc1|15% Xp From Monsters|15% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Copper Platebody}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Iron Platebody}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Gold Platebody}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Amarok Bodyplate}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Platinum Platbody}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Dementia Body}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Efaunt Ribcage}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Void Imperium Platebody}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Member Hoodie}}|0}}
+{{patchnote|Misc1|15% Xp From Monsters|15% XP From Monsters|1}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Chizoar Bodyplate}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Lustre Chestplate}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Abdomen}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Trollish Garb}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Magma Core Wavemaille}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Serrated Chest of the Divine}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Marbiglass Tunic}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Robe of the Gods}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Emperor Sokutai Ho}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Prehistoric Parka}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Copper Platelegs}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Iron Platelegs}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Gold Platelegs}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Amarok Hinds}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Platinum Shins}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Dementia Shins}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Efaunt Hipilium}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Void Imperium Shardshins}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Chizoar Scaled Leggings}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Lustre Scales}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Trimed Leg Guards}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Twisted Scales}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Magma Core Battleskirt}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Spiked Leggings of the Divine}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Marbiglass Legplates}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Tatters of the Gods}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Emperor Zubon}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Prehistoric Pantaloons}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Gold Boots}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Amarok Paws}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Platinum Boots}}|0}}
+{{patchnote|Tools needed|(no such field)|1|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Dementia Boots}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Efaunts Broken Ankles}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Void Imperium Kicks}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Gaia Shoes}}|0}}
+{{patchnote|Misc1|2% Xp From Monsters|2% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Chizoar Walkers}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Cooking Clogs}}|0}}
+{{patchnote|Misc1|300Cooking Efficncy|300 Cooking Efficncy|1}}
+{{patchnote/bold|{{ItemDisplay|Chef Hat Shoes}}|0}}
+{{patchnote|Misc1|800Cooking Efficncy|800 Cooking Efficncy|1}}
+{{patchnote/bold|{{ItemDisplay|Laboratory Scrubs}}|0}}
+{{patchnote|Misc1|300Lab Efficiency|300 Lab Efficiency|1}}
+{{patchnote/bold|{{ItemDisplay|Sheek Scrubs}}|0}}
+{{patchnote|Misc1|700Lab Efficiency|700 Lab Efficiency|1}}
+{{patchnote/bold|{{ItemDisplay|Lustre Shieldshoe}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Diabolical Toe Tips}}|0}}
+{{patchnote|Tools needed|(no such field)|2|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Soles of the Troll}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Magma Core Lavarunners}}|0}}
+{{patchnote|Tools needed|(no such field)|3|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Devious Slippers of the Divine}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Marbiglass Soles}}|0}}
+{{patchnote|Tools needed|(no such field)|4|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Drip of the Gods}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Emperor Geta}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Prehistoric Bracers}}|0}}
+{{patchnote|Tools needed|(no such field)|6|1}}
+{{patchnote|Weapons needed|(no such field)|1|1}}
+{{patchnote/bold|{{ItemDisplay|Mint Icey}}|0}}
+{{patchnote|Misc1|1% Xp From Monsters|1% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Strawbu Icey}}|0}}
+{{patchnote|Misc1|2% Xp From Monsters|2% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Rok Road Icey}}|0}}
+{{patchnote|Misc1|3% Xp From Monsters|3% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Rainbo Icey}}|0}}
+{{patchnote|Misc1|4% Xp From Monsters|4% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Chocotastic Icey}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Lava Icey}}|0}}
+{{patchnote|Misc1|8% Xp From Monsters|8% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Legends Icey}}|0}}
+{{patchnote|Misc1|10% Xp From Monsters|10% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Fuscismatia}}|0}}
+{{patchnote|Misc1|30Purple Depth|30 Purple Depth|1}}
+{{patchnote/bold|{{ItemDisplay|Cedar Pendant}}|0}}
+{{patchnote|Misc1|13Accuracy|13 Accuracy|1}}
+{{patchnote/bold|{{ItemDisplay|Fishhead Pendant}}|0}}
+{{patchnote|Misc1|15% Fishing Xp Gain|15% Fishing XP Gain|1}}
+{{patchnote|Misc2|15Purple Depth|15 Purple Depth|1}}
+{{patchnote/bold|{{ItemDisplay|Skullfish Pendant}}|0}}
+{{patchnote|Misc2|40Purple Depth|40 Purple Depth|1}}
+{{patchnote/bold|{{ItemDisplay|Crescent Moon Pendant}}|0}}
+{{patchnote|Misc1|42% Xp From Monsters|42% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Bramble of the Emperor}}|0}}
+{{patchnote|Tools needed|(no such field)|0|1}}
+{{patchnote|Weapons needed|(no such field)|0|1}}
+{{patchnote/bold|{{ItemDisplay|Shallow Watering}}|0}}
+{{patchnote|Misc1|20Yellow Depth|20 Yellow Depth|1}}
+{{patchnote/bold|{{ItemDisplay|Oceanic Ring}}|0}}
+{{patchnote|Misc1|30Red Depth|30 Red Depth|1}}
+{{patchnote/bold|{{ItemDisplay|Deepwater Trench Ring}}|0}}
+{{patchnote|Misc1|40Purple Depth|40 Purple Depth|1}}
+{{patchnote/bold|{{ItemDisplay|Frisbee Ring}}|0}}
+{{patchnote|Misc1|35Accuracy|35 Accuracy|1}}
+{{patchnote/bold|{{ItemDisplay|Bejeweled Ring}}|0}}
+{{patchnote|Misc1|5% Xp From Monsters|5% XP From Monsters|1}}
+{{patchnote/bold|{{ItemDisplay|Lab Ring}}|0}}
+{{patchnote|Misc1|350Lab Efficiency|350 Lab Efficiency|1}}
+{{patchnote/bold|{{ItemDisplay|Chef Ring}}|0}}
+{{patchnote|Misc1|400Cooking Efficncy|400 Cooking Efficncy|1}}
 |}
 
+</div><div class="GenericChild">
+==New==
 </div></div>

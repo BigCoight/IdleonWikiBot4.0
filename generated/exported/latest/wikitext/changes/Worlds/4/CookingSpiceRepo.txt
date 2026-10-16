@@ -1,0 +1,110 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Cooking Spice}}
+{{patchnote/bold|0|0}}
+{{patchnote|Fight| |The Grass Gang|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Territory| |1|1}}
+{{patchnote|Fight| |The Carrot Crew|1}}
+{{patchnote|Meal| |3|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Territory| |2|1}}
+{{patchnote|Fight| |Big Boy Plank and the Gs|1}}
+{{patchnote|Meal| |5|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Territory| |3|1}}
+{{patchnote|Fight| |Branchial Heirarchy|1}}
+{{patchnote|Meal| |8|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Territory| |4|1}}
+{{patchnote|Fight| |Dr. Def, phD MD|1}}
+{{patchnote|Meal| |10|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Territory| |5|1}}
+{{patchnote|Fight| |Confetti Cake Brigade|1}}
+{{patchnote|Meal| |13|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Territory| |6|1}}
+{{patchnote|Fight| |The Giant Grumblo|1}}
+{{patchnote|Meal| |15|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Territory| |7|1}}
+{{patchnote|Fight| |The Beach Boys|1}}
+{{patchnote|Meal| |19|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Territory| |8|1}}
+{{patchnote|Fight| |The Sands of Time|1}}
+{{patchnote|Meal| |20|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Territory| |9|1}}
+{{patchnote|Fight| |The Dungeoneering Duo|1}}
+{{patchnote|Meal| |23|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Territory| |10|1}}
+{{patchnote|Fight| |The Stray Flock|1}}
+{{patchnote|Meal| |27|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Territory| |11|1}}
+{{patchnote|Fight| |The Permafrost Brothers|1}}
+{{patchnote|Meal| |31|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Territory| |12|1}}
+{{patchnote|Fight| |The Coolest Beats|1}}
+{{patchnote|Meal| |33|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Territory| |13|1}}
+{{patchnote|Fight| |The Cursed Shepherd Boy|1}}
+{{patchnote|Meal| |37|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Territory| |15|1}}
+{{patchnote|Fight| |The Blue Jeans Group|1}}
+{{patchnote|Meal| |41|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Territory| |16|1}}
+{{patchnote|Fight| |The Big Fissure Wurm|1}}
+{{patchnote|Meal| |45|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Territory| |17|1}}
+{{patchnote|Fight| |Calamity Clammies|1}}
+{{patchnote|Meal| |48|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Territory| |18|1}}
+{{patchnote|Fight| |The Suggma Ballers|1}}
+{{patchnote|Meal| |50|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Territory| |19|1}}
+{{patchnote|Fight| |The Juicer Gang|1}}
+{{patchnote|Meal| |53|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Territory| |20|1}}
+{{patchnote|Fight| |The Ultrawurm et All|1}}
+{{patchnote|Meal| |56|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Territory| |21|1}}
+{{patchnote|Fight| |The Dihydrogen Monoxiders|1}}
+{{patchnote|Meal| |58|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Territory| |22|1}}
+{{patchnote|Fight| |Mama Mia and the Babbies|1}}
+{{patchnote|Meal| |60|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Territory| |23|1}}
+{{patchnote|Fight| |Mr Johnson's Pottery Class|1}}
+{{patchnote|Meal| |63|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Territory| |24|1}}
+{{patchnote|Fight| |Green Eggs and BLAM|1}}
+{{patchnote|Meal| |66|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Territory| |25|1}}
+{{patchnote|Fight| |The Doodling School|1}}
+{{patchnote|Meal| |70|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Territory| |26|1}}
+{{patchnote|Fight| |The Koi Gee Biv Crew|1}}
+{{patchnote|Meal| |73|1}}
+|}
+
+</div></div>

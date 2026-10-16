@@ -162,17 +162,17 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
-    "effect": "+{% Trapping Critters",
+    "effect": "}x Trapping Critters",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Critters"
+    "lvlUpText": "}x Critters"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
-    "effect": "+{% Worship Souls",
+    "effect": "}x Worship Souls",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Souls"
+    "lvlUpText": "}x Souls"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
@@ -197,10 +197,10 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
-    "effect": "+{% Cook SPD multi",
+    "effect": "}x Cooking Speed",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% SPD"
+    "lvlUpText": "}x Cook SPD"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
@@ -267,10 +267,10 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
-    "effect": "+{% Villager XP multi",
+    "effect": "}x Villager XP multi",
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% XP multi"
+    "lvlUpText": "}x XP multi"
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -302,10 +302,10 @@
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-    "effect": "+{% Sigil Speed",
+    "effect": "}x Sigil EXP gains",
     "scaling": {"func": "add", "x1": 1, "x2": 0},
     "type": "%",
-    "lvlUpText": "+{% Speed"
+    "lvlUpText": "}x Sigil EXP"
   },
   {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -337,17 +337,17 @@
   },
   {
     "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-    "effect": "+{% Medallion Chance",
+    "effect": "}x Medallion Chance",
     "scaling": {"func": "add", "x1": 0.5, "x2": 0},
     "type": "%",
-    "lvlUpText": "+{% Chance"
+    "lvlUpText": "}x Chance"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
-    "effect": "+{% Breedability Rate",
+    "effect": "}x Breedability Rate",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Breed Rate"
+    "lvlUpText": "}x Breed Rate"
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -372,10 +372,10 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
-    "effect": "+{% Summon XP multi",
+    "effect": "}x Summon XP multi",
     "scaling": {"func": "decay", "x1": 100, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% XP multi"
+    "lvlUpText": "}x XP multi"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
@@ -386,10 +386,10 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
-    "effect": "+{% Spelunking Amber",
+    "effect": "}x Spelunking Amber",
     "scaling": {"func": "decay", "x1": 50, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Amber"
+    "lvlUpText": "}x Amber"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
@@ -435,17 +435,17 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
-    "effect": "+{% Minehead Currency",
+    "effect": "}x Minehead Currency",
     "scaling": {"func": "decay", "x1": 25, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Currency"
+    "lvlUpText": "}x Currency"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
-    "effect": "+{% Research XP",
+    "effect": "}x Research XP",
     "scaling": {"func": "decay", "x1": 20, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% XP"
+    "lvlUpText": "}x XP"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
@@ -470,17 +470,17 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
-    "effect": "+{% Sushi Bucks",
+    "effect": "}x Sushi Bucks",
     "scaling": {"func": "decay", "x1": 25, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Bucks"
+    "lvlUpText": "}x Bucks"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
-    "effect": "+{% Fountain Speed",
+    "effect": "}x Fountain Speed",
     "scaling": {"func": "decay", "x1": 30, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Fill Spd"
+    "lvlUpText": "}x Fill Spd"
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
@@ -505,9 +505,58 @@
   },
   {
     "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
-    "effect": "+{% Jelly Bloodcells",
+    "effect": "}x Jelly Bloodcells",
     "scaling": {"func": "decay", "x1": 5, "x2": 100},
     "type": "%",
-    "lvlUpText": "+{% Bloodcells"
+    "lvlUpText": "}x Bloodcells"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "}x hourly Lumi Gain",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Lumi Gains"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "+{% who knows",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% who knows"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "+{% who knows",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% who knows"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "+{% who knows",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% who knows"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "+{% who knows",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% who knows"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "+{% who knows",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% who knows"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "+{% who knows",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% who knows"
   }
 ]

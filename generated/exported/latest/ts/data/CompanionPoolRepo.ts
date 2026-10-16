@@ -126,6 +126,8 @@ export const initCompanionPoolRepo = () => {
                 159,
                 141,
                 147,
+                148,
+                149,
                 162,
                 87,
                 88,

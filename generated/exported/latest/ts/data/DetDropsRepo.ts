@@ -460,6 +460,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
@@ -957,6 +965,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -6788,6 +6804,14 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "SpelunkingCard0",
                     "route": DropRouteEnum.Direct,
                     "chance": 0,
@@ -6829,6 +6853,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "SpelunkingCard5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "SpelunkingCard6",
                     "route": DropRouteEnum.Direct,
                     "chance": 0,
                     "quantity": 0,
@@ -9342,6 +9374,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.003,
@@ -10652,6 +10692,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "ChestA1",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.09,
@@ -10843,6 +10891,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -11142,6 +11198,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "DropTable4",
                     "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
                 }
             ],
             "displayName": "High IQ Lumber Stamp"
@@ -11327,6 +11391,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 5,
@@ -11522,6 +11594,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "DropTable4",
                     "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
                 }
             ],
             "displayName": "Book Stamp"
@@ -11707,6 +11787,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -12535,6 +12623,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -14484,6 +14580,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.00021000000000000004,
@@ -16426,6 +16530,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.00030000000000000003,
@@ -16923,6 +17035,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 362450,
@@ -17505,6 +17625,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -19230,6 +19358,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0015,
@@ -19748,6 +19884,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 9.45e-05,
@@ -20251,6 +20395,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -20768,6 +20920,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
                     "source": "Crystal0",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 9.135000000000001e-05,
@@ -21271,6 +21431,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Spelunking5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 1
+                },
+                {
+                    "source": "Spelunking6",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 2,
@@ -38434,6 +38602,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": undefined
@@ -47692,7 +47868,7 @@ export const initDetDropsRepo = () => {
                 {
                     "source": "w7b9",
                     "route": DropRouteEnum.Direct,
-                    "chance": 2e-09,
+                    "chance": 1e-08,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -47706,7 +47882,7 @@ export const initDetDropsRepo = () => {
                 {
                     "source": "w7b10",
                     "route": DropRouteEnum.Direct,
-                    "chance": 0.0001,
+                    "chance": 1e-08,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -47727,6 +47903,20 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Magni Pufferfin Card"
+        }),
+        new DetDropsBase("Coral6", <DetDropsModel>{
+            "item": "Coral6",
+            "sources": [
+                {
+                    "source": "w7b10",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 4e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Gilded Coral"
         }),
         new DetDropsBase("w7B11", <DetDropsModel>{
             "item": "w7B11",
@@ -50986,6 +51176,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "SpelunkingCard6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Sentient Cereal Card"
@@ -51412,6 +51610,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Kelp Forest Card"
         }),
+        new DetDropsBase("CardsF51", <DetDropsModel>{
+            "item": "CardsF51",
+            "sources": [
+                {
+                    "source": "Spelunking6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 2e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Burned Tunnel Card"
+        }),
         new DetDropsBase("Spelunking0", <DetDropsModel>{
             "item": "Spelunking0",
             "sources": [
@@ -51495,6 +51707,20 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Chapter Six 'Kelp Primeval'"
+        }),
+        new DetDropsBase("Spelunking6", <DetDropsModel>{
+            "item": "Spelunking6",
+            "sources": [
+                {
+                    "source": "SpelunkingCard6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Chapter Seven 'Burning Crusade'"
         })    
 ]
 }

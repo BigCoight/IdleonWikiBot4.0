@@ -100,6 +100,8 @@ if e == 0:
             * (1 + Companions(33 = Chippy))
             * (1 + 4 * Companions(160 = Glunko The Massive))
             * (1 + Companions(32 = Whale))
+            * (1 + 20 * Breeding("PetArenaCrucBonus", "0", 15, 0))
+            * (1 + MenagerieStuff("BoostQTY", 23, 0) / 100)
             * (1 + 0.4 * Companions(168 = Crystal Glunko))
             * (1 + Companions(34 = Bunny))
             * (1 + Companions(145 = Eggroll))
@@ -155,7 +157,6 @@ if e == 0:
             pow(1.03, len(save.Spelunk[6]))
             * GamingStatType("SuperBitType", 24, 0)
             * (1 + Summoning2("MeritocBonusz", 27, 0) / 100)
-            * (1 + max(0, 5 * (save.OptionsListAccount[464] - 8)) / 100)
         )
     t = cache.DNSM
     t.ExpGainLUK6 = 2
@@ -261,7 +262,7 @@ else:
         return 1
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `ExpMulti`, `FarmingStuffs`, `FlurboShop`, `GamingStatType`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `MealBonus`, `Minehead`, `ResearchStuff`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `SaltLick`, `Shrine`, `SkillStats`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalFoodBonuses`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `cauldronp2wbonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `ExpMulti`, `FarmingStuffs`, `FlurboShop`, `GamingStatType`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `MealBonus`, `MenagerieStuff`, `Minehead`, `ResearchStuff`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `SaltLick`, `Shrine`, `SkillStats`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalFoodBonuses`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `cauldronp2wbonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`  
 **Reads:** `BundlesReceived`, `DNSM`, `Divinity`, `GetPlayersUsernames`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`, `PlayerDATABASE`, `Spelunk`, `Tasks`, `UserInfo`, `WeeklyBoss`  
 
 **Follows on to:** [AllSkillxpz](SkillStats.md#allskillxpz), [CatchingEXPmulti](SkillStats.md#catchingexpmulti), [ChoppinEXPmulti](SkillStats.md#choppinexpmulti), [FishingEXPmulti](SkillStats.md#fishingexpmulti), [LUK](TotalStats.md#luk), [MiningEXPmulti](SkillStats.md#miningexpmulti), [SmithingEXPmulti](SkillStats.md#smithingexpmulti)

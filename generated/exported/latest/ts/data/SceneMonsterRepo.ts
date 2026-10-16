@@ -1072,31 +1072,41 @@ export const initSceneMonsterRepo = () => {
             "how": "scene"
         }),
         new SceneMonsterBase(213, <SceneMonsterModel>{
+            "map": 324,
+            "monster": "w7b10",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(214, <SceneMonsterModel>{
+            "map": 324,
+            "monster": "w7b8",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(215, <SceneMonsterModel>{
             "map": 216,
             "monster": "Pet5",
             "how": "drop"
         }),
-        new SceneMonsterBase(214, <SceneMonsterModel>{
+        new SceneMonsterBase(216, <SceneMonsterModel>{
             "map": 151,
             "monster": "mini4a",
             "how": "drop"
         }),
-        new SceneMonsterBase(215, <SceneMonsterModel>{
+        new SceneMonsterBase(217, <SceneMonsterModel>{
             "map": 52,
             "monster": "babaHour",
             "how": "drop"
         }),
-        new SceneMonsterBase(216, <SceneMonsterModel>{
+        new SceneMonsterBase(218, <SceneMonsterModel>{
             "map": 105,
             "monster": "mini3a",
             "how": "drop"
         }),
-        new SceneMonsterBase(217, <SceneMonsterModel>{
+        new SceneMonsterBase(219, <SceneMonsterModel>{
             "map": 72,
             "monster": "moonman",
             "how": "drop"
         }),
-        new SceneMonsterBase(218, <SceneMonsterModel>{
+        new SceneMonsterBase(220, <SceneMonsterModel>{
             "map": 16,
             "monster": "frogBIG",
             "how": "drop"

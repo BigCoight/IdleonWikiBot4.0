@@ -1,0 +1,24 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Worship Totem}}
+{{patchnote/bold|0|0}}
+{{patchnote|Name|(no such field)|Goblin Gorefest|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Name|(no such field)|Wakawaka War|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Name|(no such field)|Acorn Assault|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Name|(no such field)|Frosty Firefight|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Name|(no such field)|Clash of Cans|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Name|(no such field)|Citric Conflict|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Name|(no such field)|Breezy Battle|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Name|(no such field)| |1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

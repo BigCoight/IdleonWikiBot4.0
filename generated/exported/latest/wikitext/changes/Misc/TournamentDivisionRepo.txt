@@ -1,0 +1,22 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Tournament Division}}
+{{patchnote/bold|Bronze|0}}
+{{patchnote|Name| |Bronze|1}}
+{{patchnote/bold|Silver|0}}
+{{patchnote|Index| |1|1}}
+{{patchnote|Name| |Silver|1}}
+{{patchnote/bold|Gold Ore|0}}
+{{patchnote|Index| |2|1}}
+{{patchnote|Name| |Gold|1}}
+{{patchnote/bold|Diamond|0}}
+{{patchnote|Index| |3|1}}
+{{patchnote|Name| |Diamond|1}}
+{{patchnote/bold|Master|0}}
+{{patchnote|Index| |4|1}}
+{{patchnote|Name| |Master|1}}
+|}
+
+</div></div>

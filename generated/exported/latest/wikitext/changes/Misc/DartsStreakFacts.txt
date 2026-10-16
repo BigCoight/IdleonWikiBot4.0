@@ -1,0 +1,15 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Darts Streak Facts}}
+{{patchnote/bold|3|0}}
+{{patchnote|Lives| |1|1}}
+{{patchnote|Points| |5|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Lives| |2|1}}
+{{patchnote|Points| |20|1}}
+{{patchnote|Items| |1) Trophy24|1}}
+|}
+
+</div></div>

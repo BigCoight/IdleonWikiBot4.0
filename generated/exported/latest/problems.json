@@ -9,11 +9,30 @@
   "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one",
   "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one"
  ],
+ "BreedingInfiniteTerritoryRepo": [
+  "BreedingInfiniteTerritoryRepo: pet_arena_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
  "BreedingPetStatRepo": [
   "PetStats holds 1 group(s) past the 8 worlds -- 30 row(s) of a different width, left unread. See reports/questions-for-the-developer.md."
  ],
+ "ClamworksClassExpFacts": [
+  "ClamworksClassExpFacts: clamworks_class_exp is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "ClamworksUpgradeRepo": [
+  "Spelunky[27], [28] and [29] hold 18, 18 and 9 values; only the first 9 are read together",
+  "ClamworksUpgradeRepo: clamworks_names is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
  "CompanionRepo": [
   "CompanionDB row 160 repeats the name 'slimeB'; the later row wins and the earlier one's pool is not kept"
+ ],
+ "CookingMealLevelCostRepo": [
+  "cooking_rules: CookingMealMaxLVlol: `MenagerieStuff(\"UnlockOwned\",20,0)` is not bound"
+ ],
+ "CoralKidUpgradeRepo": [
+  "CoralKidUpgradeRepo: coral_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "CoralRulesFacts": [
+  "CoralRulesFacts: coral_rules is not in _customblocks; the extract stage could not read it from this build's code"
  ],
  "DungeonFlurboShopRepo": [
   "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
@@ -55,6 +74,12 @@
  "ItemUsageRepo": [
   "277 ingredient(s) name a meal, liquid, spice or quantity of jade rather than an item, so they are not indexed here -- their reference is an index into another table, not an item id"
  ],
+ "JadeEmporiumOrderRepo": [
+  "NinjaInfo[24] names JadeUpg row 52, which JadeUpg has not got",
+  "NinjaInfo[24] names JadeUpg row 53, which JadeUpg has not got",
+  "NinjaInfo[24] names JadeUpg row 54, which JadeUpg has not got",
+  "NinjaInfo[24] names JadeUpg row 55, which JadeUpg has not got"
+ ],
  "MapExitRepo": [
   "Slamabam Straightaway: requirement 0 (500 kills) is on no exit's portal",
   "Deepwater Docks: requirement 0 (30 kills) is on no exit's portal",
@@ -80,6 +105,12 @@
  "MapRepo": [
   "MapRepo: duplicate key 'PlayerSelect'; keeping the first in the keyed view, both in the ordered one"
  ],
+ "ResearchGridFillsFacts": [
+  "ResearchGridFillsFacts: research_grid_fills is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "SailingShipFrameFacts": [
+  "sailing_rules: `MenagerieStuff(\"UnlockOwned\",13,0)` is not bound"
+ ],
  "SpecificItemRepo": [
   "SpecificItemRepo: 5 item(s) of type 'NothingERROR' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
   "SpecificItemRepo: 23 item(s) of type 'aError' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
@@ -93,7 +124,11 @@
  "StatBonusRepo": [
   "stat_formulas: RunCodeOfTypeXforThingY.AllTalentLVz was not read: guarded by .5<c.asNumber(a.engine.getGameAttribute(\"SkillLevels\")[0|c.asNumber(t.split(\"...",
   "stat_formulas: TotalStats.calcEtcBonuses was not read: guarded by 1==m._customBlock_Gallery(\"PremHatBonusesSystemON\",0,0)&&1==m._customBlock_Ga...",
-  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")"
+  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")",
+  "stat_names.toml names 1 rule(s) that are not stats: Sailing.CaptainEXPgain"
+ ],
+ "StatueFlairRepo": [
+  "StatueFlairRepo: `MenagerieStuff(\"UnlockOwned\",17,0)` is not bound"
  ],
  "SummoningStoneRepo": [
   "Summoning stone 7: fight 16 is w7b11, which is in DeathNoteMobs and fields no opponent",
@@ -115,5 +150,23 @@
   "TesseractUpgradeRepo: duplicate key 'Boundless Energy'; keeping the first in the keyed view, both in the ordered one",
   "TesseractUpgradeRepo: duplicate key 'Boundless Energy'; keeping the first in the keyed view, both in the ordered one",
   "TesseractUpgradeRepo: duplicate key 'Boundless Energy'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "TextMarkReadoutRepo": [
+  "readouts.toml says ArmoryUpg[9] carries '$' on 32 row(s) and it is now on 33; the reading may not reach the new ones",
+  "readouts.toml says NinjaUpg[6] carries '}' on 14 row(s) and it is now on 16; the reading may not reach the new ones",
+  "readouts.toml says LegendTalents[4] carries '}' on 19 row(s) and it is now on 22; the reading may not reach the new ones",
+  "readouts.toml says LegendTalents[5] carries '}' on 19 row(s) and it is now on 22; the reading may not reach the new ones",
+  "readouts.toml says ResGridSquares[5] carries '}' on 21 row(s) and it is now on 22; the reading may not reach the new ones",
+  "readouts.toml says DreamUpg[1] carries '}' on 9 row(s) and it is now on 10; the reading may not reach the new ones",
+  "readouts.toml says Spelunky[25] carries '}' 1 time(s) and it is now 7; the reading may not reach the new ones",
+  "readouts.toml says Spelunky[25] carries '$' 3 time(s) and it is now 5; the reading may not reach the new ones",
+  "readouts.toml says Spelunky[27] carries '}' 4 time(s) and it is now 10; the reading may not reach the new ones",
+  "readouts.toml says Spelunky[27] carries '$' 5 time(s) and it is now 10; the reading may not reach the new ones"
+ ],
+ "TinyCogBonusFacts": [
+  "TinyCogBonusFacts: tiny_cog_roll is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "TinyCogRollFacts": [
+  "TinyCogRollFacts: tiny_cog_roll is not in _customblocks; the extract stage could not read it from this build's code"
  ]
 }

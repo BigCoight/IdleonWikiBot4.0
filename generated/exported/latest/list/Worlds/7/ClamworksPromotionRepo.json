@@ -7,5 +7,8 @@
   {"index": 5, "bonus": "+20% extra Daily Coral"},
   {"index": 6, "bonus": "+15 LV/day from Brain Coral"},
   {"index": 7, "bonus": "+3% Gallery Bonus Multi"},
-  {"index": 8, "bonus": "}x Class EXP multi"}
+  {"index": 8, "bonus": "+25% Lumi Gains Rate"},
+  {"index": 9, "bonus": "1.25x Research EXP gain"},
+  {"index": 10, "bonus": "10x Cooking Speed"},
+  {"index": 11, "bonus": "2x Spelunking POW"}
 ]

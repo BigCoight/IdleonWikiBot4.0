@@ -180,6 +180,7 @@ return cache.DNSM.PetszzDN1
 ```python
 (1 + Breeding("PetUpgBONUS", "0", 6, 0) / 100)
     * (1 + GamingStatType("PaletteBonus", 26, 0) / 100)
+    * (1 + 10 * Breeding("SpecialzOverLVL", "0", 0, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 10, 0) / 100)
     * (
         1

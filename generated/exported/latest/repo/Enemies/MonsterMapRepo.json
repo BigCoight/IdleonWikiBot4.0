@@ -793,7 +793,7 @@
   "w7b10": {
     "enemy": "w7b10",
     "world": "Shimmerfin Deep",
-    "map": {"id": 324, "internalName": "uAquaB10", "name": "fillername"},
+    "map": {"id": 324, "internalName": "uAquaB10", "name": "Molten Edge"},
     "portalRequirements": [1000000000],
     "displayName": "Magni Pufferfin"
   },

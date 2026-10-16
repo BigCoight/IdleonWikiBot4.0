@@ -1,0 +1,48 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Poppy Upgrade}}
+{{patchnote/bold|tasty Fishbait|0}}
+{{patchnote|Bonus|{/minute|(no such field)|1}}
+{{patchnote/bold|Quick Reeling|0}}
+{{patchnote|Bonus|+{% Fish Efficiency|(no such field)|1}}
+{{patchnote/bold|Shiny Lure|0}}
+{{patchnote|Bonus|+{ Defence|(no such field)|1}}
+{{patchnote/bold|Bonuses from Poppy|0}}
+{{patchnote|Bonus|+{% Fishing XP|(no such field)|1}}
+{{patchnote/bold|fishy discount|0}}
+{{patchnote|Bonus|+{% Accuracy|(no such field)|1}}
+{{patchnote/bold|Juicy Worm|0}}
+{{patchnote|Bonus|+{% Total DMG|(no such field)|1}}
+{{patchnote/bold|Fisheroo Reset|0}}
+{{patchnote|Bonus|+{% AFK Gains|(no such field)|1}}
+{{patchnote/bold|Fishing Buddy|0}}
+{{patchnote|Bonus|+{% Cash|(no such field)|1}}
+{{patchnote/bold|Lightning Quickness|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|Fisheroo Investing|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|Multihook Fishing|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|Greatest Catch|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|Super Yummy bait|0}}
+{{patchnote|Bonus|+{% Accuracy|(no such field)|1}}
+{{patchnote/bold|Bonus Catching|0}}
+{{patchnote|Bonus|+{% Total DMG|(no such field)|1}}
+{{patchnote/bold|Bluefin Frenzy|0}}
+{{patchnote|Bonus|+{% AFK Gains|(no such field)|1}}
+{{patchnote/bold|Fishy Reductions|0}}
+{{patchnote|Bonus|+{% Cash|(no such field)|1}}
+{{patchnote/bold|Super Tarbait|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|Tarrific Resets|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|Mongo Multipliers|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+{{patchnote/bold|King Worm|0}}
+{{patchnote|Bonus| |(no such field)|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

@@ -329,11 +329,11 @@
     "bonus": "Your Optical Monocles give 1.35x more Insight EXP/hr, and your Kaleidoscopes have a 1.06x larger boost to adjacent magnifiers!"
   },
   {
-    "name": "UNDER CONSTRUCTION",
+    "name": "Menagerie Maxxing",
     "cost": 500,
     "costMultiplier": 1,
     "imageId": 47,
-    "bonus": "This bonus isn't out yet, so you cant buy it! Please come back in a few updates, since this isn't out yet!"
+    "bonus": "You get +1 extra mission in the Luminous Menagerie, as well as a small but noble 1.10x hourly Lumi gains multiplier!"
   },
   {
     "name": "UNDER CONSTRUCTION",
@@ -341,6 +341,20 @@
     "costMultiplier": 1,
     "imageId": 48,
     "bonus": "This bonus isn't out yet, so you cant buy it! Please come back in a few updates, I made myself clear before!"
+  },
+  {
+    "name": "UNDER CONSTRUCTION",
+    "cost": 500,
+    "costMultiplier": 1,
+    "imageId": 49,
+    "bonus": "This bonus isn't out yet. 'nuff said."
+  },
+  {
+    "name": "UNDER CONSTRUCTION",
+    "cost": 500,
+    "costMultiplier": 1,
+    "imageId": 49,
+    "bonus": "This bonus isn't out yet. 'nuff said."
   },
   {
     "name": "UNDER CONSTRUCTION",

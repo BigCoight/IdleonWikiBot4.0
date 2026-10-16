@@ -1,0 +1,187 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Spelunking Chapter}}
+{{patchnote/bold|The fear within|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Least pages|(no such field)|100|3}}
+{{patchnote|Read chances|(no such field)|1) 1 · 2) 0.625 · 3) 0.546875|3}}
+{{patchnote|Try chance|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |1000|4}}
+{{patchnote|X2| |1000|4}}
+{{patchnote|Least pages|(no such field)|2000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0.375 · 3) 0.328125|3}}
+{{patchnote|Try chance|(no such field)|0.375|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |2000|4}}
+{{patchnote|Least pages|(no such field)|25000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0.125|3}}
+{{patchnote|Try chance|(no such field)|0.125|3}}
+{{patchnote|Thresholds|(no such field)|1) 100 · 2) 2000 · 3) 25000|1}}
+{{patchnote/bold|Decay surrounds|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |10|4}}
+{{patchnote|Least pages|(no such field)|100|3}}
+{{patchnote|Read chances|(no such field)|1) 1 · 2) 0.5 · 3) 0.3125 · 4) 0.2734375|3}}
+{{patchnote|Try chance|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |500|4}}
+{{patchnote|Least pages|(no such field)|2500|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0.5 · 3) 0.3125 · 4) 0.2734375|3}}
+{{patchnote|Try chance|(no such field)|0.5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |1000|4}}
+{{patchnote|Least pages|(no such field)|10000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0.375 · 4) 0.328125|3}}
+{{patchnote|Try chance|(no such field)|0.375|3}}
+{{patchnote/bold|4|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |1000|4}}
+{{patchnote|Least pages|(no such field)|200000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0 · 4) 0.125|3}}
+{{patchnote|Try chance|(no such field)|0.125|3}}
+{{patchnote|Thresholds|(no such field)|1) 100 · 2) 2500 · 3) 10000 · 4) 200000|1}}
+{{patchnote/bold|This is gospel|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |500|4}}
+{{patchnote|Least pages|(no such field)|100|3}}
+{{patchnote|Read chances|(no such field)|1) 1 · 2) 0.625 · 3) 0.546875|3}}
+{{patchnote|Try chance|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |600|4}}
+{{patchnote|Least pages|(no such field)|10000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0.375 · 3) 0.328125|3}}
+{{patchnote|Try chance|(no such field)|0.375|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |1000|4}}
+{{patchnote|Least pages|(no such field)|200000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0.125|3}}
+{{patchnote|Try chance|(no such field)|0.125|3}}
+{{patchnote|Thresholds|(no such field)|1) 100 · 2) 10000 · 3) 200000|1}}
+{{patchnote/bold|No escape|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |400|4}}
+{{patchnote|Least pages|(no such field)|100|3}}
+{{patchnote|Read chances|(no such field)|1) 1 · 2) 0.5 · 3) 0.3125 · 4) 0.2734375|3}}
+{{patchnote|Try chance|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |600|4}}
+{{patchnote|Least pages|(no such field)|4000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0.5 · 3) 0.3125 · 4) 0.2734375|3}}
+{{patchnote|Try chance|(no such field)|0.5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |1000|4}}
+{{patchnote|Least pages|(no such field)|100000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0.375 · 4) 0.328125|3}}
+{{patchnote|Try chance|(no such field)|0.375|3}}
+{{patchnote/bold|4|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |2000|4}}
+{{patchnote|Least pages|(no such field)|500000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0 · 4) 0.125|3}}
+{{patchnote|Required pages|2500000|500000|3}}
+{{patchnote|Try chance|(no such field)|0.125|3}}
+{{patchnote|Thresholds|(no such field)|1) 100 · 2) 4000 · 3) 100000 · 4) 500000|1}}
+{{patchnote/bold|Sunken Plunder|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |1000|4}}
+{{patchnote|Least pages|(no such field)|100|3}}
+{{patchnote|Read chances|(no such field)|1) 1 · 2) 0.625 · 3) 0.546875|3}}
+{{patchnote|Try chance|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |3500|4}}
+{{patchnote|Least pages|(no such field)|80000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0.375 · 3) 0.328125|3}}
+{{patchnote|Try chance|(no such field)|0.375|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |3500|4}}
+{{patchnote|Least pages|(no such field)|1000000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0.125|3}}
+{{patchnote|Required pages|5000000|1000000|3}}
+{{patchnote|Try chance|(no such field)|0.125|3}}
+{{patchnote|Thresholds|(no such field)|1) 100 · 2) 80000 · 3) 1000000|1}}
+{{patchnote/bold|Kelp Primeval|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |3500|4}}
+{{patchnote|Least pages|(no such field)|100|3}}
+{{patchnote|Read chances|(no such field)|1) 1 · 2) 0.625 · 3) 0.546875|3}}
+{{patchnote|Try chance|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |3500|4}}
+{{patchnote|Least pages|(no such field)|80000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0.375 · 3) 0.328125|3}}
+{{patchnote|Try chance|(no such field)|0.375|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |6000|4}}
+{{patchnote|Least pages|(no such field)|1500000|3}}
+{{patchnote|Read chances|(no such field)|1) 0 · 2) 0 · 3) 0.125|3}}
+{{patchnote|Required pages|1000000|1500000|3}}
+{{patchnote|Try chance|(no such field)|0.125|3}}
+{{patchnote|Thresholds|(no such field)|1) 100 · 2) 80000 · 3) 1500000|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

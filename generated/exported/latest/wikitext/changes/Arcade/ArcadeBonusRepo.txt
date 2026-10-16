@@ -1,13 +1,447 @@
 <div class="GenericFlex"><div class="GenericChild">
 ==Changes==
+{{patchnote/head|changed=Arcade Bonus}}
+{{patchnote/bold|Bonus 0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.2|2}}
+{{patchnote/bold|Bonus 2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |60|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |60|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |60|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |4|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |4|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 8|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 9|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 10|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 11|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 12|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 13|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 14|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 15|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 16|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |intervalAdd|2}}
+{{patchnote|X1| |1|2}}
+{{patchnote|X2| |10|2}}
+{{patchnote/bold|Bonus 17|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.07|2}}
+{{patchnote/bold|Bonus 18|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 19|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 20|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 21|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 22|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 23|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Trapping Critters|}x Trapping Critters|1}}
+{{patchnote|Lvl up text|+{% Critters|}x Critters|1}}
+{{patchnote/bold|Bonus 24|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Worship Souls|}x Worship Souls|1}}
+{{patchnote|Lvl up text|+{% Souls|}x Souls|1}}
+{{patchnote/bold|Bonus 25|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 26|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 27|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 28|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Cook SPD multi|}x Cooking Speed|1}}
+{{patchnote|Lvl up text|+{% SPD|}x Cook SPD|1}}
+{{patchnote/bold|Bonus 29|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 30|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 31|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 32|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 33|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 34|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 35|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 36|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 37|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 38|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Villager XP multi|}x Villager XP multi|1}}
+{{patchnote|Lvl up text|+{% XP multi|}x XP multi|1}}
+{{patchnote/bold|Bonus 39|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 40|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 41|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.75|2}}
+{{patchnote/bold|Bonus 42|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.5|2}}
+{{patchnote/bold|Bonus 43|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Effect|+{% Sigil Speed|}x Sigil EXP gains|1}}
+{{patchnote|Lvl up text|+{% Speed|}x Sigil EXP|1}}
+{{patchnote/bold|Bonus 44|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote/bold|Bonus 45|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 46|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote/bold|Bonus 47|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 48|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.5|2}}
+{{patchnote|Effect|+{% Medallion Chance|}x Medallion Chance|1}}
+{{patchnote|Lvl up text|+{% Chance|}x Chance|1}}
+{{patchnote/bold|Bonus 49|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Breedability Rate|}x Breedability Rate|1}}
+{{patchnote|Lvl up text|+{% Breed Rate|}x Breed Rate|1}}
+{{patchnote/bold|Bonus 50|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote/bold|Bonus 51|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |0.2|2}}
+{{patchnote/bold|Bonus 52|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 53|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Summon XP multi|}x Summon XP multi|1}}
+{{patchnote|Lvl up text|+{% XP multi|}x XP multi|1}}
+{{patchnote/bold|Bonus 54|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 55|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Spelunking Amber|}x Spelunking Amber|1}}
+{{patchnote|Lvl up text|+{% Amber|}x Amber|1}}
+{{patchnote/bold|Bonus 56|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 57|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 58|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 59|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 60|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 61|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 62|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Minehead Currency|}x Minehead Currency|1}}
+{{patchnote|Lvl up text|+{% Currency|}x Currency|1}}
+{{patchnote/bold|Bonus 63|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Research XP|}x Research XP|1}}
+{{patchnote|Lvl up text|+{% XP|}x XP|1}}
+{{patchnote/bold|Bonus 64|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 65|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |15|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 66|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |60|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 67|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Sushi Bucks|}x Sushi Bucks|1}}
+{{patchnote|Lvl up text|+{% Bucks|}x Bucks|1}}
+{{patchnote/bold|Bonus 68|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |30|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Fountain Speed|}x Fountain Speed|1}}
+{{patchnote|Lvl up text|+{% Fill Spd|}x Fill Spd|1}}
+{{patchnote/bold|Bonus 69|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 70|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |6|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 71|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |3|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Bonus 72|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect|+{% Jelly Bloodcells|}x Jelly Bloodcells|1}}
+{{patchnote|Lvl up text|+{% Bloodcells|}x Bloodcells|1}}
+|}
+
 </div><div class="GenericChild">
 ==New==
 {{patchnote/head|changed=Arcade Bonus}}
-{{patchnote/bold|Bonus 72|0}}
-{{patchnote|Effect| |+{% Jelly Bloodcells|1}}
+{{patchnote/bold|Bonus 73|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |40|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |}x hourly Lumi Gain|1}}
+{{patchnote|Scaling| |approaches 40, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |}x Lumi Gains|1}}
+{{patchnote/bold|Bonus 74|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |+{% who knows|1}}
 {{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
 {{patchnote|Type| |%|1}}
-{{patchnote|Lvl up text| |+{% Bloodcells|1}}
+{{patchnote|Lvl up text| |+{% who knows|1}}
+{{patchnote/bold|Bonus 75|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |+{% who knows|1}}
+{{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |+{% who knows|1}}
+{{patchnote/bold|Bonus 76|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |+{% who knows|1}}
+{{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |+{% who knows|1}}
+{{patchnote/bold|Bonus 77|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |+{% who knows|1}}
+{{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |+{% who knows|1}}
+{{patchnote/bold|Bonus 78|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |+{% who knows|1}}
+{{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |+{% who knows|1}}
+{{patchnote/bold|Bonus 79|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote|Effect| |+{% who knows|1}}
+{{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |+{% who knows|1}}
 |}
 
 </div></div>

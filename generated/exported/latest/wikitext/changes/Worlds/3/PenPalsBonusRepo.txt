@@ -1,0 +1,35 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Pen Pals Bonus}}
+{{patchnote/bold|0|0}}
+{{patchnote|Score| |25|1}}
+{{patchnote|Amount| |5|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Score| |50|1}}
+{{patchnote|Amount| |5|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Score| |75|1}}
+{{patchnote|Amount| |15|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Score| |100|1}}
+{{patchnote|Amount| |5|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Score| |125|1}}
+{{patchnote|Amount| |1|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Score| |150|1}}
+{{patchnote|Amount| |15|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Score| |175|1}}
+{{patchnote|Amount| |5|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Score| |200|1}}
+{{patchnote|Amount| |1|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Score| |225|1}}
+{{patchnote|Amount| |1|1}}
+|}
+
+</div></div>

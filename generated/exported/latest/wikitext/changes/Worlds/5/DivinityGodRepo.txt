@@ -1,0 +1,148 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Divinity God}}
+{{patchnote/bold|Snehebatu|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|+30% AFK Gains for all activities!|1}}
+{{patchnote|Granted passive|(no such field)|+{% accuracy and +{% defence|1}}
+{{patchnote|Granted passive max|(no such field)|70|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |70|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Blessing currency|(no such field)|Bits|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Arctis|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|This character is always active within the Lab Mainframe. However, they will not gain any Lab EXP!|1}}
+{{patchnote|Granted passive|(no such field)|+{ Talent LV for all talents above Lv 1|1}}
+{{patchnote|Granted passive max|(no such field)|15|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |15|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Blessing currency|(no such field)|Treasure|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Nobisect|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|All kills count for 2x more kills for opening portals and accumulating Deathnote kills.|1}}
+{{patchnote|Granted passive|(no such field)|+{% Total Damage|1}}
+{{patchnote|Granted passive max|(no such field)|200|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |200|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |50|2}}
+{{patchnote|Blessing currency|(no such field)|Bits|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Harriep|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|This character produces 3x more resources at 3d Printer! Works with the Lab Bonus, but won't affect the displayed printer amount.|1}}
+{{patchnote|Granted passive|(no such field)|+{% coins gained for ALL characters!|1}}
+{{patchnote|Granted passive max|(no such field)|100|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Blessing currency|(no such field)|Coins|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Goharut|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|Being connected to the Lab also counts as being present at the Divinity Altar, so you get gains for both!|1}}
+{{patchnote|Granted passive|(no such field)|+{% AFK Gains for ALL characters!|1}}
+{{patchnote|Granted passive max|(no such field)|5|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Blessing currency|(no such field)|Bits|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Omniphau|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|When claiming non-candy AFK gains, also progress one of the following by the AFK time! (Refinery, 3D Printer, Cooking, Mob Breeding, Sailing, or Gaming)|1}}
+{{patchnote|Granted passive|(no such field)|+{% Class EXP|1}}
+{{patchnote|Granted passive max|(no such field)|100|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |100|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Blessing currency|(no such field)|Atoms|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Purrmep|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|All characters produce 2x more Divinity, and get 2x more Divinity EXP! @ Only 1 player can link to Purrmep.|1}}
+{{patchnote|Granted passive|(no such field)|+{% Boat Sailing speed and +{% Gaming Plant grow speed|1}}
+{{patchnote|Granted passive max|(no such field)|50|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |50|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Blessing currency|(no such field)|Coins|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Flutterbis|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|Whenever you level up a skill thats over Lv 50, a Divinity Pearl will drop which gives +40% exp to any skill under Lv 50!|1}}
+{{patchnote|Granted passive|(no such field)|+{% skill exp|1}}
+{{patchnote|Granted passive max|(no such field)|150|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |150|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Blessing currency|(no such field)|Atoms|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Kattlekruk|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|Every day you play, you get +$ LV for these Alchemy Bubbles: @ # @ @ Only 1 player can link here.|1}}
+{{patchnote|Granted passive|(no such field)|+{% chance for 2x Statue Drops, for ALL characters!|1}}
+{{patchnote|Granted passive max|(no such field)|10|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Blessing currency|(no such field)|Bits|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+{{patchnote/bold|Bagur|0}}
+{{patchnote|Bonus curve|(no such field)| |1}}
+{{patchnote|Granted major|(no such field)|I am not yet prepared to bestow upon you my bonus, give me some time. You may link with me, but nothing will come of it.|1}}
+{{patchnote|Granted passive|(no such field)|Nothing. Be patient mortal.|1}}
+{{patchnote|Granted passive max|(no such field)|1|1}}
+{{patchnote/bold|Passive curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |1|2}}
+{{patchnote|X2| |60|2}}
+{{patchnote/bold|Blessing curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Blessing currency|(no such field)|Atoms|1}}
+{{patchnote|Blessing max level|(no such field)|100|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

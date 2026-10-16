@@ -1,0 +1,136 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Class Drops Facts}}
+{{patchnote/bold|classes|0}}
+{{patchnote/bold|Bones|1}}
+{{patchnote|Chance| |0.25|2}}
+{{patchnote|Most| |2|2}}
+{{patchnote|Excluded| |1) Crystal · 2) Chest|2}}
+{{patchnote|Item prefix| |Bone|2}}
+{{patchnote/bold|Types|2}}
+{{patchnote/bold|Listed|3}}
+{{patchnote|0| |1) 6000 · 2) 12500 · 3) 22000 · 4) 350000|4}}
+{{patchnote|1| |1) 400000|4}}
+{{patchnote/bold|Ranges|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Start| |3700|5}}
+{{patchnote|Per| |27|5}}
+{{patchnote|Modulo| |4|5}}
+{{patchnote|Most| |3|5}}
+{{patchnote/bold|2|4}}
+{{patchnote|Start| |740|5}}
+{{patchnote|Per| |27|5}}
+{{patchnote|Modulo| |3|5}}
+{{patchnote|Most| |2|5}}
+{{patchnote/bold|3|4}}
+{{patchnote|Start| |190|5}}
+{{patchnote|Per| |27|5}}
+{{patchnote|Modulo| |2|5}}
+{{patchnote|Most| |1|5}}
+{{patchnote/bold|Quantities|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Type from| |3|4}}
+{{patchnote|After| |3699|4}}
+{{patchnote|Divide| |1|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Type from| |2|4}}
+{{patchnote|After| |739|4}}
+{{patchnote|Divide| |1|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|3|3}}
+{{patchnote|Type from| |1|4}}
+{{patchnote|After| |189|4}}
+{{patchnote|Divide| |1|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|4|3}}
+{{patchnote|Divide| |1|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|Dust|1}}
+{{patchnote|Chance| |0.25|2}}
+{{patchnote|Most| |2|2}}
+{{patchnote|Excluded| |1) mini · 2) baba · 3) Crystal · 4) Chest|2}}
+{{patchnote|Excluded map| |216|2}}
+{{patchnote|Item prefix| |Dust|2}}
+{{patchnote/bold|Tachyons|1}}
+{{patchnote|Chance| |0.25|2}}
+{{patchnote|Most| |2|2}}
+{{patchnote|Excluded| |1) mini · 2) baba · 3) Crystal · 4) Chest|2}}
+{{patchnote|Excluded map| |216|2}}
+{{patchnote|Item prefix| |Tach|2}}
+{{patchnote/bold|Types|2}}
+{{patchnote/bold|Listed|3}}
+{{patchnote|0| |1) 8500 · 2) 17000 · 3) 175000|4}}
+{{patchnote|1| |1) 6000 · 2) 200000|4}}
+{{patchnote|2| |1) 770 · 2) 870 · 3) 1500 · 4) 22000 · 5) 230000|4}}
+{{patchnote|3| |1) 1850 · 2) 2500|4}}
+{{patchnote|4| |1) 12500 · 2) 400000|4}}
+{{patchnote|5| |1) 500000|4}}
+{{patchnote/bold|Ranges|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Start| |10000|5}}
+{{patchnote|Per| |71|5}}
+{{patchnote|Modulo| |6|5}}
+{{patchnote|Most| |5|5}}
+{{patchnote/bold|2|4}}
+{{patchnote|Start| |4000|5}}
+{{patchnote|Per| |71|5}}
+{{patchnote|Modulo| |5|5}}
+{{patchnote|Most| |4|5}}
+{{patchnote/bold|3|4}}
+{{patchnote|Start| |2750|5}}
+{{patchnote|Per| |35|5}}
+{{patchnote|Modulo| |4|5}}
+{{patchnote|Most| |3|5}}
+{{patchnote/bold|4|4}}
+{{patchnote|Start| |800|5}}
+{{patchnote|Per| |35|5}}
+{{patchnote|Modulo| |3|5}}
+{{patchnote|Most| |2|5}}
+{{patchnote/bold|5|4}}
+{{patchnote|Start| |250|5}}
+{{patchnote|Per| |35|5}}
+{{patchnote|Modulo| |2|5}}
+{{patchnote|Most| |1|5}}
+{{patchnote/bold|Quantities|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Type from| |5|4}}
+{{patchnote|After| |9999|4}}
+{{patchnote|Divide| |8|4}}
+{{patchnote|Power| |0.83|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Type from| |4|4}}
+{{patchnote|After| |3999|4}}
+{{patchnote|Divide| |6|4}}
+{{patchnote|Power| |0.87|4}}
+{{patchnote/bold|3|3}}
+{{patchnote|Type from| |3|4}}
+{{patchnote|Least| |5|4}}
+{{patchnote|After| |2749|4}}
+{{patchnote|Divide| |5|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|Listed|4}}
+{{patchnote|1850.0| |40|5}}
+{{patchnote|2500.0| |80|5}}
+{{patchnote/bold|4|3}}
+{{patchnote|Type from| |2|4}}
+{{patchnote|Least| |3|4}}
+{{patchnote|After| |799|4}}
+{{patchnote|Divide| |3|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|5|3}}
+{{patchnote|Type from| |1|4}}
+{{patchnote|After| |249|4}}
+{{patchnote|Divide| |2|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote/bold|6|3}}
+{{patchnote|Divide| |2|4}}
+{{patchnote|Power| |0.9|4}}
+{{patchnote|Medallion list| |112|1}}
+{{patchnote|Medallion item| |WWcoin|1}}
+{{patchnote|Novadust item| |Dust4|1}}
+|}
+
+</div></div>

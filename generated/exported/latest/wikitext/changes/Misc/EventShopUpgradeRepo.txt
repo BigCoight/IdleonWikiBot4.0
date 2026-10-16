@@ -1,0 +1,231 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Event Shop Upgrade}}
+{{patchnote/bold|Golden Tome|0}}
+{{patchnote|Description| |Adds a new DMG Multi bonus type to the Tome in World 4|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Stamp Stack|0}}
+{{patchnote|Index| |1|1}}
+{{patchnote|Description| |Get +3 Stamp LVs every day for a random Stamp|1}}
+{{patchnote|Price| |30|1}}
+{{patchnote/bold|Bubble Broth|0}}
+{{patchnote|Index| |2|1}}
+{{patchnote|Description| |Get +5 LVs for a random Alchemy Bubble every day|1}}
+{{patchnote|Price| |20|1}}
+{{patchnote/bold|Equinox Enhancement|0}}
+{{patchnote|Index| |3|1}}
+{{patchnote|Description| |Get 1.5x faster Bar Fill Rate in Equinox Valley in World 3|1}}
+{{patchnote|Price| |15|1}}
+{{patchnote/bold|Supreme Wiring|0}}
+{{patchnote|Index| |4|1}}
+{{patchnote|Description| |+2% Printer Output per day, taking new sample resets this|1}}
+{{patchnote|Price| |45|1}}
+{{patchnote/bold|Sleepy Joe Armstrong|0}}
+{{patchnote|Index| |5|1}}
+{{patchnote|Description| |+20% AFK Gains for all things IdleOn related|1}}
+{{patchnote|Price| |25|1}}
+{{patchnote/bold|Village Encouragement|0}}
+{{patchnote|Index| |6|1}}
+{{patchnote|Description| |All Villagers in World 5 Camp get 1.25x EXP Gain|1}}
+{{patchnote|Price| |40|1}}
+{{patchnote/bold|Gilded Vote Button|0}}
+{{patchnote|Index| |7|1}}
+{{patchnote|Description| |Get +17% higher Ballot Bonus Multi from Voting|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Extra Page|0}}
+{{patchnote|Index| |8|1}}
+{{patchnote|Description| |Get +1 more Filter Page. Find it on the left side of Cards|1}}
+{{patchnote|Price| |20|1}}
+{{patchnote/bold|Coin Stacking|0}}
+{{patchnote|Index| |9|1}}
+{{patchnote|Description| |Get a 1.50x multiplier to ALL coin gain, and profit big time!|1}}
+{{patchnote|Price| |15|1}}
+{{patchnote/bold|Storage Chest|0}}
+{{patchnote|Index| |10|1}}
+{{patchnote|Description| |Get +12 storage slots for your storage chest|1}}
+{{patchnote|Price| |20|1}}
+{{patchnote/bold|Storage Vault|0}}
+{{patchnote|Index| |11|1}}
+{{patchnote|Description| |Get +16 storage slots for your storage chest|1}}
+{{patchnote|Price| |40|1}}
+{{patchnote/bold|Secret Pouch|0}}
+{{patchnote|Index| |12|1}}
+{{patchnote|Description| |Get +3 Inventory slots for your Items Backpack|1}}
+{{patchnote|Price| |30|1}}
+{{patchnote/bold|Ribbon Connoisseur|0}}
+{{patchnote|Index| |13|1}}
+{{patchnote|Description| |Get +3 more ribbons every day for your Ribbon Shelf|1}}
+{{patchnote|Price| |60|1}}
+{{patchnote/bold|Golden Square|0}}
+{{patchnote|Index| |14|1}}
+{{patchnote|Description| |Get +1 Trimmed Construction slot, which has 3x speed!|1}}
+{{patchnote|Price| |23|1}}
+{{patchnote/bold|Summoning Star|0}}
+{{patchnote|Index| |15|1}}
+{{patchnote|Description| |Get +10 Summoning Doublers, used on Summoning Upgrades!|1}}
+{{patchnote|Price| |50|1}}
+{{patchnote/bold|Royal Vote Button|0}}
+{{patchnote|Index| |16|1}}
+{{patchnote|Description| |Get +30% higher Ballot Bonus Multi instead of +17%|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Another Page|0}}
+{{patchnote|Index| |17|1}}
+{{patchnote|Description| |Get +1 more Filter Page. Find it on the left side of Cards|1}}
+{{patchnote|Price| |50|1}}
+{{patchnote/bold|Extra Exaltedness|0}}
+{{patchnote|Index| |18|1}}
+{{patchnote|Description| |Get +1 Exalted Stamp use, and +20% Exalt Bonus.|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Smiley Statue|0}}
+{{patchnote|Index| |19|1}}
+{{patchnote|Description| |All statues give 1.30x higher bonuses, forever!|1}}
+{{patchnote|Price| |90|1}}
+{{patchnote/bold|Government Subsidy|0}}
+{{patchnote|Index| |20|1}}
+{{patchnote|Description| |Get 1.60x more coins from defeating monsters!|1}}
+{{patchnote|Price| |17|1}}
+{{patchnote/bold|Automated Mail|0}}
+{{patchnote|Index| |21|1}}
+{{patchnote|Description| |Get +5 Boxes at the Post Office every day you play!|1}}
+{{patchnote|Price| |15|1}}
+{{patchnote/bold|Friendly Slot|0}}
+{{patchnote|Index| |22|1}}
+{{patchnote|Description| |Adds +1 more slot for your Friend Bonuses in Codex!|1}}
+{{patchnote|Price| |12|1}}
+{{patchnote/bold|Fossil Meritocracy|0}}
+{{patchnote|Index| |23|1}}
+{{patchnote|Description| |Get +20% higher Meritocracy Bonus in World 7|1}}
+{{patchnote|Price| |45|1}}
+{{patchnote/bold|Bonus Points|0}}
+{{patchnote|Index| |24|1}}
+{{patchnote|Description| |You now earn 1.5x PTS for the Hoops and Darts shops!|1}}
+{{patchnote|Price| |20|1}}
+{{patchnote/bold|Coolral|0}}
+{{patchnote|Index| |25|1}}
+{{patchnote|Description| |Boosts daily gain for the Coral Reef in W7 by 1.30x|1}}
+{{patchnote|Price| |30|1}}
+{{patchnote/bold|Plain Showcase|0}}
+{{patchnote|Index| |26|1}}
+{{patchnote|Description| |Get +1 more trophy slot for the Gallery in World 7|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Singed Tome|0}}
+{{patchnote|Index| |27|1}}
+{{patchnote|Description| |Adds a new Drop Rate Multi bonus to the Tome in World 4|1}}
+{{patchnote|Price| |125|1}}
+{{patchnote/bold|Higgs Boson|0}}
+{{patchnote|Index| |28|1}}
+{{patchnote|Description| |All atoms have a +20 higher Max LV|1}}
+{{patchnote|Price| |150|1}}
+{{patchnote/bold|Worldclass Showcase|0}}
+{{patchnote|Index| |29|1}}
+{{patchnote|Description| |Turns a Gallery Slot in World 7 to Grade 4|1}}
+{{patchnote|Price| |180|1}}
+{{patchnote/bold|King of the Rack|0}}
+{{patchnote|Index| |30|1}}
+{{patchnote|Description| |+10% Hat Rack Bonus Multi|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Omega Bubble|0}}
+{{patchnote|Index| |31|1}}
+{{patchnote|Description| |Kattlekruk divinity gives 1.50x more daily bubbles|1}}
+{{patchnote|Price| |90|1}}
+{{patchnote/bold|Legend Scroll|0}}
+{{patchnote|Index| |32|1}}
+{{patchnote|Description| |Get +2 more Legend Talent PTS for World 7|1}}
+{{patchnote|Price| |25|1}}
+{{patchnote/bold|Kaleidoscope|0}}
+{{patchnote|Index| |33|1}}
+{{patchnote|Description| |Gives you 1 more Kaleidoscope for Research in World 7|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Magnifying Glass|0}}
+{{patchnote|Index| |34|1}}
+{{patchnote|Description| |Gives you 1 more Magnifier for Research in World 7|1}}
+{{patchnote|Price| |25|1}}
+{{patchnote/bold|Keen Observations|0}}
+{{patchnote|Index| |35|1}}
+{{patchnote|Description| |Get +3 more Daily Attempts at finding Observations!|1}}
+{{patchnote|Price| |33|1}}
+{{patchnote/bold|Shape Obsession|0}}
+{{patchnote|Index| |36|1}}
+{{patchnote|Description| |Get +1 more Shape for your Research Grid in World 7|1}}
+{{patchnote|Price| |200|1}}
+{{patchnote/bold|Rift Guy Sticker|0}}
+{{patchnote|Index| |37|1}}
+{{patchnote|Description| |Increases all Sticker Bonuses by +30%|1}}
+{{patchnote|Price| |75|1}}
+{{patchnote/bold|Glimbo Coupon|0}}
+{{patchnote|Index| |38|1}}
+{{patchnote|Description| |Lowers the cost of all Glimbo Trades in World 7 by 25%|1}}
+{{patchnote|Price| |60|1}}
+{{patchnote/bold|Tiny Cog Twins|0}}
+{{patchnote|Index| |39|1}}
+{{patchnote|Description| |Daily producion of Tiny Cogs is now double!|1}}
+{{patchnote|Price| |175|1}}
+{{patchnote/bold|Glimbo VIP Pass|0}}
+{{patchnote|Index| |40|1}}
+{{patchnote|Description| |Each Glimbo Trade boosts Vault Max LV by +2 not +1|1}}
+{{patchnote|Price| |199|1}}
+{{patchnote/bold|Golden Registrant|0}}
+{{patchnote|Index| |41|1}}
+{{patchnote|Description| |Registering for Grand Tournament gives 1000 Gold Balls|1}}
+{{patchnote|Price| |15|1}}
+{{patchnote/bold|Glass Dice|0}}
+{{patchnote|Index| |42|1}}
+{{patchnote|Description| |+50% total Crystal Mob Spawn Chance|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Magnate Exotica|0}}
+{{patchnote|Index| |43|1}}
+{{patchnote|Description| |+8 weekly Exotic Market purchases and +30% are free|1}}
+{{patchnote|Price| |170|1}}
+{{patchnote/bold|Minehead Money|0}}
+{{patchnote|Index| |44|1}}
+{{patchnote|Description| |Earn 2x more currency for World 7's Depth Charge|1}}
+{{patchnote|Price| |35|1}}
+{{patchnote/bold|Sushi Stackz|0}}
+{{patchnote|Index| |45|1}}
+{{patchnote|Description| |Earn 2x more currency for World 7's Sushi Station|1}}
+{{patchnote|Price| |20|1}}
+{{patchnote/bold|Research Registrant|0}}
+{{patchnote|Index| |46|1}}
+{{patchnote|Description| |Registering for Tournament gives 12hrs Research gains|1}}
+{{patchnote|Price| |150|1}}
+{{patchnote/bold|Monumental Reverence|0}}
+{{patchnote|Index| |47|1}}
+{{patchnote|Description| |+100 LVs for all Monument bonuses every day forever|1}}
+{{patchnote|Price| |175|1}}
+{{patchnote/bold|Noble Sluggo|0}}
+{{patchnote|Index| |48|1}}
+{{patchnote|Description| |Roams your dock, giving 1.50x Artifact Find chance|1}}
+{{patchnote|Price| |90|1}}
+{{patchnote/bold|Doggie Sticker|0}}
+{{patchnote|Index| |49|1}}
+{{patchnote|Description| |Boosts Sticker odds by 2x daily, resets when finding one|1}}
+{{patchnote|Price| |250|1}}
+{{patchnote/bold|6 Star Cardifiers|0}}
+{{patchnote|Index| |50|1}}
+{{patchnote|Description| |Gives you EIGHT usable 6star cardifiers!|1}}
+{{patchnote|Price| |200|1}}
+{{patchnote/bold|Elegant Ribbons|0}}
+{{patchnote|Index| |51|1}}
+{{patchnote|Description| |New ribbons have 25% chance to be +1 Tier higher!|1}}
+{{patchnote|Price| |190|1}}
+{{patchnote/bold|Fishmaxxing|0}}
+{{patchnote|Index| |52|1}}
+{{patchnote|Description| |5x Fish and 75% cheaper upgrades for Poppy!|1}}
+{{patchnote|Price| |275|1}}
+{{patchnote/bold|Dough Roller|0}}
+{{patchnote|Index| |53|1}}
+{{patchnote|Description| |2x Cooking Speed|1}}
+{{patchnote|Price| |50|1}}
+{{patchnote/bold|Bejeweled Ladle|0}}
+{{patchnote|Index| |54|1}}
+{{patchnote|Description| |+5 Purple and Yellow PTS for Cooking Mastery!|1}}
+{{patchnote|Price| |250|1}}
+{{patchnote/bold|Boat Discount|0}}
+{{patchnote|Index| |55|1}}
+{{patchnote|Description| |All sailing boat upgrades are 30% cheaper|1}}
+{{patchnote|Price| |100|1}}
+|}
+
+</div></div>

@@ -2826,7 +2826,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                43
+                53
             ]
         }),
         new AlchemyLiquidShopCostBase(242, <AlchemyLiquidShopCostModel>{
@@ -2837,7 +2837,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                361
+                551
             ]
         }),
         new AlchemyLiquidShopCostBase(243, <AlchemyLiquidShopCostModel>{
@@ -2848,7 +2848,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                3071
+                5788
             ]
         }),
         new AlchemyLiquidShopCostBase(244, <AlchemyLiquidShopCostModel>{
@@ -2859,7 +2859,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                26100
+                60775
             ]
         }),
         new AlchemyLiquidShopCostBase(245, <AlchemyLiquidShopCostModel>{
@@ -2870,7 +2870,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                221853
+                638141
             ]
         }),
         new AlchemyLiquidShopCostBase(246, <AlchemyLiquidShopCostModel>{
@@ -2881,7 +2881,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                1885748
+                6700478
             ]
         }),
         new AlchemyLiquidShopCostBase(247, <AlchemyLiquidShopCostModel>{
@@ -2892,7 +2892,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                16028854
+                70355021
             ]
         }),
         new AlchemyLiquidShopCostBase(248, <AlchemyLiquidShopCostModel>{
@@ -2903,7 +2903,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                136245263
+                738727722
             ]
         }),
         new AlchemyLiquidShopCostBase(249, <AlchemyLiquidShopCostModel>{
@@ -2914,7 +2914,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                1158084731
+                7756641080
             ]
         }),
         new AlchemyLiquidShopCostBase(250, <AlchemyLiquidShopCostModel>{
@@ -2925,7 +2925,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                9843720217
+                81444731339
             ]
         }),
         new AlchemyLiquidShopCostBase(251, <AlchemyLiquidShopCostModel>{
@@ -2936,7 +2936,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                83671621845
+                855169679058
             ]
         }),
         new AlchemyLiquidShopCostBase(252, <AlchemyLiquidShopCostModel>{
@@ -2947,7 +2947,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                711208785681
+                8979281630111
             ]
         }),
         new AlchemyLiquidShopCostBase(253, <AlchemyLiquidShopCostModel>{
@@ -2958,7 +2958,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                6045274678287
+                94282457116162
             ]
         }),
         new AlchemyLiquidShopCostBase(254, <AlchemyLiquidShopCostModel>{
@@ -2969,7 +2969,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                51384834765442
+                989965799719699
             ]
         }),
         new AlchemyLiquidShopCostBase(255, <AlchemyLiquidShopCostModel>{
@@ -2980,7 +2980,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                436771095506259
+                1.0394640897056836e+16
             ]
         }),
         new AlchemyLiquidShopCostBase(256, <AlchemyLiquidShopCostModel>{
@@ -2991,7 +2991,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                3712554311803198
+                1.0914372941909678e+17
             ]
         }),
         new AlchemyLiquidShopCostBase(257, <AlchemyLiquidShopCostModel>{
@@ -3002,7 +3002,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                3.155671165032718e+16
+                1.1460091589005161e+18
             ]
         }),
         new AlchemyLiquidShopCostBase(258, <AlchemyLiquidShopCostModel>{
@@ -3013,7 +3013,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                2.68232049027781e+17
+                1.2033096168455418e+19
             ]
         }),
         new AlchemyLiquidShopCostBase(259, <AlchemyLiquidShopCostModel>{
@@ -3024,7 +3024,7 @@ export const initAlchemyLiquidShopCostRepo = () => {
                 "Liquid3"
             ],
             "costs": [
-                2.2799724167361385e+18
+                1.263475097687819e+20
             ]
         }),
         new AlchemyLiquidShopCostBase(260, <AlchemyLiquidShopCostModel>{
@@ -3689,222 +3689,222 @@ export const initAlchemyLiquidShopCostRepo = () => {
         }),
         new AlchemyLiquidShopCostBase(320, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 0,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                100000
             ]
         }),
         new AlchemyLiquidShopCostBase(321, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 1,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                370000
             ]
         }),
         new AlchemyLiquidShopCostBase(322, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 2,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                1369000
             ]
         }),
         new AlchemyLiquidShopCostBase(323, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 3,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                5065300
             ]
         }),
         new AlchemyLiquidShopCostBase(324, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 4,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                18741610
             ]
         }),
         new AlchemyLiquidShopCostBase(325, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 5,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                69343957
             ]
         }),
         new AlchemyLiquidShopCostBase(326, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 6,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                256572641
             ]
         }),
         new AlchemyLiquidShopCostBase(327, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 7,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                949318771
             ]
         }),
         new AlchemyLiquidShopCostBase(328, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 8,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                3512479454
             ]
         }),
         new AlchemyLiquidShopCostBase(329, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 9,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                12996173980
             ]
         }),
         new AlchemyLiquidShopCostBase(330, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 10,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                48085843724
             ]
         }),
         new AlchemyLiquidShopCostBase(331, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 11,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                177917621779
             ]
         }),
         new AlchemyLiquidShopCostBase(332, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 12,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                658295200584
             ]
         }),
         new AlchemyLiquidShopCostBase(333, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 13,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                2435692242161
             ]
         }),
         new AlchemyLiquidShopCostBase(334, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 14,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                9012061295995
             ]
         }),
         new AlchemyLiquidShopCostBase(335, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 15,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                33344626795182
             ]
         }),
         new AlchemyLiquidShopCostBase(336, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 16,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                123375119142172
             ]
         }),
         new AlchemyLiquidShopCostBase(337, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 17,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                456487940826036
             ]
         }),
         new AlchemyLiquidShopCostBase(338, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 18,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                1689005381056332
             ]
         }),
         new AlchemyLiquidShopCostBase(339, <AlchemyLiquidShopCostModel>{
             "item": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "purchase": 19,
             "liquids": [
-                "Liquid3"
+                "Liquid4"
             ],
             "costs": [
-                1
+                6249319909908428
             ]
         }),
         new AlchemyLiquidShopCostBase(340, <AlchemyLiquidShopCostModel>{

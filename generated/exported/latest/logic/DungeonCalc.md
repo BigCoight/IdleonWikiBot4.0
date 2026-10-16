@@ -37,7 +37,9 @@
 ```python
 StampBonus_value = max(0.6, 1 - StampBonus("GoldBallz") / 100)
 ArcadeUpg_entry = save.ArcadeUpg[floor(t)]
-if ArcadeUpg_entry == 100:
+if ArcadeUpg_entry == 101:
+    return 2
+elif ArcadeUpg_entry == 100:
     return 5
 elif t == 39:
     return round(StampBonus_value * (5 + 3 * ArcadeUpg_entry))

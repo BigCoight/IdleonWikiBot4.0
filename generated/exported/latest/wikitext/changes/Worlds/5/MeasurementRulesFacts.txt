@@ -1,0 +1,24 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Measurement Rules Facts}}
+{{patchnote/bold|measurements|0}}
+{{patchnote/bold|Types|1}}
+{{patchnote|0| |(log(max(L, 1)) / 2.30259)|2}}
+{{patchnote|1| |L/14|2}}
+{{patchnote|2| |L/500|2}}
+{{patchnote|3| |L/2500|2}}
+{{patchnote|4| |L/5000+max(0,L-18000)/1500|2}}
+{{patchnote|6| |L/125|2}}
+{{patchnote|7| |(log(max(L, 1)) / 2.30259)/2|2}}
+{{patchnote|8| |L/150|2}}
+{{patchnote|9| |L/6|2}}
+{{patchnote|10| |max(0,(log(max(L, 1)) / 2.30259)-2)|2}}
+{{patchnote|Below| |5|1}}
+{{patchnote|Low| |18|1}}
+{{patchnote|High| |8|1}}
+{{patchnote|Per| |100|1}}
+|}
+
+</div></div>

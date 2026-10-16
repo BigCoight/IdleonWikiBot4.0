@@ -106,7 +106,7 @@ SushiStuff("CurrencyperHR", 0, 0)
 ### CurrencyMulti
 
 ```python
-(1 + ArcadeBonus(67 = +{% Sushi Bucks) / 100)
+(1 + ArcadeBonus(67 = }x Sushi Bucks) / 100)
     * (1 + 100 * Summoning("EventShopOwned", 45, 0) / 100)
     * SushiStuff("ComboMulti", 0, 0)
     * pow(1.1, SushiStuff("UniqueSushi", 0, 0))
@@ -596,11 +596,14 @@ floor(1 + (min(2, t) + min(4, t)
 **Inputs:** `t`
 
 ```python
-CustomLists.SushiUPG[floor(t)][3]
+if round(t) in save.Spelunk[52] then 2
+    * CustomLists.SushiUPG[floor(t)][3]
+    * save.Sushi[2][floor(t)]
+    else CustomLists.SushiUPG[floor(t)][3]
     * save.Sushi[2][floor(t)]
 ```
 
-**Reads:** `CustomLists`, `Sushi`  
+**Reads:** `CustomLists`, `Spelunk`, `Sushi`  
 
 ### ViewTiersUnlocked
 

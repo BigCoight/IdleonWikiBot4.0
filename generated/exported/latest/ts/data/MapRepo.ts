@@ -3883,7 +3883,7 @@ export const initMapRepo = () => {
                 },
                 {
                     "toMap": 13,
-                    "scene": new GameText("uAquaB9")
+                    "scene": new GameText("uAquaB10")
                 }
             ],
             "npcNodes": []
@@ -3891,7 +3891,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB10", <MapModel>{
             "id": 324,
             "internalName": "uAquaB10",
-            "name": new GameText("fillername"),
+            "name": new GameText("Molten Edge"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b10",
             "portalRequirements": [
@@ -3899,14 +3899,14 @@ export const initMapRepo = () => {
             ],
             "maxOnScreen": 22,
             "mainNpc": "",
-            "afkTargetSide": "",
+            "afkTargetSide": "Spelunking6",
             "transitions": [
                 {
-                    "toMap": 15,
+                    "toMap": 8,
                     "scene": new GameText("uAquaB9")
                 },
                 {
-                    "toMap": 16,
+                    "toMap": 9,
                     "scene": new GameText("uAquaB10")
                 }
             ],

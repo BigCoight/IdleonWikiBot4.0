@@ -1,0 +1,2130 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Alchemy Liquid Shop Cost}}
+{{patchnote/bold|0:0|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|0:1|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 22|1}}
+{{patchnote/bold|0:2|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 48|1}}
+{{patchnote/bold|0:3|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 106|1}}
+{{patchnote/bold|0:4|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 234|1}}
+{{patchnote/bold|0:5|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 515|1}}
+{{patchnote/bold|0:6|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1134|1}}
+{{patchnote/bold|0:7|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2494|1}}
+{{patchnote/bold|0:8|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 5488|1}}
+{{patchnote/bold|0:9|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 12073|1}}
+{{patchnote/bold|0:10|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 26560|1}}
+{{patchnote/bold|0:11|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 58432|1}}
+{{patchnote/bold|0:12|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 128550|1}}
+{{patchnote/bold|0:13|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 282810|1}}
+{{patchnote/bold|0:14|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 622182|1}}
+{{patchnote/bold|0:15|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1368801|1}}
+{{patchnote/bold|0:16|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3011361|1}}
+{{patchnote/bold|0:17|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 6624995|1}}
+{{patchnote/bold|0:18|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 14574990|1}}
+{{patchnote/bold|0:19|0}}
+{{patchnote|Name| |MEDIOCRE OBOLS|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 32064977|1}}
+{{patchnote/bold|1:0|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 5|1}}
+{{patchnote/bold|1:1|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 11|1}}
+{{patchnote/bold|1:2|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 22|1}}
+{{patchnote/bold|1:3|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 46|1}}
+{{patchnote/bold|1:4|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 97|1}}
+{{patchnote/bold|1:5|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 204|1}}
+{{patchnote/bold|1:6|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 429|1}}
+{{patchnote/bold|1:7|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 901|1}}
+{{patchnote/bold|1:8|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1891|1}}
+{{patchnote/bold|1:9|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3971|1}}
+{{patchnote/bold|1:10|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 8340|1}}
+{{patchnote/bold|1:11|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 17514|1}}
+{{patchnote/bold|1:12|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 36779|1}}
+{{patchnote/bold|1:13|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 77236|1}}
+{{patchnote/bold|1:14|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 162196|1}}
+{{patchnote/bold|1:15|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 340612|1}}
+{{patchnote/bold|1:16|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 715284|1}}
+{{patchnote/bold|1:17|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1502097|1}}
+{{patchnote/bold|1:18|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3154404|1}}
+{{patchnote/bold|1:19|0}}
+{{patchnote|Item| |1|1}}
+{{patchnote|Name| |WEAK UPG STONE|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 6624248|1}}
+{{patchnote/bold|2:0|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|2:1|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|2:2|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2|1}}
+{{patchnote/bold|2:3|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3|1}}
+{{patchnote/bold|2:4|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 4|1}}
+{{patchnote/bold|2:5|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 5|1}}
+{{patchnote/bold|2:6|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 7|1}}
+{{patchnote/bold|2:7|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 9|1}}
+{{patchnote/bold|2:8|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 12|1}}
+{{patchnote/bold|2:9|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 17|1}}
+{{patchnote/bold|2:10|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 23|1}}
+{{patchnote/bold|2:11|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 32|1}}
+{{patchnote/bold|2:12|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 44|1}}
+{{patchnote/bold|2:13|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 60|1}}
+{{patchnote/bold|2:14|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 82|1}}
+{{patchnote/bold|2:15|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 112|1}}
+{{patchnote/bold|2:16|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 154|1}}
+{{patchnote/bold|2:17|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 211|1}}
+{{patchnote/bold|2:18|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 289|1}}
+{{patchnote/bold|2:19|0}}
+{{patchnote|Item| |2|1}}
+{{patchnote|Name| |DISTILLED WATER|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 396|1}}
+{{patchnote/bold|3:0|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 5|1}}
+{{patchnote/bold|3:1|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 38|1}}
+{{patchnote/bold|3:2|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 281|1}}
+{{patchnote/bold|3:3|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2109|1}}
+{{patchnote/bold|3:4|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 15820|1}}
+{{patchnote/bold|3:5|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 118652|1}}
+{{patchnote/bold|3:6|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 889893|1}}
+{{patchnote/bold|3:7|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 6674194|1}}
+{{patchnote/bold|3:8|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 50056458|1}}
+{{patchnote/bold|3:9|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 375423431|1}}
+{{patchnote/bold|3:10|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2815675735|1}}
+{{patchnote/bold|3:11|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 21117568016|1}}
+{{patchnote/bold|3:12|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 158381760120|1}}
+{{patchnote/bold|3:13|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1187863200903|1}}
+{{patchnote/bold|3:14|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 8908974006772|1}}
+{{patchnote/bold|3:15|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 66817305050790|1}}
+{{patchnote/bold|3:16|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 501129787880927|1}}
+{{patchnote/bold|3:17|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3758473409106955|1}}
+{{patchnote/bold|3:18|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2.818855056830216x10^16|1}}
+{{patchnote/bold|3:19|0}}
+{{patchnote|Item| |3|1}}
+{{patchnote|Name| |ONE MEASLY GEM|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2.114141292622662x10^17|1}}
+{{patchnote/bold|4:0|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 50|1}}
+{{patchnote/bold|4:1|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 65|1}}
+{{patchnote/bold|4:2|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 85|1}}
+{{patchnote/bold|4:3|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 110|1}}
+{{patchnote/bold|4:4|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 143|1}}
+{{patchnote/bold|4:5|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 186|1}}
+{{patchnote/bold|4:6|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 241|1}}
+{{patchnote/bold|4:7|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 314|1}}
+{{patchnote/bold|4:8|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 408|1}}
+{{patchnote/bold|4:9|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 530|1}}
+{{patchnote/bold|4:10|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 689|1}}
+{{patchnote/bold|4:11|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 896|1}}
+{{patchnote/bold|4:12|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1165|1}}
+{{patchnote/bold|4:13|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1514|1}}
+{{patchnote/bold|4:14|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1969|1}}
+{{patchnote/bold|4:15|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2559|1}}
+{{patchnote/bold|4:16|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3327|1}}
+{{patchnote/bold|4:17|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 4325|1}}
+{{patchnote/bold|4:18|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 5623|1}}
+{{patchnote/bold|4:19|0}}
+{{patchnote|Item| |4|1}}
+{{patchnote|Name| |STAR BOOK|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 7310|1}}
+{{patchnote/bold|5:0|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 15|1}}
+{{patchnote/bold|5:1|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 42|1}}
+{{patchnote/bold|5:2|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 118|1}}
+{{patchnote/bold|5:3|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 329|1}}
+{{patchnote/bold|5:4|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 922|1}}
+{{patchnote/bold|5:5|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2582|1}}
+{{patchnote/bold|5:6|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 7228|1}}
+{{patchnote/bold|5:7|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 20239|1}}
+{{patchnote/bold|5:8|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 56670|1}}
+{{patchnote/bold|5:9|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 158677|1}}
+{{patchnote/bold|5:10|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 444295|1}}
+{{patchnote/bold|5:11|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1244026|1}}
+{{patchnote/bold|5:12|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 3483274|1}}
+{{patchnote/bold|5:13|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 9753167|1}}
+{{patchnote/bold|5:14|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 27308868|1}}
+{{patchnote/bold|5:15|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 76464830|1}}
+{{patchnote/bold|5:16|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 214101525|1}}
+{{patchnote/bold|5:17|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 599484270|1}}
+{{patchnote/bold|5:18|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1678555955|1}}
+{{patchnote/bold|5:19|0}}
+{{patchnote|Item| |5|1}}
+{{patchnote|Name| |EXP BALLOON|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 4699956675|1}}
+{{patchnote/bold|6:0|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|6:1|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2|1}}
+{{patchnote/bold|6:2|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 4|1}}
+{{patchnote/bold|6:3|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 8|1}}
+{{patchnote/bold|6:4|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 16|1}}
+{{patchnote/bold|6:5|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 32|1}}
+{{patchnote/bold|6:6|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 64|1}}
+{{patchnote/bold|6:7|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 128|1}}
+{{patchnote/bold|6:8|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 256|1}}
+{{patchnote/bold|6:9|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 512|1}}
+{{patchnote/bold|6:10|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 1024|1}}
+{{patchnote/bold|6:11|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 2048|1}}
+{{patchnote/bold|6:12|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 4096|1}}
+{{patchnote/bold|6:13|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 8192|1}}
+{{patchnote/bold|6:14|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 16384|1}}
+{{patchnote/bold|6:15|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 32768|1}}
+{{patchnote/bold|6:16|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 65536|1}}
+{{patchnote/bold|6:17|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 131072|1}}
+{{patchnote/bold|6:18|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 262144|1}}
+{{patchnote/bold|6:19|0}}
+{{patchnote|Item| |6|1}}
+{{patchnote|Name| |SMALL DONATION|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1|1}}
+{{patchnote|Costs| |1) 524288|1}}
+{{patchnote/bold|7:0|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 20 · 2) 3|1}}
+{{patchnote/bold|7:1|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 50 · 2) 8|1}}
+{{patchnote/bold|7:2|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 125 · 2) 19|1}}
+{{patchnote/bold|7:3|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 313 · 2) 47|1}}
+{{patchnote/bold|7:4|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 781 · 2) 117|1}}
+{{patchnote/bold|7:5|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 1953 · 2) 293|1}}
+{{patchnote/bold|7:6|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 4883 · 2) 732|1}}
+{{patchnote/bold|7:7|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 12207 · 2) 1831|1}}
+{{patchnote/bold|7:8|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 30518 · 2) 4578|1}}
+{{patchnote/bold|7:9|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 76294 · 2) 11444|1}}
+{{patchnote/bold|7:10|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 190735 · 2) 28610|1}}
+{{patchnote/bold|7:11|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 476837 · 2) 71526|1}}
+{{patchnote/bold|7:12|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 1192093 · 2) 178814|1}}
+{{patchnote/bold|7:13|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 2980232 · 2) 447035|1}}
+{{patchnote/bold|7:14|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 7450581 · 2) 1117587|1}}
+{{patchnote/bold|7:15|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 18626451 · 2) 2793968|1}}
+{{patchnote/bold|7:16|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 46566129 · 2) 6984919|1}}
+{{patchnote/bold|7:17|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 116415322 · 2) 17462298|1}}
+{{patchnote/bold|7:18|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 291038305 · 2) 43655746|1}}
+{{patchnote/bold|7:19|0}}
+{{patchnote|Item| |7|1}}
+{{patchnote|Name| |DECENT OBOLS|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 727595761 · 2) 109139364|1}}
+{{patchnote/bold|8:0|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 3 · 2) 1|1}}
+{{patchnote/bold|8:1|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 4 · 2) 1|1}}
+{{patchnote/bold|8:2|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 5 · 2) 2|1}}
+{{patchnote/bold|8:3|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 7 · 2) 2|1}}
+{{patchnote/bold|8:4|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 9 · 2) 3|1}}
+{{patchnote/bold|8:5|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 11 · 2) 4|1}}
+{{patchnote/bold|8:6|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 14 · 2) 5|1}}
+{{patchnote/bold|8:7|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 19 · 2) 6|1}}
+{{patchnote/bold|8:8|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 24 · 2) 8|1}}
+{{patchnote/bold|8:9|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 32 · 2) 11|1}}
+{{patchnote/bold|8:10|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 41 · 2) 14|1}}
+{{patchnote/bold|8:11|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 54 · 2) 18|1}}
+{{patchnote/bold|8:12|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 70 · 2) 23|1}}
+{{patchnote/bold|8:13|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 91 · 2) 30|1}}
+{{patchnote/bold|8:14|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 118 · 2) 39|1}}
+{{patchnote/bold|8:15|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 154 · 2) 51|1}}
+{{patchnote/bold|8:16|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 200 · 2) 67|1}}
+{{patchnote/bold|8:17|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 260 · 2) 87|1}}
+{{patchnote/bold|8:18|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 337 · 2) 112|1}}
+{{patchnote/bold|8:19|0}}
+{{patchnote|Item| |8|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid1 · 2) Liquid2|1}}
+{{patchnote|Costs| |1) 439 · 2) 146|1}}
+{{patchnote/bold|9:0|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 5 · 2) 3|1}}
+{{patchnote/bold|9:1|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 11 · 2) 7|1}}
+{{patchnote/bold|9:2|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 24 · 2) 15|1}}
+{{patchnote/bold|9:3|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 53 · 2) 32|1}}
+{{patchnote/bold|9:4|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 117 · 2) 70|1}}
+{{patchnote/bold|9:5|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 258 · 2) 155|1}}
+{{patchnote/bold|9:6|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 567 · 2) 340|1}}
+{{patchnote/bold|9:7|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 1247 · 2) 748|1}}
+{{patchnote/bold|9:8|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 2744 · 2) 1646|1}}
+{{patchnote/bold|9:9|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 6036 · 2) 3622|1}}
+{{patchnote/bold|9:10|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 13280 · 2) 7968|1}}
+{{patchnote/bold|9:11|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 29216 · 2) 17530|1}}
+{{patchnote/bold|9:12|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 64275 · 2) 38565|1}}
+{{patchnote/bold|9:13|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 141405 · 2) 84843|1}}
+{{patchnote/bold|9:14|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 311091 · 2) 186655|1}}
+{{patchnote/bold|9:15|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 684400 · 2) 410640|1}}
+{{patchnote/bold|9:16|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 1505681 · 2) 903408|1}}
+{{patchnote/bold|9:17|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 3312498 · 2) 1987499|1}}
+{{patchnote/bold|9:18|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 7287495 · 2) 4372497|1}}
+{{patchnote/bold|9:19|0}}
+{{patchnote|Item| |9|1}}
+{{patchnote|Name| |GRAND OBOLS|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 16032489 · 2) 9619493|1}}
+{{patchnote/bold|10:0|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 1 · 2) 1|1}}
+{{patchnote/bold|10:1|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 1 · 2) 1|1}}
+{{patchnote/bold|10:2|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 1 · 2) 1|1}}
+{{patchnote/bold|10:3|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 2 · 2) 2|1}}
+{{patchnote/bold|10:4|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 2 · 2) 2|1}}
+{{patchnote/bold|10:5|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 2 · 2) 2|1}}
+{{patchnote/bold|10:6|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 3 · 2) 3|1}}
+{{patchnote/bold|10:7|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 3 · 2) 3|1}}
+{{patchnote/bold|10:8|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 4 · 2) 4|1}}
+{{patchnote/bold|10:9|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 5 · 2) 5|1}}
+{{patchnote/bold|10:10|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 6 · 2) 6|1}}
+{{patchnote/bold|10:11|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 7 · 2) 7|1}}
+{{patchnote/bold|10:12|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 8 · 2) 8|1}}
+{{patchnote/bold|10:13|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 10 · 2) 10|1}}
+{{patchnote/bold|10:14|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 11 · 2) 11|1}}
+{{patchnote/bold|10:15|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 14 · 2) 14|1}}
+{{patchnote/bold|10:16|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 16 · 2) 16|1}}
+{{patchnote/bold|10:17|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 19 · 2) 19|1}}
+{{patchnote/bold|10:18|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 23 · 2) 23|1}}
+{{patchnote/bold|10:19|0}}
+{{patchnote|Item| |10|1}}
+{{patchnote|Name| |BARGAIN TAG|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid2 · 2) Liquid3|1}}
+{{patchnote|Costs| |1) 27 · 2) 27|1}}
+{{patchnote/bold|11:0|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|11:1|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|11:2|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 2|1}}
+{{patchnote/bold|11:3|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 3|1}}
+{{patchnote/bold|11:4|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 4|1}}
+{{patchnote/bold|11:5|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 5|1}}
+{{patchnote/bold|11:6|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 7|1}}
+{{patchnote/bold|11:7|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 9|1}}
+{{patchnote/bold|11:8|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 12|1}}
+{{patchnote/bold|11:9|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 17|1}}
+{{patchnote/bold|11:10|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 23|1}}
+{{patchnote/bold|11:11|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 32|1}}
+{{patchnote/bold|11:12|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 44|1}}
+{{patchnote/bold|11:13|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 60|1}}
+{{patchnote/bold|11:14|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 82|1}}
+{{patchnote/bold|11:15|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 112|1}}
+{{patchnote/bold|11:16|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 154|1}}
+{{patchnote/bold|11:17|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 211|1}}
+{{patchnote/bold|11:18|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 289|1}}
+{{patchnote/bold|11:19|0}}
+{{patchnote|Item| |11|1}}
+{{patchnote|Name| |DENSE WATER|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 396|1}}
+{{patchnote/bold|12:0|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 5|1}}
+{{patchnote/bold|12:1|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 53|1}}
+{{patchnote/bold|12:2|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 551|1}}
+{{patchnote/bold|12:3|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 5788|1}}
+{{patchnote/bold|12:4|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 60775|1}}
+{{patchnote/bold|12:5|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 638141|1}}
+{{patchnote/bold|12:6|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 6700478|1}}
+{{patchnote/bold|12:7|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 70355021|1}}
+{{patchnote/bold|12:8|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 738727722|1}}
+{{patchnote/bold|12:9|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 7756641080|1}}
+{{patchnote/bold|12:10|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 81444731339|1}}
+{{patchnote/bold|12:11|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 855169679058|1}}
+{{patchnote/bold|12:12|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 8979281630111|1}}
+{{patchnote/bold|12:13|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 94282457116162|1}}
+{{patchnote/bold|12:14|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 989965799719699|1}}
+{{patchnote/bold|12:15|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1.0394640897056836x10^16|1}}
+{{patchnote/bold|12:16|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1.0914372941909678x10^17|1}}
+{{patchnote/bold|12:17|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1.1460091589005161x10^18|1}}
+{{patchnote/bold|12:18|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1.2033096168455418x10^19|1}}
+{{patchnote/bold|12:19|0}}
+{{patchnote|Item| |12|1}}
+{{patchnote|Name| |A PAIR OF GEMS|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1.263475097687819x10^20|1}}
+{{patchnote/bold|13:0|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:1|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:2|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:3|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:4|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:5|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:6|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:7|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:8|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:9|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:10|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:11|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:12|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:13|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:14|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:15|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:16|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:17|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:18|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|13:19|0}}
+{{patchnote|Item| |13|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|14:0|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:1|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:2|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:3|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:4|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:5|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:6|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:7|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:8|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:9|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:10|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:11|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:12|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:13|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:14|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:15|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:16|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:17|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:18|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|14:19|0}}
+{{patchnote|Item| |14|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|15:0|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:1|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:2|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:3|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:4|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:5|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:6|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:7|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:8|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:9|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:10|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:11|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:12|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:13|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:14|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:15|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:16|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:17|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:18|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|15:19|0}}
+{{patchnote|Item| |15|1}}
+{{patchnote|Name| |EMPTY SPACE|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 1|1}}
+{{patchnote/bold|16:0|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 100000|1}}
+{{patchnote/bold|16:1|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 370000|1}}
+{{patchnote/bold|16:2|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 1369000|1}}
+{{patchnote/bold|16:3|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 5065300|1}}
+{{patchnote/bold|16:4|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 18741610|1}}
+{{patchnote/bold|16:5|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 69343957|1}}
+{{patchnote/bold|16:6|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 256572641|1}}
+{{patchnote/bold|16:7|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 949318771|1}}
+{{patchnote/bold|16:8|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 3512479454|1}}
+{{patchnote/bold|16:9|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 12996173980|1}}
+{{patchnote/bold|16:10|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 48085843724|1}}
+{{patchnote/bold|16:11|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 177917621779|1}}
+{{patchnote/bold|16:12|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 658295200584|1}}
+{{patchnote/bold|16:13|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 2435692242161|1}}
+{{patchnote/bold|16:14|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 9012061295995|1}}
+{{patchnote/bold|16:15|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 33344626795182|1}}
+{{patchnote/bold|16:16|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 123375119142172|1}}
+{{patchnote/bold|16:17|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 456487940826036|1}}
+{{patchnote/bold|16:18|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 1689005381056332|1}}
+{{patchnote/bold|16:19|0}}
+{{patchnote|Item| |16|1}}
+{{patchnote|Name| |LUMINOUS SHELL|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid4|1}}
+{{patchnote|Costs| |1) 6249319909908428|1}}
+{{patchnote/bold|17:0|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 3|1}}
+{{patchnote/bold|17:1|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |1|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 4|1}}
+{{patchnote/bold|17:2|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |2|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 5|1}}
+{{patchnote/bold|17:3|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |3|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 6|1}}
+{{patchnote/bold|17:4|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |4|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 8|1}}
+{{patchnote/bold|17:5|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |5|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 10|1}}
+{{patchnote/bold|17:6|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |6|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 13|1}}
+{{patchnote/bold|17:7|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |7|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 16|1}}
+{{patchnote/bold|17:8|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |8|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 20|1}}
+{{patchnote/bold|17:9|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |9|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 26|1}}
+{{patchnote/bold|17:10|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |10|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 33|1}}
+{{patchnote/bold|17:11|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |11|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 42|1}}
+{{patchnote/bold|17:12|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |12|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 53|1}}
+{{patchnote/bold|17:13|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |13|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 67|1}}
+{{patchnote/bold|17:14|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |14|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 85|1}}
+{{patchnote/bold|17:15|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |15|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 108|1}}
+{{patchnote/bold|17:16|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |16|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 137|1}}
+{{patchnote/bold|17:17|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |17|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 174|1}}
+{{patchnote/bold|17:18|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |18|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 222|1}}
+{{patchnote/bold|17:19|0}}
+{{patchnote|Item| |17|1}}
+{{patchnote|Name| |TALENT POINT|1}}
+{{patchnote|Purchase| |19|1}}
+{{patchnote|Liquids| |1) Liquid3|1}}
+{{patchnote|Costs| |1) 281|1}}
+|}
+
+</div></div>

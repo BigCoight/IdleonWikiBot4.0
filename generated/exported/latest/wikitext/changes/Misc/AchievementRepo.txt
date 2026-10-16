@@ -1,0 +1,1363 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Blunder Hills}}
+{{patchnote/bold|Learn 2 Forge|0}}
+{{patchnote|Index|(no such field)|0|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|0|1}}
+{{patchnote/bold|Another Me!|0}}
+{{patchnote|Index|(no such field)|1|1}}
+{{patchnote|Steam index|(no such field)|14|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|2|1}}
+{{patchnote/bold|Sleepy Gamer|0}}
+{{patchnote|Index|(no such field)|2|1}}
+{{patchnote|Steam index|(no such field)|46|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|1|1}}
+{{patchnote/bold|Classy!|0}}
+{{patchnote|Index|(no such field)|3|1}}
+{{patchnote|Steam index|(no such field)|45|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|3|1}}
+{{patchnote/bold|Hitting the Mark|0}}
+{{patchnote|Index|(no such field)|4|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|4|1}}
+{{patchnote/bold|Learn 2 Entertain|0}}
+{{patchnote|Index|(no such field)|5|1}}
+{{patchnote|Steam index|(no such field)|43|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|5|1}}
+{{patchnote/bold|5 'hunned Copper|0}}
+{{patchnote|Index|(no such field)|6|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|6|1}}
+{{patchnote/bold|Rookie Player|0}}
+{{patchnote|Index|(no such field)|7|1}}
+{{patchnote|Steam index|(no such field)|3|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|8|1}}
+{{patchnote/bold|1.5 Ki'log'grams|0}}
+{{patchnote|Index|(no such field)|8|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|9|1}}
+{{patchnote/bold|Small Savings|0}}
+{{patchnote|Index|(no such field)|9|1}}
+{{patchnote|Steam index|(no such field)|9|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|10|1}}
+{{patchnote/bold|Copper Quipment|0}}
+{{patchnote|Index|(no such field)|10|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|11|1}}
+{{patchnote/bold|The Sculpture Within|0}}
+{{patchnote|Index|(no such field)|11|1}}
+{{patchnote|Steam index|(no such field)|0|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|12|1}}
+{{patchnote/bold|Card Collector|0}}
+{{patchnote|Index|(no such field)|12|1}}
+{{patchnote|Steam index|(no such field)|20|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|13|1}}
+{{patchnote/bold|Do What You're Told|0}}
+{{patchnote|Index|(no such field)|13|1}}
+{{patchnote|Steam index|(no such field)|17|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|14|1}}
+{{patchnote/bold|Learn 2 Translate|0}}
+{{patchnote|Index|(no such field)|14|1}}
+{{patchnote|Steam index|(no such field)|44|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|15|1}}
+{{patchnote/bold|Wode Together|0}}
+{{patchnote|Index|(no such field)|15|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|16|1}}
+{{patchnote/bold|2 Tons of Iron|0}}
+{{patchnote|Index|(no such field)|16|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|17|1}}
+{{patchnote/bold|Giga Decimation|0}}
+{{patchnote|Index|(no such field)|17|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|20|1}}
+{{patchnote/bold|Shut it Poochy|0}}
+{{patchnote|Index|(no such field)|18|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|21|1}}
+{{patchnote/bold|Average Player|0}}
+{{patchnote|Index|(no such field)|19|1}}
+{{patchnote|Steam index|(no such field)|4|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|22|1}}
+{{patchnote/bold|Slimeicidal Endeavor|0}}
+{{patchnote|Index|(no such field)|20|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|23|1}}
+{{patchnote/bold|Right to Bear Iron|0}}
+{{patchnote|Index|(no such field)|21|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|24|1}}
+{{patchnote/bold|5-6 Pick up Sticks|0}}
+{{patchnote|Index|(no such field)|22|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|25|1}}
+{{patchnote/bold|20 Bundles of Jungle|0}}
+{{patchnote|Index|(no such field)|23|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|26|1}}
+{{patchnote/bold|Colosseum Contender|0}}
+{{patchnote|Index|(no such field)|24|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|27|1}}
+{{patchnote/bold|Crystal Beatdown|0}}
+{{patchnote|Index|(no such field)|25|1}}
+{{patchnote|Steam index|(no such field)|33|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|28|1}}
+{{patchnote/bold|Ten Trips of Gold|0}}
+{{patchnote|Index|(no such field)|26|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|29|1}}
+{{patchnote/bold|Minecart Maniac|0}}
+{{patchnote|Index|(no such field)|27|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|30|1}}
+{{patchnote/bold|Spike Minigame Master|0}}
+{{patchnote|Index|(no such field)|28|1}}
+{{patchnote|Steam index|(no such field)|27|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|31|1}}
+{{patchnote/bold|Anvil Expansion|0}}
+{{patchnote|Index|(no such field)|29|1}}
+{{patchnote|Steam index|(no such field)|23|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|32|1}}
+{{patchnote/bold|Steppin' on the Rats|0}}
+{{patchnote|Index|(no such field)|30|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|33|1}}
+{{patchnote/bold|Tree Top Dropout|0}}
+{{patchnote|Index|(no such field)|31|1}}
+{{patchnote|Steam index|(no such field)|28|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|34|1}}
+{{patchnote/bold|Naked and Unafraid|0}}
+{{patchnote|Index|(no such field)|32|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|35|1}}
+{{patchnote/bold|House Flipper|0}}
+{{patchnote|Index|(no such field)|33|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|36|1}}
+{{patchnote/bold|Platinum 200G|0}}
+{{patchnote|Index|(no such field)|34|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|37|1}}
+{{patchnote/bold|Guild Member|0}}
+{{patchnote|Index|(no such field)|35|1}}
+{{patchnote|Steam index|(no such field)|12|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|39|1}}
+{{patchnote/bold|Boss Buster|0}}
+{{patchnote|Index|(no such field)|36|1}}
+{{patchnote|Steam index|(no such field)|25|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|40|1}}
+{{patchnote/bold|Nutty Crafter|0}}
+{{patchnote|Index|(no such field)|37|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|43|1}}
+{{patchnote/bold|Minecart Master|0}}
+{{patchnote|Index|(no such field)|38|1}}
+{{patchnote|Steam index|(no such field)|29|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|44|1}}
+{{patchnote/bold|Choppin' to the Beat|0}}
+{{patchnote|Index|(no such field)|39|1}}
+{{patchnote|Steam index|(no such field)|30|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|45|1}}
+{{patchnote/bold|Decked Out in Gold|0}}
+{{patchnote|Index|(no such field)|40|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|3|1}}
+{{patchnote|Display order|(no such field)|46|1}}
+{{patchnote/bold|Nice Fur Suit|0}}
+{{patchnote|Index|(no such field)|41|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|47|1}}
+{{patchnote/bold|Half a Mill-log|0}}
+{{patchnote|Index|(no such field)|42|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|48|1}}
+{{patchnote/bold|Bad Doggy!|0}}
+{{patchnote|Index|(no such field)|43|1}}
+{{patchnote|Steam index|(no such field)|36|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|50|1}}
+{{patchnote/bold|Two-Time Savior|0}}
+{{patchnote|Index|(no such field)|44|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|51|1}}
+{{patchnote/bold|Million Null 'n Void|0}}
+{{patchnote|Index|(no such field)|45|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|52|1}}
+{{patchnote/bold|Lucky 7s|0}}
+{{patchnote|Index|(no such field)|46|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|54|1}}
+{{patchnote/bold|What a View!|0}}
+{{patchnote|Index|(no such field)|47|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|55|1}}
+{{patchnote/bold|Cavernous Nook|0}}
+{{patchnote|Index|(no such field)|48|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|56|1}}
+{{patchnote/bold|Seriousleaf-ast!|0}}
+{{patchnote|Index|(no such field)|49|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|57|1}}
+{{patchnote/bold|Peanut Pioneer|0}}
+{{patchnote|Index|(no such field)|50|1}}
+{{patchnote|Steam index|(no such field)|39|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|58|1}}
+{{patchnote/bold|Meel Time!|0}}
+{{patchnote|Index|(no such field)|51|1}}
+{{patchnote|Steam index|(no such field)|40|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|59|1}}
+{{patchnote/bold|Pro Gamer Move|0}}
+{{patchnote|Index|(no such field)|52|1}}
+{{patchnote|Steam index|(no such field)|38|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|60|1}}
+{{patchnote/bold|Meet the Dev|0}}
+{{patchnote|Index|(no such field)|53|1}}
+{{patchnote|Steam index|(no such field)|41|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|61|1}}
+{{patchnote/bold|Heyo!|0}}
+{{patchnote|Index|(no such field)|54|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|7|1}}
+{{patchnote/bold|Anothervil Expansion|0}}
+{{patchnote|Index|(no such field)|55|1}}
+{{patchnote|Steam index|(no such field)|24|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|49|1}}
+{{patchnote/bold|Based Roots|0}}
+{{patchnote|Index|(no such field)|56|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|38|1}}
+{{patchnote/bold|Dungeon Pinch|0}}
+{{patchnote|Index|(no such field)|57|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|18|1}}
+{{patchnote/bold|Big Frog Angry|0}}
+{{patchnote|Index|(no such field)|58|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|19|1}}
+{{patchnote/bold|Big Frog Furious|0}}
+{{patchnote|Index|(no such field)|59|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|42|1}}
+{{patchnote/bold|Big Frog Big Sad|0}}
+{{patchnote|Index|(no such field)|60|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|53|1}}
+{{patchnote/bold|2 minute meal|0}}
+{{patchnote|Index|(no such field)|61|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|41|1}}
+{{patchnote/bold|Big Frog Big Mad|0}}
+{{patchnote|Index|(no such field)|62|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|62|1}}
+|}
+
+{{patchnote/head|changed=Yum-Yum Desert}}
+{{patchnote/bold|Down by the Desert|0}}
+{{patchnote|Index|(no such field)|70|1}}
+{{patchnote|Steam index|(no such field)|1|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|70|1}}
+{{patchnote/bold|Elite Player|0}}
+{{patchnote|Index|(no such field)|71|1}}
+{{patchnote|Steam index|(no such field)|5|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|2|1}}
+{{patchnote/bold|Retirement Fund|0}}
+{{patchnote|Index|(no such field)|72|1}}
+{{patchnote|Steam index|(no such field)|10|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|3|1}}
+{{patchnote/bold|More and More Me!|0}}
+{{patchnote|Index|(no such field)|73|1}}
+{{patchnote|Steam index|(no such field)|15|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|1|1}}
+{{patchnote/bold|Golden Fly|0}}
+{{patchnote|Index|(no such field)|74|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|4|1}}
+{{patchnote/bold|Hammer Bub|0}}
+{{patchnote|Index|(no such field)|75|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|5|1}}
+{{patchnote/bold|Wassup Yo!|0}}
+{{patchnote|Index|(no such field)|76|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|6|1}}
+{{patchnote/bold|Gold School|0}}
+{{patchnote|Index|(no such field)|77|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|7|1}}
+{{patchnote/bold|Buzz Buzz|0}}
+{{patchnote|Index|(no such field)|78|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|8|1}}
+{{patchnote/bold|Careful, it's Sharp!|0}}
+{{patchnote|Index|(no such field)|79|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|9|1}}
+{{patchnote/bold|Hybernation|0}}
+{{patchnote|Index|(no such field)|80|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|3|1}}
+{{patchnote|Display order|(no such field)|10|1}}
+{{patchnote/bold|Vial Noob|0}}
+{{patchnote|Index|(no such field)|81|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|11|1}}
+{{patchnote/bold|Specializational!|0}}
+{{patchnote|Index|(no such field)|82|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|12|1}}
+{{patchnote/bold|Obols Oh Boy!|0}}
+{{patchnote|Index|(no such field)|83|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|13|1}}
+{{patchnote/bold|Well Learned|0}}
+{{patchnote|Index|(no such field)|84|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|14|1}}
+{{patchnote/bold|B-o-B to Help|0}}
+{{patchnote|Index|(no such field)|85|1}}
+{{patchnote|Steam index|(no such field)|18|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|17|1}}
+{{patchnote/bold|Card Enthusiast|0}}
+{{patchnote|Index|(no such field)|86|1}}
+{{patchnote|Steam index|(no such field)|21|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|18|1}}
+{{patchnote/bold|Efaunt Trumped|0}}
+{{patchnote|Index|(no such field)|87|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|19|1}}
+{{patchnote/bold|Fishing Finesse|0}}
+{{patchnote|Index|(no such field)|88|1}}
+{{patchnote|Steam index|(no such field)|31|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|20|1}}
+{{patchnote/bold|Catching Coronation|0}}
+{{patchnote|Index|(no such field)|89|1}}
+{{patchnote|Steam index|(no such field)|32|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|21|1}}
+{{patchnote/bold|Crystal Superslam|0}}
+{{patchnote|Index|(no such field)|90|1}}
+{{patchnote|Steam index|(no such field)|34|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|22|1}}
+{{patchnote/bold|Slumbering Gamer|0}}
+{{patchnote|Index|(no such field)|91|1}}
+{{patchnote|Steam index|(no such field)|47|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|23|1}}
+{{patchnote/bold|My First Trophy!|0}}
+{{patchnote|Index|(no such field)|92|1}}
+{{patchnote|Steam index|(no such field)|51|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|24|1}}
+{{patchnote/bold|A Fish Too Far|0}}
+{{patchnote|Index|(no such field)|93|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|25|1}}
+{{patchnote/bold|Rat-a-tat-tat|0}}
+{{patchnote|Index|(no such field)|94|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|26|1}}
+{{patchnote/bold|Pillars of Sand|0}}
+{{patchnote|Index|(no such field)|95|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|27|1}}
+{{patchnote/bold|Vial Connoisseur|0}}
+{{patchnote|Index|(no such field)|96|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|28|1}}
+{{patchnote/bold|Coarse Cards|0}}
+{{patchnote|Index|(no such field)|97|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|29|1}}
+{{patchnote/bold|Trial by Time|0}}
+{{patchnote|Index|(no such field)|98|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|30|1}}
+{{patchnote/bold|Golden Obolden!|0}}
+{{patchnote|Index|(no such field)|99|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|31|1}}
+{{patchnote/bold|Monocle No More|0}}
+{{patchnote|Index|(no such field)|100|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|32|1}}
+{{patchnote/bold|Jellyfish Jelly|0}}
+{{patchnote|Index|(no such field)|101|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|33|1}}
+{{patchnote/bold|Super Cereal|0}}
+{{patchnote|Index|(no such field)|102|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|34|1}}
+{{patchnote/bold|Sweet Victory|0}}
+{{patchnote|Index|(no such field)|103|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|35|1}}
+{{patchnote/bold|Ink Blot|0}}
+{{patchnote|Index|(no such field)|104|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|36|1}}
+{{patchnote/bold|Demon Demolisher|0}}
+{{patchnote|Index|(no such field)|105|1}}
+{{patchnote|Steam index|(no such field)|26|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|37|1}}
+{{patchnote/bold|Dumbo Destroyer|0}}
+{{patchnote|Index|(no such field)|106|1}}
+{{patchnote|Steam index|(no such field)|37|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|41|1}}
+{{patchnote/bold|Threadin' the Needle|0}}
+{{patchnote|Index|(no such field)|107|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|42|1}}
+{{patchnote/bold|S-M-R-T|0}}
+{{patchnote|Index|(no such field)|108|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|43|1}}
+{{patchnote/bold|Two Desserts!|0}}
+{{patchnote|Index|(no such field)|109|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|44|1}}
+{{patchnote/bold|Nuget Nightmare|0}}
+{{patchnote|Index|(no such field)|110|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|45|1}}
+{{patchnote/bold|Bigtime Bloacher|0}}
+{{patchnote|Index|(no such field)|111|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|46|1}}
+{{patchnote/bold|Vial Junkee|0}}
+{{patchnote|Index|(no such field)|112|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|47|1}}
+{{patchnote/bold|Fruit Salad|0}}
+{{patchnote|Index|(no such field)|113|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|48|1}}
+{{patchnote/bold|Your Skin, My Skin|0}}
+{{patchnote|Index|(no such field)|114|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|49|1}}
+{{patchnote/bold|WAAAAAAAHH!|0}}
+{{patchnote|Index|(no such field)|115|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|3|1}}
+{{patchnote|Display order|(no such field)|51|1}}
+{{patchnote/bold|Bobjoepicklejar|0}}
+{{patchnote|Index|(no such field)|116|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|52|1}}
+{{patchnote/bold|Fish Aint Biting|0}}
+{{patchnote|Index|(no such field)|117|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|53|1}}
+{{patchnote/bold|Skill Master|0}}
+{{patchnote|Index|(no such field)|118|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|54|1}}
+{{patchnote/bold|Tomb Raider|0}}
+{{patchnote|Index|(no such field)|119|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|15|1}}
+{{patchnote/bold|Tomb Defiler|0}}
+{{patchnote|Index|(no such field)|120|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|38|1}}
+{{patchnote/bold|Tomb Completionist|0}}
+{{patchnote|Index|(no such field)|121|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|50|1}}
+{{patchnote/bold|Wazzzzam!|0}}
+{{patchnote|Index|(no such field)|122|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|40|1}}
+{{patchnote/bold|Just Passing By|0}}
+{{patchnote|Index|(no such field)|123|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|16|1}}
+{{patchnote/bold|Dungeon Slap|0}}
+{{patchnote|Index|(no such field)|124|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|39|1}}
+|}
+
+{{patchnote/head|changed=Frostbite Tundra}}
+{{patchnote/bold|Snowy Wonderland|0}}
+{{patchnote|Index|(no such field)|140|1}}
+{{patchnote|Steam index|(no such field)|2|1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|70|1}}
+{{patchnote/bold|Veteran Gamer|0}}
+{{patchnote|Index|(no such field)|141|1}}
+{{patchnote|Steam index|(no such field)|6|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|2|1}}
+{{patchnote/bold|A Family of Me!|0}}
+{{patchnote|Index|(no such field)|142|1}}
+{{patchnote|Steam index|(no such field)|16|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|5|1}}
+{{patchnote/bold|Croakin' Froge|0}}
+{{patchnote|Index|(no such field)|143|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|4|1}}
+{{patchnote/bold|Sad Souls|0}}
+{{patchnote|Index|(no such field)|144|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|1|1}}
+{{patchnote/bold|Checkout Takeout|0}}
+{{patchnote|Index|(no such field)|145|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|3|1}}
+{{patchnote/bold|Yawning Cogs|0}}
+{{patchnote|Index|(no such field)|146|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|6|1}}
+{{patchnote/bold|Blunder Skull|0}}
+{{patchnote|Index|(no such field)|147|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|7|1}}
+{{patchnote/bold|Too Cute To Live|0}}
+{{patchnote|Index|(no such field)|148|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|8|1}}
+{{patchnote/bold|Big Mobs Eek|0}}
+{{patchnote|Index|(no such field)|149|1}}
+{{patchnote|Steam index|(no such field)|52|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|9|1}}
+{{patchnote/bold|Powdered Neutronium|0}}
+{{patchnote|Index|(no such field)|150|1}}
+{{patchnote|Steam index|(no such field)|53|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|10|1}}
+{{patchnote/bold|Soulslike|0}}
+{{patchnote|Index|(no such field)|151|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|11|1}}
+{{patchnote/bold|Good Times Roll|0}}
+{{patchnote|Index|(no such field)|152|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|12|1}}
+{{patchnote/bold|Cog in the System|0}}
+{{patchnote|Index|(no such field)|153|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|13|1}}
+{{patchnote/bold|I Create...|0}}
+{{patchnote|Index|(no such field)|154|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|1|1}}
+{{patchnote|Display order|(no such field)|14|1}}
+{{patchnote/bold|I Sawed...|0}}
+{{patchnote|Index|(no such field)|155|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|16|1}}
+{{patchnote/bold|Hairy Ice Comb|0}}
+{{patchnote|Index|(no such field)|156|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|17|1}}
+{{patchnote/bold|Giant Slayer|0}}
+{{patchnote|Index|(no such field)|157|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|18|1}}
+{{patchnote/bold|Saharan Skull|0}}
+{{patchnote|Index|(no such field)|158|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|19|1}}
+{{patchnote/bold|Fat Souls|0}}
+{{patchnote|Index|(no such field)|159|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|20|1}}
+{{patchnote/bold|Borrowed Pens|0}}
+{{patchnote|Index|(no such field)|160|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|3|1}}
+{{patchnote|Display order|(no such field)|21|1}}
+{{patchnote/bold|Large Fortune|0}}
+{{patchnote|Index|(no such field)|161|1}}
+{{patchnote|Steam index|(no such field)|11|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|22|1}}
+{{patchnote/bold|Sqeakin' Mousey|0}}
+{{patchnote|Index|(no such field)|162|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|23|1}}
+{{patchnote/bold|Geared for Success|0}}
+{{patchnote|Index|(no such field)|163|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|24|1}}
+{{patchnote/bold|Guild Higher-Up|0}}
+{{patchnote|Index|(no such field)|164|1}}
+{{patchnote|Steam index|(no such field)|13|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|25|1}}
+{{patchnote/bold|Legendary Gamer|0}}
+{{patchnote|Index|(no such field)|165|1}}
+{{patchnote|Steam index|(no such field)|7|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|26|1}}
+{{patchnote/bold|Entangled Compounds|0}}
+{{patchnote|Index|(no such field)|166|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|27|1}}
+{{patchnote/bold|There Can Be Only 1|0}}
+{{patchnote|Index|(no such field)|167|1}}
+{{patchnote|Steam index|(no such field)|54|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|28|1}}
+{{patchnote/bold|Blurple Skull|0}}
+{{patchnote|Index|(no such field)|168|1}}
+{{patchnote|Steam index|(no such field)|55|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|30|1}}
+{{patchnote/bold|Souped Up Salts|0}}
+{{patchnote|Index|(no such field)|169|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|31|1}}
+{{patchnote/bold|I Constructed!|0}}
+{{patchnote|Index|(no such field)|170|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|32|1}}
+{{patchnote/bold|Cogs Be Waitin'|0}}
+{{patchnote|Index|(no such field)|171|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|4|1}}
+{{patchnote|Display order|(no such field)|33|1}}
+{{patchnote/bold|Simpin' for NPC's|0}}
+{{patchnote|Index|(no such field)|172|1}}
+{{patchnote|Steam index|(no such field)|19|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|35|1}}
+{{patchnote/bold|Top Cogs|0}}
+{{patchnote|Index|(no such field)|173|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|36|1}}
+{{patchnote/bold|Card Dude|0}}
+{{patchnote|Index|(no such field)|174|1}}
+{{patchnote|Steam index|(no such field)|22|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|37|1}}
+{{patchnote/bold|Crystal Champ|0}}
+{{patchnote|Index|(no such field)|175|1}}
+{{patchnote|Steam index|(no such field)|35|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|38|1}}
+{{patchnote/bold|Smirky Souls|0}}
+{{patchnote|Index|(no such field)|176|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|39|1}}
+{{patchnote/bold|Comatosed Gamer|0}}
+{{patchnote|Index|(no such field)|177|1}}
+{{patchnote|Steam index|(no such field)|48|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|40|1}}
+{{patchnote/bold|Knock on Wood|0}}
+{{patchnote|Index|(no such field)|178|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|41|1}}
+{{patchnote/bold|The Goose is Loose|0}}
+{{patchnote|Index|(no such field)|179|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|42|1}}
+{{patchnote/bold|Sepia Vision|0}}
+{{patchnote|Index|(no such field)|180|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|43|1}}
+{{patchnote/bold|Rattle them Bones|0}}
+{{patchnote|Index|(no such field)|181|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|45|1}}
+{{patchnote/bold|A Most Nice Sale|0}}
+{{patchnote|Index|(no such field)|182|1}}
+{{patchnote|Steam index|(no such field)|56|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|48|1}}
+{{patchnote/bold|Cool Score!|0}}
+{{patchnote|Index|(no such field)|183|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|34|1}}
+{{patchnote/bold|Dungeon Wallop|0}}
+{{patchnote|Index|(no such field)|184|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|47|1}}
+{{patchnote/bold|Boss Defeated|0}}
+{{patchnote|Index|(no such field)|185|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|15|1}}
+{{patchnote/bold|Manager Defeated|0}}
+{{patchnote|Index|(no such field)|186|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|29|1}}
+{{patchnote/bold|Kingpin Defeated|0}}
+{{patchnote|Index|(no such field)|187|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|46|1}}
+{{patchnote/bold|Capitalist Win|0}}
+{{patchnote|Index|(no such field)|188|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|44|1}}
+{{patchnote/bold|Equinox Visitor|0}}
+{{patchnote|Index|(no such field)|189|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|49|1}}
+|}
+
+{{patchnote/head|changed=Hyperion Nebula}}
+{{patchnote/bold|Milky Wayfarer|0}}
+{{patchnote|Index|(no such field)|210|1}}
+{{patchnote|Steam index|(no such field)|60|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|70|1}}
+{{patchnote/bold|Channel Surfing|0}}
+{{patchnote|Index|(no such field)|211|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|1|1}}
+{{patchnote/bold|Bottle Capital|0}}
+{{patchnote|Index|(no such field)|212|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|8|1}}
+{{patchnote/bold|Too Many Tentacles|0}}
+{{patchnote|Index|(no such field)|213|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|3|1}}
+{{patchnote|Display order|(no such field)|20|1}}
+{{patchnote/bold|Mythical Gamer|0}}
+{{patchnote|Index|(no such field)|214|1}}
+{{patchnote|Steam index|(no such field)|8|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|10|1}}
+{{patchnote/bold|Matrix Wickermen|0}}
+{{patchnote|Index|(no such field)|215|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|21|1}}
+{{patchnote/bold|Bland Dish|0}}
+{{patchnote|Index|(no such field)|216|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|26|1}}
+{{patchnote/bold|Lv. 5 Nothing|0}}
+{{patchnote|Index|(no such field)|217|1}}
+{{patchnote|Steam index|(no such field)|58|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|27|1}}
+{{patchnote/bold|I Like This Mob|0}}
+{{patchnote|Index|(no such field)|218|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|2|1}}
+{{patchnote/bold|I LOVE These Mobs|0}}
+{{patchnote|Index|(no such field)|219|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|11|1}}
+{{patchnote/bold|Shiny Shells|0}}
+{{patchnote|Index|(no such field)|220|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|3|1}}
+{{patchnote/bold|Gilded Shells|0}}
+{{patchnote|Index|(no such field)|221|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|12|1}}
+{{patchnote/bold|Barley Lost|0}}
+{{patchnote|Index|(no such field)|222|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|4|1}}
+{{patchnote/bold|Mobless|0}}
+{{patchnote|Index|(no such field)|223|1}}
+{{patchnote|Steam index|(no such field)|59|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|13|1}}
+{{patchnote/bold|Cabbage Patch|0}}
+{{patchnote|Index|(no such field)|224|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|5|1}}
+{{patchnote/bold|Le Pretzel Bleu|0}}
+{{patchnote|Index|(no such field)|225|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|14|1}}
+{{patchnote/bold|Michelin Ranked|0}}
+{{patchnote|Index|(no such field)|226|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|15|1}}
+{{patchnote/bold|WOAH That's Fast|0}}
+{{patchnote|Index|(no such field)|227|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|16|1}}
+{{patchnote/bold|Stars Among Stars|0}}
+{{patchnote|Index|(no such field)|228|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|22|1}}
+{{patchnote/bold|Chippin' Away|0}}
+{{patchnote|Index|(no such field)|229|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|17|1}}
+{{patchnote/bold|Hunned Times a Day|0}}
+{{patchnote|Index|(no such field)|230|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|9|1}}
+{{patchnote/bold|Good Plate|0}}
+{{patchnote|Index|(no such field)|231|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|6|1}}
+{{patchnote/bold|Great Plate|0}}
+{{patchnote|Index|(no such field)|232|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|18|1}}
+{{patchnote/bold|Best Plate|0}}
+{{patchnote|Index|(no such field)|233|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|23|1}}
+{{patchnote/bold|Space Party!!!|0}}
+{{patchnote|Index|(no such field)|234|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)|2|1}}
+{{patchnote|Display order|(no such field)|7|1}}
+{{patchnote/bold|Zero G Scorin'|0}}
+{{patchnote|Index|(no such field)|235|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|19|1}}
+{{patchnote/bold|Hibernating Gamer|0}}
+{{patchnote|Index|(no such field)|236|1}}
+{{patchnote|Steam index|(no such field)|49|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|24|1}}
+{{patchnote/bold|Mutant Massacrer|0}}
+{{patchnote|Index|(no such field)|237|1}}
+{{patchnote|Steam index|(no such field)|57|1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|25|1}}
+{{patchnote/bold|Soda Poisoning|0}}
+{{patchnote|Index|(no such field)|238|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|28|1}}
+{{patchnote/bold|The True King|0}}
+{{patchnote|Index|(no such field)|239|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|29|1}}
+{{patchnote/bold|The True Pirate|0}}
+{{patchnote|Index|(no such field)|240|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|30|1}}
+{{patchnote/bold|The True Emperor|0}}
+{{patchnote|Index|(no such field)|241|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|31|1}}
+{{patchnote/bold|Veritable Master|0}}
+{{patchnote|Index|(no such field)|242|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|32|1}}
+|}
+
+{{patchnote/head|changed=Smolderin' Plateau}}
+{{patchnote/bold|Maple Logger|0}}
+{{patchnote|Index|(no such field)|280|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|70|1}}
+{{patchnote/bold|Vitamin D-licious|0}}
+{{patchnote|Index|(no such field)|281|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|7|1}}
+{{patchnote/bold|Wurm Wumbo|0}}
+{{patchnote|Index|(no such field)|282|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|24|1}}
+{{patchnote/bold|Supernatural Gamer|0}}
+{{patchnote|Index|(no such field)|283|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|5|1}}
+{{patchnote/bold|Smokin' Stars|0}}
+{{patchnote|Index|(no such field)|284|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|20|1}}
+{{patchnote/bold|The Plateauourist|0}}
+{{patchnote|Index|(no such field)|285|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|0|1}}
+{{patchnote/bold|No Krakens? ):|0}}
+{{patchnote|Index|(no such field)|286|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|19|1}}
+{{patchnote/bold|Artifact Finder|0}}
+{{patchnote|Index|(no such field)|287|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|2|1}}
+{{patchnote/bold|Artifact Enjoyer|0}}
+{{patchnote|Index|(no such field)|288|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|6|1}}
+{{patchnote/bold|Artifact Jones|0}}
+{{patchnote|Index|(no such field)|289|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|23|1}}
+{{patchnote/bold|Gilded Vessel|0}}
+{{patchnote|Index|(no such field)|290|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|18|1}}
+{{patchnote/bold|Maroon Warship|0}}
+{{patchnote|Index|(no such field)|291|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|21|1}}
+{{patchnote/bold|Glory To Nobisect|0}}
+{{patchnote|Index|(no such field)|292|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|4|1}}
+{{patchnote/bold|All Hail Purrmep|0}}
+{{patchnote|Index|(no such field)|293|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|17|1}}
+{{patchnote/bold|Long Live Bagur|0}}
+{{patchnote|Index|(no such field)|294|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|22|1}}
+{{patchnote/bold|POiNG Champion|0}}
+{{patchnote|Index|(no such field)|295|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|8|1}}
+{{patchnote/bold|Lucky Harvest|0}}
+{{patchnote|Index|(no such field)|296|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|14|1}}
+{{patchnote/bold|Chemical Collector|0}}
+{{patchnote|Index|(no such field)|297|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|25|1}}
+{{patchnote/bold|Voraci Vantasia|0}}
+{{patchnote|Index|(no such field)|298|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|9|1}}
+{{patchnote/bold|Bonsai Bonanza|0}}
+{{patchnote|Index|(no such field)|299|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|3|1}}
+{{patchnote/bold|Perfect Trade Deal|0}}
+{{patchnote|Index|(no such field)|300|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|15|1}}
+{{patchnote/bold|True Naval Captain|0}}
+{{patchnote|Index|(no such field)|301|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|10|1}}
+{{patchnote/bold|Legendary Orb|0}}
+{{patchnote|Index|(no such field)|302|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|11|1}}
+{{patchnote/bold|Legendary Flag|0}}
+{{patchnote|Index|(no such field)|303|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|12|1}}
+{{patchnote/bold|Legendary Wormhole|0}}
+{{patchnote|Index|(no such field)|304|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|13|1}}
+{{patchnote/bold|Utter DISRESPECT|0}}
+{{patchnote|Index|(no such field)|305|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|28|1}}
+{{patchnote/bold|Sneaky Stealing|0}}
+{{patchnote|Index|(no such field)|306|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|29|1}}
+{{patchnote/bold|Broken Controller|0}}
+{{patchnote|Index|(no such field)|307|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|30|1}}
+{{patchnote/bold|Lavathian Skulls|0}}
+{{patchnote|Index|(no such field)|308|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|27|1}}
+{{patchnote/bold|Seaworthy Captain|0}}
+{{patchnote|Index|(no such field)|309|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|26|1}}
+{{patchnote/bold|Grand Captain|0}}
+{{patchnote|Index|(no such field)|310|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|16|1}}
+{{patchnote/bold|Hug from Timmy|0}}
+{{patchnote|Index|(no such field)|311|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|31|1}}
+|}
+
+{{patchnote/head|changed=Spirited Valley}}
+{{patchnote/bold|Valley Visitor|0}}
+{{patchnote|Index|(no such field)|350|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|70|1}}
+{{patchnote/bold|Scorin' the Ladies|0}}
+{{patchnote|Index|(no such field)|351|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|1|1}}
+{{patchnote/bold|Effervess Enthusiess|0}}
+{{patchnote|Index|(no such field)|352|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|16|1}}
+{{patchnote/bold|That's MY Crown|0}}
+{{patchnote|Index|(no such field)|353|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|28|1}}
+{{patchnote/bold|Leet Lanterns|0}}
+{{patchnote|Index|(no such field)|354|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|33|1}}
+{{patchnote/bold|Lil' Overgrowth|0}}
+{{patchnote|Index|(no such field)|355|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|2|1}}
+{{patchnote/bold|Major Overgrowth|0}}
+{{patchnote|Index|(no such field)|356|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|12|1}}
+{{patchnote/bold|Unreal Overgrowth|0}}
+{{patchnote|Index|(no such field)|357|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|21|1}}
+{{patchnote/bold|Doctor Repellant|0}}
+{{patchnote|Index|(no such field)|358|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|9|1}}
+{{patchnote/bold|Cob Enjoyer|0}}
+{{patchnote|Index|(no such field)|359|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|26|1}}
+{{patchnote/bold|Science Undergrad|0}}
+{{patchnote|Index|(no such field)|360|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|3|1}}
+{{patchnote/bold|Science Graduate|0}}
+{{patchnote|Index|(no such field)|361|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|11|1}}
+{{patchnote/bold|Science Post Doc|0}}
+{{patchnote|Index|(no such field)|362|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|24|1}}
+{{patchnote/bold|Crop Flooding|0}}
+{{patchnote|Index|(no such field)|363|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|30|1}}
+{{patchnote/bold|Legumulucky|0}}
+{{patchnote|Index|(no such field)|364|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|7|1}}
+{{patchnote/bold|Big Time Land Owner|0}}
+{{patchnote|Index|(no such field)|365|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|15|1}}
+{{patchnote/bold|Ceramic Sneaking|0}}
+{{patchnote|Index|(no such field)|366|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|4|1}}
+{{patchnote/bold|Top Floor Sneaking|0}}
+{{patchnote|Index|(no such field)|367|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|23|1}}
+{{patchnote/bold|Untying Extraordinaire|0}}
+{{patchnote|Index|(no such field)|368|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|10|1}}
+{{patchnote/bold|Lucky Stealy|0}}
+{{patchnote|Index|(no such field)|369|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|20|1}}
+{{patchnote/bold|Yellow Belt|0}}
+{{patchnote|Index|(no such field)|370|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|13|1}}
+{{patchnote/bold|Straw Hat Stacking|0}}
+{{patchnote|Index|(no such field)|371|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|34|1}}
+{{patchnote/bold|Best Bloomie|0}}
+{{patchnote|Index|(no such field)|372|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|8|1}}
+{{patchnote/bold|Regalis My Beloved|0}}
+{{patchnote|Index|(no such field)|373|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|27|1}}
+{{patchnote/bold|This, is, Summoning!|0}}
+{{patchnote|Index|(no such field)|374|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|14|1}}
+{{patchnote/bold|Summoning CM|0}}
+{{patchnote|Index|(no such field)|375|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|5|1}}
+{{patchnote/bold|Summoning IM|0}}
+{{patchnote|Index|(no such field)|376|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|17|1}}
+{{patchnote/bold|Summoning GM|0}}
+{{patchnote|Index|(no such field)|377|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|25|1}}
+{{patchnote/bold|Penta Defence|0}}
+{{patchnote|Index|(no such field)|378|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|18|1}}
+{{patchnote/bold|Spectre Stars|0}}
+{{patchnote|Index|(no such field)|379|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|22|1}}
+{{patchnote/bold|Beanstacker Trainee|0}}
+{{patchnote|Index|(no such field)|380|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|6|1}}
+{{patchnote/bold|Big Big Hampter|0}}
+{{patchnote|Index|(no such field)|381|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|32|1}}
+{{patchnote/bold|Ghost Buster|0}}
+{{patchnote|Index|(no such field)|382|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|31|1}}
+{{patchnote/bold|Beanstacker Prodigy|0}}
+{{patchnote|Index|(no such field)|383|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|19|1}}
+{{patchnote/bold|W6 is Donezo|0}}
+{{patchnote|Index|(no such field)|384|1}}
+{{patchnote|Steam index|(no such field)| |1}}
+{{patchnote|Arcade ball bonus|(no such field)| |1}}
+{{patchnote|Display order|(no such field)|29|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

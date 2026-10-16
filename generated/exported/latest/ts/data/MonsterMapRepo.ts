@@ -4250,7 +4250,7 @@ export const initMonsterMapRepo = () => {
             "map": {
                 "id": 324,
                 "internalName": "uAquaB10",
-                "name": new GameText("fillername")
+                "name": new GameText("Molten_Edge")
             },
             "portalRequirements": [
                 1000000000

@@ -1,0 +1,11 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Vendor Price Facts}}
+{{patchnote/bold|price|0}}
+{{patchnote|Multiplier| |4|1}}
+{{patchnote|Bribe| |2|1}}
+|}
+
+</div></div>

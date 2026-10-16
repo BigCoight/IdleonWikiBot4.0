@@ -14,5 +14,21 @@
   {"rank": 12, "description": "UNLOCKS 6TH MOB BATTLE SLOT", "round": 125},
   {"rank": 13, "description": "+20% LINE WIDTH FOR ALL PLAYERS", "round": 150},
   {"rank": 14, "description": "2X MONSTER CASH", "round": 175},
-  {"rank": 15, "description": "1.40X TOTAL DAMAGE", "round": 200}
+  {"rank": 15, "description": "1.40X TOTAL DAMAGE", "round": 200},
+  {"rank": 16, "description": "1.25X GREY DNA FROM TRASHING", "round": null},
+  {"rank": 17, "description": "5X ORION FEATHER GAINS", "round": null},
+  {"rank": 18, "description": "+25% RESEARCH EXP GAINS", "round": null},
+  {"rank": 19, "description": "1.30X TOTAL SPELUNKING POW", "round": null},
+  {"rank": 20, "description": "+10% HOURLY LUMI GAINS", "round": null},
+  {"rank": 21, "description": "10X COOKING SPEED", "round": null},
+  {"rank": 22, "description": "1.25X GREY DNA FROM TRASHING", "round": null},
+  {"rank": 23, "description": "4X POPPY FISH GAINS", "round": null},
+  {"rank": 24, "description": "1.50X TOTAL SPELUNKING POW", "round": null},
+  {"rank": 25, "description": "35% RESEARCH EXP GAINS", "round": null},
+  {"rank": 26, "description": "3X BUBBA MEAT GAINS", "round": null},
+  {"rank": 27, "description": "1.25X GREY DNA FROM TRASHING", "round": null},
+  {"rank": 28, "description": "20X COOKING SPEED", "round": null},
+  {"rank": 29, "description": "1.25X GREY DNA FROM TRASHING", "round": null},
+  {"rank": 30, "description": "+25% HOURLY LUMI GAINS", "round": null},
+  {"rank": 31, "description": "1.20X CLASS EXP", "round": null}
 ]

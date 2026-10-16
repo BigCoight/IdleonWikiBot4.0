@@ -1,0 +1,224 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Jelly Obstruction}}
+{{patchnote/bold|Longbone|0}}
+{{patchnote|Bonus| |}x multiplier to Research EXP gain @ Also, +2 Jelly Operator slots!|1}}
+{{patchnote|Bonus amount| |50|1}}
+{{patchnote/bold|Jawbone|0}}
+{{patchnote|Bonus| |All Rank EXP gain is }x higher for all of your Royal Guardian's Outposts @ Also, +2 Jelly Operator slots!|1}}
+{{patchnote|Bonus amount| |35|1}}
+{{patchnote/bold|Spine|0}}
+{{patchnote|Bonus| |All forms of Clearing Mobs in order to build Outposts on your Royal Guardian is }x higher|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Antler|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 1 get +{ PTS|1}}
+{{patchnote|Bonus amount| |5|1}}
+{{patchnote/bold|Vertebrae|0}}
+{{patchnote|Bonus| |+{ Research Point|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Skull|0}}
+{{patchnote|Bonus| |+{ Yellow PTS for Cooking Mastery|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Mawbone|0}}
+{{patchnote|Bonus| |+{ Talent PTS specifically for the Royal Guardian Masterclass|1}}
+{{patchnote|Bonus amount| |15|1}}
+{{patchnote/bold|Reintler|0}}
+{{patchnote|Bonus| |All Optical Monocles generate }x more Insight for your Research Observations!|1}}
+{{patchnote|Bonus amount| |40|1}}
+{{patchnote/bold|Fatbone|0}}
+{{patchnote|Bonus| |+{% Crystal Monster spawn chance @ Also, }x Minehead Currency gain|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Invertedbrae|0}}
+{{patchnote|Bonus| |Boost your Damage dealt during Mr. Minehead's Depth Charge by }x|1}}
+{{patchnote|Bonus amount| |30|1}}
+{{patchnote/bold|Spinine|0}}
+{{patchnote|Bonus| |+{% total Golden Food bonus|1}}
+{{patchnote|Bonus amount| |100|1}}
+{{patchnote/bold|Demonicle|0}}
+{{patchnote|Bonus| |The first 5 upgrades in the Royal Armory are {% cheaper|1}}
+{{patchnote|Bonus amount| |50|1}}
+{{patchnote/bold|Ruby Ring|0}}
+{{patchnote|Bonus| |+{ maximum possible roll when rolling for new Observations|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Starry Bling|0}}
+{{patchnote|Bonus| |+{ Purple PTS for Cooking Mastery|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Gold Bangle|0}}
+{{patchnote|Bonus| |}x Drop Rate|1}}
+{{patchnote|Bonus amount| |5|1}}
+{{patchnote/bold|Emerald Broach|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 2 get +{ PTS|1}}
+{{patchnote|Bonus amount| |4|1}}
+{{patchnote/bold|Gildrose|0}}
+{{patchnote|Bonus| |}x more Stealth for all your Ninja Twins in Sneaking|1}}
+{{patchnote|Bonus amount| |200|1}}
+{{patchnote/bold|Opal Pendant|0}}
+{{patchnote|Bonus| |Unlocks a new Atom, which boosts Bloodcell gain|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Crescent Bling|0}}
+{{patchnote|Bonus| |All Sushi upgrades are {% cheaper|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Sapphire Ring|0}}
+{{patchnote|Bonus| |}x artifact find chance|1}}
+{{patchnote|Bonus amount| |20|1}}
+{{patchnote/bold|Stud Pendant|0}}
+{{patchnote|Bonus| |}x Bluefin Fish gains from Poppy|1}}
+{{patchnote|Bonus amount| |150|1}}
+{{patchnote/bold|Wiltrose|0}}
+{{patchnote|Bonus| |}x Spelunking POW|1}}
+{{patchnote|Bonus amount| |30|1}}
+{{patchnote/bold|Morning Glory|0}}
+{{patchnote|Bonus| |All Spelunk Shop upgrades are permanently {% off|1}}
+{{patchnote|Bonus amount| |10|1}}
+{{patchnote/bold|Tiger Eye|0}}
+{{patchnote|Bonus| |}x multiplier to Research EXP gain|1}}
+{{patchnote|Bonus amount| |40|1}}
+{{patchnote/bold|Apol|0}}
+{{patchnote|Bonus| |Multiplies Bloodcell gain by }x|1}}
+{{patchnote|Bonus amount| |30|1}}
+{{patchnote/bold|Blubbury|0}}
+{{patchnote|Bonus| |All your Kaleidoscopes multiply surrounding Magnifiers and Monocles by +{% more than before|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Pair|0}}
+{{patchnote|Bonus| |The first 10 upgrades in the Royal Armory are an extra {% cheaper|1}}
+{{patchnote|Bonus amount| |30|1}}
+{{patchnote/bold|Mongo|0}}
+{{patchnote|Bonus| |All Summoning upgrades are {% cheaper|1}}
+{{patchnote|Bonus amount| |200|1}}
+{{patchnote/bold|Strabbury|0}}
+{{patchnote|Bonus| |All earned Emperor Bonuses are }x bigger than before!|1}}
+{{patchnote|Bonus amount| |2|1}}
+{{patchnote/bold|Cosmico|0}}
+{{patchnote|Bonus| |When getting a new Tiny Cog, there's a {% chance it'll be +1 Tier higher, up to T10.|1}}
+{{patchnote|Bonus amount| |20|1}}
+{{patchnote/bold|Surrage|0}}
+{{patchnote|Bonus| |}x Class EXP gain|1}}
+{{patchnote|Bonus amount| |20|1}}
+{{patchnote/bold|Big Nut|0}}
+{{patchnote|Bonus| |}x Grand Discovery Chance in Spelunking|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Splega|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 3 get +{ PTS|1}}
+{{patchnote|Bonus amount| |3|1}}
+{{patchnote/bold|Onyx Apple|0}}
+{{patchnote|Bonus| |+{% higher Multi Meritocracy bonus|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Rassbury|0}}
+{{patchnote|Bonus| |+{ more weekly Exotic Market purchases for Farming|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Diamapair|0}}
+{{patchnote|Bonus| |+{ Regal Mob spawned from your Royal Guardian's 'Regal Intervention' effect!|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Bowling Pin|0}}
+{{patchnote|Bonus| |All your Prisma Bubbles give a 0.01x higher bonus than before|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Broken Ball|0}}
+{{patchnote|Bonus| |}x Total DMG|1}}
+{{patchnote|Bonus amount| |10|1}}
+{{patchnote/bold|Sody Can|0}}
+{{patchnote|Bonus| |}x Spelunking POW|1}}
+{{patchnote|Bonus amount| |35|1}}
+{{patchnote/bold|Balloon|0}}
+{{patchnote|Bonus| |}x Tartar Fish gains from Poppy|1}}
+{{patchnote|Bonus amount| |75|1}}
+{{patchnote/bold|Arcade Ticket|0}}
+{{patchnote|Bonus| |Verminous rats in the Royal Castle have a +{% higher chance to drop Parchments of Enchantment|1}}
+{{patchnote|Bonus amount| |15|1}}
+{{patchnote/bold|Proball|0}}
+{{patchnote|Bonus| |Your Royal Guardian's Support Camps provide +{% higher bonuses to connected Outposts|1}}
+{{patchnote|Bonus amount| |5|1}}
+{{patchnote/bold|Empty Can|0}}
+{{patchnote|Bonus| |}x higher odds of getting new crowns for the Rat King in Gaming|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Ceramic Ball|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 4 get +{ PTS|1}}
+{{patchnote|Bonus amount| |3|1}}
+{{patchnote/bold|Loveloon|0}}
+{{patchnote|Bonus| |+{ slot unlock to use right here in Jelly Operator|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Mangled Ball|0}}
+{{patchnote|Bonus| |+{ Golden Tile for Mr. Minehead's Depth Charge game|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Golden Ticket|0}}
+{{patchnote|Bonus| |}x multiplier to Research EXP gain|1}}
+{{patchnote|Bonus amount| |30|1}}
+{{patchnote/bold|Angelpin|0}}
+{{patchnote|Bonus| |+{% Multi Page Drop Chance while Spelunking for all characters|1}}
+{{patchnote|Bonus amount| |6|1}}
+{{patchnote/bold|Cool Gem|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 5 get +{ PTS|1}}
+{{patchnote|Bonus amount| |3|1}}
+{{patchnote/bold|Pointed Prism|0}}
+{{patchnote|Bonus| |+{ Max LV for all Divinity Blessings|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Fancy Facet|0}}
+{{patchnote|Bonus| |All your Exalted Stamps give a 0.01x higher bonus than before|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Smooth Stone|0}}
+{{patchnote|Bonus| |+{% total Golden Food bonus|1}}
+{{patchnote|Bonus amount| |200|1}}
+{{patchnote/bold|Funky Rock|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 6 get +{ PTS|1}}
+{{patchnote|Bonus amount| |3|1}}
+{{patchnote/bold|Quirky Quartz|0}}
+{{patchnote|Bonus| |All Symbols in Sneaking have a }x higher chance of being successful|1}}
+{{patchnote|Bonus amount| |20|1}}
+{{patchnote/bold|Janky Jewel|0}}
+{{patchnote|Bonus| |}x multiplier to Research EXP gain|1}}
+{{patchnote|Bonus amount| |60|1}}
+{{patchnote/bold|Jaguar Shard|0}}
+{{patchnote|Bonus| |+{% Burger|1}}
+{{patchnote|Bonus amount| |5|1}}
+{{patchnote/bold|Slick Sphere|0}}
+{{patchnote|Bonus| |+0.1% Chance for Royal Guardian 'Royal Intervention' effect to trigger|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Barbed Ball|0}}
+{{patchnote|Bonus| |+{ Research Point|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Jagged Mineral|0}}
+{{patchnote|Bonus| |Bubba now produces }x more Meat Slices|1}}
+{{patchnote|Bonus amount| |150|1}}
+{{patchnote/bold|Conical Crystal|0}}
+{{patchnote|Bonus| |+{ Talent PTS specifically for the Royal Guardian Masterclass|1}}
+{{patchnote|Bonus amount| |20|1}}
+{{patchnote/bold|Soldier Shiv|0}}
+{{patchnote|Bonus| |Ribbons that are Tier 20 or above now give a +{% higher multiplier to meal bonus!|1}}
+{{patchnote|Bonus amount| |5|1}}
+{{patchnote/bold|Knightly Rapier|0}}
+{{patchnote|Bonus| |All Royal Guardian Outposts in World 7 get +{ PTS|1}}
+{{patchnote|Bonus amount| |3|1}}
+{{patchnote/bold|Tribunal Helmet|0}}
+{{patchnote|Bonus| |}x Class EXP gain|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Sharpened Axe|0}}
+{{patchnote|Bonus| |+{ Max LV for all Divinity Blessings|1}}
+{{patchnote|Bonus amount| |25|1}}
+{{patchnote/bold|Hotforge Mace|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Lord Shield|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Molten Shiv|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Damascus Axe|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Coldsteel Mace|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Radiant Shield|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Eloquent Rapier|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+{{patchnote/bold|Centurion Helmet|0}}
+{{patchnote|Bonus| |Nothing yet...|1}}
+{{patchnote|Bonus amount| |1|1}}
+|}
+
+</div></div>

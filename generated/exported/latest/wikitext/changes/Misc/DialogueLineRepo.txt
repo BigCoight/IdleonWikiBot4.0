@@ -1,0 +1,1448 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Dialogue Line}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:0|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Oh hi again cutie... how you doing?|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:1|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Heyyyyy... so uhm, yea... about that...|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:2|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Oh, it's you... huh....|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:3|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Well well well look who came back! I knew you couldn't resist me!|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:4|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Great timing! I just finished work, I dropped 351 new players off at world 1 #|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:5|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |My my... you look just as handsome as the day we first met!|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:6|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Ew, the noob is back @ Haha just kidding you're still a cutie.|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:7|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Oh how long I've been waiting for you to return...|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:8|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |Aha! I knew you wouldn't forget about me!|1}}
+{{patchnote/bold|Massive_Troll:troll_boss_openers:9|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_boss_openers|1}}
+{{patchnote|Text| |I knew what we had between us was special, I'm glad you felt the same way...|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:0|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Kill all monsters in under 25 seconds! Tick tock, times running out!!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:1|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Defeat 10 monsters without hurting a green mushroom!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:2|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Yahtzee!!!! You need a 6, or it's gonna be all over baby!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:3|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Oh no, the energy orbs are coming! Hehehe don't get zapped!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:4|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |I'm gonna close my eyes and count to 10. You better be climbing when I open them!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:5|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Defeat 5 monsters within 20 seconds! Yeah yeah move them feet!!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:6|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Ok uhhmm... how about a classic coin flip? Look right for heads, look left for tails!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:7|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |Hmmm... now kill the monster closest to the middle of the screen!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:8|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |'Yawn'... Uh, do 100 lines of damage before I get bored and self heal!|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:9|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |WHAT? Who let all these shrooms in??!? Haha jk jk it was obviously me. Ya got 35 seconds...|1}}
+{{patchnote/bold|Massive_Troll:troll_minigames:10|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_minigames|1}}
+{{patchnote|Text| |I sure love my soda, it'd be a real shame if any were to get spilled... anyway, go kill that crab hehe!|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:0|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Aaaaarrrggghhh.... aauuguauauauauauau... I'm ded.... hehehehe|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:1|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |OOF OUCHIE! I'm gonna need an ice pack for this one... pfft hahahaha!!|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:2|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Awww ya got me ^ hahaha \|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:3|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Oh jeez, Lava ain't gonna be happy when I tell him that you made it this Far... erm, I mean dying noises!!! Gahh I'm dead!!|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:4|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Golly! You done killed me! Shucks, guess you get all this loot now since I'm dead and all that lol|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:5|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |... @ I'd congratulate you for killing me, but I think Lava told me that playing dead means not talking, so I won't say anything...|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:6|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Oh no I'm dead etc etc yada yada... ugh when is my shift over...|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:7|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Oof there goes my HP bar, guess you finally vanquished IdleOn's 'FINAL' Boss.... tehehehe|1}}
+{{patchnote/bold|Massive_Troll:troll_dying:8|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |troll_dying|1}}
+{{patchnote|Text| |Wow what a fight! Here, you deserve these great items, after all I am the final boss and you did kill me once and for all #|1}}
+{{patchnote/bold|Friendly_Bonus:ActorEvents_116._event_Quests2:0|0}}
+{{patchnote|Speaker| |Friendly_Bonus|1}}
+{{patchnote|Group| |ActorEvents_116._event_Quests2|1}}
+{{patchnote|Text| |Omg hi!! I'm so flattered you want to choose me, but you already have this bonus type active! Delete that one first, then you can select me!|1}}
+{{patchnote/bold|Friendly_Bonus:ActorEvents_116._event_Quests2:1|0}}
+{{patchnote|Speaker| |Friendly_Bonus|1}}
+{{patchnote|Group| |ActorEvents_116._event_Quests2|1}}
+{{patchnote|Text| |I'd love to join you, but you don't have any open slots for a new bonus!|1}}
+{{patchnote/bold|Friendly_Button:ActorEvents_116._event_Quests2:0|0}}
+{{patchnote|Speaker| |Friendly_Button|1}}
+{{patchnote|Group| |ActorEvents_116._event_Quests2|1}}
+{{patchnote|Text| |Yooo!! That's dope you wanna send some bonuses, but you gotta click on their name instead! Then, click the envelope button next to the bonus you wanna send!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_PopupButtons:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_PopupButtons|1}}
+{{patchnote|Text| |Tap to jump, tap again to SLAM down onto rocks for points!|1}}
+{{patchnote/bold|Mr._Musselini:ActorEvents_116._event_Menu34:0|0}}
+{{patchnote|Speaker| |Mr._Musselini|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menu34|1}}
+{{patchnote|Text| |Your AFK Gains Rate here in the Clamworks is reduced to just 1/5th of normal rate... and Clam HP will only increase with your Worker Class. @ NOW STOP WASTING TIME AND GET BACK TO WORK!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_Menutype:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menutype|1}}
+{{patchnote|Text| |... you? You think YOU'RE the chosen one? YOU?|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_Menutype:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menutype|1}}
+{{patchnote|Text| |Yeaahhhh no.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_Menutype:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menutype|1}}
+{{patchnote|Text| |I don't care HOW many times you click, you ain't it.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_Menutype:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menutype|1}}
+{{patchnote|Text| |Give it up lil bro, you could never click enough to be worthy.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_Menutype:4|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menutype|1}}
+{{patchnote|Text| |Wait, 25 CLICKS? That's... actually the IdleOn record. Maybe you ARE the chosen one...?|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_116._event_Menutype:5|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_116._event_Menutype|1}}
+{{patchnote|Text| |You're already in world 6, just go get Windwalker yourself! Masterius will help you, they're in the 4th map with the Baby Trolls|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_12._customBlock_ArbitraryCode|1}}
+{{patchnote|Text| |I just reset your Event progress! Go collect 50 gifts again, and get +1 Event Plays for doing so!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_12._customBlock_ArbitraryCode|1}}
+{{patchnote|Text| |I just reset your daily Research Observation Attempts! Good luck!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_12._customBlock_ArbitraryCode|1}}
+{{patchnote|Text| |You've already gotten enough rewards today!|1}}
+{{patchnote/bold|Inner_Voice:ActorEvents_124._customBlock_MonsterKill:0|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |ActorEvents_124._customBlock_MonsterKill|1}}
+{{patchnote|Text| |BIG TIME W! LETS GO! WE WIPED EM! THEY DONE WITH! LETS GO GET OUR MASTER CLASS!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_124._customBlock_MonsterKill:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_124._customBlock_MonsterKill|1}}
+{{patchnote|Text| |Whatcha up to gamer? @ A quest? Cool. @ Wait, HOW many kills?? Dude He's obviously pranking you... @ ...there, I edited your Savefile. Go complete the quest, and I'll tell him to stop pranking.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_124._customBlock_KilledMonsterType:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_124._customBlock_KilledMonsterType|1}}
+{{patchnote|Text| |Stop.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_209.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_209.init|1}}
+{{patchnote|Text| |Nice... haha!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_29._event_TALENTS:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_29._event_TALENTS|1}}
+{{patchnote|Text| |That's all the talent resetting you can do today!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_29._event_TALENTS:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_29._event_TALENTS|1}}
+{{patchnote|Text| |No resetting while in Arcanist Form!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_29._event_TALENTS:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_29._event_TALENTS|1}}
+{{patchnote|Text| |No resetting while in Tempest Form!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_312._event_resetTalPresets:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_312._event_resetTalPresets|1}}
+{{patchnote|Text| |No changing talents, it's part of the rules.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_340._event_3:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_340._event_3|1}}
+{{patchnote|Text| |No no, there's still monsters! Kill them before you save....|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_345._customBlock_ActionBlock:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_345._customBlock_ActionBlock|1}}
+{{patchnote|Text| |You already claimed that reward! If you want more free stuff, you're gonna have to come back with a different code!|1}}
+{{patchnote/bold|Architect_Toucan:ActorEvents_358._event_release:0|0}}
+{{patchnote|Speaker| |Architect_Toucan|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |Kreee!!! Brrzzkk!! 'The bird makes all sorts of excited noises after successfully restoring power to the town portal'|1}}
+{{patchnote/bold|Architect_Toucan:ActorEvents_358._event_release:1|0}}
+{{patchnote|Speaker| |Architect_Toucan|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |Groomkk! Kreekk! 'The bird patiently waits for the return of the town gem, to allow you travel to World 5'|1}}
+{{patchnote/bold|Portale_Peacock:ActorEvents_358._event_release:0|0}}
+{{patchnote|Speaker| |Portale_Peacock|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |eeWAAAH!! eeWAAAH!! @ 'The bird ruffles its feathers confidently after successfully restoring power to the town portal'|1}}
+{{patchnote/bold|Portale_Peacock:ActorEvents_358._event_release:1|0}}
+{{patchnote|Speaker| |Portale_Peacock|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |Cooououo coououo... @ 'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'|1}}
+{{patchnote/bold|Portale_Peacock:ActorEvents_358._event_release:2|0}}
+{{patchnote|Speaker| |Portale_Peacock|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |eeWAAAH!! eeWAAAH!! @ 'The bird ruffles its feathers confidently after successfully restoring power to the town portal'|1}}
+{{patchnote/bold|Portale_Peacock:ActorEvents_358._event_release:3|0}}
+{{patchnote|Speaker| |Portale_Peacock|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |eEEee eEEeee... @ 'The bird patiently waits for the return of the town gem, to allow you travel to World 6'|1}}
+{{patchnote/bold|Producer_Pelican:ActorEvents_358._event_release:0|0}}
+{{patchnote|Speaker| |Producer_Pelican|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |GRAWK!! GRAWK!! @ 'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'|1}}
+{{patchnote/bold|Producer_Pelican:ActorEvents_358._event_release:1|0}}
+{{patchnote|Speaker| |Producer_Pelican|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |hrrnk hrrnk... @ 'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'|1}}
+{{patchnote/bold|Producer_Pelican:ActorEvents_358._event_release:2|0}}
+{{patchnote|Speaker| |Producer_Pelican|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |GRAWK!! GRAWK!! @ 'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'|1}}
+{{patchnote/bold|Producer_Pelican:ActorEvents_358._event_release:3|0}}
+{{patchnote|Speaker| |Producer_Pelican|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |gruuhh gruuhh.. @ 'The bird patiently waits for the return of the town gem, to allow travel to World 7'|1}}
+{{patchnote/bold|Deadeye:ActorEvents_358._event_release:0|0}}
+{{patchnote|Speaker| |Deadeye|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |*blink* @ You can... get boss keys by defeating these monsters... @ *blink* @ one in... 15000 chance... or something, check your codex... @ *blink*|1}}
+{{patchnote/bold|Keymaster:ActorEvents_358._event_release:0|0}}
+{{patchnote|Speaker| |Keymaster|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |If you have any Idle Skilling codes, please say them out loud. Or type them out quiet, since you have no mouth. @ You get the codes from playing Idle Skilling on Steam. @ ... and no, I won't give you my key, not in this game at least...|1}}
+{{patchnote/bold|Anniversary_Cake:ActorEvents_358._event_release:0|0}}
+{{patchnote|Speaker| |Anniversary_Cake|1}}
+{{patchnote|Group| |ActorEvents_358._event_release|1}}
+{{patchnote|Text| |IdleOn turned 4 years old on Steam, being launched on April 2nd 2021! To celebrate, all monsters drop Anniversary Boxes, and collecting all 50 every day gives you a prize ticket! Thank you to everyone for playing IdleOn over the years!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._event_InvItem4custom:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem4custom|1}}
+{{patchnote|Text| |No resetting until you reach World 6, that's the rules.|1}}
+{{patchnote/bold|SYSTEM:ActorEvents_38._event_InvItem4custom:0|0}}
+{{patchnote|Speaker| |SYSTEM|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem4custom|1}}
+{{patchnote|Text| |You've been caught cheating. You are no longer able to gain free gems. If you are found cheating again, your account will be disabled.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._event_InvItem6custom:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |No resetting, it's part of the rules.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._event_InvItem6custom:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |No no, not during Happy Hour! Please try using these again outside of the dungeon when Happy Hour is over!|1}}
+{{patchnote/bold|Wish:ActorEvents_38._event_InvItem6custom:0|0}}
+{{patchnote|Speaker| |Wish|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |I already came true, what more could you wish for?|1}}
+{{patchnote/bold|Wish:ActorEvents_38._event_InvItem6custom:1|0}}
+{{patchnote|Speaker| |Wish|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |YOU DID IT! YOU REALLY DID IT, I CAME TRUEEEE!!! Go check your inventory, I'm a Top 0.1% Nametag now!|1}}
+{{patchnote/bold|Cavernous_Echoes:ActorEvents_38._event_InvItem6custom:0|0}}
+{{patchnote|Speaker| |Cavernous_Echoes|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |OooOOooo! @ That's enoooOoough lanterns for you today! @ You can use more tomorooOoow!|1}}
+{{patchnote/bold|Skeleton_Key:ActorEvents_38._event_InvItem6custom:0|0}}
+{{patchnote|Speaker| |Skeleton_Key|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |You got a Prisma Bubble fragment! Check it in Alchemy, remember you need 10 for a full Prisma!|1}}
+{{patchnote/bold|Skeleton_Key:ActorEvents_38._event_InvItem6custom:1|0}}
+{{patchnote|Speaker| |Skeleton_Key|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |You got a Cosmic Ball! Check it in Arcade Shop, use them to double the bonus of any LV. 100 upgrade!|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:0|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Wow you're uh... you're on the wrong world entirely. Try a different world.|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:1|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Move to the left...|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:2|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Move to the right...|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:3|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Move up...|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:4|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Move to the right...|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:5|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Move to the left...|1}}
+{{patchnote/bold|Secret_Map:ActorEvents_38._event_InvItem6custom:6|0}}
+{{patchnote|Speaker| |Secret_Map|1}}
+{{patchnote|Group| |ActorEvents_38._event_InvItem6custom|1}}
+{{patchnote|Text| |Where even are you right now...?? I can't help you from 'here', wherever here is.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._event_ShopItem:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._event_ShopItem|1}}
+{{patchnote|Text| |You need to drag the item up here to buy|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox|1}}
+{{patchnote|Text| |Happy Valenslimes Day! If you open 500 of these, I'll make sure that 500th box has a CHOCO NAMETAG|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox|1}}
+{{patchnote|Text| |Eyyy thats 500! Here's your nametag, thanks for playing my game, let's do this again next event yea?|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox2|1}}
+{{patchnote|Text| |Happy 5th Anniversary Idleoneer! If you open 500 of these, I'll make sure the 500th box has a 5TH ANNIVERSARY NAME TAG!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox2|1}}
+{{patchnote|Text| |That's 500 boxes opened! Here's your Nametag, happy 5th!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox2|1}}
+{{patchnote|Text| |Summer is here! If you open 500 of these coolers, I'll make sure the 700th box has a TREASURE CHEST NAMETAG!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox2|1}}
+{{patchnote|Text| |Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:4|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox2|1}}
+{{patchnote|Text| |Yep, that's 400! Here's your nametag, thanks for playing my game, see you again next event yea?|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox3|1}}
+{{patchnote|Text| |Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Gingerbread Nametag from Starry Night Delight, it's a different nametag!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox3|1}}
+{{patchnote|Text| |That's 500 boxes opened! Enjoy the Frostyman Nametag!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox3|1}}
+{{patchnote|Text| |It's Goldrush season! If you open 500 of these, I'll make sure that 500th coin has an EMERALD NAMETAG!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_38._customEvent_OpenEventBox3|1}}
+{{patchnote|Text| |Yep, that's 500! Here's your nametag, thanks for playing my game, let's run this back again soon!|1}}
+{{patchnote/bold|Gobo:ActorEvents_44._customEvent_ItemDroppie:0|0}}
+{{patchnote|Speaker| |Gobo|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_ItemDroppie|1}}
+{{patchnote|Text| |Zz.z.. New... tome bonus...? ZzzZzz...|1}}
+{{patchnote/bold|Emporium_Grandulyte:ActorEvents_44._customEvent_ItemDroppie:0|0}}
+{{patchnote|Speaker| |Emporium_Grandulyte|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_ItemDroppie|1}}
+{{patchnote|Text| |Right on! Get them gfood bonuses!|1}}
+{{patchnote/bold|Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:0|0}}
+{{patchnote|Speaker| |Coral_Kid|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_ItemDroppie|1}}
+{{patchnote|Text| |No I dont want that right now!! Presents only!!!|1}}
+{{patchnote/bold|Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:1|0}}
+{{patchnote|Speaker| |Coral_Kid|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_ItemDroppie|1}}
+{{patchnote|Text| |Woah! My own mobile home! Now I can be with my fellow divinities in World 5 whenever I want!!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_44._customEvent_Tasks:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_Tasks|1}}
+{{patchnote|Text| |Alright alright, look you've done enough... you can have the achievement, I don't wanna waste any more of your time on this silly task.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_44._customEvent_Tasks:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_Tasks|1}}
+{{patchnote|Text| |For something called a Melty Cube, they sure do stay only semi-melted for quite a while... like, they never 'actually' melt... Anyway, go get the combs!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_44._customEvent_Tasks:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_44._customEvent_Tasks|1}}
+{{patchnote|Text| |Nice floof balls, MURDERER ^... well I guess I did kinda force you to kill those sheepies, so maybe it's my fault...? Eh, lets not dwell on it, go get the melty cubes!|1}}
+{{patchnote/bold|Goldric:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Goldric|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |Ah! A dubloon on the floor... mmmm, I do make over 50 dubloons through passive income in the time it would take for me to pick it up, but I may as well make that 51!|1}}
+{{patchnote/bold|Statue_Man:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Statue_Man|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |... and I was just starting to think I couldn't possibly be more magnificent! Look at that shimmer!|1}}
+{{patchnote/bold|Statue_Man:ActorEvents_44.init:1|0}}
+{{patchnote|Speaker| |Statue_Man|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |Ahh, my true form... as opulent and magnificent as one could possibly be.|1}}
+{{patchnote/bold|Statue_Man:ActorEvents_44.init:2|0}}
+{{patchnote|Speaker| |Statue_Man|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |The legends were true... Zenith form, at long last!|1}}
+{{patchnote/bold|Cactolyte:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Cactolyte|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |MMMMMMMM PEANUTS!!! YUMYUMYUMYUMYUMMMM @ 'The blobulyte snatches the bag of peanuts, takes a look at the bottom left of your screen, then quickly goes back to hiding.'|1}}
+{{patchnote/bold|Cactolyte:ActorEvents_44.init:1|0}}
+{{patchnote|Speaker| |Cactolyte|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |MMMMMMMM PEANUTS!!! YUMYUMYUMYUMYUMMMM @ 'The blobulyte snatches the bag of peanuts, takes a look at the bottom left of your screen, then quickly goe--' @ WAIT NO, HE IS FELLOW BEGINNER!!! HI HI HI! PLEASE, COME TALK WITH ME!|1}}
+{{patchnote/bold|Speccius:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Speccius|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |zzzzz... Bobjoe... turned himself into a pickle... hehe... zzzz.... funniest thing Ive ever seen... zzz...|1}}
+{{patchnote/bold|Mr_Pigibank:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Mr_Pigibank|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |Hey lad, what's this ya got for me? Hmm, a flyer for a resort? Look, I'm sure you mean well, but I've gotten this far in life by NOT accepting invitations that look like this. Count me out.|1}}
+{{patchnote/bold|Funguy:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Funguy|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |Hehehe, an invitation to a resort? Sooounds killerrrrr my dude, you should totally go! ...oh, it's an invite for me? Sorry dude, but I'm uh... lets just say 'booked up' that dayyyy, hehehe!|1}}
+{{patchnote/bold|Krunk:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Krunk|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |Hey human, what is this wretched thing? It's an invitation? To what, the crazy clown circus? Sorry, I'm quite busy not being murdered by psychos in funny clothes.|1}}
+{{patchnote/bold|Unstable_Reliquarium:ActorEvents_44.init:0|0}}
+{{patchnote|Speaker| |Unstable_Reliquarium|1}}
+{{patchnote|Group| |ActorEvents_44.init|1}}
+{{patchnote|Text| |'Spontaneously evaporates'|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_481._event_3dPrinterLib:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_481._event_3dPrinterLib|1}}
+{{patchnote|Text| |Here, take this talent book! It unlocks the Star Talent that lets you take resource samples for the 3d printer!!!|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._event_Dungeon2:0|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._event_Dungeon2|1}}
+{{patchnote|Text| |Our final battle issss looming... its only a matter of time.|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._event_Dungeon2:1|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._event_Dungeon2|1}}
+{{patchnote|Text| |The ssssecret pathway... how did you know? No matter, a motly crew like yourssss wont ssstand a chance in there.|1}}
+{{patchnote/bold|Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:0|0}}
+{{patchnote|Speaker| |Grandfrogger|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_DungeonStuffs4|1}}
+{{patchnote|Text| |What are you lot doing out here at this time of night??? Eugh, what is that horrendous smell... anyway, it's time for you to go!!|1}}
+{{patchnote/bold|Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:1|0}}
+{{patchnote|Speaker| |Grandfrogger|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_DungeonStuffs4|1}}
+{{patchnote|Text| |Again with you lot?? Ugh, what IS this smell, it's making my skin rot... you're gonna get it now!|1}}
+{{patchnote/bold|Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:2|0}}
+{{patchnote|Speaker| |Grandfrogger|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_DungeonStuffs4|1}}
+{{patchnote|Text| |THATS IT, I'VE HAD ENOUGH! I'M GON... hey, what's all this in my soup cauldron...? Freddy...? BOBBY? MY POOR BABIES!!! WHAT HAVE YOU DONE???!?!!|1}}
+{{patchnote/bold|Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:3|0}}
+{{patchnote|Speaker| |Grandfrogger|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_DungeonStuffs4|1}}
+{{patchnote|Text| |Look at what you've done to us. My children, reduced to lifeless husks... but the cauldron soup, it tastes so good... all it's really missing, is you...|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:0|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |More travelersssss... I know why you're here. Enter the portal to enter your ssssssubconsious thoughts, and return to me once you've found what you sssseek.|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:1|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |Did you even TRY to find anything in there??? Begone, before I eat you like the sssscum you are...|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:2|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |You ssssearched well, but I can tell you didn't truly find what you were looking for... maybe a good fight will whip you into sssshape.|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:3|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |All my skull rocks have crumbled to dust... how dissssappointing.|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:4|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |Gah, those are my revival ssssstones you keep desssstroying! I've only got a few left, and YOU'RE not touching them!|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:5|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |I may be out of revival ssstones, but I've still got one MILLION health, compared to your meager hundredssss... TIME TO DIE!|1}}
+{{patchnote/bold|Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:6|0}}
+{{patchnote|Speaker| |Snakenhotep|1}}
+{{patchnote|Group| |ActorEvents_498._customEvent_Dungeon2Event|1}}
+{{patchnote|Text| |You found that life in Idleon is just a ssssimulation? Jeez, talk about over thinking things! An imagination as big as yours would make for a great meal...!|1}}
+{{patchnote/bold|Worship_Totem:ActorEvents_53._event_Click:0|0}}
+{{patchnote|Speaker| |Worship_Totem|1}}
+{{patchnote|Group| |ActorEvents_53._event_Click|1}}
+{{patchnote|Text| |Visit World 3 on this character to unlock TOWER DEFENCE mode and interact with this totem...|1}}
+{{patchnote/bold|Null_Nightmare:ActorEvents_575.init:0|0}}
+{{patchnote|Speaker| |Null_Nightmare|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |If you close your eyes, does it almost feel like nothing changed at all...?|1}}
+{{patchnote/bold|Null_Nightmare:ActorEvents_575.init:1|0}}
+{{patchnote|Speaker| |Null_Nightmare|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |You are not worthy of our attention...|1}}
+{{patchnote/bold|Null_Nightmare:ActorEvents_575.init:2|0}}
+{{patchnote|Speaker| |Null_Nightmare|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |Huh...|1}}
+{{patchnote/bold|Null_Nightmare:ActorEvents_575.init:3|0}}
+{{patchnote|Speaker| |Null_Nightmare|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |We have no issue with you...|1}}
+{{patchnote/bold|NULL_NIGHTMARE:ActorEvents_575.init:0|0}}
+{{patchnote|Speaker| |NULL_NIGHTMARE|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |SKILL ISSUE DETECTED!!! OOoooOOOoOOO!!!|1}}
+{{patchnote/bold|NULL_NIGHTMARE:ActorEvents_575.init:1|0}}
+{{patchnote|Speaker| |NULL_NIGHTMARE|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |YOU ARE THE ONE WE HAVE BEEN SEARCHING FOR!|1}}
+{{patchnote/bold|NULL_NIGHTMARE:ActorEvents_575.init:2|0}}
+{{patchnote|Speaker| |NULL_NIGHTMARE|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |You are surrounded. There is no escape.|1}}
+{{patchnote/bold|NULL_NIGHTMARE:ActorEvents_575.init:3|0}}
+{{patchnote|Speaker| |NULL_NIGHTMARE|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |OoOOooOOooOO ooOOooOO ooOOOO!!!!!|1}}
+{{patchnote/bold|Info:ActorEvents_623._customEvent_SummonUPGq:0|0}}
+{{patchnote|Speaker| |Info|1}}
+{{patchnote|Group| |ActorEvents_623._customEvent_SummonUPGq|1}}
+{{patchnote|Text| |FREE FAMILIAR!|1}}
+{{patchnote/bold|Lafu_Shi:ActorEvents_623.init:0|0}}
+{{patchnote|Speaker| |Lafu_Shi|1}}
+{{patchnote|Group| |ActorEvents_623.init|1}}
+{{patchnote|Text| |Traveler! Come talk to me, I'm over here to the left!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_670._event_:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_670._event_|1}}
+{{patchnote|Text| |You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_670._event_:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_670._event_|1}}
+{{patchnote|Text| |More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though...|1}}
+{{patchnote/bold|Meritocracy_Meiser:ActorEvents_670._event_2:0|0}}
+{{patchnote|Speaker| |Meritocracy_Meiser|1}}
+{{patchnote|Group| |ActorEvents_670._event_2|1}}
+{{patchnote|Text| |Vote? You?? @ BAH! You have not EARNED the right to vote! @ Only those who have climbed to Pinpoint Summit and returned with Demonflesh are considered worthy enough for this ballot!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_670._event_4:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_670._event_4|1}}
+{{patchnote|Text| |Scroll down, there's more!|1}}
+{{patchnote/bold|Undying_Hive:ActorEvents_670._event_caverns03:0|0}}
+{{patchnote|Speaker| |Undying_Hive|1}}
+{{patchnote|Group| |ActorEvents_670._event_caverns03|1}}
+{{patchnote|Text| |I stand in solidarity with my fellow skilling caverns... no more for today!|1}}
+{{patchnote/bold|Evertree:ActorEvents_670._event_caverns03:0|0}}
+{{patchnote|Speaker| |Evertree|1}}
+{{patchnote|Group| |ActorEvents_670._event_caverns03|1}}
+{{patchnote|Text| |That's enough! Myself, the hive AND the motherlode all agree that you've whittled enough of my trunk today! Try again tomorrow...|1}}
+{{patchnote/bold|Trench:ActorEvents_670._event_caverns03:0|0}}
+{{patchnote|Speaker| |Trench|1}}
+{{patchnote|Group| |ActorEvents_670._event_caverns03|1}}
+{{patchnote|Text| |Keep casting deeper and I won't be so bottomless... give me some time! Please, come back tomorrow!|1}}
+{{patchnote/bold|Motherlode:ActorEvents_670._event_caverns03:0|0}}
+{{patchnote|Speaker| |Motherlode|1}}
+{{patchnote|Group| |ActorEvents_670._event_caverns03|1}}
+{{patchnote|Text| |Please, no more! At least give me a day to recover, just a day... come back tomorrow!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_670._event_12:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_670._event_12|1}}
+{{patchnote|Text| |When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!|1}}
+{{patchnote/bold|_Lil_Buildie_:ActorEvents_672._event_Click:0|0}}
+{{patchnote|Speaker| |_Lil_Buildie_|1}}
+{{patchnote|Group| |ActorEvents_672._event_Click|1}}
+{{patchnote|Text| |New content goes here soon! @ I help Lava make faster, we build it good!|1}}
+{{patchnote/bold|Arcane_Entity:ActorEvents_713._event_CompassTitan:0|0}}
+{{patchnote|Speaker| |Arcane_Entity|1}}
+{{patchnote|Group| |ActorEvents_713._event_CompassTitan|1}}
+{{patchnote|Text| |You ran out of time. Your arcane crystal have been reset, and arcane monsters removed.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_713._event_3:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_713._event_3|1}}
+{{patchnote|Text| |I literally just watched you NOT read the rules. They're REALLY important! Read them, then press Accept.|1}}
+{{patchnote/bold|Zenelith:ActorEvents_713._event_Reef:0|0}}
+{{patchnote|Speaker| |Zenelith|1}}
+{{patchnote|Group| |ActorEvents_713._event_Reef|1}}
+{{patchnote|Text| |Click the grey button to turn on Zenith Cluster Farming...|1}}
+{{patchnote/bold|Mr._Musselini:ActorEvents_713._event_10:0|0}}
+{{patchnote|Speaker| |Mr._Musselini|1}}
+{{patchnote|Group| |ActorEvents_713._event_10|1}}
+{{patchnote|Text| |Ok ok, fine... but I expect TEN TIMES the output from you!|1}}
+{{patchnote/bold|Coral_Kid:ActorEvents_713._event_10:0|0}}
+{{patchnote|Speaker| |Coral_Kid|1}}
+{{patchnote|Group| |ActorEvents_713._event_10|1}}
+{{patchnote|Text| |Finally! Someone treats me like the Divinity I really am!!! @ I'M A GOD!!!!!!!|1}}
+{{patchnote/bold|Coral_Kid:ActorEvents_713._event_10:1|0}}
+{{patchnote|Speaker| |Coral_Kid|1}}
+{{patchnote|Group| |ActorEvents_713._event_10|1}}
+{{patchnote|Text| |*cough cough* @ Ummmm, anyway can I have more Divinity PTS please?|1}}
+{{patchnote/bold|Zenelith:ActorEvents_713._event_10:0|0}}
+{{patchnote|Speaker| |Zenelith|1}}
+{{patchnote|Group| |ActorEvents_713._event_10|1}}
+{{patchnote|Text| |Cluster Farming is now OFF...|1}}
+{{patchnote/bold|Zenelith:ActorEvents_713._event_10:1|0}}
+{{patchnote|Speaker| |Zenelith|1}}
+{{patchnote|Group| |ActorEvents_713._event_10|1}}
+{{patchnote|Text| |Cluster Farming is now ON. @ When fighting monsters, every 1 million Statues in your Inventory will be converted into 1 Zenith Cluster, dropped at your feet.|1}}
+{{patchnote/bold|Zenelith:ActorEvents_713.init:0|0}}
+{{patchnote|Speaker| |Zenelith|1}}
+{{patchnote|Group| |ActorEvents_713.init|1}}
+{{patchnote|Text| |Click on me, let's begin Cluster Farming...|1}}
+{{patchnote/bold|Zenelith:ActorEvents_713.init:1|0}}
+{{patchnote|Speaker| |Zenelith|1}}
+{{patchnote|Group| |ActorEvents_713.init|1}}
+{{patchnote|Text| |Come visit me at the Doodlefish map.. I have more to show you...|1}}
+{{patchnote/bold|Storage_Chest:ActorEvents_713.init:0|0}}
+{{patchnote|Speaker| |Storage_Chest|1}}
+{{patchnote|Group| |ActorEvents_713.init|1}}
+{{patchnote|Text| |The unstable reliquarium inside of me has shattered.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_713.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_713.init|1}}
+{{patchnote|Text| |You shouldn't be here lmao @ I'm sending you back to W1|1}}
+{{patchnote/bold|Arcane_Entity:ActorEvents_713.init:0|0}}
+{{patchnote|Speaker| |Arcane_Entity|1}}
+{{patchnote|Group| |ActorEvents_713.init|1}}
+{{patchnote|Text| |Greetings my child. Use your new talents to summon an Arcane Crystal, which will release Arcane Mobs when charged with normal kills. @ Defeat enough Arcane Mobs before time runs out to unlock new maps.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_741._event_:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_741._event_|1}}
+{{patchnote|Text| |You're looking for a brand new Kaleidoscope? It's all yours, enjoy!|1}}
+{{patchnote/bold|TP_Pete:ActorEvents_91._event_Updating2:0|0}}
+{{patchnote|Speaker| |TP_Pete|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |HEY!!! No one calls me that without getting a book to the face!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Woah hey now... easy there! No need to go threatening me like that! Look, I'll mark the task as complete... just dont gimme no 1 star chief!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |You must be in Pizza 1 to dig. Use the Change Server button in Menu to go to Pizza 1.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Don't dig in town, that's rude!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Wrong world, the treasure is somewhere else.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:4|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Wrong map, no treasure here...|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:5|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Close, but not quite.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:6|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |You found the Treasure!!! Enjoy it, and come back tomorrow for a new treasure hunt!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:7|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |The treasure was Prisma Bubbles for Alchemy! You'll see them on the Left Side of bubbles.|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:8|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Still digging? You already found today's treasure... try again tomorrow!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:9|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Why would you think that? Only a buffoon would use art like that as a crusade boss! Now if they were wearing 2 seatbelts...|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:10|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |What the... again? Why does everyone keep saying that about the sand giants?? Is someone paying you gems or something?|1}}
+{{patchnote/bold|Funguy:ActorEvents_91._event_Updating2:0|0}}
+{{patchnote|Speaker| |Funguy|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Yooooo!! Hows it hangin' bro?|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene._event_Every025secs:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene._event_Every025secs|1}}
+{{patchnote|Text| |You have to hold down on the Colosseum Tickets in your inventory for them to count. Didn't they teach you this in Gamer School?|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene._event_Every025secs:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene._event_Every025secs|1}}
+{{patchnote|Text| |You have to hold down on the Boss Keys in your inventory for them to count. Didn't they teach you this in Gamer School?|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene._event_RateGame:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene._event_RateGame|1}}
+{{patchnote|Text| |You... think I'm lame? ...Oh, thats um... sorry, I just... I thought we were best bros ^ @ You could've pressed the tiny 'Sure LavaCool2, I'll rate your game!' button in the bottom left corner, but you didn't and no I'm not crying you are ^^^^|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene._event_RateGame:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene._event_RateGame|1}}
+{{patchnote|Text| |HAHAHA!! You feel RIGHT into my trap!!! You see, you just said you would NOT never rate the game, which CLEARLY means you... um... which means you are legally obligated to never have to... not rate the game? But without the need tonotrefusemyrequesttoraterequires... @ 'Lava.exe has stopped working'|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene.init|1}}
+{{patchnote|Text| |Hey. Playing some IdleOn? Heh nice.|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene.init|1}}
+{{patchnote|Text| |New Limited Time gemshop items are HERE! Dont forget, one of them is freeeee!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_0.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_0.init|1}}
+{{patchnote|Text| |Spend your dust using The Compass! It's one of your Windwalker talents...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_0.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_0.init|1}}
+{{patchnote|Text| |Psst... @ You can buy that portal now! Just hold down on it...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_0.init:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_0.init|1}}
+{{patchnote|Text| |You don't need to do Scripticus' quests on other players. They're just there to help you understand IdleOn!|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_108.init:0|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_108.init|1}}
+{{patchnote|Text| |We must defeat 400 Wurms in under 2 minutes... Smoke them out. Leave none standing.|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_108.init:1|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_108.init|1}}
+{{patchnote|Text| |Mwahaha... perfection... @ We have the power. @ We are ready. @ Our masterclass awaits.|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_111.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_111.init|1}}
+{{patchnote|Text| |Hit that FREE PET button!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_111.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_111.init|1}}
+{{patchnote|Text| |Wow, your first pet! You can register for that tournament now. Good luck!|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:0|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_119._customEvent_ClassAdvanceMasteryz|1}}
+{{patchnote|Text| |BOUT TIME YOU LISTEN TO ME! WE MUST CRUSH OUR ENEMIES, AND DEFEAT 25 DIFFERENT MONSTER TYPES! LETS GET IT!!!|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:1|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_119._customEvent_ClassAdvanceMasteryz|1}}
+{{patchnote|Text| |Ah, I finally caught your attention. We must hunt down the legendary spirit reindeer, without teleporting. To start, lets run back to Town...|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:2|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_119._customEvent_ClassAdvanceMasteryz|1}}
+{{patchnote|Text| |Greetings, I see my communications are finally seeping in. We must eradicate the infestation of Tremor Wurms in World 5. See you there.|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:3|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_119._customEvent_ClassAdvanceMasteryz|1}}
+{{patchnote|Text| |Salutations. Thine king has deemed us worthy of promotion of the highest order, if we pass one final test! Go to the Valley of the Bean in World 1, post haste!|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:4|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_119._customEvent_ClassAdvanceMasteryz|1}}
+{{patchnote|Text| |... ... ... @ Only Blood Berserkers, Beast Masters, Bubonic Conjurors, and Divine Knights have a Master Class. Our class doesn't have one yet!|1}}
+{{patchnote/bold|Constellation_F-4:SceneEvents_120._event_EveryNsecs:0|0}}
+{{patchnote|Speaker| |Constellation_F-4|1}}
+{{patchnote|Group| |SceneEvents_120._event_EveryNsecs|1}}
+{{patchnote|Text| |Success!|1}}
+{{patchnote/bold|Constellation_F-4:SceneEvents_120._event_EveryNsecs:1|0}}
+{{patchnote|Speaker| |Constellation_F-4|1}}
+{{patchnote|Group| |SceneEvents_120._event_EveryNsecs|1}}
+{{patchnote|Text| |Well that's a strange thing to do... you failed, try again.|1}}
+{{patchnote/bold|Woodlin_Elder:SceneEvents_120.init:0|0}}
+{{patchnote|Speaker| |Woodlin_Elder|1}}
+{{patchnote|Group| |SceneEvents_120.init|1}}
+{{patchnote|Text| |Good.|1}}
+{{patchnote/bold|Woodlin_Elder:SceneEvents_120.init:1|0}}
+{{patchnote|Speaker| |Woodlin_Elder|1}}
+{{patchnote|Group| |SceneEvents_120.init|1}}
+{{patchnote|Text| |Good.|1}}
+{{patchnote/bold|Woodlin_Elder:SceneEvents_120.init:2|0}}
+{{patchnote|Speaker| |Woodlin_Elder|1}}
+{{patchnote|Group| |SceneEvents_120.init|1}}
+{{patchnote|Text| |Good.|1}}
+{{patchnote/bold|Constellation_F-5:SceneEvents_122._event_EveryNsecs:0|0}}
+{{patchnote|Speaker| |Constellation_F-5|1}}
+{{patchnote|Group| |SceneEvents_122._event_EveryNsecs|1}}
+{{patchnote|Text| |Run for it!!|1}}
+{{patchnote/bold|Constellation_F-5:SceneEvents_122._event_EveryNsecs:1|0}}
+{{patchnote|Speaker| |Constellation_F-5|1}}
+{{patchnote|Group| |SceneEvents_122._event_EveryNsecs|1}}
+{{patchnote|Text| |You did it!|1}}
+{{patchnote/bold|Constellation_F-5:SceneEvents_122._event_EveryNsecs:2|0}}
+{{patchnote|Speaker| |Constellation_F-5|1}}
+{{patchnote|Group| |SceneEvents_122._event_EveryNsecs|1}}
+{{patchnote|Text| |Hit! Try again once all mobs respawn...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_13._event_Portal1Copy:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_13._event_Portal1Copy|1}}
+{{patchnote|Text| |That's the party dungeon room, where you fight coop with other people! You can't go in here until you reach LV 15.|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_13.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_13.init|1}}
+{{patchnote|Text| |Go spend your coins at the Upgrade Vault! It's like the BEST thing ever!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_13.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_13.init|1}}
+{{patchnote|Text| |It's this button right here!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_13.init:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_13.init|1}}
+{{patchnote|Text| |I see you've already bought some upgrades at the Vault! ... good! Keep doing that!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_AttackBoss:0|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_AttackBoss|1}}
+{{patchnote|Text| |Spinning Blades!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_AttackBoss:1|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_AttackBoss|1}}
+{{patchnote|Text| |Toxic Deluge!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_AttackBoss:2|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_AttackBoss|1}}
+{{patchnote|Text| |Guards, sieze him!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_AttackBoss:3|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_AttackBoss|1}}
+{{patchnote|Text| |Mudslide!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_AttackBoss:4|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_AttackBoss|1}}
+{{patchnote|Text| |Energy Surge!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_Boss_HIT:0|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_Boss_HIT|1}}
+{{patchnote|Text| |Gotcha! Your pain heals me!|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._customEvent_Boss_HIT:1|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._customEvent_Boss_HIT|1}}
+{{patchnote|Text| |Bwahaha! Take that!|1}}
+{{patchnote/bold|Public_Notice:SceneEvents_138._event_clicknotice:0|0}}
+{{patchnote|Speaker| |Public_Notice|1}}
+{{patchnote|Group| |SceneEvents_138._event_clicknotice|1}}
+{{patchnote|Text| |A recent court order have banned the following talents from giving any bonus here in Shimmerfin Deep: @ 'Charred Skulls', 'Stacked Skulls', and 'Memorial Skulls'|1}}
+{{patchnote/bold|Public_Notice:SceneEvents_138._event_clicknotice2Copy:0|0}}
+{{patchnote|Speaker| |Public_Notice|1}}
+{{patchnote|Group| |SceneEvents_138._event_clicknotice2Copy|1}}
+{{patchnote|Text| |Moms for the Preservation of Natural Caves has restricted the impact of All Skill Efficiency Bonuses on Spelunking by 95%, and All Skill EXP additive bonuses on Spelunking by 90%|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Woah, you're a Warrior now? That's pretty cool... @ You should craft your class weapon! @ Click Codex, then Anvil, then craft the Spear!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Woah, you're an Archer now? That's pretty cool... @ You should craft your class weapon! @ Click Codex, then Anvil, then craft the Wooden Bow!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Woah, you're a Mage now? That's pretty cool... @ You should craft your class weapon! @ Click Codex, then Anvil, then craft the Gnarled Wand!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Uh heyyy, Mr. Warrior, go make a better weapon! @ Click Codex, then Anvil, then craft the Spear!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:4|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Uhh heyy, Mr. Archer, go make a better weapon! @ Click Codex, then Anvil, then craft the Wooden Bow!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:5|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Uh heyyy, Mr. Mage, go make a better weapon! @ Click Codex, then Anvil, then craft the Gnarled Wand!|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_14.init:0|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |The King's final test is simple. @ We must achieve a score of 250 or more on thine Orb of Rememberance!|1}}
+{{patchnote/bold|Inner_Voice:SceneEvents_14.init:1|0}}
+{{patchnote|Speaker| |Inner_Voice|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Doth thine eyes deceive us, we have exceeded the kings expectation! Our promotion, nay, MASTER CLASS, awaits us! We must return to World 6 at once!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_14.init:6|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_14.init|1}}
+{{patchnote|Text| |Ooo this is exciting! Talk to Promotheus, he'll give your a class advancement!|1}}
+{{patchnote/bold|Coral_Kid:SceneEvents_142._event_Divchange:0|0}}
+{{patchnote|Speaker| |Coral_Kid|1}}
+{{patchnote|Group| |SceneEvents_142._event_Divchange|1}}
+{{patchnote|Text| |HEY! That's MY volcano!! @ You gotta talk to ME first!!!|1}}
+{{patchnote/bold|Coral_Kid:SceneEvents_142.init:0|0}}
+{{patchnote|Speaker| |Coral_Kid|1}}
+{{patchnote|Group| |SceneEvents_142.init|1}}
+{{patchnote|Text| |Hey ummm is that fish bowl for me? Can I uh have it please like give it to me??|1}}
+{{patchnote/bold|Mr._Musselini:SceneEvents_143.init:0|0}}
+{{patchnote|Speaker| |Mr._Musselini|1}}
+{{patchnote|Group| |SceneEvents_143.init|1}}
+{{patchnote|Text| |GET BACK TO WORK!!!|1}}
+{{patchnote/bold|_Billroy_:SceneEvents_144._event_clicknotice:0|0}}
+{{patchnote|Speaker| |_Billroy_|1}}
+{{patchnote|Group| |SceneEvents_144._event_clicknotice|1}}
+{{patchnote|Text| |Killwho? Nah man, I don't know who you're talking about... I'm Billroy.|1}}
+{{patchnote/bold|_Billroy_:SceneEvents_144._event_clicknotice:1|0}}
+{{patchnote|Speaker| |_Billroy_|1}}
+{{patchnote|Group| |SceneEvents_144._event_clicknotice|1}}
+{{patchnote|Text| |Autograph..? For who? Nah I don't do those anymore. @ Instead, how 'bout you tell them to work harder, and make ME want THEIR autograph...|1}}
+{{patchnote/bold|Coralcave_Prince:SceneEvents_149._event_clicknotice:0|0}}
+{{patchnote|Speaker| |Coralcave_Prince|1}}
+{{patchnote|Group| |SceneEvents_149._event_clicknotice|1}}
+{{patchnote|Text| |MY PREEECIOUS!!! DEEELIVERY COMPLETE! @ TAKEEE NAMEEETAG, YEEES!!!! @ GIVE MEEE MORE SHINEEY!!!|1}}
+{{patchnote/bold|Coralcave_Prince:SceneEvents_149.init:0|0}}
+{{patchnote|Speaker| |Coralcave_Prince|1}}
+{{patchnote|Group| |SceneEvents_149.init|1}}
+{{patchnote|Text| |IT'S HEREEE, I CAN SENSEEE IT!!?!|1}}
+{{patchnote/bold|Mr._Minehead:SceneEvents_151._event_Node:0|0}}
+{{patchnote|Speaker| |Mr._Minehead|1}}
+{{patchnote|Group| |SceneEvents_151._event_Node|1}}
+{{patchnote|Text| |Aoiewr aerohaw doifwaef weroigoer!??!! Kjag a eargaet owfohwafgaw eahogearga!!!!!!?!?!??!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_151._event_Node:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_151._event_Node|1}}
+{{patchnote|Text| |You don't speak Mineheadese..... you need to unlock it in Research!|1}}
+{{patchnote/bold|Glimbo:SceneEvents_152._event_clicknotice2Copy:0|0}}
+{{patchnote|Speaker| |Glimbo|1}}
+{{patchnote|Group| |SceneEvents_152._event_clicknotice2Copy|1}}
+{{patchnote|Text| |Gabago gabago ga gaga bagagabo gabogababa gogobaba gabogabo!!!!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_152._event_clicknotice2Copy:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_152._event_clicknotice2Copy|1}}
+{{patchnote|Text| |Dude you don't speak... I'm not actually sure what language that is, but you need to unlock it in Research!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_16.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_16.init|1}}
+{{patchnote|Text| |You umm... you're a... ok why are you still a beginner? Go talk to Promotheus, hes back the way you just came! And if you're looking for the secret beginner class... stop looking!!!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_16.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_16.init|1}}
+{{patchnote|Text| |Wait, a beginner? Why is there a beginner here? Go talk to Promotheus and get yourself a class! He's in the map you just came from.|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20._event_Updating2:0|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20._event_Updating2|1}}
+{{patchnote|Text| |Eat that, monsters!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20._event_Updating2:1|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20._event_Updating2|1}}
+{{patchnote|Text| |Defeating enough monsters opened the portal! Neat!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20.init:0|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20.init|1}}
+{{patchnote|Text| |Hmm... outer space, I guess that's a cool background for a tutorial.|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20.init:1|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20.init|1}}
+{{patchnote|Text| |Well, I guess thats it, I'm stuck here forever until you tap the screen. @ ...wait a minute, YOURE you!!! Tap the screen so I can go do stuff!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20.init:2|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20.init|1}}
+{{patchnote|Text| |The portal is open! Let's go!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20.init:3|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20.init|1}}
+{{patchnote|Text| |That portal still looks closed and gray...|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20.init:4|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20.init|1}}
+{{patchnote|Text| |You uh... don't kill monsters by standing still! Tap on a monster and I'll go fight it.|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_20.init:5|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_20.init|1}}
+{{patchnote|Text| |This is taking longer than expected... but you'll get there eventually! The entire rest of the game is counting on you!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:0|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |They're too tough, we need a better weapon! Let's check out that conveniently placed ANVIL!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:1|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |Woah! You did all that without me... saying anything... thats strange.|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:2|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |I need some Ores and Logs to craft that weapon. Tap on those glowing rocks!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:3|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |Drag over the ores to pick them up!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:4|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |We still need Logs, tap on that glowing tree on the right!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:5|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |Hey thanks for helping me through this tutorial btw #|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:6|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |That's all the materials we need, time to craft!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:7|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |Tap the 'Items' button, and double click that new weapon to equip it!|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21._event_Updating:8|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21._event_Updating|1}}
+{{patchnote|Text| |LETS SLAY SOME DEMONS \|1}}
+{{patchnote/bold|Epic_Gamer:SceneEvents_21.init:0|0}}
+{{patchnote|Speaker| |Epic_Gamer|1}}
+{{patchnote|Group| |SceneEvents_21.init|1}}
+{{patchnote|Text| |Huh... thats weird, who would put an Anvil all the way out here?|1}}
+{{patchnote/bold|Orion:SceneEvents_25.init:0|0}}
+{{patchnote|Speaker| |Orion|1}}
+{{patchnote|Group| |SceneEvents_25.init|1}}
+{{patchnote|Text| |Hoot... hoot...|1}}
+{{patchnote/bold|Orion:SceneEvents_25.init:1|0}}
+{{patchnote|Speaker| |Orion|1}}
+{{patchnote|Group| |SceneEvents_25.init|1}}
+{{patchnote|Text| |Hoot...|1}}
+{{patchnote/bold|Orion:SceneEvents_25.init:2|0}}
+{{patchnote|Speaker| |Orion|1}}
+{{patchnote|Group| |SceneEvents_25.init|1}}
+{{patchnote|Text| |Hoot...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_25.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_25.init|1}}
+{{patchnote|Text| |Oh, that? You haven't talked to Orion the Owl yet?? @ Open your Codex and click on him! @ He'll give you bonuses if you help grow his business, just make sure Auto Mode is on first!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_27.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_27.init|1}}
+{{patchnote|Text| |Talk to the Ghost. Do their quest to get Boss Keys!|1}}
+{{patchnote/bold|_Killroy_:SceneEvents_29.init:0|0}}
+{{patchnote|Speaker| |_Killroy_|1}}
+{{patchnote|Group| |SceneEvents_29.init|1}}
+{{patchnote|Text| |Wait wait, you met THE Billroy?!? I'm like his biggest fan! I wanted to be like him so bad growing up... I copied his whole style haha! @ Can you ask him for an autograph???|1}}
+{{patchnote/bold|_Killroy_:SceneEvents_29.init:1|0}}
+{{patchnote|Speaker| |_Killroy_|1}}
+{{patchnote|Group| |SceneEvents_29.init|1}}
+{{patchnote|Text| |He... he said what? @ ... wow. @ Ok. Fine. Get me more skulls, I've added 5 new purchases to my skull shop. @ I'm gonna lock in and expand my business... I'll show him.|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_29.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_29.init|1}}
+{{patchnote|Text| |You need to defeat the World 2 boss Efaunt in normal mode and complete the Crow's Quest to unlock World 3, it was part of the rules.|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_3._event_Portal1:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_3._event_Portal1|1}}
+{{patchnote|Text| |That's the mining cave... you can't go in here until you create a 2nd character!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_3.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_3.init|1}}
+{{patchnote|Text| |Use this 2nd player to gather resources or money! You need to leave town to do this...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_3.init:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_3.init|1}}
+{{patchnote|Text| |Go here to start mining ore, used to make weapons!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_3.init:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_3.init|1}}
+{{patchnote|Text| |... or go here to fight mushrooms to get coins for the Vault!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_3.init:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_3.init|1}}
+{{patchnote|Text| |But DONT go down the sewers right here...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_3.init:4|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_3.init|1}}
+{{patchnote|Text| |You need to defeat the World 1 boss Amarok in normal mode and complete the Crow's Quest to unlock World 2, it was part of the rules.|1}}
+{{patchnote/bold|Snake_Jar:SceneEvents_32._event_SnakeBite:0|0}}
+{{patchnote|Speaker| |Snake_Jar|1}}
+{{patchnote|Group| |SceneEvents_32._event_SnakeBite|1}}
+{{patchnote|Text| |Ahh yesssss... thatsss enough teeth! Sssss....|1}}
+{{patchnote/bold|Snake_Jar:SceneEvents_32._event_SnakeBite:1|0}}
+{{patchnote|Speaker| |Snake_Jar|1}}
+{{patchnote|Group| |SceneEvents_32._event_SnakeBite|1}}
+{{patchnote|Text| |Thatssssss not enough teeth... try again! Sssss....|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_33.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_33.init|1}}
+{{patchnote|Text| |Still a beginner? Go talk to Promotheus over in Bored Beans map in World 1, Speccius doesn't talk to Beginners...|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_42._event_OnActor:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_42._event_OnActor|1}}
+{{patchnote|Text| |Mmmm... not quite right. For those of you confused, 'squaring' is a math term for asking a friend for math help! Do that!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_53.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_53.init|1}}
+{{patchnote|Text| |You need to defeat the World 3 boss Chizoar in normal mode and complete the Bird's Quest to unlock World 4, it was part of the rules.|1}}
+{{patchnote/bold|Agent_L150:SceneEvents_78.init:0|0}}
+{{patchnote|Speaker| |Agent_L150|1}}
+{{patchnote|Group| |SceneEvents_78.init|1}}
+{{patchnote|Text| |*Cough Cough* @ ... @ ...UMM NO YOU DID NOT HEAR ANYTHING LOW LEVEL NOOBIE..!|1}}
+{{patchnote/bold|Agent_L150:SceneEvents_78.init:1|0}}
+{{patchnote|Speaker| |Agent_L150|1}}
+{{patchnote|Group| |SceneEvents_78.init|1}}
+{{patchnote|Text| |... @ PSST, HAI, OVER HERE!!! I SEE YOUR LEVEL IS GOOD, I WANT TO DISCUSS THINGIES AND SUCH!|1}}
+{{patchnote/bold|Agent_L150:SceneEvents_78.init:2|0}}
+{{patchnote|Speaker| |Agent_L150|1}}
+{{patchnote|Group| |SceneEvents_78.init|1}}
+{{patchnote|Text| |... @ PSST, HAI, OVER HERE!!! I SEE YOUR LEVEL IS GOOD, I WANT TO DISCUSS THINGIES AND SUCH!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_78.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_78.init|1}}
+{{patchnote|Text| |You need to defeat the World 4 boss Troll in normal mode and complete the Bird's Quest to unlock World 5, it was part of the rules.|1}}
+{{patchnote/bold|Gobo:SceneEvents_78.init:0|0}}
+{{patchnote|Speaker| |Gobo|1}}
+{{patchnote|Group| |SceneEvents_78.init|1}}
+{{patchnote|Text| |Zzzz... zzz-guh.? Wzhuuh..? @ Uh, come up here... so I can talk to... you... ....zzzz... zz...z....|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:0|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_HitShieldMob|1}}
+{{patchnote|Text| |Hehe stop that! It tickles!!! Alright alright fine, we can fight... lets get it on \|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:1|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_HitShieldMob|1}}
+{{patchnote|Text| |Don't look at me like that, I assure you I am very much dead! No, that's not me breathing, it's uhhhhh a graphical glitch... \|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:2|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_HitShieldMob|1}}
+{{patchnote|Text| |Why are you still here? I'm obviously dead and gone... look, I'll even turn slightly invisible! That's proof I'm dead!|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:3|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_HitShieldMob|1}}
+{{patchnote|Text| |Look, I'll PROVE I'm still alive by mind controlling you to go into the portal. See? @ Wait no, I meant dead, that proves I'm... @ Eh forget it lol \|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_Minigame_over:0|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_Minigame_over|1}}
+{{patchnote|Text| |Technically you weren't facing left nor right... smart move, I'll allow it! Fire away!|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_Minigame_over:1|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_Minigame_over|1}}
+{{patchnote|Text| |Wowwowow, you won! Guess it's only fair to give you some attacks after that stylish victory!|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_Minigame_over:2|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_Minigame_over|1}}
+{{patchnote|Text| |Oof unlucky!! I win, so that means I get a free heal! Yeehaw \\|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_Minigame_over:3|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_Minigame_over|1}}
+{{patchnote|Text| |I said CLIMBING, not descending, I ain't countin' that! Sorry not sorry \ Free heal for me!|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_Minigame_over:4|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_Minigame_over|1}}
+{{patchnote|Text| |NOPE! I saw that I saw that!!! You weren't climbing at all! I get healz haha \|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94._customEvent_Minigame_over:5|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94._customEvent_Minigame_over|1}}
+{{patchnote|Text| |That kinda sucked... eugh, I'm gonna need a heal just to recover from that cringe!|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94.init:0|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94.init|1}}
+{{patchnote|Text| |Look bud, you know what? I'm just gonna let you hit me a bit, since you've already fake killed me so many times. Go ahead! Hit me!|1}}
+{{patchnote/bold|Massive_Troll:SceneEvents_94.init:1|0}}
+{{patchnote|Speaker| |Massive_Troll|1}}
+{{patchnote|Group| |SceneEvents_94.init|1}}
+{{patchnote|Text| |You're too adorable to attack, I would never hurt a lil' thing like u #|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_95.init:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_95.init|1}}
+{{patchnote|Text| |You need to defeat the World 5 boss Kattlekruk in normal mode and complete the Bird's Quest to unlock World 6, it was part of the rules.|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:0|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |Aaaaarrggggghhgghgghhg....|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:1|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |You snuck up on me... in my own dojo...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:2|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |Good fight, you have bested me.|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:3|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |You cannot kill that which has no life...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:4|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |I will return, just as strong as before.|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:5|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |Defeated by a mere mortal...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:6|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |The other Divinities don't need to know about this...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:7|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |This isn't the last time we will meet...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:8|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |The Sixth World awaits, whether now or later it is inevitable...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:9|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |You stood up to the Divine and... lived...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:10|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |This wretched place is perfect for an unfeeling soul like yours...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:11|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |... and yet, time marches on. You too will succumb to a greater power than yourself.|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:12|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |An outcome most unpredictable, and yet I feel as though you have greater things ahead...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:13|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |You too shall meet an end one day...|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:14|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |I've been dead before, what's a 2nd time to a divinity like myself?|1}}
+{{patchnote/bold|Kattlekruk:SceneEvents_112._DeadDialogue:15|0}}
+{{patchnote|Speaker| |Kattlekruk|1}}
+{{patchnote|Group| |SceneEvents_112._DeadDialogue|1}}
+{{patchnote|Text| |It's only a matter of time before I add your skull to my pile...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:0|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |You win... this time...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:1|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |See you tomorrow. And the next day, and the next day...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:2|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Today is yours, tomorrow is mine...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:3|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Down I go...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:4|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |I'm down, but never out...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:5|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |You won the battle, but not the war...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:6|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |I'll only get stronger with each defeat...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:7|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |This isn't the last time we will meet...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:8|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Enjoy this victory. One day, I won't go down so easily...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:9|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |I knew I recognizd your power before...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:10|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |When you win, you learn nothing...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:11|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Hmmf. If I can't stop you, perhaps the depths will drown you out...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:12|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Is this all I am? A barrier between you and your lust for bonuses...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:13|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |This showdown is yours. The next one will be mine...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:14|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Well fought, I thought I had you this time...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:15|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |You'll quit eventually, but I never will...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:16|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |One day you'll fight me for the last time, and we won't even know it...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:17|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |Such strength, I'll keep that in mind for next time...|1}}
+{{patchnote/bold|Emperor:SceneEvents_136._DeadDialogue:18|0}}
+{{patchnote|Speaker| |Emperor|1}}
+{{patchnote|Group| |SceneEvents_136._DeadDialogue|1}}
+{{patchnote|Text| |How could this be? The Emperor... falling to a mere peon...?|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:0|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Huh?? Who dares wake me?|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:1|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Can't a guy just be dead for 5 minutes anymore??|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:2|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Would you mind? I'm tryin' to be dead here!|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:3|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Well sheet, here we roll again...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:4|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Unless you're the toilet paper delivery man, you shouldn't be here|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:5|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Why did my servants build my tomb to be so obvious to activate...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:6|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Still don't have that one rare drop of mine, huh?|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:7|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Better free up the cheaper seats, cause here comes a Greek Tragedy|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:8|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |You're lucky I wasn't buried with my Dragon Scimi or Gmaul...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:9|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Ah don't worry about my flail, you'll love being dead!|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:10|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Better free up the cheaper seats, cause here comes a Greek Tragedy|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:11|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Hope you've drunk some embalming fluid lately...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:12|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Stop coming here, it's extremely annoying!|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:13|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |You should've uninstalled while you still had the chance...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:14|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Hang on, let me equip my drop rate ring before I kill you...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:15|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Ah... time to farm some players!!|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:16|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Hope you have your insta respawn so I can kill you twice!|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:17|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Ugh... disturbed once again...|1}}
+{{patchnote/bold|King_Doot:SceneEvents_51._KingDootSays:18|0}}
+{{patchnote|Speaker| |King_Doot|1}}
+{{patchnote|Group| |SceneEvents_51._KingDootSays|1}}
+{{patchnote|Text| |Ugh... disturbed once again...|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_312._customEvent_messagecrapOutside:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_312._customEvent_messagecrapOutside|1}}
+{{patchnote|Text| |2020 was pretty bad... like, wowwww. I know I'm just some guy in his room you'll probably never see, but lets just have a moment together here. @ (Name), I really hope you're doing ok, even if 'ok' is simply getting by and working toward something far in the future. @ Dont lose sight of whatever you're gunnin' for, it's crazy what's possible when you just keep your head up. Have a Great holiday Season, enjoy the gems \ @ Love, Santaflame2|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_345._customBlock_ActionBlock:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_345._customBlock_ActionBlock|1}}
+{{patchnote|Text| |Nice job (Name), I deposited the 750 balls to your arcade!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_345._customBlock_ActionBlock:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_345._customBlock_ActionBlock|1}}
+{{patchnote|Text| |Woah there (Name), you gotta claim the rewards in order!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_345._customBlock_ActionBlock:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_345._customBlock_ActionBlock|1}}
+{{patchnote|Text| |Yo yo hold up (Name)! Sorry to slow you down, but I'm gonna need you to wait until tomorrow before you claim the next reward!|1}}
+{{patchnote/bold|Mobile_Phone:ActorEvents_358._event_press:0|0}}
+{{patchnote|Speaker| |Mobile_Phone|1}}
+{{patchnote|Group| |ActorEvents_358._event_press|1}}
+{{patchnote|Text| |Yo (Name), IdleOn is now available on iOS devices! Come visit me from any iPhone or iPad during the event and I'll give you something extra special!|1}}
+{{patchnote/bold|Null_Nightmare:ActorEvents_575.init:4|0}}
+{{patchnote|Speaker| |Null_Nightmare|1}}
+{{patchnote|Group| |ActorEvents_575.init|1}}
+{{patchnote|Text| |Your time has come. We promise to make this painless... wait, you're not (Name)2, our apologies.|1}}
+{{patchnote/bold|Meritocracy_Meiser:ActorEvents_670._event_2:1|0}}
+{{patchnote|Speaker| |Meritocracy_Meiser|1}}
+{{patchnote|Group| |ActorEvents_670._event_2|1}}
+{{patchnote|Text| |Let's take a look... @ Yes sir, that's real Demonflesh! @ Congratulations (Name), you're in! Let me register that there vote for ya. @ Come back every Thursday for a new vote!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_741._event_:1|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_741._event_|1}}
+{{patchnote|Text| |Hey (Name), you're after a new Optical Monocle? You've got it!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:11|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |Glad to see you here on Steam (Name)! Hope you're having a fun time, enjoy the hat!|1}}
+{{patchnote/bold|Lava_Flame2:ActorEvents_91._event_Updating2:12|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |ActorEvents_91._event_Updating2|1}}
+{{patchnote|Text| |LOL you tell 'em (Name)! Now if only it would give me the dang grandma hat, been grinding for that for months...|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene.init:2|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene.init|1}}
+{{patchnote|Text| |Dang (Name), you're really figuring things out fast! You can quickly swap between your players using the PLAYERS button! Have fun specializing all your characters into different classes!|1}}
+{{patchnote/bold|Lava_Flame2:Design_23_23_EveryScene.init:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |Design_23_23_EveryScene.init|1}}
+{{patchnote|Text| |Yooo (Name) you made it to Steam! Here's your 2000 Gems, have fun dog|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_0.init:3|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_0.init|1}}
+{{patchnote|Text| |Wait (Name), go back to town and get your quest from Scripticus!|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_0.init:4|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_0.init|1}}
+{{patchnote|Text| |Hey (Name) it's me again, equip those boxing gloves you just made! They'll boost your Damage, just remember to craft a better weapon later.|1}}
+{{patchnote/bold|Lava_Flame2:SceneEvents_37._event_EveryNsecs:0|0}}
+{{patchnote|Speaker| |Lava_Flame2|1}}
+{{patchnote|Group| |SceneEvents_37._event_EveryNsecs|1}}
+{{patchnote|Text| |Sorry (Name), that wasn't exactly 4 coconut thingies! Leave the map, come back in, and try again!|1}}
+|}
+
+</div></div>

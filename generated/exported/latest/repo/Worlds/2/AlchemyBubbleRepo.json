@@ -3284,6 +3284,21 @@
     "chance": 1,
     "costGrowth": null
   },
+  "Vials: SPIKED DRINK": {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "cauldron": "Vials",
+    "index": 86,
+    "name": "SPIKED DRINK",
+    "scaling": {"func": "add", "x1": 0.2, "x2": 0},
+    "description": "+{% Hourly Lumi Gains at the Menagerie!",
+    "bonusKey": "7lumiadd",
+    "requirements": [
+      {"item": "w7B10", "quantity": -1, "kind": "Item"},
+      {"item": "4", "quantity": -1, "kind": "Liquid"}
+    ],
+    "chance": 1,
+    "costGrowth": null
+  },
   "Liquid Shop: MEDIOCRE OBOLS": {
     "bonusCurve": null,
     "cauldron": "Liquid Shop",
@@ -3468,6 +3483,20 @@
       {"item": "3", "quantity": 5, "kind": "Liquid"}
     ],
     "chance": null,
-    "costGrowth": 8.5
+    "costGrowth": 10.5
+  },
+  "Liquid Shop: LUMINOUS SHELL": {
+    "bonusCurve": null,
+    "cauldron": "Liquid Shop",
+    "index": 16,
+    "name": "LUMINOUS SHELL",
+    "scaling": {"func": "0", "x1": 1, "x2": 0},
+    "description": "Gives +1 Shell for the Luminous Menagerie. That cost isn't a glitch, this is some late game stuff... this item's cost will never reset!",
+    "bonusKey": "0",
+    "requirements": [
+      {"item": "4", "quantity": 100000, "kind": "Liquid"}
+    ],
+    "chance": null,
+    "costGrowth": 3.7
   }
 }

@@ -1,0 +1,131 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Ballot Bonus}}
+{{patchnote/bold|0|0}}
+{{patchnote|Description| |All your characters deal }x more damage to enemies|1}}
+{{patchnote|Bonus| |25|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Description| |All your characters deal }x more damage to enemies|1}}
+{{patchnote|Bonus| |25|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Description| |Increases STR AGI WIS and LUK for all characters by +{%|1}}
+{{patchnote|Bonus| |15|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Description| |Increases Defence and Accuracy by +{% for all characters|1}}
+{{patchnote|Bonus| |30|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Description| |Logging in each day gives +{ more GP to your guild than you normally do|1}}
+{{patchnote|Bonus| |30|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Description| |}x Kill per Kill, making monster kills worth more for portals and Deathnote|1}}
+{{patchnote|Bonus| |20|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Description| |+{% AFK gain for both fighting and skills for all characters|1}}
+{{patchnote|Bonus| |15|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Description| |Boosts all Mining EXP gain and Mining Efficiency by +{%|1}}
+{{patchnote|Bonus| |42|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Description| |Boosts all Fishing EXP gain and Fishing Efficiency by +{%|1}}
+{{patchnote|Bonus| |50|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Description| |Boosts all Choppin' EXP gain and Choppin' Efficiency by +{%|1}}
+{{patchnote|Bonus| |38|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Description| |Boosts all Catching EXP gain and Catching Efficiency by +{%|1}}
+{{patchnote|Bonus| |46|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Description| |Increases the amount of resources produced by the 3D Printer by }x|1}}
+{{patchnote|Bonus| |20|1}}
+{{patchnote|Requirement| |3|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Description| |Boosts liquid generation rate for all Alchemy liquids by +{%|1}}
+{{patchnote|Bonus| |25|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Description| |Boosts all Cooking EXP gain and Cooking Speed by +{%|1}}
+{{patchnote|Bonus| |63|1}}
+{{patchnote|Requirement| |4|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Description| |Boosts Dungeon Credit and Dungeon Flurbo gain by }x|1}}
+{{patchnote|Bonus| |50|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Description| |All your characters gain +{% more Class EXP from monsters|1}}
+{{patchnote|Bonus| |60|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Description| |Speeds up Egg Incubation time and Breeding EXP gain by +{%|1}}
+{{patchnote|Bonus| |50|1}}
+{{patchnote|Requirement| |4|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Description| |Boosts Sigil EXP gain by }x, still requires Sigils active in Lab|1}}
+{{patchnote|Bonus| |80|1}}
+{{patchnote|Requirement| |4|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Description| |Boosts Construction Build Rate and Construction EXP gain by +{%|1}}
+{{patchnote|Bonus| |40|1}}
+{{patchnote|Requirement| |3|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Description| |Boosts Shrine EXP gain by a staggering }x|1}}
+{{patchnote|Bonus| |53|1}}
+{{patchnote|Requirement| |3|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Description| |Boosts Artifact Find chance in Sailing by }x|1}}
+{{patchnote|Bonus| |31|1}}
+{{patchnote|Requirement| |5|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Description| |Boosts New Species chance when using DNA in Gaming by }x|1}}
+{{patchnote|Bonus| |80|1}}
+{{patchnote|Requirement| |5|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Description| |Find +{% more Gold Nuggets when digging with the Shovel in Gaming|1}}
+{{patchnote|Bonus| |75|1}}
+{{patchnote|Requirement| |5|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Description| |Boosts Divinity PTS gain by }x and Divinity EXP Gain by +{%|1}}
+{{patchnote|Bonus| |60|1}}
+{{patchnote|Requirement| |5|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Description| |Boosts Sailing Captain EXP gain and Sailing Speed by }x|1}}
+{{patchnote|Bonus| |50|1}}
+{{patchnote|Requirement| |5|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Description| |Boosts Sneaking Stealth by }x and EXP Gain by +{% for all your Ninja Twins|1}}
+{{patchnote|Bonus| |65|1}}
+{{patchnote|Requirement| |6|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Description| |Boosts bonuses from all Golden Food by +{%|1}}
+{{patchnote|Bonus| |30|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Description| |Increases Drop Rate for all your characters by +{%|1}}
+{{patchnote|Bonus| |38|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Description| |Boosts Summoning EXP gain by +{% and all Essence gained by }x|1}}
+{{patchnote|Bonus| |40|1}}
+{{patchnote|Requirement| |6|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Description| |Boosts Crop Value, and Farming EXP gain, AND Next Crop Chance by +{%|1}}
+{{patchnote|Bonus| |40|1}}
+{{patchnote|Requirement| |6|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Description| |Increases Trapping EXP gain and Worship EXP gain by +{%|1}}
+{{patchnote|Bonus| |54|1}}
+{{patchnote|Requirement| |3|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Description| |Increases Lab EXP gain by +{%|1}}
+{{patchnote|Bonus| |90|1}}
+{{patchnote|Requirement| |4|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Description| |Boosts Equinox Bar Fill rate by }x|1}}
+{{patchnote|Bonus| |40|1}}
+{{patchnote|Requirement| |3|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Description| |Boosts Refinery Cycle Speed by +{%|1}}
+{{patchnote|Bonus| |50|1}}
+{{patchnote|Requirement| |3|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Description| |Increases cash earned from monsters by +{%|1}}
+{{patchnote|Bonus| |52|1}}
+|}
+
+</div></div>

@@ -1,0 +1,258 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Talent Bonus Rule Facts}}
+{{patchnote/bold|32|0}}
+{{patchnote|Talent| |32|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Most| |70|2}}
+{{patchnote/bold|40|0}}
+{{patchnote|Talent| |40|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |600|2}}
+{{patchnote/bold|46|0}}
+{{patchnote|Talent| |46|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |20|2}}
+{{patchnote/bold|59|0}}
+{{patchnote|Talent| |59|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Most| |1.2|2}}
+{{patchnote/bold|107|0}}
+{{patchnote|Talent| |107|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote/bold|108|0}}
+{{patchnote|Talent| |108|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |120|2}}
+{{patchnote/bold|122|0}}
+{{patchnote|Talent| |122|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |10|2}}
+{{patchnote/bold|124|0}}
+{{patchnote|Talent| |124|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |240|2}}
+{{patchnote/bold|135|0}}
+{{patchnote|Talent| |135|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote/bold|167|0}}
+{{patchnote|Talent| |167|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |60|2}}
+{{patchnote/bold|198|0}}
+{{patchnote|Talent| |198|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |300|2}}
+{{patchnote/bold|205|0}}
+{{patchnote|Talent| |205|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|207|0}}
+{{patchnote|Talent| |207|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|230|0}}
+{{patchnote|Talent| |230|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|231|0}}
+{{patchnote|Talent| |231|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|232|0}}
+{{patchnote|Talent| |232|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|236|0}}
+{{patchnote|Talent| |236|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|237|0}}
+{{patchnote|Talent| |237|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|238|0}}
+{{patchnote|Talent| |238|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|270|0}}
+{{patchnote|Talent| |270|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |10|2}}
+{{patchnote/bold|286|0}}
+{{patchnote|Talent| |286|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Least| |20|2}}
+{{patchnote/bold|302|0}}
+{{patchnote|Talent| |302|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |30|2}}
+{{patchnote|Raised by| |424|2}}
+{{patchnote|Raised bonus| |1|2}}
+{{patchnote/bold|310|0}}
+{{patchnote|Talent| |310|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Most| |99|2}}
+{{patchnote/bold|313|0}}
+{{patchnote|Talent| |313|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|316|0}}
+{{patchnote|Talent| |316|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|317|0}}
+{{patchnote|Talent| |317|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |18|2}}
+{{patchnote/bold|318|0}}
+{{patchnote|Talent| |318|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |10|2}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |360|2}}
+{{patchnote/bold|319|0}}
+{{patchnote|Talent| |319|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote/bold|373|0}}
+{{patchnote|Talent| |373|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|423|0}}
+{{patchnote|Talent| |423|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |300|2}}
+{{patchnote/bold|429|0}}
+{{patchnote|Talent| |429|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|431|0}}
+{{patchnote|Talent| |431|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|432|0}}
+{{patchnote|Talent| |432|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|451|0}}
+{{patchnote|Talent| |451|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |20|2}}
+{{patchnote/bold|466|0}}
+{{patchnote|Talent| |466|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Least| |20|2}}
+{{patchnote/bold|467|0}}
+{{patchnote|Talent| |467|1}}
+{{patchnote/bold|Bounds|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Bonus| |1|3}}
+{{patchnote|Least| |10|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Bonus| |2|3}}
+{{patchnote|Least| |0.2|3}}
+{{patchnote/bold|468|0}}
+{{patchnote|Talent| |468|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote/bold|469|0}}
+{{patchnote|Talent| |469|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |90|2}}
+{{patchnote/bold|475|0}}
+{{patchnote|Talent| |475|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |60|2}}
+{{patchnote/bold|478|0}}
+{{patchnote|Talent| |478|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|483|0}}
+{{patchnote|Talent| |483|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote|Most| |4|2}}
+{{patchnote/bold|498|0}}
+{{patchnote|Talent| |498|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Bonus| |2|2}}
+{{patchnote/bold|499|0}}
+{{patchnote|Talent| |499|1}}
+{{patchnote/bold|Casts|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Talent| |451|3}}
+{{patchnote|Chance| |0.45|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Talent| |466|3}}
+{{patchnote|Chance| |0.33|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Talent| |467|3}}
+{{patchnote|Chance| |0.22|3}}
+{{patchnote/bold|525|0}}
+{{patchnote|Talent| |525|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote/bold|596|0}}
+{{patchnote|Talent| |596|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|599|0}}
+{{patchnote|Talent| |599|1}}
+{{patchnote/bold|Bounds|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Bonus| |1|3}}
+{{patchnote|Least| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Bonus| |2|3}}
+{{patchnote|Most| |10|3}}
+{{patchnote/bold|615|0}}
+{{patchnote|Talent| |615|1}}
+{{patchnote/bold|Buff|1}}
+{{patchnote|Seconds| |15|2}}
+{{patchnote/bold|624|0}}
+{{patchnote|Talent| |624|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Most| |25|2}}
+{{patchnote/bold|625|0}}
+{{patchnote|Talent| |625|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+{{patchnote/bold|630|0}}
+{{patchnote|Talent| |630|1}}
+{{patchnote/bold|Bounds 1|1}}
+{{patchnote|Bonus| |1|2}}
+{{patchnote|Least| |1|2}}
+|}
+
+</div></div>

@@ -332,10 +332,12 @@ round(
     + min(1, CompLV2(28))
     + Summoning("EventShopOwned", 29, 0)
     + min(1, floor(save.Sailing[3][33] / 6))
+    + min(1, floor(save.Sailing[3][33] / 7))
+    + Thingies("Have_ban_m", 0, 0)
 )
 ```
 
-**Uses:** `CompLV2`, `Companions`, `Summoning`  
+**Uses:** `CompLV2`, `Companions`, `Summoning`, `Thingies`  
 **Reads:** `Sailing`  
 
 ### PodiumX_inGallery

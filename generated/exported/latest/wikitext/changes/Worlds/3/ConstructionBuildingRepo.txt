@@ -1,0 +1,89 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Construction Building}}
+{{patchnote/bold|3D Printer|0}}
+{{patchnote|Build requirement base|(no such field)|3|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to unlock the 3D Printer.|1}}
+{{patchnote/bold|Talent Book Library|0}}
+{{patchnote|Build requirement base|(no such field)|200|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to unlock the Library. Wow! What a game changer!|1}}
+{{patchnote/bold|Death Note|0}}
+{{patchnote|Build requirement base|(no such field)|2250|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your very own Death Note thingy. Anime doesn't actually exist around here, so wipe that smirk off your face!|1}}
+{{patchnote/bold|Salt Lick|0}}
+{{patchnote|Build requirement base|(no such field)|12000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to unlock a way to unlock other bonuses using Salt! Its almost like you're Summoning more bonuses with Salt, so you can speedrun the game faster!|1}}
+{{patchnote/bold|Chest Space|0}}
+{{patchnote|Build requirement base|(no such field)|25000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get more Storage Chest slots! I KNOW RIGHT? It's about time!!|1}}
+{{patchnote/bold|Cost Cruncher|0}}
+{{patchnote|Build requirement base|(no such field)|60000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to make upgrading other Buildings way easier. Ok, maybe just easier, not 'way easier'.|1}}
+{{patchnote/bold|Trapper Drone|0}}
+{{patchnote|Build requirement base|(no such field)|100000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to remotely place, collect and remove Critter Traps to and from any location! This done changin' the Trap Game fo' real yo!|1}}
+{{patchnote/bold|Automation Arm|0}}
+{{patchnote|Build requirement base|(no such field)|150000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to harness the power of Automation! Good thing you're a gamer, thats a job that robots will never replace.|1}}
+{{patchnote/bold|Atom Collider|0}}
+{{patchnote|Build requirement base|(no such field)|50000000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space because it's the last one... I mean what else are you gonna do?|1}}
+{{patchnote/bold|Pulse Mage|0}}
+{{patchnote|Build requirement base|(no such field)|5|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your first Wizard Defender. This one will zap nearby monsters as they run by!|1}}
+{{patchnote/bold|Fireball Lobber|0}}
+{{patchnote|Build requirement base|(no such field)|100|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your second Wizard Defender. This one will throw exploding fireballs toward monsters, which explode! Did I mention the fireballs EXPLODE!|1}}
+{{patchnote/bold|Boulder Roller|0}}
+{{patchnote|Build requirement base|(no such field)|700|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your third Wizard Defender. This one will roll a boulder at the monsters, squashing them into inedible pancakes!|1}}
+{{patchnote/bold|Frozone Malone|0}}
+{{patchnote|Build requirement base|(no such field)|5000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your fourth Wizard Defender. This one will freeze monsters... pretty cool, right?|1}}
+{{patchnote/bold|Stormcaller|0}}
+{{patchnote|Build requirement base|(no such field)|40000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your fifth Wizard Defender. This one will smite the monsters for their sins! I mean, sure, you're the one murdering them, but they're monsters!|1}}
+{{patchnote/bold|Party Starter|0}}
+{{patchnote|Build requirement base|(no such field)|125000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your sixth Wizard Defender. This one will rock and roll all night, and party every day! I don't know how he got his wizarding license, but he did and now that's your problem!|1}}
+{{patchnote/bold|Kraken Cosplayer|0}}
+{{patchnote|Build requirement base|(no such field)|400000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your seventh Wizard Defender. This one will summon giant eyeballs, which boop into enemies! Eye think you're gonna love this one!|1}}
+{{patchnote/bold|Poisonic Elder|0}}
+{{patchnote|Build requirement base|(no such field)|1000000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your eigth Wizard Defender. This one is real smelly. That's his thing, he stinks.|1}}
+{{patchnote/bold|Voidinator|0}}
+{{patchnote|Build requirement base|(no such field)|3500000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your last Wizard Defender. This one is crazy good... kinda makes all the other tower wizards pointless.|1}}
+{{patchnote/bold|Woodular Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|10|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your first Shrine. You can place it anywhere in the game, and it will boost all characters in that map! This one boosts damage!|1}}
+{{patchnote/bold|Isaccian Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|250|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your second Shrine. This one is full of life, as well as pulmonary veins and arteries.|1}}
+{{patchnote/bold|Crystal Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|1000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your third Shrine! This one is a bit of a brain bender, it's kinda like a shrine for shrines.|1}}
+{{patchnote/bold|Pantheon Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|7500|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your fourth Shrine. This one's for all you institutional bankers out there! I'm sure I speak for everyone born after 2008 when I say, you're the best!|1}}
+{{patchnote/bold|Clover Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|40000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your fifth Shrine. This one is green.|1}}
+{{patchnote/bold|Summereading Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|200000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your sixth Shrine. This one is a pile of books, which will somehow give you a boost even though we both know you don't read.|1}}
+{{patchnote/bold|Crescent Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|2000000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your seventh Shrine. This one is practically worthless, and will be forgotten about within a week of being unlocked.|1}}
+{{patchnote/bold|Undead Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|7000000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your eigth Shrine! Dang, we're close to the end, I'm gonna miss vaguely describing upcoming shrines to you! Anyway, this one's spooky and scary.|1}}
+{{patchnote/bold|Primordial Shrine|0}}
+{{patchnote|Build requirement base|(no such field)|60000000|1}}
+{{patchnote|Unbuilt description|(no such field)|Build this space to get your last Shrine. Yep, definitely the last one. No need to look for a 10th shrine anywhere... yet...|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

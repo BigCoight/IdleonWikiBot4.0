@@ -1,0 +1,77 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Crossover Reward Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |PremiumGem|2}}
+{{patchnote|Quantity| |30|2}}
+{{patchnote|Times| |10|2}}
+{{patchnote/bold|1|0}}
+{{patchnote/bold|Drops|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item| |CardPack3|3}}
+{{patchnote|Quantity| |1|3}}
+{{patchnote|Times| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item| |CardPack3|3}}
+{{patchnote|Quantity| |1|3}}
+{{patchnote|Times| |1|3}}
+{{patchnote/bold|2|0}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |EquipmentHats76|2}}
+{{patchnote|Quantity| |1|2}}
+{{patchnote|Times| |1|2}}
+{{patchnote|Sets 121| |2|1}}
+{{patchnote/bold|3|0}}
+{{patchnote/bold|Drops|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item| |GemP9|3}}
+{{patchnote|Quantity| |1|3}}
+{{patchnote|Times| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item| |GemP10|3}}
+{{patchnote|Quantity| |1|3}}
+{{patchnote|Times| |1|3}}
+{{patchnote|Sets 121| |3|1}}
+{{patchnote/bold|4|0}}
+{{patchnote/bold|Drops|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item| |Timecandy9|3}}
+{{patchnote|Quantity| |5|3}}
+{{patchnote|Times| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item| |Pearl4|3}}
+{{patchnote|Quantity| |25|3}}
+{{patchnote|Times| |1|3}}
+{{patchnote|Sets 121| |4|1}}
+{{patchnote/bold|5|0}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |PremiumGem|2}}
+{{patchnote|Quantity| |50|2}}
+{{patchnote|Times| |11|2}}
+{{patchnote|Sets 121| |5|1}}
+{{patchnote/bold|6|0}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |GemP16|2}}
+{{patchnote|Quantity| |3|2}}
+{{patchnote|Times| |10|2}}
+{{patchnote|Sets 121| |6|1}}
+{{patchnote/bold|7|0}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |PremiumGem|2}}
+{{patchnote|Quantity| |70|2}}
+{{patchnote|Times| |10|2}}
+{{patchnote|Sets 121| |7|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Raises 74| |750|1}}
+{{patchnote|Sets 121| |14|1}}
+{{patchnote/bold|9|0}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |Trophy16|2}}
+{{patchnote|Quantity| |1|2}}
+{{patchnote|Times| |1|2}}
+|}
+
+</div></div>

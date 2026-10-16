@@ -84,6 +84,12 @@ if e != -7044.5:
                 if not (save.OptionsListAccount[89] >= CustomLists.RANDOlist[53][r]):
                     break
                 cache.DNSM.CalcTalentMAP.arena = r + 1
+            cache.DNSM.CalcTalentMAP.arenaCruc = 0
+            if MenagerieStuff("UnlockOwned", 8, 0) == 1:
+                for index in range(16):
+                    if save.OptionsListAccount[628] < CustomLists.RANDOlist[115][index]:
+                        break
+                    cache.DNSM.CalcTalentMAP.arenaCruc = index + 1
             cache.DNSM.CalcTalentDN1 = 1000
             s = 0
             while s < 9:
@@ -117,33 +123,33 @@ if e != -7044.5:
                     cache.DNSM.CalcTalentDT1 = d
             if "No" != cache.DNSM.CalcTalentDT1
                 and cache.DNSM.CalcTalentDT1 != save.UserInfo[0]:
-                for index in range(9): # walks save.Lv0[1..9]
-                    b = save.Lv0[index + 1]
+                for index2 in range(9): # walks save.Lv0[1..9]
+                    b = save.Lv0[index2 + 1]
                     t = save.PlayerDATABASE
-                    if b < t[str(cache.DNSM.CalcTalentDT1)].Lv0[index + 1]:
+                    if b < t[str(cache.DNSM.CalcTalentDT1)].Lv0[index2 + 1]:
                         temp = cache.DNSM.CalcTalentDLz
                         o = str(CustomLists.TalentDescriptions[42][1][2])
                         g = CustomLists.TalentDescriptions[42][1][0]
                         d = CustomLists.TalentDescriptions[42][1][1]
                         y = save.PlayerDATABASE
-                        temp[index] = ArbitraryCode5Inputs(o, g, d, y[str(cache.DNSM.CalcTalentDT1)].SkillLevels[42], 0, 0)
+                        temp[index2] = ArbitraryCode5Inputs(o, g, d, y[str(cache.DNSM.CalcTalentDT1)].SkillLevels[42], 0, 0)
                         temp = cache.DNSM.CalcTalentDL2z
                         o = str(CustomLists.TalentDescriptions[43][1][2])
                         g = CustomLists.TalentDescriptions[43][1][0]
                         d = CustomLists.TalentDescriptions[43][1][1]
                         t = save.PlayerDATABASE
-                        temp[index] = ArbitraryCode5Inputs(o, g, d, t[str(cache.DNSM.CalcTalentDT1)].SkillLevels[43], 0, 0)
+                        temp[index2] = ArbitraryCode5Inputs(o, g, d, t[str(cache.DNSM.CalcTalentDT1)].SkillLevels[43], 0, 0)
             elif cache.DNSM.CalcTalentDT1 == save.UserInfo[0]
                 and save.CharacterClass >= 3
                 and save.CharacterClass < 6:
-                for index2 in range(9):
+                for index3 in range(9):
                     if TalentEnh(42 = LEFT HAND OF LEARNING) == 1:
                         b = cache.DNSM.CalcTalentDLz
                         temp = str(CustomLists.TalentDescriptions[42][1][2])
                         o = CustomLists.TalentDescriptions[42][1][0]
                         g = CustomLists.TalentDescriptions[42][1][1]
                         t = save.PlayerDATABASE
-                        b[index2] = 2
+                        b[index3] = 2
                             * ArbitraryCode5Inputs(
                                 temp, o, g,
                                 t[str(cache.DNSM.CalcTalentDT1)].SkillLevels[42], 0, 0
@@ -154,7 +160,7 @@ if e != -7044.5:
                         o = CustomLists.TalentDescriptions[43][1][0]
                         g = CustomLists.TalentDescriptions[43][1][1]
                         y = save.PlayerDATABASE
-                        d[index2] = 2
+                        d[index3] = 2
                             * ArbitraryCode5Inputs(
                                 temp, o, g,
                                 y[str(cache.DNSM.CalcTalentDT1)].SkillLevels[43], 0, 0
@@ -260,8 +266,8 @@ if e != -7044.5:
             cache.DNSM.CalcTalentDN1 = 0
             for r in range(3):
                 cache.DNSM.CalcTalentDN2 = r
-                for index3 in range(len(save.StampLevelMAX[floor(cache.DNSM.CalcTalentDN2)])):
-                    if save.StampLevelMAX[floor(cache.DNSM.CalcTalentDN2)][index3] > 0.5:
+                for index4 in range(len(save.StampLevelMAX[floor(cache.DNSM.CalcTalentDN2)])):
+                    if save.StampLevelMAX[floor(cache.DNSM.CalcTalentDN2)][index4] > 0.5:
                         t = cache.DNSM
                         t.CalcTalentDN1 = cache.DNSM.CalcTalentDN1 + 1
             t = cache.DNSM.CalcTalentMAP
@@ -302,14 +308,14 @@ if e != -7044.5:
             cache.DNSM.CalcTalentMAP[650] = 0
             for r in range(5):
                 cache.DNSM.CalcTalentDN1 = r
-                for index4 in range(len(CustomLists.RANDOlist[floor(82 + cache.DNSM.CalcTalentDN1)])):
-                    if CustomLists.RANDOlist[floor(82 + cache.DNSM.CalcTalentDN1)][index4] in save.Cards[1]:
+                for index5 in range(len(CustomLists.RANDOlist[floor(82 + cache.DNSM.CalcTalentDN1)])):
+                    if CustomLists.RANDOlist[floor(82 + cache.DNSM.CalcTalentDN1)][index5] in save.Cards[1]:
                         t = cache.DNSM.CalcTalentMAP
                         t[650] = cache.DNSM.CalcTalentMAP[650] + 1
             cache.DNSM.CalcTalentMAP[656] = 0
             if "Tutorial" not in getCurrentSceneName():
-                for index5 in range(len(CustomLists.DreamChallenge)):
-                    if save.WeeklyBoss["d_" + index5] == -1:
+                for index6 in range(len(CustomLists.DreamChallenge)):
+                    if save.WeeklyBoss["d_" + index6] == -1:
                         t = cache.DNSM.CalcTalentMAP
                         t[656] = cache.DNSM.CalcTalentMAP[656] + 1
             t = cache.DNSM
@@ -318,17 +324,17 @@ if e != -7044.5:
             d = len(CustomLists.PostOffUpgradeInfo)
             for r in range(d):
                 cache.DNSM.CalcTalentDN3 = r
-                for index6 in range(3):
+                for index7 in range(3):
                     t = cache.DNSM.BoxRewards
                     R = str(CustomLists.PostOffUpgradeInfo[floor(cache.DNSM.CalcTalentDN3)][16
-                      + index6])
+                      + index7])
                     i = PostOfficeINFO(
                         "BonusAmount",
-                        cache.DNSM.CalcTalentDN3, str(index6)
+                        cache.DNSM.CalcTalentDN3, str(index7)
                     )
                     y = cache.DNSM.BoxRewards
                     A = i + y[str(CustomLists.PostOffUpgradeInfo[floor(cache.DNSM.CalcTalentDN3)][16
-                      + index6])]
+                      + index7])]
                     t[R] = A
             if e == -2:
                 t = cache.DNSM
@@ -400,15 +406,15 @@ if e != -7044.5:
                                     b[R] = i
                 for r in range(4):
                     cache.DNSM.CalcTalentDN2 = r
-                    for index7 in range(len(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)])):
-                        i = str(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)][index7][15])
+                    for index8 in range(len(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)])):
+                        i = str(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)][index8][15])
                         save.DummyText = i
                         if cache.DNSM.CalcTalentDN2 == 0:
-                            if not (index7 != 0
-                                and index7 != 2
-                                and index7 != 4
-                                and index7 != 7
-                                and index7 != 14):
+                            if not (index8 != 0
+                                and index8 != 2
+                                and index8 != 4
+                                and index8 != 7
+                                and index8 != 14):
                                 t = cache.DNSM.AlchBubbles
                                 R = save.DummyText
                                 y = cache.DNSM.AlchBubbles
@@ -416,11 +422,11 @@ if e != -7044.5:
                                     * max(1, cache.DNSM.AlchBubbles.MultiOr)
                                 t[R] = A
                         elif cache.DNSM.CalcTalentDN2 == 1:
-                            if not (index7 != 0
-                                and index7 != 6
-                                and index7 != 9
-                                and index7 != 12
-                                and index7 != 14):
+                            if not (index8 != 0
+                                and index8 != 6
+                                and index8 != 9
+                                and index8 != 12
+                                and index8 != 14):
                                 t = cache.DNSM.AlchBubbles
                                 R = save.DummyText
                                 y = cache.DNSM.AlchBubbles
@@ -428,11 +434,11 @@ if e != -7044.5:
                                     * max(1, cache.DNSM.AlchBubbles.MultiGr)
                                 t[R] = i
                         elif not (cache.DNSM.CalcTalentDN2 != 2
-                            or index7 != 0
-                            and index7 != 2
-                            and index7 != 6
-                            and index7 != 12
-                            and index7 != 14):
+                            or index8 != 0
+                            and index8 != 2
+                            and index8 != 6
+                            and index8 != 12
+                            and index8 != 14):
                             G = cache.DNSM.AlchBubbles
                             t = save.DummyText
                             y = cache.DNSM.AlchBubbles
@@ -593,8 +599,8 @@ if e != -7044.5:
                 g = 0
                 while g < o:
                     d = temp[g++]
-                    for index8 in range(13):
-                        if save.PlayerDATABASE[str(d)].KillsLeft2Advance[251 + index8][0] < 1:
+                    for index9 in range(13):
+                        if save.PlayerDATABASE[str(d)].KillsLeft2Advance[251 + index9][0] < 1:
                             t = cache.DNSM
                             t.CalcTalentDN1 = cache.DNSM.CalcTalentDN1 + 1
                 t = cache.DNSM.AlchBubbles
@@ -634,8 +640,8 @@ if e != -7044.5:
                         y = save.PlayerDATABASE
                         i = ReturnClasses(y[str(cache.DNSM.CalcTalentDT1)].CharacterClass)
                         G.CalcTalentDL1 = i
-                    for index9 in range(len(cache.DNSM.CalcTalentDL1)):
-                        cache.DNSM.CalcTalentDN2 = index9
+                    for index10 in range(len(cache.DNSM.CalcTalentDL1)):
+                        cache.DNSM.CalcTalentDN2 = index10
                         for I in range(2):
                             R = cache.DNSM
                             R.CalcTalentDN3 = FamilyBonsuesREAL(
@@ -861,27 +867,27 @@ if e != -7044.5:
                 t = cache.DNSM
                 i = new StringMap()
                 t.MealBonusesS = i
-                for index10 in range(74): # walks save.Ribbon[28..101]
-                    MealINFO_entry = str(CustomLists.MealINFO[index10][5])
-                    if "PxLine" == CustomLists.MealINFO[index10][5]:
+                for index11 in range(74): # walks save.Ribbon[28..101]
+                    MealINFO_entry = str(CustomLists.MealINFO[index11][5])
+                    if "PxLine" == CustomLists.MealINFO[index11][5]:
                         t = cache.DNSM.MealBonusesS
                         R = MealINFO_entry
-                        i = save.Meals[0][index10]
-                            * CustomLists.MealINFO[index10][2]
+                        i = save.Meals[0][index11]
+                            * CustomLists.MealINFO[index11][2]
                         y = cache.DNSM.MealBonusesS
                         A = i + y[MealINFO_entry]
                         t[R] = A
                     else:
                         t = cache.DNSM.MealBonusesS
                         R = MealINFO_entry
-                        i = Summoning2("BonusMultiCook", index10, 0)
+                        i = Summoning2("BonusMultiCook", index11, 0)
                             * CookingR("CookingMealBonusMultioo", 0, 0)
                             * Summoning(
                                 "RibbonBonus",
-                                save.Ribbon[round(28 + index10)], 0
+                                save.Ribbon[round(28 + index11)], 0
                             )
-                            * save.Meals[0][index10]
-                            * CustomLists.MealINFO[index10][2]
+                            * save.Meals[0][index11]
+                            * CustomLists.MealINFO[index11][2]
                         y = cache.DNSM.MealBonusesS
                         b = i + y[MealINFO_entry]
                         t[R] = b
@@ -901,9 +907,9 @@ if e != -7044.5:
                 cache.DNSM.LabMFbonuses.YES = 1
                 if cache.DNSM.LabMFbonuses[114] > 0:
                     cache.DNSM.CalcTalentDN2 = 0
-                    for index11 in range(10):
-                        cache.DNSM.CalcTalentDN1 = index11
-                        if save.Cooking[index11][0] == 0:
+                    for index12 in range(10):
+                        cache.DNSM.CalcTalentDN1 = index12
+                        if save.Cooking[index12][0] == 0:
                             break
                         t = cache.DNSM
                         t.CalcTalentDN2 = cache.DNSM.CalcTalentDN2
@@ -983,10 +989,10 @@ if e != -7044.5:
             b = PlayerAccTot()
             t = save.MonsterDefinitionsGET
             if b >= 2.25 * t[save.AFKtarget].Defence:
-                for index12 in range(6): # walks save.Refinery[3..8]
+                for index13 in range(6): # walks save.Refinery[3..8]
                     t = cache.DNSM
                     t.CalcTalentDN1 = cache.DNSM.CalcTalentDN1
-                      + save.Refinery[3 + index12][1]
+                      + save.Refinery[3 + index13][1]
                 return cache.DNSM.CalcTalentDN1
             return 0
         if e == 146:
@@ -1012,13 +1018,13 @@ if e != -7044.5:
                 * cache.DNSM.CalcTalentMAP[485]
         if e == 493:
             cache.DNSM.CalcTalentDN1 = 0
-            for index13 in range(len(save.GetPlayersUsernames)):
-                if save.GetPlayersUsernames[index13] == save.UserInfo[0]:
+            for index14 in range(len(save.GetPlayersUsernames)):
+                if save.GetPlayersUsernames[index14] == save.UserInfo[0]:
                     t = cache.DNSM
                     t.CalcTalentDN1 = cache.DNSM.CalcTalentDN1 + Talent(
                         1, 493 = SHARING SOME SMARTS
                     )
-                elif save.CauldronJobs[1][index13] + 1 == save.CauldronJobs[1][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] + 1:
+                elif save.CauldronJobs[1][index14] + 1 == save.CauldronJobs[1][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] + 1:
                     y = cache.DNSM
                     A = cache.DNSM.CalcTalentDN1
                     i = str(CustomLists.TalentDescriptions[493][1][2])
@@ -1027,7 +1033,7 @@ if e != -7044.5:
                     t = save.PlayerDATABASE
                     i = A + ArbitraryCode5Inputs(
                         i, b, G,
-                        t[str(save.GetPlayersUsernames[index13])].SkillLevels[493], 0, 0
+                        t[str(save.GetPlayersUsernames[index14])].SkillLevels[493], 0, 0
                     )
                     y.CalcTalentDN1 = i
             return cache.DNSM.CalcTalentDN1
@@ -1120,27 +1126,27 @@ if cache.DNSM.ItemzzSellPricesz is not set:
                   + 1)][floor(cache.DNSM.ItemLangNameDN)]
     t = cache.DNSM
     t.ItemzzSellPricesz = new StringMap()
-    for index14 in range(len(CustomLists.ItemToCraftNAME)):
-        cache.DNSM.CalcTalentDN1 = index14
-        for index15 in range(len(CustomLists.ItemToCraftNAME[floor(cache.DNSM.CalcTalentDN1)])):
-            cache.DNSM.CalcTalentDN2 = index15
+    for index15 in range(len(CustomLists.ItemToCraftNAME)):
+        cache.DNSM.CalcTalentDN1 = index15
+        for index16 in range(len(CustomLists.ItemToCraftNAME[floor(cache.DNSM.CalcTalentDN1)])):
+            cache.DNSM.CalcTalentDN2 = index16
             cache.DNSM.CalcTalentDN3 = 0
             t = cache.DNSM
             t.CalcTalentDL1 = CustomLists.ItemToCraftCostTYPE[floor(cache.DNSM.CalcTalentDN1)][floor(cache.DNSM.CalcTalentDN2)]
-            for index16 in range(len(cache.DNSM.CalcTalentDL1)):
+            for index17 in range(len(cache.DNSM.CalcTalentDL1)):
                 y = cache.DNSM
                 y.CalcTalentDN3 = cache.DNSM.CalcTalentDN3 + RunCodeOfTypeXforThingY(
                     "SellPrice",
-                    str(cache.DNSM.CalcTalentDL1[index16][0])
+                    str(cache.DNSM.CalcTalentDL1[index17][0])
                 )
-                    * cache.DNSM.CalcTalentDL1[index16][1]
+                    * cache.DNSM.CalcTalentDL1[index17][1]
             t = cache.DNSM.ItemzzSellPricesz
             R = str(CustomLists.ItemToCraftNAME[floor(cache.DNSM.CalcTalentDN1)][floor(cache.DNSM.CalcTalentDN2)])
             t[R] = cache.DNSM.CalcTalentDN3
 return 1
 ```
 
-**Uses:** `ActionBlock`, `ArbitraryCode5Inputs`, `CauldronStats`, `Companions`, `CookingR`, `FamilyBonsuesREAL`, `GetSetBonus`, `Language`, `MainframeBonus`, `PlayerAccTot`, `PlayerHPmax`, `PlayerMPmax`, `PostOfficeINFO`, `ReturnClasses`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Summoning2`, `Talent`, `TalentEnh`, `Thingies`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `push`  
+**Uses:** `ActionBlock`, `ArbitraryCode5Inputs`, `CauldronStats`, `Companions`, `CookingR`, `FamilyBonsuesREAL`, `GetSetBonus`, `Language`, `MainframeBonus`, `MenagerieStuff`, `PlayerAccTot`, `PlayerHPmax`, `PlayerMPmax`, `PostOfficeINFO`, `ReturnClasses`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Summoning2`, `Talent`, `TalentEnh`, `Thingies`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `push`  
 **Reads:** `AFKtarget`, `Cards`, `CauldronBubbles`, `CauldronInfo`, `CauldronJobs`, `CharacterClass`, `Cooking`, `CustomLists`, `CustomMaps`, `DNSM`, `DummyMap`, `DummyNumber3`, `DummyNumber4`, `DummyText`, `GetPlayersUsernames`, `GreenStacks`, `ItemDefinitionsGET`, `KillsLeft2Advance`, `Lv0`, `Meals`, `MonsterDefinitionsGET`, `Ninja`, `Number2Letter`, `OptionsListAccount`, `PixelHelperActor`, `PlayerDATABASE`, `Refinery`, `Ribbon`, `RoyalG`, `StampLevelMAX`, `Summon`, `UserInfo`, `WeeklyBoss`  
 
 **Engine residue:** `engine-behavior`, `index-search`, `post-increment`, `uncounted-loop`

@@ -281,19 +281,19 @@ export const initJadeEmporiumOrderRepo = () => {
             "position": 45,
             "upgradeIndex": 45,
             "upgrade": new GameText("Depth_Charge_Disposal"),
-            "price": 6.758271491109582e+46
+            "price": 2.0274814473328748e+49
         }),
         new JadeEmporiumSlotBase(46, <JadeEmporiumSlotModel>{
             "position": 46,
             "upgradeIndex": 46,
             "upgrade": new GameText("Optimal_Optometry"),
-            "price": 8.85834161280563e+49
+            "price": 7.972507451525067e+54
         }),
         new JadeEmporiumSlotBase(47, <JadeEmporiumSlotModel>{
             "position": 47,
             "upgradeIndex": 47,
-            "upgrade": undefined,
-            "price": undefined
+            "upgrade": new GameText("Menagerie_Maxxing"),
+            "price": 3.132038616904392e+60
         }),
         new JadeEmporiumSlotBase(48, <JadeEmporiumSlotModel>{
             "position": 48,
@@ -304,6 +304,42 @@ export const initJadeEmporiumOrderRepo = () => {
         new JadeEmporiumSlotBase(49, <JadeEmporiumSlotModel>{
             "position": 49,
             "upgradeIndex": 49,
+            "upgrade": undefined,
+            "price": undefined
+        }),
+        new JadeEmporiumSlotBase(50, <JadeEmporiumSlotModel>{
+            "position": 50,
+            "upgradeIndex": 50,
+            "upgrade": undefined,
+            "price": undefined
+        }),
+        new JadeEmporiumSlotBase(51, <JadeEmporiumSlotModel>{
+            "position": 51,
+            "upgradeIndex": 51,
+            "upgrade": undefined,
+            "price": undefined
+        }),
+        new JadeEmporiumSlotBase(52, <JadeEmporiumSlotModel>{
+            "position": 52,
+            "upgradeIndex": 52,
+            "upgrade": undefined,
+            "price": undefined
+        }),
+        new JadeEmporiumSlotBase(53, <JadeEmporiumSlotModel>{
+            "position": 53,
+            "upgradeIndex": 53,
+            "upgrade": undefined,
+            "price": undefined
+        }),
+        new JadeEmporiumSlotBase(54, <JadeEmporiumSlotModel>{
+            "position": 54,
+            "upgradeIndex": 54,
+            "upgrade": undefined,
+            "price": undefined
+        }),
+        new JadeEmporiumSlotBase(55, <JadeEmporiumSlotModel>{
+            "position": 55,
+            "upgradeIndex": 55,
             "upgrade": undefined,
             "price": undefined
         })    

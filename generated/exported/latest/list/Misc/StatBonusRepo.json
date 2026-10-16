@@ -21815,7 +21815,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 16, 0)",
+        "reason": "no source",
+        "stacks": ["cap"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -21870,7 +21876,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 17, 0)",
+        "reason": "no source",
+        "stacks": ["added"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -22339,7 +22351,7 @@
         "name": "Bonus 49",
         "slot": null,
         "term": "ArcadeBonus(49)",
-        "text": "+{% Breedability Rate",
+        "text": "}x Breedability Rate",
         "percent": true,
         "via": "",
         "where": "",
@@ -22510,7 +22522,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 11, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -22889,13 +22907,19 @@
         "via": "",
         "where": "",
         "target": "",
-        "stacks": ["added"],
-        "group": "",
+        "stacks": ["multiplier group"],
+        "group": "Breeding.GeneticsPerTrashPet@31",
         "divides": false
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -23131,7 +23155,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -23216,7 +23246,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BubbaCheapener', ·, 0)",
+        "reason": "no source",
+        "stacks": ["multiplier"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -25854,6 +25890,21 @@
         "divides": false
       },
       {
+        "repository": "ClamworksPromotionRepo",
+        "key": "10",
+        "name": "10",
+        "slot": null,
+        "term": "Thingies('ClamWorkBonus', 10, 0)",
+        "text": "10x Cooking Speed",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["multiplier"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "BallotBonusRepo",
         "key": "13",
         "name": "13",
@@ -25964,7 +26015,7 @@
         "name": "Bonus 28",
         "slot": null,
         "term": "ArcadeBonus(28)",
-        "text": "+{% Cook SPD multi",
+        "text": "}x Cooking Speed",
         "percent": true,
         "via": "",
         "where": "",
@@ -26030,7 +26081,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "CookingR.CookingSPEED@1236",
+        "group": "CookingR.CookingSPEED@1404",
         "divides": false
       },
       {
@@ -26380,7 +26431,18 @@
       }
     ],
     "includes": ["TotalStats.LUK"],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 4, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      },
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -26825,7 +26887,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 20, 0)",
+        "reason": "no source",
+        "stacks": ["added"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -32255,6 +32323,21 @@
         "divides": false
       },
       {
+        "repository": "CoralKidUpgradeRepo",
+        "key": "11",
+        "name": "11",
+        "slot": null,
+        "term": "Thingies('CoralKidUpgBonus', 11, 0)",
+        "text": "Each God Rank above 25 now also gives }x DMG to all players! Total Bonus:$x DMG Multi",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "ItemRepo",
         "key": "EquipmentHats84",
         "name": "The Crow Perch",
@@ -33226,7 +33309,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "DamageDealed.Max@16027",
+        "group": "DamageDealed.Max@16161",
         "divides": false
       },
       {
@@ -33241,7 +33324,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "DamageDealed.Max@16027",
+        "group": "DamageDealed.Max@16161",
         "divides": false
       },
       {
@@ -35054,6 +35137,21 @@
         "divides": false
       },
       {
+        "repository": "CoralKidUpgradeRepo",
+        "key": "6",
+        "name": "6",
+        "slot": null,
+        "term": "Thingies('CoralKidUpgBonus', 6, 0)",
+        "text": "You can Transmute Divinity PTS into Singularity Spirals! Get Time Elapse by claiming Divinity AFK. Also, }x Div PTS",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "TalentRepo",
         "key": "505",
         "name": "Polytheism",
@@ -35140,7 +35238,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPTSPerHr@1691",
+        "group": "Divinity.DivPTSPerHr@1747",
         "divides": false
       },
       {
@@ -35155,7 +35253,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPTSPerHr@1691",
+        "group": "Divinity.DivPTSPerHr@1747",
         "divides": false
       },
       {
@@ -35170,7 +35268,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPTSPerHr@1691",
+        "group": "Divinity.DivPTSPerHr@1747",
         "divides": false
       },
       {
@@ -35185,7 +35283,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPTSPerHr@1691",
+        "group": "Divinity.DivPTSPerHr@1747",
         "divides": false
       },
       {
@@ -35200,7 +35298,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPTSPerHr@1691",
+        "group": "Divinity.DivPTSPerHr@1747",
         "divides": false
       },
       {
@@ -35215,7 +35313,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPTSPerHr@1691",
+        "group": "Divinity.DivPTSPerHr@1747",
         "divides": false
       },
       {
@@ -35384,7 +35482,22 @@
         "name": "0",
         "slot": null,
         "term": "Thingies('CoralKidUpgBonus', 0, 0)",
-        "text": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, +{% Divinity EXP gain for all!",
+        "text": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, }x Divinity EXP gain for all!",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "CoralKidUpgradeRepo",
+        "key": "8",
+        "name": "8",
+        "slot": null,
+        "term": "Thingies('CoralKidUpgBonus', 8, 0)",
+        "text": "Your Divinity EXP gain for all characters is boosted by a staggering }x",
         "percent": true,
         "via": "",
         "where": "",
@@ -35450,7 +35563,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35465,7 +35578,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35480,7 +35593,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35495,7 +35608,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35510,7 +35623,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35525,7 +35638,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35540,7 +35653,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35555,7 +35668,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35570,7 +35683,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35585,7 +35698,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35600,7 +35713,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35615,7 +35728,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35630,7 +35743,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35645,7 +35758,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35660,7 +35773,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35675,7 +35788,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35690,7 +35803,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35705,7 +35818,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35720,7 +35833,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35735,7 +35848,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       },
       {
@@ -35750,7 +35863,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Divinity.DivPerHr_EXP@1191",
+        "group": "Divinity.DivPerHr_EXP@1247",
         "divides": false
       }
     ],
@@ -36474,6 +36587,21 @@
         "divides": false
       },
       {
+        "repository": "LegendTalentRepo",
+        "key": "Obsolete No More",
+        "name": "Obsolete No More",
+        "slot": null,
+        "term": "Thingies('LegendPTS_bonus', 35, 0)",
+        "text": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget. Also, }x Equinox Bar Fill Rate",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "TesseractUpgradeRepo",
         "key": "Eternal Stream",
         "name": "Eternal Stream",
@@ -36590,7 +36718,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36605,7 +36733,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36620,7 +36748,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36635,7 +36763,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36650,7 +36778,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36665,7 +36793,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36680,7 +36808,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36695,7 +36823,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36710,7 +36838,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36725,7 +36853,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36740,7 +36868,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36755,7 +36883,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36770,7 +36898,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36785,7 +36913,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36800,7 +36928,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36815,7 +36943,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36830,7 +36958,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36845,7 +36973,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36860,7 +36988,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36875,7 +37003,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36890,7 +37018,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36905,7 +37033,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36920,7 +37048,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36935,7 +37063,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -36950,7 +37078,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Dreamstuff.BarFillRate@868",
+        "group": "Dreamstuff.BarFillRate@924",
         "divides": false
       },
       {
@@ -39982,7 +40110,7 @@
         "where": "",
         "target": "",
         "stacks": ["gate", "percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -39997,7 +40125,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40027,7 +40155,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40042,7 +40170,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40057,7 +40185,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40072,7 +40200,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40087,7 +40215,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40102,7 +40230,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40117,7 +40245,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40147,7 +40275,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40312,7 +40440,7 @@
         "where": "",
         "target": "",
         "stacks": ["cap", "percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40327,7 +40455,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group"],
-        "group": "ExpMulti.ExpMulti@4466",
+        "group": "ExpMulti.ExpMulti@4582",
         "divides": false
       },
       {
@@ -40342,7 +40470,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@4551",
+        "group": "ExpMulti.ExpMulti@4667",
         "divides": false
       },
       {
@@ -40357,7 +40485,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@4551",
+        "group": "ExpMulti.ExpMulti@4667",
         "divides": false
       },
       {
@@ -40372,7 +40500,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@4551",
+        "group": "ExpMulti.ExpMulti@4667",
         "divides": false
       },
       {
@@ -40387,7 +40515,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@4551",
+        "group": "ExpMulti.ExpMulti@4667",
         "divides": false
       },
       {
@@ -40447,7 +40575,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier", "percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40747,7 +40875,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40762,7 +40890,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40777,7 +40905,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40792,7 +40920,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40807,7 +40935,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40822,7 +40950,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40837,7 +40965,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40852,7 +40980,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40867,7 +40995,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40882,7 +41010,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -40897,7 +41025,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41407,7 +41535,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41422,7 +41550,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41437,7 +41565,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41452,7 +41580,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41467,7 +41595,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41482,7 +41610,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41497,7 +41625,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41512,7 +41640,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41527,7 +41655,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41542,7 +41670,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41557,7 +41685,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41572,7 +41700,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41587,7 +41715,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41602,7 +41730,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41617,7 +41745,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41632,7 +41760,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41647,7 +41775,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41662,7 +41790,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41677,7 +41805,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41692,7 +41820,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41707,7 +41835,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41722,7 +41850,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41737,7 +41865,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41752,7 +41880,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41767,7 +41895,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41782,7 +41910,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41797,7 +41925,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41812,7 +41940,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41827,7 +41955,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41842,7 +41970,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41857,7 +41985,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41872,7 +42000,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41887,7 +42015,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41902,7 +42030,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41917,7 +42045,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41932,7 +42060,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41947,7 +42075,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41962,7 +42090,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41977,7 +42105,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -41992,7 +42120,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42007,7 +42135,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42022,7 +42150,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42037,7 +42165,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42052,7 +42180,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42067,7 +42195,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42082,7 +42210,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42097,7 +42225,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42112,7 +42240,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42127,7 +42255,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42142,7 +42270,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42157,7 +42285,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42172,7 +42300,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42187,7 +42315,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42202,7 +42330,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42217,7 +42345,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42232,7 +42360,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42247,7 +42375,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42262,7 +42390,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42277,7 +42405,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42292,7 +42420,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42307,7 +42435,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42322,7 +42450,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42337,7 +42465,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42352,7 +42480,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42367,7 +42495,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42382,7 +42510,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42397,7 +42525,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42412,7 +42540,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42427,7 +42555,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42442,7 +42570,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42457,7 +42585,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42472,7 +42600,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42487,7 +42615,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42502,7 +42630,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42517,7 +42645,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42532,7 +42660,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42547,7 +42675,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42562,7 +42690,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42577,7 +42705,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42592,7 +42720,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42607,7 +42735,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42622,7 +42750,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42637,7 +42765,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42652,7 +42780,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42667,7 +42795,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42682,7 +42810,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42697,7 +42825,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42712,7 +42840,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42727,7 +42855,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42742,7 +42870,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42757,7 +42885,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42772,7 +42900,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42787,7 +42915,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -42802,7 +42930,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "ExpMulti.ExpMulti@7629",
+        "group": "ExpMulti.ExpMulti@7654",
         "divides": false
       },
       {
@@ -43183,6 +43311,11 @@
         "stacks": ["percent group"]
       },
       {
+        "term": "MenagerieStuff('BoostQTY', 23, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      },
+      {
         "term": "cauldronp2wbonuses('CauldronBonus', 3, 1, '0')",
         "reason": "no source",
         "stacks": ["added"]
@@ -43221,6 +43354,11 @@
         "term": "SkillStats('DivinityEXPmulti')",
         "reason": "no source",
         "stacks": ["added"]
+      },
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
       },
       {
         "term": "DNSM.ArcMultBon",
@@ -43283,7 +43421,7 @@
       {
         "repository": "ResearchGridBonusRepo",
         "key": "67",
-        "name": "Sticky Crowns",
+        "name": "Stickery Crowns",
         "slot": null,
         "term": "ResearchStuff('Grid_Bonus', 67, 2)",
         "text": "For every King Rat Crown you reclaim, your Megacrop growth chance goes up by {%. Total Bonus:^x",
@@ -43407,7 +43545,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "FarmingStuffs.StickerBonus@23",
+        "group": "FarmingStuffs.StickerBonus@160",
         "divides": false
       },
       {
@@ -43422,7 +43560,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "FarmingStuffs.StickerBonus@23",
+        "group": "FarmingStuffs.StickerBonus@160",
         "divides": false
       },
       {
@@ -43442,7 +43580,134 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 22, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
+      }
+    ],
+    "places": [],
+    "targets": []
+  },
+  {
+    "id": "FarmingStuffs.PlotRankGain",
+    "name": null,
+    "grants": [
+      {
+        "repository": "TalentRepo",
+        "key": "206",
+        "name": "Agricultural 'preciation",
+        "slot": 0,
+        "term": "getbonus2(1, 206, -1)",
+        "text": "+{% Farming EXP and +{% Land Rank EXP gain. Works on all characters!",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "FarmingMarketUpgradeRepo",
+        "key": "RANK BOOST",
+        "name": "RANK BOOST",
+        "slot": null,
+        "term": "FarmingStuffs('BasketUpgQTY', 0, 7)",
+        "text": "Plots earn +{% more Rank XP when a crop is collected",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "FarmingStuffs.PlotRankGain@121",
+        "divides": false
+      },
+      {
+        "repository": "ExoticMarketUpgradeRepo",
+        "key": "STABLEROOT I",
+        "name": "STABLEROOT I",
+        "slot": null,
+        "term": "FarmingStuffs('ExoticBonusQTY', 9, 0)",
+        "text": "+{% Land Rank EXP gain for all plots",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "FarmingStuffs.PlotRankGain@121",
+        "divides": false
+      },
+      {
+        "repository": "ExoticMarketUpgradeRepo",
+        "key": "STABLEROOT II",
+        "name": "STABLEROOT II",
+        "slot": null,
+        "term": "FarmingStuffs('ExoticBonusQTY', 10, 0)",
+        "text": "+{% Land Rank EXP gain for all plots",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "FarmingStuffs.PlotRankGain@121",
+        "divides": false
+      },
+      {
+        "repository": "ExoticMarketUpgradeRepo",
+        "key": "STABLEROOT III",
+        "name": "STABLEROOT III",
+        "slot": null,
+        "term": "FarmingStuffs('ExoticBonusQTY', 11, 0)",
+        "text": "+{% Land Rank EXP gain for all plots",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "FarmingStuffs.PlotRankGain@121",
+        "divides": false
+      },
+      {
+        "repository": "ExoticMarketUpgradeRepo",
+        "key": "VIGOUROOT I",
+        "name": "VIGOUROOT I",
+        "slot": null,
+        "term": "FarmingStuffs('ExoticBonusQTY', 12, 0)",
+        "text": "}x Land Rank EXP gain for all plots",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "ExoticMarketUpgradeRepo",
+        "key": "VIGOUROOT II",
+        "name": "VIGOUROOT II",
+        "slot": null,
+        "term": "FarmingStuffs('ExoticBonusQTY', 13, 0)",
+        "text": "}x Land Rank EXP gain for all plots",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      }
+    ],
+    "includes": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 19, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -46657,121 +46922,6 @@
     "targets": []
   },
   {
-    "id": "FarmingStuffs.PlotRankGain",
-    "name": null,
-    "grants": [
-      {
-        "repository": "TalentRepo",
-        "key": "206",
-        "name": "Agricultural 'preciation",
-        "slot": 0,
-        "term": "getbonus2(1, 206, -1)",
-        "text": "+{% Farming EXP and +{% Land Rank EXP gain. Works on all characters!",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent"],
-        "group": "",
-        "divides": false
-      },
-      {
-        "repository": "FarmingMarketUpgradeRepo",
-        "key": "RANK BOOST",
-        "name": "RANK BOOST",
-        "slot": null,
-        "term": "FarmingStuffs('BasketUpgQTY', 0, 7)",
-        "text": "Plots earn +{% more Rank XP when a crop is collected",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "FarmingStuffs.PlotRankGain@66",
-        "divides": false
-      },
-      {
-        "repository": "ExoticMarketUpgradeRepo",
-        "key": "STABLEROOT I",
-        "name": "STABLEROOT I",
-        "slot": null,
-        "term": "FarmingStuffs('ExoticBonusQTY', 9, 0)",
-        "text": "+{% Land Rank EXP gain for all plots",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "FarmingStuffs.PlotRankGain@66",
-        "divides": false
-      },
-      {
-        "repository": "ExoticMarketUpgradeRepo",
-        "key": "STABLEROOT II",
-        "name": "STABLEROOT II",
-        "slot": null,
-        "term": "FarmingStuffs('ExoticBonusQTY', 10, 0)",
-        "text": "+{% Land Rank EXP gain for all plots",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "FarmingStuffs.PlotRankGain@66",
-        "divides": false
-      },
-      {
-        "repository": "ExoticMarketUpgradeRepo",
-        "key": "STABLEROOT III",
-        "name": "STABLEROOT III",
-        "slot": null,
-        "term": "FarmingStuffs('ExoticBonusQTY', 11, 0)",
-        "text": "+{% Land Rank EXP gain for all plots",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "FarmingStuffs.PlotRankGain@66",
-        "divides": false
-      },
-      {
-        "repository": "ExoticMarketUpgradeRepo",
-        "key": "VIGOUROOT I",
-        "name": "VIGOUROOT I",
-        "slot": null,
-        "term": "FarmingStuffs('ExoticBonusQTY', 12, 0)",
-        "text": "}x Land Rank EXP gain for all plots",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent"],
-        "group": "",
-        "divides": false
-      },
-      {
-        "repository": "ExoticMarketUpgradeRepo",
-        "key": "VIGOUROOT II",
-        "name": "VIGOUROOT II",
-        "slot": null,
-        "term": "FarmingStuffs('ExoticBonusQTY', 13, 0)",
-        "text": "}x Land Rank EXP gain for all plots",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent"],
-        "group": "",
-        "divides": false
-      }
-    ],
-    "includes": [],
-    "unresolved": [],
-    "places": [],
-    "targets": []
-  },
-  {
     "id": "FarmingStuffs.BasketUpgQTY",
     "name": null,
     "grants": [
@@ -46968,8 +47118,8 @@
         "via": "",
         "where": "",
         "target": "",
-        "stacks": ["added", "percent group"],
-        "group": "ForgeStats.ForgeStats@253",
+        "stacks": ["multiplier group", "percent group"],
+        "group": "ForgeStats.ForgeStats@1121",
         "divides": false
       },
       {
@@ -47049,7 +47199,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 11, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -49878,7 +50034,7 @@
         "name": "Bonus 38",
         "slot": null,
         "term": "ArcadeBonus(38)",
-        "text": "+{% Villager XP multi",
+        "text": "}x Villager XP multi",
         "percent": true,
         "via": "",
         "where": "",
@@ -54120,7 +54276,7 @@
         "name": "Bonus 68",
         "slot": null,
         "term": "ArcadeBonus(68)",
-        "text": "+{% Fountain Speed",
+        "text": "}x Fountain Speed",
         "percent": true,
         "via": "",
         "where": "",
@@ -55962,7 +56118,7 @@
         "name": "Bonus 72",
         "slot": null,
         "term": "ArcadeBonus(72)",
-        "text": "+{% Jelly Bloodcells",
+        "text": "}x Jelly Bloodcells",
         "percent": true,
         "via": "",
         "where": "",
@@ -56248,7 +56404,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Thingies('LegendPTS_bonus', 41, 0)",
+        "reason": "no row",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -56393,7 +56555,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Thingies('LegendPTS_bonus', 41, 0)",
+        "reason": "no row",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -56407,7 +56575,7 @@
         "name": "Cell Adaptation I",
         "slot": null,
         "term": "JellyOperation('UpgradeQTY', 30, 0)",
-        "text": "Boost the EXP gain of all cells by +{% when dealing damage",
+        "text": "Boost the EXP gain of all cells by +{%",
         "percent": true,
         "via": "",
         "where": "",
@@ -56422,7 +56590,7 @@
         "name": "Cell Adaptation II",
         "slot": null,
         "term": "JellyOperation('UpgradeQTY', 31, 0)",
-        "text": "Boost the EXP gain of all cells by +{% when dealing damage",
+        "text": "Boost the EXP gain of all cells by +{%",
         "percent": true,
         "via": "",
         "where": "",
@@ -56742,7 +56910,7 @@
         "name": "Viral Injection",
         "slot": null,
         "term": "JellyOperation('UpgradeQTY', 15, 0)",
-        "text": "Increases the total number of Virus Cells you can place in the Jelly, letting you place up to $",
+        "text": "Increases the total number of Virus Cells you can place in the Jelly! Currently, you can only place $ Virus Cells.",
         "percent": false,
         "via": "",
         "where": "",
@@ -57272,7 +57440,7 @@
         "name": "Bonus 43",
         "slot": null,
         "term": "ArcadeBonus(43)",
-        "text": "+{% Sigil Speed",
+        "text": "}x Sigil EXP gains",
         "percent": true,
         "via": "",
         "where": "",
@@ -58959,7 +59127,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Thingies('LegendPTS_bonus', 40, 0)",
+        "reason": "no row",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -59204,7 +59378,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Thingies('LegendPTS_bonus', 40, 0)",
+        "reason": "no row",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -59418,21 +59598,6 @@
         "divides": false
       },
       {
-        "repository": "ArcadeBonusRepo",
-        "key": "Bonus 62",
-        "name": "Bonus 62",
-        "slot": null,
-        "term": "ArcadeBonus(62)",
-        "text": "+{% Minehead Currency",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "Minehead.CurrencyGain@611",
-        "divides": false
-      },
-      {
         "repository": "DancingCoralUpgradeRepo",
         "key": "5",
         "name": "5",
@@ -59445,6 +59610,21 @@
         "target": "",
         "stacks": ["percent group"],
         "group": "Minehead.CurrencyGain@611",
+        "divides": false
+      },
+      {
+        "repository": "ArcadeBonusRepo",
+        "key": "Bonus 62",
+        "name": "Bonus 62",
+        "slot": null,
+        "term": "ArcadeBonus(62)",
+        "text": "}x Minehead Currency",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
         "divides": false
       },
       {
@@ -59474,7 +59654,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Minehead.CurrencyGain@1024",
+        "group": "Minehead.CurrencyGain@1086",
         "divides": false
       },
       {
@@ -59489,7 +59669,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Minehead.CurrencyGain@1024",
+        "group": "Minehead.CurrencyGain@1086",
         "divides": false
       },
       {
@@ -59504,7 +59684,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Minehead.CurrencyGain@1024",
+        "group": "Minehead.CurrencyGain@1086",
         "divides": false
       },
       {
@@ -59539,7 +59719,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Thingies('LegendPTS_bonus', 40, 0)",
+        "reason": "no row",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -61479,8 +61665,8 @@
     "grants": [
       {
         "repository": "SneakingUpgradeRepo",
-        "key": "Respect for the Art",
-        "name": "Respect for the Art",
+        "key": "Respectful Minded",
+        "name": "Respectful Minded",
         "slot": null,
         "term": "Ninja('NLbonuses', 2, 0)",
         "text": "+{% bonus Sneaking EXP gain.",
@@ -62499,6 +62685,21 @@
       },
       {
         "repository": "SneakingUpgradeRepo",
+        "key": "Successful Symbols",
+        "name": "Successful Symbols",
+        "slot": null,
+        "term": "Ninja('NLbonuses', 29, 0)",
+        "text": "There is now a 4th symbol type, and all symbols are successful }x more often.",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["gate"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "SneakingUpgradeRepo",
         "key": "Gemstone Pilfer",
         "name": "Gemstone Pilfer",
         "slot": null,
@@ -62624,7 +62825,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       },
       {
@@ -62639,7 +62840,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       },
       {
@@ -62654,7 +62855,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       },
       {
@@ -62669,7 +62870,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       },
       {
@@ -62684,7 +62885,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       },
       {
@@ -62699,7 +62900,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       },
       {
@@ -62714,12 +62915,18 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "PetStuff.PetBonusDMG@192",
+        "group": "PetStuff.PetBonusDMG@254",
         "divides": false
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 11, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -66265,7 +66472,7 @@
         "key": "Laissez Maize Sticker",
         "name": "Laissez Maize Sticker",
         "slot": null,
-        "term": "FarmingStuffs('StickerBonus', 1, 0)",
+        "term": "FarmingStuffs('StickerBonus', 1, 99)",
         "text": "Boosts your Research EXP gain rate by approximately +{%",
         "percent": true,
         "via": "",
@@ -66441,21 +66648,6 @@
         "divides": false
       },
       {
-        "repository": "ArcadeBonusRepo",
-        "key": "Bonus 63",
-        "name": "Bonus 63",
-        "slot": null,
-        "term": "ArcadeBonus(63)",
-        "text": "+{% Research XP",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "ResearchStuff.ResearchEXPmulti@23",
-        "divides": false
-      },
-      {
         "repository": "EquipmentSetRepo",
         "key": "PREHISTORIC_SET",
         "name": "PREHISTORIC_SET",
@@ -66576,6 +66768,36 @@
         "divides": false
       },
       {
+        "repository": "FarmingStickerRepo",
+        "key": "Laissez Maize Sticker",
+        "name": "Laissez Maize Sticker",
+        "slot": null,
+        "term": "FarmingStuffs('StickerBonus', 1, 100)",
+        "text": "Boosts your Research EXP gain rate by approximately +{%",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "ClamworksPromotionRepo",
+        "key": "9",
+        "name": "9",
+        "slot": null,
+        "term": "Thingies('ClamWorkBonus', 9, 0)",
+        "text": "1.25x Research EXP gain",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["multiplier"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "EquinoxUpgradeRepo",
         "key": "12",
         "name": "Nonstop Studies",
@@ -66583,6 +66805,21 @@
         "term": "save.Dream[14]",
         "text": "{3% Research EXP. This is its own multiplier, so it's EXTRA powerful! @   @ Total Bonus: {}% Research EXP gain",
         "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "ArcadeBonusRepo",
+        "key": "Bonus 63",
+        "name": "Bonus 63",
+        "slot": null,
+        "term": "ArcadeBonus(63)",
+        "text": "}x Research XP",
+        "percent": true,
         "via": "",
         "where": "",
         "target": "",
@@ -66632,7 +66869,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group"],
-        "group": "ResearchStuff.ResearchEXPmulti@1507",
+        "group": "ResearchStuff.ResearchEXPmulti@1742",
         "divides": false
       },
       {
@@ -66647,7 +66884,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group"],
-        "group": "ResearchStuff.ResearchEXPmulti@1507",
+        "group": "ResearchStuff.ResearchEXPmulti@1742",
         "divides": false
       },
       {
@@ -66954,6 +67191,11 @@
     "includes": [],
     "unresolved": [
       {
+        "term": "MenagerieStuff('BoostQTY', 3, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      },
+      {
         "term": "DNSM.LoreEpiBon",
         "reason": "no source",
         "stacks": ["unclassified"]
@@ -66962,6 +67204,11 @@
         "term": "DNSM.LoreEpiBon[·]",
         "reason": "no source",
         "stacks": ["added"]
+      },
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
       }
     ],
     "places": [],
@@ -69345,7 +69592,7 @@
         "name": "Tip-Top 'sources",
         "slot": null,
         "term": "RoyalG('ArmoryUpgBonus', 53, 0)",
-        "text": "+{% Collection Rate for every POW 10 'Top of List' Resources you own.   Total Bonus:+{%",
+        "text": "+{% Collection Rate for every POW 10 'Top of List' Resources you own.   Total Bonus:+$%",
         "percent": true,
         "via": "",
         "where": "",
@@ -70372,7 +70619,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 13, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -70557,7 +70810,7 @@
     "targets": []
   },
   {
-    "id": "Sailing.BoatValue",
+    "id": "Sailing.LootMulti",
     "name": null,
     "grants": [
       {
@@ -70572,22 +70825,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.BoatValue@180",
-        "divides": false
-      },
-      {
-        "repository": "SailingCaptainBonusRepo",
-        "key": "1",
-        "name": "1",
-        "slot": null,
-        "term": "CaptBonusCalc(1, ·)",
-        "text": "+{% Loot Value",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent group"],
-        "group": "Sailing.BoatValue@180",
+        "group": "Sailing.LootMulti@23",
         "divides": false
       },
       {
@@ -70602,7 +70840,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.BoatValue@180",
+        "group": "Sailing.LootMulti@23",
         "divides": false
       },
       {
@@ -70617,7 +70855,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.BoatValue@180",
+        "group": "Sailing.LootMulti@23",
         "divides": false
       },
       {
@@ -70632,7 +70870,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.BoatValue@180",
+        "group": "Sailing.LootMulti@23",
         "divides": false
       },
       {
@@ -70666,6 +70904,21 @@
         "divides": false
       },
       {
+        "repository": "CompanionRepo",
+        "key": "w7b10",
+        "name": "Magni Pufferfin",
+        "slot": null,
+        "term": "Companions(56)",
+        "text": "25x Sailing Loot, 100x Captain EXP, and 5x Artifact Find Chance",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["floor"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "SushiRepo",
         "key": "Leviathan Roll",
         "name": "Leviathan Roll",
@@ -70687,6 +70940,37 @@
         "slot": null,
         "term": "Holes2('Fountain_BonTOT', 0, 17)",
         "text": "All Sailing Chests you open contain }x more Treasure to upgrade your Boats with!",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      }
+    ],
+    "includes": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 9, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
+    "places": [],
+    "targets": []
+  },
+  {
+    "id": "Sailing.BoatValue",
+    "name": null,
+    "grants": [
+      {
+        "repository": "SailingCaptainBonusRepo",
+        "key": "1",
+        "name": "1",
+        "slot": null,
+        "term": "CaptBonusCalc(1, ·)",
+        "text": "+{% Loot Value",
         "percent": true,
         "via": "",
         "where": "",
@@ -70739,10 +71023,151 @@
         "stacks": ["multiplier"],
         "group": "",
         "divides": false
+      },
+      {
+        "repository": "AlchemySigilRepo",
+        "key": "LOOT PILE",
+        "name": "LOOT PILE",
+        "slot": null,
+        "term": "Labb('SigilBonus', 'Blank', 21, 0)",
+        "text": "All sailing treasure chests give +{% more treasure!",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "Sailing.LootMulti@23",
+        "divides": false
+      },
+      {
+        "repository": "SailingArtifactRepo",
+        "key": "Genie Lamp",
+        "name": "Genie Lamp",
+        "slot": null,
+        "term": "Sailing('ArtifactBonus', 5, 0)",
+        "text": "+{% loot value from sailing chests per Sailing Lv. @ Total Bonus: +}% loot value",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "Sailing.LootMulti@23",
+        "divides": false
+      },
+      {
+        "repository": "ArcadeBonusRepo",
+        "key": "Bonus 33",
+        "name": "Bonus 33",
+        "slot": null,
+        "term": "ArcadeBonus(33)",
+        "text": "+{% Sailing Loot",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "Sailing.LootMulti@23",
+        "divides": false
+      },
+      {
+        "repository": "VaultUpgradeRepo",
+        "key": "Sailing Loot",
+        "name": "Sailing Loot",
+        "slot": null,
+        "term": "Summoning('VaultUpgBonus', 67, 0)",
+        "text": "Find +{% more treasure when opening Chests!",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "Sailing.LootMulti@23",
+        "divides": false
+      },
+      {
+        "repository": "TalentRepo",
+        "key": "325",
+        "name": "Unending Loot Search",
+        "slot": 0,
+        "term": "getbonus2(1, 325, -1)",
+        "text": "When Loot Pile is almost full, ships can upgrade previous chests instead of filling Pile.",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "LampWishRepo",
+        "key": "World 5 Things",
+        "name": "World 5 Things",
+        "slot": 0,
+        "term": "Holes('LampBonuses', 1, 0)",
+        "text": "Wow very specific! How about: @ +{% Sailing Loot Value @ +}% Bits gain @ +~% Divinity Pts gain",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "CompanionRepo",
+        "key": "w7b10",
+        "name": "Magni Pufferfin",
+        "slot": null,
+        "term": "Companions(56)",
+        "text": "25x Sailing Loot, 100x Captain EXP, and 5x Artifact Find Chance",
+        "percent": false,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["floor"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "SushiRepo",
+        "key": "Leviathan Roll",
+        "name": "Leviathan Roll",
+        "slot": null,
+        "term": "SushiStuff('RoG_BonusQTY', 57, 0)",
+        "text": "}x extra Treasure found from opening Sailing Chests",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "FountainUpgradeRepo",
+        "key": "0:17",
+        "name": "Treasure Boost",
+        "slot": null,
+        "term": "Holes2('Fountain_BonTOT', 0, 17)",
+        "text": "All Sailing Chests you open contain }x more Treasure to upgrade your Boats with!",
+        "percent": true,
+        "via": "Sailing.LootMulti",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 9, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -71230,7 +71655,7 @@
         "key": "Chocotastic Muffin Sticker",
         "name": "Chocotastic Muffin Sticker",
         "slot": null,
-        "term": "FarmingStuffs('StickerBonus', 2, 0)",
+        "term": "FarmingStuffs('StickerBonus', 2, 99)",
         "text": "Increases Artifact Find Chance by a measly, almost imperceivable +{%",
         "percent": true,
         "via": "",
@@ -71277,6 +71702,21 @@
         "slot": null,
         "term": "DNSM.StarSigns[61]",
         "text": "+15% Artifact Find",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "FarmingStickerRepo",
+        "key": "Chocotastic Muffin Sticker",
+        "name": "Chocotastic Muffin Sticker",
+        "slot": null,
+        "term": "FarmingStuffs('StickerBonus', 2, 100)",
+        "text": "Increases Artifact Find Chance by a measly, almost imperceivable +{%",
         "percent": true,
         "via": "",
         "where": "",
@@ -71466,6 +71906,21 @@
         "divides": false
       },
       {
+        "repository": "CompanionRepo",
+        "key": "w7b10",
+        "name": "Magni Pufferfin",
+        "slot": null,
+        "term": "Companions(56)",
+        "text": "25x Sailing Loot, 100x Captain EXP, and 5x Artifact Find Chance",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["floor"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "MonumentRewardRepo",
         "key": "1:2",
         "name": "1:2",
@@ -71634,6 +72089,11 @@
     "includes": [],
     "unresolved": [
       {
+        "term": "MenagerieStuff('NightmarinerBon', 0, 0)",
+        "reason": "no source",
+        "stacks": ["multiplier"]
+      },
+      {
         "term": "Stuff2('PurpleChestSlugsOwned', 0, 0)",
         "reason": "no source",
         "stacks": ["power"]
@@ -71678,8 +72138,8 @@
     "targets": []
   },
   {
-    "id": "Sailing.CaptainEXPgain",
-    "name": "Captain EXP",
+    "id": "Sailing.CaptainEXPmulti",
+    "name": null,
     "grants": [
       {
         "repository": "BallotBonusRepo",
@@ -71693,6 +72153,21 @@
         "where": "",
         "target": "",
         "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "CompanionRepo",
+        "key": "w7b10",
+        "name": "Magni Pufferfin",
+        "slot": null,
+        "term": "Companions(56)",
+        "text": "25x Sailing Loot, 100x Captain EXP, and 5x Artifact Find Chance",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["floor"],
         "group": "",
         "divides": false
       },
@@ -71723,7 +72198,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.CaptainEXPgain@252",
+        "group": "Sailing.CaptainEXPmulti@275",
         "divides": false
       },
       {
@@ -71738,7 +72213,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.CaptainEXPgain@252",
+        "group": "Sailing.CaptainEXPmulti@275",
         "divides": false
       },
       {
@@ -71753,7 +72228,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.CaptainEXPgain@252",
+        "group": "Sailing.CaptainEXPmulti@275",
         "divides": false
       },
       {
@@ -71768,7 +72243,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.CaptainEXPgain@252",
+        "group": "Sailing.CaptainEXPmulti@275",
         "divides": false
       },
       {
@@ -71783,7 +72258,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Sailing.CaptainEXPgain@252",
+        "group": "Sailing.CaptainEXPmulti@275",
         "divides": false
       },
       {
@@ -71833,7 +72308,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('NightmarinerBon', 1, 0)",
+        "reason": "no source",
+        "stacks": ["multiplier"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -71928,7 +72409,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 0, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -79366,6 +79853,21 @@
         "divides": false
       },
       {
+        "repository": "ClamworksPromotionRepo",
+        "key": "11",
+        "name": "11",
+        "slot": null,
+        "term": "Thingies('ClamWorkBonus', 11, 0)",
+        "text": "2x Spelunking POW",
+        "percent": false,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["multiplier"],
+        "group": "",
+        "divides": false
+      },
+      {
         "repository": "JellyObstructionRepo",
         "key": "38",
         "name": "Sody Can",
@@ -79527,7 +80029,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1075",
+        "group": "Spelunk.POW_multi@1351",
         "divides": false
       },
       {
@@ -79542,7 +80044,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1075",
+        "group": "Spelunk.POW_multi@1351",
         "divides": false
       },
       {
@@ -79557,7 +80059,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1075",
+        "group": "Spelunk.POW_multi@1351",
         "divides": false
       },
       {
@@ -79662,7 +80164,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1692",
+        "group": "Spelunk.POW_multi@1968",
         "divides": false
       },
       {
@@ -79692,7 +80194,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1825",
+        "group": "Spelunk.POW_multi@2101",
         "divides": false
       },
       {
@@ -79707,7 +80209,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1825",
+        "group": "Spelunk.POW_multi@2101",
         "divides": false
       },
       {
@@ -79722,7 +80224,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1825",
+        "group": "Spelunk.POW_multi@2101",
         "divides": false
       },
       {
@@ -79737,7 +80239,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.POW_multi@1825",
+        "group": "Spelunk.POW_multi@2101",
         "divides": false
       },
       {
@@ -79892,7 +80394,23 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 22, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      },
+      {
+        "term": "Spelunk('ChapterBonus', 6, 2)",
+        "reason": "no row",
+        "stacks": ["floor"]
+      },
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -80766,7 +81284,7 @@
         "name": "Bonus 55",
         "slot": null,
         "term": "ArcadeBonus(55)",
-        "text": "+{% Spelunking Amber",
+        "text": "}x Spelunking Amber",
         "percent": true,
         "via": "",
         "where": "",
@@ -81393,7 +81911,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.HolesToNextFloor@42",
+        "group": "Spelunk.HolesToNextFloor@53",
         "divides": false
       },
       {
@@ -81408,7 +81926,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.HolesToNextFloor@42",
+        "group": "Spelunk.HolesToNextFloor@53",
         "divides": false
       }
     ],
@@ -81673,7 +82191,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group"],
-        "group": "Spelunk.GrandDiscoveries_FindChance@1051",
+        "group": "Spelunk.GrandDiscoveries_FindChance@1106",
         "divides": false
       },
       {
@@ -81688,7 +82206,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group"],
-        "group": "Spelunk.GrandDiscoveries_FindChance@1051",
+        "group": "Spelunk.GrandDiscoveries_FindChance@1106",
         "divides": false
       },
       {
@@ -81738,7 +82256,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Spelunk('ChapterBonus', 6, 1)",
+        "reason": "no row",
+        "stacks": ["floor"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -82243,6 +82767,21 @@
       },
       {
         "repository": "CardRepo",
+        "key": "F51",
+        "name": "Burned Tunnel Card",
+        "slot": null,
+        "term": "CardBonusREAL(97)",
+        "text": "+{% Spelunking EXP",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent group"],
+        "group": "Spelunk.SpelunkingExpMulti@81",
+        "divides": false
+      },
+      {
+        "repository": "CardRepo",
         "key": "J6",
         "name": "Noble Clam Card",
         "slot": null,
@@ -82298,7 +82837,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@319",
+        "group": "Spelunk.SpelunkingExpMulti@362",
         "divides": false
       },
       {
@@ -82313,7 +82852,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@319",
+        "group": "Spelunk.SpelunkingExpMulti@362",
         "divides": false
       },
       {
@@ -82328,7 +82867,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@319",
+        "group": "Spelunk.SpelunkingExpMulti@362",
         "divides": false
       },
       {
@@ -82343,7 +82882,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@500",
+        "group": "Spelunk.SpelunkingExpMulti@543",
         "divides": false
       },
       {
@@ -82358,7 +82897,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@500",
+        "group": "Spelunk.SpelunkingExpMulti@543",
         "divides": false
       },
       {
@@ -82373,7 +82912,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@500",
+        "group": "Spelunk.SpelunkingExpMulti@543",
         "divides": false
       },
       {
@@ -82388,7 +82927,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@500",
+        "group": "Spelunk.SpelunkingExpMulti@543",
         "divides": false
       },
       {
@@ -82403,7 +82942,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Spelunk.SpelunkingExpMulti@500",
+        "group": "Spelunk.SpelunkingExpMulti@543",
         "divides": false
       },
       {
@@ -82438,7 +82977,13 @@
       }
     ],
     "includes": ["SkillStats.AllSkillxpMULTI", "SkillStats.AllSkillxpz"],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "Spelunk('ChapterBonus', 6, 0)",
+        "reason": "no row",
+        "stacks": ["percent group"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -84670,7 +85215,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('PoppyCheapener', ·, 0)",
+        "reason": "no source",
+        "stacks": ["multiplier"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -84770,7 +85321,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -85660,7 +86217,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('SumCostReduxMena', ·, 0)",
+        "reason": "no source",
+        "stacks": ["multiplier"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -85934,7 +86497,7 @@
         "name": "Bonus 53",
         "slot": null,
         "term": "ArcadeBonus(53)",
-        "text": "+{% Summon XP multi",
+        "text": "}x Summon XP multi",
         "percent": true,
         "via": "",
         "where": "",
@@ -86660,7 +87223,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.ExpRateCook@524",
+        "group": "Summoning2.ExpRateCook@579",
         "divides": false
       },
       {
@@ -86675,7 +87238,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.ExpRateCook@524",
+        "group": "Summoning2.ExpRateCook@579",
         "divides": false
       },
       {
@@ -86690,12 +87253,18 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.ExpRateCook@524",
+        "group": "Summoning2.ExpRateCook@579",
         "divides": false
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 21, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -86850,7 +87419,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@623",
+        "group": "Summoning2.SummRockEssGen@678",
         "divides": false
       },
       {
@@ -86865,7 +87434,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@623",
+        "group": "Summoning2.SummRockEssGen@678",
         "divides": false
       },
       {
@@ -86880,7 +87449,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@623",
+        "group": "Summoning2.SummRockEssGen@678",
         "divides": false
       },
       {
@@ -86895,7 +87464,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@836",
+        "group": "Summoning2.SummRockEssGen@891",
         "divides": false
       },
       {
@@ -86910,7 +87479,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@836",
+        "group": "Summoning2.SummRockEssGen@891",
         "divides": false
       },
       {
@@ -86970,7 +87539,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@1310",
+        "group": "Summoning2.SummRockEssGen@1365",
         "divides": false
       },
       {
@@ -86985,7 +87554,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@1310",
+        "group": "Summoning2.SummRockEssGen@1365",
         "divides": false
       },
       {
@@ -87000,7 +87569,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@1310",
+        "group": "Summoning2.SummRockEssGen@1365",
         "divides": false
       },
       {
@@ -87015,7 +87584,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@1310",
+        "group": "Summoning2.SummRockEssGen@1365",
         "divides": false
       },
       {
@@ -87105,7 +87674,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@1982",
+        "group": "Summoning2.SummRockEssGen@2037",
         "divides": false
       },
       {
@@ -87120,7 +87689,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent", "percent group"],
-        "group": "Summoning2.SummRockEssGen@1982",
+        "group": "Summoning2.SummRockEssGen@2037",
         "divides": false
       },
       {
@@ -87300,7 +87869,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "Summoning2.SummRockEssGen@3405",
+        "group": "Summoning2.SummRockEssGen@3460",
         "divides": false
       },
       {
@@ -87562,6 +88131,11 @@
     "includes": [],
     "unresolved": [
       {
+        "term": "MenagerieStuff('BoostQTY', 14, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      },
+      {
         "term": "Summoning('SummRockUnlocked', ·, 0)",
         "reason": "no source",
         "stacks": ["gate"]
@@ -87676,6 +88250,11 @@
         "term": "Summoning('OwlMegafeather', 6, 0)",
         "reason": "no source",
         "stacks": ["power"]
+      },
+      {
+        "term": "DNSM.CalcTalentMAP['arenaCruc']",
+        "reason": "no row",
+        "stacks": ["gate"]
       }
     ],
     "places": [],
@@ -87802,7 +88381,7 @@
         "name": "Voter Rights",
         "slot": null,
         "term": "save.Dream[13]",
-        "text": "{1% higher Ballot Bonus from the voter slime in World 2 town. This boosts the bonus that players vote for each week!",
+        "text": "{1% higher Ballot Bonus from the voter slime in World 2 town! @   @ Total Bonus: {}% Bonus Ballot Multiplier",
         "percent": false,
         "via": "",
         "where": "",
@@ -88283,7 +88862,7 @@
         "name": "Bonus 67",
         "slot": null,
         "term": "ArcadeBonus(67)",
-        "text": "+{% Sushi Bucks",
+        "text": "}x Sushi Bucks",
         "percent": true,
         "via": "",
         "where": "",
@@ -88964,7 +89543,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "TalentCalc.TalentCalc@24311",
+        "group": "TalentCalc.TalentCalc@24658",
         "divides": false
       },
       {
@@ -88979,7 +89558,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "TalentCalc.TalentCalc@24311",
+        "group": "TalentCalc.TalentCalc@24658",
         "divides": false
       },
       {
@@ -89369,7 +89948,7 @@
         "where": "",
         "target": "",
         "stacks": ["added", "multiplier group", "unclassified"],
-        "group": "TalentCalc.TalentCalc@52394",
+        "group": "TalentCalc.TalentCalc@52741",
         "divides": false
       },
       {
@@ -89766,6 +90345,11 @@
         "term": "DNSM.CalcTalentDL2z",
         "reason": "no source",
         "stacks": ["gate", "multiplier", "unclassified"]
+      },
+      {
+        "term": "MenagerieStuff('UnlockOwned', 8, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
       },
       {
         "term": "FamilyBonsuesREAL(·, ·, ·)",
@@ -90522,7 +91106,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('UnlockOwned', 19, 0)",
+        "reason": "no source",
+        "stacks": ["gate"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -90928,6 +91518,21 @@
         "slot": null,
         "term": "Ninja('NLbonuses', 17, 0)",
         "text": "Symbols now drop from any floor, and are successful }x more often",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "SneakingUpgradeRepo",
+        "key": "Successful Symbols",
+        "name": "Successful Symbols",
+        "slot": null,
+        "term": "Ninja('NLbonuses', 29, 0)",
+        "text": "There is now a 4th symbol type, and all symbols are successful }x more often.",
         "percent": true,
         "via": "",
         "where": "",
@@ -100394,21 +100999,6 @@
         "divides": false
       },
       {
-        "repository": "CardRepo",
-        "key": "J22",
-        "name": "Magni Pufferfin Card",
-        "slot": null,
-        "term": "CardBonusREAL(101)",
-        "text": "+{% Drop Rate Multi",
-        "percent": true,
-        "via": "",
-        "where": "",
-        "target": "",
-        "stacks": ["percent"],
-        "group": "",
-        "divides": false
-      },
-      {
         "repository": "GameClassRepo",
         "key": "ROYAL GUARDIAN",
         "name": "ROYAL GUARDIAN",
@@ -100450,7 +101040,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group"],
-        "group": "TotalStats.Drop_Rarity@4958",
+        "group": "TotalStats.Drop_Rarity@5013",
         "divides": false
       },
       {
@@ -100465,7 +101055,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "TotalStats.Drop_Rarity@5042",
+        "group": "TotalStats.Drop_Rarity@5097",
         "divides": false
       },
       {
@@ -100480,7 +101070,7 @@
         "where": "",
         "target": "",
         "stacks": ["percent group"],
-        "group": "TotalStats.Drop_Rarity@5042",
+        "group": "TotalStats.Drop_Rarity@5097",
         "divides": false
       },
       {
@@ -100490,6 +101080,21 @@
         "slot": null,
         "term": "EtcBonuses('99')",
         "text": "50% Bonus Drop Rate",
+        "percent": true,
+        "via": "",
+        "where": "",
+        "target": "",
+        "stacks": ["percent"],
+        "group": "",
+        "divides": false
+      },
+      {
+        "repository": "ItemRepo",
+        "key": "EquipmentGown9",
+        "name": "Celebration Gown",
+        "slot": null,
+        "term": "EtcBonuses('99')",
+        "text": "200% Bonus Drop Rate",
         "percent": true,
         "via": "",
         "where": "",
@@ -101165,6 +101770,11 @@
         "term": "EtcBonuses('102')",
         "reason": "no row",
         "stacks": ["percent group"]
+      },
+      {
+        "term": "MenagerieStuff('BoostQTY', 24, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
       },
       {
         "term": "Summoning('TomeBonus', 7, 0)",
@@ -102802,7 +103412,7 @@
         "name": "Bonus 23",
         "slot": null,
         "term": "ArcadeBonus(23)",
-        "text": "+{% Trapping Critters",
+        "text": "}x Trapping Critters",
         "percent": true,
         "via": "",
         "where": "",
@@ -103203,7 +103813,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 13, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -106098,7 +106714,7 @@
         "name": "Bonus 48",
         "slot": null,
         "term": "ArcadeBonus(48)",
-        "text": "+{% Medallion Chance",
+        "text": "}x Medallion Chance",
         "percent": true,
         "via": "",
         "where": "",
@@ -106910,7 +107526,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('BoostQTY', 5, 0)",
+        "reason": "no source",
+        "stacks": ["added"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -107843,7 +108465,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('ConstBuildBONUSES', 0, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -107883,7 +108511,13 @@
       }
     ],
     "includes": [],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('ConstBuildBONUSES', 2, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -108239,7 +108873,7 @@
         "where": "",
         "target": "",
         "stacks": ["multiplier group", "percent group"],
-        "group": "WorkbenchStuff.PlayerConExp@1201",
+        "group": "WorkbenchStuff.PlayerConExp@1192",
         "divides": false
       },
       {
@@ -108454,7 +109088,13 @@
       }
     ],
     "includes": ["WorkbenchStuff.PlayerBuildSpd"],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "term": "MenagerieStuff('ConstBuildBONUSES', 1, 0)",
+        "reason": "no source",
+        "stacks": ["percent"]
+      }
+    ],
     "places": [],
     "targets": []
   },
@@ -109827,7 +110467,7 @@
         "name": "Bonus 24",
         "slot": null,
         "term": "ArcadeBonus(24)",
-        "text": "+{% Worship Souls",
+        "text": "}x Worship Souls",
         "percent": true,
         "via": "",
         "where": "",

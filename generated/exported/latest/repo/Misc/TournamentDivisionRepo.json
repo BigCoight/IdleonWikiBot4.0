@@ -1,0 +1,7 @@
+{
+  "Bronze": {"index": 0, "name": "Bronze"},
+  "Silver": {"index": 1, "name": "Silver"},
+  "Gold": {"index": 2, "name": "Gold"},
+  "Diamond": {"index": 3, "name": "Diamond"},
+  "Master": {"index": 4, "name": "Master"}
+}

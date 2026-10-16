@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Justice Ending Facts}}
+{{patchnote/bold|chests|0}}
+{{patchnote|Text| |Well that was stressful! It wasn't an easy life I had, but it was the one I chose... so at least I can rest easy knowing it was MY life!|1}}
+|}
+
+</div></div>

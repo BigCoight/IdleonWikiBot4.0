@@ -161,7 +161,7 @@
   },
   "Gold Pocketwatch": {
     "name": "Gold Pocketwatch",
-    "cost": 50,
+    "cost": 60,
     "internalName": "Quest77",
     "description": "Shift time forward by 24 hours, triggering daily bonuses and resets",
     "grantsNamedItem": 1,

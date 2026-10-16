@@ -1,0 +1,907 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Obol Rule}}
+{{patchnote/bold|Hyper Obol of Lucky Rolls|0}}
+{{patchnote|Item| |ObolHyper0|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of Stragiwisluk|0}}
+{{patchnote|Item| |ObolHyper1|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of Supa Damagio|0}}
+{{patchnote|Item| |ObolHyper2|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of Destruction|0}}
+{{patchnote|Item| |ObolHyper3|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of Rare Drops|0}}
+{{patchnote|Item| |ObolHyperB0|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of All Statisticals|0}}
+{{patchnote|Item| |ObolHyperB1|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of Mega Damagio|0}}
+{{patchnote|Item| |ObolHyperB2|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Hyper Obol of Decimation|0}}
+{{patchnote|Item| |ObolHyperB3|1}}
+{{patchnote|Tier| |5|1}}
+{{patchnote|Combine chance| |0.1111111111111111|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Bronze STR Obol|0}}
+{{patchnote|Item| |ObolBronze0|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver STR Obol|0}}
+{{patchnote|Item| |ObolSilver0|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Gold STR Obol|0}}
+{{patchnote|Item| |ObolGold0|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum STR Obol|0}}
+{{patchnote|Item| |ObolPlatinum0|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia STR Obol|0}}
+{{patchnote|Item| |ObolPink0|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze AGI Obol|0}}
+{{patchnote|Item| |ObolBronze1|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver AGI Obol|0}}
+{{patchnote|Item| |ObolSilver1|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Gold AGI Obol|0}}
+{{patchnote|Item| |ObolGold1|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum AGI Obol|0}}
+{{patchnote|Item| |ObolPlatinum1|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia AGI Obol|0}}
+{{patchnote|Item| |ObolPink1|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze WIS Obol|0}}
+{{patchnote|Item| |ObolBronze2|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver WIS Obol|0}}
+{{patchnote|Item| |ObolSilver2|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Gold WIS Obol|0}}
+{{patchnote|Item| |ObolGold2|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum WIS Obol|0}}
+{{patchnote|Item| |ObolPlatinum2|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia WIS Obol|0}}
+{{patchnote|Item| |ObolPink2|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze LUK Obol|0}}
+{{patchnote|Item| |ObolBronze3|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver LUK Obol|0}}
+{{patchnote|Item| |ObolSilver3|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Gold LUK Obol|0}}
+{{patchnote|Item| |ObolGold3|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum LUK Obol|0}}
+{{patchnote|Item| |ObolPlatinum3|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia LUK Obol|0}}
+{{patchnote|Item| |ObolPink3|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Puny Damage|0}}
+{{patchnote|Item| |ObolBronzeDamage|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Little Damage|0}}
+{{patchnote|Item| |ObolSilverDamage|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Big Boy Damage|0}}
+{{patchnote|Item| |ObolGoldDamage|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Lethal Damage|0}}
+{{patchnote|Item| |ObolPlatinumDamage|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Infinite Damage|0}}
+{{patchnote|Item| |ObolPinkDamage|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Platinum Obol of Blinding Speed|0}}
+{{patchnote|Item| |ObolPlatinumSpeed|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Silver Obol of Pocket Change|0}}
+{{patchnote|Item| |ObolSilverMoney|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Plentiful Riches|0}}
+{{patchnote|Item| |ObolGoldMoney|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Bronze Obol of Small Swings|0}}
+{{patchnote|Item| |ObolBronzeMining|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Moderate Mining|0}}
+{{patchnote|Item| |ObolSilverMining|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Diligent Digging|0}}
+{{patchnote|Item| |ObolGoldMining|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Dwarven Delving|0}}
+{{patchnote|Item| |ObolPlatinumMining|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Magisterial Metals|0}}
+{{patchnote|Item| |ObolPinkMining|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Chippin Chops|0}}
+{{patchnote|Item| |ObolBronzeChoppin|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Big Bark|0}}
+{{patchnote|Item| |ObolSilverChoppin|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Huge Hackin|0}}
+{{patchnote|Item| |ObolGoldChoppin|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Lumby Loggo|0}}
+{{patchnote|Item| |ObolPlatinumChoppin|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of WOWOWOWWO|0}}
+{{patchnote|Item| |ObolPinkChoppin|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Finite Fish|0}}
+{{patchnote|Item| |ObolBronzeFishing|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Puny Pikes|0}}
+{{patchnote|Item| |ObolSilverFishing|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Crazy Carp|0}}
+{{patchnote|Item| |ObolGoldFishing|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Tremendous Trout|0}}
+{{patchnote|Item| |ObolPlatinumFishing|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Monument Marlins|0}}
+{{patchnote|Item| |ObolPinkFishing|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Few Flies|0}}
+{{patchnote|Item| |ObolBronzeCatching|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Big Bugs|0}}
+{{patchnote|Item| |ObolSilverCatching|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Insane Insects|0}}
+{{patchnote|Item| |ObolGoldCatching|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Ample Anthropods|0}}
+{{patchnote|Item| |ObolPlatinumCatching|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Colossal Crawlies|0}}
+{{patchnote|Item| |ObolPinkCatching|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Silver Obol of Double Sixes|0}}
+{{patchnote|Item| |ObolSilverLuck|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Triple Sixes|0}}
+{{patchnote|Item| |ObolGoldLuck|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Yahtzee Sixes|0}}
+{{patchnote|Item| |ObolPlatinumLuck|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Infinisixes|0}}
+{{patchnote|Item| |ObolPinkLuck|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Pop|0}}
+{{patchnote|Item| |ObolBronzePop|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Pop Pop|0}}
+{{patchnote|Item| |ObolSilverPop|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Poppity Pop|0}}
+{{patchnote|Item| |ObolGoldPop|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Poppity Poppy|0}}
+{{patchnote|Item| |ObolPlatinumPop|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Pop Pop Pop Pop|0}}
+{{patchnote|Item| |ObolPinkPop|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Multikill|0}}
+{{patchnote|Item| |ObolBronzeKill|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Megakill|0}}
+{{patchnote|Item| |ObolSilverKill|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Ultrakill|0}}
+{{patchnote|Item| |ObolGoldKill|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Killimanjaro|0}}
+{{patchnote|Item| |ObolPlatinumKill|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Killionaire|0}}
+{{patchnote|Item| |ObolPinkKill|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Experience|0}}
+{{patchnote|Item| |ObolBronzeEXP|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Experience|0}}
+{{patchnote|Item| |ObolSilverEXP|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Experience|0}}
+{{patchnote|Item| |ObolGoldEXP|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Experience|0}}
+{{patchnote|Item| |ObolPlatinumEXP|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Experience|0}}
+{{patchnote|Item| |ObolPinkEXP|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Cards|0}}
+{{patchnote|Item| |ObolBronzeCard|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Cards|0}}
+{{patchnote|Item| |ObolSilverCard|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Cards|0}}
+{{patchnote|Item| |ObolGoldCard|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Cards|0}}
+{{patchnote|Item| |ObolPlatinumCard|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Cards|0}}
+{{patchnote|Item| |ObolPinkCard|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Defence|0}}
+{{patchnote|Item| |ObolBronzeDef|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Defence|0}}
+{{patchnote|Item| |ObolSilverDef|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Defence|0}}
+{{patchnote|Item| |ObolGoldDef|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Defense with an S|0}}
+{{patchnote|Item| |ObolPlatinumDef|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Defence|0}}
+{{patchnote|Item| |ObolPinkDef|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Trapping|0}}
+{{patchnote|Item| |ObolBronzeTrapping|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Trapping|0}}
+{{patchnote|Item| |ObolSilverTrapping|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Trapping|0}}
+{{patchnote|Item| |ObolGoldTrapping|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Trapping|0}}
+{{patchnote|Item| |ObolPlatinumTrapping|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Trapping|0}}
+{{patchnote|Item| |ObolPinkTrapping|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Construction|0}}
+{{patchnote|Item| |ObolBronzeCons|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Construction|0}}
+{{patchnote|Item| |ObolSilverCons|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Construction|0}}
+{{patchnote|Item| |ObolGoldCons|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Construction|0}}
+{{patchnote|Item| |ObolPlatinumCons|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Construction|0}}
+{{patchnote|Item| |ObolPinkCons|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Bronze Obol of Worship|0}}
+{{patchnote|Item| |ObolBronzeWorship|1}}
+{{patchnote|Combine chance| |0.25|1}}
+{{patchnote|Loss chance| |0.1|1}}
+{{patchnote|Fragment cost| |1|1}}
+{{patchnote|Coin cost| |707|1}}
+{{patchnote|Fragments| |1|1}}
+{{patchnote|Fragments with achievement| |1|1}}
+{{patchnote/bold|Silver Obol of Worship|0}}
+{{patchnote|Item| |ObolSilverWorship|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Combine chance| |0.2|1}}
+{{patchnote|Loss chance| |0.05|1}}
+{{patchnote|Fragment cost| |3|1}}
+{{patchnote|Coin cost| |8375|1}}
+{{patchnote|Fragments| |3|1}}
+{{patchnote|Fragments with achievement| |3|1}}
+{{patchnote/bold|Golden Obol of Worship|0}}
+{{patchnote|Item| |ObolGoldWorship|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |7|1}}
+{{patchnote|Coin cost| |76109|1}}
+{{patchnote|Fragments| |8|1}}
+{{patchnote|Fragments with achievement| |9|1}}
+{{patchnote/bold|Platinum Obol of Worship|0}}
+{{patchnote|Item| |ObolPlatinumWorship|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Dementia Obol of Worship|0}}
+{{patchnote|Item| |ObolPinkWorship|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Granite Obol of Amarok's Stare|0}}
+{{patchnote|Item| |ObolAmarokA|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Skeletal Obol of Efaunt's Gaze|0}}
+{{patchnote|Item| |ObolEfauntA|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Frozen Obol of Chizoar's Rage|0}}
+{{patchnote|Item| |ObolChizoarA|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Slushy Obol of Much Dilapidation|0}}
+{{patchnote|Item| |ObolSlush|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Magma Obol of Big Time Domeo|0}}
+{{patchnote|Item| |ObolLava|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Combine chance| |0.14285714285714285|1}}
+{{patchnote|Fragment cost| |16|1}}
+{{patchnote|Coin cost| |598140|1}}
+{{patchnote|Fragments| |20|1}}
+{{patchnote|Fragments with achievement| |24|1}}
+{{patchnote/bold|Jagged Obol of Massive Trolling|0}}
+{{patchnote|Item| |ObolTroll|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Grumpy Obol of the Grandfrogger|0}}
+{{patchnote|Item| |ObolFrog|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Vigilant Obol of Ice Guard|0}}
+{{patchnote|Item| |ObolKnight|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Combine chance| |0.16666666666666666|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Molten Obol of Dead Divine|0}}
+{{patchnote|Item| |ObolKruk|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+{{patchnote/bold|Gilded Obol of the Emperor|0}}
+{{patchnote|Item| |ObolEmp|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Combine chance| |0.125|1}}
+{{patchnote|Fragment cost| |40|1}}
+{{patchnote|Coin cost| |4700754|1}}
+{{patchnote|Fragments| |50|1}}
+{{patchnote|Fragments with achievement| |60|1}}
+|}
+
+</div></div>

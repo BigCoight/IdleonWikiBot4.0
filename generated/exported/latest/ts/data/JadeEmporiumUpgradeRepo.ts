@@ -337,11 +337,11 @@ export const initJadeEmporiumUpgradeRepo = () => {
             "bonus": new GameText("Your_Optical_Monocles_give_1.35x_more_Insight_EXP/hr,_and_your_Kaleidoscopes_have_a_1.06x_larger_boost_to_adjacent_magnifiers!")
         }),
         new JadeEmporiumUpgradeBase(47, <JadeEmporiumUpgradeModel>{
-            "name": new GameText("UNDER_CONSTRUCTION"),
+            "name": new GameText("Menagerie_Maxxing"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 47,
-            "bonus": new GameText("This_bonus_isn't_out_yet,_so_you_cant_buy_it!_Please_come_back_in_a_few_updates,_since_this_isn't_out_yet!")
+            "bonus": new GameText("You_get_+1_extra_mission_in_the_Luminous_Menagerie,_as_well_as_a_small_but_noble_1.10x_hourly_Lumi_gains_multiplier!")
         }),
         new JadeEmporiumUpgradeBase(48, <JadeEmporiumUpgradeModel>{
             "name": new GameText("UNDER_CONSTRUCTION"),
@@ -351,6 +351,20 @@ export const initJadeEmporiumUpgradeRepo = () => {
             "bonus": new GameText("This_bonus_isn't_out_yet,_so_you_cant_buy_it!_Please_come_back_in_a_few_updates,_I_made_myself_clear_before!")
         }),
         new JadeEmporiumUpgradeBase(49, <JadeEmporiumUpgradeModel>{
+            "name": new GameText("UNDER_CONSTRUCTION"),
+            "cost": 500,
+            "costMultiplier": 1,
+            "imageId": 49,
+            "bonus": new GameText("This_bonus_isn't_out_yet._'nuff_said.")
+        }),
+        new JadeEmporiumUpgradeBase(50, <JadeEmporiumUpgradeModel>{
+            "name": new GameText("UNDER_CONSTRUCTION"),
+            "cost": 500,
+            "costMultiplier": 1,
+            "imageId": 49,
+            "bonus": new GameText("This_bonus_isn't_out_yet._'nuff_said.")
+        }),
+        new JadeEmporiumUpgradeBase(51, <JadeEmporiumUpgradeModel>{
             "name": new GameText("UNDER_CONSTRUCTION"),
             "cost": 500,
             "costMultiplier": 1,

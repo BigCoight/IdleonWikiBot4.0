@@ -1,0 +1,236 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sneaking Floor}}
+{{patchnote/bold|0|0}}
+{{patchnote|Door hp| |1|1}}
+{{patchnote|Detection| |0.01|1}}
+{{patchnote|Exp| |25|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Funky Hat|3}}
+{{patchnote|Chance| |0.001|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Straw Hat|3}}
+{{patchnote|Chance| |0.1|3}}
+{{patchnote/bold|1|0}}
+{{patchnote|Door hp| |150|1}}
+{{patchnote|Detection| |15|1}}
+{{patchnote|Coins| |100|1}}
+{{patchnote|Exp| |40|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Straw Hat|3}}
+{{patchnote|Chance| |0.05|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Ninja Log|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Smoke Bomb|3}}
+{{patchnote|Chance| |0.3|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Wig Bandana|3}}
+{{patchnote|Chance| |0.05|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Item name| |Charcoal Hat|3}}
+{{patchnote|Chance| |0.03|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Item name| |Wood Nunchaku|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote/bold|2|0}}
+{{patchnote|Door hp| |800|1}}
+{{patchnote|Detection| |80|1}}
+{{patchnote|Coins| |300|1}}
+{{patchnote|Exp| |150|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Gilded Headband|3}}
+{{patchnote|Chance| |0.04|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Goodie Bag|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Blue Belt|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Meteorite|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Item name| |Basic Kunai|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |13|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Door hp| |5000|1}}
+{{patchnote|Detection| |500|1}}
+{{patchnote|Coins| |1500|1}}
+{{patchnote|Exp| |1150|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Reinforced Headband|3}}
+{{patchnote|Chance| |0.02|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Guardian Mane|3}}
+{{patchnote|Chance| |0.04|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Scroll of Power|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Gold Coin|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Item name| |Bamboo Nunchaku|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |19|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Door hp| |25000|1}}
+{{patchnote|Detection| |2500|1}}
+{{patchnote|Coins| |6000|1}}
+{{patchnote|Exp| |2000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Spirited Mane|3}}
+{{patchnote|Chance| |0.03|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Fiery Mane|3}}
+{{patchnote|Chance| |0.01|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Gold Eye|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Silk Veil|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Item name| |Jagged Kunai|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |21|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Door hp| |200000|1}}
+{{patchnote|Detection| |8000|1}}
+{{patchnote|Coins| |17500|1}}
+{{patchnote|Exp| |14000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Fanned Blossomage|3}}
+{{patchnote|Chance| |0.04|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Green Belt|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Gold Coupon|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Charcoal Nunchaku|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |22|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Door hp| |1500000|1}}
+{{patchnote|Detection| |40000|1}}
+{{patchnote|Coins| |60000|1}}
+{{patchnote|Exp| |25000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Shogun Helmet|3}}
+{{patchnote|Chance| |0.03|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Gold Dagger|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Taunting Mark|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Serrated Kunai|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |10|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Door hp| |20000000|1}}
+{{patchnote|Detection| |170000|1}}
+{{patchnote|Coins| |170000|1}}
+{{patchnote|Exp| |170000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Dainty Brim|3}}
+{{patchnote|Chance| |0.02|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Yellow Belt|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Leather Gloves|3}}
+{{patchnote|Chance| |0.08|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Shiny Smoke|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Item name| |Ignited Nunchaku|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |21|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Door hp| |100000000|1}}
+{{patchnote|Detection| |800000|1}}
+{{patchnote|Coins| |800000|1}}
+{{patchnote|Exp| |200000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Bamboo Hat|3}}
+{{patchnote|Chance| |0.005|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Gold Scroll|3}}
+{{patchnote|Chance| |0.17|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Lotus Flower|3}}
+{{patchnote|Chance| |0.23|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Damascus Kunai|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |17|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Door hp| |2000000000|1}}
+{{patchnote|Detection| |3000000|1}}
+{{patchnote|Coins| |4000000|1}}
+{{patchnote|Exp| |2250000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Festive Beast Mask|3}}
+{{patchnote|Chance| |0.001|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Chainmail Gloves|3}}
+{{patchnote|Chance| |0.05|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Rosaries|3}}
+{{patchnote|Chance| |0.21|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Item name| |Spiral Nunchaku|3}}
+{{patchnote|Chance| |0.15|3}}
+{{patchnote|Boss y offset| |15|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Door hp| |40000000000|1}}
+{{patchnote|Detection| |10000000|1}}
+{{patchnote|Coins| |15000000|1}}
+{{patchnote|Exp| |5000000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Heiress Headdress|3}}
+{{patchnote|Chance| |0.0005|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Thundergloves|3}}
+{{patchnote|Chance| |0.04|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item name| |Strange Comb|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote|Boss y offset| |8|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Door hp| |45000000000000|1}}
+{{patchnote|Detection| |20000000|1}}
+{{patchnote|Coins| |60000000|1}}
+{{patchnote|Exp| |25000000|1}}
+{{patchnote/bold|Loot|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item name| |Funky Hat|3}}
+{{patchnote|Chance| |0.0001|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item name| |Black Belt|3}}
+{{patchnote|Chance| |0.2|3}}
+{{patchnote|Boss y offset| |18|1}}
+|}
+
+</div></div>

@@ -1,0 +1,48 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Talent Enhancement Threshold Facts}}
+{{patchnote/bold|42|0}}
+{{patchnote|Talent| |42|1}}
+{{patchnote|Bonus| |25|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|318|0}}
+{{patchnote|Talent| |318|1}}
+{{patchnote|Bonus| |50|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|497|0}}
+{{patchnote|Talent| |497|1}}
+{{patchnote|Bonus| |75|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|79|0}}
+{{patchnote|Talent| |79|1}}
+{{patchnote|Bonus| |100|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|146|0}}
+{{patchnote|Talent| |146|1}}
+{{patchnote|Bonus| |125|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|362|0}}
+{{patchnote|Talent| |362|1}}
+{{patchnote|Bonus| |150|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Talent| |43|1}}
+{{patchnote|Bonus| |175|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|536|0}}
+{{patchnote|Talent| |536|1}}
+{{patchnote|Bonus| |200|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|165|0}}
+{{patchnote|Talent| |165|1}}
+{{patchnote|Bonus| |225|1}}
+{{patchnote|By| |49|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Talent| |35|1}}
+{{patchnote|Bonus| |250|1}}
+{{patchnote|By| |49|1}}
+|}
+
+</div></div>

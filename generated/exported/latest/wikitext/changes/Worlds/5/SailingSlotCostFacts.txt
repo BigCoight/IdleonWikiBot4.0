@@ -1,0 +1,65 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sailing Slot Cost Facts}}
+{{patchnote/bold|2|0}}
+{{patchnote|Captain cost| |69|1}}
+{{patchnote|Ship cost| |117|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Captain cost| |262|1}}
+{{patchnote|Ship cost| |460|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Captain cost| |734|1}}
+{{patchnote|Ship cost| |1332|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Captain cost| |1783|1}}
+{{patchnote|Ship cost| |3345|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Captain cost| |3980|1}}
+{{patchnote|Ship cost| |7701|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Captain cost| |8382|1}}
+{{patchnote|Ship cost| |16713|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Captain cost| |16925|1}}
+{{patchnote|Ship cost| |34725|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Captain cost| |33083|1}}
+{{patchnote|Ship cost| |69782|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Captain cost| |63030|1}}
+{{patchnote|Ship cost| |136559|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Captain cost| |117603|1}}
+{{patchnote|Ship cost| |261531|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Captain cost| |215656|1}}
+{{patchnote|Ship cost| |491968|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Captain cost| |389721|1}}
+{{patchnote|Ship cost| |911546|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Captain cost| |695530|1}}
+{{patchnote|Ship cost| |1667241|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Captain cost| |1227944|1}}
+{{patchnote|Ship cost| |3015463|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Captain cost| |2147511|1}}
+{{patchnote|Ship cost| |5400824|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Captain cost| |3724545|1}}
+{{patchnote|Ship cost| |9590051|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Captain cost| |6412057|1}}
+{{patchnote|Ship cost| |16898833|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Captain cost| |10966007|1}}
+{{patchnote|Ship cost| |29574708|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Captain cost| |18643001|1}}
+{{patchnote|Ship cost| |51441304|1}}
+|}
+
+</div></div>

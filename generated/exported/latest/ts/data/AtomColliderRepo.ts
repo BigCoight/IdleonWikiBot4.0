@@ -279,6 +279,23 @@ export const initAtomColliderRepo = () => {
             "baseCost": 1500000,
             "bonusPerLv": 1,
             "desc": new GameText("Boosts_your_Jelly_Operator_Bloodcell_gain_by_+{%!_Can_you_guess_whether_this_is_a_new_multiplier?_I'll_give_you_a_hint,_it's_always_relevant...")
+        }),
+        new AtomColliderBase(16, <AtomColliderModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "name": new GameText("Chlorine_-_Lumi_Gainer"),
+            "growthFactor": 5000000,
+            "baseExponent": 1.65,
+            "baseCost": 10000000,
+            "bonusPerLv": 2,
+            "desc": new GameText("Boosts_your_hourly_Lumi_Gain_over_at_the_Luminous_Menagerie_by_+{%!_This_is_NOT_a_new_multiplier,_you'll_have_to_live_with_an_additive_atom_bonus,_womp_womp.")
         })    
 ]
 }

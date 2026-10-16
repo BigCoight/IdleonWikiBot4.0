@@ -202,7 +202,7 @@ floor(
         ) / 100
     )
     * (1 + TalentCalc(57 = SPECIES EPOCH) / 100)
-    * (1 + ArcadeBonus(24 = +{% Worship Souls) / 100)
+    * (1 + ArcadeBonus(24 = }x Worship Souls) / 100)
     * (1 + Summoning("VaultUpgBonus", 50, 0) / 100)
 )
 ```

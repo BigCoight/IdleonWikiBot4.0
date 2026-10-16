@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Worship Rules}}
+{{patchnote/bold|worship|0}}
+{{patchnote|Prayer slot levels| |1) 1 · 2) 60 · 3) 85 · 4) 110 · 5) 150 · 6) 170 · 7) 200 · 8) 250 · 9) -- · 10) -- · 11) -- · 12) -- · 13) -- · 14) -- · 15) -- · 16) -- · 17) -- · 18) -- · 19) -- · 20) -- · 21) --|1}}
+|}
+
+</div></div>

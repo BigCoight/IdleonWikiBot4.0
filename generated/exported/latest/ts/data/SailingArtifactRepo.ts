@@ -688,11 +688,11 @@ export const initSailingArtifactRepo = () => {
             "transcendentBonusQty": 1
         }),
         new SailingArtifactBase(40, <SailingArtifactModel>{
-            "name": new GameText("Enigma_Fragment"),
+            "name": new GameText("Bloodclot"),
             "baseBonus": 10,
             "baseFindChance": 1500000000,
-            "qtyBonus": 25,
-            "bonus": new GameText("The_Maw_has_its_secrets_to_keep..._this_is_one_of_them..."),
+            "qtyBonus": 10,
+            "bonus": new GameText("All_damage_dealt_during_Jelly_Operations_is_1.10x_bigger"),
             "ancientBonus": new GameText("The_artifact's_main_bonus_is_doubled!"),
             "ancientBonusQty": 1,
             "eldritchBonus": new GameText("The_artifact's_main_bonus_is_tripled!"),

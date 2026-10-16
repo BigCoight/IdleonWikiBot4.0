@@ -852,7 +852,16 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!"),
             "unreadColumn5": "1"
         }),
-        new SneakingItemBase(64, <SneakingPristineCharmModel>{
+        new SneakingItemBase(64, <SneakingSymbolModel>{
+            "internalName": "NjSym3",
+            "kind": NinjaItemKindEnum.Symbol,
+            "name": new GameText("Supra_Symbol"),
+            "particleHue": "4",
+            "chanceMultiplier": "50",
+            "description": new GameText("Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!"),
+            "unreadColumn5": "1"
+        }),
+        new SneakingItemBase(65, <SneakingPristineCharmModel>{
             "internalName": "NjTrP0",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Sparkle_Log"),
@@ -861,7 +870,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Total_DMG")
         }),
-        new SneakingItemBase(65, <SneakingPristineCharmModel>{
+        new SneakingItemBase(66, <SneakingPristineCharmModel>{
             "internalName": "NjTrP1",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Fruit_Rolle"),
@@ -870,7 +879,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_AGI")
         }),
-        new SneakingItemBase(66, <SneakingPristineCharmModel>{
+        new SneakingItemBase(67, <SneakingPristineCharmModel>{
             "internalName": "NjTrP2",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Glowing_Veil"),
@@ -879,7 +888,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Artifact_Find_Chance")
         }),
-        new SneakingItemBase(67, <SneakingPristineCharmModel>{
+        new SneakingItemBase(68, <SneakingPristineCharmModel>{
             "internalName": "NjTrP3",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Cotton_Candy"),
@@ -888,7 +897,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Drop_Rate")
         }),
-        new SneakingItemBase(68, <SneakingPristineCharmModel>{
+        new SneakingItemBase(69, <SneakingPristineCharmModel>{
             "internalName": "NjTrP4",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Sugar_Bomb"),
@@ -897,7 +906,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_STR")
         }),
-        new SneakingItemBase(69, <SneakingPristineCharmModel>{
+        new SneakingItemBase(70, <SneakingPristineCharmModel>{
             "internalName": "NjTrP5",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Gumm_Eye"),
@@ -906,7 +915,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_LUK")
         }),
-        new SneakingItemBase(70, <SneakingPristineCharmModel>{
+        new SneakingItemBase(71, <SneakingPristineCharmModel>{
             "internalName": "NjTrP6",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Bubblegum_Law"),
@@ -915,7 +924,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Kill_per_Kill")
         }),
-        new SneakingItemBase(71, <SneakingPristineCharmModel>{
+        new SneakingItemBase(72, <SneakingPristineCharmModel>{
             "internalName": "NjTrP7",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Sour_Wowzer"),
@@ -924,7 +933,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_Sneaking_EXP_gain")
         }),
-        new SneakingItemBase(72, <SneakingPristineCharmModel>{
+        new SneakingItemBase(73, <SneakingPristineCharmModel>{
             "internalName": "NjTrP8",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Crystal_Comb"),
@@ -933,7 +942,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Bigger_Summoning_Winner_Bonuses")
         }),
-        new SneakingItemBase(73, <SneakingPristineCharmModel>{
+        new SneakingItemBase(74, <SneakingPristineCharmModel>{
             "internalName": "NjTrP9",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Rock_Candy"),
@@ -942,7 +951,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_Farming_EXP_gain")
         }),
-        new SneakingItemBase(74, <SneakingPristineCharmModel>{
+        new SneakingItemBase(75, <SneakingPristineCharmModel>{
             "internalName": "NjTrP10",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Lollipop_Law"),
@@ -951,7 +960,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_WIS")
         }),
-        new SneakingItemBase(75, <SneakingPristineCharmModel>{
+        new SneakingItemBase(76, <SneakingPristineCharmModel>{
             "internalName": "NjTrP11",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Taffy_Disc"),
@@ -960,7 +969,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Higher_Overgrowth_Chance")
         }),
-        new SneakingItemBase(76, <SneakingPristineCharmModel>{
+        new SneakingItemBase(77, <SneakingPristineCharmModel>{
             "internalName": "NjTrP12",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Stick_of_Chew"),
@@ -969,7 +978,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_All_Essence_Generation")
         }),
-        new SneakingItemBase(77, <SneakingPristineCharmModel>{
+        new SneakingItemBase(78, <SneakingPristineCharmModel>{
             "internalName": "NjTrP13",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Treat_Sack"),
@@ -978,7 +987,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Jade_Coin_gain")
         }),
-        new SneakingItemBase(78, <SneakingPristineCharmModel>{
+        new SneakingItemBase(79, <SneakingPristineCharmModel>{
             "internalName": "NjTrP14",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Gumm_Stick"),
@@ -987,7 +996,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_Golden_Food_bonus")
         }),
-        new SneakingItemBase(79, <SneakingPristineCharmModel>{
+        new SneakingItemBase(80, <SneakingPristineCharmModel>{
             "internalName": "NjTrP15",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Lolly_Flower"),
@@ -996,7 +1005,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_Printer_Output")
         }),
-        new SneakingItemBase(80, <SneakingPristineCharmModel>{
+        new SneakingItemBase(81, <SneakingPristineCharmModel>{
             "internalName": "NjTrP16",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Gumball_Necklace"),
@@ -1005,7 +1014,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Money_from_Monsters")
         }),
-        new SneakingItemBase(81, <SneakingPristineCharmModel>{
+        new SneakingItemBase(82, <SneakingPristineCharmModel>{
             "internalName": "NjTrP17",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Liqorice_Rolle"),
@@ -1014,7 +1023,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Bigger_Bonuses_of_Non_Misc_Stamps")
         }),
-        new SneakingItemBase(82, <SneakingPristineCharmModel>{
+        new SneakingItemBase(83, <SneakingPristineCharmModel>{
             "internalName": "NjTrP18",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Glimmerchain"),
@@ -1023,7 +1032,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Extra_Deathbringer_Bones")
         }),
-        new SneakingItemBase(83, <SneakingPristineCharmModel>{
+        new SneakingItemBase(84, <SneakingPristineCharmModel>{
             "internalName": "NjTrP19",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Twinkle_Taffy"),
@@ -1032,7 +1041,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Extra_Windwalker_Dust")
         }),
-        new SneakingItemBase(84, <SneakingPristineCharmModel>{
+        new SneakingItemBase(85, <SneakingPristineCharmModel>{
             "internalName": "NjTrP20",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Jellypick"),
@@ -1041,7 +1050,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("+{%_Stamp_Doubler_Bonus")
         }),
-        new SneakingItemBase(85, <SneakingPristineCharmModel>{
+        new SneakingItemBase(86, <SneakingPristineCharmModel>{
             "internalName": "NjTrP21",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Candy_Cache"),
@@ -1050,7 +1059,7 @@ export const initSneakingItemRepo = () => {
             "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
             "bonus": new GameText("}x_Villager_EXP")
         }),
-        new SneakingItemBase(86, <SneakingPristineCharmModel>{
+        new SneakingItemBase(87, <SneakingPristineCharmModel>{
             "internalName": "NjTrP22",
             "kind": NinjaItemKindEnum.PristineCharm,
             "name": new GameText("Mystery_Fizz"),

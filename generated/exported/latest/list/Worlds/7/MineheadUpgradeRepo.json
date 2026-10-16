@@ -162,7 +162,7 @@
     "costMultiplier": 0,
     "description": "Tiles can now have a Blue Crown background, reveal 3 to multiply current damage by $",
     "displayOrder": 0,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -272,7 +272,7 @@
     "costMultiplier": 0,
     "description": "Jackpot Tiles now reveal $ tiles when found!",
     "displayOrder": 0,
-    "dollarCurve": {"kind": "add", "per": 1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
@@ -294,7 +294,7 @@
     "costMultiplier": 0,
     "description": "All upgrades are $% cheaper, now and forever!",
     "displayOrder": 0,
-    "dollarCurve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},

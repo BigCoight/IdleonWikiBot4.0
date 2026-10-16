@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Hole Rules}}
+{{patchnote/bold|hole|0}}
+{{patchnote|Villager descriptions| |1) Explorer @ @ Each LV of this villager unlocks a new cavern! @ @ Invest opals to increase their XP/hr using that blue button! · 2) Engineer @ @ Each LV unlocks 3 new schematics to create! @ Every 5 LVs unlocks an additional schematic! @ · 3) Conjuror @ @ Each LV gives +1 Majik Point to put into permanent bonuses! · 4) Measurer @ @ Each LV gives a new bonus to upgrade! The multi goes up as you increase its IdleOn stat, shown in parenthesis! @ · 5) Librarian @ @ Send them to study specific caverns to discover powerful bonuses! Each LV boosts his study rate by +5% · 6) Elder · 7) ??? · 8) ???|1}}
+{{patchnote|Cavern titles| |1) THE MOTHERLODE · 2) THE UNDYING HIVE · 3) THE EVERTREE · 4) THE BOTTOMLESS TRENCH · 5) MONUMENT OF BRAVERY · 6) MONUMENT OF JUSTICE · 7) MONUMENT OF WISDOM · 8) MONUMENT OF COMPASSION · 9) A · 10) A · 11) A · 12) A · 13) A|1}}
+{{patchnote|Motherlode efficiencies| |1) Mining Efficency needed: · 2) Catching Efficency needed: · 3) Choppin' Efficency needed: · 4) Fishing Efficency needed:|1}}
+{{patchnote|Motherlode drops| |1) Motherlode · 2) Bug14 · 3) MotherlodeTREE · 4) MotherlodeFISH|1}}
+{{patchnote|Motherlode layers| |1) LAYER · 2) HIVE · 3) TRUNK · 4) DEPTH|1}}
+|}
+
+</div></div>

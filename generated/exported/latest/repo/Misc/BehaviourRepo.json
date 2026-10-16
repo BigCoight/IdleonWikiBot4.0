@@ -4871,6 +4871,16 @@
         "hidden": false,
         "description": "",
         "dropdown": ""
+      },
+      "PersonalNum2": {
+        "id": 44,
+        "fullName": "PersonalNum2",
+        "name": "_PersonalNum2",
+        "type": "number",
+        "order": 43,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
       }
     },
     "events": [
@@ -7612,6 +7622,16 @@
         "name": "_Controlz",
         "type": "control",
         "order": 39,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "GenINFO": {
+        "id": 42,
+        "fullName": "GenINFO",
+        "name": "_GenINFO",
+        "type": "list",
+        "order": 40,
         "hidden": false,
         "description": "",
         "dropdown": ""
@@ -19639,6 +19659,22 @@
         "order": 34,
         "enabled": true,
         "repeats": true
+      },
+      {
+        "id": 35,
+        "name": "event-custom-block-global",
+        "displayName": "Menagerie",
+        "order": 35,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 36,
+        "name": "event-custom-block-global",
+        "displayName": "InvSpace",
+        "order": 36,
+        "enabled": true,
+        "repeats": true
       }
     ],
     "blocks": [
@@ -19678,7 +19714,9 @@
       {"id": 34, "blockId": 513, "type": "receiver"},
       {"id": 35, "blockId": 569, "type": "receiver"},
       {"id": 36, "blockId": 570, "type": "receiver"},
-      {"id": 37, "blockId": 785, "type": "receiver"}
+      {"id": 37, "blockId": 785, "type": "receiver"},
+      {"id": 38, "blockId": 788, "type": "receiver"},
+      {"id": 39, "blockId": 791, "type": "receiver"}
     ]
   },
   "SceneEvents_30": {
@@ -23858,7 +23896,7 @@
         "id": 13,
         "name": "event-key-press-release",
         "displayName": "dont-test",
-        "order": 30,
+        "order": 31,
         "enabled": false,
         "repeats": false
       },
@@ -23866,7 +23904,7 @@
         "id": 14,
         "name": "draw",
         "displayName": "dont-test",
-        "order": 32,
+        "order": 33,
         "enabled": false,
         "repeats": true
       },
@@ -23916,16 +23954,16 @@
         "id": 22,
         "name": "step",
         "displayName": "ExpConverter",
-        "order": 33,
+        "order": 34,
         "enabled": true,
         "repeats": true
       },
-      {"id": 23, "name": "draw", "displayName": "-", "order": 34, "enabled": true, "repeats": true},
+      {"id": 23, "name": "draw", "displayName": "-", "order": 35, "enabled": true, "repeats": true},
       {
         "id": 24,
         "name": "event-mouse-press-release",
         "displayName": "-",
-        "order": 35,
+        "order": 36,
         "enabled": true,
         "repeats": true
       },
@@ -23966,7 +24004,7 @@
         "id": 31,
         "name": "event-custom",
         "displayName": "SAVE LOCALLY",
-        "order": 36,
+        "order": 37,
         "enabled": true,
         "repeats": true
       },
@@ -23998,7 +24036,7 @@
         "id": 35,
         "name": "event-custom",
         "displayName": "scroll wheel",
-        "order": 37,
+        "order": 38,
         "enabled": true,
         "repeats": true
       },
@@ -24006,7 +24044,7 @@
         "id": 36,
         "name": "event-key-press-release",
         "displayName": "dont-test",
-        "order": 31,
+        "order": 32,
         "enabled": false,
         "repeats": true
       },
@@ -24015,6 +24053,14 @@
         "name": "event-custom",
         "displayName": "bubbleupg",
         "order": 13,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 38,
+        "name": "event-custom",
+        "displayName": "-",
+        "order": 30,
         "enabled": true,
         "repeats": true
       }
@@ -64221,7 +64267,7 @@
         "enabled": true,
         "repeats": false
       },
-      {"id": 16, "name": "step", "displayName": "-", "order": 35, "enabled": true, "repeats": false},
+      {"id": 16, "name": "step", "displayName": "-", "order": 36, "enabled": true, "repeats": false},
       {
         "id": 17,
         "name": "event-custom",
@@ -64280,7 +64326,7 @@
         "enabled": true,
         "repeats": true
       },
-      {"id": 26, "name": "step", "displayName": "-", "order": 36, "enabled": true, "repeats": true},
+      {"id": 26, "name": "step", "displayName": "-", "order": 37, "enabled": true, "repeats": true},
       {
         "id": 27,
         "name": "event-mouse-press-release",
@@ -64329,6 +64375,14 @@
         "name": "event-custom",
         "displayName": "Events",
         "order": 8,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 36,
+        "name": "event-custom",
+        "displayName": "-",
+        "order": 35,
         "enabled": true,
         "repeats": true
       }
@@ -64658,6 +64712,26 @@
         "name": "_DT1",
         "type": "text",
         "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DN3": {
+        "id": 7,
+        "fullName": "DN3",
+        "name": "_DN3",
+        "type": "number",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DN4": {
+        "id": 8,
+        "fullName": "DN4",
+        "name": "_DN4",
+        "type": "number",
+        "order": 6,
         "hidden": false,
         "description": "",
         "dropdown": ""
@@ -65332,6 +65406,16 @@
         "name": "_MeatDisp",
         "type": "number",
         "order": 23,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "CKsingX": {
+        "id": 25,
+        "fullName": "CKsingX",
+        "name": "_CKsingX",
+        "type": "number",
+        "order": 24,
         "hidden": false,
         "description": "",
         "dropdown": ""
@@ -66449,9 +66533,9 @@
       {
         "id": 32,
         "name": "event-mouse-enter-exit-region",
-        "displayName": "summon table",
+        "displayName": "Lil Menagerie",
         "order": 41,
-        "enabled": false,
+        "enabled": true,
         "repeats": false
       },
       {
@@ -67297,6 +67381,26 @@
         "hidden": false,
         "description": "",
         "dropdown": ""
+      },
+      "BigFishUpgCD": {
+        "id": 35,
+        "fullName": "BigFishUpgCD",
+        "name": "_BigFishUpgCD",
+        "type": "number",
+        "order": 34,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "bigfishCD2": {
+        "id": 36,
+        "fullName": "bigfishCD2",
+        "name": "_bigfishCD2",
+        "type": "number",
+        "order": 35,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
       }
     },
     "events": [
@@ -67312,7 +67416,7 @@
         "id": 3,
         "name": "event-mouse-enter-exit-region",
         "displayName": "Portal -1",
-        "order": 20,
+        "order": 21,
         "enabled": true,
         "repeats": true
       },
@@ -67352,7 +67456,7 @@
         "id": 26,
         "name": "event-mouse-enter-exit-region",
         "displayName": "Move to Node",
-        "order": 24,
+        "order": 25,
         "enabled": true,
         "repeats": false
       },
@@ -67360,7 +67464,7 @@
         "id": 27,
         "name": "event-mouse-enter-exit-region",
         "displayName": "Portal 1",
-        "order": 22,
+        "order": 23,
         "enabled": false,
         "repeats": true
       },
@@ -67368,7 +67472,7 @@
         "id": 12,
         "name": "event-mouse-enter-exit-region",
         "displayName": "Portal 0",
-        "order": 21,
+        "order": 22,
         "enabled": true,
         "repeats": false
       },
@@ -67385,6 +67489,14 @@
         "name": "event-mouse-press-release",
         "displayName": "Bigfish",
         "order": 18,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 30,
+        "name": "event-mouse-press-release",
+        "displayName": "-",
+        "order": 19,
         "enabled": true,
         "repeats": true
       }
@@ -75747,6 +75859,601 @@
         "name": "event-mouse-enter-exit-region",
         "displayName": "click notice2 Copy",
         "order": 25,
+        "enabled": false,
+        "repeats": false
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_162": {
+    "id": 251,
+    "name": "SceneEvents_162",
+    "classname": "SceneEvents_162",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 162,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Xcamera": {
+        "id": 22,
+        "fullName": "Xcamera",
+        "name": "_Xcamera",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenCoordinates": {
+        "id": 23,
+        "fullName": "PortalOffscreenCoordinates",
+        "name": "_PortalOffscreenCoordinates",
+        "type": "list",
+        "order": 22,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 24,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 23,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall2": {
+        "id": 25,
+        "fullName": "FadeRockWall2",
+        "name": "_FadeRockWall2",
+        "type": "number",
+        "order": 24,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 5,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 19,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 12,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 8,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 24,
+        "name": "draw",
+        "displayName": "TEST",
+        "order": 17,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Node",
+        "order": 23,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 27,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 1",
+        "order": 21,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 20,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 28,
+        "name": "event-periodic",
+        "displayName": "Every N secs",
+        "order": 2,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 29,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "click notice2",
+        "order": 24,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 30,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "click notice2 Copy",
+        "order": 25,
+        "enabled": false,
+        "repeats": false
+      }
+    ],
+    "blocks": []
+  },
+  "ActorEvents_786": {
+    "id": 252,
+    "name": "ActorEvents_786",
+    "classname": "ActorEvents_786",
+    "package": "scripts",
+    "type": "actor",
+    "actorId": 786,
+    "sceneId": 0,
+    "description": "Actor Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "GenINFO": {
+        "id": 1,
+        "fullName": "GenINFO",
+        "name": "_GenINFO",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "UIinventory18": {
+        "id": 2,
+        "fullName": "UIinventory18",
+        "name": "_UIinventory18",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "UIinventory18On": {
+        "id": 3,
+        "fullName": "UIinventory18On",
+        "name": "_UIinventory18On",
+        "type": "list",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Fonto": {
+        "id": 4,
+        "fullName": "Fonto",
+        "name": "_Fonto",
+        "type": "font",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DL1": {
+        "id": 5,
+        "fullName": "DL1",
+        "name": "_DL1",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DL2": {
+        "id": 6,
+        "fullName": "DL2",
+        "name": "_DL2",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DL3": {
+        "id": 7,
+        "fullName": "DL3",
+        "name": "_DL3",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DN1": {
+        "id": 8,
+        "fullName": "DN1",
+        "name": "_DN1",
+        "type": "number",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DN2": {
+        "id": 9,
+        "fullName": "DN2",
+        "name": "_DN2",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DN3": {
+        "id": 10,
+        "fullName": "DN3",
+        "name": "_DN3",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DT1": {
+        "id": 11,
+        "fullName": "DT1",
+        "name": "_DT1",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DT2": {
+        "id": 12,
+        "fullName": "DT2",
+        "name": "_DT2",
+        "type": "text",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DT3": {
+        "id": 13,
+        "fullName": "DT3",
+        "name": "_DT3",
+        "type": "text",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "TRIGGEREDtext": {
+        "id": 14,
+        "fullName": "TRIGGEREDtext",
+        "name": "_TRIGGEREDtext",
+        "type": "text",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DRI": {
+        "id": 15,
+        "fullName": "DRI",
+        "name": "_DRI",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DRI2": {
+        "id": 16,
+        "fullName": "DRI2",
+        "name": "_DRI2",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 2,
+        "name": "init",
+        "displayName": "Created",
+        "order": 2,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "step",
+        "displayName": "Menagerie",
+        "order": 3,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "event-custom",
+        "displayName": "-",
+        "order": 5,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 5,
+        "name": "event-mouse-press-release",
+        "displayName": "Pressed",
+        "order": 7,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 6,
+        "name": "event-mouse-press-release",
+        "displayName": "-",
+        "order": 8,
+        "enabled": true,
+        "repeats": true
+      },
+      {"id": 7, "name": "draw", "displayName": "-", "order": 6, "enabled": true, "repeats": true},
+      {
+        "id": 8,
+        "name": "event-key-press-release",
+        "displayName": "TESTING",
+        "order": 4,
         "enabled": false,
         "repeats": false
       }

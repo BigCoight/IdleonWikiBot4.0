@@ -1374,6 +1374,17 @@
     "category": "Hard Resources",
     "order": 35
   },
+  "F51": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "monster": "SpelunkingCard6",
+    "id": "F51",
+    "tierRequirement": 4000000,
+    "effect": "+{% Spelunking EXP",
+    "bonus": 30,
+    "displayName": "Burned Tunnel Card",
+    "category": "Hard Resources",
+    "order": 36
+  },
   "G1": {
     "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mushP",
@@ -2112,12 +2123,12 @@
     "order": 21
   },
   "J22": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b10",
     "id": "J22",
     "tierRequirement": 30000000,
-    "effect": "+{% Drop Rate Multi",
-    "bonus": 1,
+    "effect": "+{% Lumi Hourly Gains (Passive)",
+    "bonus": 5,
     "displayName": "Magni Pufferfin Card",
     "category": "Shimmerfin Deep",
     "order": 22

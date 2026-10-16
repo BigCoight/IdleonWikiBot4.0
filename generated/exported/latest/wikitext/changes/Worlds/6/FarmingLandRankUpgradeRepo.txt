@@ -1,0 +1,215 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Farming Land Rank Upgrade}}
+{{patchnote/bold|Evolution Boost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |425|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Description| |Increases next crop chance by +{% per rank of the land plot|1}}
+{{patchnote|Value| |250|1}}
+{{patchnote|Rank required| |1|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Production Boost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |8.5|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |1|1}}
+{{patchnote|Description| |Boosts value of crops harvested by +{% per rank of the land plot|1}}
+{{patchnote|Value| |5|1}}
+{{patchnote|Rank required| |5|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Soil Exp Boost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |42.5|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |2|1}}
+{{patchnote|Description| |Each land gains +{% extra Rank EXP per rank of the previous land|1}}
+{{patchnote|Value| |25|1}}
+{{patchnote|Rank required| |20|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Evolution Megaboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |1020|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |3|1}}
+{{patchnote|Description| |Increases next crop chance by +{% multiplicatively!|1}}
+{{patchnote|Value| |600|1}}
+{{patchnote|Rank required| |30|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Seed of Stealth|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Index| |4|1}}
+{{patchnote|Description| |Increases the Stealth of all Ninja Twins by +{% per Farming LV|1}}
+{{patchnote|Value| |2|1}}
+{{patchnote|Rank required| |60|1}}
+{{patchnote/bold|Farmtastic Boost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |153|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |5|1}}
+{{patchnote|Description| |Increases Farming Skill EXP gained by +{%|1}}
+{{patchnote|Value| |90|1}}
+{{patchnote|Rank required| |80|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Soil Exp Megaboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |340|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |6|1}}
+{{patchnote|Description| |All plots of land gain +{% more Rank EXP|1}}
+{{patchnote|Value| |200|1}}
+{{patchnote|Rank required| |125|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Overgrowth Boost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |204|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |7|1}}
+{{patchnote|Description| |Increases chance for Overgrowth by +{%|1}}
+{{patchnote|Value| |120|1}}
+{{patchnote|Rank required| |180|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Production Megaboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |170|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |8|1}}
+{{patchnote|Description| |Increases the amount of crops harvested by +{%|1}}
+{{patchnote|Value| |100|1}}
+{{patchnote|Rank required| |250|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Seed of Loot|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Index| |9|1}}
+{{patchnote|Description| |Increases the Drop Rate of all characters by +{%|1}}
+{{patchnote|Value| |10|1}}
+{{patchnote|Rank required| |400|1}}
+{{patchnote/bold|Evolution Superboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |5100|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |10|1}}
+{{patchnote|Description| |Increases next crop chance by +{% multiplicatively!|1}}
+{{patchnote|Value| |3000|1}}
+{{patchnote|Rank required| |500|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Overgrowth Megaboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |578|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |11|1}}
+{{patchnote|Description| |Increases chance for Overgrowth by +{%|1}}
+{{patchnote|Value| |340|1}}
+{{patchnote|Rank required| |600|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Farmtastic Megaboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |187|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |12|1}}
+{{patchnote|Description| |Increases Farming Skill EXP gained by +{%|1}}
+{{patchnote|Value| |110|1}}
+{{patchnote|Rank required| |700|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Soil Exp Superboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |884|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |13|1}}
+{{patchnote|Description| |All plots of land gain +{% more Rank EXP|1}}
+{{patchnote|Value| |520|1}}
+{{patchnote|Rank required| |900|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Seed of Damage|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Index| |14|1}}
+{{patchnote|Description| |Gives a +{% Total Damage bonus to all characters|1}}
+{{patchnote|Value| |20|1}}
+{{patchnote|Rank required| |1200|1}}
+{{patchnote/bold|Evolution Ultraboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |68000|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |15|1}}
+{{patchnote|Description| |Increases next crop chance by +{% multiplicatively!|1}}
+{{patchnote|Value| |40000|1}}
+{{patchnote|Rank required| |1300|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Farmtastic Superboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |374|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |16|1}}
+{{patchnote|Description| |Increases Farming Skill EXP gained by +{%|1}}
+{{patchnote|Value| |220|1}}
+{{patchnote|Rank required| |1500|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Production Superboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |1020|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |17|1}}
+{{patchnote|Description| |Increases the amount of crops harvested by +{%|1}}
+{{patchnote|Value| |600|1}}
+{{patchnote|Rank required| |1750|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Overgrowth Superboost|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |2550|2}}
+{{patchnote|X2| |80|2}}
+{{patchnote|Index| |18|1}}
+{{patchnote|Description| |Increases chance for Overgrowth by +{%|1}}
+{{patchnote|Value| |1500|1}}
+{{patchnote|Rank required| |2000|1}}
+{{patchnote|Curve most| |1.7|1}}
+{{patchnote|Curve half| |80|1}}
+{{patchnote/bold|Seed of Stats|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Index| |19|1}}
+{{patchnote|Description| |Gives a +{% All Stat bonus to your characters|1}}
+{{patchnote|Value| |5|1}}
+{{patchnote|Rank required| |3500|1}}
+|}
+
+</div></div>

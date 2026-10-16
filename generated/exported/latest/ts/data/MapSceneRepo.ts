@@ -3713,7 +3713,7 @@ export const initMapSceneRepo = () => {
                 },
                 {
                     "toMap": 13,
-                    "scene": new GameText("uAquaB9")
+                    "scene": new GameText("uAquaB10")
                 }
             ],
             "npcNodes": []
@@ -3721,14 +3721,14 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(324, <MapSceneModel>{
             "mapIndex": 324,
             "mainNpc": "",
-            "afkTargetSide": "",
+            "afkTargetSide": "Spelunking6",
             "transitions": [
                 {
-                    "toMap": 15,
+                    "toMap": 8,
                     "scene": new GameText("uAquaB9")
                 },
                 {
-                    "toMap": 16,
+                    "toMap": 9,
                     "scene": new GameText("uAquaB10")
                 }
             ],

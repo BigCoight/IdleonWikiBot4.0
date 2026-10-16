@@ -9,6 +9,16 @@
     "fishOffsetX": 4,
     "fishOffsetY": 0
   },
+  "1": {
+    "index": 1,
+    "cageX": 139,
+    "cageY": 752,
+    "mapId": 324,
+    "powMantissa": 5,
+    "powExponent": 20,
+    "fishOffsetX": 5,
+    "fishOffsetY": 0
+  },
   "2": {
     "index": 2,
     "cageX": 826,

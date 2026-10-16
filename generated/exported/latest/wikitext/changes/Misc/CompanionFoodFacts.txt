@@ -1,0 +1,64 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Companion Food Facts}}
+{{patchnote/bold|legacy:0|0}}
+{{patchnote|Banner| |legacy|1}}
+{{patchnote|Cost| |100|1}}
+{{patchnote|Multiplier| |1|1}}
+{{patchnote|Goal| |5|1}}
+{{patchnote/bold|legacy:1|0}}
+{{patchnote|Banner| |legacy|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Cost| |120|1}}
+{{patchnote|Multiplier| |1.25|1}}
+{{patchnote|Boxes to reach| |5|1}}
+{{patchnote|Goal| |8|1}}
+{{patchnote/bold|legacy:2|0}}
+{{patchnote|Banner| |legacy|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Cost| |150|1}}
+{{patchnote|Multiplier| |1.6|1}}
+{{patchnote|Boxes to reach| |13|1}}
+{{patchnote|Goal| |10|1}}
+{{patchnote/bold|legacy:3|0}}
+{{patchnote|Banner| |legacy|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Cost| |180|1}}
+{{patchnote|Multiplier| |2|1}}
+{{patchnote|Boxes to reach| |23|1}}
+{{patchnote|Goal| |15|1}}
+{{patchnote/bold|legacy:4|0}}
+{{patchnote|Banner| |legacy|1}}
+{{patchnote|Tier| |4|1}}
+{{patchnote|Cost| |250|1}}
+{{patchnote|Multiplier| |3|1}}
+{{patchnote|Boxes to reach| |38|1}}
+{{patchnote|Goal| |200|1}}
+{{patchnote/bold|other:0|0}}
+{{patchnote|Banner| |other|1}}
+{{patchnote|Cost| |70|1}}
+{{patchnote|Band odds| |1) 0.2 · 2) 0.4 · 3) 0.4 · 4) 1.33 · 5) 1.33 · 6) 1.33 · 7) 5 · 8) 5 · 9) 5 · 10) 26.66 · 11) 26.66 · 12) 26.66|1}}
+{{patchnote|Goal| |10|1}}
+{{patchnote/bold|other:1|0}}
+{{patchnote|Banner| |other|1}}
+{{patchnote|Tier| |1|1}}
+{{patchnote|Cost| |130|1}}
+{{patchnote|Band odds| |1) 0.6 · 2) 0.7 · 3) 0.7 · 4) 2.66 · 5) 2.66 · 6) 2.66 · 7) 8.33 · 8) 8.33 · 9) 8.33 · 10) 21.66 · 11) 21.66 · 12) 21.66|1}}
+{{patchnote|Goal| |10|1}}
+{{patchnote/bold|other:2|0}}
+{{patchnote|Banner| |other|1}}
+{{patchnote|Tier| |2|1}}
+{{patchnote|Cost| |200|1}}
+{{patchnote|Band odds| |1) 1.4 · 2) 1.25 · 3) 1.25 · 4) 6 · 5) 6 · 6) 6 · 7) 13.36 · 8) 13.36 · 9) 13.36 · 10) 12.66 · 11) 12.66 · 12) 12.66|1}}
+{{patchnote|Goal| |20|1}}
+{{patchnote/bold|other:3|0}}
+{{patchnote|Banner| |other|1}}
+{{patchnote|Tier| |3|1}}
+{{patchnote|Cost| |250|1}}
+{{patchnote|Band odds| |1) 3 · 2) 2.25 · 3) 2.25 · 4) 8 · 5) 8 · 6) 8 · 7) 18.83 · 8) 18.83 · 9) 18.83 · 10) 4 · 11) 4 · 12) 4|1}}
+{{patchnote|Goal| |30|1}}
+|}
+
+</div></div>

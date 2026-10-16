@@ -1,0 +1,13 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Jade Emporium Upgrade}}
+{{patchnote/bold|Menagerie Maxxing|0}}
+{{patchnote|Cost| |500|1}}
+{{patchnote|Cost multiplier| |1|1}}
+{{patchnote|Image id| |47|1}}
+{{patchnote|Bonus| |You get +1 extra mission in the Luminous Menagerie, as well as a small but noble 1.10x hourly Lumi gains multiplier!|1}}
+|}
+
+</div></div>

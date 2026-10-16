@@ -1,9 +1,0 @@
-{
-  "0": {"frame": 0, "levelFrom": 0, "needsGridSquare": false},
-  "1": {"frame": 1, "levelFrom": 25, "needsGridSquare": false},
-  "2": {"frame": 2, "levelFrom": 50, "needsGridSquare": false},
-  "3": {"frame": 3, "levelFrom": 100, "needsGridSquare": false},
-  "4": {"frame": 4, "levelFrom": 200, "needsGridSquare": false},
-  "5": {"frame": 5, "levelFrom": 300, "needsGridSquare": false},
-  "6": {"frame": 6, "levelFrom": 400, "needsGridSquare": true}
-}

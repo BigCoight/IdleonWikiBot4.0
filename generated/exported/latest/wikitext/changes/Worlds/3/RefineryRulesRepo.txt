@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Refinery Rules}}
+{{patchnote/bold|refinery|0}}
+{{patchnote|Power caps| |1) 50 · 2) 50 · 3) 200 · 4) 800 · 5) 3000 · 6) 8000 · 7) 14000 · 8) 20000 · 9) 30000 · 10) 40000 · 11) 50000 · 12) 65000 · 13) 80000 · 14) 100000 · 15) 200000 · 16) 300000 · 17) 400000 · 18) 500000 · 19) 600000 · 20) 700000 · 21) 800000 · 22) 900000 · 23) 1000000 · 24) 1000000 · 25) 1000000 · 26) 1000000|1}}
+|}
+
+</div></div>

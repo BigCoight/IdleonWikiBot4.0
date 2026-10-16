@@ -1,0 +1,663 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Weekly Shop Pick Facts}}
+{{patchnote/bold|FoodG:1:FoodG1|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.4|1}}
+{{patchnote/bold|FoodG:1:FoodG2|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.2|1}}
+{{patchnote/bold|FoodG:1:FoodG3|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.2|1}}
+{{patchnote/bold|FoodG:1:FoodG4|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.2|1}}
+{{patchnote/bold|FoodG:2:FoodG1|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.286|1}}
+{{patchnote/bold|FoodG:2:FoodG2|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.143|1}}
+{{patchnote/bold|FoodG:2:FoodG3|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.143|1}}
+{{patchnote/bold|FoodG:2:FoodG4|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.143|1}}
+{{patchnote/bold|FoodG:2:FoodG5|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.143|1}}
+{{patchnote/bold|FoodG:2:FoodG6|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.142|1}}
+{{patchnote/bold|FoodG:3:FoodG1|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.223|1}}
+{{patchnote/bold|FoodG:3:FoodG2|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:3:FoodG3|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:3:FoodG4|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:3:FoodG5|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:3:FoodG6|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:3:FoodG7|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:3:FoodG8|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.111|1}}
+{{patchnote/bold|FoodG:4:FoodG1|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.182|1}}
+{{patchnote/bold|FoodG:4:FoodG2|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG3|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG4|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG5|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG6|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG7|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG8|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG9|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|FoodG:4:FoodG10|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.09|1}}
+{{patchnote/bold|FoodG:5:FoodG1|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.154|1}}
+{{patchnote/bold|FoodG:5:FoodG2|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG3|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG4|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG5|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG6|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG7|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG8|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG9|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|FoodG:5:FoodG10|0}}
+{{patchnote|Prefix| |FoodG|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.23|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues1|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.143|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues2|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.072|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues3|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues4|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.072|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues5|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues6|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues7|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.072|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues8|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues9|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.072|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues10|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues11|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.072|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues12|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:1:EquipmentStatues13|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |1|1}}
+{{patchnote|Chance| |0.071|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues1|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.112|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues2|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues3|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues4|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues5|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues6|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues7|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues8|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues9|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues10|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues11|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues12|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues13|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues14|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues15|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues16|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.056|1}}
+{{patchnote/bold|EquipmentStatues:2:EquipmentStatues17|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |2|1}}
+{{patchnote|Chance| |0.055|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues1|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.091|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues2|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues3|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues4|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues5|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues6|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues7|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues8|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues9|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues10|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues11|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues12|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues13|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues14|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues15|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues16|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues17|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues18|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues19|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.046|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues20|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:3:EquipmentStatues21|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |3|1}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Chance| |0.045|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues1|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.077|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues2|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues3|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues4|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues5|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues6|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues7|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues8|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues9|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues10|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues11|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues12|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues13|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues14|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues15|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues16|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues17|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues18|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues19|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues20|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues21|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues22|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues23|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.039|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues24|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:4:EquipmentStatues25|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |4|1}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Chance| |0.038|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues1|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.067|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues2|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues3|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues4|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues5|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues6|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues7|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues8|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues9|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues10|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues11|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues12|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues13|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues14|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues15|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues16|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues17|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues18|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues19|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues20|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues21|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues22|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues23|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.033|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues24|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.034|1}}
+{{patchnote/bold|EquipmentStatues:5:EquipmentStatues25|0}}
+{{patchnote|Prefix| |EquipmentStatues|1}}
+{{patchnote|Level| |5|1}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Chance| |0.166|1}}
+|}
+
+</div></div>

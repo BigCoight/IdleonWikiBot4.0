@@ -76,14 +76,14 @@ for index in range(100):
     save.Breeding[3][8] += Breeding("GeneticsPerTrashPet", "0", 0, 0)
     steamachieve(59, 1)
     ActionBlock("GiveBreedEXP", "0", 0, 0)
-    F = 0
-    while F < len(save.Breeding[0]):
-        f = F
-        F += 1
-        if f + 1 == len(save.Breeding[0]):
-            save.Breeding[0][f] = 0
+    I = 0
+    while I < len(save.Breeding[0]):
+        F = I
+        I += 1
+        if F + 1 == len(save.Breeding[0]):
+            save.Breeding[0][F] = 0
         else:
-            save.Breeding[0][f] = save.Breeding[0][f + 1]
+            save.Breeding[0][F] = save.Breeding[0][F + 1]
 ```
 
 **Uses:** `ActionBlock`, `Breeding`, `steamachieve`  
@@ -286,7 +286,7 @@ for index in range(len(save.GetPlayersUsernames)):
                         for index4 in range(10):
                             DropSomething(
                                 "PremiumGem", 30, 0, index4, 10, H[y].ActorEvents_20._PlayerNode, 0,
-                                (J[v].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
+                                (J[S].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
                             )
                     elif index3 == 1:
                         DropSomething(

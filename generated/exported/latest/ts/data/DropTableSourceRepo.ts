@@ -348,6 +348,12 @@ export const initDropTableSourceRepo = () => {
                     "chance": 0,
                     "rolls": 1,
                     "through": "DropTable4"
+                },
+                {
+                    "name": "Spelunking6",
+                    "chance": 0,
+                    "rolls": 1,
+                    "through": "DropTable4"
                 }
             ]
         }),
@@ -2237,6 +2243,12 @@ export const initDropTableSourceRepo = () => {
                 },
                 {
                     "name": "Spelunking5",
+                    "chance": 0,
+                    "rolls": 1,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Spelunking6",
                     "chance": 0,
                     "rolls": 1,
                     "through": "DropTable4"

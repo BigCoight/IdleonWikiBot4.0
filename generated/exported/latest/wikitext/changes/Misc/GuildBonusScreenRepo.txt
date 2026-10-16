@@ -1,0 +1,47 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Guild Bonus Screen}}
+{{patchnote/bold|0|0}}
+{{patchnote|Continued| |...Storage Chest every week.|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Index| |1|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Index| |2|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Index| |3|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Index| |4|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Index| |5|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Index| |6|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Index| |7|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Index| |8|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Index| |9|1}}
+{{patchnote|Continued| |...Upgrading this DECREASES the bonus % GP, but raises the Cap|1}}
+{{patchnote|Inverse of| |100|1}}
+{{patchnote|Members from| |10|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Index| |10|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Index| |11|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Index| |12|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Index| |13|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Index| |14|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Index| |15|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Index| |16|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Index| |17|1}}
+|}
+
+</div></div>

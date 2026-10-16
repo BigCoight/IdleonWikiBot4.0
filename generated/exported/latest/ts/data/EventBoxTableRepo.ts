@@ -16,153 +16,6 @@ export class EventBoxTableBase { constructor(public index: number, public data: 
 export const initEventBoxTableRepo = () => {
     return [    
         new EventBoxTableBase(0, <EventBoxTableModel>{
-            "box": "Quest42",
-            "refused": undefined,
-            "milestones": [],
-            "rows": [
-                {
-                    "items": [
-                        "Quest43"
-                    ],
-                    "chance": 0.47474747474747475,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "Quest44"
-                    ],
-                    "chance": 0.09090909090909091,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "Pearl4"
-                    ],
-                    "chance": 0.050505050505050504,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "PremiumGem"
-                    ],
-                    "chance": 0.15151515151515152,
-                    "amount": {
-                        "quantity": 4,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "CardsY8"
-                    ],
-                    "chance": 0.045454545454545456,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "CardsY9"
-                    ],
-                    "chance": 0.045454545454545456,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "Timecandy1"
-                    ],
-                    "chance": 0.030303030303030304,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "Timecandy2"
-                    ],
-                    "chance": 0.010101010101010102,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "StoneWe"
-                    ],
-                    "chance": 0.015151515151515152,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "StoneTe"
-                    ],
-                    "chance": 0.045454545454545456,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "StoneAe"
-                    ],
-                    "chance": 0.04040404040404041,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                }
-            ],
-            "opening": [],
-            "rare": undefined,
-            "once": [],
-            "onceWhileEvent": false,
-            "override": undefined,
-            "spawns": [],
-            "spawned": {},
-            "spawnCounts": []
-        }),
-        new EventBoxTableBase(1, <EventBoxTableModel>{
             "box": "Quest49",
             "refused": undefined,
             "milestones": [
@@ -505,7 +358,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(2, <EventBoxTableModel>{
+        new EventBoxTableBase(1, <EventBoxTableModel>{
             "box": "Quest50",
             "refused": undefined,
             "milestones": [],
@@ -556,7 +409,7 @@ export const initEventBoxTableRepo = () => {
             },
             "spawnCounts": []
         }),
-        new EventBoxTableBase(3, <EventBoxTableModel>{
+        new EventBoxTableBase(2, <EventBoxTableModel>{
             "box": "Quest43",
             "refused": undefined,
             "milestones": [],
@@ -607,7 +460,7 @@ export const initEventBoxTableRepo = () => {
             },
             "spawnCounts": []
         }),
-        new EventBoxTableBase(4, <EventBoxTableModel>{
+        new EventBoxTableBase(3, <EventBoxTableModel>{
             "box": "Quest44",
             "refused": undefined,
             "milestones": [],
@@ -663,7 +516,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(5, <EventBoxTableModel>{
+        new EventBoxTableBase(4, <EventBoxTableModel>{
             "box": "Quest39",
             "refused": undefined,
             "milestones": [],
@@ -726,7 +579,7 @@ export const initEventBoxTableRepo = () => {
             },
             "spawnCounts": []
         }),
-        new EventBoxTableBase(6, <EventBoxTableModel>{
+        new EventBoxTableBase(5, <EventBoxTableModel>{
             "box": "Quest40",
             "refused": undefined,
             "milestones": [
@@ -1039,7 +892,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(7, <EventBoxTableModel>{
+        new EventBoxTableBase(6, <EventBoxTableModel>{
             "box": "Quest70",
             "refused": "Quest70 leaf 3: a condition other than the counter: ['.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])']",
             "milestones": [],
@@ -1053,7 +906,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(8, <EventBoxTableModel>{
+        new EventBoxTableBase(7, <EventBoxTableModel>{
             "box": "Quest64",
             "refused": undefined,
             "milestones": [],
@@ -1190,7 +1043,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(9, <EventBoxTableModel>{
+        new EventBoxTableBase(8, <EventBoxTableModel>{
             "box": "Quest75",
             "refused": undefined,
             "milestones": [
@@ -1537,7 +1390,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(10, <EventBoxTableModel>{
+        new EventBoxTableBase(9, <EventBoxTableModel>{
             "box": "Quest79",
             "refused": undefined,
             "milestones": [
@@ -1877,7 +1730,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(11, <EventBoxTableModel>{
+        new EventBoxTableBase(10, <EventBoxTableModel>{
             "box": "Quest85",
             "refused": undefined,
             "milestones": [
@@ -2265,7 +2118,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(12, <EventBoxTableModel>{
+        new EventBoxTableBase(11, <EventBoxTableModel>{
             "box": "Quest91",
             "refused": undefined,
             "milestones": [],
@@ -2424,7 +2277,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(13, <EventBoxTableModel>{
+        new EventBoxTableBase(12, <EventBoxTableModel>{
             "box": "Quest92",
             "refused": undefined,
             "milestones": [],
@@ -3084,7 +2937,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(14, <EventBoxTableModel>{
+        new EventBoxTableBase(13, <EventBoxTableModel>{
             "box": "Quest88",
             "refused": undefined,
             "milestones": [],
@@ -3111,7 +2964,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(15, <EventBoxTableModel>{
+        new EventBoxTableBase(14, <EventBoxTableModel>{
             "box": "Quest109",
             "refused": undefined,
             "milestones": [
@@ -3417,7 +3270,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(16, <EventBoxTableModel>{
+        new EventBoxTableBase(15, <EventBoxTableModel>{
             "box": "Quest113",
             "refused": undefined,
             "milestones": [
@@ -3743,7 +3596,7 @@ export const initEventBoxTableRepo = () => {
             "spawned": {},
             "spawnCounts": []
         }),
-        new EventBoxTableBase(17, <EventBoxTableModel>{
+        new EventBoxTableBase(16, <EventBoxTableModel>{
             "box": "Quest117",
             "refused": undefined,
             "milestones": [
@@ -4029,6 +3882,153 @@ export const initEventBoxTableRepo = () => {
                         "CardsY23"
                     ],
                     "chance": 0.0594059405940594,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                }
+            ],
+            "opening": [],
+            "rare": undefined,
+            "once": [],
+            "onceWhileEvent": false,
+            "override": undefined,
+            "spawns": [],
+            "spawned": {},
+            "spawnCounts": []
+        }),
+        new EventBoxTableBase(17, <EventBoxTableModel>{
+            "box": "Quest42",
+            "refused": undefined,
+            "milestones": [],
+            "rows": [
+                {
+                    "items": [
+                        "Quest43"
+                    ],
+                    "chance": 0.47474747474747475,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "Quest44"
+                    ],
+                    "chance": 0.09090909090909091,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "Pearl4"
+                    ],
+                    "chance": 0.050505050505050504,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "PremiumGem"
+                    ],
+                    "chance": 0.15151515151515152,
+                    "amount": {
+                        "quantity": 4,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "CardsY8"
+                    ],
+                    "chance": 0.045454545454545456,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "CardsY9"
+                    ],
+                    "chance": 0.045454545454545456,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "Timecandy1"
+                    ],
+                    "chance": 0.030303030303030304,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "Timecandy2"
+                    ],
+                    "chance": 0.010101010101010102,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "StoneWe"
+                    ],
+                    "chance": 0.015151515151515152,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "StoneTe"
+                    ],
+                    "chance": 0.045454545454545456,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "StoneAe"
+                    ],
+                    "chance": 0.04040404040404041,
                     "amount": {
                         "quantity": 1,
                         "low": undefined,

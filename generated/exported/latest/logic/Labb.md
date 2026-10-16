@@ -273,7 +273,7 @@ return if "Tutorial" not in getCurrentSceneName() then if CauldronP2W_entry < -0
 )
     * (1 + Summoning("WinBonus", 7, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 41, 0) / 100)
-    * (1 + ArcadeBonus(43 = +{% Sigil Speed) / 100)
+    * (1 + ArcadeBonus(43 = }x Sigil EXP gains) / 100)
     * (1 + cache.DNSM.AlchVials["6turtle"] / 100)
     * (1 + Summoning("VotingBonusz", 17, 0) / 100)
     * (1 + GamingStatType("PaletteBonus", 20, 0) / 100)

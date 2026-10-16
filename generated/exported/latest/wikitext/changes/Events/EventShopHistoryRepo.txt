@@ -1,0 +1,947 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Event Shop History}}
+{{patchnote/bold|0|0}}
+{{patchnote|Name| |Golden Tome|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.12b|3}}
+{{patchnote|Event| |SumOn|3}}
+{{patchnote|Edition| |Summer Break 2024|3}}
+{{patchnote|Name| |Golden Tome|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Golden Tome|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Golden Tome|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Golden Tome|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote/bold|1|0}}
+{{patchnote|Name| |Stamp Stack|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.12b|3}}
+{{patchnote|Event| |SumOn|3}}
+{{patchnote|Edition| |Summer Break 2024|3}}
+{{patchnote|Name| |Stamp Stack|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |O2.28|3}}
+{{patchnote|Event| |ValOn|3}}
+{{patchnote|Edition| |Valenslimes Day 2025|3}}
+{{patchnote|Name| |Stamp Stack|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Stamp Stack|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Stamp Stack|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|2|0}}
+{{patchnote|Name| |Bubble Broth|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.12b|3}}
+{{patchnote|Event| |SumOn|3}}
+{{patchnote|Edition| |Summer Break 2024|3}}
+{{patchnote|Name| |Bubble Broth|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Bubble Broth|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Bubble Broth|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote/bold|3|0}}
+{{patchnote|Name| |Equinox Enhancement|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.12b|3}}
+{{patchnote|Event| |SumOn|3}}
+{{patchnote|Edition| |Summer Break 2024|3}}
+{{patchnote|Name| |Equinox Enhancement|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Equinox Enhancement|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote/bold|4|0}}
+{{patchnote|Name| |Supreme Wiring|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.24|3}}
+{{patchnote|Event| |WintoOn|3}}
+{{patchnote|Edition| |Giftmas 2024|3}}
+{{patchnote|Name| |Supreme Wiring|3}}
+{{patchnote|Price| |45|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Supreme Wiring|3}}
+{{patchnote|Price| |45|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Supreme Wiring|3}}
+{{patchnote|Price| |45|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|5|0}}
+{{patchnote|Name| |Sleepy Joe Armstrong|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.24|3}}
+{{patchnote|Event| |WintoOn|3}}
+{{patchnote|Edition| |Giftmas 2024|3}}
+{{patchnote|Name| |Sleepy Joe Armstrong|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Sleepy Joe Armstrong|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|6|0}}
+{{patchnote|Name| |Village Encouragement|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.24|3}}
+{{patchnote|Event| |WintoOn|3}}
+{{patchnote|Edition| |Giftmas 2024|3}}
+{{patchnote|Name| |Village Encouragement|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Village Encouragement|3}}
+{{patchnote|Price| |40|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|7|0}}
+{{patchnote|Name| |Gilded Vote Button|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.24|3}}
+{{patchnote|Event| |WintoOn|3}}
+{{patchnote|Edition| |Giftmas 2024|3}}
+{{patchnote|Name| |Gilded Vote Button|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Gilded Vote Button|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Gilded Vote Button|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |Gilded Vote Button|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|8|0}}
+{{patchnote|Name| |Extra Page|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.28|3}}
+{{patchnote|Event| |ValOn|3}}
+{{patchnote|Edition| |Valenslimes Day 2025|3}}
+{{patchnote|Name| |Extra Page|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Extra Page|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|9|0}}
+{{patchnote|Name| |Coin Stacking|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.28|3}}
+{{patchnote|Event| |ValOn|3}}
+{{patchnote|Edition| |Valenslimes Day 2025|3}}
+{{patchnote|Name| |Coin Stacking|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Coin Stacking|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Coin Stacking|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote/bold|10|0}}
+{{patchnote|Name| |Storage Chest|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.28|3}}
+{{patchnote|Event| |ValOn|3}}
+{{patchnote|Edition| |Valenslimes Day 2025|3}}
+{{patchnote|Name| |More Storage|3}}
+{{patchnote|Price| |10|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Storage Chest|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Storage Chest|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |Storage Chest|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote/bold|11|0}}
+{{patchnote|Name| |Storage Vault|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Storage Vault|3}}
+{{patchnote|Price| |32|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Storage Vault|3}}
+{{patchnote|Price| |40|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|12|0}}
+{{patchnote|Name| |Secret Pouch|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Secret Pouch|3}}
+{{patchnote|Price| |27|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Secret Pouch|3}}
+{{patchnote|Price| |27|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Secret Pouch|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|13|0}}
+{{patchnote|Name| |Ribbon Connoisseur|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Ribbon Connoisseur|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Ribbon Connoisseur|3}}
+{{patchnote|Price| |55|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |Ribbon Connoisseur|3}}
+{{patchnote|Price| |60|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|14|0}}
+{{patchnote|Name| |Golden Square|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Golden Square|3}}
+{{patchnote|Price| |23|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Golden Square|3}}
+{{patchnote|Price| |23|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|15|0}}
+{{patchnote|Name| |Summoning Star|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Summoning Star|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Summoning Star|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Summoning Star|3}}
+{{patchnote|Price| |50|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|16|0}}
+{{patchnote|Name| |Royal Vote Button|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.34b|3}}
+{{patchnote|Event| |BabaBooeyOn|3}}
+{{patchnote|Edition| |Anniversary 2025|3}}
+{{patchnote|Name| |Royal Vote Button|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Royal Vote Button|3}}
+{{patchnote|Price| |25|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|17|0}}
+{{patchnote|Name| |Another Page|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Extra Page|3}}
+{{patchnote|Price| |22|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Another Page|3}}
+{{patchnote|Price| |50|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|18|0}}
+{{patchnote|Name| |Extra Exaltedness|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Extra Exaltedness|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Extra Exaltedness|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|19|0}}
+{{patchnote|Name| |Smiley Statue|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Smiley Statue|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Smiley Statue|3}}
+{{patchnote|Price| |70|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |Smiley Statue|3}}
+{{patchnote|Price| |90|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|20|0}}
+{{patchnote|Name| |Government Subsidy|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Government Subsidy|3}}
+{{patchnote|Price| |17|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Government Subsidy|3}}
+{{patchnote|Price| |17|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|21|0}}
+{{patchnote|Name| |Automated Mail|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |O2.38|3}}
+{{patchnote|Event| |SummerFRlessgo|3}}
+{{patchnote|Edition| |Summer Break 2025|3}}
+{{patchnote|Name| |Automated Mail|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Automated Mail|3}}
+{{patchnote|Price| |15|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|22|0}}
+{{patchnote|Name| |Friendly Slot|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Friendly Slot|3}}
+{{patchnote|Price| |12|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Friendly Slot|3}}
+{{patchnote|Price| |12|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote/bold|23|0}}
+{{patchnote|Name| |Fossil Meritocracy|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Fossil Meritocracy|3}}
+{{patchnote|Price| |45|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Fossil Meritocracy|3}}
+{{patchnote|Price| |45|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote/bold|24|0}}
+{{patchnote|Name| |Bonus Points|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Bonus Points|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Bonus Points|3}}
+{{patchnote|Price| |20|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote/bold|25|0}}
+{{patchnote|Name| |Coolral|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.00e|2}}
+{{patchnote|Event| |WeeklyDealz|2}}
+{{patchnote|Edition| |Cropfall 2025|2}}
+{{patchnote|Name| |Coolral|2}}
+{{patchnote|Price| |30|2}}
+{{patchnote|Position| |6|2}}
+{{patchnote/bold|26|0}}
+{{patchnote|Name| |Plain Showcase|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.00e|3}}
+{{patchnote|Event| |WeeklyDealz|3}}
+{{patchnote|Edition| |Cropfall 2025|3}}
+{{patchnote|Name| |Plain Showcase|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Plain Showcase|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|27|0}}
+{{patchnote|Name| |Singed Tome|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Singed Tome|3}}
+{{patchnote|Price| |125|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Singed Tome|3}}
+{{patchnote|Price| |125|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote/bold|28|0}}
+{{patchnote|Name| |Higgs Boson|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Higgs Boson|3}}
+{{patchnote|Price| |150|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Higgs Boson|3}}
+{{patchnote|Price| |150|3}}
+{{patchnote|Position| |11|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Higgs Boson|3}}
+{{patchnote|Price| |150|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote/bold|29|0}}
+{{patchnote|Name| |Worldclass Showcase|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Worldclass Showcase|3}}
+{{patchnote|Price| |180|3}}
+{{patchnote|Position| |10|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Worldclass Showcase|3}}
+{{patchnote|Price| |180|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote/bold|30|0}}
+{{patchnote|Name| |King of the Rack|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |King of the Rack|3}}
+{{patchnote|Price| |30|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |King of the Rack|3}}
+{{patchnote|Price| |35|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote/bold|31|0}}
+{{patchnote|Name| |Omega Bubble|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.04|3}}
+{{patchnote|Event| |SummerSummer|3}}
+{{patchnote|Edition| |Giftmas 2025|3}}
+{{patchnote|Name| |Omega Bubble|3}}
+{{patchnote|Price| |75|3}}
+{{patchnote|Position| |11|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Omega Bubble|3}}
+{{patchnote|Price| |75|3}}
+{{patchnote|Position| |10|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Build| |1.19|3}}
+{{patchnote|Event| |SummerFunner|3}}
+{{patchnote|Event name| |Buried Treasure|3}}
+{{patchnote|Edition| |Summer Break 2026|3}}
+{{patchnote|Name| |Omega Bubble|3}}
+{{patchnote|Price| |90|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote/bold|32|0}}
+{{patchnote|Name| |Legend Scroll|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.04|2}}
+{{patchnote|Event| |SummerSummer|2}}
+{{patchnote|Edition| |Giftmas 2025|2}}
+{{patchnote|Name| |Plain Showcase|2}}
+{{patchnote|Price| |25|2}}
+{{patchnote|Position| |7|2}}
+{{patchnote/bold|33|0}}
+{{patchnote|Name| |Kaleidoscope|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.06|2}}
+{{patchnote|Event| |LovelyDovey|2}}
+{{patchnote|Edition| |Valenslimes Day 2026|2}}
+{{patchnote|Name| |Kaleidoscope|2}}
+{{patchnote|Price| |35|2}}
+{{patchnote|Position| |5|2}}
+{{patchnote/bold|34|0}}
+{{patchnote|Name| |Magnifying Glass|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.06|2}}
+{{patchnote|Event| |LovelyDovey|2}}
+{{patchnote|Edition| |Valenslimes Day 2026|2}}
+{{patchnote|Name| |Magnifying Glass|2}}
+{{patchnote|Price| |25|2}}
+{{patchnote|Position| |1|2}}
+{{patchnote/bold|35|0}}
+{{patchnote|Name| |Keen Observations|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.06|2}}
+{{patchnote|Event| |LovelyDovey|2}}
+{{patchnote|Edition| |Valenslimes Day 2026|2}}
+{{patchnote|Name| |Keen Observations|2}}
+{{patchnote|Price| |33|2}}
+{{patchnote|Position| |4|2}}
+{{patchnote/bold|36|0}}
+{{patchnote|Name| |Shape Obsession|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Shape Obsession|3}}
+{{patchnote|Price| |200|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Shape Obsession|3}}
+{{patchnote|Price| |200|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote/bold|37|0}}
+{{patchnote|Name| |Rift Guy Sticker|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Rift Guy Sticker|3}}
+{{patchnote|Price| |75|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |Rift Guy Sticker|3}}
+{{patchnote|Price| |75|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote/bold|38|0}}
+{{patchnote|Name| |Glimbo Coupon|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.06|2}}
+{{patchnote|Event| |LovelyDovey|2}}
+{{patchnote|Edition| |Valenslimes Day 2026|2}}
+{{patchnote|Name| |Glimbo Coupon|2}}
+{{patchnote|Price| |60|2}}
+{{patchnote|Position| |7|2}}
+{{patchnote/bold|39|0}}
+{{patchnote|Name| |Tiny Cog Twins|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.06|3}}
+{{patchnote|Event| |LovelyDovey|3}}
+{{patchnote|Edition| |Valenslimes Day 2026|3}}
+{{patchnote|Name| |Tiny Cog Twins|3}}
+{{patchnote|Price| |175|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.13|3}}
+{{patchnote|Event| |EventioG|3}}
+{{patchnote|Event name| |Birthday Ticket|3}}
+{{patchnote|Edition| |Anniversary 2026|3}}
+{{patchnote|Name| |Tiny Cog Twins|3}}
+{{patchnote|Price| |175|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote/bold|40|0}}
+{{patchnote|Name| |Glimbo VIP Pass|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.09|2}}
+{{patchnote|Event| |NowayyyYes|2}}
+{{patchnote|Event name| |Pots o Gold|2}}
+{{patchnote|Edition| |Goldrush 2026|2}}
+{{patchnote|Name| |Glimbo VIP Pass|2}}
+{{patchnote|Price| |199|2}}
+{{patchnote|Position| |10|2}}
+{{patchnote/bold|41|0}}
+{{patchnote|Name| |Golden Registrant|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.09|2}}
+{{patchnote|Event| |NowayyyYes|2}}
+{{patchnote|Event name| |Pots o Gold|2}}
+{{patchnote|Edition| |Goldrush 2026|2}}
+{{patchnote|Name| |Golden Registrant|2}}
+{{patchnote|Price| |15|2}}
+{{patchnote|Position| |3|2}}
+{{patchnote/bold|42|0}}
+{{patchnote|Name| |Glass Dice|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.09|2}}
+{{patchnote|Event| |NowayyyYes|2}}
+{{patchnote|Event name| |Pots o Gold|2}}
+{{patchnote|Edition| |Goldrush 2026|2}}
+{{patchnote|Name| |Glass Dice|2}}
+{{patchnote|Price| |35|2}}
+{{patchnote|Position| |7|2}}
+{{patchnote/bold|43|0}}
+{{patchnote|Name| |Magnate Exotica|1}}
+{{patchnote/bold|Editions|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Build| |1.09|3}}
+{{patchnote|Event| |NowayyyYes|3}}
+{{patchnote|Event name| |Pots o Gold|3}}
+{{patchnote|Edition| |Goldrush 2026|3}}
+{{patchnote|Name| |Magnate Exotica|3}}
+{{patchnote|Price| |170|3}}
+{{patchnote|Position| |11|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Build| |1.20c|3}}
+{{patchnote|Event| |CropFun|3}}
+{{patchnote|Event name| |Singed Cards|3}}
+{{patchnote|Edition| |Cropfall 2026|3}}
+{{patchnote|Name| |Magnate Exotica|3}}
+{{patchnote|Price| |170|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote/bold|44|0}}
+{{patchnote|Name| |Minehead Money|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.13|2}}
+{{patchnote|Event| |EventioG|2}}
+{{patchnote|Event name| |Birthday Ticket|2}}
+{{patchnote|Edition| |Anniversary 2026|2}}
+{{patchnote|Name| |Minehead Money|2}}
+{{patchnote|Price| |35|2}}
+{{patchnote|Position| |7|2}}
+{{patchnote/bold|45|0}}
+{{patchnote|Name| |Sushi Stackz|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.13|2}}
+{{patchnote|Event| |EventioG|2}}
+{{patchnote|Event name| |Birthday Ticket|2}}
+{{patchnote|Edition| |Anniversary 2026|2}}
+{{patchnote|Name| |Sushi Stackz|2}}
+{{patchnote|Price| |20|2}}
+{{patchnote|Position| |3|2}}
+{{patchnote/bold|46|0}}
+{{patchnote|Name| |Research Registrant|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.13|2}}
+{{patchnote|Event| |EventioG|2}}
+{{patchnote|Event name| |Birthday Ticket|2}}
+{{patchnote|Edition| |Anniversary 2026|2}}
+{{patchnote|Name| |Research Registrant|2}}
+{{patchnote|Price| |150|2}}
+{{patchnote|Position| |10|2}}
+{{patchnote/bold|47|0}}
+{{patchnote|Name| |Monumental Reverence|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.13|2}}
+{{patchnote|Event| |EventioG|2}}
+{{patchnote|Event name| |Birthday Ticket|2}}
+{{patchnote|Edition| |Anniversary 2026|2}}
+{{patchnote|Name| |Monumental Reverence|2}}
+{{patchnote|Price| |100|2}}
+{{patchnote|Position| |11|2}}
+{{patchnote/bold|48|0}}
+{{patchnote|Name| |Noble Sluggo|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.19|2}}
+{{patchnote|Event| |SummerFunner|2}}
+{{patchnote|Event name| |Buried Treasure|2}}
+{{patchnote|Edition| |Summer Break 2026|2}}
+{{patchnote|Name| |Noble Sluggo|2}}
+{{patchnote|Price| |90|2}}
+{{patchnote|Position| |7|2}}
+{{patchnote/bold|49|0}}
+{{patchnote|Name| |Doggie Sticker|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.19|2}}
+{{patchnote|Event| |SummerFunner|2}}
+{{patchnote|Event name| |Buried Treasure|2}}
+{{patchnote|Edition| |Summer Break 2026|2}}
+{{patchnote|Name| |Doggie Sticker|2}}
+{{patchnote|Price| |250|2}}
+{{patchnote|Position| |10|2}}
+{{patchnote/bold|50|0}}
+{{patchnote|Name| |6 Star Cardifiers|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.19|2}}
+{{patchnote|Event| |SummerFunner|2}}
+{{patchnote|Event name| |Buried Treasure|2}}
+{{patchnote|Edition| |Summer Break 2026|2}}
+{{patchnote|Name| |6 Star Cardifiers|2}}
+{{patchnote|Price| |200|2}}
+{{patchnote|Position| |11|2}}
+{{patchnote/bold|51|0}}
+{{patchnote|Name| |Elegant Ribbons|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.20c|2}}
+{{patchnote|Event| |CropFun|2}}
+{{patchnote|Event name| |Singed Cards|2}}
+{{patchnote|Edition| |Cropfall 2026|2}}
+{{patchnote|Name| |Elegant Ribbons|2}}
+{{patchnote|Price| |190|2}}
+{{patchnote|Position| |8|2}}
+{{patchnote/bold|52|0}}
+{{patchnote|Name| |Fishmaxxing|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.20c|2}}
+{{patchnote|Event| |CropFun|2}}
+{{patchnote|Event name| |Singed Cards|2}}
+{{patchnote|Edition| |Cropfall 2026|2}}
+{{patchnote|Name| |Fishmaxxing|2}}
+{{patchnote|Price| |275|2}}
+{{patchnote|Position| |11|2}}
+{{patchnote/bold|53|0}}
+{{patchnote|Name| |Dough Roller|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.20c|2}}
+{{patchnote|Event| |CropFun|2}}
+{{patchnote|Event name| |Singed Cards|2}}
+{{patchnote|Edition| |Cropfall 2026|2}}
+{{patchnote|Name| |Dough Roller|2}}
+{{patchnote|Price| |50|2}}
+{{patchnote|Position| |2|2}}
+{{patchnote/bold|54|0}}
+{{patchnote|Name| |Bejeweled Ladle|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.20c|2}}
+{{patchnote|Event| |CropFun|2}}
+{{patchnote|Event name| |Singed Cards|2}}
+{{patchnote|Edition| |Cropfall 2026|2}}
+{{patchnote|Name| |Bejeweled Ladle|2}}
+{{patchnote|Price| |250|2}}
+{{patchnote|Position| |10|2}}
+{{patchnote/bold|55|0}}
+{{patchnote|Name| |Boat Discount|1}}
+{{patchnote/bold|Editions 1|1}}
+{{patchnote|Build| |1.20c|2}}
+{{patchnote|Event| |CropFun|2}}
+{{patchnote|Event name| |Singed Cards|2}}
+{{patchnote|Edition| |Cropfall 2026|2}}
+{{patchnote|Name| |Boat Discount|2}}
+{{patchnote|Price| |100|2}}
+{{patchnote|Position| |6|2}}
+|}
+
+</div></div>

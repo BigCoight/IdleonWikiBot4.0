@@ -1,0 +1,254 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Legend Talent}}
+{{patchnote/bold|Coral Restoration|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |30|2}}
+{{patchnote|Position|(no such field)|19|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Greatest Drop Party Ever|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |500|2}}
+{{patchnote|Position|(no such field)|15|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Double Aint Enough|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |100|2}}
+{{patchnote|Position|(no such field)|5|1}}
+{{patchnote/bold|Dollar curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Base| |2|2}}
+{{patchnote/bold|Extended Database|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Position|(no such field)|7|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Familiar Firesale|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |40|2}}
+{{patchnote|Position|(no such field)|10|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Kruk be Bubblin'|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Position|(no such field)|9|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|The Charms got Rizz|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Position|(no such field)|30|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Super Duper Talents|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Position|(no such field)|1|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Buy One Get One Free|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |100|2}}
+{{patchnote|Position|(no such field)|29|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Superb Gallerium|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Position|(no such field)|11|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Picasso Gaming|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Position|(no such field)|35|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Davey Jones Returns|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Position|(no such field)|26|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Opa Opal Style|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |100|2}}
+{{patchnote|Position|(no such field)|27|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Blue Ribbon Certification|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Position|(no such field)|6|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Recycled Particle Upgrades|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |100|2}}
+{{patchnote|Position|(no such field)|3|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Reduced Jail Sentence|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |150|2}}
+{{patchnote|Position|(no such field)|24|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Thanatos's Teachings|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |200|2}}
+{{patchnote|Position|(no such field)|16|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Yet Another Printer Multi|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Position|(no such field)|23|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Cog Lover|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Position|(no such field)|8|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|More Soot More Salt|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |75|2}}
+{{patchnote|Position|(no such field)|22|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Skillium Fancyson|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |75|2}}
+{{patchnote|Position|(no such field)|20|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Flopping a Full House|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Position|(no such field)|34|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Democracy FTW|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Position|(no such field)|38|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Daily Shopping Spree|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |8|2}}
+{{patchnote|Position|(no such field)|12|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|May the Best Man Win|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Position|(no such field)|39|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Midusian Appetite|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |500|2}}
+{{patchnote|Position|(no such field)|17|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Furry Friends Forever|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |200|2}}
+{{patchnote|Position|(no such field)|33|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Best Story Ever Told|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |50|2}}
+{{patchnote|Position|(no such field)|28|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|+1 Slab|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Position|(no such field)|36|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Whats in your Jar?|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Position|(no such field)|37|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Lightning Fast Naps|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Position|(no such field)|32|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Big Sig Fig|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |150|2}}
+{{patchnote|Position|(no such field)|21|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Purebred Eggs|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |900|2}}
+{{patchnote|Position|(no such field)|25|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Inevitable Builder|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |75|2}}
+{{patchnote|Position|(no such field)|13|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Blessed Be Thy Luck|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |100|2}}
+{{patchnote|Position|(no such field)|31|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Obsolete No More|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |25|2}}
+{{patchnote|Bonus value|1|25|1}}
+{{patchnote|Bonus|All them big words above will become true|Perma Metal Detector, and }x Equinox Bar Fill Rate|1}}
+{{patchnote|Description|The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget|The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget. Also, }x Equinox Bar Fill Rate|1}}
+{{patchnote|Position|(no such field)|4|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Wowa Woowa|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Position|(no such field)|18|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|6 O'Clock Crystals|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |300|2}}
+{{patchnote|Position|(no such field)|14|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Shrine World Order Bill|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Position|(no such field)|2|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+{{patchnote/bold|Super Talent Points|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Position|(no such field)|0|1}}
+{{patchnote|Dollar curve|(no such field)| |1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

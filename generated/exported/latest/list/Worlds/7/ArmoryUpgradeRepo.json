@@ -464,7 +464,7 @@
     "filler2": 0,
     "dollarCurve": {"kind": "add", "per": 0.05, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 50,
-    "shelfCostType": 23,
+    "shelfCostType": 24,
     "shelfRequires": 1550
   },
   {
@@ -819,7 +819,7 @@
     "unlockRequirement": 1300,
     "description": "All Royal Statues give }x higher bonuses!",
     "hasTooltip": false,
-    "costType": 23,
+    "costType": 22,
     "filler1": 0,
     "filler2": 0,
     "dollarCurve": null,
@@ -855,7 +855,7 @@
     "unlockRequirement": 1400,
     "description": "+{ Talent PTS for the Royal Guardian class.",
     "hasTooltip": false,
-    "costType": 22,
+    "costType": 23,
     "filler1": 0,
     "filler2": 0,
     "dollarCurve": null,
@@ -891,7 +891,7 @@
     "unlockRequirement": 1500,
     "description": "+{ Talent PTS for the Royal Guardian class.",
     "hasTooltip": false,
-    "costType": 23,
+    "costType": 24,
     "filler1": 0,
     "filler2": 0,
     "dollarCurve": null,
@@ -909,7 +909,7 @@
     "unlockRequirement": 1550,
     "description": "Each Outpost LV (OL) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
     "hasTooltip": false,
-    "costType": 23,
+    "costType": 24,
     "filler1": 0,
     "filler2": 0,
     "dollarCurve": null,
@@ -961,7 +961,7 @@
     "maxLevel": 10,
     "value": 1,
     "unlockRequirement": 1700,
-    "description": "+{% Collection Rate for every POW 10 'Top of List' Resources you own.   Total Bonus:+{%",
+    "description": "+{% Collection Rate for every POW 10 'Top of List' Resources you own.   Total Bonus:+$%",
     "hasTooltip": true,
     "costType": 26,
     "filler1": 0,
@@ -1256,7 +1256,7 @@
     "filler2": 0,
     "dollarCurve": null,
     "shelf": 47,
-    "shelfCostType": 22,
+    "shelfCostType": 23,
     "shelfRequires": 1400
   },
   {
@@ -1346,7 +1346,7 @@
     "filler2": 0,
     "dollarCurve": null,
     "shelf": 49,
-    "shelfCostType": 23,
+    "shelfCostType": 24,
     "shelfRequires": 1500
   },
   {
@@ -1382,7 +1382,7 @@
     "filler2": 0,
     "dollarCurve": null,
     "shelf": 45,
-    "shelfCostType": 23,
+    "shelfCostType": 22,
     "shelfRequires": 1300
   },
   {

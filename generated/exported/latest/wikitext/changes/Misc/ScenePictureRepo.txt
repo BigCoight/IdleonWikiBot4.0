@@ -1,0 +1,1088 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Scene Picture}}
+{{patchnote/bold|1:KillDialogueEarly|0}}
+{{patchnote|Map| |1|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|1:Woodsman|0}}
+{{patchnote|Map| |1|1}}
+{{patchnote|Picture| |Woodsman|1}}
+{{patchnote/bold|0:KillDialogueEarly|0}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|0:Furnace|0}}
+{{patchnote|Picture| |Furnace|1}}
+{{patchnote/bold|0:AnvilG|0}}
+{{patchnote|Picture| |AnvilG|1}}
+{{patchnote/bold|0:Anvil|0}}
+{{patchnote|Picture| |Anvil|1}}
+{{patchnote/bold|0:ShopSmoke|0}}
+{{patchnote|Picture| |ShopSmoke|1}}
+{{patchnote/bold|0:GrassShopKeep|0}}
+{{patchnote|Picture| |GrassShopKeep|1}}
+{{patchnote/bold|0:StatueMan|0}}
+{{patchnote|Picture| |StatueMan|1}}
+{{patchnote/bold|0:Chest|0}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|0:Scripticus|0}}
+{{patchnote|Picture| |Scripticus|1}}
+{{patchnote/bold|0:Grasslands_Gary|0}}
+{{patchnote|Picture| |Grasslands_Gary|1}}
+{{patchnote/bold|0:Mr_Pigibank|0}}
+{{patchnote|Picture| |Mr_Pigibank|1}}
+{{patchnote/bold|0:Builder_Bird|0}}
+{{patchnote|Picture| |Builder_Bird|1}}
+{{patchnote/bold|0:Clown|0}}
+{{patchnote|Picture| |Clown|1}}
+{{patchnote/bold|0:Bort|0}}
+{{patchnote|Picture| |Bort|1}}
+{{patchnote/bold|0:Event_cardo|0}}
+{{patchnote|Picture| |Event_cardo|1}}
+{{patchnote/bold|0:Town_Marble|0}}
+{{patchnote|Picture| |Town_Marble|1}}
+{{patchnote/bold|0:Smile|0}}
+{{patchnote|Picture| |Smile|1}}
+{{patchnote/bold|0:Doggy|0}}
+{{patchnote|Picture| |Doggy|1}}
+{{patchnote/bold|6:Furnace|0}}
+{{patchnote|Map| |6|1}}
+{{patchnote|Picture| |Furnace|1}}
+{{patchnote/bold|6:Glumlee|0}}
+{{patchnote|Map| |6|1}}
+{{patchnote|Picture| |Glumlee|1}}
+{{patchnote/bold|6:KillDialogueEarly|0}}
+{{patchnote|Map| |6|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|7:Krunk|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|Picture| |Krunk|1}}
+{{patchnote/bold|7:Mutton|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|Picture| |Mutton|1}}
+{{patchnote/bold|7:RockWall|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|Picture| |RockWall|1}}
+{{patchnote/bold|7:MiningBridge|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|Picture| |MiningBridge|1}}
+{{patchnote/bold|9:etc|0}}
+{{patchnote|Map| |9|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|5:1|0}}
+{{patchnote|Map| |5|1}}
+{{patchnote|Picture| |1|1}}
+{{patchnote/bold|5:0|0}}
+{{patchnote|Map| |5|1}}
+{{patchnote|Picture| |0|1}}
+{{patchnote/bold|5:CharSelect|0}}
+{{patchnote|Map| |5|1}}
+{{patchnote|Picture| |CharSelect|1}}
+{{patchnote/bold|12:Furnace|0}}
+{{patchnote|Map| |12|1}}
+{{patchnote|Picture| |Furnace|1}}
+{{patchnote/bold|12:Keymaster|0}}
+{{patchnote|Map| |12|1}}
+{{patchnote|Picture| |Keymaster|1}}
+{{patchnote/bold|13:Sprout|0}}
+{{patchnote|Map| |13|1}}
+{{patchnote|Picture| |Sprout|1}}
+{{patchnote/bold|13:7|0}}
+{{patchnote|Map| |13|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|2:KillDialogueEarly|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|2:etc|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|2:Colosseum|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |Colosseum|1}}
+{{patchnote/bold|2:Typhoon|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |Typhoon|1}}
+{{patchnote/bold|2:dSign|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |dSign|1}}
+{{patchnote/bold|2:Rocklyte|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |Rocklyte|1}}
+{{patchnote/bold|2:Picnic_Stowaway|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |Picnic_Stowaway|1}}
+{{patchnote/bold|2:Hamish|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|Picture| |Hamish|1}}
+{{patchnote/bold|14:AhoopsBlob|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|Picture| |AhoopsBlob|1}}
+{{patchnote/bold|14:Promotheus|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|Picture| |Promotheus|1}}
+{{patchnote/bold|14:7|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|14:Ballio|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|Picture| |Ballio|1}}
+{{patchnote/bold|14:Scenery|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|Picture| |Scenery|1}}
+{{patchnote/bold|14:KillDialogueEarly|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|15:TP_Pete|0}}
+{{patchnote|Map| |15|1}}
+{{patchnote|Picture| |TP_Pete|1}}
+{{patchnote/bold|15:7|0}}
+{{patchnote|Map| |15|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|16:Stiltzcho|0}}
+{{patchnote|Map| |16|1}}
+{{patchnote|Picture| |Stiltzcho|1}}
+{{patchnote/bold|16:KillDialogueEarly|0}}
+{{patchnote|Map| |16|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|18:Sprout|0}}
+{{patchnote|Map| |18|1}}
+{{patchnote|Picture| |Sprout|1}}
+{{patchnote/bold|18:Dazey|0}}
+{{patchnote|Map| |18|1}}
+{{patchnote|Picture| |Dazey|1}}
+{{patchnote/bold|18:7|0}}
+{{patchnote|Map| |18|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|20:Secretkeeper|0}}
+{{patchnote|Map| |20|1}}
+{{patchnote|Picture| |Secretkeeper|1}}
+{{patchnote/bold|21:Anvil|0}}
+{{patchnote|Map| |21|1}}
+{{patchnote|Picture| |Anvil|1}}
+{{patchnote/bold|23:Fallingman|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |Fallingman|1}}
+{{patchnote/bold|23:GemO|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |GemO|1}}
+{{patchnote/bold|23:Handgrab|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |Handgrab|1}}
+{{patchnote/bold|23:IntroAxe|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |IntroAxe|1}}
+{{patchnote/bold|23:blank|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |blank|1}}
+{{patchnote/bold|23:blue|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |blue|1}}
+{{patchnote/bold|23:orange|0}}
+{{patchnote|Map| |23|1}}
+{{patchnote|Picture| |orange|1}}
+{{patchnote/bold|19:Funguy|0}}
+{{patchnote|Map| |19|1}}
+{{patchnote|Picture| |Funguy|1}}
+{{patchnote/bold|19:7|0}}
+{{patchnote|Map| |19|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|19:Dartio|0}}
+{{patchnote|Map| |19|1}}
+{{patchnote|Picture| |Dartio|1}}
+{{patchnote/bold|19:Scenery|0}}
+{{patchnote|Map| |19|1}}
+{{patchnote|Picture| |Scenery|1}}
+{{patchnote/bold|24:SpikeTrap|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|Picture| |SpikeTrap|1}}
+{{patchnote/bold|24:Bushlyte|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|Picture| |Bushlyte|1}}
+{{patchnote/bold|24:KillDialogueEarly|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|24:Scenery|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|Picture| |Scenery|1}}
+{{patchnote/bold|26:fire|0}}
+{{patchnote|Map| |26|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|26:Worship|0}}
+{{patchnote|Map| |26|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|27:KillDialogueEarly|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|27:Scenery|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |Scenery|1}}
+{{patchnote/bold|27:Tiki_Chief|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |Tiki_Chief|1}}
+{{patchnote/bold|27:Dog_Bone|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |Dog_Bone|1}}
+{{patchnote/bold|27:ShopTiki|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |ShopTiki|1}}
+{{patchnote/bold|27:BossDoor|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |BossDoor|1}}
+{{patchnote/bold|27:fire|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|28:Papua_Piggea|0}}
+{{patchnote|Map| |28|1}}
+{{patchnote|Picture| |Papua_Piggea|1}}
+{{patchnote/bold|50:KillDialogueEarly|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|50:Skull|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Skull|1}}
+{{patchnote/bold|50:Skulls|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Skulls|1}}
+{{patchnote/bold|50:Walupiggy|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Walupiggy|1}}
+{{patchnote/bold|50:SandWall|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |SandWall|1}}
+{{patchnote/bold|50:DesFurn|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |DesFurn|1}}
+{{patchnote/bold|50:DesAnv|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |DesAnv|1}}
+{{patchnote/bold|50:DesShop|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |DesShop|1}}
+{{patchnote/bold|50:Obols|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Obols|1}}
+{{patchnote/bold|50:Chest|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|50:Cowbo_Jones|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Cowbo_Jones|1}}
+{{patchnote/bold|50:Desert_Davey|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Desert_Davey|1}}
+{{patchnote/bold|50:Postboy_Pablob|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Postboy_Pablob|1}}
+{{patchnote/bold|50:Obol_Altar|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Obol_Altar|1}}
+{{patchnote/bold|50:Constructor_Crow|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Constructor_Crow|1}}
+{{patchnote/bold|50:Clown|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Clown|1}}
+{{patchnote/bold|50:Vote|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Vote|1}}
+{{patchnote/bold|50:Scenery|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Scenery|1}}
+{{patchnote/bold|50:Posto|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|Picture| |Posto|1}}
+{{patchnote/bold|29:slow|0}}
+{{patchnote|Map| |29|1}}
+{{patchnote|Picture| |slow|1}}
+{{patchnote/bold|29:none|0}}
+{{patchnote|Map| |29|1}}
+{{patchnote|Picture| |none|1}}
+{{patchnote/bold|29:SpikeTrap|0}}
+{{patchnote|Map| |29|1}}
+{{patchnote|Picture| |SpikeTrap|1}}
+{{patchnote/bold|52:KillDialogueEarly|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|52:etc|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|52:Colosseum|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|Picture| |Colosseum|1}}
+{{patchnote/bold|52:Snake_Jar|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|Picture| |Snake_Jar|1}}
+{{patchnote/bold|52:Centurion|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|Picture| |Centurion|1}}
+{{patchnote/bold|53:Speccius|0}}
+{{patchnote|Map| |53|1}}
+{{patchnote|Picture| |Speccius|1}}
+{{patchnote/bold|53:Rop|0}}
+{{patchnote|Map| |53|1}}
+{{patchnote|Picture| |Rop|1}}
+{{patchnote/bold|53:KillDialogueEarly|0}}
+{{patchnote|Map| |53|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|54:FishTK|0}}
+{{patchnote|Map| |54|1}}
+{{patchnote|Picture| |FishTK|1}}
+{{patchnote/bold|54:Whattso|0}}
+{{patchnote|Map| |54|1}}
+{{patchnote|Picture| |Whattso|1}}
+{{patchnote/bold|54:Waterline|0}}
+{{patchnote|Map| |54|1}}
+{{patchnote|Picture| |Waterline|1}}
+{{patchnote/bold|55:FishTK|0}}
+{{patchnote|Map| |55|1}}
+{{patchnote|Picture| |FishTK|1}}
+{{patchnote/bold|55:FishShoppe|0}}
+{{patchnote|Map| |55|1}}
+{{patchnote|Picture| |FishShoppe|1}}
+{{patchnote/bold|55:Fishpaste97|0}}
+{{patchnote|Map| |55|1}}
+{{patchnote|Picture| |Fishpaste97|1}}
+{{patchnote/bold|55:Scubidew|0}}
+{{patchnote|Map| |55|1}}
+{{patchnote|Picture| |Scubidew|1}}
+{{patchnote/bold|57:KillDialogueEarly|0}}
+{{patchnote|Map| |57|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|57:etc|0}}
+{{patchnote|Map| |57|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|57:XxX_Cattleprod_XxX|0}}
+{{patchnote|Map| |57|1}}
+{{patchnote|Picture| |XxX_Cattleprod_XxX|1}}
+{{patchnote/bold|58:Goldric|0}}
+{{patchnote|Map| |58|1}}
+{{patchnote|Picture| |Goldric|1}}
+{{patchnote/bold|59:etc|0}}
+{{patchnote|Map| |59|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|60:Carpetiem|0}}
+{{patchnote|Map| |60|1}}
+{{patchnote|Picture| |Carpetiem|1}}
+{{patchnote/bold|64:KillDialogueEarly|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|64:PortalS|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|Picture| |PortalS|1}}
+{{patchnote/bold|64:etc|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|64:Wellington|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|Picture| |Wellington|1}}
+{{patchnote/bold|63:fire|0}}
+{{patchnote|Map| |63|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|63:Worship|0}}
+{{patchnote|Map| |63|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|63:Loominadi|0}}
+{{patchnote|Map| |63|1}}
+{{patchnote|Picture| |Loominadi|1}}
+{{patchnote/bold|65:Djonnut|0}}
+{{patchnote|Map| |65|1}}
+{{patchnote|Picture| |Djonnut|1}}
+{{patchnote/bold|65:Cactolyte|0}}
+{{patchnote|Map| |65|1}}
+{{patchnote|Picture| |Cactolyte|1}}
+{{patchnote/bold|65:BossDoor2|0}}
+{{patchnote|Map| |65|1}}
+{{patchnote|Picture| |BossDoor2|1}}
+{{patchnote/bold|67:Bandit_Bob|0}}
+{{patchnote|Map| |67|1}}
+{{patchnote|Picture| |Bandit_Bob|1}}
+{{patchnote/bold|37:SpikeTrap|0}}
+{{patchnote|Map| |37|1}}
+{{patchnote|Picture| |SpikeTrap|1}}
+{{patchnote/bold|37:7|0}}
+{{patchnote|Map| |37|1}}
+{{patchnote|Picture| |7|1}}
+{{patchnote/bold|38:Meel|0}}
+{{patchnote|Map| |38|1}}
+{{patchnote|Picture| |Meel|1}}
+{{patchnote/bold|69:KillDialogueEarly|0}}
+{{patchnote|Map| |69|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|69:etc|0}}
+{{patchnote|Map| |69|1}}
+{{patchnote|Picture| |etc|1}}
+{{patchnote/bold|31:Telescope|0}}
+{{patchnote|Map| |31|1}}
+{{patchnote|Picture| |Telescope|1}}
+{{patchnote/bold|100:KillDialogueEarly|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|100:PrayRock|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |PrayRock|1}}
+{{patchnote/bold|100:Chest|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|100:Shop|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Shop|1}}
+{{patchnote/bold|100:Refinery|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Refinery|1}}
+{{patchnote/bold|100:Workbench|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Workbench|1}}
+{{patchnote/bold|100:LilC|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |LilC|1}}
+{{patchnote/bold|100:Printer|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Printer|1}}
+{{patchnote/bold|100:Books|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Books|1}}
+{{patchnote/bold|100:SaltLick|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |SaltLick|1}}
+{{patchnote/bold|100:Deathnote|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Deathnote|1}}
+{{patchnote/bold|100:Drone|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Drone|1}}
+{{patchnote/bold|100:AutoArm|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |AutoArm|1}}
+{{patchnote/bold|100:TotemMini|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |TotemMini|1}}
+{{patchnote/bold|100:AC|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |AC|1}}
+{{patchnote/bold|100:Hatrack|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Hatrack|1}}
+{{patchnote/bold|100:Hoggindaz|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Hoggindaz|1}}
+{{patchnote/bold|100:Iceland_Irwin|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Iceland_Irwin|1}}
+{{patchnote/bold|100:Carpenter_Cardinal|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|Picture| |Carpenter_Cardinal|1}}
+{{patchnote/bold|103:Lonely_Hunter|0}}
+{{patchnote|Map| |103|1}}
+{{patchnote|Picture| |Lonely_Hunter|1}}
+{{patchnote/bold|103:Colosseum|0}}
+{{patchnote|Map| |103|1}}
+{{patchnote|Picture| |Colosseum|1}}
+{{patchnote/bold|104:Snouts|0}}
+{{patchnote|Map| |104|1}}
+{{patchnote|Picture| |Snouts|1}}
+{{patchnote/bold|105:Snoww|0}}
+{{patchnote|Map| |105|1}}
+{{patchnote|Picture| |Snoww|1}}
+{{patchnote/bold|106:Shuvelle|0}}
+{{patchnote|Map| |106|1}}
+{{patchnote|Picture| |Shuvelle|1}}
+{{patchnote/bold|107:fire|0}}
+{{patchnote|Map| |107|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|107:Worship|0}}
+{{patchnote|Map| |107|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|108:Yondergreen|0}}
+{{patchnote|Map| |108|1}}
+{{patchnote|Picture| |Yondergreen|1}}
+{{patchnote/bold|111:Crystalswine|0}}
+{{patchnote|Map| |111|1}}
+{{patchnote|Picture| |Crystalswine|1}}
+{{patchnote/bold|112:Bill_Brr|0}}
+{{patchnote|Map| |112|1}}
+{{patchnote|Picture| |Bill_Brr|1}}
+{{patchnote/bold|113:Bellows|0}}
+{{patchnote|Map| |113|1}}
+{{patchnote|Picture| |Bellows|1}}
+{{patchnote/bold|113:BossDoor3|0}}
+{{patchnote|Map| |113|1}}
+{{patchnote|Picture| |BossDoor3|1}}
+{{patchnote/bold|102:Lord_of_the_Hunt|0}}
+{{patchnote|Map| |102|1}}
+{{patchnote|Picture| |Lord_of_the_Hunt|1}}
+{{patchnote/bold|102:HuntSign|0}}
+{{patchnote|Map| |102|1}}
+{{patchnote|Picture| |HuntSign|1}}
+{{patchnote/bold|30:fire|0}}
+{{patchnote|Map| |30|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|30:Worship|0}}
+{{patchnote|Map| |30|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|39:Toadstall|0}}
+{{patchnote|Map| |39|1}}
+{{patchnote|Picture| |Toadstall|1}}
+{{patchnote/bold|39:Chest|0}}
+{{patchnote|Map| |39|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|40:Toadstall|0}}
+{{patchnote|Map| |40|1}}
+{{patchnote|Picture| |Toadstall|1}}
+{{patchnote/bold|70:Gangster_Gus|0}}
+{{patchnote|Map| |70|1}}
+{{patchnote|Picture| |Gangster_Gus|1}}
+{{patchnote/bold|70:Chest|0}}
+{{patchnote|Map| |70|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|71:Gangster_Gus|0}}
+{{patchnote|Map| |71|1}}
+{{patchnote|Picture| |Gangster_Gus|1}}
+{{patchnote/bold|119:Worldo|0}}
+{{patchnote|Map| |119|1}}
+{{patchnote|Picture| |Worldo|1}}
+{{patchnote/bold|118:Worldo|0}}
+{{patchnote|Map| |118|1}}
+{{patchnote|Picture| |Worldo|1}}
+{{patchnote/bold|118:Chest|0}}
+{{patchnote|Map| |118|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|150:Nebulyte|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Nebulyte|1}}
+{{patchnote/bold|150:KillDialogueEarly|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|150:Gobo|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Gobo|1}}
+{{patchnote/bold|150:Nebula_Neddy|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Nebula_Neddy|1}}
+{{patchnote/bold|150:Tome|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Tome|1}}
+{{patchnote/bold|150:Toucan|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Toucan|1}}
+{{patchnote/bold|150:Kitchen|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Kitchen|1}}
+{{patchnote/bold|150:Kitchen2|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Kitchen2|1}}
+{{patchnote/bold|150:Menu|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Menu|1}}
+{{patchnote/bold|150:PetNest|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |PetNest|1}}
+{{patchnote/bold|150:Lab|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Lab|1}}
+{{patchnote/bold|150:Shop4|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Shop4|1}}
+{{patchnote/bold|150:Chest|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|150:ChipJewel|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|Picture| |ChipJewel|1}}
+{{patchnote/bold|151:mushh|0}}
+{{patchnote|Map| |151|1}}
+{{patchnote|Picture| |mushh|1}}
+{{patchnote/bold|152:Colosseum|0}}
+{{patchnote|Map| |152|1}}
+{{patchnote|Picture| |Colosseum|1}}
+{{patchnote/bold|153:Oinkin|0}}
+{{patchnote|Map| |153|1}}
+{{patchnote|Picture| |Oinkin|1}}
+{{patchnote/bold|154:Eliteus|0}}
+{{patchnote|Map| |154|1}}
+{{patchnote|Picture| |Eliteus|1}}
+{{patchnote/bold|155:fire|0}}
+{{patchnote|Map| |155|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|155:Worship|0}}
+{{patchnote|Map| |155|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|156:Royal_Worm|0}}
+{{patchnote|Map| |156|1}}
+{{patchnote|Picture| |Royal_Worm|1}}
+{{patchnote/bold|157:Capital_P|0}}
+{{patchnote|Map| |157|1}}
+{{patchnote|Picture| |Capital_P|1}}
+{{patchnote/bold|157:Summz|0}}
+{{patchnote|Map| |157|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|158:Blobbo|0}}
+{{patchnote|Map| |158|1}}
+{{patchnote|Picture| |Blobbo|1}}
+{{patchnote/bold|161:Rift_Ripper|0}}
+{{patchnote|Map| |161|1}}
+{{patchnote|Picture| |Rift_Ripper|1}}
+{{patchnote/bold|162:Monolith|0}}
+{{patchnote|Map| |162|1}}
+{{patchnote|Picture| |Monolith|1}}
+{{patchnote/bold|163:Deadeyz|0}}
+{{patchnote|Map| |163|1}}
+{{patchnote|Picture| |Deadeyz|1}}
+{{patchnote/bold|163:BossDoor2|0}}
+{{patchnote|Map| |163|1}}
+{{patchnote|Picture| |BossDoor2|1}}
+{{patchnote/bold|61:FishTK|0}}
+{{patchnote|Map| |61|1}}
+{{patchnote|Picture| |FishTK|1}}
+{{patchnote/bold|61:Omar_Da_Ogar|0}}
+{{patchnote|Map| |61|1}}
+{{patchnote|Picture| |Omar_Da_Ogar|1}}
+{{patchnote/bold|61:Raft|0}}
+{{patchnote|Map| |61|1}}
+{{patchnote|Picture| |Raft|1}}
+{{patchnote/bold|61:IslandBoard|0}}
+{{patchnote|Map| |61|1}}
+{{patchnote|Picture| |IslandBoard|1}}
+{{patchnote/bold|61:Bottle|0}}
+{{patchnote|Map| |61|1}}
+{{patchnote|Picture| |Bottle|1}}
+{{patchnote/bold|165:KillDialogueEarly|0}}
+{{patchnote|Map| |165|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|165:slow|0}}
+{{patchnote|Map| |165|1}}
+{{patchnote|Picture| |slow|1}}
+{{patchnote/bold|165:none|0}}
+{{patchnote|Map| |165|1}}
+{{patchnote|Picture| |none|1}}
+{{patchnote/bold|200:Captain|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Captain|1}}
+{{patchnote/bold|200:CaptBoat|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |CaptBoat|1}}
+{{patchnote/bold|200:KillDialogueEarly|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|200:Toucan2|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Toucan2|1}}
+{{patchnote/bold|200:ChestSlug|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |ChestSlug|1}}
+{{patchnote/bold|200:ChestSlug2|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |ChestSlug2|1}}
+{{patchnote/bold|200:DivSpirit|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |DivSpirit|1}}
+{{patchnote/bold|200:Sapp|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Sapp|1}}
+{{patchnote/bold|200:Lava_Larry|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Lava_Larry|1}}
+{{patchnote/bold|200:Muhmuguh|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Muhmuguh|1}}
+{{patchnote/bold|200:Map|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Map|1}}
+{{patchnote/bold|200:Loot|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Loot|1}}
+{{patchnote/bold|200:Computer|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Computer|1}}
+{{patchnote/bold|200:Altare|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Altare|1}}
+{{patchnote/bold|200:Slab|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Slab|1}}
+{{patchnote/bold|200:BlobG|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |BlobG|1}}
+{{patchnote/bold|200:CoralBoi|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |CoralBoi|1}}
+{{patchnote/bold|200:CoralBowl|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |CoralBowl|1}}
+{{patchnote/bold|200:Waterline|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Waterline|1}}
+{{patchnote/bold|200:Moleoo|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Moleoo|1}}
+{{patchnote/bold|200:Volcane|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Volcane|1}}
+{{patchnote/bold|200:Chest|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|200:9|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|201:Slargon|0}}
+{{patchnote|Map| |201|1}}
+{{patchnote|Picture| |Slargon|1}}
+{{patchnote/bold|202:Colosseum|0}}
+{{patchnote|Map| |202|1}}
+{{patchnote|Picture| |Colosseum|1}}
+{{patchnote/bold|204:LavaMisc|0}}
+{{patchnote|Map| |204|1}}
+{{patchnote|Picture| |LavaMisc|1}}
+{{patchnote/bold|204:Pirate_Porkchop|0}}
+{{patchnote|Map| |204|1}}
+{{patchnote|Picture| |Pirate_Porkchop|1}}
+{{patchnote/bold|208:fire|0}}
+{{patchnote|Map| |208|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|208:Worship|0}}
+{{patchnote|Map| |208|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|209:Poigu|0}}
+{{patchnote|Map| |209|1}}
+{{patchnote|Picture| |Poigu|1}}
+{{patchnote/bold|211:Tired_Mole|0}}
+{{patchnote|Map| |211|1}}
+{{patchnote|Picture| |Tired_Mole|1}}
+{{patchnote/bold|211:BossDoor2|0}}
+{{patchnote|Map| |211|1}}
+{{patchnote|Picture| |BossDoor2|1}}
+{{patchnote/bold|212:Summz|0}}
+{{patchnote|Map| |212|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|213:KillDialogueEarly|0}}
+{{patchnote|Map| |213|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|166:RiftPortal|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |RiftPortal|1}}
+{{patchnote/bold|166:RiftRock|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |RiftRock|1}}
+{{patchnote/bold|166:RiftBonus|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |RiftBonus|1}}
+{{patchnote/bold|166:RiftBossSpawn|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |RiftBossSpawn|1}}
+{{patchnote/bold|166:alltheglowingeyes|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |alltheglowingeyes|1}}
+{{patchnote/bold|166:RiftMonsterz93z|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |RiftMonsterz93z|1}}
+{{patchnote/bold|166:lololzz|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|Picture| |lololzz|1}}
+{{patchnote/bold|41:KillDialogueEarly|0}}
+{{patchnote|Map| |41|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|41:Doggy|0}}
+{{patchnote|Map| |41|1}}
+{{patchnote|Picture| |Doggy|1}}
+{{patchnote/bold|214:KillDialogueEarly|0}}
+{{patchnote|Map| |214|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|72:Tired_Mole|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Tired_Mole|1}}
+{{patchnote/bold|72:Clown|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Clown|1}}
+{{patchnote/bold|72:Raft|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Raft|1}}
+{{patchnote/bold|72:Tuna|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Tuna|1}}
+{{patchnote/bold|72:RandoRock|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |RandoRock|1}}
+{{patchnote/bold|72:nah|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |nah|1}}
+{{patchnote/bold|72:Fairy|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Fairy|1}}
+{{patchnote/bold|72:Fairy2|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Fairy2|1}}
+{{patchnote/bold|72:DummyTarg|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |DummyTarg|1}}
+{{patchnote/bold|72:Riftyo|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|Picture| |Riftyo|1}}
+{{patchnote/bold|120:Summz|0}}
+{{patchnote|Map| |120|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|120:Mirror|0}}
+{{patchnote|Map| |120|1}}
+{{patchnote|Picture| |Mirror|1}}
+{{patchnote/bold|120:KngUnit|0}}
+{{patchnote|Map| |120|1}}
+{{patchnote|Picture| |KngUnit|1}}
+{{patchnote/bold|250:Toucan3|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Toucan3|1}}
+{{patchnote/bold|250:Chest|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|250:Compost|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Compost|1}}
+{{patchnote/bold|250:Stall|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Stall|1}}
+{{patchnote/bold|250:W6shop|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |W6shop|1}}
+{{patchnote/bold|250:Moneybags|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Moneybags|1}}
+{{patchnote/bold|250:bs|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |bs|1}}
+{{patchnote/bold|250:BN|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |BN|1}}
+{{patchnote/bold|250:bs2|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |bs2|1}}
+{{patchnote/bold|250:SummStonePed|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |SummStonePed|1}}
+{{patchnote/bold|250:Lafu_Shi|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Lafu_Shi|1}}
+{{patchnote/bold|250:Spirit_Sungmin|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |Spirit_Sungmin|1}}
+{{patchnote/bold|250:9|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|252:Colosseum|0}}
+{{patchnote|Map| |252|1}}
+{{patchnote|Picture| |Colosseum|1}}
+{{patchnote/bold|252:Hoov|0}}
+{{patchnote|Map| |252|1}}
+{{patchnote|Picture| |Hoov|1}}
+{{patchnote/bold|254:KillDialogueEarly|0}}
+{{patchnote|Map| |254|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|254:Masterius|0}}
+{{patchnote|Map| |254|1}}
+{{patchnote|Picture| |Masterius|1}}
+{{patchnote/bold|255:KillDialogueEarly|0}}
+{{patchnote|Map| |255|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|255:Woodlin_Elder|0}}
+{{patchnote|Map| |255|1}}
+{{patchnote|Picture| |Woodlin_Elder|1}}
+{{patchnote/bold|256:Tribal_Shaman|0}}
+{{patchnote|Map| |256|1}}
+{{patchnote|Picture| |Tribal_Shaman|1}}
+{{patchnote/bold|256:Summz|0}}
+{{patchnote|Map| |256|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|257:KillDialogueEarly|0}}
+{{patchnote|Map| |257|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|257:Summz|0}}
+{{patchnote|Map| |257|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|258:Legumulyte|0}}
+{{patchnote|Map| |258|1}}
+{{patchnote|Picture| |Legumulyte|1}}
+{{patchnote/bold|259:fire|0}}
+{{patchnote|Map| |259|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|259:Worship|0}}
+{{patchnote|Map| |259|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|259:Sussy_Gene|0}}
+{{patchnote|Map| |259|1}}
+{{patchnote|Picture| |Sussy_Gene|1}}
+{{patchnote/bold|260:Potti|0}}
+{{patchnote|Map| |260|1}}
+{{patchnote|Picture| |Potti|1}}
+{{patchnote/bold|262:Summz|0}}
+{{patchnote|Map| |262|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|264:poster|0}}
+{{patchnote|Map| |264|1}}
+{{patchnote|Picture| |poster|1}}
+{{patchnote/bold|264:Summz|0}}
+{{patchnote|Map| |264|1}}
+{{patchnote|Picture| |Summz|1}}
+{{patchnote/bold|42:Owl|0}}
+{{patchnote|Map| |42|1}}
+{{patchnote|Picture| |Owl|1}}
+{{patchnote/bold|73:Kangaroo|0}}
+{{patchnote|Map| |73|1}}
+{{patchnote|Picture| |Kangaroo|1}}
+{{patchnote/bold|216:0|0}}
+{{patchnote|Map| |216|1}}
+{{patchnote|Picture| |0|1}}
+{{patchnote/bold|216:RupieSlug|0}}
+{{patchnote|Map| |216|1}}
+{{patchnote|Picture| |RupieSlug|1}}
+{{patchnote/bold|216:bonfire|0}}
+{{patchnote|Map| |216|1}}
+{{patchnote|Picture| |bonfire|1}}
+{{patchnote/bold|266:KillDialogueEarly|0}}
+{{patchnote|Map| |266|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|300:Humble_Hugh|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Humble_Hugh|1}}
+{{patchnote/bold|300:Toobus_Goobus|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Toobus_Goobus|1}}
+{{patchnote/bold|300:Wavey_Wayne|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Wavey_Wayne|1}}
+{{patchnote/bold|300:Chest|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Chest|1}}
+{{patchnote/bold|300:Shoppy7|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Shoppy7|1}}
+{{patchnote/bold|300:LilMena|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |LilMena|1}}
+{{patchnote/bold|300:Fishie5|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Fishie5|1}}
+{{patchnote/bold|300:Fishie1|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Fishie1|1}}
+{{patchnote/bold|300:Fishie2|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Fishie2|1}}
+{{patchnote/bold|300:Fishie3|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Fishie3|1}}
+{{patchnote/bold|300:Fishie4|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Fishie4|1}}
+{{patchnote/bold|300:Fishie0|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Fishie0|1}}
+{{patchnote/bold|300:butler|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |butler|1}}
+{{patchnote/bold|300:Whale|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Whale|1}}
+{{patchnote/bold|300:Ballot2|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Ballot2|1}}
+{{patchnote/bold|300:Research_Desk|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Research_Desk|1}}
+{{patchnote/bold|300:Research_Paper|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Research_Paper|1}}
+{{patchnote/bold|300:Coolral|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |Coolral|1}}
+{{patchnote/bold|300:9|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|Picture| |9|1}}
+{{patchnote/bold|301:KillDialogueEarly|0}}
+{{patchnote|Map| |301|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|302:Zenelith|0}}
+{{patchnote|Map| |302|1}}
+{{patchnote|Picture| |Zenelith|1}}
+{{patchnote/bold|303:Snootie|0}}
+{{patchnote|Map| |303|1}}
+{{patchnote|Picture| |Snootie|1}}
+{{patchnote/bold|304:CoralRed|0}}
+{{patchnote|Map| |304|1}}
+{{patchnote|Picture| |CoralRed|1}}
+{{patchnote/bold|305:KillDialogueEarly|0}}
+{{patchnote|Map| |305|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|305:Volcane|0}}
+{{patchnote|Map| |305|1}}
+{{patchnote|Picture| |Volcane|1}}
+{{patchnote/bold|305:CoralBoi|0}}
+{{patchnote|Map| |305|1}}
+{{patchnote|Picture| |CoralBoi|1}}
+{{patchnote/bold|306:KillDialogueEarly|0}}
+{{patchnote|Map| |306|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|307:KillDialogueEarly|0}}
+{{patchnote|Map| |307|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|307:Skull|0}}
+{{patchnote|Map| |307|1}}
+{{patchnote|Picture| |Skull|1}}
+{{patchnote/bold|307:Sad_Urie|0}}
+{{patchnote|Map| |307|1}}
+{{patchnote|Picture| |Sad_Urie|1}}
+{{patchnote/bold|308:fire|0}}
+{{patchnote|Map| |308|1}}
+{{patchnote|Picture| |fire|1}}
+{{patchnote/bold|308:Worship|0}}
+{{patchnote|Map| |308|1}}
+{{patchnote|Picture| |Worship|1}}
+{{patchnote/bold|308:Bloo_Radley|0}}
+{{patchnote|Map| |308|1}}
+{{patchnote|Picture| |Bloo_Radley|1}}
+{{patchnote/bold|308:Bloohome|0}}
+{{patchnote|Map| |308|1}}
+{{patchnote|Picture| |Bloohome|1}}
+{{patchnote/bold|309:Bloo_Radley|0}}
+{{patchnote|Map| |309|1}}
+{{patchnote|Picture| |Bloo_Radley|1}}
+{{patchnote/bold|309:Bloohome|0}}
+{{patchnote|Map| |309|1}}
+{{patchnote|Picture| |Bloohome|1}}
+{{patchnote/bold|310:Construb|0}}
+{{patchnote|Map| |310|1}}
+{{patchnote|Picture| |Construb|1}}
+{{patchnote/bold|312:KillDialogueEarly|0}}
+{{patchnote|Map| |312|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|312:Coralcave_Prince|0}}
+{{patchnote|Map| |312|1}}
+{{patchnote|Picture| |Coralcave_Prince|1}}
+{{patchnote/bold|316:KillDialogueEarly|0}}
+{{patchnote|Map| |316|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|317:KillDialogueEarly|0}}
+{{patchnote|Map| |317|1}}
+{{patchnote|Picture| |KillDialogueEarly|1}}
+{{patchnote/bold|317:PirateShop|0}}
+{{patchnote|Map| |317|1}}
+{{patchnote|Picture| |PirateShop|1}}
+{{patchnote/bold|318:SushiKitchen|0}}
+{{patchnote|Map| |318|1}}
+{{patchnote|Picture| |SushiKitchen|1}}
+{{patchnote/bold|319:JellyCube|0}}
+{{patchnote|Map| |319|1}}
+{{patchnote|Picture| |JellyCube|1}}
+{{patchnote/bold|321:ButtonG|0}}
+{{patchnote|Map| |321|1}}
+{{patchnote|Picture| |ButtonG|1}}
+{{patchnote/bold|321:ButtongGglow|0}}
+{{patchnote|Map| |321|1}}
+{{patchnote|Picture| |ButtongGglow|1}}
+{{patchnote/bold|43:RGstat|0}}
+{{patchnote|Map| |43|1}}
+{{patchnote|Picture| |RGstat|1}}
+{{patchnote/bold|43:RGstatC|0}}
+{{patchnote|Map| |43|1}}
+{{patchnote|Picture| |RGstatC|1}}
+{{patchnote/bold|324:Jelliefish|0}}
+{{patchnote|Map| |324|1}}
+{{patchnote|Picture| |Jelliefish|1}}
+|}
+
+</div></div>

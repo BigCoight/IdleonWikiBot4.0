@@ -168,7 +168,7 @@ if len(save.RoyalMaps[floor(i)]) > 3:
         cache.DNSM.rBarXPdn2 = 2 * cache.DNSM.rBarXPdn2
 return RoyalG("BarExpRate_Base", t, 1)
     * cache.DNSM.rBarXPdn2
-    * (1 + 200 * RoyalG("isMapPurified", t, 0) / 100)
+    * (1 + 200 * RoyalG("isMapPurified", i, 0) / 100)
     * (
         1
         + RoyalG("OutpostEXPrank", i, 1)
@@ -833,8 +833,10 @@ floor(
 ### SF_maxLV
 
 ```python
-3
+round(3 + min(1, MenagerieStuff("UnlockOwned", 17, 0)))
 ```
+
+**Uses:** `MenagerieStuff`  
 
 ### SF_unlocked
 

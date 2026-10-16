@@ -170,7 +170,7 @@ export const initWeeklyBossShopRepo = () => {
         }),
         new WeeklyBossShopBase(20, <WeeklyBossShopModel>{
             "name": new GameText("Gold_Pocketwatch"),
-            "cost": 50,
+            "cost": 60,
             "internalName": "Quest77",
             "description": new GameText("Shift_time_forward_by_24_hours,_triggering_daily_bonuses_and_resets"),
             "grantsNamedItem": 1,

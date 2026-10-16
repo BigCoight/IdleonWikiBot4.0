@@ -133,6 +133,8 @@ return if (
         + GamingStatType("PaletteBonus", 1, 0)
     ) / 100
 )
+    * (1 + Thingies("LegendPTS_bonus", 41, 0) / 100)
+    * (1 + 10 * save.Sailing[3][40] / 100)
     * (1 + JellyOperation("UpgradeQTY", 21, 0) / 100)
     * (1 + JellyOperation("UpgradeQTY", 22, 0) / 100)
     * (1 + ResearchStuff("Grid_Bonus", 185, 0) / 100)
@@ -151,7 +153,8 @@ return if (
     )
 ```
 
-**Uses:** `GamingStatType`, `JellyOperation`, `ResearchStuff`  
+**Uses:** `GamingStatType`, `JellyOperation`, `ResearchStuff`, `Thingies`  
+**Reads:** `Sailing`  
 
 ### CellExpREQ
 
@@ -203,10 +206,10 @@ if JellyOperation("UpgradeQTY", 36, 0) == 1 then 1 else 0
         JellyOperation("UpgradeQTY", 23, 0)
         + JellyOperation("UpgradeQTY", 24, 0)
         + JellyOperation("UpgradeQTY", 25, 0)
-        + JellyOperation("UpgradeQTY", 33, 0) * JellyOperation("CellLV_tot", 0, 0)
+        + JellyOperation("UpgradeQTY", 33, 0) * JellyOperation("CellLV_tot", 0, 0) + 11
     ) / 100
 )
-    * (1 + ArcadeBonus(72 = +{% Jelly Bloodcells) / 100)
+    * (1 + ArcadeBonus(72 = }x Jelly Bloodcells) / 100)
     * (1 + ResearchStuff("Grid_Bonus", 187, 0) / 100)
     * (1 + JellyOperation("FeverBonus", 2, 0) / 100)
     * (1 + Thingies("Have_ban_j", 0, 0))
@@ -416,13 +419,14 @@ round(
         JellyOperation("UpgradeQTY", 8, 0)
         + JellyOperation("RoG_BonusQTY", 44, 0)
         + Thingies("Have_ban_j", 0, 0)
+        + min(3, ceil(save.Spelunk[18][41] / 2))
     )
     - len(save.Research[18])
 )
 ```
 
 **Uses:** `JellyOperation`, `Thingies`  
-**Reads:** `Research`  
+**Reads:** `Research`, `Spelunk`  
 
 ### SlotUnlocked
 
@@ -565,11 +569,14 @@ return if t == 0 then 0 else max(0.1, cache.DNSM.JellzUpgCostDN)
 **Inputs:** `t`
 
 ```python
-CustomLists.JellyUPG[floor(t)][3]
+if round(t) in save.Spelunk[53] then 2
+    * CustomLists.JellyUPG[floor(t)][3]
+    * save.Research[17][floor(t)]
+    else CustomLists.JellyUPG[floor(t)][3]
     * save.Research[17][floor(t)]
 ```
 
-**Reads:** `CustomLists`, `Research`  
+**Reads:** `CustomLists`, `Research`, `Spelunk`  
 
 ### VirusesAllowed
 

@@ -1,63 +1,63 @@
 {
   "0": {
     "index": 0,
-    "name": "PEARL VALUE",
+    "name": null,
     "description": "Pearls you find are worth $ instead of just 1",
     "bonusPerLevel": 1,
     "costGrowth": 1.2
   },
   "1": {
     "index": 1,
-    "name": "CLAM COMRADES",
+    "name": null,
     "description": "Increases the total number of clams on the map to $",
     "bonusPerLevel": 1,
     "costGrowth": 5
   },
   "2": {
     "index": 2,
-    "name": "LUCKY DAY",
+    "name": null,
     "description": "Pearls have a $% chance to be worth 10x when picked up!",
     "bonusPerLevel": 3,
     "costGrowth": 1.5
   },
   "3": {
     "index": 3,
-    "name": "MULTI-SCALPING",
+    "name": null,
     "description": "Boosts pearl value based on your Multikill! Currently gives }x",
     "bonusPerLevel": 1,
     "costGrowth": 1.4
   },
   "4": {
     "index": 4,
-    "name": "FRUGALITY",
+    "name": null,
     "description": "All upgrades are $% cheaper",
     "bonusPerLevel": 12,
     "costGrowth": 1.15
   },
   "5": {
     "index": 5,
-    "name": "PURE PEARLS",
+    "name": null,
     "description": "Clams now drop pure pearls! These are worth $x more than normal!",
     "bonusPerLevel": 50,
     "costGrowth": 1.5
   },
   "6": {
     "index": 6,
-    "name": "ENCYSTATION UP",
+    "name": null,
     "description": "Boosts the drop rate of pearls by }x",
     "bonusPerLevel": 10,
     "costGrowth": 1.35
   },
   "7": {
     "index": 7,
-    "name": "SHINIER PEARLS",
+    "name": null,
     "description": "Increases the value of all pearls found by }x",
     "bonusPerLevel": 10,
     "costGrowth": 1.25
   },
   "8": {
     "index": 8,
-    "name": "ANTI INFLATION",
+    "name": null,
     "description": "All upgrades are }x cheaper",
     "bonusPerLevel": 16,
     "costGrowth": 1.22

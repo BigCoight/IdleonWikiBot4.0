@@ -1,0 +1,38 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Dungeon Flurbo Shop}}
+{{patchnote/bold|Mini Keychain|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|Average Keychain|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|Deluxe Keychain|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|No Keychain|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|Supersource Talent|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|Cedar Pendant|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|Fishhead Pendant|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|Deathly Cluster Pendant|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|Hallowed Tail Pendant|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|Persephone's Bouquet|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Pendant_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|Elf Twist Ring|0}}
+{{patchnote|Lock|(no such field)| |1}}
+{{patchnote/bold|Rex Ring|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Ring_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|Bejeweled Ring|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Ring_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|Tenacity Ring|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Ring_before_you_can_buy_this_one.|1}}
+{{patchnote/bold|The Emperor King's Black Opal|0}}
+{{patchnote|Lock|(no such field)|You_must_purchase_the_previous_Ring_before_you_can_buy_this_one.|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

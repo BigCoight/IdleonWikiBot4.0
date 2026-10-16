@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Tournament Season}}
+{{patchnote/bold|5|0}}
+{{patchnote|Season| |5|1}}
+{{patchnote|End| |2026-10-18T20:00:00Z|1}}
+{{patchnote|First day| |239|1}}
+{{patchnote|Last day| |240|1}}
+{{patchnote|Division points| |1) 0 · 2) 14 · 3) 73|1}}
+|}
+
+</div></div>

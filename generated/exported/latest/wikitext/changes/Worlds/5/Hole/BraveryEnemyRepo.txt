@@ -1,0 +1,82 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Bravery Enemy}}
+{{patchnote/bold|0|0}}
+{{patchnote|Name| |DIRTY NAPKIN|1}}
+{{patchnote|Line| |Eww gross who knows where that thing has been|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Name| |LIL BABY SPIDER|1}}
+{{patchnote|Line| |AAAHH KILL IT KILL IT|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Name| |STRAW SCARECROW|1}}
+{{patchnote|Line| |A truly intimidating and very much real enemy stood before me|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Name| |DIM NIGHTLIGHT|1}}
+{{patchnote|Line| |In darkness the monsters under the bed thrive|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Name| |BEDTIME SHADOW|1}}
+{{patchnote|Line| |AAAAAAAAAHHHH MONSTER|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Name| |THE 1[ OF GERMS|1}}
+{{patchnote|Line| |If the sanitizer couldn't get them what chance do I have|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Name| |SLOW ESCORT NPC|1}}
+{{patchnote|Line| |WHY CANT YOU MOVE FASTER YOU FIEND|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Name| |MONDAYS|1}}
+{{patchnote|Line| |You haven't stopped bothering me since first grade|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Name| |BROCCOLINI|1}}
+{{patchnote|Line| |Terrible taste and pretentious name, I HATE YOU|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Name| |POP SONG|1}}
+{{patchnote|Line| |I don't care how many people like it, it sucks!!!|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Name| |DOLL TOY|1}}
+{{patchnote|Line| |The lamest of all toys, action figure gang for life!|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Name| |INSIDE OUT SOCK|1}}
+{{patchnote|Line| |I nearly lost my mind fixing you every day|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Name| |MILKLESS CEREAL|1}}
+{{patchnote|Line| |Truly a horrendous sight to behold on weekend morning|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Name| |EXCESS CALORIES|1}}
+{{patchnote|Line| |Why must you take such a hideous form upon my body?|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Name| |SLIGHTLY SHORT LEG|1}}
+{{patchnote|Line| |You FIEND, you ALWAYS make the chair wobble uncontrolably|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Name| |MUMBLE RAPPER|1}}
+{{patchnote|Line| |What are you even SAYING???|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Name| |VENTRILAKWIST|1}}
+{{patchnote|Line| |Speaking without moving your mouth should be illegal|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Name| |SPELLING TEST RESULT|1}}
+{{patchnote|Line| |An F? Noooooooo!|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Name| |AIRPLANE BABY|1}}
+{{patchnote|Line| |SHUT UP SHUT UPPPPPP|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Name| |SPECIFIC CROW|1}}
+{{patchnote|Line| |Grrr, the one that stole my food Sunday March 11th 2007...|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Name| |CLOWN|1}}
+{{patchnote|Line| |Huh? I wasn't afraid of clowns, I loved clowns!|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Name| |ABSENCE OF CLOWNS|1}}
+{{patchnote|Line| |NOOOOOOOOOOOOOOOOoooooo!|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Name| |DISCORD CHAT FLEX|1}}
+{{patchnote|Line| |Terrible, just terrible...|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Name| |VIDEO GAMES|1}}
+{{patchnote|Line| |The worst media form! You poison our youth!|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Line| |It's been a while since the last update, they have formed an army|1}}
+|}
+
+</div></div>

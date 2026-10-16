@@ -1,0 +1,11 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Tournament Raid Names Record Facts}}
+{{patchnote/bold|raids|0}}
+{{patchnote|Names| |1) Molten Mayhem · 2) The Burning Tribunal · 3) Hellfire and Fury|1}}
+{{patchnote|Labels| |1) BEGINNER RAID · 2) VETERAN RAID · 3) NIGHTMARE RAID|1}}
+|}
+
+</div></div>

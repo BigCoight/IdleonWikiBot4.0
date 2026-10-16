@@ -456,14 +456,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Trapping_Critters"),
+            "effect": new GameText("}x_Trapping_Critters"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Critters")
+            "lvlUpText": new GameText("}x_Critters")
         }),
         new ArcadeBonusBase(24, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -475,14 +475,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Worship_Souls"),
+            "effect": new GameText("}x_Worship_Souls"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Souls")
+            "lvlUpText": new GameText("}x_Souls")
         }),
         new ArcadeBonusBase(25, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -551,14 +551,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Cook_SPD_multi"),
+            "effect": new GameText("}x_Cooking_Speed"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_SPD")
+            "lvlUpText": new GameText("}x_Cook_SPD")
         }),
         new ArcadeBonusBase(29, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -741,14 +741,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Villager_XP_multi"),
+            "effect": new GameText("}x_Villager_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_XP_multi")
+            "lvlUpText": new GameText("}x_XP_multi")
         }),
         new ArcadeBonusBase(39, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -836,14 +836,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 0,
                 "round": ""
             },
-            "effect": new GameText("+{%_Sigil_Speed"),
+            "effect": new GameText("}x_Sigil_EXP_gains"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Speed")
+            "lvlUpText": new GameText("}x_Sigil_EXP")
         }),
         new ArcadeBonusBase(44, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -931,14 +931,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 0,
                 "round": ""
             },
-            "effect": new GameText("+{%_Medallion_Chance"),
+            "effect": new GameText("}x_Medallion_Chance"),
             "scaling": {
                 "func": "add",
                 "x1": 0.5,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Chance")
+            "lvlUpText": new GameText("}x_Chance")
         }),
         new ArcadeBonusBase(49, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -950,14 +950,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Breedability_Rate"),
+            "effect": new GameText("}x_Breedability_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Breed_Rate")
+            "lvlUpText": new GameText("}x_Breed_Rate")
         }),
         new ArcadeBonusBase(50, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1026,14 +1026,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Summon_XP_multi"),
+            "effect": new GameText("}x_Summon_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_XP_multi")
+            "lvlUpText": new GameText("}x_XP_multi")
         }),
         new ArcadeBonusBase(54, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1064,14 +1064,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Spelunking_Amber"),
+            "effect": new GameText("}x_Spelunking_Amber"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Amber")
+            "lvlUpText": new GameText("}x_Amber")
         }),
         new ArcadeBonusBase(56, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1197,14 +1197,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Minehead_Currency"),
+            "effect": new GameText("}x_Minehead_Currency"),
             "scaling": {
                 "func": "decay",
                 "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Currency")
+            "lvlUpText": new GameText("}x_Currency")
         }),
         new ArcadeBonusBase(63, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1216,14 +1216,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Research_XP"),
+            "effect": new GameText("}x_Research_XP"),
             "scaling": {
                 "func": "decay",
                 "x1": 20,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_XP")
+            "lvlUpText": new GameText("}x_XP")
         }),
         new ArcadeBonusBase(64, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1292,14 +1292,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Sushi_Bucks"),
+            "effect": new GameText("}x_Sushi_Bucks"),
             "scaling": {
                 "func": "decay",
                 "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Bucks")
+            "lvlUpText": new GameText("}x_Bucks")
         }),
         new ArcadeBonusBase(68, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1311,14 +1311,14 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Fountain_Speed"),
+            "effect": new GameText("}x_Fountain_Speed"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Fill_Spd")
+            "lvlUpText": new GameText("}x_Fill_Spd")
         }),
         new ArcadeBonusBase(69, <ArcadeBonusModel>{
             "bonusCurve": {
@@ -1387,14 +1387,147 @@ export const initArcadeBonusRepo = () => {
                 "x2": 100,
                 "round": ""
             },
-            "effect": new GameText("+{%_Jelly_Bloodcells"),
+            "effect": new GameText("}x_Jelly_Bloodcells"),
             "scaling": {
                 "func": "decay",
                 "x1": 5,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{%_Bloodcells")
+            "lvlUpText": new GameText("}x_Bloodcells")
+        }),
+        new ArcadeBonusBase(73, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("}x_hourly_Lumi_Gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x_Lumi_Gains")
+        }),
+        new ArcadeBonusBase(74, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("+{%_who_knows"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_who_knows")
+        }),
+        new ArcadeBonusBase(75, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("+{%_who_knows"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_who_knows")
+        }),
+        new ArcadeBonusBase(76, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("+{%_who_knows"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_who_knows")
+        }),
+        new ArcadeBonusBase(77, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("+{%_who_knows"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_who_knows")
+        }),
+        new ArcadeBonusBase(78, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("+{%_who_knows"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_who_knows")
+        }),
+        new ArcadeBonusBase(79, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
+            "effect": new GameText("+{%_who_knows"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_who_knows")
         })    
 ]
 }

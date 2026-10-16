@@ -146,7 +146,7 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 500,
                         "round": ""
                     },
-                    "name": new GameText("+{%_Spelunking|EXP_gain"),
+                    "name": new GameText("+{%|Spelunking_EXP_gain"),
                     "scaling": {
                         "func": "decay",
                         "x1": 30,
@@ -245,7 +245,7 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 500,
                         "round": ""
                     },
-                    "name": new GameText("+{_Max_Stamina|for_All_Players"),
+                    "name": new GameText("+{_Max|Stamina_for_All_Players"),
                     "scaling": {
                         "func": "decay",
                         "x1": 25,
@@ -340,7 +340,7 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 400,
                         "round": ""
                     },
-                    "name": new GameText("+{%_Max_Stamina|for_All_Players"),
+                    "name": new GameText("+{%_Max|Stamina_for_All_Players"),
                     "scaling": {
                         "func": "decay",
                         "x1": 10,
@@ -369,7 +369,7 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 600,
                         "round": ""
                     },
-                    "name": new GameText("+{%_Spelunking|EXP_gain"),
+                    "name": new GameText("+{%|Spelunking_EXP_gain"),
                     "scaling": {
                         "func": "decay",
                         "x1": 50,
@@ -427,18 +427,18 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 2000,
                         "round": ""
                     },
-                    "name": new GameText("{%_extra_Chapter|LVs_from_Pages"),
+                    "name": new GameText("{%_extra|Chapter_LVs_from_Pages"),
                     "scaling": {
                         "func": "decay",
                         "x1": 50,
                         "x2": 2000
                     },
                     "artifactBoosted": 1,
-                    "requiredPages": 2500000,
+                    "requiredPages": 500000,
                     "particleHue": 0,
                     "unreadColumn7": 0,
                     "tryChance": 0.125,
-                    "leastPages": 2500000,
+                    "leastPages": 500000,
                     "readChances": [
                         0,
                         0,
@@ -451,7 +451,7 @@ export const initSpelunkingChapterRepo = () => {
                 100,
                 4000,
                 100000,
-                2500000
+                500000
             ]
         }),
         new SpelunkingChapterBase(4, <SpelunkingChapterModel>{
@@ -531,11 +531,11 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 3500
                     },
                     "artifactBoosted": 1,
-                    "requiredPages": 5000000,
+                    "requiredPages": 1000000,
                     "particleHue": 0,
                     "unreadColumn7": 0,
                     "tryChance": 0.125,
-                    "leastPages": 5000000,
+                    "leastPages": 1000000,
                     "readChances": [
                         0,
                         0,
@@ -546,7 +546,7 @@ export const initSpelunkingChapterRepo = () => {
             "thresholds": [
                 100,
                 80000,
-                5000000
+                1000000
             ]
         }),
         new SpelunkingChapterBase(5, <SpelunkingChapterModel>{
@@ -626,11 +626,11 @@ export const initSpelunkingChapterRepo = () => {
                         "x2": 6000
                     },
                     "artifactBoosted": 1,
-                    "requiredPages": 1000000,
+                    "requiredPages": 1500000,
                     "particleHue": 0,
                     "unreadColumn7": 0,
                     "tryChance": 0.125,
-                    "leastPages": 1000000,
+                    "leastPages": 1500000,
                     "readChances": [
                         0,
                         0,
@@ -641,7 +641,7 @@ export const initSpelunkingChapterRepo = () => {
             "thresholds": [
                 100,
                 80000,
-                1000000
+                1500000
             ]
         }),
         new SpelunkingChapterBase(6, <SpelunkingChapterModel>{
@@ -654,14 +654,14 @@ export const initSpelunkingChapterRepo = () => {
                         "per": 0,
                         "base": 0,
                         "every": 0,
-                        "x1": 25,
+                        "x1": 80,
                         "x2": 1000,
                         "round": ""
                     },
-                    "name": new GameText("+{%_Filler"),
+                    "name": new GameText("+{%|Spelunking_EXP_gain"),
                     "scaling": {
                         "func": "decay",
-                        "x1": 25,
+                        "x1": 80,
                         "x2": 1000
                     },
                     "artifactBoosted": 1,
@@ -682,22 +682,22 @@ export const initSpelunkingChapterRepo = () => {
                         "per": 0,
                         "base": 0,
                         "every": 0,
-                        "x1": 3,
-                        "x2": 3500,
+                        "x1": 2,
+                        "x2": 3000,
                         "round": ""
                     },
-                    "name": new GameText("}x_Filler"),
+                    "name": new GameText("}x_Grand|Discovery_Chance"),
                     "scaling": {
                         "func": "decay",
-                        "x1": 3,
-                        "x2": 3500
+                        "x1": 2,
+                        "x2": 3000
                     },
                     "artifactBoosted": 1,
-                    "requiredPages": 80000,
+                    "requiredPages": 50000,
                     "particleHue": 0,
                     "unreadColumn7": 0,
                     "tryChance": 0.375,
-                    "leastPages": 80000,
+                    "leastPages": 50000,
                     "readChances": [
                         0,
                         0.375,
@@ -710,22 +710,22 @@ export const initSpelunkingChapterRepo = () => {
                         "per": 0,
                         "base": 0,
                         "every": 0,
-                        "x1": 3,
+                        "x1": 12,
                         "x2": 3500,
                         "round": ""
                     },
-                    "name": new GameText("}x_Filler"),
+                    "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
                         "func": "decay",
-                        "x1": 3,
+                        "x1": 12,
                         "x2": 3500
                     },
                     "artifactBoosted": 1,
-                    "requiredPages": 5000000,
+                    "requiredPages": 2000000,
                     "particleHue": 0,
                     "unreadColumn7": 0,
                     "tryChance": 0.125,
-                    "leastPages": 5000000,
+                    "leastPages": 2000000,
                     "readChances": [
                         0,
                         0,
@@ -735,8 +735,8 @@ export const initSpelunkingChapterRepo = () => {
             ],
             "thresholds": [
                 100,
-                80000,
-                5000000
+                50000,
+                2000000
             ]
         })    
 ]

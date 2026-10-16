@@ -684,7 +684,7 @@ export const initLegendTalentRepo = () => {
         new LegendTalentBase(35, <LegendTalentModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 1,
+                "per": 25,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
@@ -693,10 +693,10 @@ export const initLegendTalentRepo = () => {
             },
             "name": new GameText("Obsolete_No_More"),
             "maxLevel": 1,
-            "bonusValue": 1,
+            "bonusValue": 25,
             "unreadColumn3": new GameText("filler"),
-            "bonus": new GameText("All_them_big_words_above_will_become_true"),
-            "description": new GameText("The_Metal_Detector_bonus_from_Equinox_Valley_no_longer_resets_when_you_find_a_new_best_nugget"),
+            "bonus": new GameText("Perma_Metal_Detector,_and_}x_Equinox_Bar_Fill_Rate"),
+            "description": new GameText("The_Metal_Detector_bonus_from_Equinox_Valley_no_longer_resets_when_you_find_a_new_best_nugget._Also,_}x_Equinox_Bar_Fill_Rate"),
             "position": 4,
             "dollarCurve": undefined
         }),
@@ -777,24 +777,40 @@ export const initLegendTalentRepo = () => {
             "dollarCurve": undefined
         }),
         new LegendTalentBase(40, <LegendTalentModel>{
-            "bonusCurve": undefined,
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("filler"),
-            "maxLevel": 1,
-            "bonusValue": undefined,
+            "maxLevel": 6,
+            "bonusValue": 50,
             "unreadColumn3": new GameText("filler"),
-            "bonus": new GameText("filler"),
-            "description": new GameText("I_have_not_yet_considered_this_talent..."),
+            "bonus": new GameText("}x_Minehead_Currency_and_DMG"),
+            "description": new GameText("}x_Minehead_Currency_Gain_and_Damage._Also,_opponent_gets_-1_Depth_Charge_the_1st,_3rd,_and_5th_time_you_upgrade_this!"),
             "position": 40,
             "dollarCurve": undefined
         }),
         new LegendTalentBase(41, <LegendTalentModel>{
-            "bonusCurve": undefined,
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("filler"),
-            "maxLevel": 1,
-            "bonusValue": undefined,
+            "maxLevel": 6,
+            "bonusValue": 50,
             "unreadColumn3": new GameText("filler"),
-            "bonus": new GameText("filler"),
-            "description": new GameText("I_have_not_yet_considered_this_talent..."),
+            "bonus": new GameText("}x_Jelly_Operator_DMG"),
+            "description": new GameText("}x_Jelly_Operator_Damage._Also,_you_get_+1_Slot_Unlock_to_use_the_1st,_3rd,_and_5th_time_you_upgrade_this!"),
             "position": 41,
             "dollarCurve": undefined
         }),

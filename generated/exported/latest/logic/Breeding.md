@@ -1,6 +1,6 @@
 # Breeding
 
-27 rules, rewritten from the game bundle.
+29 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -20,6 +20,7 @@
 - [GeneticsPerTrashPet](#geneticspertrashpet)
 - [maxTerritoryScroll](#maxterritoryscroll)
 - [PetArenaBonus](#petarenabonus)
+- [PetArenaCrucBonus](#petarenacrucbonus)
 - [PetBattleSlots](#petbattleslots)
 - [PetQTYonBreed](#petqtyonbreed)
 - [PetUpgBONUS](#petupgbonus)
@@ -28,6 +29,7 @@
 - [ShinyBonusS](#shinybonuss)
 - [ShinySpdMulti](#shinyspdmulti)
 - [SpecialPassives](#specialpassives)
+- [SpecialzOverLVL](#specialzoverlvl)
 - [TerritoryID](#territoryid)
 - [TotalBreedChance](#totalbreedchance)
 - [TotalEggCapacity](#totaleggcapacity)
@@ -163,7 +165,7 @@ else:
 )
     * (1 + FarmingStuffs("CropSCbonus", 5, 0) / 100)
     * (1 + Holes("LampBonuses", 0, 1) / 100)
-    * (1 + ArcadeBonus(49 = +{% Breedability Rate) / 100)
+    * (1 + ArcadeBonus(49 = }x Breedability Rate) / 100)
 ```
 
 **Uses:** `AchieveStatus`, `ArcadeBonus`, `Breeding`, `FarmingStuffs`, `Holes`, `MealBonus`  
@@ -213,10 +215,21 @@ return (10 + (5 + s + Breeding_entry) + pow(max(s - 3, 1), 1.7))
 ### GeneticsPerTrashPet
 
 ```python
-floor(randomInt(3, 5) + (randomFloat() + Holes("B_UPG", 52, 0) / 100))
+floor(
+    (randomInt(3, 5) + (randomFloat() + Holes("B_UPG", 52, 0) / 100))
+    * (
+        1
+        + (
+            Breeding("PetArenaCrucBonus", "0", 0, 0)
+            + Breeding("PetArenaCrucBonus", "0", 6, 0)
+            + Breeding("PetArenaCrucBonus", "0", 11, 0)
+            + Breeding("PetArenaCrucBonus", "0", 13, 0)
+        ) / 4
+    )
+)
 ```
 
-**Uses:** `Holes`  
+**Uses:** `Breeding`, `Holes`  
 
 ### maxTerritoryScroll
 
@@ -236,6 +249,16 @@ min(
 
 ```python
 if cache.DNSM.CalcTalentMAP.arena > i then 1 else 0
+```
+
+**Reads:** `DNSM`  
+
+### PetArenaCrucBonus
+
+**Inputs:** `i`
+
+```python
+if cache.DNSM.CalcTalentMAP.arenaCruc > i then 1 else 0
 ```
 
 **Reads:** `DNSM`  
@@ -332,21 +355,21 @@ if i == 6
 
 ```python
 if "Tutorial" not in getCurrentSceneName():
-    r = cache.DNSM
+    temp = cache.DNSM
     if cache.DNSM.ShinyBonusS is not set:
-        r = cache.DNSM
-        r.ShinyBonusS = new StringMap()
-        for index in range(4):
-            cache.DNSM.PetszzBrDNq = index
-            for o in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
-                if save.Breeding[floor(22 + cache.DNSM.PetszzBrDNq)][o] > 0:
-                    r = cache.DNSM
-                    r.PetszzBrDN2 = CustomLists.RANDOlist[90][floor(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)][o][5])]
-                    r = cache.DNSM.ShinyBonusS
-                    o = cache.DNSM.ShinyBonusS[str(cache.DNSM.PetszzBrDN2)]
-                      + round(Breeding("SpecialPassives", "Lv", cache.DNSM.PetszzBrDNq, o)
+        temp = cache.DNSM
+        temp.ShinyBonusS = new StringMap()
+        for r in range(4):
+            cache.DNSM.PetszzBrDNq = r
+            for r in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
+                if save.Breeding[floor(22 + cache.DNSM.PetszzBrDNq)][r] > 0:
+                    temp = cache.DNSM
+                    temp.PetszzBrDN2 = CustomLists.RANDOlist[90][floor(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)][r][5])]
+                    temp = cache.DNSM.ShinyBonusS
+                    r = cache.DNSM.ShinyBonusS[str(cache.DNSM.PetszzBrDN2)]
+                      + round(Breeding("SpecialPassives", "Lv", cache.DNSM.PetszzBrDNq, r)
                       * CustomLists.RANDOlist[92][floor(cache.DNSM.PetszzBrDN2)])
-                    r[str(cache.DNSM.PetszzBrDN2)] = o
+                    temp[str(cache.DNSM.PetszzBrDN2)] = r
     return cache.DNSM.ShinyBonusS[str(i)]
 return 0
 ```
@@ -368,6 +391,7 @@ return 0
     ) / 100
 )
     * (1 + Summoning("WinBonus", 17, 0) / 100)
+    * (1 + 10 * Breeding("SpecialzOverLVL", "0", 0, 0) / 100)
     * (1 + Holes("LampBonuses", 0, 1) / 100)
 ```
 
@@ -381,7 +405,7 @@ return 0
 ```python
 if "Lv" == t:
     cache.DNSM.PetszzBrDN1 = 1
-    for index in range(19):
+    for index in range(round(19 + 10 * MenagerieStuff("UnlockOwned", 11, 0))):
         if save.Breeding[floor(i + 22)][floor(s)] > floor((1 + pow(index + 1, 1.6)) * pow(1.7, index + 1)):
             cache.DNSM.PetszzBrDN1 = index + 2
     return cache.DNSM.PetszzBrDN1
@@ -395,8 +419,32 @@ else:
     return 1
 ```
 
-**Uses:** `Breeding`  
+**Uses:** `Breeding`, `MenagerieStuff`  
 **Reads:** `Breeding`, `DNSM`  
+
+### SpecialzOverLVL
+
+```python
+if cache.DNSM.PetLvOvr is not set:
+    cache.DNSM.PetLvOvr = 0
+    for index in range(4):
+        cache.DNSM.PetLVOvrDN = index
+        for index2 in range(len(CustomLists.PetStats[floor(cache.DNSM.PetLVOvrDN)])):
+            cache.DNSM.PetLvOvr = round(
+                cache.DNSM.PetLvOvr
+                + max(
+                    0,
+                    Breeding(
+                        "SpecialPassives", "Lv",
+                        cache.DNSM.PetLVOvrDN, index2
+                    ) - 20
+                )
+            )
+return cache.DNSM.PetLvOvr
+```
+
+**Uses:** `Breeding`  
+**Reads:** `CustomLists`, `DNSM`  
 
 ### TerritoryID
 
@@ -423,8 +471,8 @@ if cache.DNSM.PetszzBrTOTALKITCHEN is not set:
             break
         cache.DNSM.PetszzBrTOTALKITCHEN += save.Cooking[floor(cache.DNSM.PetszzBrDN1)][6]
         cache.DNSM.PetszzBrTOTALKITCHEN += save.Cooking[floor(cache.DNSM.PetszzBrDN1)][7]
-        temp = cache.DNSM
-        temp.PetszzBrTOTALKITCHEN = cache.DNSM.PetszzBrTOTALKITCHEN
+        o = cache.DNSM
+        o.PetszzBrTOTALKITCHEN = cache.DNSM.PetszzBrTOTALKITCHEN
           + save.Cooking[floor(cache.DNSM.PetszzBrDN1)][8]
 return (1 + 10 * save.GemItemsPurchased[119] / 100)
     * (

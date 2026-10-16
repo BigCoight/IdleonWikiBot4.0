@@ -51,7 +51,7 @@
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 6,
     "cost": 500000,
-    "bonus": "+{% who knows",
+    "bonus": "+{% Lumi Gains",
     "bonusPerLevel": 1,
     "shrine": "Crescent Shrine"
   },

@@ -1,0 +1,13 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Achievement Task Facts}}
+{{patchnote/bold|count|0}}
+{{patchnote|Task| |7|1}}
+{{patchnote|Per world| |70|1}}
+{{patchnote|Counted| |420|1}}
+{{patchnote|Skipped| |FILLERZZZ_ACH|1}}
+|}
+
+</div></div>

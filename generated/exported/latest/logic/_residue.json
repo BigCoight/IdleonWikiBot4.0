@@ -459,6 +459,10 @@
  "MainframeBonus.MainframeBonus": [
   "engine-behavior"
  ],
+ "MenagerieStuff.MissionProg": [
+  "engine-behavior",
+  "index-search"
+ ],
  "Minehead.Button_uHave": [
   "engine-behavior",
   "index-search"
@@ -725,6 +729,10 @@
   "engine-behavior"
  ],
  "Spelunk.isBigFishUpgUnlocked": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "Stuff2.PrimeKillroyTOT": [
   "post-increment",
   "uncounted-loop"
  ],

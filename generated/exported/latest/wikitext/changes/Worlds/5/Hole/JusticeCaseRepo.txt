@@ -1,0 +1,650 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Justice Case}}
+{{patchnote/bold|0|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |Can I has { coins pwease?|1}}
+{{patchnote|Approve effects| |c-1.h2|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Npc index| |1|1}}
+{{patchnote|Npc| |Reainmated Hand|1}}
+{{patchnote|Text| |I got fined { coins by YOUR LAWS for using the 5 finger discount! Can you waive this fine? I really don't want to pay it!|1}}
+{{patchnote|Approve effects| |h1|1}}
+{{patchnote|Reject effects| |c2.h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Your honor, I seek an investment of { coins in order to grow my Student Loans company and acquire new victims. I promise your money will double by next time you see me.|1}}
+{{patchnote|Approve effects| |c-3.h-1|1}}
+{{patchnote|Reject effects| |h2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Good afternoon, I represent a third party who would like to buy your popularity, yes ALL of it, for 2 coins per pop. Would you be interested in this?|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |Hewwo OwO can u tell everyone they are stinky heads? Also ummmmmmmm... are you skibbidy?|1}}
+{{patchnote|Approve effects| |h-1|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |It's a heart attack. You're currently in the hospital, you'll make a full recovery if you pay { coins for the best cardiologist.|1}}
+{{patchnote|Approve effects| |c-5|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |You're in a coma. Yea, car crash on your way to the next court case. You'll recover, but only if you pay { coins to cover the doctor fees.|1}}
+{{patchnote|Approve effects| |c-4|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Snake attack during a weekend hike. You really are quite the extravert! But, the venom will cause quite a lot of stress if you don't buy the cure... last I checked, it currently goes for { coins.|1}}
+{{patchnote|Approve effects| |c-4|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Shark attack during a weekend hike in the ocean. You REALLY are quite the extravert. But, without proper care that wound is going to get a lot worse! It's gonna be { coins for full medicare.|1}}
+{{patchnote|Approve effects| |c-3|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Well that Stream could have gone better... you're a Millennial judge, of course you stream in your free time. Look, unless you give me { coins to wipe your memory, you're going to feel REALLY bad for a long time. Like, really bad.|1}}
+{{patchnote|Approve effects| |c-4|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Uhhh... hey...? Why am I here? You seem fine. But, since I AM here, I'm a bit short on rent. Soooo give me { coins, or I'll be taking 1 mental health of yours!|1}}
+{{patchnote|Approve effects| |c-3|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Blocked artery. Your spouse rushed you to the hospital at quite the pace, you should say thanks if you ever see them again! The bill is looking to be about { coins, are you ready to pay up?|1}}
+{{patchnote|Approve effects| |c-4|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Someone you rejected is putting their plot into action... yea, like, right now. Don't be too surprised, you're really not that popular. You won't come out unscathed unless you pay { coins to hire a better Bailiff.|1}}
+{{patchnote|Approve effects| |c-6|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |No no, I'm not here for you. It's... well, it's Little Timmy. After that 3rd rejection, he ran home crying and won't come out of his room. It's gonna cost you { coins to make him feel better, or you can just live with the guilt.|1}}
+{{patchnote|Approve effects| |c-8|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |Uh oh, looks like your bills finally got the better of you! I guess managing money ain't so easy after all. Look, if you give me } popularity, I'll save you the embarassment of an empty coffer.|1}}
+{{patchnote|Approve effects| |h-1.c1|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |popcheck|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Npc index| |4|1}}
+{{patchnote|Npc| |The Harbinger|1}}
+{{patchnote|Text| |You're broke...? AGAIN??? I even gave you a coin myself last time! Nope, you're not weaseling your way out of this one you sneaky beaky. Approve, reject, dismiss, I don't care, I'm taking some of your mental with me.|1}}
+{{patchnote|Approve effects| |m-1|1}}
+{{patchnote|Reject effects| |m-1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Npc index| |1|1}}
+{{patchnote|Npc| |Reainmated Hand|1}}
+{{patchnote|Text| |Good going judge, your STUPID laws just got me arrested! You HAVE to pay my bail of { coins, you OWE me for enforcing such dumb rules!!!|1}}
+{{patchnote|Approve effects| |c-3.h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Npc index| |1|1}}
+{{patchnote|Npc| |Reainmated Hand|1}}
+{{patchnote|Text| |Here judge, I brought the { coins I owe for my previous misdemeanors. Just shake my hand first, I promise I wont do anything to damage your mental health! Hehehe...|1}}
+{{patchnote|Approve effects| |c5.m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Npc index| |3|1}}
+{{patchnote|Npc| |Mister Bribe|1}}
+{{patchnote|Text| |Hey pal, how we doin'? You lookin' for some extra cash? I got { coins on me, take em! Don't ask questions, 'specially 'bout where I got 'em from.|1}}
+{{patchnote|Approve effects| |c3.h-1|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Npc index| |3|1}}
+{{patchnote|Npc| |Mister Bribe|1}}
+{{patchnote|Text| |Hey friendo. Is me again, what's good? I got a huge score, and wanted to share some of it! Here, have { coins, but your mental health will take a hit when you hear the news tonight...|1}}
+{{patchnote|Approve effects| |c7.m-1|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Npc index| |3|1}}
+{{patchnote|Npc| |Mister Bribe|1}}
+{{patchnote|Text| |Aight, check it. I ain't done no dirty tricks this time, I got a shiny clean coin right 'ere, just for you! Seriously, take it!|1}}
+{{patchnote|Approve effects| |c1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Retirement is important, trust me I'd know! I'll give you 1 retirement chest, but it'll cost you { coins.|1}}
+{{patchnote|Approve effects| |r1.c-2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Retirement is the key to happiness, trust me I'd know! I'll give you 1 retirement chest, but it'll cost you } popularity.|1}}
+{{patchnote|Approve effects| |r1.h-1|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |popcheck|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Npc index| |6|1}}
+{{patchnote|Npc| |Scripticus|1}}
+{{patchnote|Text| |Oh boy, I'm in the Justice Monument minigame again! Wanna trade some of your coins for my popularity? Also it's ok if you don't have enough coins, I have plenty of popularity to go around!|1}}
+{{patchnote|Approve effects| |c-2.h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Npc index| |6|1}}
+{{patchnote|Npc| |Scripticus|1}}
+{{patchnote|Text| |Hey it's me, everyone's favorite wiggly piece of paper! I really want to help the next guy, can you PROMISE me you'll Approve the next case? I'll give you { coins. Please?|1}}
+{{patchnote|Approve effects| |c3|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Npc index| |8|1}}
+{{patchnote|Npc| |The Gratefulbinger|1}}
+{{patchnote|Text| |I've been watching you closely, and I wanted to thank you for everything you've done for the community with a gift of { coins, and 1 Retirement Chest!|1}}
+{{patchnote|Approve effects| |c5.r1|1}}
+{{patchnote|Reject effects| |m-999|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Npc index| |7|1}}
+{{patchnote|Npc| |Esquire Bored Bean|1}}
+{{patchnote|Text| |Mmmm yeeees, charmed your honor. Perchance could I get a loan of all your money? I will give it all back next you see me, and you would make me one very happy bean oh hohoho yeeees!|1}}
+{{patchnote|Approve effects| |h12|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Npc index| |7|1}}
+{{patchnote|Npc| |Esquire Bored Bean|1}}
+{{patchnote|Text| |Huzzah, it is I! Would you like to buy a mental health, perchance? I doooo have the greatest mind ever to grace this court! All it will cost you is... HALF of all your coins!|1}}
+{{patchnote|Approve effects| |m1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Npc index| |7|1}}
+{{patchnote|Npc| |Esquire Bored Bean|1}}
+{{patchnote|Text| |Hark, I have returned bearing the gift of a Retirement Chest, albeit only if you can solve my riddle. Tell me magistrate... as I am royalty, what action to me speaks loudest, yet not at all?|1}}
+{{patchnote|Approve effects| |h-1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Npc index| |7|1}}
+{{patchnote|Npc| |Esquire Bored Bean|1}}
+{{patchnote|Text| |I have a deeeelightful proposition for you! Every time you Approve a case, I will give 4 coins. However, two rejections and I will make you infinitely unpopular. Any Case Dismissal will void this deal.|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |Can u subskwibe to my yootoob channel pwease?? Is free!!!|1}}
+{{patchnote|Approve effects| |h1|1}}
+{{patchnote|Reject effects| |h-2|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Npc index| |3|1}}
+{{patchnote|Npc| |Mister Bribe|1}}
+{{patchnote|Text| |Eyo was up my guy, I got a bit of a deal for ya. { coins, but you can't Approve that Little Timmy fella next you see him. Whatchu think?|1}}
+{{patchnote|Approve effects| |c3|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |I stole my fwends toy, and he said I am under arrest. Can I be free pwease? I will give u { coins... did I do bribe right? Daddy teached it to me today!|1}}
+{{patchnote|Approve effects| |c1.h-1|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Retirement is everything, trust me I'd know! I'll give you 1 retirement chest, but I want 1 mental health... unless you're down to your last one, then you can have the chest free.|1}}
+{{patchnote|Approve effects| |r1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Npc index| |6|1}}
+{{patchnote|Npc| |Scripticus|1}}
+{{patchnote|Text| |Can I get a { coin loan to buy my next kitchen in World 4? I play the game too you know! I'll give you back the coins plus interest next time you see me, AND you'll have my gratitude!|1}}
+{{patchnote|Approve effects| |c-2.h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Greetings, I come to you today seeking a } popularity investment since my last company spilled some, well, accidentally spilled... look, I am willing to offer a LOT of coins!|1}}
+{{patchnote|Approve effects| |h-1.c3|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |hc|1}}
+{{patchnote|Approve check| |popcheck|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Greetings, I come to you today seeking a { coin investment in my time management company. I guarantee you a 250% return, but it will take 15 court cases to mature.|1}}
+{{patchnote|Approve effects| |c-5|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Retirement is the top priority, trust me! I'll give you 1 retirement chest to get you going, but I'll be taking { coins and } popularity whether you have them or not!|1}}
+{{patchnote|Approve effects| |r1.c-2.h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Npc index| |3|1}}
+{{patchnote|Npc| |Mister Bribe|1}}
+{{patchnote|Text| |Ok dog hear me out, I had this dope idea while I was drying out yesterday... a reverse bribe! You give me { coins, and I'll boost your popularity|1}}
+{{patchnote|Approve effects| |c-1.h1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Retirement is the number one source of all things good, trust me! I'll give you 1 retirement chest completely free just to show you how right I am!|1}}
+{{patchnote|Approve effects| |r1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Npc index| |9|1}}
+{{patchnote|Npc| |Cool Bird|1}}
+{{patchnote|Text| |Sup. Heads you win a bunch of coins, Tails you lose some coins. You wanna flip for it?|1}}
+{{patchnote|Approve effects| |c3|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Npc index| |9|1}}
+{{patchnote|Npc| |Cool Bird|1}}
+{{patchnote|Text| |Sup. Heads you dope as heck, Tails you fail the vibe check. You wanna flip for it?|1}}
+{{patchnote|Approve effects| |h2|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|42|0}}
+{{patchnote|Npc index| |9|1}}
+{{patchnote|Npc| |Cool Bird|1}}
+{{patchnote|Text| |Sup. Heads you win 2 Retirement Chests, Tails you lose 1 Retirement Chest. You wanna flip for it?|1}}
+{{patchnote|Approve effects| |r2|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Greetings, I have a fantastic opportunity for you! For just { coins, I will invest in a crypto coin and will share the profits! 1 coin returned every day for 15 days!|1}}
+{{patchnote|Approve effects| |c-6.h-1|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|44|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random gift!|1}}
+{{patchnote|Approve effects| |c-1.r1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|45|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random gift!|1}}
+{{patchnote|Approve effects| |c-1.h3|1}}
+{{patchnote|Scaled currencies| |hc|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|46|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random gift!|1}}
+{{patchnote|Approve effects| |c-1.m1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|47|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random gift!|1}}
+{{patchnote|Approve effects| |c-1.h2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|48|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |Can u make today a holiday so school is no?|1}}
+{{patchnote|Approve effects| |c-3.h2|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|49|0}}
+{{patchnote|Npc index| |10|1}}
+{{patchnote|Npc| |Chippy|1}}
+{{patchnote|Text| |Eat me eat me eat me!|1}}
+{{patchnote|Approve effects| |h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|50|0}}
+{{patchnote|Npc index| |11|1}}
+{{patchnote|Npc| |Ghost|1}}
+{{patchnote|Text| |Can you make it legal for me to scare people? I'll pay you handsomely, but I'll keep scaring 1 person every day, FOooOooOREVER...|1}}
+{{patchnote|Approve effects| |c6|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|51|0}}
+{{patchnote|Npc index| |1|1}}
+{{patchnote|Npc| |Reainmated Hand|1}}
+{{patchnote|Text| |You look richer than the guy I just stole from. Give me one of your retirement chests, and I'll tell all the other Reanimated Limbs back home what a legend you are!|1}}
+{{patchnote|Approve effects| |r-1.h4|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |chestcheck|1}}
+{{patchnote/bold|52|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Retirement is worth considering, trust me I'd know! I'll give you 1 retirement chest, but it'll cost you { coins.|1}}
+{{patchnote|Approve effects| |r1.c-3|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|53|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Good afternoon, I am seeking invesetment in my new Retirement Hedgefund! For just 1 Retirement Chest, you will receive royalties of 2 coins per day for 10 days!|1}}
+{{patchnote|Approve effects| |r-1|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Approve check| |chestcheck|1}}
+{{patchnote/bold|54|0}}
+{{patchnote|Npc index| |9|1}}
+{{patchnote|Npc| |Cool Bird|1}}
+{{patchnote|Text| |Sup. Heads you the man and get 2 mental health, Tails you crazy and lose 1 mental health. You wanna flip for it?|1}}
+{{patchnote|Approve effects| |m2|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|55|0}}
+{{patchnote|Npc index| |13|1}}
+{{patchnote|Npc| |Fizarre Drink|1}}
+{{patchnote|Text| |I'm not a free drink, { coin please! My effects? Well, this time around I grant the consumer some sort of Chest Magnetizer effect, lasts for 3 days I reckon...|1}}
+{{patchnote|Approve effects| |c-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|56|0}}
+{{patchnote|Npc index| |13|1}}
+{{patchnote|Npc| |Fizarre Drink|1}}
+{{patchnote|Text| |I'm not a free drink, { coin please! My effects? Well, this time 'round I grant the consumer a LOT of pop!|1}}
+{{patchnote|Approve effects| |c-1.h1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|57|0}}
+{{patchnote|Npc index| |13|1}}
+{{patchnote|Npc| |Fizarre Drink|1}}
+{{patchnote|Text| |I'm not a free drink, { coin please! My effects? Well, this time 'round I grant the consumer 2 dismissals, but I am known in the state of Blunder Hills to cause mental fatigue!|1}}
+{{patchnote|Approve effects| |c-1.d2.m-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|58|0}}
+{{patchnote|Npc index| |13|1}}
+{{patchnote|Npc| |Fizarre Drink|1}}
+{{patchnote|Text| |I'm not a free drink, { coin please! My effects? Well, this time 'round I grant the consumer a strange ability to never ever become unpopular! Like, ever!|1}}
+{{patchnote|Approve effects| |c-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|59|0}}
+{{patchnote|Npc index| |11|1}}
+{{patchnote|Npc| |Ghost|1}}
+{{patchnote|Text| |I'm done scaring people... I thought it was funny for a while, but now I just feel bad. Can you reinstate the ban, make it illegal again? I'll pay you!|1}}
+{{patchnote|Approve effects| |c4.h1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|60|0}}
+{{patchnote|Npc index| |13|1}}
+{{patchnote|Npc| |Fizarre Drink|1}}
+{{patchnote|Text| |I'm not a free drink, { coin please! My effects? Well, this time I'm just a normal drink, but there's a 1 in 4 chance I'm the limited edition glass all the internet nerds want to buy!|1}}
+{{patchnote|Approve effects| |c-1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|61|0}}
+{{patchnote|Npc index| |7|1}}
+{{patchnote|Npc| |Esquire Bored Bean|1}}
+{{patchnote|Text| |Ohohoho I have heard the stories about you judge! Oh yes indeed! Gulp gulp gulp, say no more! Shall we keep this a secret between us? Oh how I do LOVE secrets!|1}}
+{{patchnote|Approve effects| |h2|1}}
+{{patchnote|Reject effects| |h-4|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|62|0}}
+{{patchnote|Npc index| |1|1}}
+{{patchnote|Npc| |Reainmated Hand|1}}
+{{patchnote|Text| |You are SO dumb, forcing me here whenever I break your dumb rules. Can you just make me above the law? I'll share part what I steal every time you see me, I'll even share the blame!|1}}
+{{patchnote|Approve effects| |h-1|1}}
+{{patchnote|Reject effects| |h2|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|63|0}}
+{{patchnote|Npc index| |3|1}}
+{{patchnote|Npc| |Mister Bribe|1}}
+{{patchnote|Text| |Hey buddy, how's the grind going? Look, I got { coins on me, and you can have them all!!! Only thing is, for 3 days you won't be able to Approve anything...|1}}
+{{patchnote|Approve effects| |c7|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|64|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Hey buddy, life sure is a gamble sometimes! I'll give you 2 retirement chests, but if you have less coins the next time I see you than you do now, you're losing a mental health!|1}}
+{{patchnote|Approve effects| |r2|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|65|0}}
+{{patchnote|Npc index| |14|1}}
+{{patchnote|Npc| |Rupie Slug|1}}
+{{patchnote|Text| |Hai!!! You're really popular, can I have some of your popularness? I give coins in return of how popular you make me!|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|66|0}}
+{{patchnote|Npc index| |14|1}}
+{{patchnote|Npc| |Rupie Slug|1}}
+{{patchnote|Text| |Heyy!!! You're really rich, can I have some of your riches? I tell all the other slugs about how much you give me!|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|67|0}}
+{{patchnote|Npc index| |14|1}}
+{{patchnote|Npc| |Rupie Slug|1}}
+{{patchnote|Text| |Hewwo!!! I think I dropped { coins around here on accident... have you seen them?|1}}
+{{patchnote|Approve effects| |c-3.h6|1}}
+{{patchnote|Reject effects| |c3.h-5|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|68|0}}
+{{patchnote|Npc index| |14|1}}
+{{patchnote|Npc| |Rupie Slug|1}}
+{{patchnote|Text| |Hii!!! You're really tough looking, can you give me a dismissal? I give you good health!|1}}
+{{patchnote|Approve effects| |d-1.m1|1}}
+{{patchnote|Approve check| |dismisscheck|1}}
+{{patchnote/bold|69|0}}
+{{patchnote|Npc index| |14|1}}
+{{patchnote|Npc| |Rupie Slug|1}}
+{{patchnote|Text| |Henlo!!! You're really awesome!! I wanna be just like you!|1}}
+{{patchnote|Approve effects| |h2|1}}
+{{patchnote|Reject effects| |h-5|1}}
+{{patchnote|Scaled currencies| |p|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|70|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random DOUBLE gift!|1}}
+{{patchnote|Approve effects| |c-3.r2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|71|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random gift!|1}}
+{{patchnote|Approve effects| |c-1.d1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|72|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |You aren't looking too well my friend... perhaps you would like some life insurance? I'll loan you some mental health, but the next time I see you, I'm taking it all back... PLUS interest...|1}}
+{{patchnote|Approve effects| |m4|1}}
+{{patchnote|Reject effects| |h2|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|73|0}}
+{{patchnote|Npc index| |5|1}}
+{{patchnote|Npc| |Retirement Chester|1}}
+{{patchnote|Text| |Have you hit the lottery? Are you looking to juice up your retirement fund to the MAX? Well look no further, for just { coins, I'll give you 2 retirement chests!|1}}
+{{patchnote|Approve effects| |c-10.r2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|74|0}}
+{{patchnote|Npc index| |15|1}}
+{{patchnote|Npc| |Concerned Poppy|1}}
+{{patchnote|Text| |Uhm, hello. I was wondering if you could set an example for the kids of how popularity isn't everything? I promise the next time I see you, you'll ironically be more popular than ever by being such a good role model!|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|75|0}}
+{{patchnote|Npc index| |15|1}}
+{{patchnote|Npc| |Concerned Poppy|1}}
+{{patchnote|Text| |Um, hey there. I was thinking maybe you had { coins I could borrow? I'll get Scripticus to pay you back next time you see him, and I'll even add a little extra as a way to say thanks!|1}}
+{{patchnote|Approve effects| |c-4.h5|1}}
+{{patchnote|Reject effects| |h-3|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|76|0}}
+{{patchnote|Npc index| |15|1}}
+{{patchnote|Npc| |Concerned Poppy|1}}
+{{patchnote|Text| |Ummm, greetings your honor. Would you have any interest in buying my dismissal for { coins? I just can't bring myself to say no to anyone...|1}}
+{{patchnote|Approve effects| |c-6.d1|1}}
+{{patchnote|Reject effects| |h-2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|77|0}}
+{{patchnote|Npc index| |15|1}}
+{{patchnote|Npc| |Concerned Poppy|1}}
+{{patchnote|Text| |Uh, hello there. Could you consider maybe telling lava to lower the cost of Megafish? I just think it would be nice for the players to get more of them is all...|1}}
+{{patchnote|Approve effects| |h2|1}}
+{{patchnote|Reject effects| |h-2|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|78|0}}
+{{patchnote|Npc index| |15|1}}
+{{patchnote|Npc| |Concerned Poppy|1}}
+{{patchnote|Text| |Uhm, hi. Could you spare me a mental health? I'll give you all { coins I have to my name, I really need it...|1}}
+{{patchnote|Approve effects| |c10.m-1|1}}
+{{patchnote|Reject effects| |h-2|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|79|0}}
+{{patchnote|Npc index| |15|1}}
+{{patchnote|Npc| |Concerned Poppy|1}}
+{{patchnote|Text| |Hey there judge. I just wanted to tell you what a fantastic job you've done, and how much we appreciate the effort you put into your decisions. It's not much, but I collected { coins from everyone who wanted to express their thanks.|1}}
+{{patchnote|Approve effects| |c3.h2|1}}
+{{patchnote|Reject effects| |h-40|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|80|0}}
+{{patchnote|Npc index| |16|1}}
+{{patchnote|Npc| |Billionaire Chester|1}}
+{{patchnote|Text| |Well well well aren't you lucky! It is I, BILLIONAIRE Chester! Unlike my cousin, I care not for retirement, and I need nothing from you! In fact, would you be interested in a FREE gift? It's a juicy one!|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|81|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |'Musical Theme Plays' OOH OHH TEH ICE CWEAM TRUCK! Can I has { coins to buy a red ice cream pwease?|1}}
+{{patchnote|Approve effects| |c-1.h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|82|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |'Musical Theme Plays' OOH OHH TEH ICE CWEAM TRUCK AGAIN!!! Can I has { coins to buy a blue ice cream supreme pwease?|1}}
+{{patchnote|Approve effects| |c-1.h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|83|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |'Musical Theme Plays' OOH OHH TEH ICE CWEAM TRUCK AGAIN AGAIN!!!! Can I has { coins to buy a yellow ice cream mega deluxe pwease?|1}}
+{{patchnote|Approve effects| |c-2.h1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|84|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |'Musical Theme Plays' Nonono I cant eat more I'm full.. Thank u so so sooooo much for those ice cweams, they were yummy for real! Can I give u a hug pwease ur da best!|1}}
+{{patchnote|Approve effects| |m4|1}}
+{{patchnote|Reject effects| |h-999|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|85|0}}
+{{patchnote|Npc index| |2|1}}
+{{patchnote|Npc| |Head Honcho of Big Biz LLC|1}}
+{{patchnote|Text| |Greetings, are you interested in making some big money? I have a client, some guy in a grim reaper costume, who is ready to give you { coins! All you have to do is sign this contract saying you'll NEVER dismiss him.|1}}
+{{patchnote|Approve effects| |c20|1}}
+{{patchnote|Reject effects| |h1|1}}
+{{patchnote|Scaled currencies| |c|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|86|0}}
+{{patchnote|Npc index| |14|1}}
+{{patchnote|Npc| |Rupie Slug|1}}
+{{patchnote|Text| |Omg hi hi! You have been so nice to me, you're an inspiration! I will let you touch my rupie, it has magic power to SWAP your Coins and Popularity!!! You'll also get a mental health, because magic!|1}}
+{{patchnote|Approve effects| |m1|1}}
+{{patchnote|Approve check| |no|1}}
+{{patchnote/bold|87|0}}
+{{patchnote|Npc index| |12|1}}
+{{patchnote|Npc| |Grumblo|1}}
+{{patchnote|Text| |Me like coin. Me collect coin! You give me { coin, I give you random DOUBLE gift!|1}}
+{{patchnote|Approve effects| |c-3.h4|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|88|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |Can I has fwee stuff pls? Liiike I want fwee stuff!!! I think you should giff me { coins! You BETTER not say no!!!|1}}
+{{patchnote|Approve effects| |c-2.h1|1}}
+{{patchnote|Reject effects| |h-5|1}}
+{{patchnote|Scaled currencies| |ch|1}}
+{{patchnote|Approve check| |coincheck|1}}
+{{patchnote/bold|89|0}}
+{{patchnote|Npc| |Little Timmy|1}}
+{{patchnote|Text| |your a big poopy head! fr fr you stink!! daddy told me all about how MEAN you are when I visited him in jail last week!!!|1}}
+{{patchnote|Approve effects| |h-1|1}}
+{{patchnote|Reject effects| |h-1|1}}
+{{patchnote|Scaled currencies| |h|1}}
+{{patchnote|Approve check| |no|1}}
+|}
+
+</div></div>

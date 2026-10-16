@@ -1,6 +1,6 @@
 # WorkbenchStuff
 
-39 rules, rewritten from the game bundle.
+40 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -19,6 +19,7 @@
 - [ConstructHUDhideText](#constructhudhidetext)
 - [DeathNoteRank](#deathnoterank)
 - [ExtraBuildSPDmulti](#extrabuildspdmulti)
+- [ExtraConEXPmulti](#extraconexpmulti)
 - [ExtraFlaggyRatemulti](#extraflaggyratemulti)
 - [ExtraMaxLvAtom](#extramaxlvatom)
 - [ExtraPrinting](#extraprinting)
@@ -316,20 +317,31 @@ else:
 ```python
 (1 + ResearchStuff("SmallCogBonusTOTAL", 1, 0) / 100)
     * (1 + Companions(157 = Mechanical Mouse) / 100)
+    * (1 + MenagerieStuff("ConstBuildBONUSES", 0, 0) / 100)
     * max(1, RoyalG("OutpostROGbon", 0, 0))
 ```
 
-**Uses:** `Companions`, `ResearchStuff`, `RoyalG`  
+**Uses:** `Companions`, `MenagerieStuff`, `ResearchStuff`, `RoyalG`  
+
+### ExtraConEXPmulti
+
+```python
+(1 + ResearchStuff("SmallCogBonusTOTAL", 2, 0) / 100)
+    * (1 + MenagerieStuff("ConstBuildBONUSES", 1, 0) / 100)
+```
+
+**Uses:** `MenagerieStuff`, `ResearchStuff`  
 
 ### ExtraFlaggyRatemulti
 
 ```python
 (1 + ResearchStuff("SmallCogBonusTOTAL", 0, 0) / 100)
     * (1 + ResearchStuff("Grid_Bonus", 89, 0) / 100)
+    * (1 + MenagerieStuff("ConstBuildBONUSES", 2, 0) / 100)
     * (1 + 10 * RunCodeOfTypeXforThingY("CardLv", "w7b3") / 100)
 ```
 
-**Uses:** `ResearchStuff`, `RunCodeOfTypeXforThingY`  
+**Uses:** `MenagerieStuff`, `ResearchStuff`, `RunCodeOfTypeXforThingY`  
 
 ### ExtraMaxLvAtom
 
@@ -349,10 +361,12 @@ elif t == 100:
         then round(
             WorkbenchStuff("ConstMasteryBonus", 5, 0) + 100
             + SushiStuff("RoG_BonusQTY", 58, 0)
+            + MenagerieStuff("BoostQTY", 5, 0)
         )
         else round(
             WorkbenchStuff("ConstMasteryBonus", 5, 0)
             + SushiStuff("RoG_BonusQTY", 58, 0)
+            + MenagerieStuff("BoostQTY", 5, 0)
         )
 elif t == 15:
     return WorkbenchStuff("ConstMasteryBonus", 3, 0)
@@ -360,7 +374,7 @@ else:
     return 0
 ```
 
-**Uses:** `Holes`, `SushiStuff`, `WorkbenchStuff`  
+**Uses:** `Holes`, `MenagerieStuff`, `SushiStuff`, `WorkbenchStuff`  
 **Reads:** `Atoms`, `Spelunk`  
 
 ### ExtraPrinting
@@ -673,7 +687,7 @@ if t >= 0
             + max(0, 0.5 * (save.PostOfficeInfo[3][17][0] - 100))
         ) / 100
     )
-    * (1 + ResearchStuff("SmallCogBonusTOTAL", 2, 0) / 100)
+    * WorkbenchStuff("ExtraConEXPmulti", 0, 0)
     else (
         cache.DNSM.ConstructDN2 = 0,
         (
@@ -707,7 +721,7 @@ if t >= 0
         i = str(save.GetPlayersUsernames[floor(t)]), o = (1
           + (s + (r + (temp + max(0, 0.5 * (u[i].PostOfficeInfo[17][0] - 100)))))
           / 100)
-        * (1 + ResearchStuff("SmallCogBonusTOTAL", 2, 0) / 100), e.ConstructDN2 = o,
+        * WorkbenchStuff("ExtraConEXPmulti", 0, 0), e.ConstructDN2 = o,
         e = save.PlayerDATABASE,
         i = str(save.GetPlayersUsernames[floor(t)]), "45" in e[i].PersonalValuesMap.StarSign
         and (
@@ -721,7 +735,7 @@ if t >= 0
     ) else 1
 ```
 
-**Uses:** `ArbitraryCode`, `ArbitraryCode5Inputs`, `CauldronStats`, `Companions`, `ResearchStuff`, `StampBonus`, `Summoning`, `Talent`, `WorkbenchStuff`  
+**Uses:** `ArbitraryCode`, `ArbitraryCode5Inputs`, `CauldronStats`, `Companions`, `StampBonus`, `Summoning`, `Talent`, `WorkbenchStuff`  
 **Reads:** `CauldronBubbles`, `CustomLists`, `DNSM`, `GetPlayersUsernames`, `Lv0`, `PlayerDATABASE`, `PostOfficeInfo`, `UserInfo`  
 
 ### PrayerMaxLv

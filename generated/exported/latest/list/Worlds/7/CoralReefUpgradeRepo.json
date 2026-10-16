@@ -15,19 +15,19 @@
     "descriptionY": 389
   },
   {
-    "desc": "Orange...",
-    "maxLevel": 1,
-    "costBase": 10,
-    "costScaling": 1.5,
-    "descriptionWidth": 300,
-    "backgroundX": 332,
-    "backgroundY": 63,
-    "levelX": 400,
-    "levelY": 300,
+    "desc": "Instantly gives +{ Shells for the Luminous Menagerie!",
+    "maxLevel": 13,
+    "costBase": 5000,
+    "costScaling": 2.7,
+    "descriptionWidth": 226,
+    "backgroundX": 329,
+    "backgroundY": 55,
+    "levelX": 342,
+    "levelY": 100,
     "levelOffsetX": 20,
-    "levelOffsetY": 0,
-    "descriptionX": 400,
-    "descriptionY": 400
+    "levelOffsetY": 38,
+    "descriptionX": 480,
+    "descriptionY": 176
   },
   {
     "desc": "Adds a new bonus to your Tome's Epilogue in World 4, which goes up with your Tome Score!",

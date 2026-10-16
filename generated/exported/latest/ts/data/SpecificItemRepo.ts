@@ -1257,7 +1257,7 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("Spelunking6", <DescItemModel>{
             "internalName": "Spelunking6",
-            "displayName": "Chapter Seven 'FILLER'",
+            "displayName": "Chapter Seven 'Burning Crusade'",
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "Type": "Spelunky Page",
@@ -24387,6 +24387,29 @@ export const initSpecificItemRepo = () => {
             "skill": "",
             "skillPower": 0
         }),
+        new BaseItemBase("EquipmentGown9", <ArmourItemModel>{
+            "internalName": "EquipmentGown9",
+            "displayName": "Celebration Gown",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aGown,
+            "Type": "Attire",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 25,
+            "strength": 15,
+            "agility": 15,
+            "wisdom": 15,
+            "luck": 20,
+            "defence": 20,
+            "misc1": "200% Bonus Drop Rate",
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "skill": "",
+            "skillPower": 0
+        }),
         new BaseItemBase("EquipmentKeychain0", <KeychainItemModel>{
             "internalName": "EquipmentKeychain0",
             "displayName": "Simple Key Chain",
@@ -29810,6 +29833,16 @@ export const initSpecificItemRepo = () => {
             "craftCategory": undefined,
             "description": "Spend these in the Lil' Orblet Shop, opened by using the Royal Guardian talent! "
         }),
+        new BaseItemBase("CKsing", <DescItemModel>{
+            "internalName": "CKsing",
+            "displayName": "Singularity Spiral",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dQuest,
+            "Type": "Currency",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "description": "Give these to the Coral Kid, he wants them real bad... "
+        }),
         new BaseItemBase("EquipmentSmithingTabs2", <DescItemModel>{
             "internalName": "EquipmentSmithingTabs2",
             "displayName": "Anvil Tab 2",
@@ -30795,7 +30828,17 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("WWcoin", <DescItemModel>{
             "internalName": "WWcoin",
-            "displayName": "Commemorative Coin",
+            "displayName": "Medallion",
+            "sellPrice": 50,
+            "typeGen": TypeGenEnum.dQuest,
+            "Type": "Dungeon Evaporate",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "description": "You shouldnt be reading this... "
+        }),
+        new BaseItemBase("ArcBallOmega", <DescItemModel>{
+            "internalName": "ArcBallOmega",
+            "displayName": "Omega Arcade Ball",
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "Type": "Dungeon Evaporate",
@@ -38375,6 +38418,29 @@ export const initSpecificItemRepo = () => {
             "skill": "",
             "skillPower": 0
         }),
+        new BaseItemBase("EquipmentNametagReplica43", <ArmourItemModel>{
+            "internalName": "EquipmentNametagReplica43",
+            "displayName": "Tome Immortal Nametag",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "100% Best Ever",
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "skill": "",
+            "skillPower": 0
+        }),
         new BaseItemBase("EquipmentHats31", <ArmourItemModel>{
             "internalName": "EquipmentHats31",
             "displayName": "Smitty's Bubble Blowing Hat",
@@ -44209,16 +44275,34 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("CardsF51", <CardItemModel>{
             "internalName": "CardsF51",
-            "displayName": undefined,
+            "displayName": "Burned Tunnel Card",
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "Type": "Card",
             "kind": "Quest",
             "craftCategory": undefined,
-            "cardData": undefined,
-            "dropChance": undefined,
-            "dropSource": "",
-            "dropSourceKind": ""
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 30,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
+                "monster": "SpelunkingCard6",
+                "id": "F51",
+                "tierRequirement": 4000000,
+                "effect": new GameText("+{%_Spelunking_EXP"),
+                "bonus": 30,
+                "displayName": "Burned Tunnel Card",
+                "category": "Hard Resources",
+                "order": 36
+            },
+            "dropChance": 2e-07,
+            "dropSource": "Spelunking6",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsG1", <CardItemModel>{
             "internalName": "CardsG1",
@@ -46308,7 +46392,7 @@ export const initSpecificItemRepo = () => {
             "cardData": {
                 "bonusCurve": {
                     "kind": "add",
-                    "per": 1,
+                    "per": 5,
                     "base": 0,
                     "every": 0,
                     "x1": 0,
@@ -46318,8 +46402,8 @@ export const initSpecificItemRepo = () => {
                 "monster": "w7b10",
                 "id": "J22",
                 "tierRequirement": 30000000,
-                "effect": new GameText("+{%_Drop_Rate_Multi"),
-                "bonus": 1,
+                "effect": new GameText("+{%_Lumi_Hourly_Gains_(Passive)"),
+                "bonus": 5,
                 "displayName": "Magni Pufferfin Card",
                 "category": "Shimmerfin Deep",
                 "order": 22

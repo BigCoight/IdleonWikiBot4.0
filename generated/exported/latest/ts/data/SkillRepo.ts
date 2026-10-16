@@ -148,6 +148,8 @@ export const initSkillRepo = () => {
                 new GameText("EXP_Multi:"),
                 new GameText("Sailing_Time_to_claim:"),
                 new GameText("Artifact_Find_Chance:"),
+                new GameText("Loot_Value_Multi:"),
+                new GameText("Captain_EXP_Multi:"),
                 new GameText("杆Sailing_Lv_and_EXP_are_shared"),
                 new GameText("between_all_characters")
             ]

@@ -14497,6 +14497,12 @@ export const initItemUsageRepo = () => {
             "displayName": "Magmaspike",
             "uses": [
                 {
+                    "kind": UseKindEnum.Vial,
+                    "repository": "AlchemyVialRepo",
+                    "key": "SPIKED DRINK",
+                    "quantity": undefined
+                },
+                {
                     "kind": UseKindEnum.Refinery,
                     "repository": "RefineryCostRepo",
                     "key": "Refinery9",

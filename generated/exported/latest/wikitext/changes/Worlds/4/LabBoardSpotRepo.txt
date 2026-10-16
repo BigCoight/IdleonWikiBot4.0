@@ -1,0 +1,307 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Lab Board Spot}}
+{{patchnote/bold|node 0|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Name| |Animal Farm|1}}
+{{patchnote|X| |91|1}}
+{{patchnote|Y| |295|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 1|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |1|1}}
+{{patchnote|Name| |Wired In|1}}
+{{patchnote|X| |250|1}}
+{{patchnote|Y| |252|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 2|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |2|1}}
+{{patchnote|Name| |Gilded Cyclical Tubing|1}}
+{{patchnote|X| |356|1}}
+{{patchnote|Y| |89|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 3|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |3|1}}
+{{patchnote|Name| |No Bubble Left Behind|1}}
+{{patchnote|X| |450|1}}
+{{patchnote|Y| |162|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 4|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |4|1}}
+{{patchnote|Name| |Killer's Brightside|1}}
+{{patchnote|X| |538|1}}
+{{patchnote|Y| |304|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 5|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |5|1}}
+{{patchnote|Name| |Shrine World Tour|1}}
+{{patchnote|X| |651|1}}
+{{patchnote|Y| |142|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 6|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |6|1}}
+{{patchnote|Name| |Viaduct of the Gods|1}}
+{{patchnote|X| |753|1}}
+{{patchnote|Y| |55|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 7|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |7|1}}
+{{patchnote|Name| |Certified Stamp Book|1}}
+{{patchnote|X| |824|1}}
+{{patchnote|Y| |319|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 8|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |8|1}}
+{{patchnote|Name| |Spelunker Obol|1}}
+{{patchnote|X| |945|1}}
+{{patchnote|Y| |268|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote|Fixed| |True|1}}
+{{patchnote/bold|node 9|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |9|1}}
+{{patchnote|Name| |Fungi Finger Pocketer|1}}
+{{patchnote|X| |990|1}}
+{{patchnote|Y| |90|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 10|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |10|1}}
+{{patchnote|Name| |My 1st Chemistry Set|1}}
+{{patchnote|X| |1177|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 11|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |11|1}}
+{{patchnote|Name| |Unadulterated Banking Fury|1}}
+{{patchnote|X| |1300|1}}
+{{patchnote|Y| |322|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 12|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |12|1}}
+{{patchnote|Name| |Sigils of Olden Alchemy|1}}
+{{patchnote|X| |400|1}}
+{{patchnote|Y| |332|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 13|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |13|1}}
+{{patchnote|Name| |Viral Connection|1}}
+{{patchnote|X| |1430|1}}
+{{patchnote|Y| |207|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote|Fixed| |True|1}}
+{{patchnote/bold|node 14|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |14|1}}
+{{patchnote|Name| |Artifact Attraction|1}}
+{{patchnote|X| |1530|1}}
+{{patchnote|Y| |47|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 15|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |15|1}}
+{{patchnote|Name| |Slab Sovereignty|1}}
+{{patchnote|X| |1630|1}}
+{{patchnote|Y| |307|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 16|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |16|1}}
+{{patchnote|Name| |Spiritual Growth|1}}
+{{patchnote|X| |1790|1}}
+{{patchnote|Y| |192|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|node 17|0}}
+{{patchnote|Kind| |node|1}}
+{{patchnote|Number| |17|1}}
+{{patchnote|Name| |Depot Studies PhD|1}}
+{{patchnote|X| |1950|1}}
+{{patchnote|Y| |137|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 0|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Name| |Amethyst Rhinestone|1}}
+{{patchnote|X| |76|1}}
+{{patchnote|Y| |76|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 1|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |1|1}}
+{{patchnote|Name| |Purple Navette|1}}
+{{patchnote|X| |164|1}}
+{{patchnote|Y| |354|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 2|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |2|1}}
+{{patchnote|Name| |Purple Rhombol|1}}
+{{patchnote|X| |163|1}}
+{{patchnote|Y| |160|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 3|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |3|1}}
+{{patchnote|Name| |Sapphire Rhinestone|1}}
+{{patchnote|X| |246|1}}
+{{patchnote|Y| |52|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 4|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |4|1}}
+{{patchnote|Name| |Sapphire Navette|1}}
+{{patchnote|X| |277|1}}
+{{patchnote|Y| |336|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 5|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |5|1}}
+{{patchnote|Name| |Sapphire Rhombol|1}}
+{{patchnote|X| |470|1}}
+{{patchnote|Y| |236|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 6|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |6|1}}
+{{patchnote|Name| |Sapphire Pyramite|1}}
+{{patchnote|X| |490|1}}
+{{patchnote|Y| |54|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 7|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |7|1}}
+{{patchnote|Name| |Pyrite Rhinestone|1}}
+{{patchnote|X| |552|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 8|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |8|1}}
+{{patchnote|Name| |Pyrite Navette|1}}
+{{patchnote|X| |646|1}}
+{{patchnote|Y| |349|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 9|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |9|1}}
+{{patchnote|Name| |Pyrite Rhombol|1}}
+{{patchnote|X| |680|1}}
+{{patchnote|Y| |261|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote|Fixed| |True|1}}
+{{patchnote/bold|jewel 10|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |10|1}}
+{{patchnote|Name| |Pyrite Pyramite|1}}
+{{patchnote|X| |847|1}}
+{{patchnote|Y| |47|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 11|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |11|1}}
+{{patchnote|Name| |Emerald Rhinestone|1}}
+{{patchnote|X| |998|1}}
+{{patchnote|Y| |346|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 12|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |12|1}}
+{{patchnote|Name| |Emerald Navette|1}}
+{{patchnote|X| |1079|1}}
+{{patchnote|Y| |175|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 13|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |13|1}}
+{{patchnote|Name| |Emerald Rhombol|1}}
+{{patchnote|X| |1085|1}}
+{{patchnote|Y| |63|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 14|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |14|1}}
+{{patchnote|Name| |Emerald Pyramite|1}}
+{{patchnote|X| |1167|1}}
+{{patchnote|Y| |332|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 15|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |15|1}}
+{{patchnote|Name| |Emerald Ulthurite|1}}
+{{patchnote|X| |1300|1}}
+{{patchnote|Y| |150|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 16|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |16|1}}
+{{patchnote|Name| |Black Diamond Rhinestone|1}}
+{{patchnote|X| |1365|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 17|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |17|1}}
+{{patchnote|Name| |Black Diamond Ulthurite|1}}
+{{patchnote|X| |1389|1}}
+{{patchnote|Y| |350|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 18|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |18|1}}
+{{patchnote|Name| |Pure Opal Rhinestone|1}}
+{{patchnote|X| |1619|1}}
+{{patchnote|Y| |145|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 19|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |19|1}}
+{{patchnote|Name| |Pure Opal Navette|1}}
+{{patchnote|X| |1846|1}}
+{{patchnote|Y| |352|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote|Fixed| |True|1}}
+{{patchnote/bold|jewel 20|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |20|1}}
+{{patchnote|Name| |Pure Opal Rhombol|1}}
+{{patchnote|X| |2040|1}}
+{{patchnote|Y| |38|1}}
+{{patchnote|Range| |80|1}}
+{{patchnote/bold|jewel 21|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |21|1}}
+{{patchnote|Name| |Deadly Wrath Jewel|1}}
+{{patchnote|X| |1815|1}}
+{{patchnote|Y| |38|1}}
+{{patchnote|Range| |100|1}}
+{{patchnote|Fixed| |True|1}}
+{{patchnote/bold|jewel 22|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |22|1}}
+{{patchnote|Name| |North Winds Jewel|1}}
+{{patchnote|X| |1728|1}}
+{{patchnote|Y| |363|1}}
+{{patchnote|Range| |100|1}}
+{{patchnote|Fixed| |True|1}}
+{{patchnote/bold|jewel 23|0}}
+{{patchnote|Kind| |jewel|1}}
+{{patchnote|Number| |23|1}}
+{{patchnote|Name| |Eternal Energy Jewel|1}}
+{{patchnote|X| |2042|1}}
+{{patchnote|Y| |352|1}}
+{{patchnote|Range| |100|1}}
+{{patchnote|Fixed| |True|1}}
+|}
+
+</div></div>

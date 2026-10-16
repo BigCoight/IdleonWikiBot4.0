@@ -1,0 +1,120 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Killroy Room Upgrade Facts}}
+{{patchnote/bold|106|0}}
+{{patchnote|Name| |Run time|1}}
+{{patchnote|Picture| |Killroy Upgrade 1.png|1}}
+{{patchnote|Kind| |value|1}}
+{{patchnote|Formula| |100 + L|1}}
+{{patchnote/bold|Terms 1|1}}
+{{patchnote|Symbol| |S|2}}
+{{patchnote|Means| |the level of the Equinox upgrade Shades of K|2}}
+{{patchnote|At level one| |101|1}}
+{{patchnote|Per level| |1|1}}
+{{patchnote|Offered| |round(3 + S)|1}}
+{{patchnote/bold|107|0}}
+{{patchnote|Position| |1|1}}
+{{patchnote|Name| |Talent Point drops|1}}
+{{patchnote|Picture| |Killroy Upgrade 2.png|1}}
+{{patchnote|Runs to unlock| |2|1}}
+{{patchnote|Kind| |chance|1}}
+{{patchnote|Formula| |(1 + 0.05 · L) / max(10, T^2 + 10 · (T + 1))|1}}
+{{patchnote/bold|Terms|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Symbol| |T|3}}
+{{patchnote|Means| |Talent Points this account has had from Killroy rooms|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Symbol| |S|3}}
+{{patchnote|Means| |the level of the Equinox upgrade Shades of K|3}}
+{{patchnote|Needs level| |True|1}}
+{{patchnote|At level one| |0.105|1}}
+{{patchnote|Per level| |0.005|1}}
+{{patchnote|Item cycle| |1) TalentPoint1 · 2) TalentPoint2 · 3) TalentPoint3 · 4) TalentPoint4 · 5) TalentPoint1 · 6) TalentPoint2 · 7) TalentPoint3 · 8) TalentPoint6 · 9) TalentPoint1 · 10) TalentPoint2 · 11) TalentPoint3 · 12) TalentPoint4 · 13) TalentPoint1 · 14) TalentPoint2 · 15) TalentPoint3 · 16) TalentPoint4 · 17) TalentPoint6 · 18) TalentPoint2 · 19) TalentPoint3 · 20) TalentPoint4 · 21) TalentPoint1 · 22) TalentPoint2 · 23) TalentPoint3 · 24) TalentPoint4 · 25) TalentPoint1 · 26) TalentPoint6 · 27) TalentPoint3 · 28) TalentPoint4 · 29) TalentPoint1 · 30) TalentPoint2 · 31) TalentPoint3 · 32) TalentPoint4 · 33) TalentPoint1 · 34) TalentPoint2 · 35) TalentPoint6 · 36) TalentPoint4|1}}
+{{patchnote|Offered| |round(3 + S)|1}}
+{{patchnote/bold|108|0}}
+{{patchnote|Position| |2|1}}
+{{patchnote|Name| |Skull drops|1}}
+{{patchnote|Picture| |Killroy Upgrade 3.png|1}}
+{{patchnote|Runs to unlock| |16|1}}
+{{patchnote|Kind| |chance|1}}
+{{patchnote|Formula| |(1 + M / 100) · min(0.25, 0.25 · (1 + L / 100) · max(0.1, 1 − 0.995 · K / (K + 50)))|1}}
+{{patchnote/bold|Terms|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Symbol| |K|3}}
+{{patchnote|Means| |kills so far in the run|3}}
+{{patchnote|Run at| |1000000000|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Symbol| |M|3}}
+{{patchnote|Means| |the Meritocracy bonus to Killroy Skulls, in percent|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Symbol| |S|3}}
+{{patchnote|Means| |the level of the Equinox upgrade Shades of K|3}}
+{{patchnote|At level one| |0.02525|1}}
+{{patchnote|Cap level| |900|1}}
+{{patchnote/bold|Drops 1|1}}
+{{patchnote|Item| |Quest69|2}}
+{{patchnote|Share| |1|2}}
+{{patchnote|Offered| |round(3 + S)|1}}
+{{patchnote/bold|109|0}}
+{{patchnote|Position| |3|1}}
+{{patchnote|Name| |Extra spawns|1}}
+{{patchnote|Picture| |Killroy Upgrade 4.png|1}}
+{{patchnote|Runs to unlock| |36|1}}
+{{patchnote|Kind| |count|1}}
+{{patchnote|Formula| |L / 100|1}}
+{{patchnote/bold|Terms 1|1}}
+{{patchnote|Symbol| |S|2}}
+{{patchnote|Means| |the level of the Equinox upgrade Shades of K|2}}
+{{patchnote|At level one| |0.01|1}}
+{{patchnote|Per level| |0.01|1}}
+{{patchnote|Offered| |round(3 + S)|1}}
+{{patchnote/bold|110|0}}
+{{patchnote|Position| |4|1}}
+{{patchnote|Name| |Dungeon Credit drops|1}}
+{{patchnote|Picture| |Killroy Upgrade 5.png|1}}
+{{patchnote|Runs to unlock| |64|1}}
+{{patchnote|Kind| |chance|1}}
+{{patchnote|Formula| |0.01 · (1 + L / 100)|1}}
+{{patchnote/bold|Terms 1|1}}
+{{patchnote|Symbol| |S|2}}
+{{patchnote|Means| |the level of the Equinox upgrade Shades of K|2}}
+{{patchnote|Needs level| |True|1}}
+{{patchnote|At level one| |0.0101|1}}
+{{patchnote|Per level| |0.0001|1}}
+{{patchnote/bold|Drops|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item| |DungCredits1|3}}
+{{patchnote|Share| |0.5|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item| |DungCredits2|3}}
+{{patchnote|Share| |0.5|3}}
+{{patchnote|Offered| |round(3 + S)|1}}
+{{patchnote/bold|111|0}}
+{{patchnote|Position| |5|1}}
+{{patchnote|Name| |Pearl drops|1}}
+{{patchnote|Picture| |Killroy Upgrade 6.png|1}}
+{{patchnote|Runs to unlock| |100|1}}
+{{patchnote|Kind| |chance|1}}
+{{patchnote|Formula| |0.002 · (1 + L / 100)|1}}
+{{patchnote/bold|Terms 1|1}}
+{{patchnote|Symbol| |S|2}}
+{{patchnote|Means| |the level of the Equinox upgrade Shades of K|2}}
+{{patchnote|Needs level| |True|1}}
+{{patchnote|At level one| |0.00202|1}}
+{{patchnote|Per level| |0.00002|1}}
+{{patchnote/bold|Drops|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Item| |Pearl4|3}}
+{{patchnote|Share| |0.5|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Item| |Pearl5|3}}
+{{patchnote|Share| |0.45|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Item| |Pearl6|3}}
+{{patchnote|Share| |0.05|3}}
+{{patchnote|Offered| |round(3 + S)|1}}
+|}
+
+</div></div>

@@ -176,7 +176,7 @@ export const initEquinoxUpgradeRepo = () => {
         }),
         new EquinoxUpgradeBase(11, <EquinoxUpgradeModel>{
             "name": new GameText("Voter_Rights"),
-            "upgrade": new GameText("{1%_higher_Ballot_Bonus_from_the_voter_slime_in_World_2_town._This_boosts_the_bonus_that_players_vote_for_each_week!"),
+            "upgrade": new GameText("{1%_higher_Ballot_Bonus_from_the_voter_slime_in_World_2_town!_@___@_Total_Bonus:_{}%_Bonus_Ballot_Multiplier"),
             "maxLevel": 15,
             "bonusPerLevel": 1,
             "maxClouds": [

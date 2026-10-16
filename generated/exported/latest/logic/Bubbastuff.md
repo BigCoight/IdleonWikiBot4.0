@@ -343,6 +343,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
     * Bubbastuff("Dice_Multi", 0, 0)
     * Bubbastuff("SmokeMeat_Multi", 0, 0)
     * (1 + Bubbastuff("CharismaBonus", 0, 0) / 100)
+    * (1 + 2 * Breeding("PetArenaCrucBonus", "0", 10, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 39, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 58, 0) / 100)
     * (
@@ -356,7 +357,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
     * (1 + Holes2("Fountain_BonTOT", 2, 18) / 100)
 ```
 
-**Uses:** `Bubbastuff`, `Holes2`, `JellyOperation`, `Summoning`, `SushiStuff`, `getLOG`  
+**Uses:** `Breeding`, `Bubbastuff`, `Holes2`, `JellyOperation`, `Summoning`, `SushiStuff`, `getLOG`  
 **Reads:** `OptionsListAccount`  
 
 ### MegafleshOwned
@@ -543,6 +544,7 @@ Bubbastuff("RealLV", t, 0)
     / (1 + Minehead("BonusQTY", 5, 0) / 100)
     * (1 / (1 + Bubbastuff("TotUpgBonus", 4, 0) / 100))
     * (1 / (1 + Bubbastuff("TotUpgBonus", 18, 0) / 100))
+    * MenagerieStuff("BubbaCheapener", t, 0)
     * (1 / (1 + Bubbastuff("TotUpgBonus", 26, 0) / 100))
     * (1 / (1 + Bubbastuff("CharismaBonus", 1, 0) / 100))
     * (
@@ -556,7 +558,7 @@ Bubbastuff("RealLV", t, 0)
     * CustomLists.BubbaUpg[floor(t)][1]
 ```
 
-**Uses:** `Bubbastuff`, `Minehead`  
+**Uses:** `Bubbastuff`, `MenagerieStuff`, `Minehead`  
 **Reads:** `Bubba`, `CustomLists`  
 
 ### Xupg

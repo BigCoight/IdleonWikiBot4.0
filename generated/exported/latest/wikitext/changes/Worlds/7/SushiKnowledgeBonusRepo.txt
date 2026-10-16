@@ -1,0 +1,200 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sushi Knowledge Bonus}}
+{{patchnote/bold|0|0}}
+{{patchnote|Per level| |20|1}}
+{{patchnote|Perfected per level| |40|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Per level| |2.066666666666667|1}}
+{{patchnote|Perfected per level| |4.133333333333334|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Per level| |0.10666666666666667|1}}
+{{patchnote|Perfected per level| |0.21333333333333335|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Per level| |22|1}}
+{{patchnote|Perfected per level| |44|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Per level| |0.11333333333333334|1}}
+{{patchnote|Perfected per level| |0.22666666666666668|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Per level| |11.666666666666668|1}}
+{{patchnote|Perfected per level| |23.333333333333336|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Per level| |2.4|1}}
+{{patchnote|Perfected per level| |4.8|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Per level| |24.666666666666668|1}}
+{{patchnote|Perfected per level| |49.333333333333336|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Per level| |0.12666666666666668|1}}
+{{patchnote|Perfected per level| |0.25333333333333335|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Per level| |3.9000000000000004|1}}
+{{patchnote|Perfected per level| |7.800000000000001|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Per level| |13.333333333333332|1}}
+{{patchnote|Perfected per level| |26.666666666666664|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Per level| |27.333333333333336|1}}
+{{patchnote|Perfected per level| |54.66666666666667|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Per level| |2.8|1}}
+{{patchnote|Perfected per level| |5.6|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Per level| |0.07166666666666667|1}}
+{{patchnote|Perfected per level| |0.14333333333333334|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Per level| |0.1466666666666667|1}}
+{{patchnote|Perfected per level| |0.2933333333333334|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Per level| |4.5|1}}
+{{patchnote|Perfected per level| |9|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Per level| |15.333333333333332|1}}
+{{patchnote|Perfected per level| |30.666666666666664|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Per level| |31.333333333333332|1}}
+{{patchnote|Perfected per level| |62.666666666666664|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Per level| |1.6|1}}
+{{patchnote|Perfected per level| |3.2|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Per level| |16.333333333333332|1}}
+{{patchnote|Perfected per level| |32.666666666666664|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Per level| |0.16666666666666666|1}}
+{{patchnote|Perfected per level| |0.3333333333333333|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Per level| |0.085|1}}
+{{patchnote|Perfected per level| |0.17|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Per level| |3.466666666666667|1}}
+{{patchnote|Perfected per level| |6.933333333333334|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Per level| |5.3|1}}
+{{patchnote|Perfected per level| |10.6|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Per level| |36|1}}
+{{patchnote|Perfected per level| |72|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Per level| |1.8333333333333335|1}}
+{{patchnote|Perfected per level| |3.666666666666667|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Per level| |0.18666666666666668|1}}
+{{patchnote|Perfected per level| |0.37333333333333335|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Per level| |3.8|1}}
+{{patchnote|Perfected per level| |7.6|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Per level| |19.333333333333332|1}}
+{{patchnote|Perfected per level| |38.666666666666664|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Per level| |0.09833333333333334|1}}
+{{patchnote|Perfected per level| |0.19666666666666668|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Per level| |4|1}}
+{{patchnote|Perfected per level| |8|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Per level| |2.033333333333333|1}}
+{{patchnote|Perfected per level| |4.066666666666666|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Per level| |41.33333333333333|1}}
+{{patchnote|Perfected per level| |82.66666666666666|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Per level| |6.300000000000001|1}}
+{{patchnote|Perfected per level| |12.600000000000001|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Per level| |0.4266666666666667|1}}
+{{patchnote|Perfected per level| |0.8533333333333334|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Per level| |0.2166666666666667|1}}
+{{patchnote|Perfected per level| |0.4333333333333334|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Per level| |4.4|1}}
+{{patchnote|Perfected per level| |8.8|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Per level| |0.11166666666666668|1}}
+{{patchnote|Perfected per level| |0.22333333333333336|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Per level| |2.2666666666666666|1}}
+{{patchnote|Perfected per level| |4.533333333333333|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Per level| |23|1}}
+{{patchnote|Perfected per level| |46|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Per level| |4.666666666666666|1}}
+{{patchnote|Perfected per level| |9.333333333333332|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Per level| |0.4733333333333334|1}}
+{{patchnote|Perfected per level| |0.9466666666666668|1}}
+{{patchnote/bold|42|0}}
+{{patchnote|Per level| |7.199999999999999|1}}
+{{patchnote|Perfected per level| |14.399999999999999|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Per level| |0.48666666666666675|1}}
+{{patchnote|Perfected per level| |0.9733333333333335|1}}
+{{patchnote/bold|44|0}}
+{{patchnote|Per level| |0.2466666666666667|1}}
+{{patchnote|Perfected per level| |0.4933333333333334|1}}
+{{patchnote/bold|45|0}}
+{{patchnote|Per level| |5|1}}
+{{patchnote|Perfected per level| |10|1}}
+{{patchnote/bold|46|0}}
+{{patchnote|Per level| |0.12666666666666668|1}}
+{{patchnote|Perfected per level| |0.25333333333333335|1}}
+{{patchnote/bold|47|0}}
+{{patchnote|Per level| |0.5133333333333333|1}}
+{{patchnote|Perfected per level| |1.0266666666666666|1}}
+{{patchnote/bold|48|0}}
+{{patchnote|Per level| |26|1}}
+{{patchnote|Perfected per level| |52|1}}
+{{patchnote/bold|49|0}}
+{{patchnote|Per level| |263.3333333333333|1}}
+{{patchnote|Perfected per level| |526.6666666666666|1}}
+{{patchnote/bold|50|0}}
+{{patchnote|Per level| |2.666666666666667|1}}
+{{patchnote|Perfected per level| |5.333333333333334|1}}
+{{patchnote/bold|51|0}}
+{{patchnote|Per level| |0.54|1}}
+{{patchnote|Perfected per level| |1.08|1}}
+{{patchnote/bold|52|0}}
+{{patchnote|Per level| |0.5466666666666667|1}}
+{{patchnote|Perfected per level| |1.0933333333333335|1}}
+{{patchnote/bold|53|0}}
+{{patchnote|Per level| |276.6666666666667|1}}
+{{patchnote|Perfected per level| |553.3333333333334|1}}
+{{patchnote/bold|54|0}}
+{{patchnote|Per level| |28|1}}
+{{patchnote|Perfected per level| |56|1}}
+{{patchnote/bold|55|0}}
+{{patchnote|Per level| |0.14166666666666666|1}}
+{{patchnote|Perfected per level| |0.2833333333333333|1}}
+{{patchnote/bold|56|0}}
+{{patchnote|Per level| |0.5733333333333334|1}}
+{{patchnote|Perfected per level| |1.1466666666666667|1}}
+{{patchnote/bold|57|0}}
+{{patchnote|Per level| |5.8|1}}
+{{patchnote|Perfected per level| |11.6|1}}
+{{patchnote/bold|58|0}}
+{{patchnote|Per level| |0.1466666666666667|1}}
+{{patchnote|Perfected per level| |0.2933333333333334|1}}
+{{patchnote/bold|59|0}}
+{{patchnote|Per level| |59.333333333333336|1}}
+{{patchnote|Perfected per level| |118.66666666666667|1}}
+{{patchnote/bold|60|0}}
+{{patchnote|Per level| |60|1}}
+{{patchnote|Perfected per level| |120|1}}
+{{patchnote/bold|61|0}}
+{{patchnote|Per level| |60.666666666666664|1}}
+{{patchnote|Perfected per level| |121.33333333333333|1}}
+{{patchnote/bold|62|0}}
+{{patchnote|Per level| |61.333333333333336|1}}
+{{patchnote|Perfected per level| |122.66666666666667|1}}
+{{patchnote/bold|63|0}}
+{{patchnote|Per level| |62|1}}
+{{patchnote|Perfected per level| |124|1}}
+|}
+
+</div></div>

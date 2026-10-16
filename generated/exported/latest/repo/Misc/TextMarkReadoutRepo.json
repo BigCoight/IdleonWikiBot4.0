@@ -343,14 +343,6 @@
         "source": "RoyalG(\"ArmoryUpgBonus\", t) = save.RoyalG[2][t] * CustomLists.ArmoryUpg[t][5]",
         "occurrence": 0,
         "covers": 4
-      },
-      {
-        "mark": "$",
-        "verdict": "unsayable",
-        "value": "the same running total; this table writes most of its bonuses with `$` and four with `}`",
-        "source": "RoyalG(\"ArmoryUpgBonus\", t) = save.RoyalG[2][t] * CustomLists.ArmoryUpg[t][5]",
-        "occurrence": 0,
-        "covers": 32
       }
     ]
   },
@@ -487,23 +479,6 @@
       }
     ]
   },
-  "NinjaUpg[6]": {
-    "at": "NinjaUpg[6]",
-    "section": "NinjaUpg",
-    "column": 6,
-    "row": "",
-    "named": "",
-    "readings": [
-      {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "the knowledge upgrade's running total, which reads the level out of the save",
-        "source": "Ninja(\"NLbonuses\", t) = save.Ninja[103][t] * CustomLists.NinjaUpg[t][5]",
-        "occurrence": 0,
-        "covers": 14
-      }
-    ]
-  },
   "GamingPalette[10]": {
     "at": "GamingPalette[10]",
     "section": "GamingPalette",
@@ -604,14 +579,6 @@
     "named": "",
     "readings": [
       {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "the legend talent's running total, which reads its level out of the save",
-        "source": "Thingies(\"LegendPTS_bonus\", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])",
-        "occurrence": 0,
-        "covers": 19
-      },
-      {
         "mark": "$",
         "verdict": "unsayable",
         "value": "the same running total",
@@ -628,14 +595,6 @@
     "row": "",
     "named": "",
     "readings": [
-      {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "the same bonus in the fuller of the row's two wordings",
-        "source": "Thingies(\"LegendPTS_bonus\", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])",
-        "occurrence": 0,
-        "covers": 19
-      },
       {
         "mark": "$",
         "verdict": "unsayable",
@@ -678,14 +637,6 @@
     "row": "",
     "named": "",
     "readings": [
-      {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "the grid bonus's running total, which reads the square's level out of the save",
-        "source": "ResearchStuff(\"Grid_Bonus\", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168. On 1.22, rows 185 Cellular_Warfare and 187 Jelly_Operator_Linguistics carry it too: JellyOperation CellDMG and CurrencyMulti read them as 1 + Grid_Bonus(t) / 100",
-        "occurrence": 0,
-        "covers": 21
-      },
       {
         "mark": "$",
         "verdict": "unsayable",
@@ -743,23 +694,6 @@
         "source": "Labb(\"ChipRepoJEWEL\", \"QTYowned\", i, s) reads save.PixelHelperActor[5]._ItemsAndStorageOWNED, and the jewel only counts while it is placed",
         "occurrence": 0,
         "covers": 24
-      }
-    ]
-  },
-  "DreamUpg[1]": {
-    "at": "DreamUpg[1]",
-    "section": "DreamUpg",
-    "column": 1,
-    "row": "",
-    "named": "",
-    "readings": [
-      {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "the running total the sentence calls Total Bonus, which needs the upgrade's level",
-        "source": "Dreamstuff reads CustomLists.DreamUpg[t][2] beside save.Dream, and every one of these sentences writes the mark after the words Total Bonus",
-        "occurrence": 0,
-        "covers": 9
       }
     ]
   },
@@ -1427,53 +1361,12 @@
     "named": "",
     "readings": [
       {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-        "source": "no rule reads CustomLists.Spelunky[25] and section_indexes does not name it. Six divinity sentences",
-        "occurrence": 0,
-        "covers": 1
-      },
-      {
-        "mark": "$",
-        "verdict": "unsayable",
-        "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-        "source": "the same purpose: Total_Bonus:$x_Class_EXP and Your_Divinity_LV_of_$ are running totals of a table nobody has identified",
-        "occurrence": 0,
-        "covers": 3
-      },
-      {
         "mark": "^",
         "verdict": "unsayable",
         "value": "a count of the reader's own, which no page holds",
         "source": "the same purpose; ^ is always a tally of the reader's own",
         "occurrence": 0,
         "covers": 1
-      }
-    ]
-  },
-  "Spelunky[27]": {
-    "at": "Spelunky[27]",
-    "section": "Spelunky",
-    "column": 0,
-    "row": "27",
-    "named": "",
-    "readings": [
-      {
-        "mark": "}",
-        "verdict": "unsayable",
-        "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-        "source": "no rule reads CustomLists.Spelunky[27] and section_indexes does not name it. Nine pearl and clam sentences",
-        "occurrence": 0,
-        "covers": 4
-      },
-      {
-        "mark": "$",
-        "verdict": "unsayable",
-        "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
-        "source": "the same purpose: Pearls_you_find_are_worth_$_instead_of_just_1 is a running total of a table nobody has identified",
-        "occurrence": 0,
-        "covers": 5
       }
     ]
   },
@@ -1490,7 +1383,7 @@
         "value": "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check",
         "source": "no rule reads CustomLists.Spelunky[30] and section_indexes does not name it. Nine reward sentences, eight of them written with plain numbers",
         "occurrence": 0,
-        "covers": 1
+        "covers": 0
       }
     ]
   },

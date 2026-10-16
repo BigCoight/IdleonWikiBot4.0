@@ -3115,7 +3115,7 @@
       {"item": "COIN", "chance": 0.5, "quantity": 3500000000, "kind": "Coin", "questLink": null},
       {"item": "w7B9", "chance": 0.0002, "quantity": 1, "kind": "Item", "questLink": null},
       {"item": "CardsJ21", "chance": 1.5e-07, "quantity": 1, "kind": "Card", "questLink": null},
-      {"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Coral5", "chance": 1e-08, "quantity": 1, "kind": "Item", "questLink": null},
       {
         "item": "SmithingRecipes7",
         "chance": 8e-07,
@@ -3131,8 +3131,9 @@
     "monster": "w7b10",
     "drops": [
       {"item": "COIN", "chance": 0.5, "quantity": 5000000000, "kind": "Coin", "questLink": null},
-      {"item": "w7B10", "chance": 0.0001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "w7B10", "chance": 1e-08, "quantity": 1, "kind": "Item", "questLink": null},
       {"item": "CardsJ22", "chance": 1e-07, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "Coral6", "chance": 4e-09, "quantity": 1, "kind": "Item", "questLink": null},
       {
         "item": "SmithingRecipes7",
         "chance": 8e-07,
@@ -4874,6 +4875,15 @@
     ],
     "displayName": "Kelp Forest"
   },
+  "Spelunking6": {
+    "monster": "Spelunking6",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsF51", "chance": 2e-07, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0, "quantity": 1, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Burned Tunnel"
+  },
   "SpelunkingCard0": {
     "monster": "SpelunkingCard0",
     "drops": [
@@ -4927,5 +4937,14 @@
       {"item": "Spelunking5", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null}
     ],
     "displayName": "Kelp Forest"
+  },
+  "SpelunkingCard6": {
+    "monster": "SpelunkingCard6",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsD10", "chance": 0, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "Spelunking6", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null}
+    ],
+    "displayName": "Burned Tunnel"
   }
 }

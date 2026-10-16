@@ -8880,7 +8880,7 @@
         {"item": "COIN", "chance": 0.5, "quantity": 3500000000, "kind": "Coin", "questLink": null},
         {"item": "w7B9", "chance": 0.0002, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsJ21", "chance": 1.5e-07, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "Coral5", "chance": 1e-08, "quantity": 1, "kind": "Item", "questLink": null},
         {
           "item": "SmithingRecipes7",
           "chance": 8e-07,
@@ -8925,10 +8925,10 @@
       "movingFrame": 10,
       "deathFrame": 23,
       "respawnTime": 45,
-      "monsterHpTotal": 250000000000000010605159343504490496,
+      "monsterHpTotal": 2000000000000000084841274748035923968,
       "type": "Monster",
       "specialType": "_",
-      "expGiven": 1,
+      "expGiven": 35000000000000,
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
@@ -8939,8 +8939,9 @@
       "monster": "w7b10",
       "drops": [
         {"item": "COIN", "chance": 0.5, "quantity": 5000000000, "kind": "Coin", "questLink": null},
-        {"item": "w7B10", "chance": 0.0001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "w7B10", "chance": 1e-08, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsJ22", "chance": 1e-07, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "Coral6", "chance": 4e-09, "quantity": 1, "kind": "Item", "questLink": null},
         {
           "item": "SmithingRecipes7",
           "chance": 8e-07,
@@ -8955,7 +8956,7 @@
     "mapData": {
       "enemy": "w7b10",
       "world": "Shimmerfin Deep",
-      "map": {"id": 324, "internalName": "uAquaB10", "name": "fillername"},
+      "map": {"id": 324, "internalName": "uAquaB10", "name": "Molten Edge"},
       "portalRequirements": [1000000000],
       "displayName": "Magni Pufferfin"
     },
@@ -17223,6 +17224,44 @@
     "navigation": null,
     "boss": null
   },
+  "Spelunking6": {
+    "internalName": "Spelunking6",
+    "displayName": "Burned Tunnel",
+    "details": {
+      "internalName": "Spelunking6",
+      "name": "Burned Tunnel",
+      "afkType": "SPELUNKING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 30,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 120,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 10000,
+      "expType": 19,
+      "defence": 100000000000,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Spelunking6",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsF51", "chance": 2e-07, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0, "quantity": 1, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Burned Tunnel"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
   "SpelunkingCard0": {
     "internalName": "SpelunkingCard0",
     "displayName": "Fearful Tunnel",
@@ -17446,6 +17485,44 @@
         {"item": "Spelunking5", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null}
       ],
       "displayName": "Kelp Forest"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "SpelunkingCard6": {
+    "internalName": "SpelunkingCard6",
+    "displayName": "Burned Tunnel",
+    "details": {
+      "internalName": "SpelunkingCard6",
+      "name": "Burned Tunnel",
+      "afkType": "FIGHTING",
+      "monsterFace": 4,
+      "monsterOffsetX": 42,
+      "monsterOffsetY": 28,
+      "heightOfMonster": 85,
+      "monsterMoving": 1,
+      "movingFrame": 4,
+      "deathFrame": 13,
+      "respawnTime": 86400,
+      "monsterHpTotal": 420,
+      "type": "Monster",
+      "specialType": "a",
+      "expGiven": 12000,
+      "expType": 0,
+      "defence": 600,
+      "moveSpeed": 3,
+      "damages": [1000, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "SpelunkingCard6",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsD10", "chance": 0, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "Spelunking6", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null}
+      ],
+      "displayName": "Burned Tunnel"
     },
     "mapData": null,
     "navigation": null,

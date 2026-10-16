@@ -945,6 +945,24 @@ export const initSkillingNodeRepo = () => {
                 "Where the Kelp Meets Trench"
             ],
             "nest": ""
+        }),
+        new SkillingNodeBase(52, <SkillingNodeModel>{
+            "id": "Spelunking6",
+            "skill": "SPELUNKING",
+            "name": "Burned Tunnel",
+            "defence": 100000000000,
+            "exp": 10000,
+            "firstChance": 25000000000,
+            "everyHit": 999094843750,
+            "moreItems": [
+                16000000000000,
+                81000000000000,
+                256000000000000
+            ],
+            "areas": [
+                "Molten Edge"
+            ],
+            "nest": ""
         })    
 ]
 }

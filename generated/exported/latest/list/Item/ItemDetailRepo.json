@@ -1398,7 +1398,7 @@
   },
   {
     "internalName": "Spelunking6",
-    "displayName": "Chapter Seven 'FILLER'",
+    "displayName": "Chapter Seven 'Burning Crusade'",
     "sellPrice": 70,
     "typeGen": "bCraft",
     "ID": 6,
@@ -14564,6 +14564,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "EquipmentGown9",
+    "displayName": "Celebration Gown",
+    "sellPrice": 1,
+    "typeGen": "aGown",
+    "ID": 10,
+    "Type": "Attire",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
     "internalName": "EquipmentKeychain0",
     "displayName": "Simple Key Chain",
     "sellPrice": 200,
@@ -18249,6 +18260,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "CKsing",
+    "displayName": "Singularity Spiral",
+    "sellPrice": 1,
+    "typeGen": "dQuest",
+    "ID": 0,
+    "Type": "Currency",
+    "kind": "Quest",
+    "levelReqToCraft": 15,
+    "craftCategory": null
+  },
+  {
     "internalName": "EquipmentSmithingTabs2",
     "displayName": "Anvil Tab 2",
     "sellPrice": 100,
@@ -19064,7 +19086,18 @@
   },
   {
     "internalName": "WWcoin",
-    "displayName": "Commemorative Coin",
+    "displayName": "Medallion",
+    "sellPrice": 50,
+    "typeGen": "dQuest",
+    "ID": 0,
+    "Type": "Dungeon Evaporate",
+    "kind": "Quest",
+    "levelReqToCraft": 0,
+    "craftCategory": null
+  },
+  {
+    "internalName": "ArcBallOmega",
+    "displayName": "Omega Arcade Ball",
     "sellPrice": 50,
     "typeGen": "dQuest",
     "ID": 0,
@@ -23094,6 +23127,17 @@
     "sellPrice": 1,
     "typeGen": "aNametag",
     "ID": 42,
+    "Type": "Replica Nametag",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentNametagReplica43",
+    "displayName": "Tome Immortal Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "ID": 43,
     "Type": "Replica Nametag",
     "kind": "Equip",
     "levelReqToCraft": 55,

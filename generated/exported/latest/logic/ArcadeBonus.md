@@ -21,6 +21,8 @@ cache.DNSM.ArcadBonDL = CustomLists.ArcadeShopInfo[floor(e)]
 cache.DNSM.ArcadBonDNz = 1
 if save.ArcadeUpg[floor(e)] == 101:
     cache.DNSM.ArcadBonDNz = 2 * cache.DNSM.ArcadBonDNz
+elif save.ArcadeUpg[floor(e)] == 102:
+    cache.DNSM.ArcadBonDNz = 6 * cache.DNSM.ArcadBonDNz
 if Companions(27 = Spirit Reindeer) == 1:
     cache.DNSM.ArcadBonDNz = 2 * cache.DNSM.ArcadBonDNz
 return cache.DNSM.ArcadBonDNz

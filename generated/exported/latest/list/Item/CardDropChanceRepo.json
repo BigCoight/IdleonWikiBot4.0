@@ -186,6 +186,12 @@
     "sourceKind": "Drop",
     "displayName": "Kelp Forest Card"
   },
+  {
+    "dropChance": 2e-07,
+    "source": "Spelunking6",
+    "sourceKind": "Drop",
+    "displayName": "Burned Tunnel Card"
+  },
   {"dropChance": 0.00025, "source": "", "sourceKind": "", "displayName": "Mosquisnow Card"},
   {"dropChance": 0.00025, "source": "", "sourceKind": "", "displayName": "Flycicle Card"},
   {"dropChance": 2e-05, "source": "", "sourceKind": "", "displayName": "Purp Mushroom Card"},

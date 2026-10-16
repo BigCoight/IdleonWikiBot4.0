@@ -1,0 +1,131 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Royal Statue}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |15|2}}
+{{patchnote|Base| |185|2}}
+{{patchnote|Description| |}千 TOTAL DAMAGE|1}}
+{{patchnote|Base bonus| |200|1}}
+{{patchnote|Bonus per level| |15|1}}
+{{patchnote|Name| |Heracles the Mighty|1}}
+{{patchnote|Restore item| |RGshard0|1}}
+{{patchnote|Restore chance| |0.04|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.03333333333333333|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Base| |45|2}}
+{{patchnote|Description| |}千 DROP RATE|1}}
+{{patchnote|Base bonus| |50|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote|Name| |Plutus the Prosperous|1}}
+{{patchnote|Restore item| |RGshard1|1}}
+{{patchnote|Restore chance| |0.02|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.025|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Base| |27|2}}
+{{patchnote|Description| |}千 EXTRA KILLS|1}}
+{{patchnote|Base bonus| |30|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Name| |Ymir the Frostborne|1}}
+{{patchnote|Restore item| |RGshard2|1}}
+{{patchnote|Restore chance| |0.01|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.011111111111111112|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |20|2}}
+{{patchnote|Base| |280|2}}
+{{patchnote|Description| |}千 CLASS EXP|1}}
+{{patchnote|Base bonus| |300|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote|Name| |Minerva the Resolute|1}}
+{{patchnote|Restore item| |RGshard3|1}}
+{{patchnote|Restore chance| |0.004|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.00625|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Base| |7|2}}
+{{patchnote|Description| |4|1}}
+{{patchnote|Base bonus| |10|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Placeholder| |True|1}}
+{{patchnote|Name| |Hephaestus the Unbroken|1}}
+{{patchnote|Restore item| |RGshard4|1}}
+{{patchnote|Restore chance| |0.002|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.003703703703703704|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Base| |7|2}}
+{{patchnote|Description| |5|1}}
+{{patchnote|Base bonus| |10|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Placeholder| |True|1}}
+{{patchnote|Name| |Odin the Shrouded|1}}
+{{patchnote|Restore item| |RGshard5|1}}
+{{patchnote|Restore chance| |0.001|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.0025|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|6|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Base| |7|2}}
+{{patchnote|Description| |6|1}}
+{{patchnote|Base bonus| |10|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Placeholder| |True|1}}
+{{patchnote|Name| |Neptune the Unforgiving|1}}
+{{patchnote|Restore item| |RGshard6|1}}
+{{patchnote|Restore chance| |0.0004|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.0017543859649122807|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+{{patchnote/bold|7|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Base| |7|2}}
+{{patchnote|Description| |7|1}}
+{{patchnote|Base bonus| |10|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote|Placeholder| |True|1}}
+{{patchnote|Restore item| |RGshard7|1}}
+{{patchnote|Restore chance| |0.0001|1}}
+{{patchnote|Enchant item| |RGenh|1}}
+{{patchnote|Enchant chance| |0.0013157894736842105|1}}
+{{patchnote|Enchant rule| |1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10))|1}}
+{{patchnote|Items per try| |1|1}}
+|}
+
+</div></div>

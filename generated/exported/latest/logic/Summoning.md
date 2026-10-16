@@ -597,6 +597,7 @@ if t == 0 then 1
             * save.OptionsListAccount[254] / 100
         )
     )
+    * MenagerieStuff("OrionCheapener", t, 0)
     * CustomLists.Owlz[floor(t)][1]
     * save.OptionsListAccount[floor(254 + t)]
     * pow(
@@ -617,6 +618,7 @@ if t == 0 then 1
             * save.OptionsListAccount[254] / 100
         )
     )
+    * MenagerieStuff("OrionCheapener", t, 0)
     * CustomLists.Owlz[floor(t)][1]
     * pow(
         CustomLists.Owlz[floor(t)][2],
@@ -624,7 +626,7 @@ if t == 0 then 1
     )
 ```
 
-**Uses:** `Summoning`  
+**Uses:** `MenagerieStuff`, `Summoning`  
 **Reads:** `CustomLists`, `OptionsListAccount`  
 
 ### RegionLockMulticharProg
@@ -763,6 +765,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     )
     * Summoning("RooRESETbon", 0, 0)
     * (1 + Summoning("VaultUpgBonus", 45, 0) / 100)
+    * (1 + 3 * Breeding("PetArenaCrucBonus", "0", 7, 0))
     * (1 + Holes("GambitBonuses", 8, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 20, 0) / 100)
     * (1 + Holes2("Fountain_BonTOT", 1, 18) / 100)
@@ -782,7 +785,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     * (1 + 8 * save.OptionsListAccount[299] / 100)
 ```
 
-**Uses:** `Holes`, `Holes2`, `JellyOperation`, `Summoning`, `Summoning2`  
+**Uses:** `Breeding`, `Holes`, `Holes2`, `JellyOperation`, `Summoning`, `Summoning2`  
 **Reads:** `OptionsListAccount`  
 
 ### RooCatchRate
@@ -874,6 +877,7 @@ cache.DNSM.RooDN1 *= (1 / (1 + 10 * save.OptionsListAccount[272] / 100))
     )
 return cache.DNSM.RooDN1
     * (1 / max(1, Summoning("RooRESETbon", 2, 0)))
+    * MenagerieStuff("PoppyCheapener", t, 0)
     * CustomLists.Owlz[floor(t + 9)][1]
     * pow(
         CustomLists.Owlz[floor(t + 9)][2],
@@ -881,7 +885,7 @@ return cache.DNSM.RooDN1
     )
 ```
 
-**Uses:** `Summoning`  
+**Uses:** `MenagerieStuff`, `Summoning`  
 **Reads:** `CustomLists`, `DNSM`, `OptionsListAccount`  
 
 ### RooCost_T
@@ -1043,7 +1047,7 @@ max(1, getbonus2(1, 596, -1))
             + Summoning("VaultUpgBonus", 84, 0)
         ) / 100
     )
-    * (1 + ArcadeBonus(53 = +{% Summon XP multi) / 100)
+    * (1 + ArcadeBonus(53 = }x Summon XP multi) / 100)
     * (1 + Companions(121 = Lampar))
     * (
         1
@@ -1486,6 +1490,7 @@ CustomLists.SummonUnits[floor(t)][1]
     )
     * (1 / (1 + Summoning("SummUpgBonus", 57, 0) / 100))
     * (1 / (1 + Summoning("SummUpgBonus", 72, 0) / 100))
+    * MenagerieStuff("SumCostReduxMena", t, 0)
     * (
         1
         / (
@@ -1501,7 +1506,7 @@ CustomLists.SummonUnits[floor(t)][1]
     )
 ```
 
-**Uses:** `ArcaneType`, `JellyOperation`, `Summoning`, `SushiStuff`, `getbonus2`  
+**Uses:** `ArcaneType`, `JellyOperation`, `MenagerieStuff`, `Summoning`, `SushiStuff`, `getbonus2`  
 **Reads:** `CustomLists`, `DNSM`, `OptionsListAccount`, `PixelHelperActor`, `Summon`  
 
 **Engine residue:** `engine-behavior`

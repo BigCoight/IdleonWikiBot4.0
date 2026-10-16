@@ -1,34 +1,42 @@
 # Display Name — Misc
 
-1.21 → 1.22. *7 added.*
+1.22 → 1.23. *8 added, 2 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-| **new** | **Bronze Tournament Wrapped Hat  (item:EquipmentHats142)** | | |
+|  | **Chapter Seven 'Burning Crusade'  (item:Spelunking6)** | | |
+| | Display name | Chapter Seven 'FILLER' | Chapter Seven 'Burning Crusade' |
+| **new** | **Celebration Gown  (item:EquipmentGown9)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | EquipmentHats142 |
+| | Internal name | -- | EquipmentGown9 |
 | | Decided by | -- | game |
-| **new** | **Silver Tournament Wrapped Hat  (item:EquipmentHats143)** | | |
+| **new** | **Singularity Spiral  (item:CKsing)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | EquipmentHats143 |
+| | Internal name | -- | CKsing |
 | | Decided by | -- | game |
-| **new** | **Gold Tournament Wrapped Hat  (item:EquipmentHats144)** | | |
+|  | **Medallion  (item:WWcoin)** | | |
+| | Display name | Commemorative Coin | Medallion |
+| **new** | **Omega Arcade Ball  (item:ArcBallOmega)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | EquipmentHats144 |
+| | Internal name | -- | ArcBallOmega |
 | | Decided by | -- | game |
-| **new** | **Bronze Champion Earl  (monster:T3a)** | | |
+| **new** | **Tome Immortal Nametag  (item:EquipmentNametagReplica43)** | | |
+| | Namespace | -- | item |
+| | Internal name | -- | EquipmentNametagReplica43 |
+| | Decided by | -- | game |
+| **new** | **Burned Tunnel  (monster:Spelunking6)** | | |
 | | Namespace | -- | monster |
-| | Internal name | -- | T3a |
+| | Internal name | -- | Spelunking6 |
 | | Decided by | -- | game |
-| **new** | **Silver Champion Earl  (monster:T3b)** | | |
+| **new** | **Burned Tunnel  (monster:SpelunkingCard6)** | | |
 | | Namespace | -- | monster |
-| | Internal name | -- | T3b |
+| | Internal name | -- | SpelunkingCard6 |
 | | Decided by | -- | game |
-| **new** | **Gold Champion Earl  (monster:T3c)** | | |
-| | Namespace | -- | monster |
-| | Internal name | -- | T3c |
-| | Decided by | -- | game |
-| **new** | **Jelly  (npc:Jelly)** | | |
-| | Namespace | -- | npc |
-| | Internal name | -- | Jelly |
-| | Decided by | -- | game |
+| **new** | **Burned Tunnel Card  (card:F51)** | | |
+| | Namespace | -- | card |
+| | Internal name | -- | F51 |
+| | Decided by | -- | card |
+| **new** | **Burned Tunnel Card  (item:CardsF51)** | | |
+| | Namespace | -- | item |
+| | Internal name | -- | CardsF51 |
+| | Decided by | -- | card |

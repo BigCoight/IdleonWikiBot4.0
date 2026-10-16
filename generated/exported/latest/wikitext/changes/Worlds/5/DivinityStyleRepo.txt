@@ -1,0 +1,24 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Divinity Style}}
+{{patchnote/bold|Kinesis|0}}
+{{patchnote|Level required|(no such field)|0|1}}
+{{patchnote/bold|Chakra|0}}
+{{patchnote|Level required|(no such field)|5|1}}
+{{patchnote/bold|Focus|0}}
+{{patchnote|Level required|(no such field)|10|1}}
+{{patchnote/bold|Mantra|0}}
+{{patchnote|Level required|(no such field)|15|1}}
+{{patchnote/bold|Vitalic|0}}
+{{patchnote|Level required|(no such field)|25|1}}
+{{patchnote/bold|TranQi|0}}
+{{patchnote|Level required|(no such field)|40|1}}
+{{patchnote/bold|Zen|0}}
+{{patchnote|Level required|(no such field)|60|1}}
+{{patchnote/bold|Mindful|0}}
+{{patchnote|Level required|(no such field)|80|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

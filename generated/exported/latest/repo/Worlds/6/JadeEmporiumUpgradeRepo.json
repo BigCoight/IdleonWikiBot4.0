@@ -327,5 +327,12 @@
     "costMultiplier": 1,
     "imageId": 46,
     "bonus": "Your Optical Monocles give 1.35x more Insight EXP/hr, and your Kaleidoscopes have a 1.06x larger boost to adjacent magnifiers!"
+  },
+  "Menagerie Maxxing": {
+    "name": "Menagerie Maxxing",
+    "cost": 500,
+    "costMultiplier": 1,
+    "imageId": 47,
+    "bonus": "You get +1 extra mission in the Luminous Menagerie, as well as a small but noble 1.10x hourly Lumi gains multiplier!"
   }
 }

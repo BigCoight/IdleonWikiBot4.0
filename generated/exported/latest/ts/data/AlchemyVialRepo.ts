@@ -522,6 +522,12 @@ export const initAlchemyVialRepo = () => {
             "name": new GameText("CANTEEN_READ"),
             "item": "Spelunking5",
             "chance": 1
+        }),
+        new AlchemyVialBase(86, <AlchemyVialModel>{
+            "index": 86,
+            "name": new GameText("SPIKED_DRINK"),
+            "item": "w7B10",
+            "chance": 1
         })    
 ]
 }

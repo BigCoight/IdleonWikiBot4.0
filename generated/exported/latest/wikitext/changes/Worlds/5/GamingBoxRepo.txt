@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Gaming Box}}
+{{patchnote/bold|Royalty Box|0}}
+{{patchnote|Click height|58|98|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

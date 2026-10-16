@@ -1,0 +1,54 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Tome Rules Facts}}
+{{patchnote/bold|tome|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Coefficient| |10|3}}
+{{patchnote|Step| |100|3}}
+{{patchnote|Power| |0.7|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Bonus| |1|3}}
+{{patchnote|Coefficient| |4|3}}
+{{patchnote|From points| |4000|3}}
+{{patchnote|Step| |100|3}}
+{{patchnote|Power| |0.7|3}}
+{{patchnote|Slot| |196|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Bonus| |2|3}}
+{{patchnote|Coefficient| |2|3}}
+{{patchnote|From points| |8000|3}}
+{{patchnote|Step| |100|3}}
+{{patchnote|Power| |0.7|3}}
+{{patchnote|Slot| |197|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Bonus| |3|3}}
+{{patchnote|Bubble| |W8|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Bonus| |4|3}}
+{{patchnote|Bubble| |A9|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Bonus| |5|3}}
+{{patchnote|Bubble| |M9|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Bonus| |6|3}}
+{{patchnote|Coefficient| |4|3}}
+{{patchnote|Step| |1000|3}}
+{{patchnote|Power| |0.4|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Bonus| |7|3}}
+{{patchnote|Coefficient| |3|3}}
+{{patchnote|Step| |1000|3}}
+{{patchnote|Power| |0.3|3}}
+{{patchnote|Upgrade| |27|3}}
+{{patchnote|Beside| |2|3}}
+{{patchnote/bold|Epilogue|1}}
+{{patchnote|Step| |100|2}}
+{{patchnote|Power| |0.7|2}}
+{{patchnote|Half| |25|2}}
+{{patchnote|Nametag reset seconds| |2628000|1}}
+|}
+
+</div></div>

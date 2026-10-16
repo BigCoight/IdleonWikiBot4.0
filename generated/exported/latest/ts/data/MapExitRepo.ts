@@ -2849,14 +2849,34 @@ export const initMapExitRepo = () => {
         new MapExitBase(284, <MapExitModel>{
             "map": 323,
             "exit": 1,
-            "toMap": 323,
-            "toScene": "uAquaB9",
+            "toMap": 324,
+            "toScene": "uAquaB10",
             "x": 514,
             "y": 588,
             "portalId": 0,
             "requirement": 750000000
         }),
         new MapExitBase(285, <MapExitModel>{
+            "map": 324,
+            "exit": 0,
+            "toMap": 323,
+            "toScene": "uAquaB9",
+            "x": 820,
+            "y": 337,
+            "portalId": undefined,
+            "requirement": undefined
+        }),
+        new MapExitBase(286, <MapExitModel>{
+            "map": 324,
+            "exit": 1,
+            "toMap": 324,
+            "toScene": "uAquaB10",
+            "x": 316,
+            "y": 969,
+            "portalId": 0,
+            "requirement": 1000000000
+        }),
+        new MapExitBase(287, <MapExitModel>{
             "map": 325,
             "exit": 0,
             "toMap": 317,
@@ -2866,7 +2886,7 @@ export const initMapExitRepo = () => {
             "portalId": undefined,
             "requirement": undefined
         }),
-        new MapExitBase(286, <MapExitModel>{
+        new MapExitBase(288, <MapExitModel>{
             "map": 325,
             "exit": 1,
             "toMap": 326,
@@ -2876,7 +2896,7 @@ export const initMapExitRepo = () => {
             "portalId": 0,
             "requirement": 2000000000
         }),
-        new MapExitBase(287, <MapExitModel>{
+        new MapExitBase(289, <MapExitModel>{
             "map": 326,
             "exit": 0,
             "toMap": 325,

@@ -9,63 +9,63 @@ export const initClamworksUpgradeRepo = () => {
     return [    
         new ClamworksUpgradeBase(0, <ClamworksUpgradeModel>{
             "index": 0,
-            "name": new GameText("PEARL_VALUE"),
+            "name": undefined,
             "description": new GameText("Pearls_you_find_are_worth_$_instead_of_just_1"),
             "bonusPerLevel": 1,
             "costGrowth": 1.2
         }),
         new ClamworksUpgradeBase(1, <ClamworksUpgradeModel>{
             "index": 1,
-            "name": new GameText("CLAM_COMRADES"),
+            "name": undefined,
             "description": new GameText("Increases_the_total_number_of_clams_on_the_map_to_$"),
             "bonusPerLevel": 1,
             "costGrowth": 5
         }),
         new ClamworksUpgradeBase(2, <ClamworksUpgradeModel>{
             "index": 2,
-            "name": new GameText("LUCKY_DAY"),
+            "name": undefined,
             "description": new GameText("Pearls_have_a_$%_chance_to_be_worth_10x_when_picked_up!"),
             "bonusPerLevel": 3,
             "costGrowth": 1.5
         }),
         new ClamworksUpgradeBase(3, <ClamworksUpgradeModel>{
             "index": 3,
-            "name": new GameText("MULTI-SCALPING"),
+            "name": undefined,
             "description": new GameText("Boosts_pearl_value_based_on_your_Multikill!_Currently_gives_}x"),
             "bonusPerLevel": 1,
             "costGrowth": 1.4
         }),
         new ClamworksUpgradeBase(4, <ClamworksUpgradeModel>{
             "index": 4,
-            "name": new GameText("FRUGALITY"),
+            "name": undefined,
             "description": new GameText("All_upgrades_are_$%_cheaper"),
             "bonusPerLevel": 12,
             "costGrowth": 1.15
         }),
         new ClamworksUpgradeBase(5, <ClamworksUpgradeModel>{
             "index": 5,
-            "name": new GameText("PURE_PEARLS"),
+            "name": undefined,
             "description": new GameText("Clams_now_drop_pure_pearls!_These_are_worth_$x_more_than_normal!"),
             "bonusPerLevel": 50,
             "costGrowth": 1.5
         }),
         new ClamworksUpgradeBase(6, <ClamworksUpgradeModel>{
             "index": 6,
-            "name": new GameText("ENCYSTATION_UP"),
+            "name": undefined,
             "description": new GameText("Boosts_the_drop_rate_of_pearls_by_}x"),
             "bonusPerLevel": 10,
             "costGrowth": 1.35
         }),
         new ClamworksUpgradeBase(7, <ClamworksUpgradeModel>{
             "index": 7,
-            "name": new GameText("SHINIER_PEARLS"),
+            "name": undefined,
             "description": new GameText("Increases_the_value_of_all_pearls_found_by_}x"),
             "bonusPerLevel": 10,
             "costGrowth": 1.25
         }),
         new ClamworksUpgradeBase(8, <ClamworksUpgradeModel>{
             "index": 8,
-            "name": new GameText("ANTI_INFLATION"),
+            "name": undefined,
             "description": new GameText("All_upgrades_are_}x_cheaper"),
             "bonusPerLevel": 16,
             "costGrowth": 1.22

@@ -820,7 +820,7 @@ export const initMapNameRepo = () => {
         new MapNameBase("uAquaB10", <MapNameModel>{
             "id": 324,
             "internalName": "uAquaB10",
-            "name": new GameText("fillername")
+            "name": new GameText("Molten_Edge")
         }),
         new MapNameBase("uAquaB11", <MapNameModel>{
             "id": 325,

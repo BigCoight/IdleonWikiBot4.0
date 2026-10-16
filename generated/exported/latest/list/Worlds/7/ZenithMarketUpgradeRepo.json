@@ -108,5 +108,15 @@
     "bonusPerLevel": 1,
     "filler": 1,
     "description": "}x Resource gains for Royal Guardian"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "name": "LUMILICIOUS",
+    "unlockCost": 10000000,
+    "costExponent": 1.25,
+    "maxLevel": 50,
+    "bonusPerLevel": 2,
+    "filler": 1,
+    "description": "+{% Lumi/hr gains for the Menagerie"
   }
 ]

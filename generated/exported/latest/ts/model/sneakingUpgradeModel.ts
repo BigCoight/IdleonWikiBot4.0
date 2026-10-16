@@ -15,5 +15,8 @@ export interface SneakingUpgradeModel {
     unlockId: number,
     iconX: number,
     iconY: number,
-    coralLevelRequired?: number
+    coralLevelRequired?: number,
+    position?: number,
+    needs?: string,
+    masteryRank?: number
 }

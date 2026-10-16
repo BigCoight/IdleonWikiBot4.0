@@ -1376,7 +1376,7 @@
   },
   "Spelunking6": {
     "internalName": "Spelunking6",
-    "displayName": "Chapter Seven 'FILLER'",
+    "displayName": "Chapter Seven 'Burning Crusade'",
     "sellPrice": 70,
     "typeGen": "bCraft",
     "ID": 6,
@@ -14541,6 +14541,17 @@
     "levelReqToCraft": 55,
     "craftCategory": null
   },
+  "EquipmentGown9": {
+    "internalName": "EquipmentGown9",
+    "displayName": "Celebration Gown",
+    "sellPrice": 1,
+    "typeGen": "aGown",
+    "ID": 10,
+    "Type": "Attire",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
   "EquipmentKeychain0": {
     "internalName": "EquipmentKeychain0",
     "displayName": "Simple Key Chain",
@@ -18226,6 +18237,17 @@
     "levelReqToCraft": 15,
     "craftCategory": null
   },
+  "CKsing": {
+    "internalName": "CKsing",
+    "displayName": "Singularity Spiral",
+    "sellPrice": 1,
+    "typeGen": "dQuest",
+    "ID": 0,
+    "Type": "Currency",
+    "kind": "Quest",
+    "levelReqToCraft": 15,
+    "craftCategory": null
+  },
   "EquipmentSmithingTabs2": {
     "internalName": "EquipmentSmithingTabs2",
     "displayName": "Anvil Tab 2",
@@ -19042,7 +19064,18 @@
   },
   "WWcoin": {
     "internalName": "WWcoin",
-    "displayName": "Commemorative Coin",
+    "displayName": "Medallion",
+    "sellPrice": 50,
+    "typeGen": "dQuest",
+    "ID": 0,
+    "Type": "Dungeon Evaporate",
+    "kind": "Quest",
+    "levelReqToCraft": 0,
+    "craftCategory": null
+  },
+  "ArcBallOmega": {
+    "internalName": "ArcBallOmega",
+    "displayName": "Omega Arcade Ball",
     "sellPrice": 50,
     "typeGen": "dQuest",
     "ID": 0,
@@ -23072,6 +23105,17 @@
     "sellPrice": 1,
     "typeGen": "aNametag",
     "ID": 42,
+    "Type": "Replica Nametag",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  "EquipmentNametagReplica43": {
+    "internalName": "EquipmentNametagReplica43",
+    "displayName": "Tome Immortal Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "ID": 43,
     "Type": "Replica Nametag",
     "kind": "Equip",
     "levelReqToCraft": 55,

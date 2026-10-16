@@ -1,0 +1,12 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Shop Task Purchase Facts}}
+{{patchnote/bold|1:2|0}}
+{{patchnote|Item| |Quest19|1}}
+{{patchnote|World| |1|1}}
+{{patchnote|Task| |2|1}}
+|}
+
+</div></div>

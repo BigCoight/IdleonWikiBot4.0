@@ -1,0 +1,588 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Monument}}
+{{patchnote/bold|Bravery|0}}
+{{patchnote/bold|Unlocks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Hours required| |1|3}}
+{{patchnote|Description| |Swords deal {~} damage|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Hours required| |80|3}}
+{{patchnote|Description| |+2 additional Sword|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Hours required| |300|3}}
+{{patchnote|Description| |You can Re-Throw 5 swords per story|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Hours required| |750|3}}
+{{patchnote|Description| |+1 additional Sword|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Hours required| |2000|3}}
+{{patchnote|Description| |You get 1 Retelling per story|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Hours required| |5000|3}}
+{{patchnote|Description| |+1 additional Sword|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Hours required| |10000|3}}
+{{patchnote|Description| |+10 Re-Throws per story|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Hours required| |24000|3}}
+{{patchnote|Description| |+1 additional Sword|3}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Description| |+{% Mining Efficiency|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |4|4}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Description| |}x Bucket Fill Rate|3}}
+{{patchnote|Value| |4|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |10|4}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Description| |}x Cooking Speed|3}}
+{{patchnote|Value| |10|3}}
+{{patchnote/bold|4|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Description| |+{% EXP Gain for Villagers|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|5|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |8|4}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Description| |}x Gaming Bits Gain|3}}
+{{patchnote|Value| |8|3}}
+{{patchnote/bold|6|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Description| |+{% Chance for Bravery Opals|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|7|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Description| |+{% DMG for all Characters|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|8|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Description| |}x Bell Ring & Ping Rate|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|9|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Position| |8|3}}
+{{patchnote|Description| |+{% All Monument AFK Gain|3}}
+{{patchnote|Value| |50|3}}
+{{patchnote/bold|10|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Position| |9|3}}
+{{patchnote|Description| |}x Bravery Bonuses Multi|3}}
+{{patchnote|Value| |250|3}}
+{{patchnote/bold|Justice|0}}
+{{patchnote/bold|Unlocks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Hours required| |1|3}}
+{{patchnote|Description| |Start with $ coins|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Hours required| |80|3}}
+{{patchnote|Description| |Start with 2 Mental Health|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Hours required| |300|3}}
+{{patchnote|Description| |You can Dismiss 1 case per story|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Hours required| |750|3}}
+{{patchnote|Description| |Start with 1.5x more coins|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Hours required| |2000|3}}
+{{patchnote|Description| |+1 Mental Health and Dismissal|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Hours required| |5000|3}}
+{{patchnote|Description| |Start with 10 popularity|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Hours required| |10000|3}}
+{{patchnote|Description| |Start with 3x more coins|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Hours required| |24000|3}}
+{{patchnote|Description| |+2 Mental Health and Dismissals|3}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Description| |+{% Catching Efficiency|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |4|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Description| |}x Harp Note Gain|3}}
+{{patchnote|Value| |4|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |500|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Description| |}x Artifact Find Chance|3}}
+{{patchnote|Value| |500|3}}
+{{patchnote/bold|4|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Description| |+{% EXP Gain for Villagers|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|5|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Description| |}x All Summoning Essence Gain|3}}
+{{patchnote|Value| |5|3}}
+{{patchnote/bold|6|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Description| |+{% Chance for Justice Opals|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|7|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Description| |+{% Class EXP Gain|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|8|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |300|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Description| |+{% more daily Lamp Wishes|3}}
+{{patchnote|Value| |300|3}}
+{{patchnote/bold|9|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote|Description| |+{% All Monument AFK Gain|3}}
+{{patchnote|Value| |50|3}}
+{{patchnote/bold|10|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |1|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote|Description| |}x Justice Bonuses Multi|3}}
+{{patchnote|Value| |250|3}}
+{{patchnote/bold|Wisdom|0}}
+{{patchnote/bold|Unlocks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Hours required| |1|3}}
+{{patchnote|Description| |Start with # Attempts|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Hours required| |80|3}}
+{{patchnote|Description| |Get +2 Attempts per Board Clear|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Hours required| |300|3}}
+{{patchnote|Description| |1st attempt each Board reveals row|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Hours required| |750|3}}
+{{patchnote|Description| |Start with 4 Insta Matches per story|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Hours required| |2000|3}}
+{{patchnote|Description| |+4 additional Starting Attempts|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Hours required| |5000|3}}
+{{patchnote|Description| |4th attempt each Board reveals square|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Hours required| |10000|3}}
+{{patchnote|Description| |Get +1 Attempts per Board Clear|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Hours required| |24000|3}}
+{{patchnote|Description| |+5 additional Insta Matches|3}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Description| |+{% Choppin Efficiency|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|2|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Description| |}x Jar Rupie Value|3}}
+{{patchnote|Value| |3|3}}
+{{patchnote/bold|3|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Description| |}x Jade Coin Gain|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|4|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Description| |+{% EXP Gain for Villagers|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|5|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |4|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Description| |}x Farming Crop Evo Chance|3}}
+{{patchnote|Value| |4|3}}
+{{patchnote/bold|6|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Description| |+{% Chance for Wisdom Opals|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|7|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Description| |+{% Player Drop Rate|3}}
+{{patchnote|Value| |100|3}}
+{{patchnote/bold|8|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |35|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Description| |+{% Gambit Points|3}}
+{{patchnote|Value| |35|3}}
+{{patchnote/bold|9|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote|Description| |+{% All Monument AFK Gain|3}}
+{{patchnote|Value| |50|3}}
+{{patchnote/bold|10|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Monument| |2|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote|Description| |}x Wisdom Bonuses Multi|3}}
+{{patchnote|Value| |250|3}}
+{{patchnote/bold|Compassion|0}}
+{{patchnote/bold|Unlocks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Hours required| |1|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Hours required| |80|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Hours required| |300|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Hours required| |750|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Hours required| |2000|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Hours required| |5000|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Hours required| |10000|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Hours required| |24000|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Description| |Monument 4|3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Monument| |3|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|Type5|0}}
+{{patchnote/bold|Unlocks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Hours required| |1|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Hours required| |80|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Hours required| |300|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Hours required| |750|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Hours required| |2000|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Hours required| |5000|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Hours required| |10000|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Hours required| |24000|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Description| |Monument 5|3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |8|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Monument| |4|3}}
+{{patchnote|Position| |9|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|Type6|0}}
+{{patchnote/bold|Unlocks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Hours required| |1|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Hours required| |80|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Hours required| |300|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Hours required| |750|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Hours required| |2000|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Hours required| |5000|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|Rewards|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |1|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |2|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |3|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |4|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |5|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |6|3}}
+{{patchnote|Description| |Monument 6|3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Monument| |5|3}}
+{{patchnote|Position| |7|3}}
+{{patchnote|Description| |Monument 6|3}}
+|}
+
+</div></div>

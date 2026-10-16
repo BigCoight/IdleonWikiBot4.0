@@ -1,0 +1,43 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Coral Reef Fish}}
+{{patchnote/bold|0|0}}
+{{patchnote|Cage x| |241|1}}
+{{patchnote|Cage y| |614|1}}
+{{patchnote|Map id| |301|1}}
+{{patchnote|Pow mantissa| |5|1}}
+{{patchnote|Pow exponent| |3|1}}
+{{patchnote|Fish offset x| |4|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Cage x| |139|1}}
+{{patchnote|Cage y| |752|1}}
+{{patchnote|Map id| |324|1}}
+{{patchnote|Pow mantissa| |5|1}}
+{{patchnote|Pow exponent| |20|1}}
+{{patchnote|Fish offset x| |5|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Cage x| |826|1}}
+{{patchnote|Cage y| |732|1}}
+{{patchnote|Map id| |305|1}}
+{{patchnote|Pow mantissa| |4|1}}
+{{patchnote|Pow exponent| |7|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Cage x| |1147|1}}
+{{patchnote|Cage y| |454|1}}
+{{patchnote|Map id| |303|1}}
+{{patchnote|Pow mantissa| |9|1}}
+{{patchnote|Pow exponent| |5|1}}
+{{patchnote|Fish offset x| |3|1}}
+{{patchnote|Fish offset y| |7|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Cage x| |450|1}}
+{{patchnote|Cage y| |318|1}}
+{{patchnote|Map id| |311|1}}
+{{patchnote|Pow mantissa| |8|1}}
+{{patchnote|Pow exponent| |11|1}}
+{{patchnote|Fish offset x| |3|1}}
+|}
+
+</div></div>

@@ -1,0 +1,110 @@
+{
+  "239:0:r0a": {
+    "difficulty": 0,
+    "companion": 170,
+    "companionId": "r0a",
+    "oneIn": 20,
+    "raidDay": 115,
+    "shopDay": 239,
+    "taken": "2026-10-14T21:41:38Z"
+  },
+  "239:1:r0a": {
+    "difficulty": 1,
+    "companion": 170,
+    "companionId": "r0a",
+    "oneIn": 15,
+    "raidDay": 115,
+    "shopDay": 239,
+    "taken": "2026-10-14T21:41:38Z"
+  },
+  "239:1:r0c": {
+    "difficulty": 1,
+    "companion": 172,
+    "companionId": "r0c",
+    "oneIn": 30,
+    "raidDay": 115,
+    "shopDay": 239,
+    "taken": "2026-10-14T21:41:38Z"
+  },
+  "239:2:r0a": {
+    "difficulty": 2,
+    "companion": 170,
+    "companionId": "r0a",
+    "oneIn": 10,
+    "raidDay": 115,
+    "shopDay": 239,
+    "taken": "2026-10-14T21:41:38Z"
+  },
+  "239:2:r0c": {
+    "difficulty": 2,
+    "companion": 172,
+    "companionId": "r0c",
+    "oneIn": 25,
+    "raidDay": 115,
+    "shopDay": 239,
+    "taken": "2026-10-14T21:41:38Z"
+  },
+  "239:2:r0d": {
+    "difficulty": 2,
+    "companion": 173,
+    "companionId": "r0d",
+    "oneIn": 50,
+    "raidDay": 115,
+    "shopDay": 239,
+    "taken": "2026-10-14T21:41:38Z"
+  },
+  "240:0:r0a": {
+    "difficulty": 0,
+    "companion": 170,
+    "companionId": "r0a",
+    "oneIn": 20,
+    "raidDay": 116,
+    "shopDay": 240,
+    "taken": "2026-10-15T21:23:14Z"
+  },
+  "240:1:r0a": {
+    "difficulty": 1,
+    "companion": 170,
+    "companionId": "r0a",
+    "oneIn": 15,
+    "raidDay": 116,
+    "shopDay": 240,
+    "taken": "2026-10-15T21:23:14Z"
+  },
+  "240:1:r0c": {
+    "difficulty": 1,
+    "companion": 172,
+    "companionId": "r0c",
+    "oneIn": 30,
+    "raidDay": 116,
+    "shopDay": 240,
+    "taken": "2026-10-15T21:23:14Z"
+  },
+  "240:2:r0a": {
+    "difficulty": 2,
+    "companion": 170,
+    "companionId": "r0a",
+    "oneIn": 10,
+    "raidDay": 116,
+    "shopDay": 240,
+    "taken": "2026-10-15T21:23:14Z"
+  },
+  "240:2:r0c": {
+    "difficulty": 2,
+    "companion": 172,
+    "companionId": "r0c",
+    "oneIn": 25,
+    "raidDay": 116,
+    "shopDay": 240,
+    "taken": "2026-10-15T21:23:14Z"
+  },
+  "240:2:r0d": {
+    "difficulty": 2,
+    "companion": 173,
+    "companionId": "r0d",
+    "oneIn": 50,
+    "raidDay": 116,
+    "shopDay": 240,
+    "taken": "2026-10-15T21:23:14Z"
+  }
+}

@@ -117,7 +117,7 @@
   },
   "11": {
     "name": "Voter Rights",
-    "upgrade": "{1% higher Ballot Bonus from the voter slime in World 2 town. This boosts the bonus that players vote for each week!",
+    "upgrade": "{1% higher Ballot Bonus from the voter slime in World 2 town! @   @ Total Bonus: {}% Bonus Ballot Multiplier",
     "maxLevel": 15,
     "bonusPerLevel": 1,
     "maxClouds": [

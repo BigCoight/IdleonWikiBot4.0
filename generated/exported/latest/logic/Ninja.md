@@ -128,7 +128,7 @@ return 1 + (
 ### AvailableEmporiumPurchases
 
 ```python
-47
+48
 ```
 
 ### coin
@@ -324,6 +324,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.Ninja[102][9]) then 1 else 0
 ```python
 (300 + 500 * t + pow(t, 3)) * pow(2.52, t)
   * pow(3.07, max(0, t - 28)) * pow(160, max(0, t - 38))
+  * pow(300, max(0, t - 44))
 ```
 
 ### EmporiumOptions
@@ -421,7 +422,11 @@ while o < u:
                 and randomFloat() < 0.1 * max(0, 2.5 - save.OptionsListAccount[402] / 30):
                 if randomFloat() < 0.1 * (1 + Ninja("NLbonuses", 20, 0) / 150):
                     if randomFloat() < 0.1 * (1 + Ninja("NLbonuses", 20, 0) / 200):
-                        save.Ninja[60 + e][0] = "NjSym2"
+                        if randomFloat() < 0.1 * (1 + Ninja("NLbonuses", 20, 0) / 200)
+                            and Ninja("NLbonuses", 29, 0) > 0:
+                            save.Ninja[60 + e][0] = "NjSym3"
+                        else:
+                            save.Ninja[60 + e][0] = "NjSym2"
                     else:
                         save.Ninja[60 + e][0] = "NjSym1"
                 else:
@@ -609,10 +614,13 @@ NinjaUpg_entry = CustomLists.NinjaUpg[floor(t)][7]
 cache.DNSM.NjaDN3 = 1 / pow(1 + Ninja("NLbonuses", 0, 0)
   / 100, floor(Ninja_entry / 100))
 if t > 16:
-    return pow(10, floor(2 * (t - 15)))
+    return if t == 31 then pow(10, 55)
       * Ninja_value * NinjaUpg_entry
       * pow(NinjaUpg_entry2, Ninja_entry)
-      * cache.DNSM.NjaDN3
+        * cache.DNSM.NjaDN3 else pow(10, floor(2 * (t - 15)))
+          * Ninja_value * NinjaUpg_entry
+          * pow(NinjaUpg_entry2, Ninja_entry)
+        * cache.DNSM.NjaDN3
 elif t == 8:
     return Ninja_value
         * (1 / (1 + cache.DNSM.AlchBubbles.Y10 / 100))
@@ -789,13 +797,13 @@ return 0
 **Inputs:** `t`
 
 ```python
-Ninja_value = save.Ninja[103][floor(t)]
-    * CustomLists.NinjaUpg[floor(t)][5]
+Ninja_entry = save.Ninja[103][floor(t)]
+NinjaUpg_entry = CustomLists.NinjaUpg[floor(t)][5]
 if t == 99:
     return 1
 elif t == 11:
     return round(
-        Ninja_value
+        (Ninja_entry + save.Menagerie[7][floor(t)]) * NinjaUpg_entry
         + save.Ninja[103][3] * save.OptionsListAccount[231]
         + Ninja("NinjaBonus", 21, -1)
         + ceil(Ninja("GemstoneBonus", 7, 0))
@@ -806,14 +814,20 @@ elif t == 11:
         )
     )
 elif t in (6, 7, 10, 12):
-    return Ninja_value + save.Ninja[103][3]
+    return (Ninja_entry + save.Menagerie[7][floor(t)])
+        * NinjaUpg_entry + (
+            save.Ninja[103][3]
+            + save.Menagerie[7][floor(t)]
+        )
         * save.OptionsListAccount[231]
+elif t < 17:
+    return (Ninja_entry + save.Menagerie[7][floor(t)]) * NinjaUpg_entry
 else:
-    return Ninja_value
+    return Ninja_entry * NinjaUpg_entry
 ```
 
 **Uses:** `Dreamstuff`, `GamingStatType`, `Ninja`, `Summoning`  
-**Reads:** `CustomLists`, `Ninja`, `OptionsListAccount`  
+**Reads:** `CustomLists`, `Menagerie`, `Ninja`, `OptionsListAccount`  
 
 ### PlayerUntied
 

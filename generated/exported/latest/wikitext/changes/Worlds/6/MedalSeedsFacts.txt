@@ -1,0 +1,11 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Medal Seeds Facts}}
+{{patchnote/bold|medal_seeds|0}}
+{{patchnote|Cap| |50|1}}
+{{patchnote|Tunnel| |3|1}}
+|}
+
+</div></div>

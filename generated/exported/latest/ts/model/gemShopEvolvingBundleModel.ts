@@ -1,9 +1,9 @@
 import { GameText } from './gameText';
 
 export interface GemShopEvolvingBundleModel {
-    shopItem: number,
-    lowerNumber: number,
-    upperNumber: number,
+    companion: number,
+    gems: number,
+    petCrystals: number,
     priceDollars: number,
     code: string,
     name: GameText

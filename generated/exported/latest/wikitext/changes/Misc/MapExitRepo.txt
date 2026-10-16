@@ -1,0 +1,1876 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Map Exit}}
+{{patchnote/bold|0:0|0}}
+{{patchnote|To map| |6|1}}
+{{patchnote|To scene| |MininggA|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |234|1}}
+{{patchnote/bold|0:1|0}}
+{{patchnote|To map| |50|1}}
+{{patchnote|To scene| |zDesertaTown|1}}
+{{patchnote|X| |800|1}}
+{{patchnote|Y| |131|1}}
+{{patchnote|Requirement| |1|1}}
+{{patchnote/bold|0:2|0}}
+{{patchnote|To map| |1|1}}
+{{patchnote|To scene| |GrasslandsA|1}}
+{{patchnote|X| |906|1}}
+{{patchnote|Y| |344|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|1:0|0}}
+{{patchnote|Map| |1|1}}
+{{patchnote|To scene| |GrasslandaTown|1}}
+{{patchnote|X| |8|1}}
+{{patchnote|Y| |291|1}}
+{{patchnote/bold|1:1|0}}
+{{patchnote|Map| |1|1}}
+{{patchnote|To map| |2|1}}
+{{patchnote|To scene| |GrasslandsB|1}}
+{{patchnote|X| |900|1}}
+{{patchnote|Y| |291|1}}
+{{patchnote|Requirement| |21|1}}
+{{patchnote/bold|2:0|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|To map| |1|1}}
+{{patchnote|To scene| |GrasslandsA|1}}
+{{patchnote|X| |74|1}}
+{{patchnote|Y| |308|1}}
+{{patchnote/bold|2:1|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|To map| |14|1}}
+{{patchnote|To scene| |GrasslandsC|1}}
+{{patchnote|X| |879|1}}
+{{patchnote|Y| |506|1}}
+{{patchnote|Requirement| |25|1}}
+{{patchnote/bold|2:2|0}}
+{{patchnote|Map| |2|1}}
+{{patchnote|To map| |39|1}}
+{{patchnote|To scene| |GrasslandsE|1}}
+{{patchnote|X| |232|1}}
+{{patchnote|Y| |836|1}}
+{{patchnote/bold|6:0|0}}
+{{patchnote|Map| |6|1}}
+{{patchnote|To scene| |GrasslandaTown|1}}
+{{patchnote|X| |904|1}}
+{{patchnote|Y| |352|1}}
+{{patchnote/bold|6:1|0}}
+{{patchnote|Map| |6|1}}
+{{patchnote|To map| |7|1}}
+{{patchnote|To scene| |MininggB|1}}
+{{patchnote|X| |22|1}}
+{{patchnote|Y| |346|1}}
+{{patchnote|Requirement| |10|1}}
+{{patchnote/bold|7:0|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|To map| |6|1}}
+{{patchnote|To scene| |MininggA|1}}
+{{patchnote|X| |902|1}}
+{{patchnote|Y| |102|1}}
+{{patchnote/bold|7:1|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|To map| |10|1}}
+{{patchnote|To scene| |MininggC|1}}
+{{patchnote|X| |7|1}}
+{{patchnote|Y| |996|1}}
+{{patchnote|Requirement| |25|1}}
+{{patchnote/bold|7:2|0}}
+{{patchnote|Map| |7|1}}
+{{patchnote|To map| |43|1}}
+{{patchnote|To scene| |GrasslandsH|1}}
+{{patchnote|X| |872|1}}
+{{patchnote|Y| |1022|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |81|1}}
+{{patchnote/bold|8:0|0}}
+{{patchnote|Map| |8|1}}
+{{patchnote|To scene| |GrasslandaTown|1}}
+{{patchnote|X| |1625|1}}
+{{patchnote|Y| |55|1}}
+{{patchnote/bold|8:1|0}}
+{{patchnote|Map| |8|1}}
+{{patchnote|To map| |15|1}}
+{{patchnote|To scene| |SewerB|1}}
+{{patchnote|X| |10|1}}
+{{patchnote|Y| |331|1}}
+{{patchnote|Requirement| |20000|1}}
+{{patchnote/bold|9:0|0}}
+{{patchnote|Map| |9|1}}
+{{patchnote|To map| |15|1}}
+{{patchnote|To scene| |SewerB|1}}
+{{patchnote|X| |900|1}}
+{{patchnote|Y| |351|1}}
+{{patchnote/bold|9:1|0}}
+{{patchnote|Map| |9|1}}
+{{patchnote|To map| |38|1}}
+{{patchnote|To scene| |SewerD|1}}
+{{patchnote|X| |862|1}}
+{{patchnote|Y| |23|1}}
+{{patchnote/bold|10:0|0}}
+{{patchnote|Map| |10|1}}
+{{patchnote|To map| |7|1}}
+{{patchnote|To scene| |MininggB|1}}
+{{patchnote|X| |1348|1}}
+{{patchnote|Y| |97|1}}
+{{patchnote/bold|10:1|0}}
+{{patchnote|Map| |10|1}}
+{{patchnote|To map| |11|1}}
+{{patchnote|To scene| |MininggD|1}}
+{{patchnote|X| |171|1}}
+{{patchnote|Y| |331|1}}
+{{patchnote|Requirement| |40|1}}
+{{patchnote/bold|11:0|0}}
+{{patchnote|Map| |11|1}}
+{{patchnote|To map| |10|1}}
+{{patchnote|To scene| |MininggC|1}}
+{{patchnote|X| |242|1}}
+{{patchnote|Y| |70|1}}
+{{patchnote/bold|11:1|0}}
+{{patchnote|Map| |11|1}}
+{{patchnote|To map| |35|1}}
+{{patchnote|To scene| |Miningg2|1}}
+{{patchnote|X| |1457|1}}
+{{patchnote|Y| |366|1}}
+{{patchnote|Requirement| |50|1}}
+{{patchnote/bold|11:2|0}}
+{{patchnote|Map| |11|1}}
+{{patchnote|To map| |12|1}}
+{{patchnote|To scene| |MininggE|1}}
+{{patchnote|X| |31|1}}
+{{patchnote|Y| |804|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |60|1}}
+{{patchnote/bold|12:0|0}}
+{{patchnote|Map| |12|1}}
+{{patchnote|To map| |11|1}}
+{{patchnote|To scene| |MininggD|1}}
+{{patchnote|X| |831|1}}
+{{patchnote|Y| |133|1}}
+{{patchnote/bold|12:1|0}}
+{{patchnote|Map| |12|1}}
+{{patchnote|To map| |32|1}}
+{{patchnote|To scene| |MininggF|1}}
+{{patchnote|X| |464|1}}
+{{patchnote|Y| |593|1}}
+{{patchnote|Requirement| |60|1}}
+{{patchnote/bold|13:0|0}}
+{{patchnote|Map| |13|1}}
+{{patchnote|To map| |16|1}}
+{{patchnote|To scene| |JungleA|1}}
+{{patchnote|X| |642|1}}
+{{patchnote|Y| |692|1}}
+{{patchnote/bold|13:1|0}}
+{{patchnote|Map| |13|1}}
+{{patchnote|To map| |18|1}}
+{{patchnote|To scene| |TreeInteriorB|1}}
+{{patchnote|X| |203|1}}
+{{patchnote|Y| |48|1}}
+{{patchnote|Requirement| |2500|1}}
+{{patchnote/bold|13:2|0}}
+{{patchnote|Map| |13|1}}
+{{patchnote|To map| |30|1}}
+{{patchnote|To scene| |TreeInteriorD|1}}
+{{patchnote|X| |735|1}}
+{{patchnote|Y| |968|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |50000|1}}
+{{patchnote/bold|14:0|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|To map| |2|1}}
+{{patchnote|To scene| |GrasslandsB|1}}
+{{patchnote|X| |316|1}}
+{{patchnote|Y| |521|1}}
+{{patchnote/bold|14:1|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|To map| |16|1}}
+{{patchnote|To scene| |JungleA|1}}
+{{patchnote|X| |625|1}}
+{{patchnote|Y| |961|1}}
+{{patchnote|Requirement| |50|1}}
+{{patchnote/bold|14:2|0}}
+{{patchnote|Map| |14|1}}
+{{patchnote|To map| |17|1}}
+{{patchnote|To scene| |GrasslandsD|1}}
+{{patchnote|X| |74|1}}
+{{patchnote|Y| |909|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |2000|1}}
+{{patchnote/bold|15:0|0}}
+{{patchnote|Map| |15|1}}
+{{patchnote|To map| |8|1}}
+{{patchnote|To scene| |SewerA|1}}
+{{patchnote|X| |825|1}}
+{{patchnote|Y| |74|1}}
+{{patchnote/bold|15:1|0}}
+{{patchnote|Map| |15|1}}
+{{patchnote|To map| |9|1}}
+{{patchnote|To scene| |SewerC|1}}
+{{patchnote|X| |34|1}}
+{{patchnote|Y| |944|1}}
+{{patchnote|Requirement| |35000|1}}
+{{patchnote/bold|16:0|0}}
+{{patchnote|Map| |16|1}}
+{{patchnote|To map| |14|1}}
+{{patchnote|To scene| |GrasslandsC|1}}
+{{patchnote|X| |529|1}}
+{{patchnote|Y| |354|1}}
+{{patchnote/bold|16:1|0}}
+{{patchnote|Map| |16|1}}
+{{patchnote|To map| |19|1}}
+{{patchnote|To scene| |JungleB|1}}
+{{patchnote|X| |31|1}}
+{{patchnote|Y| |238|1}}
+{{patchnote|Requirement| |60|1}}
+{{patchnote/bold|16:2|0}}
+{{patchnote|Map| |16|1}}
+{{patchnote|To map| |13|1}}
+{{patchnote|To scene| |TreeInteriorA|1}}
+{{patchnote|X| |1468|1}}
+{{patchnote|Y| |89|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |3000|1}}
+{{patchnote/bold|17:0|0}}
+{{patchnote|Map| |17|1}}
+{{patchnote|To map| |14|1}}
+{{patchnote|To scene| |GrasslandsC|1}}
+{{patchnote|X| |817|1}}
+{{patchnote|Y| |244|1}}
+{{patchnote/bold|18:0|0}}
+{{patchnote|Map| |18|1}}
+{{patchnote|To map| |13|1}}
+{{patchnote|To scene| |TreeInteriorA|1}}
+{{patchnote|X| |446|1}}
+{{patchnote|Y| |955|1}}
+{{patchnote/bold|18:1|0}}
+{{patchnote|Map| |18|1}}
+{{patchnote|To map| |31|1}}
+{{patchnote|To scene| |TreeInteriorC|1}}
+{{patchnote|X| |498|1}}
+{{patchnote|Y| |52|1}}
+{{patchnote|Requirement| |5000|1}}
+{{patchnote/bold|19:0|0}}
+{{patchnote|Map| |19|1}}
+{{patchnote|To map| |16|1}}
+{{patchnote|To scene| |JungleA|1}}
+{{patchnote|X| |883|1}}
+{{patchnote|Y| |273|1}}
+{{patchnote/bold|19:1|0}}
+{{patchnote|Map| |19|1}}
+{{patchnote|To map| |24|1}}
+{{patchnote|To scene| |JungleC|1}}
+{{patchnote|X| |87|1}}
+{{patchnote|Y| |597|1}}
+{{patchnote|Requirement| |90|1}}
+{{patchnote/bold|20:0|0}}
+{{patchnote|Map| |20|1}}
+{{patchnote|To map| |20|1}}
+{{patchnote|To scene| |TutorialA|1}}
+{{patchnote|X| |20|1}}
+{{patchnote|Y| |324|1}}
+{{patchnote/bold|20:1|0}}
+{{patchnote|Map| |20|1}}
+{{patchnote|To map| |21|1}}
+{{patchnote|To scene| |TutorialB|1}}
+{{patchnote|X| |905|1}}
+{{patchnote|Y| |274|1}}
+{{patchnote|Requirement| |7|1}}
+{{patchnote/bold|21:0|0}}
+{{patchnote|Map| |21|1}}
+{{patchnote|To map| |20|1}}
+{{patchnote|To scene| |TutorialA|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Y| |211|1}}
+{{patchnote/bold|21:1|0}}
+{{patchnote|Map| |21|1}}
+{{patchnote|To map| |22|1}}
+{{patchnote|To scene| |TutorialC|1}}
+{{patchnote|X| |905|1}}
+{{patchnote|Y| |319|1}}
+{{patchnote|Requirement| |5|1}}
+{{patchnote/bold|22:0|0}}
+{{patchnote|Map| |22|1}}
+{{patchnote|To map| |13|1}}
+{{patchnote|To scene| |TreeInteriorA|1}}
+{{patchnote|X| |10|1}}
+{{patchnote|Y| |318|1}}
+{{patchnote/bold|24:0|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|To map| |19|1}}
+{{patchnote|To scene| |JungleB|1}}
+{{patchnote|X| |1440|1}}
+{{patchnote|Y| |352|1}}
+{{patchnote/bold|24:1|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|To map| |26|1}}
+{{patchnote|To scene| |ForestA|1}}
+{{patchnote|X| |69|1}}
+{{patchnote|Y| |458|1}}
+{{patchnote|Requirement| |120|1}}
+{{patchnote/bold|24:2|0}}
+{{patchnote|Map| |24|1}}
+{{patchnote|To map| |37|1}}
+{{patchnote|To scene| |JungleGAME|1}}
+{{patchnote|X| |115|1}}
+{{patchnote|Y| |115|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |2000|1}}
+{{patchnote/bold|26:0|0}}
+{{patchnote|Map| |26|1}}
+{{patchnote|To map| |24|1}}
+{{patchnote|To scene| |JungleC|1}}
+{{patchnote|X| |477|1}}
+{{patchnote|Y| |44|1}}
+{{patchnote/bold|26:1|0}}
+{{patchnote|Map| |26|1}}
+{{patchnote|To map| |27|1}}
+{{patchnote|To scene| |ForestB|1}}
+{{patchnote|X| |433|1}}
+{{patchnote|Y| |1135|1}}
+{{patchnote|Requirement| |130|1}}
+{{patchnote/bold|27:0|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|To map| |26|1}}
+{{patchnote|To scene| |ForestA|1}}
+{{patchnote|X| |231|1}}
+{{patchnote|Y| |61|1}}
+{{patchnote/bold|27:1|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|To map| |37|1}}
+{{patchnote|To scene| |JungleGAME|1}}
+{{patchnote|X| |780|1}}
+{{patchnote|Y| |280|1}}
+{{patchnote|Requirement| |30|1}}
+{{patchnote/bold|27:2|0}}
+{{patchnote|Map| |27|1}}
+{{patchnote|To map| |28|1}}
+{{patchnote|To scene| |ForestC|1}}
+{{patchnote|X| |43|1}}
+{{patchnote|Y| |833|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |4200|1}}
+{{patchnote/bold|28:0|0}}
+{{patchnote|Map| |28|1}}
+{{patchnote|To map| |27|1}}
+{{patchnote|To scene| |ForestB|1}}
+{{patchnote|X| |820|1}}
+{{patchnote|Y| |69|1}}
+{{patchnote/bold|29:0|0}}
+{{patchnote|Map| |29|1}}
+{{patchnote|To map| |27|1}}
+{{patchnote|To scene| |ForestB|1}}
+{{patchnote|X| |16|1}}
+{{patchnote|Y| |471|1}}
+{{patchnote/bold|30:0|0}}
+{{patchnote|Map| |30|1}}
+{{patchnote|To map| |13|1}}
+{{patchnote|To scene| |TreeInteriorA|1}}
+{{patchnote|X| |514|1}}
+{{patchnote|Y| |90|1}}
+{{patchnote/bold|31:0|0}}
+{{patchnote|Map| |31|1}}
+{{patchnote|To map| |18|1}}
+{{patchnote|To scene| |TreeInteriorB|1}}
+{{patchnote|X| |37|1}}
+{{patchnote|Y| |361|1}}
+{{patchnote/bold|32:0|0}}
+{{patchnote|Map| |32|1}}
+{{patchnote|To map| |12|1}}
+{{patchnote|To scene| |MininggE|1}}
+{{patchnote|X| |152|1}}
+{{patchnote|Y| |89|1}}
+{{patchnote/bold|36:0|0}}
+{{patchnote|Map| |36|1}}
+{{patchnote|To map| |2|1}}
+{{patchnote|To scene| |GrasslandsB|1}}
+{{patchnote|X| |718|1}}
+{{patchnote|Y| |288|1}}
+{{patchnote/bold|37:0|0}}
+{{patchnote|Map| |37|1}}
+{{patchnote|To scene| |PREVIOUSMAP|1}}
+{{patchnote|X| |426|1}}
+{{patchnote|Y| |582|1}}
+{{patchnote/bold|38:0|0}}
+{{patchnote|Map| |38|1}}
+{{patchnote|To map| |9|1}}
+{{patchnote|To scene| |SewerC|1}}
+{{patchnote|X| |806|1}}
+{{patchnote|Y| |95|1}}
+{{patchnote/bold|39:0|0}}
+{{patchnote|Map| |39|1}}
+{{patchnote|To map| |2|1}}
+{{patchnote|To scene| |GrasslandsB|1}}
+{{patchnote|X| |17|1}}
+{{patchnote|Y| |345|1}}
+{{patchnote/bold|42:0|0}}
+{{patchnote|Map| |42|1}}
+{{patchnote|To map| |17|1}}
+{{patchnote|To scene| |GrasslandsD|1}}
+{{patchnote|X| |60|1}}
+{{patchnote|Y| |306|1}}
+{{patchnote/bold|43:0|0}}
+{{patchnote|Map| |43|1}}
+{{patchnote|To scene| |PREVIOUSMAP|1}}
+{{patchnote|X| |12|1}}
+{{patchnote|Y| |532|1}}
+{{patchnote/bold|50:0|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|To map| |54|1}}
+{{patchnote|To scene| |zFishingA|1}}
+{{patchnote|X| |12|1}}
+{{patchnote|Y| |342|1}}
+{{patchnote/bold|50:1|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|To map| |100|1}}
+{{patchnote|To scene| |ySnowaTown|1}}
+{{patchnote|X| |327|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote|Requirement| |1|1}}
+{{patchnote/bold|50:2|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|To map| |51|1}}
+{{patchnote|To scene| |zDesertCalmA|1}}
+{{patchnote|X| |1019|1}}
+{{patchnote|Y| |341|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|50:3|0}}
+{{patchnote|Map| |50|1}}
+{{patchnote|To scene| |GrasslandaTown|1}}
+{{patchnote|X| |640|1}}
+{{patchnote|Y| |341|1}}
+{{patchnote|Portal id| |2|1}}
+{{patchnote/bold|51:0|0}}
+{{patchnote|Map| |51|1}}
+{{patchnote|To map| |50|1}}
+{{patchnote|To scene| |zDesertaTown|1}}
+{{patchnote|X| |6|1}}
+{{patchnote|Y| |323|1}}
+{{patchnote/bold|51:1|0}}
+{{patchnote|Map| |51|1}}
+{{patchnote|To map| |52|1}}
+{{patchnote|To scene| |zDesertCalmB|1}}
+{{patchnote|X| |1150|1}}
+{{patchnote|Y| |271|1}}
+{{patchnote|Requirement| |100|1}}
+{{patchnote/bold|52:0|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|To map| |51|1}}
+{{patchnote|To scene| |zDesertCalmA|1}}
+{{patchnote|X| |6|1}}
+{{patchnote|Y| |255|1}}
+{{patchnote/bold|52:1|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|To map| |53|1}}
+{{patchnote|To scene| |zDesertCalmC|1}}
+{{patchnote|X| |905|1}}
+{{patchnote|Y| |254|1}}
+{{patchnote|Requirement| |120|1}}
+{{patchnote/bold|52:2|0}}
+{{patchnote|Map| |52|1}}
+{{patchnote|To map| |67|1}}
+{{patchnote|To scene| |zDesertCavernA|1}}
+{{patchnote|X| |425|1}}
+{{patchnote|Y| |927|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |1000|1}}
+{{patchnote/bold|53:0|0}}
+{{patchnote|Map| |53|1}}
+{{patchnote|To map| |52|1}}
+{{patchnote|To scene| |zDesertCalmB|1}}
+{{patchnote|X| |8|1}}
+{{patchnote|Y| |599|1}}
+{{patchnote/bold|53:1|0}}
+{{patchnote|Map| |53|1}}
+{{patchnote|To map| |57|1}}
+{{patchnote|To scene| |zDesertMildA|1}}
+{{patchnote|X| |1059|1}}
+{{patchnote|Y| |232|1}}
+{{patchnote|Requirement| |150|1}}
+{{patchnote/bold|54:0|0}}
+{{patchnote|Map| |54|1}}
+{{patchnote|To map| |50|1}}
+{{patchnote|To scene| |zDesertaTown|1}}
+{{patchnote|X| |1191|1}}
+{{patchnote|Y| |220|1}}
+{{patchnote/bold|54:1|0}}
+{{patchnote|Map| |54|1}}
+{{patchnote|To map| |55|1}}
+{{patchnote|To scene| |zFishingB|1}}
+{{patchnote|X| |5|1}}
+{{patchnote|Y| |301|1}}
+{{patchnote|Requirement| |15|1}}
+{{patchnote/bold|55:0|0}}
+{{patchnote|Map| |55|1}}
+{{patchnote|To map| |54|1}}
+{{patchnote|To scene| |zFishingA|1}}
+{{patchnote|X| |1482|1}}
+{{patchnote|Y| |299|1}}
+{{patchnote/bold|55:1|0}}
+{{patchnote|Map| |55|1}}
+{{patchnote|To map| |61|1}}
+{{patchnote|To scene| |zFishingC|1}}
+{{patchnote|X| |13|1}}
+{{patchnote|Y| |302|1}}
+{{patchnote|Requirement| |30|1}}
+{{patchnote/bold|57:0|0}}
+{{patchnote|Map| |57|1}}
+{{patchnote|To map| |53|1}}
+{{patchnote|To scene| |zDesertCalmC|1}}
+{{patchnote|X| |1229|1}}
+{{patchnote|Y| |359|1}}
+{{patchnote/bold|57:1|0}}
+{{patchnote|Map| |57|1}}
+{{patchnote|To map| |58|1}}
+{{patchnote|To scene| |zDesertMildB|1}}
+{{patchnote|X| |39|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote|Requirement| |200|1}}
+{{patchnote/bold|58:0|0}}
+{{patchnote|Map| |58|1}}
+{{patchnote|To map| |57|1}}
+{{patchnote|To scene| |zDesertMildA|1}}
+{{patchnote|X| |896|1}}
+{{patchnote|Y| |515|1}}
+{{patchnote/bold|58:1|0}}
+{{patchnote|Map| |58|1}}
+{{patchnote|To map| |59|1}}
+{{patchnote|To scene| |zDesertMildC|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Y| |196|1}}
+{{patchnote|Requirement| |250|1}}
+{{patchnote/bold|59:0|0}}
+{{patchnote|Map| |59|1}}
+{{patchnote|To map| |58|1}}
+{{patchnote|To scene| |zDesertMildB|1}}
+{{patchnote|X| |1228|1}}
+{{patchnote|Y| |597|1}}
+{{patchnote/bold|59:1|0}}
+{{patchnote|Map| |59|1}}
+{{patchnote|To map| |60|1}}
+{{patchnote|To scene| |zDesertMildD|1}}
+{{patchnote|X| |10|1}}
+{{patchnote|Y| |203|1}}
+{{patchnote|Requirement| |300|1}}
+{{patchnote/bold|60:0|0}}
+{{patchnote|Map| |60|1}}
+{{patchnote|To map| |59|1}}
+{{patchnote|To scene| |zDesertMildC|1}}
+{{patchnote|X| |21|1}}
+{{patchnote|Y| |156|1}}
+{{patchnote/bold|60:1|0}}
+{{patchnote|Map| |60|1}}
+{{patchnote|To map| |62|1}}
+{{patchnote|To scene| |zDesertNightA|1}}
+{{patchnote|X| |1725|1}}
+{{patchnote|Y| |117|1}}
+{{patchnote/bold|61:0|0}}
+{{patchnote|Map| |61|1}}
+{{patchnote|To map| |55|1}}
+{{patchnote|To scene| |zFishingB|1}}
+{{patchnote|X| |1282|1}}
+{{patchnote|Y| |239|1}}
+{{patchnote/bold|62:0|0}}
+{{patchnote|Map| |62|1}}
+{{patchnote|To map| |60|1}}
+{{patchnote|To scene| |zDesertMildD|1}}
+{{patchnote|X| |259|1}}
+{{patchnote|Y| |496|1}}
+{{patchnote/bold|62:1|0}}
+{{patchnote|Map| |62|1}}
+{{patchnote|To map| |63|1}}
+{{patchnote|To scene| |zDesertNightB|1}}
+{{patchnote|X| |1277|1}}
+{{patchnote|Y| |462|1}}
+{{patchnote|Requirement| |1000|1}}
+{{patchnote/bold|63:0|0}}
+{{patchnote|Map| |63|1}}
+{{patchnote|To map| |62|1}}
+{{patchnote|To scene| |zDesertNightA|1}}
+{{patchnote|X| |19|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote/bold|63:1|0}}
+{{patchnote|Map| |63|1}}
+{{patchnote|To map| |64|1}}
+{{patchnote|To scene| |zDesertNightC|1}}
+{{patchnote|X| |1523|1}}
+{{patchnote|Y| |328|1}}
+{{patchnote|Requirement| |2000|1}}
+{{patchnote/bold|64:0|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|To map| |63|1}}
+{{patchnote|To scene| |zDesertNightB|1}}
+{{patchnote|X| |503|1}}
+{{patchnote|Y| |687|1}}
+{{patchnote/bold|64:1|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|To map| |65|1}}
+{{patchnote|To scene| |zDesertNightD|1}}
+{{patchnote|X| |1170|1}}
+{{patchnote|Y| |894|1}}
+{{patchnote/bold|64:2|0}}
+{{patchnote|Map| |64|1}}
+{{patchnote|To map| |69|1}}
+{{patchnote|To scene| |zDesertMummy|1}}
+{{patchnote|X| |236|1}}
+{{patchnote|Y| |538|1}}
+{{patchnote/bold|65:0|0}}
+{{patchnote|Map| |65|1}}
+{{patchnote|To map| |64|1}}
+{{patchnote|To scene| |zDesertNightC|1}}
+{{patchnote|X| |432|1}}
+{{patchnote|Y| |196|1}}
+{{patchnote/bold|66:0|0}}
+{{patchnote|Map| |66|1}}
+{{patchnote|To map| |65|1}}
+{{patchnote|To scene| |zDesertNightD|1}}
+{{patchnote|X| |1329|1}}
+{{patchnote|Y| |352|1}}
+{{patchnote/bold|67:0|0}}
+{{patchnote|Map| |67|1}}
+{{patchnote|To map| |52|1}}
+{{patchnote|To scene| |zDesertCalmB|1}}
+{{patchnote|X| |565|1}}
+{{patchnote|Y| |337|1}}
+{{patchnote/bold|67:1|0}}
+{{patchnote|Map| |67|1}}
+{{patchnote|To map| |70|1}}
+{{patchnote|To scene| |zDesertCavernB|1}}
+{{patchnote|X| |799|1}}
+{{patchnote|Y| |331|1}}
+{{patchnote/bold|68:0|0}}
+{{patchnote|Map| |68|1}}
+{{patchnote|To map| |52|1}}
+{{patchnote|To scene| |zDesertCalmB|1}}
+{{patchnote|X| |840|1}}
+{{patchnote|Y| |130|1}}
+{{patchnote/bold|69:0|0}}
+{{patchnote|Map| |69|1}}
+{{patchnote|To map| |64|1}}
+{{patchnote|To scene| |zDesertNightC|1}}
+{{patchnote|X| |195|1}}
+{{patchnote|Y| |72|1}}
+{{patchnote/bold|70:0|0}}
+{{patchnote|Map| |70|1}}
+{{patchnote|To map| |67|1}}
+{{patchnote|To scene| |zDesertCavernA|1}}
+{{patchnote|X| |833|1}}
+{{patchnote|Y| |336|1}}
+{{patchnote/bold|71:0|0}}
+{{patchnote|Map| |71|1}}
+{{patchnote|To map| |67|1}}
+{{patchnote|To scene| |zDesertCavernA|1}}
+{{patchnote|X| |1139|1}}
+{{patchnote|Y| |530|1}}
+{{patchnote/bold|72:0|0}}
+{{patchnote|Map| |72|1}}
+{{patchnote|To map| |72|1}}
+{{patchnote|To scene| |zFishingD|1}}
+{{patchnote|X| |1211|1}}
+{{patchnote|Y| |184|1}}
+{{patchnote/bold|73:0|0}}
+{{patchnote|Map| |73|1}}
+{{patchnote|To map| |53|1}}
+{{patchnote|To scene| |zDesertCalmC|1}}
+{{patchnote|X| |118|1}}
+{{patchnote|Y| |334|1}}
+{{patchnote/bold|100:0|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|To map| |101|1}}
+{{patchnote|To scene| |ySnowA1|1}}
+{{patchnote|X| |1221|1}}
+{{patchnote|Y| |435|1}}
+{{patchnote/bold|100:1|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|To map| |150|1}}
+{{patchnote|To scene| |xSpaceaaTown|1}}
+{{patchnote|X| |135|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote/bold|100:2|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|To map| |102|1}}
+{{patchnote|To scene| |ySnowZ1|1}}
+{{patchnote|X| |22|1}}
+{{patchnote|Y| |668|1}}
+{{patchnote/bold|100:3|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|To map| |50|1}}
+{{patchnote|To scene| |zDesertaTown|1}}
+{{patchnote|X| |964|1}}
+{{patchnote|Y| |668|1}}
+{{patchnote/bold|100:4|0}}
+{{patchnote|Map| |100|1}}
+{{patchnote|To map| |118|1}}
+{{patchnote|To scene| |ySnowA4|1}}
+{{patchnote|X| |598|1}}
+{{patchnote|Y| |599|1}}
+{{patchnote/bold|101:0|0}}
+{{patchnote|Map| |101|1}}
+{{patchnote|To map| |100|1}}
+{{patchnote|To scene| |ySnowaTown|1}}
+{{patchnote|X| |557|1}}
+{{patchnote|Y| |601|1}}
+{{patchnote/bold|101:1|0}}
+{{patchnote|Map| |101|1}}
+{{patchnote|To map| |103|1}}
+{{patchnote|To scene| |ySnowA2|1}}
+{{patchnote|X| |581|1}}
+{{patchnote|Y| |88|1}}
+{{patchnote|Requirement| |1000|1}}
+{{patchnote/bold|102:0|0}}
+{{patchnote|Map| |102|1}}
+{{patchnote|To map| |100|1}}
+{{patchnote|To scene| |ySnowaTown|1}}
+{{patchnote|X| |1284|1}}
+{{patchnote|Y| |534|1}}
+{{patchnote/bold|103:0|0}}
+{{patchnote|Map| |103|1}}
+{{patchnote|To map| |101|1}}
+{{patchnote|To scene| |ySnowA1|1}}
+{{patchnote|X| |83|1}}
+{{patchnote|Y| |508|1}}
+{{patchnote/bold|103:1|0}}
+{{patchnote|Map| |103|1}}
+{{patchnote|To map| |104|1}}
+{{patchnote|To scene| |ySnowA3|1}}
+{{patchnote|X| |891|1}}
+{{patchnote|Y| |144|1}}
+{{patchnote|Requirement| |2000|1}}
+{{patchnote/bold|104:0|0}}
+{{patchnote|Map| |104|1}}
+{{patchnote|To map| |103|1}}
+{{patchnote|To scene| |ySnowA2|1}}
+{{patchnote|X| |125|1}}
+{{patchnote|Y| |371|1}}
+{{patchnote/bold|104:1|0}}
+{{patchnote|Map| |104|1}}
+{{patchnote|To map| |105|1}}
+{{patchnote|To scene| |ySnowB1|1}}
+{{patchnote|X| |1145|1}}
+{{patchnote|Y| |563|1}}
+{{patchnote|Requirement| |3000|1}}
+{{patchnote/bold|104:2|0}}
+{{patchnote|Map| |104|1}}
+{{patchnote|To map| |116|1}}
+{{patchnote|To scene| |ySnowD1|1}}
+{{patchnote|X| |645|1}}
+{{patchnote|Y| |59|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |100000|1}}
+{{patchnote/bold|105:0|0}}
+{{patchnote|Map| |105|1}}
+{{patchnote|To map| |104|1}}
+{{patchnote|To scene| |ySnowA3|1}}
+{{patchnote|X| |43|1}}
+{{patchnote|Y| |46|1}}
+{{patchnote/bold|105:1|0}}
+{{patchnote|Map| |105|1}}
+{{patchnote|To map| |106|1}}
+{{patchnote|To scene| |ySnowB2|1}}
+{{patchnote|X| |890|1}}
+{{patchnote|Y| |265|1}}
+{{patchnote|Requirement| |4000|1}}
+{{patchnote/bold|106:0|0}}
+{{patchnote|Map| |106|1}}
+{{patchnote|To map| |105|1}}
+{{patchnote|To scene| |ySnowB1|1}}
+{{patchnote|X| |92|1}}
+{{patchnote|Y| |142|1}}
+{{patchnote/bold|106:1|0}}
+{{patchnote|Map| |106|1}}
+{{patchnote|To map| |107|1}}
+{{patchnote|To scene| |ySnowB3|1}}
+{{patchnote|X| |833|1}}
+{{patchnote|Y| |482|1}}
+{{patchnote|Requirement| |6000|1}}
+{{patchnote/bold|107:0|0}}
+{{patchnote|Map| |107|1}}
+{{patchnote|To map| |106|1}}
+{{patchnote|To scene| |ySnowB2|1}}
+{{patchnote|X| |9|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote/bold|107:1|0}}
+{{patchnote|Map| |107|1}}
+{{patchnote|To map| |108|1}}
+{{patchnote|To scene| |ySnowB4|1}}
+{{patchnote|X| |1830|1}}
+{{patchnote|Y| |385|1}}
+{{patchnote|Requirement| |8000|1}}
+{{patchnote/bold|108:0|0}}
+{{patchnote|Map| |108|1}}
+{{patchnote|To map| |107|1}}
+{{patchnote|To scene| |ySnowB3|1}}
+{{patchnote|X| |12|1}}
+{{patchnote|Y| |351|1}}
+{{patchnote/bold|108:1|0}}
+{{patchnote|Map| |108|1}}
+{{patchnote|To map| |109|1}}
+{{patchnote|To scene| |ySnowB5|1}}
+{{patchnote|X| |1166|1}}
+{{patchnote|Y| |87|1}}
+{{patchnote|Requirement| |11000|1}}
+{{patchnote/bold|109:0|0}}
+{{patchnote|Map| |109|1}}
+{{patchnote|To map| |108|1}}
+{{patchnote|To scene| |ySnowB4|1}}
+{{patchnote|X| |532|1}}
+{{patchnote|Y| |925|1}}
+{{patchnote/bold|109:1|0}}
+{{patchnote|Map| |109|1}}
+{{patchnote|To map| |110|1}}
+{{patchnote|To scene| |ySnowC1|1}}
+{{patchnote|X| |648|1}}
+{{patchnote|Y| |112|1}}
+{{patchnote|Requirement| |15000|1}}
+{{patchnote/bold|110:0|0}}
+{{patchnote|Map| |110|1}}
+{{patchnote|To map| |109|1}}
+{{patchnote|To scene| |ySnowB5|1}}
+{{patchnote|X| |855|1}}
+{{patchnote|Y| |529|1}}
+{{patchnote/bold|110:1|0}}
+{{patchnote|Map| |110|1}}
+{{patchnote|To map| |111|1}}
+{{patchnote|To scene| |ySnowC2|1}}
+{{patchnote|X| |40|1}}
+{{patchnote|Y| |50|1}}
+{{patchnote|Requirement| |18000|1}}
+{{patchnote/bold|111:0|0}}
+{{patchnote|Map| |111|1}}
+{{patchnote|To map| |110|1}}
+{{patchnote|To scene| |ySnowC1|1}}
+{{patchnote|X| |1139|1}}
+{{patchnote|Y| |530|1}}
+{{patchnote/bold|111:1|0}}
+{{patchnote|Map| |111|1}}
+{{patchnote|To map| |112|1}}
+{{patchnote|To scene| |ySnowC3|1}}
+{{patchnote|X| |81|1}}
+{{patchnote|Y| |105|1}}
+{{patchnote|Requirement| |22000|1}}
+{{patchnote/bold|112:0|0}}
+{{patchnote|Map| |112|1}}
+{{patchnote|To map| |111|1}}
+{{patchnote|To scene| |ySnowC2|1}}
+{{patchnote|X| |800|1}}
+{{patchnote|Y| |773|1}}
+{{patchnote/bold|112:1|0}}
+{{patchnote|Map| |112|1}}
+{{patchnote|To map| |113|1}}
+{{patchnote|To scene| |ySnowC4|1}}
+{{patchnote|X| |574|1}}
+{{patchnote|Y| |601|1}}
+{{patchnote|Requirement| |35000|1}}
+{{patchnote/bold|113:0|0}}
+{{patchnote|Map| |113|1}}
+{{patchnote|To map| |112|1}}
+{{patchnote|To scene| |ySnowC3|1}}
+{{patchnote|X| |269|1}}
+{{patchnote|Y| |443|1}}
+{{patchnote/bold|114:0|0}}
+{{patchnote|Map| |114|1}}
+{{patchnote|To map| |113|1}}
+{{patchnote|To scene| |ySnowC4|1}}
+{{patchnote|X| |1336|1}}
+{{patchnote|Y| |464|1}}
+{{patchnote/bold|115:0|0}}
+{{patchnote|Map| |115|1}}
+{{patchnote|To map| |103|1}}
+{{patchnote|To scene| |ySnowA2|1}}
+{{patchnote|X| |77|1}}
+{{patchnote|Y| |382|1}}
+{{patchnote/bold|116:0|0}}
+{{patchnote|Map| |116|1}}
+{{patchnote|To map| |104|1}}
+{{patchnote|To scene| |ySnowA3|1}}
+{{patchnote|X| |732|1}}
+{{patchnote|Y| |638|1}}
+{{patchnote/bold|116:1|0}}
+{{patchnote|Map| |116|1}}
+{{patchnote|To map| |117|1}}
+{{patchnote|To scene| |ySnowD2|1}}
+{{patchnote|X| |104|1}}
+{{patchnote|Y| |75|1}}
+{{patchnote|Requirement| |250000|1}}
+{{patchnote/bold|117:0|0}}
+{{patchnote|Map| |117|1}}
+{{patchnote|To map| |116|1}}
+{{patchnote|To scene| |ySnowD1|1}}
+{{patchnote|X| |314|1}}
+{{patchnote|Y| |368|1}}
+{{patchnote/bold|118:0|0}}
+{{patchnote|Map| |118|1}}
+{{patchnote|To map| |100|1}}
+{{patchnote|To scene| |ySnowaTown|1}}
+{{patchnote|X| |900|1}}
+{{patchnote|Y| |348|1}}
+{{patchnote/bold|119:0|0}}
+{{patchnote|Map| |119|1}}
+{{patchnote|To map| |118|1}}
+{{patchnote|To scene| |ySnowA4|1}}
+{{patchnote|X| |580|1}}
+{{patchnote|Y| |925|1}}
+{{patchnote/bold|120:0|0}}
+{{patchnote|Map| |120|1}}
+{{patchnote|To map| |117|1}}
+{{patchnote|To scene| |ySnowD2|1}}
+{{patchnote|X| |522|1}}
+{{patchnote|Y| |377|1}}
+{{patchnote/bold|150:0|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|To map| |100|1}}
+{{patchnote|To scene| |ySnowaTown|1}}
+{{patchnote|X| |1239|1}}
+{{patchnote|Y| |785|1}}
+{{patchnote/bold|150:1|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|To map| |200|1}}
+{{patchnote|To scene| |wLavaaTown|1}}
+{{patchnote|X| |1867|1}}
+{{patchnote|Y| |343|1}}
+{{patchnote|Requirement| |1|1}}
+{{patchnote/bold|150:2|0}}
+{{patchnote|Map| |150|1}}
+{{patchnote|To map| |151|1}}
+{{patchnote|To scene| |xSpaceA1|1}}
+{{patchnote|X| |1235|1}}
+{{patchnote|Y| |307|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|151:0|0}}
+{{patchnote|Map| |151|1}}
+{{patchnote|To map| |150|1}}
+{{patchnote|To scene| |xSpaceaaTown|1}}
+{{patchnote|X| |879|1}}
+{{patchnote|Y| |188|1}}
+{{patchnote/bold|151:1|0}}
+{{patchnote|Map| |151|1}}
+{{patchnote|To map| |152|1}}
+{{patchnote|To scene| |xSpaceA2|1}}
+{{patchnote|X| |30|1}}
+{{patchnote|Y| |330|1}}
+{{patchnote|Requirement| |5000|1}}
+{{patchnote/bold|152:0|0}}
+{{patchnote|Map| |152|1}}
+{{patchnote|To map| |151|1}}
+{{patchnote|To scene| |xSpaceA1|1}}
+{{patchnote|X| |1139|1}}
+{{patchnote|Y| |132|1}}
+{{patchnote/bold|152:1|0}}
+{{patchnote|Map| |152|1}}
+{{patchnote|To map| |153|1}}
+{{patchnote|To scene| |xSpaceA3|1}}
+{{patchnote|X| |468|1}}
+{{patchnote|Y| |570|1}}
+{{patchnote|Requirement| |12000|1}}
+{{patchnote/bold|153:0|0}}
+{{patchnote|Map| |153|1}}
+{{patchnote|To map| |152|1}}
+{{patchnote|To scene| |xSpaceA2|1}}
+{{patchnote|X| |830|1}}
+{{patchnote|Y| |530|1}}
+{{patchnote/bold|153:1|0}}
+{{patchnote|Map| |153|1}}
+{{patchnote|To map| |154|1}}
+{{patchnote|To scene| |xSpaceA4|1}}
+{{patchnote|X| |30|1}}
+{{patchnote|Y| |240|1}}
+{{patchnote|Requirement| |18000|1}}
+{{patchnote/bold|154:0|0}}
+{{patchnote|Map| |154|1}}
+{{patchnote|To map| |153|1}}
+{{patchnote|To scene| |xSpaceA3|1}}
+{{patchnote|X| |1335|1}}
+{{patchnote|Y| |352|1}}
+{{patchnote/bold|154:1|0}}
+{{patchnote|Map| |154|1}}
+{{patchnote|To map| |155|1}}
+{{patchnote|To scene| |xSpaceB1|1}}
+{{patchnote|X| |113|1}}
+{{patchnote|Y| |283|1}}
+{{patchnote|Requirement| |25000|1}}
+{{patchnote/bold|155:0|0}}
+{{patchnote|Map| |155|1}}
+{{patchnote|To map| |154|1}}
+{{patchnote|To scene| |xSpaceA4|1}}
+{{patchnote|X| |1044|1}}
+{{patchnote|Y| |194|1}}
+{{patchnote/bold|155:1|0}}
+{{patchnote|Map| |155|1}}
+{{patchnote|To map| |156|1}}
+{{patchnote|To scene| |xSpaceB2|1}}
+{{patchnote|X| |44|1}}
+{{patchnote|Y| |307|1}}
+{{patchnote|Requirement| |40000|1}}
+{{patchnote/bold|156:0|0}}
+{{patchnote|Map| |156|1}}
+{{patchnote|To map| |155|1}}
+{{patchnote|To scene| |xSpaceB1|1}}
+{{patchnote|X| |611|1}}
+{{patchnote|Y| |452|1}}
+{{patchnote/bold|156:1|0}}
+{{patchnote|Map| |156|1}}
+{{patchnote|To map| |157|1}}
+{{patchnote|To scene| |xSpaceB3|1}}
+{{patchnote|X| |522|1}}
+{{patchnote|Y| |146|1}}
+{{patchnote|Requirement| |60000|1}}
+{{patchnote/bold|157:0|0}}
+{{patchnote|Map| |157|1}}
+{{patchnote|To map| |156|1}}
+{{patchnote|To scene| |xSpaceB2|1}}
+{{patchnote|X| |1264|1}}
+{{patchnote|Y| |334|1}}
+{{patchnote/bold|157:1|0}}
+{{patchnote|Map| |157|1}}
+{{patchnote|To map| |158|1}}
+{{patchnote|To scene| |xSpaceB4|1}}
+{{patchnote|X| |65|1}}
+{{patchnote|Y| |163|1}}
+{{patchnote|Requirement| |90000|1}}
+{{patchnote/bold|158:0|0}}
+{{patchnote|Map| |158|1}}
+{{patchnote|To map| |157|1}}
+{{patchnote|To scene| |xSpaceB3|1}}
+{{patchnote|X| |15|1}}
+{{patchnote|Y| |441|1}}
+{{patchnote/bold|158:1|0}}
+{{patchnote|Map| |158|1}}
+{{patchnote|To map| |159|1}}
+{{patchnote|To scene| |xSpaceB5|1}}
+{{patchnote|X| |1323|1}}
+{{patchnote|Y| |392|1}}
+{{patchnote|Requirement| |120000|1}}
+{{patchnote/bold|159:0|0}}
+{{patchnote|Map| |159|1}}
+{{patchnote|To map| |158|1}}
+{{patchnote|To scene| |xSpaceB4|1}}
+{{patchnote|X| |52|1}}
+{{patchnote|Y| |363|1}}
+{{patchnote/bold|159:1|0}}
+{{patchnote|Map| |159|1}}
+{{patchnote|To map| |160|1}}
+{{patchnote|To scene| |xSpaceC1|1}}
+{{patchnote|X| |1424|1}}
+{{patchnote|Y| |68|1}}
+{{patchnote|Requirement| |150000|1}}
+{{patchnote/bold|160:0|0}}
+{{patchnote|Map| |160|1}}
+{{patchnote|To map| |159|1}}
+{{patchnote|To scene| |xSpaceB5|1}}
+{{patchnote|X| |64|1}}
+{{patchnote|Y| |338|1}}
+{{patchnote/bold|160:1|0}}
+{{patchnote|Map| |160|1}}
+{{patchnote|To map| |161|1}}
+{{patchnote|To scene| |xSpaceC2|1}}
+{{patchnote|X| |951|1}}
+{{patchnote|Y| |197|1}}
+{{patchnote|Requirement| |190000|1}}
+{{patchnote/bold|161:0|0}}
+{{patchnote|Map| |161|1}}
+{{patchnote|To map| |160|1}}
+{{patchnote|To scene| |xSpaceC1|1}}
+{{patchnote|X| |695|1}}
+{{patchnote|Y| |996|1}}
+{{patchnote/bold|161:1|0}}
+{{patchnote|Map| |161|1}}
+{{patchnote|To map| |162|1}}
+{{patchnote|To scene| |xSpaceC3|1}}
+{{patchnote|X| |755|1}}
+{{patchnote|Y| |665|1}}
+{{patchnote|Requirement| |250000|1}}
+{{patchnote/bold|162:0|0}}
+{{patchnote|Map| |162|1}}
+{{patchnote|To map| |161|1}}
+{{patchnote|To scene| |xSpaceC2|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Y| |113|1}}
+{{patchnote/bold|162:1|0}}
+{{patchnote|Map| |162|1}}
+{{patchnote|To map| |163|1}}
+{{patchnote|To scene| |xSpaceC4|1}}
+{{patchnote|X| |681|1}}
+{{patchnote|Y| |491|1}}
+{{patchnote|Requirement| |300000|1}}
+{{patchnote/bold|163:0|0}}
+{{patchnote|Map| |163|1}}
+{{patchnote|To map| |162|1}}
+{{patchnote|To scene| |xSpaceC3|1}}
+{{patchnote|X| |446|1}}
+{{patchnote|Y| |144|1}}
+{{patchnote/bold|164:0|0}}
+{{patchnote|Map| |164|1}}
+{{patchnote|To map| |152|1}}
+{{patchnote|To scene| |xSpaceA2|1}}
+{{patchnote|X| |829|1}}
+{{patchnote|Y| |351|1}}
+{{patchnote/bold|165:0|0}}
+{{patchnote|Map| |165|1}}
+{{patchnote|To map| |163|1}}
+{{patchnote|To scene| |xSpaceC4|1}}
+{{patchnote|Y| |336|1}}
+{{patchnote/bold|166:0|0}}
+{{patchnote|Map| |166|1}}
+{{patchnote|To map| |161|1}}
+{{patchnote|To scene| |xSpaceC2|1}}
+{{patchnote|X| |10|1}}
+{{patchnote|Y| |999|1}}
+{{patchnote/bold|200:0|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|To map| |150|1}}
+{{patchnote|To scene| |xSpaceaaTown|1}}
+{{patchnote|X| |970|1}}
+{{patchnote|Y| |582|1}}
+{{patchnote/bold|200:1|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|To map| |250|1}}
+{{patchnote|To scene| |vSpiritaTown|1}}
+{{patchnote|X| |1385|1}}
+{{patchnote|Y| |342|1}}
+{{patchnote|Requirement| |1|1}}
+{{patchnote/bold|200:2|0}}
+{{patchnote|Map| |200|1}}
+{{patchnote|To map| |201|1}}
+{{patchnote|To scene| |wLavaA1|1}}
+{{patchnote|X| |329|1}}
+{{patchnote|Y| |805|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|201:0|0}}
+{{patchnote|Map| |201|1}}
+{{patchnote|To map| |200|1}}
+{{patchnote|To scene| |wLavaaTown|1}}
+{{patchnote|X| |859|1}}
+{{patchnote|Y| |166|1}}
+{{patchnote/bold|201:1|0}}
+{{patchnote|Map| |201|1}}
+{{patchnote|To map| |202|1}}
+{{patchnote|To scene| |wLavaA2|1}}
+{{patchnote|X| |60|1}}
+{{patchnote|Y| |480|1}}
+{{patchnote|Requirement| |15000|1}}
+{{patchnote/bold|202:0|0}}
+{{patchnote|Map| |202|1}}
+{{patchnote|To map| |201|1}}
+{{patchnote|To scene| |wLavaA1|1}}
+{{patchnote|X| |350|1}}
+{{patchnote|Y| |215|1}}
+{{patchnote/bold|202:1|0}}
+{{patchnote|Map| |202|1}}
+{{patchnote|To map| |203|1}}
+{{patchnote|To scene| |wLavaA3|1}}
+{{patchnote|X| |675|1}}
+{{patchnote|Y| |783|1}}
+{{patchnote|Requirement| |25000|1}}
+{{patchnote/bold|203:0|0}}
+{{patchnote|Map| |203|1}}
+{{patchnote|To map| |202|1}}
+{{patchnote|To scene| |wLavaA2|1}}
+{{patchnote|X| |168|1}}
+{{patchnote|Y| |195|1}}
+{{patchnote/bold|203:1|0}}
+{{patchnote|Map| |203|1}}
+{{patchnote|To map| |204|1}}
+{{patchnote|To scene| |wLavaA4|1}}
+{{patchnote|X| |91|1}}
+{{patchnote|Y| |617|1}}
+{{patchnote|Requirement| |40000|1}}
+{{patchnote/bold|203:2|0}}
+{{patchnote|Map| |203|1}}
+{{patchnote|To map| |216|1}}
+{{patchnote|To scene| |wLavaAhole|1}}
+{{patchnote|X| |800|1}}
+{{patchnote|Y| |278|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|204:0|0}}
+{{patchnote|Map| |204|1}}
+{{patchnote|To map| |203|1}}
+{{patchnote|To scene| |wLavaA3|1}}
+{{patchnote|X| |891|1}}
+{{patchnote|Y| |274|1}}
+{{patchnote/bold|204:1|0}}
+{{patchnote|Map| |204|1}}
+{{patchnote|To map| |205|1}}
+{{patchnote|To scene| |wLavaA5|1}}
+{{patchnote|X| |21|1}}
+{{patchnote|Y| |334|1}}
+{{patchnote|Requirement| |50000|1}}
+{{patchnote/bold|205:0|0}}
+{{patchnote|Map| |205|1}}
+{{patchnote|To map| |204|1}}
+{{patchnote|To scene| |wLavaA4|1}}
+{{patchnote|X| |1296|1}}
+{{patchnote|Y| |564|1}}
+{{patchnote/bold|205:1|0}}
+{{patchnote|Map| |205|1}}
+{{patchnote|To map| |206|1}}
+{{patchnote|To scene| |wLavaB1|1}}
+{{patchnote|X| |77|1}}
+{{patchnote|Y| |631|1}}
+{{patchnote|Requirement| |75000|1}}
+{{patchnote/bold|206:0|0}}
+{{patchnote|Map| |206|1}}
+{{patchnote|To map| |205|1}}
+{{patchnote|To scene| |wLavaA5|1}}
+{{patchnote|X| |1186|1}}
+{{patchnote|Y| |222|1}}
+{{patchnote/bold|206:1|0}}
+{{patchnote|Map| |206|1}}
+{{patchnote|To map| |207|1}}
+{{patchnote|To scene| |wLavaB2|1}}
+{{patchnote|X| |19|1}}
+{{patchnote|Y| |226|1}}
+{{patchnote|Requirement| |100000|1}}
+{{patchnote/bold|207:0|0}}
+{{patchnote|Map| |207|1}}
+{{patchnote|To map| |206|1}}
+{{patchnote|To scene| |wLavaB1|1}}
+{{patchnote|X| |886|1}}
+{{patchnote|Y| |567|1}}
+{{patchnote/bold|207:1|0}}
+{{patchnote|Map| |207|1}}
+{{patchnote|To map| |208|1}}
+{{patchnote|To scene| |wLavaB3|1}}
+{{patchnote|X| |31|1}}
+{{patchnote|Y| |58|1}}
+{{patchnote|Requirement| |200000|1}}
+{{patchnote/bold|208:0|0}}
+{{patchnote|Map| |208|1}}
+{{patchnote|To map| |207|1}}
+{{patchnote|To scene| |wLavaB2|1}}
+{{patchnote|X| |1209|1}}
+{{patchnote|Y| |142|1}}
+{{patchnote/bold|208:1|0}}
+{{patchnote|Map| |208|1}}
+{{patchnote|To map| |209|1}}
+{{patchnote|To scene| |wLavaB4|1}}
+{{patchnote|X| |75|1}}
+{{patchnote|Y| |332|1}}
+{{patchnote|Requirement| |300000|1}}
+{{patchnote/bold|209:0|0}}
+{{patchnote|Map| |209|1}}
+{{patchnote|To map| |208|1}}
+{{patchnote|To scene| |wLavaB3|1}}
+{{patchnote|X| |853|1}}
+{{patchnote|Y| |565|1}}
+{{patchnote/bold|209:1|0}}
+{{patchnote|Map| |209|1}}
+{{patchnote|To map| |210|1}}
+{{patchnote|To scene| |wLavaB5|1}}
+{{patchnote|X| |17|1}}
+{{patchnote|Y| |521|1}}
+{{patchnote|Requirement| |450000|1}}
+{{patchnote/bold|210:0|0}}
+{{patchnote|Map| |210|1}}
+{{patchnote|To map| |209|1}}
+{{patchnote|To scene| |wLavaB4|1}}
+{{patchnote|X| |1330|1}}
+{{patchnote|Y| |310|1}}
+{{patchnote/bold|210:1|0}}
+{{patchnote|Map| |210|1}}
+{{patchnote|To map| |211|1}}
+{{patchnote|To scene| |wLavaB6|1}}
+{{patchnote|X| |94|1}}
+{{patchnote|Y| |250|1}}
+{{patchnote|Requirement| |600000|1}}
+{{patchnote/bold|211:0|0}}
+{{patchnote|Map| |211|1}}
+{{patchnote|To map| |210|1}}
+{{patchnote|To scene| |wLavaB5|1}}
+{{patchnote|X| |1211|1}}
+{{patchnote|Y| |184|1}}
+{{patchnote/bold|211:1|0}}
+{{patchnote|Map| |211|1}}
+{{patchnote|To map| |212|1}}
+{{patchnote|To scene| |wLavaC1|1}}
+{{patchnote|X| |1157|1}}
+{{patchnote|Y| |655|1}}
+{{patchnote|Requirement| |1000000|1}}
+{{patchnote/bold|212:0|0}}
+{{patchnote|Map| |212|1}}
+{{patchnote|To map| |211|1}}
+{{patchnote|To scene| |wLavaB6|1}}
+{{patchnote|X| |101|1}}
+{{patchnote|Y| |67|1}}
+{{patchnote/bold|212:1|0}}
+{{patchnote|Map| |212|1}}
+{{patchnote|To map| |213|1}}
+{{patchnote|To scene| |wLavaC2|1}}
+{{patchnote|X| |1237|1}}
+{{patchnote|Y| |351|1}}
+{{patchnote|Requirement| |3000000|1}}
+{{patchnote/bold|213:0|0}}
+{{patchnote|Map| |213|1}}
+{{patchnote|To map| |212|1}}
+{{patchnote|To scene| |wLavaC1|1}}
+{{patchnote|X| |506|1}}
+{{patchnote|Y| |154|1}}
+{{patchnote/bold|214:0|0}}
+{{patchnote|Map| |214|1}}
+{{patchnote|To map| |211|1}}
+{{patchnote|To scene| |wLavaB6|1}}
+{{patchnote|X| |140|1}}
+{{patchnote|Y| |586|1}}
+{{patchnote/bold|215:0|0}}
+{{patchnote|Map| |215|1}}
+{{patchnote|To map| |202|1}}
+{{patchnote|To scene| |wLavaA2|1}}
+{{patchnote|X| |550|1}}
+{{patchnote|Y| |750|1}}
+{{patchnote/bold|216:0|0}}
+{{patchnote|Map| |216|1}}
+{{patchnote|To map| |203|1}}
+{{patchnote|To scene| |wLavaA3|1}}
+{{patchnote|X| |905|1}}
+{{patchnote|Y| |297|1}}
+{{patchnote/bold|250:0|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|To map| |200|1}}
+{{patchnote|To scene| |wLavaaTown|1}}
+{{patchnote|X| |1095|1}}
+{{patchnote|Y| |788|1}}
+{{patchnote/bold|250:1|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|To map| |300|1}}
+{{patchnote|To scene| |uAquaaTown|1}}
+{{patchnote|X| |2164|1}}
+{{patchnote|Y| |818|1}}
+{{patchnote|Requirement| |1|1}}
+{{patchnote/bold|250:2|0}}
+{{patchnote|Map| |250|1}}
+{{patchnote|To map| |251|1}}
+{{patchnote|To scene| |vSpiritA1|1}}
+{{patchnote|X| |31|1}}
+{{patchnote|Y| |813|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|251:0|0}}
+{{patchnote|Map| |251|1}}
+{{patchnote|To map| |250|1}}
+{{patchnote|To scene| |vSpiritaTown|1}}
+{{patchnote|X| |1315|1}}
+{{patchnote|Y| |430|1}}
+{{patchnote/bold|251:1|0}}
+{{patchnote|Map| |251|1}}
+{{patchnote|To map| |252|1}}
+{{patchnote|To scene| |vSpiritA2|1}}
+{{patchnote|X| |23|1}}
+{{patchnote|Y| |400|1}}
+{{patchnote|Requirement| |30000|1}}
+{{patchnote/bold|252:0|0}}
+{{patchnote|Map| |252|1}}
+{{patchnote|To map| |251|1}}
+{{patchnote|To scene| |vSpiritA1|1}}
+{{patchnote|X| |1154|1}}
+{{patchnote|Y| |260|1}}
+{{patchnote/bold|252:1|0}}
+{{patchnote|Map| |252|1}}
+{{patchnote|To map| |253|1}}
+{{patchnote|To scene| |vSpiritA3|1}}
+{{patchnote|X| |23|1}}
+{{patchnote|Y| |750|1}}
+{{patchnote|Requirement| |50000|1}}
+{{patchnote/bold|253:0|0}}
+{{patchnote|Map| |253|1}}
+{{patchnote|To map| |252|1}}
+{{patchnote|To scene| |vSpiritA2|1}}
+{{patchnote|X| |1345|1}}
+{{patchnote|Y| |461|1}}
+{{patchnote/bold|253:1|0}}
+{{patchnote|Map| |253|1}}
+{{patchnote|To map| |254|1}}
+{{patchnote|To scene| |vSpiritA4|1}}
+{{patchnote|X| |23|1}}
+{{patchnote|Y| |458|1}}
+{{patchnote|Requirement| |100000|1}}
+{{patchnote/bold|254:0|0}}
+{{patchnote|Map| |254|1}}
+{{patchnote|To map| |253|1}}
+{{patchnote|To scene| |vSpiritA3|1}}
+{{patchnote|X| |1345|1}}
+{{patchnote|Y| |548|1}}
+{{patchnote/bold|254:1|0}}
+{{patchnote|Map| |254|1}}
+{{patchnote|To map| |255|1}}
+{{patchnote|To scene| |vSpiritA5|1}}
+{{patchnote|X| |14|1}}
+{{patchnote|Y| |576|1}}
+{{patchnote|Requirement| |250000|1}}
+{{patchnote/bold|255:0|0}}
+{{patchnote|Map| |255|1}}
+{{patchnote|To map| |254|1}}
+{{patchnote|To scene| |vSpiritA4|1}}
+{{patchnote|X| |1358|1}}
+{{patchnote|Y| |470|1}}
+{{patchnote/bold|255:1|0}}
+{{patchnote|Map| |255|1}}
+{{patchnote|To map| |256|1}}
+{{patchnote|To scene| |vSpiritB1|1}}
+{{patchnote|X| |51|1}}
+{{patchnote|Y| |204|1}}
+{{patchnote|Requirement| |400000|1}}
+{{patchnote/bold|256:0|0}}
+{{patchnote|Map| |256|1}}
+{{patchnote|To map| |255|1}}
+{{patchnote|To scene| |vSpiritA5|1}}
+{{patchnote|X| |834|1}}
+{{patchnote|Y| |950|1}}
+{{patchnote/bold|256:1|0}}
+{{patchnote|Map| |256|1}}
+{{patchnote|To map| |257|1}}
+{{patchnote|To scene| |vSpiritB2|1}}
+{{patchnote|X| |869|1}}
+{{patchnote|Y| |386|1}}
+{{patchnote|Requirement| |1100000|1}}
+{{patchnote/bold|257:0|0}}
+{{patchnote|Map| |257|1}}
+{{patchnote|To map| |256|1}}
+{{patchnote|To scene| |vSpiritB1|1}}
+{{patchnote|X| |38|1}}
+{{patchnote|Y| |426|1}}
+{{patchnote/bold|257:1|0}}
+{{patchnote|Map| |257|1}}
+{{patchnote|To map| |258|1}}
+{{patchnote|To scene| |vSpiritB3|1}}
+{{patchnote|X| |1357|1}}
+{{patchnote|Y| |426|1}}
+{{patchnote|Requirement| |3200000|1}}
+{{patchnote/bold|258:0|0}}
+{{patchnote|Map| |258|1}}
+{{patchnote|To map| |257|1}}
+{{patchnote|To scene| |vSpiritB2|1}}
+{{patchnote|X| |653|1}}
+{{patchnote|Y| |490|1}}
+{{patchnote/bold|258:1|0}}
+{{patchnote|Map| |258|1}}
+{{patchnote|To map| |259|1}}
+{{patchnote|To scene| |vSpiritB4|1}}
+{{patchnote|X| |1126|1}}
+{{patchnote|Y| |143|1}}
+{{patchnote|Requirement| |8000000|1}}
+{{patchnote/bold|259:0|0}}
+{{patchnote|Map| |259|1}}
+{{patchnote|To map| |258|1}}
+{{patchnote|To scene| |vSpiritB3|1}}
+{{patchnote|X| |688|1}}
+{{patchnote|Y| |950|1}}
+{{patchnote/bold|259:1|0}}
+{{patchnote|Map| |259|1}}
+{{patchnote|To map| |260|1}}
+{{patchnote|To scene| |vSpiritC1|1}}
+{{patchnote|X| |30|1}}
+{{patchnote|Y| |302|1}}
+{{patchnote|Requirement| |12000000|1}}
+{{patchnote/bold|260:0|0}}
+{{patchnote|Map| |260|1}}
+{{patchnote|To map| |259|1}}
+{{patchnote|To scene| |vSpiritB4|1}}
+{{patchnote|X| |1205|1}}
+{{patchnote|Y| |456|1}}
+{{patchnote/bold|260:1|0}}
+{{patchnote|Map| |260|1}}
+{{patchnote|To map| |261|1}}
+{{patchnote|To scene| |vSpiritC2|1}}
+{{patchnote|X| |36|1}}
+{{patchnote|Y| |500|1}}
+{{patchnote|Requirement| |25000000|1}}
+{{patchnote/bold|261:0|0}}
+{{patchnote|Map| |261|1}}
+{{patchnote|To map| |260|1}}
+{{patchnote|To scene| |vSpiritC1|1}}
+{{patchnote|X| |1166|1}}
+{{patchnote|Y| |364|1}}
+{{patchnote/bold|261:1|0}}
+{{patchnote|Map| |261|1}}
+{{patchnote|To map| |262|1}}
+{{patchnote|To scene| |vSpiritD1|1}}
+{{patchnote|X| |35|1}}
+{{patchnote|Y| |543|1}}
+{{patchnote|Requirement| |70000000|1}}
+{{patchnote/bold|262:0|0}}
+{{patchnote|Map| |262|1}}
+{{patchnote|To map| |261|1}}
+{{patchnote|To scene| |vSpiritC2|1}}
+{{patchnote|X| |894|1}}
+{{patchnote|Y| |711|1}}
+{{patchnote/bold|262:1|0}}
+{{patchnote|Map| |262|1}}
+{{patchnote|To map| |263|1}}
+{{patchnote|To scene| |vSpiritD2|1}}
+{{patchnote|X| |311|1}}
+{{patchnote|Y| |78|1}}
+{{patchnote|Requirement| |100000000|1}}
+{{patchnote/bold|263:0|0}}
+{{patchnote|Map| |263|1}}
+{{patchnote|To map| |262|1}}
+{{patchnote|To scene| |vSpiritD1|1}}
+{{patchnote|X| |24|1}}
+{{patchnote|Y| |613|1}}
+{{patchnote/bold|263:1|0}}
+{{patchnote|Map| |263|1}}
+{{patchnote|To map| |264|1}}
+{{patchnote|To scene| |vSpiritD3|1}}
+{{patchnote|X| |1201|1}}
+{{patchnote|Y| |402|1}}
+{{patchnote|Requirement| |150000000|1}}
+{{patchnote/bold|264:0|0}}
+{{patchnote|Map| |264|1}}
+{{patchnote|To map| |263|1}}
+{{patchnote|To scene| |vSpiritD2|1}}
+{{patchnote|X| |131|1}}
+{{patchnote|Y| |1099|1}}
+{{patchnote/bold|265:0|0}}
+{{patchnote|Map| |265|1}}
+{{patchnote|To map| |252|1}}
+{{patchnote|To scene| |vSpiritA2|1}}
+{{patchnote|X| |433|1}}
+{{patchnote|Y| |584|1}}
+{{patchnote/bold|266:0|0}}
+{{patchnote|Map| |266|1}}
+{{patchnote|To map| |264|1}}
+{{patchnote|To scene| |vSpiritD3|1}}
+{{patchnote|X| |6|1}}
+{{patchnote|Y| |580|1}}
+{{patchnote/bold|300:0|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|To map| |250|1}}
+{{patchnote|To scene| |vSpiritaTown|1}}
+{{patchnote|X| |1248|1}}
+{{patchnote|Y| |794|1}}
+{{patchnote/bold|300:1|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|To scene| |NEXTWORLD|1}}
+{{patchnote|X| |1000|1}}
+{{patchnote|Requirement| |1|1}}
+{{patchnote/bold|300:2|0}}
+{{patchnote|Map| |300|1}}
+{{patchnote|To map| |301|1}}
+{{patchnote|To scene| |uAquaA1|1}}
+{{patchnote|X| |2745|1}}
+{{patchnote|Y| |808|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote/bold|301:0|0}}
+{{patchnote|Map| |301|1}}
+{{patchnote|To map| |300|1}}
+{{patchnote|To scene| |uAquaaTown|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Y| |280|1}}
+{{patchnote/bold|301:1|0}}
+{{patchnote|Map| |301|1}}
+{{patchnote|To map| |302|1}}
+{{patchnote|To scene| |uAquaA2|1}}
+{{patchnote|X| |100|1}}
+{{patchnote|Y| |602|1}}
+{{patchnote|Requirement| |100000|1}}
+{{patchnote/bold|302:0|0}}
+{{patchnote|Map| |302|1}}
+{{patchnote|To map| |301|1}}
+{{patchnote|To scene| |uAquaA1|1}}
+{{patchnote|X| |1222|1}}
+{{patchnote|Y| |369|1}}
+{{patchnote/bold|302:1|0}}
+{{patchnote|Map| |302|1}}
+{{patchnote|To map| |303|1}}
+{{patchnote|To scene| |uAquaA3|1}}
+{{patchnote|X| |1349|1}}
+{{patchnote|Y| |1013|1}}
+{{patchnote|Requirement| |250000|1}}
+{{patchnote/bold|303:0|0}}
+{{patchnote|Map| |303|1}}
+{{patchnote|To map| |302|1}}
+{{patchnote|To scene| |uAquaA2|1}}
+{{patchnote|X| |415|1}}
+{{patchnote|Y| |371|1}}
+{{patchnote/bold|303:1|0}}
+{{patchnote|Map| |303|1}}
+{{patchnote|To map| |307|1}}
+{{patchnote|To scene| |uAquaA7|1}}
+{{patchnote|X| |1743|1}}
+{{patchnote|Y| |587|1}}
+{{patchnote|Requirement| |10000000|1}}
+{{patchnote/bold|303:2|0}}
+{{patchnote|Map| |303|1}}
+{{patchnote|To map| |304|1}}
+{{patchnote|To scene| |uAquaA4|1}}
+{{patchnote|X| |49|1}}
+{{patchnote|Y| |581|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |1500000|1}}
+{{patchnote/bold|304:0|0}}
+{{patchnote|Map| |304|1}}
+{{patchnote|To map| |303|1}}
+{{patchnote|To scene| |uAquaA3|1}}
+{{patchnote|X| |831|1}}
+{{patchnote|Y| |247|1}}
+{{patchnote/bold|304:1|0}}
+{{patchnote|Map| |304|1}}
+{{patchnote|To map| |305|1}}
+{{patchnote|To scene| |uAquaA5|1}}
+{{patchnote|X| |800|1}}
+{{patchnote|Y| |772|1}}
+{{patchnote|Requirement| |5000000|1}}
+{{patchnote/bold|305:0|0}}
+{{patchnote|Map| |305|1}}
+{{patchnote|To map| |304|1}}
+{{patchnote|To scene| |uAquaA4|1}}
+{{patchnote|X| |1238|1}}
+{{patchnote|Y| |309|1}}
+{{patchnote/bold|305:1|0}}
+{{patchnote|Map| |305|1}}
+{{patchnote|To map| |315|1}}
+{{patchnote|To scene| |uAquaB1|1}}
+{{patchnote|X| |1177|1}}
+{{patchnote|Y| |1034|1}}
+{{patchnote|Requirement| |20000000|1}}
+{{patchnote/bold|305:2|0}}
+{{patchnote|Map| |305|1}}
+{{patchnote|To map| |306|1}}
+{{patchnote|To scene| |uAquaA6|1}}
+{{patchnote|X| |70|1}}
+{{patchnote|Y| |39|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |1000000|1}}
+{{patchnote/bold|306:0|0}}
+{{patchnote|Map| |306|1}}
+{{patchnote|To map| |305|1}}
+{{patchnote|To scene| |uAquaA5|1}}
+{{patchnote|X| |897|1}}
+{{patchnote|Y| |374|1}}
+{{patchnote/bold|307:0|0}}
+{{patchnote|Map| |307|1}}
+{{patchnote|To map| |303|1}}
+{{patchnote|To scene| |uAquaA3|1}}
+{{patchnote|X| |24|1}}
+{{patchnote|Y| |482|1}}
+{{patchnote/bold|307:1|0}}
+{{patchnote|Map| |307|1}}
+{{patchnote|To map| |310|1}}
+{{patchnote|To scene| |uAquaA10|1}}
+{{patchnote|X| |1275|1}}
+{{patchnote|Y| |388|1}}
+{{patchnote|Requirement| |250000000|1}}
+{{patchnote/bold|307:2|0}}
+{{patchnote|Map| |307|1}}
+{{patchnote|To map| |308|1}}
+{{patchnote|To scene| |uAquaA8|1}}
+{{patchnote|X| |187|1}}
+{{patchnote|Y| |70|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |20000000|1}}
+{{patchnote/bold|308:0|0}}
+{{patchnote|Map| |308|1}}
+{{patchnote|To map| |307|1}}
+{{patchnote|To scene| |uAquaA7|1}}
+{{patchnote|X| |805|1}}
+{{patchnote|Y| |735|1}}
+{{patchnote/bold|308:1|0}}
+{{patchnote|Map| |308|1}}
+{{patchnote|To map| |309|1}}
+{{patchnote|To scene| |uAquaA9|1}}
+{{patchnote|X| |271|1}}
+{{patchnote|Y| |207|1}}
+{{patchnote|Requirement| |60000000|1}}
+{{patchnote/bold|309:0|0}}
+{{patchnote|Map| |309|1}}
+{{patchnote|To map| |308|1}}
+{{patchnote|To scene| |uAquaA8|1}}
+{{patchnote|X| |790|1}}
+{{patchnote|Y| |1027|1}}
+{{patchnote/bold|310:0|0}}
+{{patchnote|Map| |310|1}}
+{{patchnote|To map| |307|1}}
+{{patchnote|To scene| |uAquaA7|1}}
+{{patchnote|X| |1065|1}}
+{{patchnote|Y| |502|1}}
+{{patchnote/bold|310:1|0}}
+{{patchnote|Map| |310|1}}
+{{patchnote|To map| |311|1}}
+{{patchnote|To scene| |uAquaA11|1}}
+{{patchnote|X| |29|1}}
+{{patchnote|Y| |397|1}}
+{{patchnote|Requirement| |500000000|1}}
+{{patchnote/bold|310:2|0}}
+{{patchnote|Map| |310|1}}
+{{patchnote|To map| |310|1}}
+{{patchnote|To scene| |uAquaA10|1}}
+{{patchnote|X| |1970|1}}
+{{patchnote|Y| |460|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |75000000|1}}
+{{patchnote/bold|311:0|0}}
+{{patchnote|Map| |311|1}}
+{{patchnote|To map| |310|1}}
+{{patchnote|To scene| |uAquaA10|1}}
+{{patchnote|X| |1347|1}}
+{{patchnote|Y| |605|1}}
+{{patchnote/bold|311:1|0}}
+{{patchnote|Map| |311|1}}
+{{patchnote|To map| |312|1}}
+{{patchnote|To scene| |uAquaA12|1}}
+{{patchnote|X| |714|1}}
+{{patchnote|Y| |322|1}}
+{{patchnote|Requirement| |1000000000|1}}
+{{patchnote/bold|312:0|0}}
+{{patchnote|Map| |312|1}}
+{{patchnote|To map| |311|1}}
+{{patchnote|To scene| |uAquaA11|1}}
+{{patchnote|X| |806|1}}
+{{patchnote|Y| |740|1}}
+{{patchnote/bold|315:0|0}}
+{{patchnote|Map| |315|1}}
+{{patchnote|To map| |305|1}}
+{{patchnote|To scene| |uAquaA5|1}}
+{{patchnote|X| |96|1}}
+{{patchnote|Y| |245|1}}
+{{patchnote/bold|315:1|0}}
+{{patchnote|Map| |315|1}}
+{{patchnote|To map| |316|1}}
+{{patchnote|To scene| |uAquaB2|1}}
+{{patchnote|X| |1149|1}}
+{{patchnote|Y| |1252|1}}
+{{patchnote|Requirement| |2000000|1}}
+{{patchnote/bold|316:0|0}}
+{{patchnote|Map| |316|1}}
+{{patchnote|To map| |315|1}}
+{{patchnote|To scene| |uAquaB1|1}}
+{{patchnote|X| |33|1}}
+{{patchnote|Y| |573|1}}
+{{patchnote/bold|316:1|0}}
+{{patchnote|Map| |316|1}}
+{{patchnote|To map| |317|1}}
+{{patchnote|To scene| |uAquaB3|1}}
+{{patchnote|X| |1818|1}}
+{{patchnote|Y| |310|1}}
+{{patchnote|Requirement| |6000000|1}}
+{{patchnote/bold|317:0|0}}
+{{patchnote|Map| |317|1}}
+{{patchnote|To map| |316|1}}
+{{patchnote|To scene| |uAquaB2|1}}
+{{patchnote|X| |39|1}}
+{{patchnote|Y| |413|1}}
+{{patchnote/bold|317:1|0}}
+{{patchnote|Map| |317|1}}
+{{patchnote|To map| |325|1}}
+{{patchnote|To scene| |uAquaB11|1}}
+{{patchnote|X| |518|1}}
+{{patchnote|Y| |787|1}}
+{{patchnote|Requirement| |1000000000|1}}
+{{patchnote/bold|317:2|0}}
+{{patchnote|Map| |317|1}}
+{{patchnote|To map| |318|1}}
+{{patchnote|To scene| |uAquaB4|1}}
+{{patchnote|X| |1233|1}}
+{{patchnote|Y| |430|1}}
+{{patchnote|Portal id| |1|1}}
+{{patchnote|Requirement| |40000000|1}}
+{{patchnote/bold|318:0|0}}
+{{patchnote|Map| |318|1}}
+{{patchnote|To map| |317|1}}
+{{patchnote|To scene| |uAquaB3|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |692|1}}
+{{patchnote/bold|318:1|0}}
+{{patchnote|Map| |318|1}}
+{{patchnote|To map| |319|1}}
+{{patchnote|To scene| |uAquaB5|1}}
+{{patchnote|X| |1526|1}}
+{{patchnote|Y| |535|1}}
+{{patchnote|Requirement| |60000000|1}}
+{{patchnote/bold|319:0|0}}
+{{patchnote|Map| |319|1}}
+{{patchnote|To map| |318|1}}
+{{patchnote|To scene| |uAquaB4|1}}
+{{patchnote|X| |10|1}}
+{{patchnote|Y| |685|1}}
+{{patchnote/bold|319:1|0}}
+{{patchnote|Map| |319|1}}
+{{patchnote|To map| |320|1}}
+{{patchnote|To scene| |uAquaB6|1}}
+{{patchnote|X| |1466|1}}
+{{patchnote|Y| |136|1}}
+{{patchnote|Requirement| |125000000|1}}
+{{patchnote/bold|320:0|0}}
+{{patchnote|Map| |320|1}}
+{{patchnote|To map| |319|1}}
+{{patchnote|To scene| |uAquaB5|1}}
+{{patchnote|X| |77|1}}
+{{patchnote|Y| |540|1}}
+{{patchnote/bold|320:1|0}}
+{{patchnote|Map| |320|1}}
+{{patchnote|To map| |321|1}}
+{{patchnote|To scene| |uAquaB7|1}}
+{{patchnote|X| |1425|1}}
+{{patchnote|Y| |657|1}}
+{{patchnote|Requirement| |250000000|1}}
+{{patchnote/bold|321:0|0}}
+{{patchnote|Map| |321|1}}
+{{patchnote|To map| |320|1}}
+{{patchnote|To scene| |uAquaB6|1}}
+{{patchnote|X| |146|1}}
+{{patchnote|Y| |302|1}}
+{{patchnote/bold|321:1|0}}
+{{patchnote|Map| |321|1}}
+{{patchnote|To map| |322|1}}
+{{patchnote|To scene| |uAquaB8|1}}
+{{patchnote|X| |58|1}}
+{{patchnote|Y| |1022|1}}
+{{patchnote|Requirement| |350000000|1}}
+{{patchnote/bold|322:0|0}}
+{{patchnote|Map| |322|1}}
+{{patchnote|To map| |321|1}}
+{{patchnote|To scene| |uAquaB7|1}}
+{{patchnote|X| |1290|1}}
+{{patchnote|Y| |124|1}}
+{{patchnote/bold|322:1|0}}
+{{patchnote|Map| |322|1}}
+{{patchnote|To map| |323|1}}
+{{patchnote|To scene| |uAquaB9|1}}
+{{patchnote|X| |92|1}}
+{{patchnote|Y| |812|1}}
+{{patchnote|Requirement| |500000000|1}}
+{{patchnote/bold|323:0|0}}
+{{patchnote|Map| |323|1}}
+{{patchnote|To map| |322|1}}
+{{patchnote|To scene| |uAquaB8|1}}
+{{patchnote|X| |1305|1}}
+{{patchnote|Y| |224|1}}
+{{patchnote/bold|323:1|0}}
+{{patchnote|Map| |323|1}}
+{{patchnote|To map| |324|1}}
+{{patchnote|To scene| |uAquaB10|1}}
+{{patchnote|X| |514|1}}
+{{patchnote|Y| |588|1}}
+{{patchnote|Requirement| |750000000|1}}
+{{patchnote/bold|324:0|0}}
+{{patchnote|Map| |324|1}}
+{{patchnote|To map| |323|1}}
+{{patchnote|To scene| |uAquaB9|1}}
+{{patchnote|X| |820|1}}
+{{patchnote|Y| |337|1}}
+{{patchnote/bold|324:1|0}}
+{{patchnote|Map| |324|1}}
+{{patchnote|To map| |324|1}}
+{{patchnote|To scene| |uAquaB10|1}}
+{{patchnote|X| |316|1}}
+{{patchnote|Y| |969|1}}
+{{patchnote|Requirement| |1000000000|1}}
+{{patchnote/bold|325:0|0}}
+{{patchnote|Map| |325|1}}
+{{patchnote|To map| |317|1}}
+{{patchnote|To scene| |uAquaB3|1}}
+{{patchnote|X| |991|1}}
+{{patchnote|Y| |99|1}}
+{{patchnote/bold|325:1|0}}
+{{patchnote|Map| |325|1}}
+{{patchnote|To map| |326|1}}
+{{patchnote|To scene| |uAquaB12|1}}
+{{patchnote|X| |1395|1}}
+{{patchnote|Y| |723|1}}
+{{patchnote|Requirement| |2000000000|1}}
+{{patchnote/bold|326:0|0}}
+{{patchnote|Map| |326|1}}
+{{patchnote|To map| |325|1}}
+{{patchnote|To scene| |uAquaB11|1}}
+{{patchnote|X| |42|1}}
+{{patchnote|Y| |256|1}}
+|}
+
+</div></div>

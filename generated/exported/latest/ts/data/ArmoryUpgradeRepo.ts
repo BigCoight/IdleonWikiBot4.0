@@ -745,7 +745,7 @@ export const initArmoryUpgradeRepo = () => {
                 "round": ""
             },
             "shelf": 50,
-            "shelfCostType": 23,
+            "shelfCostType": 24,
             "shelfRequires": 1550
         }),
         new ArmoryUpgradeBase(26, <ArmoryUpgradeModel>{
@@ -1284,7 +1284,7 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1300,
             "description": new GameText("All_Royal_Statues_give_}x_higher_bonuses!"),
             "hasTooltip": false,
-            "costType": 23,
+            "costType": 22,
             "filler1": 0,
             "filler2": 0,
             "dollarCurve": undefined,
@@ -1336,7 +1336,7 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1400,
             "description": new GameText("+{_Talent_PTS_for_the_Royal_Guardian_class."),
             "hasTooltip": false,
-            "costType": 22,
+            "costType": 23,
             "filler1": 0,
             "filler2": 0,
             "dollarCurve": undefined,
@@ -1388,7 +1388,7 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1500,
             "description": new GameText("+{_Talent_PTS_for_the_Royal_Guardian_class."),
             "hasTooltip": false,
-            "costType": 23,
+            "costType": 24,
             "filler1": 0,
             "filler2": 0,
             "dollarCurve": undefined,
@@ -1414,7 +1414,7 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1550,
             "description": new GameText("Each_Outpost_LV_(OL)_gives_all_outposts_+{%_Collection_Rate._@_Total_Bonus:+$%"),
             "hasTooltip": false,
-            "costType": 23,
+            "costType": 24,
             "filler1": 0,
             "filler2": 0,
             "dollarCurve": undefined,
@@ -1490,7 +1490,7 @@ export const initArmoryUpgradeRepo = () => {
             "maxLevel": 10,
             "value": 1,
             "unlockRequirement": 1700,
-            "description": new GameText("+{%_Collection_Rate_for_every_POW_10_'Top_of_List'_Resources_you_own.___Total_Bonus:+{%"),
+            "description": new GameText("+{%_Collection_Rate_for_every_POW_10_'Top_of_List'_Resources_you_own.___Total_Bonus:+$%"),
             "hasTooltip": true,
             "costType": 26,
             "filler1": 0,
@@ -1913,7 +1913,7 @@ export const initArmoryUpgradeRepo = () => {
             "filler2": 0,
             "dollarCurve": undefined,
             "shelf": 47,
-            "shelfCostType": 22,
+            "shelfCostType": 23,
             "shelfRequires": 1400
         }),
         new ArmoryUpgradeBase(70, <ArmoryUpgradeModel>{
@@ -2043,7 +2043,7 @@ export const initArmoryUpgradeRepo = () => {
             "filler2": 0,
             "dollarCurve": undefined,
             "shelf": 49,
-            "shelfCostType": 23,
+            "shelfCostType": 24,
             "shelfRequires": 1500
         }),
         new ArmoryUpgradeBase(75, <ArmoryUpgradeModel>{
@@ -2095,7 +2095,7 @@ export const initArmoryUpgradeRepo = () => {
             "filler2": 0,
             "dollarCurve": undefined,
             "shelf": 45,
-            "shelfCostType": 23,
+            "shelfCostType": 22,
             "shelfRequires": 1300
         }),
         new ArmoryUpgradeBase(77, <ArmoryUpgradeModel>{

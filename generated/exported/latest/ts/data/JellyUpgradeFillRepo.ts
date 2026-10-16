@@ -17,27 +17,11 @@ export const initJellyUpgradeFillRepo = () => {
         }),
         new JellyUpgradeFillBase(2, <JellyUpgradeFillModel>{
             "row": 15,
-            "curve": {
-                "kind": "add",
-                "per": 1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new JellyUpgradeFillBase(3, <JellyUpgradeFillModel>{
             "row": 17,
-            "curve": {
-                "kind": "add",
-                "per": 1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new JellyUpgradeFillBase(4, <JellyUpgradeFillModel>{
             "row": 23,
@@ -45,15 +29,7 @@ export const initJellyUpgradeFillRepo = () => {
         }),
         new JellyUpgradeFillBase(5, <JellyUpgradeFillModel>{
             "row": 29,
-            "curve": {
-                "kind": "add",
-                "per": 0.01,
-                "base": 1.5,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new JellyUpgradeFillBase(6, <JellyUpgradeFillModel>{
             "row": 32,
@@ -65,15 +41,7 @@ export const initJellyUpgradeFillRepo = () => {
         }),
         new JellyUpgradeFillBase(8, <JellyUpgradeFillModel>{
             "row": 34,
-            "curve": {
-                "kind": "cheaper",
-                "per": 1,
-                "base": 0,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "curve": undefined
         }),
         new JellyUpgradeFillBase(9, <JellyUpgradeFillModel>{
             "row": 38,

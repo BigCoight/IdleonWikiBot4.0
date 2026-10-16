@@ -171,15 +171,7 @@ export const initSushiStationUpgradeRepo = () => {
             "costMultiplier": 0.2,
             "description": new GameText("You_can_now_click_the_Sushi_on_your_fuel_bar_to_change_which_sushi_you_cook,_up_to_Tier_$._This_also_increases_fuel_cost."),
             "displayOrder": 7,
-            "dollarCurve": {
-                "kind": "add",
-                "per": 1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "dollarCurve": undefined
         }),
         new SushiStationUpgradeBase(7, <SushiStationUpgradeModel>{
             "bonusCurve": {
@@ -539,15 +531,7 @@ export const initSushiStationUpgradeRepo = () => {
             "costMultiplier": 0,
             "description": new GameText("Saffron_Shaker_now_generates_$_hour's_worth_of_Bucks,_not_just_1_hour!"),
             "displayOrder": 36,
-            "dollarCurve": {
-                "kind": "add",
-                "per": 1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "dollarCurve": undefined
         }),
         new SushiStationUpgradeBase(23, <SushiStationUpgradeModel>{
             "bonusCurve": {
@@ -808,7 +792,7 @@ export const initSushiStationUpgradeRepo = () => {
             "costExponent": 2,
             "bonusPerLevel": 1,
             "costMultiplier": 0,
-            "description": new GameText("When_a_sushi_is_created,_it_instantly_generates_{_minute's_worth_of_Bucks!"),
+            "description": new GameText("When_a_sushi_is_created,_it_instantly_generates_{_minutes_worth_of_Bucks_based_on_its_tier!"),
             "displayOrder": 17,
             "dollarCurve": undefined
         }),
@@ -829,15 +813,7 @@ export const initSushiStationUpgradeRepo = () => {
             "costMultiplier": 0,
             "description": new GameText("All_upgrades_are_$%_cheaper,_now_and_forever!"),
             "displayOrder": 28,
-            "dollarCurve": {
-                "kind": "cheaper",
-                "per": 1,
-                "base": 0,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "dollarCurve": undefined
         }),
         new SushiStationUpgradeBase(37, <SushiStationUpgradeModel>{
             "bonusCurve": {
@@ -856,15 +832,7 @@ export const initSushiStationUpgradeRepo = () => {
             "costMultiplier": 0,
             "description": new GameText("Newly_created_Sushi_generate_+$_exp,_instead_of_just_+1_EXP._This_is_of_course_multiplied_by_all_knowledge_EXP_multi's"),
             "displayOrder": 31,
-            "dollarCurve": {
-                "kind": "add",
-                "per": 0.1,
-                "base": 1,
-                "every": 0,
-                "x1": 0,
-                "x2": 0,
-                "round": ""
-            }
+            "dollarCurve": undefined
         }),
         new SushiStationUpgradeBase(38, <SushiStationUpgradeModel>{
             "bonusCurve": {

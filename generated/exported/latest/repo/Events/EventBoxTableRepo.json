@@ -1,85 +1,4 @@
 {
-  "Quest42": {
-    "box": "Quest42",
-    "refused": null,
-    "milestones": [],
-    "rows": [
-      {
-        "items": ["Quest43"],
-        "chance": 0.47474747474747475,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["Quest44"],
-        "chance": 0.09090909090909091,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["Pearl4"],
-        "chance": 0.050505050505050504,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["PremiumGem"],
-        "chance": 0.15151515151515152,
-        "amount": {"quantity": 4, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["CardsY8"],
-        "chance": 0.045454545454545456,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["CardsY9"],
-        "chance": 0.045454545454545456,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["Timecandy1"],
-        "chance": 0.030303030303030304,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["Timecandy2"],
-        "chance": 0.010101010101010102,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["StoneWe"],
-        "chance": 0.015151515151515152,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["StoneTe"],
-        "chance": 0.045454545454545456,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["StoneAe"],
-        "chance": 0.04040404040404041,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      }
-    ],
-    "opening": [],
-    "rare": null,
-    "once": [],
-    "onceWhileEvent": false,
-    "override": null,
-    "spawns": [],
-    "spawned": {},
-    "spawnCounts": []
-  },
   "Quest49": {
     "box": "Quest49",
     "refused": null,
@@ -2060,6 +1979,87 @@
       {
         "items": ["CardsY23"],
         "chance": 0.0594059405940594,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      }
+    ],
+    "opening": [],
+    "rare": null,
+    "once": [],
+    "onceWhileEvent": false,
+    "override": null,
+    "spawns": [],
+    "spawned": {},
+    "spawnCounts": []
+  },
+  "Quest42": {
+    "box": "Quest42",
+    "refused": null,
+    "milestones": [],
+    "rows": [
+      {
+        "items": ["Quest43"],
+        "chance": 0.47474747474747475,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["Quest44"],
+        "chance": 0.09090909090909091,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["Pearl4"],
+        "chance": 0.050505050505050504,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["PremiumGem"],
+        "chance": 0.15151515151515152,
+        "amount": {"quantity": 4, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["CardsY8"],
+        "chance": 0.045454545454545456,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["CardsY9"],
+        "chance": 0.045454545454545456,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["Timecandy1"],
+        "chance": 0.030303030303030304,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["Timecandy2"],
+        "chance": 0.010101010101010102,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["StoneWe"],
+        "chance": 0.015151515151515152,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["StoneTe"],
+        "chance": 0.045454545454545456,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["StoneAe"],
+        "chance": 0.04040404040404041,
         "amount": {"quantity": 1, "low": null, "high": null},
         "byCount": []
       }

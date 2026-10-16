@@ -84,5 +84,6 @@
   {"index": 82, "name": "TRASH DRANK", "item": "Bug15", "chance": 1},
   {"index": 83, "name": "CRABOMAYSE", "item": "w7A12", "chance": 1},
   {"index": 84, "name": "SHIPINABOTTLE", "item": "w7B12b", "chance": 1},
-  {"index": 85, "name": "CANTEEN READ", "item": "Spelunking5", "chance": 1}
+  {"index": 85, "name": "CANTEEN READ", "item": "Spelunking5", "chance": 1},
+  {"index": 86, "name": "SPIKED DRINK", "item": "w7B10", "chance": 1}
 ]

@@ -1,0 +1,32 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Bubba Megaflesh}}
+{{patchnote/bold|GLAZED MEGAFLESH|0}}
+{{patchnote|Description| |+1% Meat Slices produced per total upgrade level. @ Current Bonus:$x|1}}
+{{patchnote/bold|MUTTON MEGAFLESH|0}}
+{{patchnote|Description| |Bubba's IdleOn Bonuses are all 1.20x higher|1}}
+{{patchnote/bold|BACON MEGAFLESH|0}}
+{{patchnote|Description| |You can now select 2 Gifts at the start of each run|1}}
+{{patchnote/bold|PORK MEGAFLESH|0}}
+{{patchnote|Description| |Bubba's IdleOn Bonuses are now all 1.40x higher|1}}
+{{patchnote/bold|SOOSHI MEGAFLESH|0}}
+{{patchnote|Description| |+1 Dice rolled, +5 max sides per Dice, and worser rolls are ignored|1}}
+{{patchnote/bold|SALMON MEGAFLESH|0}}
+{{patchnote|Description| |Double tap a Charisma Attribute to emulsify it, making it give 3x bonus|1}}
+{{patchnote/bold|GOLDEN MEGAFLESH|0}}
+{{patchnote|Description| |Bubba's IdleOn Bonuses are now 1.60x higher|1}}
+{{patchnote/bold|BEEF MEGAFLESH|0}}
+{{patchnote|Description| |Start each new run with 50 Pats to make Bubba happy!|1}}
+{{patchnote/bold|TENDERLOIN MEGAFLESH|0}}
+{{patchnote|Description| |You now have a 75% chance to get free meat when upgrading the Smoke Room|1}}
+{{patchnote/bold|SIRLOIN MEGAFLESH|0}}
+{{patchnote|Description| |Bubba's IdleOn Bonuses are all 1.80x higher|1}}
+{{patchnote/bold|AMBIGUOUS MEGAFLESH|0}}
+{{patchnote|Description| |Your chance to find Dollars, Quarters, and Nickels is now double|1}}
+{{patchnote/bold|CHROMATIC # MEGAFLESH|0}}
+{{patchnote|Description| |Bubba's IdleOn Bonuses are all $x higher|1}}
+|}
+
+</div></div>

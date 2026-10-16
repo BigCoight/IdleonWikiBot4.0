@@ -672,7 +672,7 @@
   {
     "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "square": 67,
-    "name": "Sticky Crowns",
+    "name": "Stickery Crowns",
     "maxLevel": 3,
     "bonusPerLevel": 25,
     "unreadColumn3": 0,
@@ -1640,24 +1640,24 @@
     "bonus": "desc"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "square": 164,
-    "name": "Name",
-    "maxLevel": 1,
-    "bonusPerLevel": 1,
+    "name": "Menagerie Missionary",
+    "maxLevel": 4,
+    "bonusPerLevel": 8,
     "unreadColumn3": 0,
     "unreadColumn4": 0,
-    "bonus": "desc"
+    "bonus": "Unlocks +  more Missions for the Luminous Menagerie, so you can claim more shells and rank up! @ Also, +{% hourly Lumi Gains"
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "square": 165,
-    "name": "Name",
-    "maxLevel": 1,
-    "bonusPerLevel": 1,
+    "name": "Lil' Baby Menagerie",
+    "maxLevel": 4,
+    "bonusPerLevel": 5,
     "unreadColumn3": 0,
     "unreadColumn4": 0,
-    "bonus": "desc"
+    "bonus": "Adds a baby menagerie jellyfish here in town for quick access to the Luminous Menagerie! @ Also boosts hourly Lumi Gains by }x"
   },
   {
     "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},

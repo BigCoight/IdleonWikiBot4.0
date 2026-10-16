@@ -680,11 +680,11 @@
     "transcendentBonusQty": 1
   },
   {
-    "name": "Enigma Fragment",
+    "name": "Bloodclot",
     "baseBonus": 10,
     "baseFindChance": 1500000000,
-    "qtyBonus": 25,
-    "bonus": "The Maw has its secrets to keep... this is one of them...",
+    "qtyBonus": 10,
+    "bonus": "All damage dealt during Jelly Operations is 1.10x bigger",
     "ancientBonus": "The artifact's main bonus is doubled!",
     "ancientBonusQty": 1,
     "eldritchBonus": "The artifact's main bonus is tripled!",

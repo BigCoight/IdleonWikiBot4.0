@@ -1691,133 +1691,133 @@
     "name": "A PAIR OF GEMS",
     "purchase": 1,
     "liquids": ["Liquid3"],
-    "costs": [43]
+    "costs": [53]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 2,
     "liquids": ["Liquid3"],
-    "costs": [361]
+    "costs": [551]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 3,
     "liquids": ["Liquid3"],
-    "costs": [3071]
+    "costs": [5788]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 4,
     "liquids": ["Liquid3"],
-    "costs": [26100]
+    "costs": [60775]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 5,
     "liquids": ["Liquid3"],
-    "costs": [221853]
+    "costs": [638141]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 6,
     "liquids": ["Liquid3"],
-    "costs": [1885748]
+    "costs": [6700478]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 7,
     "liquids": ["Liquid3"],
-    "costs": [16028854]
+    "costs": [70355021]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 8,
     "liquids": ["Liquid3"],
-    "costs": [136245263]
+    "costs": [738727722]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 9,
     "liquids": ["Liquid3"],
-    "costs": [1158084731]
+    "costs": [7756641080]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 10,
     "liquids": ["Liquid3"],
-    "costs": [9843720217]
+    "costs": [81444731339]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 11,
     "liquids": ["Liquid3"],
-    "costs": [83671621845]
+    "costs": [855169679058]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 12,
     "liquids": ["Liquid3"],
-    "costs": [711208785681]
+    "costs": [8979281630111]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 13,
     "liquids": ["Liquid3"],
-    "costs": [6045274678287]
+    "costs": [94282457116162]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 14,
     "liquids": ["Liquid3"],
-    "costs": [51384834765442]
+    "costs": [989965799719699]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 15,
     "liquids": ["Liquid3"],
-    "costs": [436771095506259]
+    "costs": [1.0394640897056836e+16]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 16,
     "liquids": ["Liquid3"],
-    "costs": [3712554311803198]
+    "costs": [1.0914372941909678e+17]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 17,
     "liquids": ["Liquid3"],
-    "costs": [3.155671165032718e+16]
+    "costs": [1.1460091589005161e+18]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 18,
     "liquids": ["Liquid3"],
-    "costs": [2.68232049027781e+17]
+    "costs": [1.2033096168455418e+19]
   },
   {
     "item": 12,
     "name": "A PAIR OF GEMS",
     "purchase": 19,
     "liquids": ["Liquid3"],
-    "costs": [2.2799724167361385e+18]
+    "costs": [1.263475097687819e+20]
   },
   {
     "item": 13,
@@ -2241,143 +2241,143 @@
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 0,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [100000]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 1,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [370000]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 2,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [1369000]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 3,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [5065300]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 4,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [18741610]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 5,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [69343957]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 6,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [256572641]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 7,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [949318771]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 8,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [3512479454]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 9,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [12996173980]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 10,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [48085843724]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 11,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [177917621779]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 12,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [658295200584]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 13,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [2435692242161]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 14,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [9012061295995]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 15,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [33344626795182]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 16,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [123375119142172]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 17,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [456487940826036]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 18,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [1689005381056332]
   },
   {
     "item": 16,
-    "name": "EMPTY SPACE",
+    "name": "LUMINOUS SHELL",
     "purchase": 19,
-    "liquids": ["Liquid3"],
-    "costs": [1]
+    "liquids": ["Liquid4"],
+    "costs": [6249319909908428]
   },
   {
     "item": 17,

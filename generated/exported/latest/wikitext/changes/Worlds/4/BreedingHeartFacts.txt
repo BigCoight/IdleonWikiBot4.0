@@ -1,0 +1,37 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Breeding Heart Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote|Multi required| |1|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Multi required| |2.000000001|1}}
+{{patchnote|Breedability required| |2.9722|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Multi required| |3.378414231|1}}
+{{patchnote|Breedability required| |25.591|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Multi required| |4.94822204|1}}
+{{patchnote|Breedability required| |230.7881|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Multi required| |6.65685425|1}}
+{{patchnote|Breedability required| |2445.852|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Multi required| |8.476743907|1}}
+{{patchnote|Breedability required| |30113.1433|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Multi required| |10.39050748|1}}
+{{patchnote|Breedability required| |421857.0282|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Multi required| |12.386035932|1}}
+{{patchnote|Breedability required| |6615176.2319|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Multi required| |14.454342645|1}}
+{{patchnote|Breedability required| |114686627.0217|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Multi required| |16.588457269|1}}
+{{patchnote|Breedability required| |2177232410.1512|1}}
+|}
+
+</div></div>

@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Worship Screen Facts}}
+{{patchnote/bold|worship|0}}
+{{patchnote|Sizes| |1) Zoomo · 2) Normo · 3) Largo · 4) Gigao|1}}
+{{patchnote|Skull cap| |16|1}}
+{{patchnote|Soul prefix| |Soul|1}}
+{{patchnote|Soul from| |1|1}}
+{{patchnote|Tower from| |9|1}}
+|}
+
+</div></div>

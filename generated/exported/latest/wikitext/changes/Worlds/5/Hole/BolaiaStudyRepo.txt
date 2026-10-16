@@ -1,0 +1,80 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Bolaia Study}}
+{{patchnote/bold|0|0}}
+{{patchnote|Cavern| |THE WELL|1}}
+{{patchnote|Description| |You only lose 25% sediment when bar expanding instead of 50% Also, +{% Bucket Fill Rate per Bar Expansion|1}}
+{{patchnote|Bonus per level| |10|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Cavern| |MOTHERLODE|1}}
+{{patchnote|Description| |Every layer destroyed lowers the resources needed to destroy other skilling caverns by {%|1}}
+{{patchnote|Bonus per level| |2|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Cavern| |THE DEN|1}}
+{{patchnote|Description| |Defeating the Golden Hound gives a }x score multi and spawns another Golden Hound!|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Cavern| |BRAVERY|1}}
+{{patchnote|Description| |Minimum DMG is at least {% of Max, and you now skip trivial fights!|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Cavern| |THE BELL|1}}
+{{patchnote|Description| |Every 20th Bell Ring gives a random bonus +{ LVs. Biiig Ring baby!|1}}
+{{patchnote|Bonus per level| |20|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Cavern| |THE HARP|1}}
+{{patchnote|Description| |All strings give 2x EXP, and have a 1% chance of getting a massive {x EXP multi|1}}
+{{patchnote|Bonus per level| |100|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Cavern| |THE LAMP|1}}
+{{patchnote|Description| |Get { more lamp wishes every day. No, you can't wish to change this!|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Cavern| |THE HIVE|1}}
+{{patchnote|Description| |Every hive harvested lowers the resources needed to destroy other skilling caverns by {%|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Cavern| |GROTTO|1}}
+{{patchnote|Description| |Each Gloomie kill counts for }x more toward challenging the Monarch|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Cavern| |JUSTICE|1}}
+{{patchnote|Description| |Justice Reward Multi goes up 100% every day for +14 more days! Also, }x chance for opal reward!|1}}
+{{patchnote|Bonus per level| |50|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Cavern| |THE JARS|1}}
+{{patchnote|Description| |Double click to choose a collectible to be most likely enchanted! Also, }x Enchantment Chance!|1}}
+{{patchnote|Bonus per level| |25|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Cavern| |EVERTREE|1}}
+{{patchnote|Description| |Every trunk whittled lowers the resources needed to destroy other skilling caverns by {%|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Cavern| |WISDOM|1}}
+{{patchnote|Description| |If you end a round with no instamatches, you get one! Also, start with { more attempts!|1}}
+{{patchnote|Bonus per level| |1|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Cavern| |GAMBIT|1}}
+{{patchnote|Description| |+{% Total Gambit Points. Also, 50% chance to not use up your daily Gambit attempt when starting a Gambit!|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Cavern| |TEMPLE|1}}
+{{patchnote|Description| |There is an extra +{% chance to get double torches when picking them up!|1}}
+{{patchnote|Bonus per level| |30|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Cavern| |FOUNTAIN|1}}
+{{patchnote|Description| |You can Marbleize upgrades more than once! Also, }x higher Marble production!|1}}
+{{patchnote|Bonus per level| |5|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Cavern| |TRENCH|1}}
+{{patchnote|Description| |Every depth cast lowers the resources needed to destroy other skilling caverns by {%|1}}
+{{patchnote|Bonus per level| |3|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Cavern| |THE COVE|1}}
+{{patchnote|Description| |The first { upgrades each day in The Cove are 15% cheaper|1}}
+{{patchnote|Bonus per level| |1|1}}
+|}
+
+</div></div>

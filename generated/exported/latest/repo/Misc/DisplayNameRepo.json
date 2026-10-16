@@ -878,7 +878,7 @@
     "key": "item:Spelunking6",
     "namespace": "item",
     "internalName": "Spelunking6",
-    "displayName": "Chapter Seven 'FILLER'",
+    "displayName": "Chapter Seven 'Burning Crusade'",
     "decidedBy": "game"
   },
   "item:EquipmentHats1": {
@@ -9253,6 +9253,13 @@
     "displayName": "Arctic Furcoat",
     "decidedBy": "game"
   },
+  "item:EquipmentGown9": {
+    "key": "item:EquipmentGown9",
+    "namespace": "item",
+    "internalName": "EquipmentGown9",
+    "displayName": "Celebration Gown",
+    "decidedBy": "game"
+  },
   "item:EquipmentKeychain0": {
     "key": "item:EquipmentKeychain0",
     "namespace": "item",
@@ -11598,6 +11605,13 @@
     "displayName": "Orblet",
     "decidedBy": "game"
   },
+  "item:CKsing": {
+    "key": "item:CKsing",
+    "namespace": "item",
+    "internalName": "CKsing",
+    "displayName": "Singularity Spiral",
+    "decidedBy": "game"
+  },
   "item:EquipmentSmithingTabs2": {
     "key": "item:EquipmentSmithingTabs2",
     "namespace": "item",
@@ -12120,7 +12134,14 @@
     "key": "item:WWcoin",
     "namespace": "item",
     "internalName": "WWcoin",
-    "displayName": "Commemorative Coin",
+    "displayName": "Medallion",
+    "decidedBy": "game"
+  },
+  "item:ArcBallOmega": {
+    "key": "item:ArcBallOmega",
+    "namespace": "item",
+    "internalName": "ArcBallOmega",
+    "displayName": "Omega Arcade Ball",
     "decidedBy": "game"
   },
   "item:Tach0": {
@@ -14683,6 +14704,13 @@
     "namespace": "item",
     "internalName": "EquipmentNametagReplica42",
     "displayName": "Singed Nametag",
+    "decidedBy": "game"
+  },
+  "item:EquipmentNametagReplica43": {
+    "key": "item:EquipmentNametagReplica43",
+    "namespace": "item",
+    "internalName": "EquipmentNametagReplica43",
+    "displayName": "Tome Immortal Nametag",
     "decidedBy": "game"
   },
   "item:EquipmentHats31": {
@@ -17849,6 +17877,13 @@
     "displayName": "Kelp Forest",
     "decidedBy": "game"
   },
+  "monster:Spelunking6": {
+    "key": "monster:Spelunking6",
+    "namespace": "monster",
+    "internalName": "Spelunking6",
+    "displayName": "Burned Tunnel",
+    "decidedBy": "game"
+  },
   "monster:SpelunkingCard0": {
     "key": "monster:SpelunkingCard0",
     "namespace": "monster",
@@ -17889,6 +17924,13 @@
     "namespace": "monster",
     "internalName": "SpelunkingCard5",
     "displayName": "Kelp Forest",
+    "decidedBy": "game"
+  },
+  "monster:SpelunkingCard6": {
+    "key": "monster:SpelunkingCard6",
+    "namespace": "monster",
+    "internalName": "SpelunkingCard6",
+    "displayName": "Burned Tunnel",
     "decidedBy": "game"
   },
   "monster:ChestA1": {
@@ -20780,6 +20822,20 @@
     "namespace": "item",
     "internalName": "CardsF50",
     "displayName": "Kelp Forest Card",
+    "decidedBy": "card"
+  },
+  "card:F51": {
+    "key": "card:F51",
+    "namespace": "card",
+    "internalName": "F51",
+    "displayName": "Burned Tunnel Card",
+    "decidedBy": "card"
+  },
+  "item:CardsF51": {
+    "key": "item:CardsF51",
+    "namespace": "item",
+    "internalName": "CardsF51",
+    "displayName": "Burned Tunnel Card",
     "decidedBy": "card"
   },
   "card:G1": {

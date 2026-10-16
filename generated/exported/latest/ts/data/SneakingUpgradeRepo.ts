@@ -30,7 +30,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 308,
             "iconY": 17,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 0,
+            "needs": new GameText("Way_of_Bargain"),
+            "masteryRank": 5
         }),
         new SneakingUpgradeBase(1, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -54,7 +57,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 403,
             "iconY": 17,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 1,
+            "needs": new GameText("Way_of_Haste"),
+            "masteryRank": 3
         }),
         new SneakingUpgradeBase(2, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -70,7 +76,7 @@ export const initSneakingUpgradeRepo = () => {
             "screenY": 47,
             "width": 35,
             "height": 70,
-            "name": new GameText("Respect_for_the_Art"),
+            "name": new GameText("Respectful_Minded"),
             "bonusPerLevel": 3,
             "bonus": new GameText("+{%_bonus_Sneaking_EXP_gain."),
             "costBase": 8500,
@@ -78,7 +84,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 8,
             "iconX": 557,
             "iconY": 17,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 2,
+            "needs": new GameText("Currency_Conduit"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(3, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -102,7 +111,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 846,
             "iconY": 16,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 3,
+            "needs": new GameText("Mahjong_Boosters"),
+            "masteryRank": 1
         }),
         new SneakingUpgradeBase(4, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -126,7 +138,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 2,
             "iconX": 474,
             "iconY": 89,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 4,
+            "needs": new GameText("Respectful_Minded"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(5, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -150,7 +165,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 15,
             "iconX": 715,
             "iconY": 89,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 5,
+            "needs": new GameText("Thick_Skin"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(6, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -174,7 +192,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 93,
             "iconY": 123,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 6,
+            "needs": new GameText("Glove_Ingenuity"),
+            "masteryRank": 1
         }),
         new SneakingUpgradeBase(7, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -198,7 +219,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 12,
             "iconX": 308,
             "iconY": 117,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 7,
+            "needs": new GameText("Nunchaku_Grip"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(8, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -222,7 +246,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 14,
             "iconX": 618,
             "iconY": 117,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 8,
+            "needs": new GameText("Looting_Ambition"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(9, <SneakingUpgradeModel>{
             "bonusCurve": undefined,
@@ -238,7 +265,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 9,
             "iconX": 803,
             "iconY": 117,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 9,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(10, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -262,7 +292,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 11,
             "iconX": 93,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 10,
+            "needs": new GameText("Charm_Collector"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(11, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -286,7 +319,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 7,
             "iconX": 234,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 11,
+            "needs": new GameText("Kunai_Knowledge"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(12, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -310,7 +346,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 13,
             "iconX": 371,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 12,
+            "needs": new GameText("Way_of_Stealth"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(13, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -334,7 +373,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 494,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 13,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(14, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -358,7 +400,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 13,
             "iconX": 618,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 14,
+            "needs": new GameText("Way_of_Stealth"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(15, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -382,7 +427,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 14,
             "iconX": 715,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 15,
+            "needs": new GameText("Looting_Ambition"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(16, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -406,7 +454,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 15,
             "iconX": 863,
             "iconY": 214,
-            "coralLevelRequired": undefined
+            "coralLevelRequired": undefined,
+            "position": 16,
+            "needs": new GameText("Thick_Skin"),
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(17, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -430,7 +481,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 181,
             "iconY": 195,
-            "coralLevelRequired": 1
+            "coralLevelRequired": 1,
+            "position": 17,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(18, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -454,7 +508,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 497,
             "iconY": 169,
-            "coralLevelRequired": 2
+            "coralLevelRequired": 2,
+            "position": 18,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(19, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -478,7 +535,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 673,
             "iconY": 22,
-            "coralLevelRequired": 3
+            "coralLevelRequired": 3,
+            "position": 19,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(20, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -502,7 +562,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 320,
             "iconY": 209,
-            "coralLevelRequired": 4
+            "coralLevelRequired": 4,
+            "position": 20,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(21, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -526,7 +589,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 804,
             "iconY": 197,
-            "coralLevelRequired": 5
+            "coralLevelRequired": 5,
+            "position": 21,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(22, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -548,9 +614,12 @@ export const initSneakingUpgradeRepo = () => {
             "costBase": 1e+18,
             "costExponent": 9,
             "unlockId": 0,
-            "iconX": 195,
-            "iconY": 135,
-            "coralLevelRequired": 6
+            "iconX": 169,
+            "iconY": 126,
+            "coralLevelRequired": 6,
+            "position": 22,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(23, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -574,7 +643,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 881,
             "iconY": 167,
-            "coralLevelRequired": 7
+            "coralLevelRequired": 7,
+            "position": 23,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(24, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -598,7 +670,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 795,
             "iconY": 72,
-            "coralLevelRequired": 8
+            "coralLevelRequired": 8,
+            "position": 24,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(25, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -622,7 +697,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 425,
             "iconY": 157,
-            "coralLevelRequired": 9
+            "coralLevelRequired": 9,
+            "position": 25,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(26, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -646,7 +724,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 416,
             "iconY": 97,
-            "coralLevelRequired": 10
+            "coralLevelRequired": 10,
+            "position": 26,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(27, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -670,7 +751,10 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 696,
             "iconY": 168,
-            "coralLevelRequired": 11
+            "coralLevelRequired": 11,
+            "position": 27,
+            "needs": undefined,
+            "masteryRank": undefined
         }),
         new SneakingUpgradeBase(28, <SneakingUpgradeModel>{
             "bonusCurve": {
@@ -694,7 +778,91 @@ export const initSneakingUpgradeRepo = () => {
             "unlockId": 0,
             "iconX": 566,
             "iconY": 147,
-            "coralLevelRequired": 12
+            "coralLevelRequired": 12,
+            "position": 28,
+            "needs": undefined,
+            "masteryRank": undefined
+        }),
+        new SneakingUpgradeBase(29, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "screenX": 0,
+            "screenY": 0,
+            "width": 0,
+            "height": 0,
+            "name": new GameText("Successful_Symbols"),
+            "bonusPerLevel": 5,
+            "bonus": new GameText("There_is_now_a_4th_symbol_type,_and_all_symbols_are_successful_}x_more_often."),
+            "costBase": 1e+24,
+            "costExponent": 6.3,
+            "unlockId": 0,
+            "iconX": 220,
+            "iconY": 142,
+            "coralLevelRequired": 13,
+            "position": 29,
+            "needs": undefined,
+            "masteryRank": undefined
+        }),
+        new SneakingUpgradeBase(30, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "screenX": 0,
+            "screenY": 0,
+            "width": 0,
+            "height": 0,
+            "name": new GameText("Grievance_Garlands"),
+            "bonusPerLevel": 25,
+            "bonus": new GameText("Get_}x_more_Funeral_Flowers_whenever_a_Ninja_gets_KO'd."),
+            "costBase": 1e+28,
+            "costExponent": 323.5,
+            "unlockId": 0,
+            "iconX": 902,
+            "iconY": 105,
+            "coralLevelRequired": 14,
+            "position": 30,
+            "needs": undefined,
+            "masteryRank": undefined
+        }),
+        new SneakingUpgradeBase(31, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "screenX": 0,
+            "screenY": 0,
+            "width": 0,
+            "height": 0,
+            "name": new GameText("Omnijade_Usable"),
+            "bonusPerLevel": 1,
+            "bonus": new GameText("Get_+{_Omnijade,_apply_to_upgrades_to_get_+1_LV/day_without_raising_cost."),
+            "costBase": 1e+20,
+            "costExponent": 1000000000000000,
+            "unlockId": 0,
+            "iconX": 668,
+            "iconY": 69,
+            "coralLevelRequired": 15,
+            "position": 31,
+            "needs": undefined,
+            "masteryRank": undefined
         })    
 ]
 }

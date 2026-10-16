@@ -618,6 +618,12 @@ export const initCardDropChanceRepo = () => {
             "sourceKind": "Drop",
             "displayName": "Kelp Forest Card"
         }),
+        new CardDropChanceBase("CardsF51", <CardDropChanceModel>{
+            "dropChance": 2e-07,
+            "source": "Spelunking6",
+            "sourceKind": "Drop",
+            "displayName": "Burned Tunnel Card"
+        }),
         new CardDropChanceBase("CardsF8", <CardDropChanceModel>{
             "dropChance": 0.00025,
             "source": "",

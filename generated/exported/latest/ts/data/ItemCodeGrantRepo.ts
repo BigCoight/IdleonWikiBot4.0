@@ -7,6 +7,19 @@ export class ItemCodeGrantsBase { constructor(public id: string, public data: It
 
 export const initItemCodeGrantRepo = () => {
     return [    
+        new ItemCodeGrantsBase("ArcBallOmega", <ItemCodeGrantsModel>{
+            "item": "ArcBallOmega",
+            "displayName": "Omega Arcade Ball",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+                    "call": "_customBlock_DropSomething",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("Bone0", <ItemCodeGrantsModel>{
             "item": "Bone0",
             "displayName": "Femur",
@@ -56,6 +69,19 @@ export const initItemCodeGrantRepo = () => {
                     "bundle": "",
                     "quantity": undefined,
                     "runtime": true
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("CKsing", <ItemCodeGrantsModel>{
+            "item": "CKsing",
+            "displayName": "Singularity Spiral",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_713._event_10",
+                    "call": "_customBlock_DropSomething",
+                    "bundle": "",
+                    "quantity": undefined,
+                    "runtime": false
                 }
             ]
         }),
@@ -1733,6 +1759,26 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("EquipmentGown9", <ItemCodeGrantsModel>{
+            "item": "EquipmentGown9",
+            "displayName": "Celebration Gown",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("EquipmentHats109", <ItemCodeGrantsModel>{
             "item": "EquipmentHats109",
             "displayName": "Husky Hat",
@@ -2343,6 +2389,19 @@ export const initItemCodeGrantRepo = () => {
                     "reference": "bun_p",
                     "call": "_customBlock_GiveItem",
                     "bundle": "bun_p",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("EquipmentNametagReplica43", <ItemCodeGrantsModel>{
+            "item": "EquipmentNametagReplica43",
+            "displayName": "Tome Immortal Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_672._event_Click",
+                    "call": "_customBlock_DropSomething",
+                    "bundle": "",
                     "quantity": 1,
                     "runtime": false
                 }

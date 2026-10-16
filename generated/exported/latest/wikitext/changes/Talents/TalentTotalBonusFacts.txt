@@ -1,0 +1,201 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Talent Total Bonus Facts}}
+{{patchnote/bold|58|0}}
+{{patchnote|Talent| |58|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |5|1}}
+{{patchnote/bold|86|0}}
+{{patchnote|Talent| |86|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|101|0}}
+{{patchnote|Talent| |101|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|103|0}}
+{{patchnote|Talent| |103|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|125|0}}
+{{patchnote|Talent| |125|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|131|0}}
+{{patchnote|Talent| |131|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|140|0}}
+{{patchnote|Talent| |140|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|141|0}}
+{{patchnote|Talent| |141|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1000|1}}
+{{patchnote/bold|170|0}}
+{{patchnote|Talent| |170|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|177|0}}
+{{patchnote|Talent| |177|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote/bold|178|0}}
+{{patchnote|Talent| |178|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|200|0}}
+{{patchnote|Talent| |200|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |100|1}}
+{{patchnote/bold|201|0}}
+{{patchnote|Talent| |201|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |100|1}}
+{{patchnote/bold|202|0}}
+{{patchnote|Talent| |202|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|208|0}}
+{{patchnote|Talent| |208|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|209|0}}
+{{patchnote|Talent| |209|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|235|0}}
+{{patchnote|Talent| |235|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|239|0}}
+{{patchnote|Talent| |239|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|284|0}}
+{{patchnote|Talent| |284|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|290|0}}
+{{patchnote|Talent| |290|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |15|1}}
+{{patchnote/bold|295|0}}
+{{patchnote|Talent| |295|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|305|0}}
+{{patchnote|Talent| |305|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |50|1}}
+{{patchnote/bold|311|0}}
+{{patchnote|Talent| |311|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|320|0}}
+{{patchnote|Talent| |320|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|328|0}}
+{{patchnote|Talent| |328|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|365|0}}
+{{patchnote|Talent| |365|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|366|0}}
+{{patchnote|Talent| |366|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1000|1}}
+{{patchnote/bold|425|0}}
+{{patchnote|Talent| |425|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |100|1}}
+{{patchnote/bold|426|0}}
+{{patchnote|Talent| |426|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |100|1}}
+{{patchnote/bold|427|0}}
+{{patchnote|Talent| |427|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |25|1}}
+{{patchnote/bold|433|0}}
+{{patchnote|Talent| |433|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|434|0}}
+{{patchnote|Talent| |434|1}}
+{{patchnote|Scale| |power|1}}
+{{patchnote/bold|446|0}}
+{{patchnote|Talent| |446|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|461|0}}
+{{patchnote|Talent| |461|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|463|0}}
+{{patchnote|Talent| |463|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |25|1}}
+{{patchnote/bold|470|0}}
+{{patchnote|Talent| |470|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|476|0}}
+{{patchnote|Talent| |476|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|485|0}}
+{{patchnote|Talent| |485|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|500|0}}
+{{patchnote|Talent| |500|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|507|0}}
+{{patchnote|Talent| |507|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|508|0}}
+{{patchnote|Talent| |508|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|530|0}}
+{{patchnote|Talent| |530|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|531|0}}
+{{patchnote|Talent| |531|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1000|1}}
+{{patchnote/bold|590|0}}
+{{patchnote|Talent| |590|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |100|1}}
+{{patchnote/bold|591|0}}
+{{patchnote|Talent| |591|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |100|1}}
+{{patchnote/bold|592|0}}
+{{patchnote|Talent| |592|1}}
+{{patchnote|Scale| |steps|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|598|0}}
+{{patchnote|Talent| |598|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|638|0}}
+{{patchnote|Talent| |638|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|643|0}}
+{{patchnote|Talent| |643|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |1|1}}
+{{patchnote/bold|644|0}}
+{{patchnote|Talent| |644|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote|Per| |10|1}}
+{{patchnote/bold|649|0}}
+{{patchnote|Talent| |649|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|653|0}}
+{{patchnote|Talent| |653|1}}
+{{patchnote|Scale| |log10|1}}
+{{patchnote/bold|654|0}}
+{{patchnote|Talent| |654|1}}
+{{patchnote|Scale| |linear|1}}
+{{patchnote/bold|655|0}}
+{{patchnote|Talent| |655|1}}
+{{patchnote|Scale| |linear|1}}
+|}
+
+</div></div>

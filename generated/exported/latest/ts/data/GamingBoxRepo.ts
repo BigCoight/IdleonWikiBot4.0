@@ -142,7 +142,7 @@ export const initGamingBoxRepo = () => {
             "drawX": 409,
             "drawY": 328,
             "clickWidth": 91,
-            "clickHeight": 58,
+            "clickHeight": 98,
             "clipboardWidth": 114,
             "clipboardHeight": 243,
             "desc": new GameText("Contains_the_one_and_only_rodent_to_rule_them_all."),

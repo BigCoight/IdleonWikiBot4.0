@@ -1,0 +1,53 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Jewel Cog Tier Facts}}
+{{patchnote/bold|0|0}}
+{{patchnote|Name| |Topaz Cog|1}}
+{{patchnote|Item| |CogCry0|1}}
+{{patchnote|Chance| |0.65|1}}
+{{patchnote|Chance or better| |1|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Name| |Ruby Cog|1}}
+{{patchnote|Item| |CogCry1|1}}
+{{patchnote|Chance| |0.22749999999999998|1}}
+{{patchnote|Chance or better| |0.35|1}}
+{{patchnote|Boost low| |53|1}}
+{{patchnote|Boost high| |63|1}}
+{{patchnote|Area chance| |0.5005|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Name| |Amethyst Cog|1}}
+{{patchnote|Item| |CogCry2|1}}
+{{patchnote|Chance| |0.07962499999999999|1}}
+{{patchnote|Chance or better| |0.12249999999999998|1}}
+{{patchnote|Boost low| |76|1}}
+{{patchnote|Boost high| |86|1}}
+{{patchnote|Area chance| |0.5005|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Name| |Garnet Cog|1}}
+{{patchnote|Item| |CogCry3|1}}
+{{patchnote|Chance| |0.027868749999999994|1}}
+{{patchnote|Chance or better| |0.04287499999999999|1}}
+{{patchnote|Boost low| |99|1}}
+{{patchnote|Boost high| |109|1}}
+{{patchnote|Area chance| |0.5005|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Name| |Emerald Cog|1}}
+{{patchnote|Item| |CogCry4|1}}
+{{patchnote|Chance| |0.009754062499999999|1}}
+{{patchnote|Chance or better| |0.015006249999999997|1}}
+{{patchnote|Boost low| |122|1}}
+{{patchnote|Boost high| |132|1}}
+{{patchnote|Area chance| |0.5005|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Name| |Bluegem Cog|1}}
+{{patchnote|Item| |CogCry5|1}}
+{{patchnote|Chance| |0.005252187499999998|1}}
+{{patchnote|Chance or better| |0.005252187499999998|1}}
+{{patchnote|Boost low| |145|1}}
+{{patchnote|Boost high| |155|1}}
+{{patchnote|Area chance| |0.5005|1}}
+|}
+
+</div></div>

@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Bubba Fills}}
+{{patchnote/bold|bubba|0}}
+{{patchnote|Pats cap| |3|1}}
+{{patchnote|Happiness most| |2|1}}
+{{patchnote|Happiness half| |200|1}}
+{{patchnote|Discounts| |1) 4 · 2) 18 · 3) 26|1}}
+{{patchnote|Smoke meat multipliers| |1) 2 · 2) 3 · 3) 4 · 4) 6 · 5) 10|1}}
+|}
+
+</div></div>

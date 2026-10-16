@@ -451,6 +451,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 0,
@@ -948,6 +956,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -6359,6 +6375,14 @@
         "rolls": null
       },
       {
+        "source": "Spelunking6",
+        "route": "Direct",
+        "chance": 0,
+        "quantity": 0,
+        "table": "",
+        "rolls": null
+      },
+      {
         "source": "SpelunkingCard0",
         "route": "Direct",
         "chance": 0,
@@ -6400,6 +6424,14 @@
       },
       {
         "source": "SpelunkingCard5",
+        "route": "Direct",
+        "chance": 0,
+        "quantity": 0,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "SpelunkingCard6",
         "route": "Direct",
         "chance": 0,
         "quantity": 0,
@@ -8913,6 +8945,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 0.003,
@@ -10223,6 +10263,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "ChestA1",
         "route": "Direct",
         "chance": 0.09,
@@ -10414,6 +10462,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -10713,6 +10769,14 @@
         "quantity": 1,
         "table": "DropTable4",
         "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
       }
     ],
     "displayName": "High IQ Lumber Stamp"
@@ -10898,6 +10962,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 5,
@@ -11093,6 +11165,14 @@
         "quantity": 1,
         "table": "DropTable4",
         "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
       }
     ],
     "displayName": "Book Stamp"
@@ -11278,6 +11358,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -12106,6 +12194,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -14055,6 +14151,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 0.00021000000000000004,
@@ -15997,6 +16101,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 0.00030000000000000003,
@@ -16494,6 +16606,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 362450,
@@ -17076,6 +17196,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -18801,6 +18929,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 0.0015,
@@ -19319,6 +19455,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 9.45e-05,
@@ -19822,6 +19966,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -20339,6 +20491,14 @@
         "rolls": 1
       },
       {
+        "source": "Spelunking6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
         "source": "Crystal0",
         "route": "SharedTable",
         "chance": 9.135000000000001e-05,
@@ -20842,6 +21002,14 @@
       },
       {
         "source": "Spelunking5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 1
+      },
+      {
+        "source": "Spelunking6",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 2,
@@ -37893,6 +38061,14 @@
         "quantity": 1,
         "table": "",
         "rolls": null
+      },
+      {
+        "source": "Spelunking6",
+        "route": "Direct",
+        "chance": 0,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
       }
     ],
     "displayName": null
@@ -46262,7 +46438,7 @@
       {
         "source": "w7b9",
         "route": "Direct",
-        "chance": 2e-09,
+        "chance": 1e-08,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -46276,7 +46452,7 @@
       {
         "source": "w7b10",
         "route": "Direct",
-        "chance": 0.0001,
+        "chance": 1e-08,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -46297,6 +46473,20 @@
       }
     ],
     "displayName": "Magni Pufferfin Card"
+  },
+  "Coral6": {
+    "item": "Coral6",
+    "sources": [
+      {
+        "source": "w7b10",
+        "route": "Direct",
+        "chance": 4e-09,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Gilded Coral"
   },
   "w7B11": {
     "item": "w7B11",
@@ -49507,6 +49697,14 @@
         "quantity": 1,
         "table": "",
         "rolls": null
+      },
+      {
+        "source": "SpelunkingCard6",
+        "route": "Direct",
+        "chance": 0,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
       }
     ],
     "displayName": "Sentient Cereal Card"
@@ -49933,6 +50131,20 @@
     ],
     "displayName": "Kelp Forest Card"
   },
+  "CardsF51": {
+    "item": "CardsF51",
+    "sources": [
+      {
+        "source": "Spelunking6",
+        "route": "Direct",
+        "chance": 2e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Burned Tunnel Card"
+  },
   "Spelunking0": {
     "item": "Spelunking0",
     "sources": [
@@ -50016,5 +50228,19 @@
       }
     ],
     "displayName": "Chapter Six 'Kelp Primeval'"
+  },
+  "Spelunking6": {
+    "item": "Spelunking6",
+    "sources": [
+      {
+        "source": "SpelunkingCard6",
+        "route": "Direct",
+        "chance": 1,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Chapter Seven 'Burning Crusade'"
   }
 }

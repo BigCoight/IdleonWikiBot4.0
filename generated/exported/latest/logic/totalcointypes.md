@@ -18,13 +18,13 @@
 
 ```python
 if e == 0:
-    return 20
-elif e == 1:
     return 25
+elif e == 1:
+    return 30
 elif e == 2:
-    return 24
+    return 29
 elif e == 3:
-    return 4
+    return 5
 else:
     return 0
 ```

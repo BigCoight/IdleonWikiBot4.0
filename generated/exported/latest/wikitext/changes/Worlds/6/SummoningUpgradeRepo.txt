@@ -1,0 +1,413 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Summoning Upgrade}}
+{{patchnote/bold|White Essence Champ|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Health|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Familiar|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Damage|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Green Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Mana Generation|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Familiar Merging|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Dodge Roll|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Multi-Number Cards|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Vrumbi|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Wellness|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Green Essence Victor|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Powerful Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Yellow Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Mana Overflow|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Spiked Placement|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Starting Mana frfr|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Bloomy|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Yellow Essence Winnin'|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Luck of the Draw|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Constitution|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Stronger Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Slime Cellsplit|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Blue Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Re-Draw|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Another Slot|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Tonka|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Blue Essence Ballin'|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Slime Mitosis|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Manaranarr|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Blue Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Beefier Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |6|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Jeweled Cards|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |6|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Purple Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Ache Pea|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |9|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Regalis|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Hitpoints|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |13|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Purp Essence Pumpin'|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Familiar Skipping|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Purple Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Final Card|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Mana Dividends|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Brutal Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Red Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Sparkie|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Red Essence Ragin'|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Seeing Red|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Slime Duplication|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Cost Crashing|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|True|1}}
+{{patchnote/bold|Unit Blood|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Merciless Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |8|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Red Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Cyan Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Cyan Essence King|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|I Frames|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Units of Destruction|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Cost Deflation|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|True|1}}
+{{patchnote/bold|Cyan Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Undying Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |14|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|DMG Laundering|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|HP Laundering|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Infinite Essence|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Infinite Health|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Infinite Damage|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|White Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Green Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Yellow Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Sharpened Spikes|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Guardio|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |8|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Endless Summoning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Muddah|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Sell Sell Sell|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |3|2}}
+{{patchnote|Discount|(no such field)|True|1}}
+{{patchnote/bold|Teal Tirade|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Unit Obliteration|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |50|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Cost Laundering|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Hundredaire|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Serrated Spikes|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Allstar|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Whims of the Tide|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Teal Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+{{patchnote/bold|Glombolic Units|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |100|2}}
+{{patchnote|Discount|(no such field)|False|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

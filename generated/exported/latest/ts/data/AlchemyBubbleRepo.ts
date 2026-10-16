@@ -7922,6 +7922,41 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(226, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "cauldron": "Vials",
+            "index": 86,
+            "name": new GameText("SPIKED_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Hourly_Lumi_Gains_at_the_Menagerie!"),
+            "bonusKey": "7lumiadd",
+            "requirements": [
+                {
+                    "item": "w7B10",
+                    "quantity": -1,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "4",
+                    "quantity": -1,
+                    "kind": ComponentKindEnum.Liquid
+                }
+            ],
+            "chance": 1,
+            "costGrowth": undefined
+        }),
+        new AlchemyBubbleBase(227, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 0,
@@ -7943,7 +7978,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 2.2
         }),
-        new AlchemyBubbleBase(227, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(228, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 1,
@@ -7965,7 +8000,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 2.1
         }),
-        new AlchemyBubbleBase(228, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(229, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 2,
@@ -7987,7 +8022,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1.37
         }),
-        new AlchemyBubbleBase(229, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(230, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 3,
@@ -8009,7 +8044,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 7.5
         }),
-        new AlchemyBubbleBase(230, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(231, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 4,
@@ -8031,7 +8066,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1.3
         }),
-        new AlchemyBubbleBase(231, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(232, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 5,
@@ -8053,7 +8088,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 2.8
         }),
-        new AlchemyBubbleBase(232, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(233, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 6,
@@ -8075,7 +8110,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 2
         }),
-        new AlchemyBubbleBase(233, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(234, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 7,
@@ -8102,7 +8137,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 2.5
         }),
-        new AlchemyBubbleBase(234, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(235, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 8,
@@ -8129,7 +8164,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1.3
         }),
-        new AlchemyBubbleBase(235, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(236, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 9,
@@ -8156,7 +8191,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 2.2
         }),
-        new AlchemyBubbleBase(236, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(237, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 10,
@@ -8183,7 +8218,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1.19
         }),
-        new AlchemyBubbleBase(237, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(238, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 11,
@@ -8205,7 +8240,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1.37
         }),
-        new AlchemyBubbleBase(238, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(239, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 12,
@@ -8225,9 +8260,9 @@ export const initAlchemyBubbleRepo = () => {
                 }
             ],
             "chance": undefined,
-            "costGrowth": 8.5
+            "costGrowth": 10.5
         }),
-        new AlchemyBubbleBase(239, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(240, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 13,
@@ -8249,7 +8284,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1
         }),
-        new AlchemyBubbleBase(240, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(241, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 14,
@@ -8271,7 +8306,7 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1
         }),
-        new AlchemyBubbleBase(241, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(242, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 15,
@@ -8293,29 +8328,29 @@ export const initAlchemyBubbleRepo = () => {
             "chance": undefined,
             "costGrowth": 1
         }),
-        new AlchemyBubbleBase(242, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(243, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 16,
-            "name": new GameText("EMPTY_SPACE"),
+            "name": new GameText("LUMINOUS_SHELL"),
             "scaling": {
                 "func": "0",
                 "x1": 1,
                 "x2": 0
             },
-            "description": new GameText("There's_nothing_here_buddy,_but_that_ain't_gon_stop_me_from_selling_it_to_ya!"),
-            "bonusKey": "1",
+            "description": new GameText("Gives_+1_Shell_for_the_Luminous_Menagerie._That_cost_isn't_a_glitch,_this_is_some_late_game_stuff..._this_item's_cost_will_never_reset!"),
+            "bonusKey": "0",
             "requirements": [
                 {
-                    "item": "3",
-                    "quantity": 1,
+                    "item": "4",
+                    "quantity": 100000,
                     "kind": ComponentKindEnum.Liquid
                 }
             ],
             "chance": undefined,
-            "costGrowth": 1
+            "costGrowth": 3.7
         }),
-        new AlchemyBubbleBase(243, <AlchemyBubbleModel>{
+        new AlchemyBubbleBase(244, <AlchemyBubbleModel>{
             "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 17,

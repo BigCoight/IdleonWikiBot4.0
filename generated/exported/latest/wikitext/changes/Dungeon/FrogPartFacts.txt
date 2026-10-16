@@ -1,0 +1,46 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Frog Part Facts}}
+{{patchnote/bold|Poisoned Leg|0}}
+{{patchnote|Item| |DungeonA1|1}}
+{{patchnote|Source| |frogG|1}}
+{{patchnote|Percent| |40|1}}
+{{patchnote|Summons| |frogP|1}}
+{{patchnote/bold|Minced Bluebeef|0}}
+{{patchnote|Item| |DungeonA2|1}}
+{{patchnote|Source| |frogP|1}}
+{{patchnote|Percent| |31|1}}
+{{patchnote|Summons| |frogBIG|1}}
+{{patchnote/bold|Bloated Cyst|0}}
+{{patchnote|Item| |DungeonA3|1}}
+{{patchnote|Source| |frogBIG|1}}
+{{patchnote|Percent| |28|1}}
+{{patchnote|Summons| |frogD|1}}
+{{patchnote/bold|Floppy Gizard|0}}
+{{patchnote|Item| |DungeonA4|1}}
+{{patchnote|Source| |frogD|1}}
+{{patchnote|Percent| |22|1}}
+{{patchnote|Summons| |frogY|1}}
+{{patchnote/bold|Molted Tail|0}}
+{{patchnote|Item| |DungeonA5|1}}
+{{patchnote|Source| |frogY|1}}
+{{patchnote|Percent| |19|1}}
+{{patchnote|Summons| |frogR|1}}
+{{patchnote/bold|Decomposing Skull|0}}
+{{patchnote|Item| |DungeonA6|1}}
+{{patchnote|Source| |frogR|1}}
+{{patchnote|Percent| |16|1}}
+{{patchnote|Summons| |frogW|1}}
+{{patchnote/bold|Giant Frog Eye|0}}
+{{patchnote|Item| |DungeonA7|1}}
+{{patchnote|Source| |frogW|1}}
+{{patchnote|Percent| |12.5|1}}
+{{patchnote/bold|Eldritch Ripcage|0}}
+{{patchnote|Item| |DungeonA8|1}}
+{{patchnote|Source| |frogGG|1}}
+{{patchnote|Percent| |17|1}}
+|}
+
+</div></div>

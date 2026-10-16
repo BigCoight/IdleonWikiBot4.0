@@ -1,0 +1,250 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Task}}
+{{patchnote/bold|Faceless Deathmachine|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Just One More Before Bed|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Super Explosive Gameplay|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Nakedknuckle Boxing|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Pack Mule Crafter|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Stamp Coolection|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Such Rock Very Dog Wow|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Hunter|0}}
+{{patchnote|Points base|5|2|1}}
+{{patchnote|Thresholds 1|5| |1}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|It's a me, Regularigi!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Sayin' yo to your bro|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cant stop my Chop A|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cant stop my Chop B|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cant stop my Chop C|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cant stop my Chop D|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cant stop my Chop E|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cant stop my Chop F|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|... so I started swingin A|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|... so I started swingin B|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|... so I started swingin C|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|... so I started swingin D|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Escapin' the 'laws|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Spiketrap Strikeout|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Lol get rekt rocco doggo|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Oh no, not mikey!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Baboon Yoda|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Pranking the prankster|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|No Purchase Necessary|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Here Friend!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Best Friend Forever!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Look son, a legend!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Statue Simp|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Forge Foreman Grillin|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|The sun burns my eyes!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|The grass ticles my feet!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|The thorns cut my ankle!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|The wind chills my body!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Road to Max Damage|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Investing in... bubbles?|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Avast, Bankruptcy Ho!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Maximum Efficiency|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|No Time to Brews!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|The Unstoppable USPS|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Twilight Tombstone|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Cowboy|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Fishin for Fishies A|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Fishin for Fishies B|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Fishin for Fishies C|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Fishin for Fishies D|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Doing the Dev's Job A|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Doing the Dev's Job B|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Doing the Dev's Job C|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Doing the Dev's Job D|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Obol, More like Garbo!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Well Yes, but Actually No|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Lol Gottem!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Into the Mix You Go!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Lift with your Back!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Take a Breather|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Pie is Better!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|I am the High Tide|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Boppin' Spuds|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Why so Salty?|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Poof, Cogone!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|My Shrines, m'lord.|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Printer go Brrrr|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|The True TD Wizard|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Come 'ere Critters!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Chill Out Big Boy!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Inuit|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Critter Collector A|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Critter Collector B|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Critter Collector C|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Critter Collector D|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Worship my Skill A|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Worship my Skill B|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Worship my Skill C|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Worship my Skill D|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cogs, Crocs, Clocks!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Star Spangled Bookworm|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Begone, Skeleton!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Wizard Boom Boom Pow|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|LMNOP Up in Here|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Dying To Refine|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|But they're so Cute!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|You're So Hot!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|You broke my Glasses!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Firing Up Le Grill|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Dishin' Out Some Meals|0}}
+{{patchnote|Targets|(no such field)|1) 0 · 2) 2 · 3) 7 · 4) 13 · 5) 22 · 6) 31 · 7) 38 · 8) 48 · 9) 54 · 10) 62 · 11) 62|1}}
+{{patchnote/bold|Cracking Eggs|0}}
+{{patchnote|Targets|(no such field)|1) Pet0 · 2) Pet1 · 3) Pet3 · 4) Pet2 · 5) Pet7 · 6) w4b4 · 7) Pet10 · 8) Pet5 · 9) Pet8 · 10) Pet11 · 11) PetNA|1}}
+{{patchnote/bold|Mob Bullet Bursting|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Light 'em Up Up Up|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Consolidating Chips|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Begone Troll!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Astronaut|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cracked Crystals|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Miniboss Masher|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Sailin' Round Town|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Decked out Decks|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Divinilicious Licks|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Truly Riveting Gaming|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Now I Aint Sayin You A...|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Slab of Legend|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Cracking The Kruk!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Promethean|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Nuh uh|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Crop Numbah|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|OG, Oh Geez|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Peak Sneak|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Gold's Charm|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Essential Digits|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|I'll Take It|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Pillaging The Emperor!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Theist|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Marathon Delver|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Record Depths|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Minehead 1HKO|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Smarti Sushi|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Undisclosed Task|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Sinking the Nautilus!|0}}
+{{patchnote|Targets|(no such field)| |1}}
+{{patchnote/bold|Achievement Diver|0}}
+{{patchnote|Targets|(no such field)| |1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

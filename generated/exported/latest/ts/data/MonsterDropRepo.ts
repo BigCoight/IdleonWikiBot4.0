@@ -8730,7 +8730,7 @@ export const initMonsterDropRepo = () => {
                 },
                 {
                     "item": "Coral5",
-                    "chance": 2e-09,
+                    "chance": 1e-08,
                     "quantity": 1,
                     "kind": DropKindEnum.Item,
                     "questLink": undefined
@@ -8764,7 +8764,7 @@ export const initMonsterDropRepo = () => {
                 },
                 {
                     "item": "w7B10",
-                    "chance": 0.0001,
+                    "chance": 1e-08,
                     "quantity": 1,
                     "kind": DropKindEnum.Item,
                     "questLink": undefined
@@ -8774,6 +8774,13 @@ export const initMonsterDropRepo = () => {
                     "chance": 1e-07,
                     "quantity": 1,
                     "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "Coral6",
+                    "chance": 4e-09,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Item,
                     "questLink": undefined
                 },
                 {
@@ -14682,6 +14689,33 @@ export const initMonsterDropRepo = () => {
             "displayName": "Kelp Forest"
         }),
         new EnemyTableBase(356, <EnemyTableModel>{
+            "monster": "Spelunking6",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsF51",
+                    "chance": 2e-07,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0,
+                    "quantity": 1,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Burned Tunnel"
+        }),
+        new EnemyTableBase(357, <EnemyTableModel>{
             "monster": "SpelunkingCard0",
             "drops": [
                 {
@@ -14708,7 +14742,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fearful Tunnel"
         }),
-        new EnemyTableBase(357, <EnemyTableModel>{
+        new EnemyTableBase(358, <EnemyTableModel>{
             "monster": "SpelunkingCard1",
             "drops": [
                 {
@@ -14735,7 +14769,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Decaying Crevasse"
         }),
-        new EnemyTableBase(358, <EnemyTableModel>{
+        new EnemyTableBase(359, <EnemyTableModel>{
             "monster": "SpelunkingCard2",
             "drops": [
                 {
@@ -14762,7 +14796,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Buried Church"
         }),
-        new EnemyTableBase(359, <EnemyTableModel>{
+        new EnemyTableBase(360, <EnemyTableModel>{
             "monster": "SpelunkingCard3",
             "drops": [
                 {
@@ -14789,7 +14823,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "One Way Opening"
         }),
-        new EnemyTableBase(360, <EnemyTableModel>{
+        new EnemyTableBase(361, <EnemyTableModel>{
             "monster": "SpelunkingCard4",
             "drops": [
                 {
@@ -14816,7 +14850,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Plunder Cranny"
         }),
-        new EnemyTableBase(361, <EnemyTableModel>{
+        new EnemyTableBase(362, <EnemyTableModel>{
             "monster": "SpelunkingCard5",
             "drops": [
                 {
@@ -14842,6 +14876,33 @@ export const initMonsterDropRepo = () => {
                 }
             ],
             "displayName": "Kelp Forest"
+        }),
+        new EnemyTableBase(363, <EnemyTableModel>{
+            "monster": "SpelunkingCard6",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsD10",
+                    "chance": 0,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "Spelunking6",
+                    "chance": 1,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Item,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Burned Tunnel"
         })    
 ]
 }

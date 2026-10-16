@@ -1,0 +1,12 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Killroy Shop Limit Record Facts}}
+{{patchnote/bold|limits|0}}
+{{patchnote|Offer| |5|1}}
+{{patchnote|Limit| |50|1}}
+{{patchnote|Slot| |417|1}}
+|}
+
+</div></div>

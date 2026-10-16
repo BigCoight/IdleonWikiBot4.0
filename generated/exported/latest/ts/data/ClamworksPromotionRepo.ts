@@ -41,7 +41,19 @@ export const initClamworksPromotionRepo = () => {
         }),
         new ClamworksPromotionBase(8, <ClamworksPromotionModel>{
             "index": 8,
-            "bonus": new GameText("}x_Class_EXP_multi")
+            "bonus": new GameText("+25%_Lumi_Gains_Rate")
+        }),
+        new ClamworksPromotionBase(9, <ClamworksPromotionModel>{
+            "index": 9,
+            "bonus": new GameText("1.25x_Research_EXP_gain")
+        }),
+        new ClamworksPromotionBase(10, <ClamworksPromotionModel>{
+            "index": 10,
+            "bonus": new GameText("10x_Cooking_Speed")
+        }),
+        new ClamworksPromotionBase(11, <ClamworksPromotionModel>{
+            "index": 11,
+            "bonus": new GameText("2x_Spelunking_POW")
         })    
 ]
 }

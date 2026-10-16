@@ -1,0 +1,11 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Harp Rules Record Facts}}
+{{patchnote/bold|harp|0}}
+{{patchnote|Divisor| |4|1}}
+{{patchnote|Opal base| |0.2|1}}
+|}
+
+</div></div>

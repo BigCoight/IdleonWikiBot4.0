@@ -1,0 +1,44 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Orion Bonus}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Bonus| |+{% Class XP|1}}
+{{patchnote|Amount| |5|1}}
+{{patchnote/bold|1|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Bonus| |+{ Base DMG|1}}
+{{patchnote|Amount| |10|1}}
+{{patchnote/bold|2|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Bonus| |+{% Total DMG|1}}
+{{patchnote|Amount| |2|1}}
+{{patchnote/bold|3|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Bonus| |+{% Skill XP|1}}
+{{patchnote|Amount| |4|1}}
+{{patchnote/bold|4|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Bonus| |+{% Drop Rate|1}}
+{{patchnote|Amount| |1|1}}
+{{patchnote/bold|5|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Bonus| |+{ All Stat|1}}
+{{patchnote|Amount| |2|1}}
+|}
+
+</div></div>

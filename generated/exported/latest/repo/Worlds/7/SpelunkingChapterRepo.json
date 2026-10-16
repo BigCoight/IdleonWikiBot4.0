@@ -185,15 +185,15 @@
         "name": "{% extra Chapter LVs from Pages",
         "scaling": {"func": "decay", "x1": 50, "x2": 2000},
         "artifactBoosted": 1,
-        "requiredPages": 2500000,
+        "requiredPages": 500000,
         "particleHue": 0,
         "unreadColumn7": 0,
         "tryChance": 0.125,
-        "leastPages": 2500000,
+        "leastPages": 500000,
         "readChances": [0, 0, 0, 0.125]
       }
     ],
-    "thresholds": [100, 4000, 100000, 2500000]
+    "thresholds": [100, 4000, 100000, 500000]
   },
   "Sunken Plunder": {
     "index": 4,
@@ -228,15 +228,15 @@
         "name": "}x Total Spelunking POW",
         "scaling": {"func": "decay", "x1": 3, "x2": 3500},
         "artifactBoosted": 1,
-        "requiredPages": 5000000,
+        "requiredPages": 1000000,
         "particleHue": 0,
         "unreadColumn7": 0,
         "tryChance": 0.125,
-        "leastPages": 5000000,
+        "leastPages": 1000000,
         "readChances": [0, 0, 0.125]
       }
     ],
-    "thresholds": [100, 80000, 5000000]
+    "thresholds": [100, 80000, 1000000]
   },
   "Kelp Primeval": {
     "index": 5,
@@ -271,14 +271,14 @@
         "name": "+{% Faster Stamina Regeneration",
         "scaling": {"func": "decay", "x1": 60, "x2": 6000},
         "artifactBoosted": 1,
-        "requiredPages": 1000000,
+        "requiredPages": 1500000,
         "particleHue": 0,
         "unreadColumn7": 0,
         "tryChance": 0.125,
-        "leastPages": 1000000,
+        "leastPages": 1500000,
         "readChances": [0, 0, 0.125]
       }
     ],
-    "thresholds": [100, 80000, 1000000]
+    "thresholds": [100, 80000, 1500000]
   }
 }

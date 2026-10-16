@@ -1,0 +1,128 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Refinery Salt Rank}}
+{{patchnote/bold|1|0}}
+{{patchnote|Cost multiplier| |1|1}}
+{{patchnote|Cost multiplier with merit| |1|1}}
+{{patchnote|Power per cycle| |1|1}}
+{{patchnote|Power cap| |50|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Cost multiplier| |2|1}}
+{{patchnote|Cost multiplier with merit| |2|1}}
+{{patchnote|Power per cycle| |2|1}}
+{{patchnote|Power cap| |200|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Cost multiplier| |5|1}}
+{{patchnote|Cost multiplier with merit| |4|1}}
+{{patchnote|Power per cycle| |4|1}}
+{{patchnote|Power cap| |800|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Cost multiplier| |8|1}}
+{{patchnote|Cost multiplier with merit| |6|1}}
+{{patchnote|Power per cycle| |6|1}}
+{{patchnote|Power cap| |3000|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Cost multiplier| |11|1}}
+{{patchnote|Cost multiplier with merit| |8|1}}
+{{patchnote|Power per cycle| |8|1}}
+{{patchnote|Power cap| |8000|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Cost multiplier| |14|1}}
+{{patchnote|Cost multiplier with merit| |10|1}}
+{{patchnote|Power per cycle| |10|1}}
+{{patchnote|Power cap| |14000|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Cost multiplier| |18|1}}
+{{patchnote|Cost multiplier with merit| |12|1}}
+{{patchnote|Power per cycle| |12|1}}
+{{patchnote|Power cap| |20000|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Cost multiplier| |22|1}}
+{{patchnote|Cost multiplier with merit| |14|1}}
+{{patchnote|Power per cycle| |14|1}}
+{{patchnote|Power cap| |30000|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Cost multiplier| |27|1}}
+{{patchnote|Cost multiplier with merit| |17|1}}
+{{patchnote|Power per cycle| |17|1}}
+{{patchnote|Power cap| |40000|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Cost multiplier| |31|1}}
+{{patchnote|Cost multiplier with merit| |19|1}}
+{{patchnote|Power per cycle| |19|1}}
+{{patchnote|Power cap| |50000|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Cost multiplier| |36|1}}
+{{patchnote|Cost multiplier with merit| |22|1}}
+{{patchnote|Power per cycle| |22|1}}
+{{patchnote|Power cap| |65000|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Cost multiplier| |41|1}}
+{{patchnote|Cost multiplier with merit| |25|1}}
+{{patchnote|Power per cycle| |25|1}}
+{{patchnote|Power cap| |80000|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Cost multiplier| |46|1}}
+{{patchnote|Cost multiplier with merit| |28|1}}
+{{patchnote|Power per cycle| |28|1}}
+{{patchnote|Power cap| |100000|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Cost multiplier| |52|1}}
+{{patchnote|Cost multiplier with merit| |30|1}}
+{{patchnote|Power per cycle| |30|1}}
+{{patchnote|Power cap| |200000|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Cost multiplier| |58|1}}
+{{patchnote|Cost multiplier with merit| |33|1}}
+{{patchnote|Power per cycle| |33|1}}
+{{patchnote|Power cap| |300000|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Cost multiplier| |64|1}}
+{{patchnote|Cost multiplier with merit| |36|1}}
+{{patchnote|Power per cycle| |36|1}}
+{{patchnote|Power cap| |400000|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Cost multiplier| |70|1}}
+{{patchnote|Cost multiplier with merit| |39|1}}
+{{patchnote|Power per cycle| |39|1}}
+{{patchnote|Power cap| |500000|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Cost multiplier| |76|1}}
+{{patchnote|Cost multiplier with merit| |42|1}}
+{{patchnote|Power per cycle| |42|1}}
+{{patchnote|Power cap| |600000|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Cost multiplier| |82|1}}
+{{patchnote|Cost multiplier with merit| |45|1}}
+{{patchnote|Power per cycle| |45|1}}
+{{patchnote|Power cap| |700000|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Cost multiplier| |89|1}}
+{{patchnote|Cost multiplier with merit| |49|1}}
+{{patchnote|Power per cycle| |49|1}}
+{{patchnote|Power cap| |800000|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Cost multiplier| |96|1}}
+{{patchnote|Cost multiplier with merit| |52|1}}
+{{patchnote|Power per cycle| |52|1}}
+{{patchnote|Power cap| |900000|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Cost multiplier| |103|1}}
+{{patchnote|Cost multiplier with merit| |55|1}}
+{{patchnote|Power per cycle| |55|1}}
+{{patchnote|Power cap| |1000000|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Cost multiplier| |110|1}}
+{{patchnote|Cost multiplier with merit| |58|1}}
+{{patchnote|Power per cycle| |58|1}}
+{{patchnote|Power cap| |1000000|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Cost multiplier| |117|1}}
+{{patchnote|Cost multiplier with merit| |62|1}}
+{{patchnote|Power per cycle| |62|1}}
+{{patchnote|Power cap| |1000000|1}}
+|}
+
+</div></div>

@@ -15,7 +15,7 @@ export const initEventBoxFacts = () => {
     return [    
         new EventBoxOutcomeBase(0, <EventBoxOutcomeModel>{
             "index": 0,
-            "item": "Quest43",
+            "item": "EquipmentNametag21",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -28,31 +28,53 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.47474747474747475,
+            "chance": 0.1919191919191919,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
                     "start": 1,
-                    "stop": 48
+                    "stop": 20
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
             "grants": [],
-            "accountTests": [],
-            "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(1, <EventBoxOutcomeModel>{
             "index": 1,
-            "item": "Quest44",
+            "item": "PremiumGem",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -61,35 +83,58 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 5,
+            "quantityHigh": 9,
             "quantityComputed": undefined,
-            "chance": 0.09090909090909091,
+            "chance": 0.1919191919191919,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 48,
-                    "stop": 57
+                    "start": 1,
+                    "stop": 20
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(2, <EventBoxOutcomeModel>{
             "index": 2,
-            "item": "Pearl4",
+            "item": "PremiumGem",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -98,29 +143,46 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 5,
+            "quantityHigh": 9,
             "quantityComputed": undefined,
-            "chance": 0.050505050505050504,
+            "chance": 0.1919191919191919,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 57,
-                    "stop": 62
+                    "start": 1,
+                    "stop": 20
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
@@ -135,35 +197,58 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 4,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 3,
+            "quantityHigh": 5,
             "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
+            "chance": 0.1919191919191919,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 62,
-                    "stop": 77
+                    "start": 1,
+                    "stop": 20
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "!(500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(4, <EventBoxOutcomeModel>{
             "index": 4,
-            "item": "CardsY8",
+            "item": "PremiumGem",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -172,35 +257,52 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 3,
+            "quantityHigh": 5,
             "quantityComputed": undefined,
-            "chance": 0.045454545454545456,
+            "chance": 0.1919191919191919,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 77,
-                    "stop": 81.5
+                    "start": 1,
+                    "stop": 20
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "!(500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(5, <EventBoxOutcomeModel>{
             "index": 5,
-            "item": "CardsY9",
+            "item": "EquipmentNametag21",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -213,31 +315,53 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.045454545454545456,
+            "chance": 0.10101010101010101,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 81.5,
-                    "stop": 86
+                    "start": 20,
+                    "stop": 30
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
             "grants": [],
-            "accountTests": [],
-            "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(6, <EventBoxOutcomeModel>{
             "index": 6,
-            "item": "Timecandy1",
+            "item": "FoodG13",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -246,35 +370,52 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 3,
             "quantityComputed": undefined,
-            "chance": 0.030303030303030304,
+            "chance": 0.10101010101010101,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 86,
-                    "stop": 89
+                    "start": 20,
+                    "stop": 30
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(7, <EventBoxOutcomeModel>{
             "index": 7,
-            "item": "Timecandy2",
+            "item": "FoodG13",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -283,35 +424,46 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 3,
             "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
+            "chance": 0.10101010101010101,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 89,
-                    "stop": 90
+                    "start": 20,
+                    "stop": 30
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(8, <EventBoxOutcomeModel>{
             "index": 8,
-            "item": "StoneWe",
+            "item": "EquipmentNametag21",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -324,31 +476,53 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.015151515151515152,
+            "chance": 0.15151515151515152,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 90,
-                    "stop": 91.5
+                    "start": 30,
+                    "stop": 45
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
             "grants": [],
-            "accountTests": [],
-            "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(9, <EventBoxOutcomeModel>{
             "index": 9,
-            "item": "StoneTe",
+            "item": "Timecandy1",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -361,31 +535,48 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.045454545454545456,
+            "chance": 0.15151515151515152,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 91.5,
-                    "stop": 96
+                    "start": 30,
+                    "stop": 45
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(10, <EventBoxOutcomeModel>{
             "index": 10,
-            "item": "StoneAe",
+            "item": "Timecandy1",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -398,638 +589,40 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.04040404040404041,
+            "chance": 0.15151515151515152,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 96,
-                    "stop": undefined
+                    "start": 30,
+                    "stop": 45
                 }
             ],
             "picks": [],
-            "states": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
             "grants": [],
-            "accountTests": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
             "accountSettings": [],
-            "box": "Quest42",
-            "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": undefined,
+            "box": "Quest49",
+            "trigger": "OpenSummerCooler",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
             "rare": undefined,
             "spawned": {}
         }),
         new EventBoxOutcomeBase(11, <EventBoxOutcomeModel>{
-            "index": 0,
-            "item": "EquipmentNametag21",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(12, <EventBoxOutcomeModel>{
-            "index": 1,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 5,
-            "quantityHigh": 9,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(13, <EventBoxOutcomeModel>{
-            "index": 2,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 5,
-            "quantityHigh": 9,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(14, <EventBoxOutcomeModel>{
-            "index": 3,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 3,
-            "quantityHigh": 5,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(15, <EventBoxOutcomeModel>{
-            "index": 4,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 3,
-            "quantityHigh": 5,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(16, <EventBoxOutcomeModel>{
-            "index": 5,
-            "item": "EquipmentNametag21",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(17, <EventBoxOutcomeModel>{
-            "index": 6,
-            "item": "FoodG13",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 3,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(18, <EventBoxOutcomeModel>{
-            "index": 7,
-            "item": "FoodG13",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 3,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(19, <EventBoxOutcomeModel>{
-            "index": 8,
-            "item": "EquipmentNametag21",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(20, <EventBoxOutcomeModel>{
-            "index": 9,
-            "item": "Timecandy1",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(21, <EventBoxOutcomeModel>{
-            "index": 10,
-            "item": "Timecandy1",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest49",
-            "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(22, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -1088,7 +681,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(23, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(12, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy2",
             "family": undefined,
@@ -1142,7 +735,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(24, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(13, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "Timecandy2",
             "family": undefined,
@@ -1190,7 +783,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(25, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(14, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -1249,7 +842,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(26, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(15, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy3",
             "family": undefined,
@@ -1303,7 +896,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(27, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(16, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy3",
             "family": undefined,
@@ -1351,7 +944,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(28, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(17, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -1410,7 +1003,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(29, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(18, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy4",
             "family": undefined,
@@ -1464,7 +1057,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(30, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(19, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "Timecandy4",
             "family": undefined,
@@ -1512,7 +1105,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(31, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(20, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -1571,7 +1164,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(32, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(21, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy5",
             "family": undefined,
@@ -1625,7 +1218,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(33, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(22, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "Timecandy5",
             "family": undefined,
@@ -1673,7 +1266,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(34, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(23, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -1732,7 +1325,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(35, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(24, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Quest71",
             "family": undefined,
@@ -1786,7 +1379,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(36, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(25, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "Quest71",
             "family": undefined,
@@ -1834,7 +1427,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(37, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(26, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -1893,7 +1486,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(38, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(27, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "Ht",
             "family": undefined,
@@ -1947,7 +1540,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(39, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(28, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "Ht",
             "family": undefined,
@@ -1995,7 +1588,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(40, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(29, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -2054,7 +1647,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(41, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(30, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "EquipmentHats63",
             "family": undefined,
@@ -2108,7 +1701,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(42, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(31, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentHats63",
             "family": undefined,
@@ -2156,7 +1749,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(43, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(32, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -2215,7 +1808,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(44, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(33, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentHats46",
             "family": undefined,
@@ -2269,7 +1862,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(45, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(34, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentHats46",
             "family": undefined,
@@ -2317,7 +1910,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(46, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(35, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -2376,7 +1969,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(47, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(36, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "EquipmentHats120",
             "family": undefined,
@@ -2430,7 +2023,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(48, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(37, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentHats120",
             "family": undefined,
@@ -2478,7 +2071,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(49, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(38, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -2537,7 +2130,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(50, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(39, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentHats110",
             "family": undefined,
@@ -2591,7 +2184,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(51, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(40, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentHats110",
             "family": undefined,
@@ -2639,7 +2232,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(52, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(41, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -2698,7 +2291,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(53, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(42, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "EquipmentNametag8",
             "family": undefined,
@@ -2752,7 +2345,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(54, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(43, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag8",
             "family": undefined,
@@ -2800,7 +2393,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(55, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(44, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -2859,7 +2452,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(56, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(45, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "EquipmentHats121",
             "family": undefined,
@@ -2913,7 +2506,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(57, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(46, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentHats121",
             "family": undefined,
@@ -2961,7 +2554,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(58, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(47, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3020,7 +2613,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(59, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(48, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "EquipmentHats139",
             "family": undefined,
@@ -3074,7 +2667,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(60, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(49, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentHats139",
             "family": undefined,
@@ -3122,7 +2715,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(61, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(50, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3181,7 +2774,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(62, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(51, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -3235,7 +2828,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(63, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(52, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -3283,7 +2876,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(64, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(53, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3342,7 +2935,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(65, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(54, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "Quest50",
             "family": undefined,
@@ -3396,7 +2989,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(66, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(55, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "Quest50",
             "family": undefined,
@@ -3444,7 +3037,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(67, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(56, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3503,7 +3096,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(68, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(57, <EventBoxOutcomeModel>{
             "index": 57,
             "item": undefined,
             "family": "Pearl",
@@ -3557,7 +3150,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(69, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(58, <EventBoxOutcomeModel>{
             "index": 58,
             "item": undefined,
             "family": "Pearl",
@@ -3605,7 +3198,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(70, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(59, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3664,7 +3257,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(71, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(60, <EventBoxOutcomeModel>{
             "index": 60,
             "item": undefined,
             "family": "Pearl",
@@ -3718,7 +3311,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(72, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(61, <EventBoxOutcomeModel>{
             "index": 61,
             "item": undefined,
             "family": "Pearl",
@@ -3766,7 +3359,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(73, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(62, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3825,7 +3418,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(74, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(63, <EventBoxOutcomeModel>{
             "index": 63,
             "item": undefined,
             "family": "FoodG",
@@ -3879,7 +3472,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(75, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(64, <EventBoxOutcomeModel>{
             "index": 64,
             "item": undefined,
             "family": "FoodG",
@@ -3927,7 +3520,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(76, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(65, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -3986,7 +3579,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(77, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(66, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "StoneAeB",
             "family": undefined,
@@ -4040,7 +3633,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(78, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(67, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "StoneAeB",
             "family": undefined,
@@ -4088,7 +3681,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(79, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(68, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -4147,7 +3740,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(80, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(69, <EventBoxOutcomeModel>{
             "index": 69,
             "item": undefined,
             "family": "CardsY",
@@ -4201,7 +3794,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(81, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(70, <EventBoxOutcomeModel>{
             "index": 70,
             "item": undefined,
             "family": "CardsY",
@@ -4249,7 +3842,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(82, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(71, <EventBoxOutcomeModel>{
             "index": 71,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -4308,7 +3901,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(83, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(72, <EventBoxOutcomeModel>{
             "index": 72,
             "item": "StoneT1eb",
             "family": undefined,
@@ -4362,7 +3955,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(84, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(73, <EventBoxOutcomeModel>{
             "index": 73,
             "item": "StoneT1eb",
             "family": undefined,
@@ -4410,7 +4003,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(85, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(74, <EventBoxOutcomeModel>{
             "index": 74,
             "item": "EquipmentNametag21",
             "family": undefined,
@@ -4469,7 +4062,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(86, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(75, <EventBoxOutcomeModel>{
             "index": 75,
             "item": "StoneWeb",
             "family": undefined,
@@ -4523,7 +4116,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(87, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(76, <EventBoxOutcomeModel>{
             "index": 76,
             "item": "StoneWeb",
             "family": undefined,
@@ -4571,7 +4164,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(88, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(77, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": undefined,
@@ -4625,7 +4218,7 @@ export const initEventBoxFacts = () => {
                 }
             }
         }),
-        new EventBoxOutcomeBase(89, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(78, <EventBoxOutcomeModel>{
             "index": 1,
             "item": undefined,
             "family": undefined,
@@ -4679,7 +4272,7 @@ export const initEventBoxFacts = () => {
                 }
             }
         }),
-        new EventBoxOutcomeBase(90, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(79, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": undefined,
@@ -4733,7 +4326,7 @@ export const initEventBoxFacts = () => {
                 }
             }
         }),
-        new EventBoxOutcomeBase(91, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(80, <EventBoxOutcomeModel>{
             "index": 1,
             "item": undefined,
             "family": undefined,
@@ -4787,7 +4380,7 @@ export const initEventBoxFacts = () => {
                 }
             }
         }),
-        new EventBoxOutcomeBase(92, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(81, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "mushG",
             "family": undefined,
@@ -4836,7 +4429,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(93, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(82, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "babayaga",
             "family": undefined,
@@ -4885,7 +4478,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(94, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(83, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "babaHour",
             "family": undefined,
@@ -4934,7 +4527,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(95, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(84, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "poopBig",
             "family": undefined,
@@ -4983,7 +4576,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(96, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(85, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "mini3a",
             "family": undefined,
@@ -5032,7 +4625,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(97, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(86, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "babaMummy",
             "family": undefined,
@@ -5081,7 +4674,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(98, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(87, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": undefined,
@@ -5137,7 +4730,7 @@ export const initEventBoxFacts = () => {
                 }
             }
         }),
-        new EventBoxOutcomeBase(99, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(88, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5185,7 +4778,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(100, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(89, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -5239,7 +4832,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(101, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(90, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -5293,7 +4886,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(102, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(91, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5341,7 +4934,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(103, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(92, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "Pearl2",
             "family": undefined,
@@ -5389,7 +4982,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(104, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(93, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5437,7 +5030,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(105, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(94, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "Pearl1",
             "family": undefined,
@@ -5485,7 +5078,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(106, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(95, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5533,7 +5126,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(107, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(96, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Timecandy1",
             "family": undefined,
@@ -5581,7 +5174,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(108, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(97, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5629,7 +5222,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(109, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(98, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Timecandy2",
             "family": undefined,
@@ -5677,7 +5270,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(110, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(99, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5725,7 +5318,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(111, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(100, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy3",
             "family": undefined,
@@ -5773,7 +5366,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(112, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(101, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5821,7 +5414,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(113, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(102, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy4",
             "family": undefined,
@@ -5869,7 +5462,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(114, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(103, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -5917,7 +5510,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(115, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(104, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy5",
             "family": undefined,
@@ -5965,7 +5558,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(116, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(105, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6013,7 +5606,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(117, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(106, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "EquipmentHats51",
             "family": undefined,
@@ -6061,7 +5654,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(118, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(107, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6109,7 +5702,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(119, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(108, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "EquipmentHats128",
             "family": undefined,
@@ -6157,7 +5750,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(120, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(109, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6205,7 +5798,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(121, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(110, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentHats129",
             "family": undefined,
@@ -6253,7 +5846,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(122, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(111, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6301,7 +5894,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(123, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(112, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "EquipmentHats47",
             "family": undefined,
@@ -6349,7 +5942,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(124, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(113, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6397,7 +5990,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(125, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(114, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "EquipmentHats48",
             "family": undefined,
@@ -6445,7 +6038,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(126, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(115, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6493,7 +6086,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(127, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(116, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "Pearl4",
             "family": undefined,
@@ -6541,7 +6134,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(128, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(117, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6589,7 +6182,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(129, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(118, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Pearl6",
             "family": undefined,
@@ -6637,7 +6230,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(130, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(119, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6685,7 +6278,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(131, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(120, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "Pearl6",
             "family": undefined,
@@ -6733,7 +6326,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(132, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(121, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6781,7 +6374,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(133, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(122, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "Quest71",
             "family": undefined,
@@ -6829,7 +6422,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(134, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(123, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6877,7 +6470,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(135, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(124, <EventBoxOutcomeModel>{
             "index": 36,
             "item": undefined,
             "family": "FoodEvent",
@@ -6925,7 +6518,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(136, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(125, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -6973,7 +6566,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(137, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(126, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsY4",
             "family": undefined,
@@ -7021,7 +6614,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(138, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(127, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -7069,7 +6662,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(139, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(128, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsY15",
             "family": undefined,
@@ -7117,7 +6710,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(140, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(129, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentNametag32",
             "family": undefined,
@@ -7165,7 +6758,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(141, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(130, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "CardsY5",
             "family": undefined,
@@ -7213,7 +6806,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(142, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(131, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": "CardsY",
@@ -7264,7 +6857,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(143, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(132, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "Quest50",
             "family": undefined,
@@ -7310,7 +6903,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(144, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(133, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "Quest50",
             "family": undefined,
@@ -7349,7 +6942,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(145, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(134, <EventBoxOutcomeModel>{
             "index": 3,
             "item": undefined,
             "family": "CardsY",
@@ -7400,7 +6993,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(146, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(135, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "PremiumGem",
             "family": undefined,
@@ -7446,7 +7039,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(147, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(136, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "PremiumGem",
             "family": undefined,
@@ -7485,7 +7078,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(148, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(137, <EventBoxOutcomeModel>{
             "index": 6,
             "item": undefined,
             "family": "CardsY",
@@ -7536,7 +7129,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(149, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(138, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "Quest71",
             "family": undefined,
@@ -7582,7 +7175,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(150, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(139, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Quest71",
             "family": undefined,
@@ -7621,7 +7214,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(151, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(140, <EventBoxOutcomeModel>{
             "index": 9,
             "item": undefined,
             "family": "CardsY",
@@ -7672,7 +7265,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(152, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(141, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Timecandy1",
             "family": undefined,
@@ -7718,7 +7311,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(153, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(142, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Timecandy1",
             "family": undefined,
@@ -7757,7 +7350,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(154, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(143, <EventBoxOutcomeModel>{
             "index": 12,
             "item": undefined,
             "family": "CardsY",
@@ -7808,7 +7401,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(155, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(144, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "Timecandy3",
             "family": undefined,
@@ -7854,7 +7447,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(156, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(145, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy3",
             "family": undefined,
@@ -7893,7 +7486,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(157, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(146, <EventBoxOutcomeModel>{
             "index": 15,
             "item": undefined,
             "family": "CardsY",
@@ -7944,7 +7537,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(158, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(147, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy2",
             "family": undefined,
@@ -7990,7 +7583,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(159, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(148, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy2",
             "family": undefined,
@@ -8029,7 +7622,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(160, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(149, <EventBoxOutcomeModel>{
             "index": 18,
             "item": undefined,
             "family": "CardsY",
@@ -8080,7 +7673,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(161, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(150, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "Pearl4",
             "family": undefined,
@@ -8126,7 +7719,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(162, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(151, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Pearl4",
             "family": undefined,
@@ -8165,7 +7758,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(163, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(152, <EventBoxOutcomeModel>{
             "index": 21,
             "item": undefined,
             "family": "CardsY",
@@ -8216,7 +7809,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(164, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(153, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "Pearl5",
             "family": undefined,
@@ -8262,7 +7855,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(165, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(154, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Pearl5",
             "family": undefined,
@@ -8301,7 +7894,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(166, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(155, <EventBoxOutcomeModel>{
             "index": 24,
             "item": undefined,
             "family": "CardsY",
@@ -8352,7 +7945,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(167, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(156, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "StoneWeb",
             "family": undefined,
@@ -8398,7 +7991,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(168, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(157, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "StoneWeb",
             "family": undefined,
@@ -8437,7 +8030,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(169, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(158, <EventBoxOutcomeModel>{
             "index": 27,
             "item": undefined,
             "family": "CardsY",
@@ -8488,7 +8081,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(170, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(159, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "StoneT1eb",
             "family": undefined,
@@ -8534,7 +8127,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(171, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(160, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "StoneT1eb",
             "family": undefined,
@@ -8573,7 +8166,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(172, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(161, <EventBoxOutcomeModel>{
             "index": 30,
             "item": undefined,
             "family": "CardsY",
@@ -8624,7 +8217,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(173, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(162, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "StoneAeB",
             "family": undefined,
@@ -8670,7 +8263,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(174, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(163, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "StoneAeB",
             "family": undefined,
@@ -8709,7 +8302,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(175, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(164, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": "CardsY",
@@ -8746,7 +8339,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(176, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(165, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "CardsY14",
             "family": undefined,
@@ -8783,7 +8376,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(177, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(166, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "Pearl4",
             "family": undefined,
@@ -8820,7 +8413,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(178, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(167, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "StoneHelm1b",
             "family": undefined,
@@ -8857,7 +8450,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(179, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(168, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "StoneT1e",
             "family": undefined,
@@ -8894,7 +8487,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(180, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(169, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "FoodEvent1",
             "family": undefined,
@@ -8931,7 +8524,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(181, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(170, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "FoodEvent2",
             "family": undefined,
@@ -8968,7 +8561,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(182, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(171, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "FoodEvent3",
             "family": undefined,
@@ -9005,7 +8598,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(183, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(172, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "FoodEvent4",
             "family": undefined,
@@ -9042,7 +8635,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(184, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(173, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "PremiumGem",
             "family": undefined,
@@ -9079,7 +8672,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(185, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(174, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -9138,7 +8731,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(186, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(175, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -9198,7 +8791,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(187, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(176, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -9252,7 +8845,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(188, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(177, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -9296,6 +8889,627 @@ export const initEventBoxFacts = () => {
                     "comparison": SlotComparisonEnum.Above,
                     "value": 400
                 },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(178, <EventBoxOutcomeModel>{
+            "index": 4,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 4,
+            "quantityHigh": 6,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(179, <EventBoxOutcomeModel>{
+            "index": 5,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 7,
+            "quantityHigh": 9,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(180, <EventBoxOutcomeModel>{
+            "index": 6,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 7,
+            "quantityHigh": 9,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(181, <EventBoxOutcomeModel>{
+            "index": 7,
+            "item": "EquipmentNametag5",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.10101010101010101,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 30
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(182, <EventBoxOutcomeModel>{
+            "index": 8,
+            "item": undefined,
+            "family": "Pearl",
+            "familyLow": 1,
+            "familyHigh": 3,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 25,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.10101010101010101,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 30
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(183, <EventBoxOutcomeModel>{
+            "index": 9,
+            "item": undefined,
+            "family": "Pearl",
+            "familyLow": 1,
+            "familyHigh": 3,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 25,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.10101010101010101,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 30
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(184, <EventBoxOutcomeModel>{
+            "index": 10,
+            "item": "EquipmentNametag5",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.15151515151515152,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30,
+                    "stop": 45
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(185, <EventBoxOutcomeModel>{
+            "index": 11,
+            "item": "Timecandy1",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.15151515151515152,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30,
+                    "stop": 45
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(186, <EventBoxOutcomeModel>{
+            "index": 12,
+            "item": "Timecandy1",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.15151515151515152,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30,
+                    "stop": 45
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(187, <EventBoxOutcomeModel>{
+            "index": 13,
+            "item": "EquipmentNametag5",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.050505050505050504,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 45,
+                    "stop": 50
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest75",
+            "trigger": "OpenSpringBox",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(188, <EventBoxOutcomeModel>{
+            "index": 14,
+            "item": "Timecandy2",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.050505050505050504,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 45,
+                    "stop": 50
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
                 {
                     "slot": 25,
                     "comparison": SlotComparisonEnum.AtLeast,
@@ -9319,627 +9533,6 @@ export const initEventBoxFacts = () => {
             "spawned": {}
         }),
         new EventBoxOutcomeBase(189, <EventBoxOutcomeModel>{
-            "index": 4,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 4,
-            "quantityHigh": 6,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 600
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Above,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(190, <EventBoxOutcomeModel>{
-            "index": 5,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 7,
-            "quantityHigh": 9,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 600
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(191, <EventBoxOutcomeModel>{
-            "index": 6,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 7,
-            "quantityHigh": 9,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 600
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(192, <EventBoxOutcomeModel>{
-            "index": 7,
-            "item": "EquipmentNametag5",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(193, <EventBoxOutcomeModel>{
-            "index": 8,
-            "item": undefined,
-            "family": "Pearl",
-            "familyLow": 1,
-            "familyHigh": 3,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 25,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(194, <EventBoxOutcomeModel>{
-            "index": 9,
-            "item": undefined,
-            "family": "Pearl",
-            "familyLow": 1,
-            "familyHigh": 3,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 25,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(195, <EventBoxOutcomeModel>{
-            "index": 10,
-            "item": "EquipmentNametag5",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(196, <EventBoxOutcomeModel>{
-            "index": 11,
-            "item": "Timecandy1",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(197, <EventBoxOutcomeModel>{
-            "index": 12,
-            "item": "Timecandy1",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.15151515151515152,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(198, <EventBoxOutcomeModel>{
-            "index": 13,
-            "item": "EquipmentNametag5",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.050505050505050504,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 45,
-                    "stop": 50
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(199, <EventBoxOutcomeModel>{
-            "index": 14,
-            "item": "Timecandy2",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.050505050505050504,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 45,
-                    "stop": 50
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest75",
-            "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(200, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy2",
             "family": undefined,
@@ -9987,7 +9580,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(201, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(190, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -10046,7 +9639,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(202, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(191, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy3",
             "family": undefined,
@@ -10100,7 +9693,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(203, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(192, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy3",
             "family": undefined,
@@ -10148,7 +9741,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(204, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(193, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -10207,7 +9800,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(205, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(194, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Timecandy4",
             "family": undefined,
@@ -10261,7 +9854,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(206, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(195, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy4",
             "family": undefined,
@@ -10309,7 +9902,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(207, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(196, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -10368,7 +9961,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(208, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(197, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Timecandy5",
             "family": undefined,
@@ -10422,7 +10015,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(209, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(198, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy5",
             "family": undefined,
@@ -10470,7 +10063,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(210, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(199, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -10529,7 +10122,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(211, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(200, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "Pearl4",
             "family": undefined,
@@ -10583,7 +10176,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(212, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(201, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "Pearl4",
             "family": undefined,
@@ -10631,7 +10224,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(213, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(202, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -10690,7 +10283,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(214, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(203, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "Pearl5",
             "family": undefined,
@@ -10744,7 +10337,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(215, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(204, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Pearl5",
             "family": undefined,
@@ -10792,7 +10385,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(216, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(205, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -10851,7 +10444,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(217, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(206, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "ResetCompleted",
             "family": undefined,
@@ -10905,7 +10498,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(218, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(207, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "ResetCompleted",
             "family": undefined,
@@ -10953,7 +10546,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(219, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(208, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11012,7 +10605,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(220, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(209, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "ResetCompletedS",
             "family": undefined,
@@ -11066,7 +10659,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(221, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(210, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "ResetCompletedS",
             "family": undefined,
@@ -11114,7 +10707,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(222, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(211, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11173,7 +10766,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(223, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(212, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "ResetBox",
             "family": undefined,
@@ -11227,7 +10820,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(224, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(213, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "ResetBox",
             "family": undefined,
@@ -11275,7 +10868,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(225, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(214, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11334,7 +10927,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(226, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(215, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "ClassSwap",
             "family": undefined,
@@ -11388,7 +10981,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(227, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(216, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "ClassSwap",
             "family": undefined,
@@ -11436,7 +11029,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(228, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(217, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11495,7 +11088,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(229, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(218, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "EquipmentHats56",
             "family": undefined,
@@ -11549,7 +11142,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(230, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(219, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "EquipmentHats56",
             "family": undefined,
@@ -11597,7 +11190,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(231, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(220, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11656,7 +11249,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(232, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(221, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "EquipmentHats32",
             "family": undefined,
@@ -11710,7 +11303,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(233, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(222, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "EquipmentHats32",
             "family": undefined,
@@ -11758,7 +11351,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(234, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(223, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11817,7 +11410,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(235, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(224, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "EquipmentHats38",
             "family": undefined,
@@ -11871,7 +11464,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(236, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(225, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "EquipmentHats38",
             "family": undefined,
@@ -11919,7 +11512,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(237, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(226, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -11978,7 +11571,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(238, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(227, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "FoodEvent2",
             "family": undefined,
@@ -12032,7 +11625,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(239, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(228, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "FoodEvent2",
             "family": undefined,
@@ -12080,7 +11673,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(240, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(229, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -12139,7 +11732,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(241, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(230, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "FoodEvent4",
             "family": undefined,
@@ -12193,7 +11786,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(242, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(231, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "FoodEvent4",
             "family": undefined,
@@ -12241,7 +11834,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(243, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(232, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -12300,7 +11893,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(244, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(233, <EventBoxOutcomeModel>{
             "index": 59,
             "item": undefined,
             "family": "FoodG",
@@ -12354,7 +11947,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(245, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(234, <EventBoxOutcomeModel>{
             "index": 60,
             "item": undefined,
             "family": "FoodG",
@@ -12402,7 +11995,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(246, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(235, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -12461,7 +12054,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(247, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(236, <EventBoxOutcomeModel>{
             "index": 62,
             "item": undefined,
             "family": "CardsY",
@@ -12515,7 +12108,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(248, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(237, <EventBoxOutcomeModel>{
             "index": 63,
             "item": undefined,
             "family": "CardsY",
@@ -12563,7 +12156,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(249, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(238, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -12622,7 +12215,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(250, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(239, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "CardsY16",
             "family": undefined,
@@ -12676,7 +12269,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(251, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(240, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "CardsY16",
             "family": undefined,
@@ -12724,7 +12317,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(252, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(241, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "EquipmentNametag5",
             "family": undefined,
@@ -12783,7 +12376,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(253, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(242, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "CardsY17",
             "family": undefined,
@@ -12837,7 +12430,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(254, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(243, <EventBoxOutcomeModel>{
             "index": 69,
             "item": "CardsY17",
             "family": undefined,
@@ -12885,7 +12478,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(255, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(244, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -12944,7 +12537,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(256, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(245, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -13004,7 +12597,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(257, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(246, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -13058,7 +12651,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(258, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(247, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -13124,7 +12717,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(259, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(248, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "PremiumGem",
             "family": undefined,
@@ -13184,7 +12777,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(260, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(249, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "PremiumGem",
             "family": undefined,
@@ -13250,7 +12843,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(261, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(250, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "PremiumGem",
             "family": undefined,
@@ -13310,7 +12903,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(262, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(251, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -13369,7 +12962,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(263, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(252, <EventBoxOutcomeModel>{
             "index": 8,
             "item": undefined,
             "family": "Pearl",
@@ -13423,7 +13016,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(264, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(253, <EventBoxOutcomeModel>{
             "index": 9,
             "item": undefined,
             "family": "Pearl",
@@ -13471,7 +13064,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(265, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(254, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -13530,7 +13123,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(266, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(255, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -13584,7 +13177,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(267, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(256, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -13632,7 +13225,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(268, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(257, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -13691,7 +13284,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(269, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(258, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy1",
             "family": undefined,
@@ -13745,7 +13338,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(270, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(259, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy1",
             "family": undefined,
@@ -13793,7 +13386,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(271, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(260, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -13852,7 +13445,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(272, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(261, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy2",
             "family": undefined,
@@ -13906,7 +13499,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(273, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(262, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy2",
             "family": undefined,
@@ -13954,7 +13547,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(274, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(263, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14013,7 +13606,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(275, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(264, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Timecandy3",
             "family": undefined,
@@ -14067,7 +13660,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(276, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(265, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy3",
             "family": undefined,
@@ -14115,7 +13708,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(277, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(266, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14174,7 +13767,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(278, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(267, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Timecandy4",
             "family": undefined,
@@ -14228,7 +13821,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(279, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(268, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy4",
             "family": undefined,
@@ -14276,7 +13869,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(280, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(269, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14335,7 +13928,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(281, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(270, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "Timecandy5",
             "family": undefined,
@@ -14389,7 +13982,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(282, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(271, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "Timecandy5",
             "family": undefined,
@@ -14437,7 +14030,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(283, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(272, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14496,7 +14089,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(284, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(273, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "Pearl4",
             "family": undefined,
@@ -14550,7 +14143,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(285, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(274, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Pearl4",
             "family": undefined,
@@ -14598,7 +14191,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(286, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(275, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14657,7 +14250,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(287, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(276, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "Pearl5",
             "family": undefined,
@@ -14711,7 +14304,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(288, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(277, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "Pearl5",
             "family": undefined,
@@ -14759,7 +14352,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(289, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(278, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14818,7 +14411,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(290, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(279, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "ResetCompleted",
             "family": undefined,
@@ -14872,7 +14465,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(291, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(280, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "ResetCompleted",
             "family": undefined,
@@ -14920,7 +14513,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(292, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(281, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -14979,7 +14572,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(293, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(282, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "ResetCompletedS",
             "family": undefined,
@@ -15033,7 +14626,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(294, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(283, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "ResetCompletedS",
             "family": undefined,
@@ -15081,7 +14674,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(295, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(284, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -15140,7 +14733,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(296, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(285, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "ResetBox",
             "family": undefined,
@@ -15194,7 +14787,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(297, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(286, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "ResetBox",
             "family": undefined,
@@ -15242,7 +14835,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(298, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(287, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -15301,7 +14894,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(299, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(288, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "ClassSwap",
             "family": undefined,
@@ -15355,7 +14948,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(300, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(289, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "ClassSwap",
             "family": undefined,
@@ -15403,7 +14996,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(301, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(290, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -15462,7 +15055,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(302, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(291, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "EquipmentHats31",
             "family": undefined,
@@ -15516,7 +15109,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(303, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(292, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "EquipmentHats31",
             "family": undefined,
@@ -15564,7 +15157,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(304, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(293, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -15623,7 +15216,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(305, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(294, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "EquipmentHats32",
             "family": undefined,
@@ -15677,7 +15270,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(306, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(295, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "EquipmentHats32",
             "family": undefined,
@@ -15725,7 +15318,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(307, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(296, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -15784,7 +15377,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(308, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(297, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -15838,7 +15431,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(309, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(298, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -15886,7 +15479,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(310, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(299, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -15945,7 +15538,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(311, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(300, <EventBoxOutcomeModel>{
             "index": 56,
             "item": undefined,
             "family": undefined,
@@ -15999,7 +15592,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(312, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(301, <EventBoxOutcomeModel>{
             "index": 57,
             "item": undefined,
             "family": undefined,
@@ -16047,7 +15640,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(313, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(302, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16106,7 +15699,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(314, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(303, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -16160,7 +15753,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(315, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(304, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -16208,7 +15801,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(316, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(305, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16267,7 +15860,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(317, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(306, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "ExpBalloon2",
             "family": undefined,
@@ -16321,7 +15914,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(318, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(307, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "ExpBalloon2",
             "family": undefined,
@@ -16369,7 +15962,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(319, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(308, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16428,7 +16021,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(320, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(309, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -16482,7 +16075,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(321, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(310, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -16530,7 +16123,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(322, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(311, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16589,7 +16182,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(323, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(312, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "CardsY18",
             "family": undefined,
@@ -16643,7 +16236,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(324, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(313, <EventBoxOutcomeModel>{
             "index": 69,
             "item": "CardsY18",
             "family": undefined,
@@ -16691,7 +16284,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(325, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(314, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -16714,6 +16307,615 @@ export const initEventBoxFacts = () => {
                     "whole": false,
                     "start": 1,
                     "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(315, <EventBoxOutcomeModel>{
+            "index": 1,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 3,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(316, <EventBoxOutcomeModel>{
+            "index": 2,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 3,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(317, <EventBoxOutcomeModel>{
+            "index": 3,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 15,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(318, <EventBoxOutcomeModel>{
+            "index": 4,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 15,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(319, <EventBoxOutcomeModel>{
+            "index": 5,
+            "item": "EquipmentNametag35",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.10101010101010101,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 30
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(320, <EventBoxOutcomeModel>{
+            "index": 6,
+            "item": "FoodG13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 5,
+            "quantityComputed": undefined,
+            "chance": 0.10101010101010101,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 30
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(321, <EventBoxOutcomeModel>{
+            "index": 7,
+            "item": "FoodG13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 5,
+            "quantityComputed": undefined,
+            "chance": 0.10101010101010101,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 30
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(322, <EventBoxOutcomeModel>{
+            "index": 8,
+            "item": "EquipmentNametag35",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.0010101010101010244,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30,
+                    "stop": 30.1
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(323, <EventBoxOutcomeModel>{
+            "index": 9,
+            "item": "Timecandy6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.0010101010101010244,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30,
+                    "stop": 30.1
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(324, <EventBoxOutcomeModel>{
+            "index": 10,
+            "item": "Timecandy6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.0010101010101010244,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30,
+                    "stop": 30.1
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest85",
+            "trigger": "3rdYearAnni",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(325, <EventBoxOutcomeModel>{
+            "index": 11,
+            "item": "EquipmentNametag35",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.1505050505050505,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 30.1,
+                    "stop": 45
                 }
             ],
             "picks": [],
@@ -16751,615 +16953,6 @@ export const initEventBoxFacts = () => {
             "spawned": {}
         }),
         new EventBoxOutcomeBase(326, <EventBoxOutcomeModel>{
-            "index": 1,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 3,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Above,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(327, <EventBoxOutcomeModel>{
-            "index": 2,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 3,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Above,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(328, <EventBoxOutcomeModel>{
-            "index": 3,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 15,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(329, <EventBoxOutcomeModel>{
-            "index": 4,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 15,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(330, <EventBoxOutcomeModel>{
-            "index": 5,
-            "item": "EquipmentNametag35",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(331, <EventBoxOutcomeModel>{
-            "index": 6,
-            "item": "FoodG13",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 5,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(332, <EventBoxOutcomeModel>{
-            "index": 7,
-            "item": "FoodG13",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 5,
-            "quantityComputed": undefined,
-            "chance": 0.10101010101010101,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 30
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(333, <EventBoxOutcomeModel>{
-            "index": 8,
-            "item": "EquipmentNametag35",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 30.1
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(334, <EventBoxOutcomeModel>{
-            "index": 9,
-            "item": "Timecandy6",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 30.1
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(335, <EventBoxOutcomeModel>{
-            "index": 10,
-            "item": "Timecandy6",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30,
-                    "stop": 30.1
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 500
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(336, <EventBoxOutcomeModel>{
-            "index": 11,
-            "item": "EquipmentNametag35",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.1505050505050505,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 30.1,
-                    "stop": 45
-                }
-            ],
-            "picks": [],
-            "states": [
-                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 500
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 600
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest85",
-            "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(337, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy1",
             "family": undefined,
@@ -17413,7 +17006,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(338, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(327, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "Timecandy1",
             "family": undefined,
@@ -17461,7 +17054,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(339, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(328, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -17520,7 +17113,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(340, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(329, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy2",
             "family": undefined,
@@ -17574,7 +17167,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(341, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(330, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy2",
             "family": undefined,
@@ -17622,7 +17215,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(342, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(331, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -17681,7 +17274,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(343, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(332, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy3",
             "family": undefined,
@@ -17735,7 +17328,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(344, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(333, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "Timecandy3",
             "family": undefined,
@@ -17783,7 +17376,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(345, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(334, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -17842,7 +17435,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(346, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(335, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy4",
             "family": undefined,
@@ -17896,7 +17489,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(347, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(336, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "Timecandy4",
             "family": undefined,
@@ -17944,7 +17537,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(348, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(337, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18003,7 +17596,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(349, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(338, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy5",
             "family": undefined,
@@ -18057,7 +17650,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(350, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(339, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "Timecandy5",
             "family": undefined,
@@ -18105,7 +17698,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(351, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(340, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18164,7 +17757,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(352, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(341, <EventBoxOutcomeModel>{
             "index": 27,
             "item": undefined,
             "family": "ExpBalloon",
@@ -18218,7 +17811,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(353, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(342, <EventBoxOutcomeModel>{
             "index": 28,
             "item": undefined,
             "family": "ExpBalloon",
@@ -18266,7 +17859,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(354, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(343, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18325,7 +17918,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(355, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(344, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "EquipmentHats135",
             "family": undefined,
@@ -18379,7 +17972,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(356, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(345, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentHats135",
             "family": undefined,
@@ -18427,7 +18020,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(357, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(346, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18486,7 +18079,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(358, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(347, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentHats108",
             "family": undefined,
@@ -18540,7 +18133,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(359, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(348, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentHats108",
             "family": undefined,
@@ -18588,7 +18181,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(360, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(349, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18647,7 +18240,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(361, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(350, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "EquipmentHats133",
             "family": undefined,
@@ -18701,7 +18294,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(362, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(351, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentHats133",
             "family": undefined,
@@ -18749,7 +18342,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(363, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(352, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18808,7 +18401,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(364, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(353, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentHats134",
             "family": undefined,
@@ -18862,7 +18455,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(365, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(354, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentHats134",
             "family": undefined,
@@ -18910,7 +18503,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(366, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(355, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -18969,7 +18562,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(367, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(356, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "EquipmentHats117",
             "family": undefined,
@@ -19023,7 +18616,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(368, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(357, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentHats117",
             "family": undefined,
@@ -19071,7 +18664,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(369, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(358, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -19130,7 +18723,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(370, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(359, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "EquipmentHats115",
             "family": undefined,
@@ -19184,7 +18777,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(371, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(360, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentHats115",
             "family": undefined,
@@ -19232,7 +18825,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(372, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(361, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -19291,7 +18884,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(373, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(362, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "EquipmentHats116",
             "family": undefined,
@@ -19345,7 +18938,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(374, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(363, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentHats116",
             "family": undefined,
@@ -19393,7 +18986,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(375, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(364, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -19452,7 +19045,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(376, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(365, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "EquipmentHats109",
             "family": undefined,
@@ -19506,7 +19099,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(377, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(366, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentHats109",
             "family": undefined,
@@ -19554,7 +19147,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(378, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(367, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -19613,7 +19206,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(379, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(368, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "EquipmentHats80",
             "family": undefined,
@@ -19667,7 +19260,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(380, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(369, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentHats80",
             "family": undefined,
@@ -19715,7 +19308,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(381, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(370, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -19774,7 +19367,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(382, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(371, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -19828,7 +19421,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(383, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(372, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -19876,7 +19469,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(384, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(373, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -19935,7 +19528,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(385, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(374, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "FoodEvent4",
             "family": undefined,
@@ -19989,7 +19582,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(386, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(375, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "FoodEvent4",
             "family": undefined,
@@ -20037,7 +19630,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(387, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(376, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -20096,7 +19689,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(388, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(377, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "FoodEvent2",
             "family": undefined,
@@ -20150,7 +19743,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(389, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(378, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "FoodEvent2",
             "family": undefined,
@@ -20198,7 +19791,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(390, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(379, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -20257,7 +19850,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(391, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(380, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "Pearl1",
             "family": undefined,
@@ -20311,7 +19904,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(392, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(381, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "Pearl1",
             "family": undefined,
@@ -20359,7 +19952,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(393, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(382, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -20418,7 +20011,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(394, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(383, <EventBoxOutcomeModel>{
             "index": 69,
             "item": undefined,
             "family": "Pearl",
@@ -20472,7 +20065,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(395, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(384, <EventBoxOutcomeModel>{
             "index": 70,
             "item": undefined,
             "family": "Pearl",
@@ -20520,7 +20113,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(396, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(385, <EventBoxOutcomeModel>{
             "index": 71,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -20579,7 +20172,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(397, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(386, <EventBoxOutcomeModel>{
             "index": 72,
             "item": "CardsY19",
             "family": undefined,
@@ -20633,7 +20226,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(398, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(387, <EventBoxOutcomeModel>{
             "index": 73,
             "item": "CardsY19",
             "family": undefined,
@@ -20681,7 +20274,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(399, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(388, <EventBoxOutcomeModel>{
             "index": 74,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -20740,7 +20333,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(400, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(389, <EventBoxOutcomeModel>{
             "index": 75,
             "item": "CardsY24",
             "family": undefined,
@@ -20794,7 +20387,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(401, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(390, <EventBoxOutcomeModel>{
             "index": 76,
             "item": "CardsY24",
             "family": undefined,
@@ -20842,7 +20435,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(402, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(391, <EventBoxOutcomeModel>{
             "index": 77,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -20901,7 +20494,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(403, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(392, <EventBoxOutcomeModel>{
             "index": 78,
             "item": undefined,
             "family": "CardsY",
@@ -20955,7 +20548,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(404, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(393, <EventBoxOutcomeModel>{
             "index": 79,
             "item": undefined,
             "family": "CardsY",
@@ -21003,7 +20596,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(405, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(394, <EventBoxOutcomeModel>{
             "index": 80,
             "item": "EquipmentNametag35",
             "family": undefined,
@@ -21062,7 +20655,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(406, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(395, <EventBoxOutcomeModel>{
             "index": 81,
             "item": "CardsY24",
             "family": undefined,
@@ -21116,7 +20709,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(407, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(396, <EventBoxOutcomeModel>{
             "index": 82,
             "item": "CardsY24",
             "family": undefined,
@@ -21164,7 +20757,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(408, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(397, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "Quest89",
             "family": undefined,
@@ -21201,7 +20794,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(409, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(398, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "Quest89",
             "family": undefined,
@@ -21238,7 +20831,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(410, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(399, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "Timecandy5",
             "family": undefined,
@@ -21275,7 +20868,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(411, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(400, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "Timecandy6",
             "family": undefined,
@@ -21312,7 +20905,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(412, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(401, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "Timecandy9",
             "family": undefined,
@@ -21349,7 +20942,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(413, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(402, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "ExpBalloon2",
             "family": undefined,
@@ -21386,7 +20979,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(414, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(403, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -21423,7 +21016,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(415, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(404, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "Timecandy9",
             "family": undefined,
@@ -21460,7 +21053,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(416, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(405, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Timecandy9",
             "family": undefined,
@@ -21497,7 +21090,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(417, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(406, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "Timecandy9",
             "family": undefined,
@@ -21534,7 +21127,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(418, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(407, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Timecandy9",
             "family": undefined,
@@ -21571,7 +21164,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(419, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(408, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Timecandy9",
             "family": undefined,
@@ -21608,7 +21201,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(420, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(409, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy9",
             "family": undefined,
@@ -21645,7 +21238,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(421, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(410, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "Quest91",
             "family": undefined,
@@ -21687,7 +21280,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(422, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(411, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -21737,7 +21330,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(423, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(412, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -21793,7 +21386,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(424, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(413, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -21849,7 +21442,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(425, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(414, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "Quest91",
             "family": undefined,
@@ -21892,7 +21485,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(426, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(415, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "FoodG13",
             "family": undefined,
@@ -21935,7 +21528,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(427, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(416, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "Quest91",
             "family": undefined,
@@ -21978,7 +21571,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(428, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(417, <EventBoxOutcomeModel>{
             "index": 7,
             "item": undefined,
             "family": "FoodG",
@@ -22021,7 +21614,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(429, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(418, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Quest91",
             "family": undefined,
@@ -22063,7 +21656,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(430, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(419, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "Timecandy1",
             "family": undefined,
@@ -22105,7 +21698,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(431, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(420, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Quest91",
             "family": undefined,
@@ -22147,7 +21740,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(432, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(421, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Timecandy2",
             "family": undefined,
@@ -22189,7 +21782,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(433, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(422, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Quest91",
             "family": undefined,
@@ -22231,7 +21824,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(434, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(423, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "Timecandy3",
             "family": undefined,
@@ -22273,7 +21866,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(435, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(424, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Quest91",
             "family": undefined,
@@ -22315,7 +21908,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(436, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(425, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy4",
             "family": undefined,
@@ -22357,7 +21950,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(437, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(426, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Quest91",
             "family": undefined,
@@ -22399,7 +21992,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(438, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(427, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy5",
             "family": undefined,
@@ -22441,7 +22034,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(439, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(428, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Quest91",
             "family": undefined,
@@ -22483,7 +22076,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(440, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(429, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -22525,7 +22118,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(441, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(430, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Quest91",
             "family": undefined,
@@ -22567,7 +22160,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(442, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(431, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "EquipmentHats109",
             "family": undefined,
@@ -22609,7 +22202,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(443, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(432, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "Quest91",
             "family": undefined,
@@ -22651,7 +22244,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(444, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(433, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Ht",
             "family": undefined,
@@ -22693,7 +22286,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(445, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(434, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Quest91",
             "family": undefined,
@@ -22735,7 +22328,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(446, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(435, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "ResetCompletedS",
             "family": undefined,
@@ -22777,7 +22370,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(447, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(436, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "Quest91",
             "family": undefined,
@@ -22819,7 +22412,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(448, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(437, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "EquipmentHats111",
             "family": undefined,
@@ -22861,7 +22454,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(449, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(438, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "Quest91",
             "family": undefined,
@@ -22903,7 +22496,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(450, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(439, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -22945,7 +22538,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(451, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(440, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Quest91",
             "family": undefined,
@@ -23000,7 +22593,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(452, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(441, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag14",
             "family": undefined,
@@ -23055,7 +22648,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(453, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(442, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "Quest91",
             "family": undefined,
@@ -23105,7 +22698,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(454, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(443, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -23155,7 +22748,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(455, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(444, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "Quest91",
             "family": undefined,
@@ -23205,7 +22798,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(456, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(445, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -23255,7 +22848,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(457, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(446, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "Quest91",
             "family": undefined,
@@ -23305,7 +22898,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(458, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(447, <EventBoxOutcomeModel>{
             "index": 37,
             "item": undefined,
             "family": "CardsY",
@@ -23355,7 +22948,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(459, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(448, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "Quest91",
             "family": undefined,
@@ -23405,7 +22998,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(460, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(449, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "CardsY14",
             "family": undefined,
@@ -23455,7 +23048,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(461, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(450, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "Quest91",
             "family": undefined,
@@ -23505,7 +23098,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(462, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(451, <EventBoxOutcomeModel>{
             "index": 41,
             "item": undefined,
             "family": "FoodEvent",
@@ -23555,7 +23148,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(463, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(452, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "Quest91",
             "family": undefined,
@@ -23605,7 +23198,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(464, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(453, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "StoneHelm1b",
             "family": undefined,
@@ -23655,7 +23248,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(465, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(454, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "Quest91",
             "family": undefined,
@@ -23705,7 +23298,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(466, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(455, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "StoneT1e",
             "family": undefined,
@@ -23755,7 +23348,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(467, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(456, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "Quest91",
             "family": undefined,
@@ -23805,7 +23398,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(468, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(457, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "StoneZ4",
             "family": undefined,
@@ -23855,7 +23448,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(469, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(458, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "Quest91",
             "family": undefined,
@@ -23897,7 +23490,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(470, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(459, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -23939,7 +23532,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(471, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(460, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "Quest91",
             "family": undefined,
@@ -23981,7 +23574,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(472, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(461, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -24023,7 +23616,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(473, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(462, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "Quest91",
             "family": undefined,
@@ -24065,7 +23658,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(474, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(463, <EventBoxOutcomeModel>{
             "index": 53,
             "item": undefined,
             "family": "CardsY",
@@ -24107,7 +23700,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(475, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(464, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "Quest91",
             "family": undefined,
@@ -24149,7 +23742,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(476, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(465, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "CardsY14",
             "family": undefined,
@@ -24191,7 +23784,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(477, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(466, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "Quest91",
             "family": undefined,
@@ -24233,7 +23826,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(478, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(467, <EventBoxOutcomeModel>{
             "index": 57,
             "item": undefined,
             "family": "FoodEvent",
@@ -24275,7 +23868,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(479, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(468, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "Quest91",
             "family": undefined,
@@ -24317,7 +23910,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(480, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(469, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "StoneHelm1b",
             "family": undefined,
@@ -24359,7 +23952,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(481, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(470, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "Quest91",
             "family": undefined,
@@ -24401,7 +23994,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(482, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(471, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "StoneT1e",
             "family": undefined,
@@ -24443,7 +24036,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(483, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(472, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "Quest91",
             "family": undefined,
@@ -24485,7 +24078,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(484, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(473, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "StoneZ4",
             "family": undefined,
@@ -24527,7 +24120,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(485, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(474, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "Quest89",
             "family": undefined,
@@ -24556,7 +24149,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(486, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(475, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -24615,7 +24208,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(487, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(476, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -24675,7 +24268,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(488, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(477, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -24729,7 +24322,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(489, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(478, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -24773,6 +24366,627 @@ export const initEventBoxFacts = () => {
                     "comparison": SlotComparisonEnum.Above,
                     "value": 100
                 },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(479, <EventBoxOutcomeModel>{
+            "index": 4,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 3,
+            "quantityHigh": 4,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "100<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(480, <EventBoxOutcomeModel>{
+            "index": 5,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 12,
+            "quantityHigh": 15,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(100<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(481, <EventBoxOutcomeModel>{
+            "index": 6,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 12,
+            "quantityHigh": 15,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(100<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
+                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(482, <EventBoxOutcomeModel>{
+            "index": 7,
+            "item": "EquipmentNametag9",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.35353535353535354,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 55
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(483, <EventBoxOutcomeModel>{
+            "index": 8,
+            "item": "Gfoodcoupon",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 3,
+            "quantityComputed": undefined,
+            "chance": 0.35353535353535354,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 55
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(484, <EventBoxOutcomeModel>{
+            "index": 9,
+            "item": "Gfoodcoupon",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": undefined,
+            "quantityLow": 1,
+            "quantityHigh": 3,
+            "quantityComputed": undefined,
+            "chance": 0.35353535353535354,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 20,
+                    "stop": 55
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(485, <EventBoxOutcomeModel>{
+            "index": 10,
+            "item": "EquipmentNametag9",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.010101010101010102,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 55,
+                    "stop": 56
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(486, <EventBoxOutcomeModel>{
+            "index": 11,
+            "item": "Timecandy1",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.010101010101010102,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 55,
+                    "stop": 56
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(487, <EventBoxOutcomeModel>{
+            "index": 12,
+            "item": "Timecandy1",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.010101010101010102,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 55,
+                    "stop": 56
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(488, <EventBoxOutcomeModel>{
+            "index": 13,
+            "item": "EquipmentNametag9",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.006060606060606075,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 56,
+                    "stop": 56.6
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(489, <EventBoxOutcomeModel>{
+            "index": 14,
+            "item": "Timecandy2",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.006060606060606075,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 56,
+                    "stop": 56.6
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
                 {
                     "slot": 25,
                     "comparison": SlotComparisonEnum.AtLeast,
@@ -24796,627 +25010,6 @@ export const initEventBoxFacts = () => {
             "spawned": {}
         }),
         new EventBoxOutcomeBase(490, <EventBoxOutcomeModel>{
-            "index": 4,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 3,
-            "quantityHigh": 4,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "100<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Above,
-                    "value": 100
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 400
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(491, <EventBoxOutcomeModel>{
-            "index": 5,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 12,
-            "quantityHigh": 15,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(100<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 100
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(492, <EventBoxOutcomeModel>{
-            "index": 6,
-            "item": "PremiumGem",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 12,
-            "quantityHigh": 15,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(400<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(100<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))",
-                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtMost,
-                    "value": 100
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 400
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(493, <EventBoxOutcomeModel>{
-            "index": 7,
-            "item": "EquipmentNametag9",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.35353535353535354,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 55
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(494, <EventBoxOutcomeModel>{
-            "index": 8,
-            "item": "Gfoodcoupon",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 3,
-            "quantityComputed": undefined,
-            "chance": 0.35353535353535354,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 55
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(495, <EventBoxOutcomeModel>{
-            "index": 9,
-            "item": "Gfoodcoupon",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": undefined,
-            "quantityLow": 1,
-            "quantityHigh": 3,
-            "quantityComputed": undefined,
-            "chance": 0.35353535353535354,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 20,
-                    "stop": 55
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 400
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(496, <EventBoxOutcomeModel>{
-            "index": 10,
-            "item": "EquipmentNametag9",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 55,
-                    "stop": 56
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(497, <EventBoxOutcomeModel>{
-            "index": 11,
-            "item": "Timecandy1",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 55,
-                    "stop": 56
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(498, <EventBoxOutcomeModel>{
-            "index": 12,
-            "item": "Timecandy1",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 55,
-                    "stop": 56
-                }
-            ],
-            "picks": [],
-            "states": [
-                "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 400
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(499, <EventBoxOutcomeModel>{
-            "index": 13,
-            "item": "EquipmentNametag9",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.006060606060606075,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 56,
-                    "stop": 56.6
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.Below,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [
-                {
-                    "slot": 25,
-                    "value": 1001
-                }
-            ],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(500, <EventBoxOutcomeModel>{
-            "index": 14,
-            "item": "Timecandy2",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.006060606060606075,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 56,
-                    "stop": 56.6
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
-            ],
-            "grants": [],
-            "accountTests": [
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 400
-                },
-                {
-                    "slot": 25,
-                    "comparison": SlotComparisonEnum.AtLeast,
-                    "value": 800
-                }
-            ],
-            "accountSettings": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2",
-            "counter": {
-                "slot": 25,
-                "beforeRoll": true
-            },
-            "rare": undefined,
-            "spawned": {}
-        }),
-        new EventBoxOutcomeBase(501, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy2",
             "family": undefined,
@@ -25464,7 +25057,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(502, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(491, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -25523,7 +25116,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(503, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(492, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy3",
             "family": undefined,
@@ -25577,7 +25170,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(504, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(493, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy3",
             "family": undefined,
@@ -25625,7 +25218,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(505, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(494, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -25684,7 +25277,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(506, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(495, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Timecandy4",
             "family": undefined,
@@ -25738,7 +25331,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(507, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(496, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy4",
             "family": undefined,
@@ -25786,7 +25379,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(508, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(497, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -25845,7 +25438,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(509, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(498, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Timecandy5",
             "family": undefined,
@@ -25899,7 +25492,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(510, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(499, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy5",
             "family": undefined,
@@ -25947,7 +25540,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(511, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(500, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26006,7 +25599,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(512, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(501, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -26060,7 +25653,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(513, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(502, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -26108,7 +25701,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(514, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(503, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26167,7 +25760,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(515, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(504, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentHats141",
             "family": undefined,
@@ -26221,7 +25814,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(516, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(505, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "EquipmentHats141",
             "family": undefined,
@@ -26269,7 +25862,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(517, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(506, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26328,7 +25921,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(518, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(507, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "EquipmentHats117",
             "family": undefined,
@@ -26382,7 +25975,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(519, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(508, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentHats117",
             "family": undefined,
@@ -26430,7 +26023,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(520, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(509, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26489,7 +26082,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(521, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(510, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag12",
             "family": undefined,
@@ -26543,7 +26136,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(522, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(511, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "EquipmentNametag12",
             "family": undefined,
@@ -26591,7 +26184,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(523, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(512, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26650,7 +26243,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(524, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(513, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "EquipmentHats46",
             "family": undefined,
@@ -26704,7 +26297,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(525, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(514, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentHats46",
             "family": undefined,
@@ -26752,7 +26345,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(526, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(515, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26811,7 +26404,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(527, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(516, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentHats37",
             "family": undefined,
@@ -26865,7 +26458,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(528, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(517, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "EquipmentHats37",
             "family": undefined,
@@ -26913,7 +26506,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(529, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(518, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -26972,7 +26565,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(530, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(519, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -27026,7 +26619,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(531, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(520, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -27074,7 +26667,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(532, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(521, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -27133,7 +26726,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(533, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(522, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -27187,7 +26780,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(534, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(523, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -27235,7 +26828,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(535, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(524, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -27294,7 +26887,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(536, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(525, <EventBoxOutcomeModel>{
             "index": 50,
             "item": undefined,
             "family": "CardsY",
@@ -27348,7 +26941,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(537, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(526, <EventBoxOutcomeModel>{
             "index": 51,
             "item": undefined,
             "family": "CardsY",
@@ -27396,7 +26989,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(538, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(527, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -27455,7 +27048,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(539, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(528, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "CardsY18",
             "family": undefined,
@@ -27509,7 +27102,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(540, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(529, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "CardsY18",
             "family": undefined,
@@ -27557,7 +27150,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(541, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(530, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -27616,7 +27209,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(542, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(531, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "CardsY20",
             "family": undefined,
@@ -27670,7 +27263,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(543, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(532, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "CardsY20",
             "family": undefined,
@@ -27718,7 +27311,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(544, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(533, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -27777,7 +27370,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(545, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(534, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -27831,7 +27424,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(546, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(535, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -27879,7 +27472,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(547, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(536, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -27938,7 +27531,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(548, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(537, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -27998,7 +27591,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(549, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(538, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -28052,7 +27645,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(550, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(539, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -28118,7 +27711,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(551, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(540, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "PremiumGem",
             "family": undefined,
@@ -28178,7 +27771,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(552, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(541, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "PremiumGem",
             "family": undefined,
@@ -28244,7 +27837,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(553, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(542, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "PremiumGem",
             "family": undefined,
@@ -28304,7 +27897,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(554, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(543, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -28363,7 +27956,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(555, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(544, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "GfoodcouponS",
             "family": undefined,
@@ -28417,7 +28010,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(556, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(545, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "GfoodcouponS",
             "family": undefined,
@@ -28465,7 +28058,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(557, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(546, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -28524,7 +28117,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(558, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(547, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Timecandy1",
             "family": undefined,
@@ -28578,7 +28171,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(559, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(548, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy1",
             "family": undefined,
@@ -28626,7 +28219,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(560, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(549, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -28685,7 +28278,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(561, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(550, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy2",
             "family": undefined,
@@ -28739,7 +28332,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(562, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(551, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy2",
             "family": undefined,
@@ -28787,7 +28380,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(563, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(552, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -28846,7 +28439,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(564, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(553, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy3",
             "family": undefined,
@@ -28900,7 +28493,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(565, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(554, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy3",
             "family": undefined,
@@ -28948,7 +28541,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(566, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(555, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29007,7 +28600,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(567, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(556, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Timecandy4",
             "family": undefined,
@@ -29061,7 +28654,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(568, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(557, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy4",
             "family": undefined,
@@ -29109,7 +28702,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(569, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(558, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29168,7 +28761,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(570, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(559, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Timecandy5",
             "family": undefined,
@@ -29222,7 +28815,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(571, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(560, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy5",
             "family": undefined,
@@ -29270,7 +28863,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(572, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(561, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29329,7 +28922,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(573, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(562, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -29383,7 +28976,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(574, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(563, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -29431,7 +29024,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(575, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(564, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29490,7 +29083,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(576, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(565, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag11",
             "family": undefined,
@@ -29544,7 +29137,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(577, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(566, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "EquipmentNametag11",
             "family": undefined,
@@ -29592,7 +29185,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(578, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(567, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29651,7 +29244,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(579, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(568, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "EquipmentNametag14",
             "family": undefined,
@@ -29705,7 +29298,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(580, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(569, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentNametag14",
             "family": undefined,
@@ -29753,7 +29346,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(581, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(570, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29812,7 +29405,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(582, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(571, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentHats125",
             "family": undefined,
@@ -29866,7 +29459,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(583, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(572, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "EquipmentHats125",
             "family": undefined,
@@ -29914,7 +29507,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(584, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(573, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -29973,7 +29566,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(585, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(574, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "EquipmentHats126",
             "family": undefined,
@@ -30027,7 +29620,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(586, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(575, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentHats126",
             "family": undefined,
@@ -30075,7 +29668,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(587, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(576, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -30134,7 +29727,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(588, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(577, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentHats42",
             "family": undefined,
@@ -30188,7 +29781,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(589, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(578, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "EquipmentHats42",
             "family": undefined,
@@ -30236,7 +29829,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(590, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(579, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -30295,7 +29888,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(591, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(580, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "EquipmentHats88",
             "family": undefined,
@@ -30349,7 +29942,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(592, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(581, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "EquipmentHats88",
             "family": undefined,
@@ -30397,7 +29990,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(593, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(582, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -30456,7 +30049,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(594, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(583, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -30510,7 +30103,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(595, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(584, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -30558,7 +30151,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(596, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(585, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -30617,7 +30210,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(597, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(586, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "EquipmentHats111",
             "family": undefined,
@@ -30671,7 +30264,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(598, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(587, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "EquipmentHats111",
             "family": undefined,
@@ -30719,7 +30312,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(599, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(588, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -30778,7 +30371,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(600, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(589, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -30832,7 +30425,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(601, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(590, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -30880,7 +30473,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(602, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(591, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -30939,7 +30532,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(603, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(592, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -30993,7 +30586,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(604, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(593, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -31041,7 +30634,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(605, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(594, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -31100,7 +30693,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(606, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(595, <EventBoxOutcomeModel>{
             "index": 59,
             "item": undefined,
             "family": "CardsY",
@@ -31154,7 +30747,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(607, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(596, <EventBoxOutcomeModel>{
             "index": 60,
             "item": undefined,
             "family": "CardsY",
@@ -31202,7 +30795,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(608, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(597, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -31261,7 +30854,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(609, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(598, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "CardsY21",
             "family": undefined,
@@ -31315,7 +30908,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(610, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(599, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "CardsY21",
             "family": undefined,
@@ -31363,7 +30956,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(611, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(600, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -31422,7 +31015,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(612, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(601, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -31476,7 +31069,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(613, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(602, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -31524,7 +31117,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(614, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(603, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -31572,7 +31165,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(615, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(604, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -31626,7 +31219,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(616, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(605, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -31680,7 +31273,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(617, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(606, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -31728,7 +31321,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(618, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(607, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "Quest112",
             "family": undefined,
@@ -31776,7 +31369,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(619, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(608, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -31824,7 +31417,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(620, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(609, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "Quest76",
             "family": undefined,
@@ -31872,7 +31465,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(621, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(610, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -31920,7 +31513,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(622, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(611, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Timecandy1",
             "family": undefined,
@@ -31968,7 +31561,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(623, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(612, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32016,7 +31609,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(624, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(613, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Timecandy2",
             "family": undefined,
@@ -32064,7 +31657,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(625, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(614, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32112,7 +31705,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(626, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(615, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy3",
             "family": undefined,
@@ -32160,7 +31753,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(627, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(616, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32208,7 +31801,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(628, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(617, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy4",
             "family": undefined,
@@ -32256,7 +31849,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(629, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(618, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32304,7 +31897,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(630, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(619, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy5",
             "family": undefined,
@@ -32352,7 +31945,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(631, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(620, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32400,7 +31993,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(632, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(621, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "EquipmentHats50",
             "family": undefined,
@@ -32448,7 +32041,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(633, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(622, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32496,7 +32089,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(634, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(623, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "EquipmentHats96",
             "family": undefined,
@@ -32544,7 +32137,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(635, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(624, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32592,7 +32185,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(636, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(625, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentHats130",
             "family": undefined,
@@ -32640,7 +32233,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(637, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(626, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32688,7 +32281,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(638, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(627, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "EquipmentHats131",
             "family": undefined,
@@ -32736,7 +32329,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(639, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(628, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32784,7 +32377,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(640, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(629, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "EquipmentHats87",
             "family": undefined,
@@ -32832,7 +32425,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(641, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(630, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32880,7 +32473,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(642, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(631, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "Pearl4",
             "family": undefined,
@@ -32928,7 +32521,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(643, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(632, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32976,7 +32569,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(644, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(633, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Pearl6",
             "family": undefined,
@@ -33024,7 +32617,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(645, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(634, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33072,7 +32665,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(646, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(635, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "Pearl6",
             "family": undefined,
@@ -33120,7 +32713,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(647, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(636, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33168,7 +32761,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(648, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(637, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "Quest71",
             "family": undefined,
@@ -33216,7 +32809,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(649, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(638, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33264,7 +32857,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(650, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(639, <EventBoxOutcomeModel>{
             "index": 36,
             "item": undefined,
             "family": "FoodG",
@@ -33312,7 +32905,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(651, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(640, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33360,7 +32953,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(652, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(641, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsY22",
             "family": undefined,
@@ -33408,7 +33001,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(653, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(642, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33456,7 +33049,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(654, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(643, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsY23",
             "family": undefined,
@@ -33501,6 +33094,413 @@ export const initEventBoxFacts = () => {
                 "slot": 25,
                 "beforeRoll": true
             },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(644, <EventBoxOutcomeModel>{
+            "index": 0,
+            "item": "Quest43",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.47474747474747475,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 48
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(645, <EventBoxOutcomeModel>{
+            "index": 1,
+            "item": "Quest44",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.09090909090909091,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 48,
+                    "stop": 57
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(646, <EventBoxOutcomeModel>{
+            "index": 2,
+            "item": "Pearl4",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.050505050505050504,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 57,
+                    "stop": 62
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(647, <EventBoxOutcomeModel>{
+            "index": 3,
+            "item": "PremiumGem",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 4,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.15151515151515152,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 62,
+                    "stop": 77
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(648, <EventBoxOutcomeModel>{
+            "index": 4,
+            "item": "CardsY8",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.045454545454545456,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 77,
+                    "stop": 81.5
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(649, <EventBoxOutcomeModel>{
+            "index": 5,
+            "item": "CardsY9",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.045454545454545456,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 81.5,
+                    "stop": 86
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(650, <EventBoxOutcomeModel>{
+            "index": 6,
+            "item": "Timecandy1",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.030303030303030304,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 86,
+                    "stop": 89
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(651, <EventBoxOutcomeModel>{
+            "index": 7,
+            "item": "Timecandy2",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.010101010101010102,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 89,
+                    "stop": 90
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(652, <EventBoxOutcomeModel>{
+            "index": 8,
+            "item": "StoneWe",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.015151515151515152,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 90,
+                    "stop": 91.5
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(653, <EventBoxOutcomeModel>{
+            "index": 9,
+            "item": "StoneTe",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.045454545454545456,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 91.5,
+                    "stop": 96
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(654, <EventBoxOutcomeModel>{
+            "index": 10,
+            "item": "StoneAe",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.04040404040404041,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 96,
+                    "stop": undefined
+                }
+            ],
+            "picks": [],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "Quest42",
+            "trigger": "EasterEgg",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined,
             "rare": undefined,
             "spawned": {}
         }),

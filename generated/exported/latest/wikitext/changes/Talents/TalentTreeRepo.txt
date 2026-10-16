@@ -1,0 +1,3980 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Talent Tree}}
+{{patchnote/bold|BEGINNER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Happy Dude}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Knucklebuster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Feather Flight}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Extra Bags}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sleepin' On The Job}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |21|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|JOURNEYMAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Indiana Attack}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |50|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Breakin' The Bank}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |0.6|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Supernova Player}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Two Punch Man}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.6|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |3|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gimme Gimme}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |80|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Hit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|F'luk'ey Fabrics}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |220|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Chaching!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Horseshoe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Curse Of Mr Looty Booty}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |70|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |120|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Its Your Birthday!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |35|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Cmon Out Crystals}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |300|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Reroll Pls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |36|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Cards Galore}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Rares Everywhere!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|MAESTRO|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Coin Toss}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Skillage Damage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Printer Go Brrr}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |95|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Triple Jab}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |4|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.5|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|One Step Ahead}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Charms}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Clever Clover Obols}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skilliest Statue}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bliss N Chips}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Colloquial Containers}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Maestro Transfusion}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2.5|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |120|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Crystal Countdown}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |99|4}}
+{{patchnote|X2| |72|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Left Hand of Learning}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Right Hand of Action}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Jman Was Better}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|VOIDWALKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Void Trial Rerun}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |150|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Base| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Void Radius}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |250|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Base| |400|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Bossing Vain}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |80|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quad Jab}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |3|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.5|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Enhancement Eclipse}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Power Orb}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Str}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Agi}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Wis}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Luk}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Exp Cultivation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |400|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Voodoo Statufication}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Species Epoch}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Master Of The System}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Blood Marrow}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |2.1|4}}
+{{patchnote|X2| |220|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|INFINILYTE|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|11|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|12|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|13|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|14|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|15|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|RAGE BASICS|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Brute Efficiency}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.02|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Meat Shank}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Critikill}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |52|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Idle Brawling}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Idle Skilling}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|WARRIOR|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Power Strike}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |130|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Whirl}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |60|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Health Overdrive}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |0.5|4}}
+{{patchnote|X2| |0.02|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Double Strike}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |110|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Firmly Grasp It}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |15|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |4|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Strength In Numbers}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.75|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|'str'ess Tested Garb}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Carry A Big Stick}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Absolute Unit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Haungry For Gold}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |55|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Big Pick}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |15|4}}
+{{patchnote|Base| |150|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Copper Collector}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Motherlode Miner}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Tool Proficiency}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |16|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Tempestuous Emotions}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|BARBARIAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Bear Swipe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |160|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Axe Hurl}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |150|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Mocking Shout}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.2|4}}
+{{patchnote|Base| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|No Pain No Gain}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Monster Decimator}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Apocalypse Zow}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |33|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fistful Of Obol}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Strongest Statues}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|STR Summore}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Beefy Bottles}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Worming Undercover}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.7|4}}
+{{patchnote|Base| |9.3|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Bobbin' Bobbers}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |12|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |3|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|All Fish Diet}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Catching Some Zzz's}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Back To Basics}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|SQUIRE|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Shockwave Slash}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |175|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Daggerang}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |200|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Bricky Skin}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Base| |20|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |3|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Mastery Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |18|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Balanced Spirit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |39|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Precision Power}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |11|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fistful Of Obol}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shieldiest Statues}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|STR Summore}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Blocky Bottles}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Refinery Throttle}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |8|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Redox Rates}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sharper Saws}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Super Samples}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |9|4}}
+{{patchnote|X2| |75|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Back To Basics}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|BLOOD BERSERKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Fired Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |7|4}}
+{{patchnote|X2| |15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Combustion}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |300|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |13|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Serrated Swipe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Base| |40|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Ember Bear}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Ferocity Strike}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Tough Steaks}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Charred Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skill Strengthen}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Overblown Testosterone}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Taste Test}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Apocalypse Chow}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Waiting To Cool}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Overflowing Ladle}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~r}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|DIVINE KNIGHT|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Knightly Disciple}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.15|4}}
+{{patchnote|Base| |10|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Mega Mongorang}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |25|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Divine Intervention}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Orb Of Remembrance}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Base| |30|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Imbued Shockwaves}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gamer Strength}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |7|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Charred Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skill Strengthen}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Overblown Testosterone}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Undying Passion}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|1000 Hours Played}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bitty Litty}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|King Of The Remembered}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |150|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~r}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|DEATH BRINGER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Wraith Form}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Grimoire}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Sentinel Axes}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Base| |30|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Graveyard Shift}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |600|4}}
+{{patchnote|X2| |120|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Detonation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Marauder Style}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bulwark Style}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Famine O' Fish}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |14|4}}
+{{patchnote|X2| |170|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Built Different}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Ribbon Winning}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |300|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Mass Irrigation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Agricultural 'preciation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Dank Ranks}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Wraith Overlord}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Apocalypse Wow}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|ROYAL GUARDIAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Castle Convene}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |120|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Royal Armory}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Guardian Disciple}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.1|4}}
+{{patchnote|Base| |15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Regal Intervention}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |150|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Orb Of Verisimilitude}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Industrial Politics}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |6|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Warbound Politics}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |400|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Aesthetic Politics}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |1.6|4}}
+{{patchnote|X2| |400|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Built Different}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lil' Orblets}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |110|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Amber Hoard}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Spelunking Specialty}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Pit O' Pages}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Grand Vein}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |400|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Graded Rate}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |500|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|CALM BASICS|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Elusive Efficiency}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.02|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Featherweight}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|I See You}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |27|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Idle Shooting}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Broken Time}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |75|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|ARCHER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Piercing Arrow}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |125|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Kung Fu Kick}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |25|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |60|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Hema Overdrive}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |0.4|4}}
+{{patchnote|X2| |0.01|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Strafe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.3|4}}
+{{patchnote|Base| |5|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |15|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Have Another!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |120|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Veins Of The Infernal}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |35|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Garb Of Un'agi'ng Quality}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|High Polymer Limbs}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sanic Speed}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Robbinghood}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |65|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Smeltin' Erryday}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Acme Anvil}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Yea I Already Know}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |90|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |10|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Godly Creation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |75|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Focused Soul}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|BOWMAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Homing Arrows}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |15|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |27|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Magic Shortbow}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |47|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Flax Instastring}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Extendo Rangeo}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.5|4}}
+{{patchnote|Base| |19.5|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Woah, That Was Fast!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Speedna}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |45|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shoeful Of Obol}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |135|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shwifty Statues}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Agi Again}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Velocity Vessels}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Teleki'net'ic Logs}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Briar Patch Runner}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bug Enthusiast}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sunset On The Hives}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Previous Points}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|HUNTER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|360 Noscope}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |225|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Bear Trap}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |150|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Uwu Rawrrr}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |55|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Stop Right There}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |150|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Have Another... Again!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |120|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Looty Mc Shooty}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |36|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shoeful Of Obol}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |135|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Straightshot Statues}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Agi Again}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Visibility Vessels}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Eagle Eye}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.25|4}}
+{{patchnote|Base| |50|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.2|4}}
+{{patchnote|Base| |40|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Invasive Species}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shroom Bait}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Reflective Eyesight}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Previous Points}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|SIEGE BREAKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Cannonball}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |6|4}}
+{{patchnote|Base| |600|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Suppressing Fire}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |20|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |33|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Firebomb}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |200|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Pirate Flag}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |5|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |20|4}}
+{{patchnote|Base| |800|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Plunder Ye Deceased}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |7|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Crew Rowing Strength}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |7|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Stacked Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skill Ambidexterity}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Adaptation Revelation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Unending Loot Search}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |85|4}}
+{{patchnote|X2| |150|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Expertly Sailed}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Captain Peptalk}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |80|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Archlord Of The Pirates}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |6|4}}
+{{patchnote|X2| |150|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~g}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|BEAST MASTER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Ballista}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.25|4}}
+{{patchnote|Base| |75|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Boar Rush}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |6|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |75|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Whale Wallop}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |7|4}}
+{{patchnote|X2| |17|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |30|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Nacho Party}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |13|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Have Yet Anotha One}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |120|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Animalistic Ferocity}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |8|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Stacked Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skill Ambidexterity}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Adaptation Revelation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Arena Spirit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |17|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|I Dream Of Peace And Egg}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shining Beacon Of Egg}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Curviture Of The Paw}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |1.2|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~g}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|WIND WALKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Tempest Form}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Compass}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Spirit Ballista}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |175|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Hunt}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Some Commandments}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |600|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |500|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Windborne}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Elemental Mayhem}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Pumpin' Power}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Unreal Agility}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shiny Medallions}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |2.5|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Price Recession}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sneaky Skilling}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.1|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |400|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Generational Gemstones}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Dustwalker}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Slayer Abominator}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |0.05|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|SAVVY BASICS|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.15|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Smart Efficiency}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.02|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Overclocked Energy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Farsight}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |17|4}}
+{{patchnote|X2| |45|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |33|4}}
+{{patchnote|X2| |45|4}}
+{{patchnote|Library book|(no such field)|False|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Idle Casting}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Active Afk'Er}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|MAGE|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Energy Bolt}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3.5|4}}
+{{patchnote|Base| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Mini Fireball}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Base| |130|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Mana Overdrive}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |0.5|4}}
+{{patchnote|X2| |0.02|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Teleport}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |25|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|You're Next}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |110|4}}
+{{patchnote|X2| |25|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |35|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Knowledge Is Power}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Unt'wis'ted Robes}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Power Overwhelming}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.2|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Free Meal}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |53|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Individual Insight}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Log On Logs}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |10|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.86|4}}
+{{patchnote|Base| |14|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Leaf Thief}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Deforesting All Doubt}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.75|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Inner Peace}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Choppin It Up Ez}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |5.7|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|WIZARD|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Ice Shards}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Floor Is Lava}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |40|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |120|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Tornado}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.3|4}}
+{{patchnote|Base| |20|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |4|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Speedy Book}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.2|4}}
+{{patchnote|Base| |10|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |15|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Mana Is Life}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.35|4}}
+{{patchnote|Base| |25|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Paperwork, Great...}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |70|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Occult Obols}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |135|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Staring Statues}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Wis Wumbo}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fuscia Flasks}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Charge Syphon}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.3|4}}
+{{patchnote|Base| |35|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1000|4}}
+{{patchnote|Base| |4000|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Sooouls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bless Up}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Nearby Outlet}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Earlier Education}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|SHAMAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Crazy Concoctions}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |17|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Auspicious Aura}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.6|4}}
+{{patchnote|Base| |10|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |35|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Sizzling Skull}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Base| |125|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Tenteyecle}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Instant Invincibility}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Virile Vials}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |12|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Occult Obols}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |135|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Stupendous Statues}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Wis Wumbo}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Fantasia Flasks}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Cranium Cooking}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Busy Brewin'}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bubble Breakthrough}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |0.02|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Sharing Some Smarts}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Earlier Education}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|ELEMENTAL SORCERER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Meteor Shower}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2.5|4}}
+{{patchnote|Base| |200|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |7|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Lightning Barrage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |8|4}}
+{{patchnote|Base| |700|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Radiant Chainbolt}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |4|4}}
+{{patchnote|Base| |50|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |10|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Dimensional Wormhole}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |17|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.2|4}}
+{{patchnote|Base| |43|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Chaotic Force}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |75|4}}
+{{patchnote|X2| |110|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Believer Strength}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |7|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Memorial Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skill Wiz}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Utmost Intellect}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Polytheism}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |70|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shared Beliefs}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Gods Chosen Children}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Wormhole Emperor}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |1.5|4}}
+{{patchnote|X2| |150|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~p}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|SPIRITUAL MONK|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|C}}|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|11|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|12|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|13|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|14|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|15|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|BUBONIC CONJUROR|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Chemical Warfare}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |8|4}}
+{{patchnote|X2| |17|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.05|4}}
+{{patchnote|Base| |5|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Flatulent Spirit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |8|4}}
+{{patchnote|X2| |5|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Tampered Injection}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1.8|4}}
+{{patchnote|Base| |120|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|True|3}}
+{{patchnote/bold|{{TalentDisplay|Plague Stricken}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |280|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Raise Dead}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |3|4}}
+{{patchnote|Base| |150|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Wired In Power}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |7|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Memorial Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Skill Wiz}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |80|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |2|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Utmost Intellect}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Purple Tube}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Green Tube}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Essence Transferral}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |70|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Upload Squared}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |80|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~p}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |20|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|ARCANE CULTIST|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Arcanist Form}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Tesseract}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Arcane Skulls}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |300|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Arcane Crystals}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Overwhelming Energy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |1|4}}
+{{patchnote|X2| |500|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Ghastly Power}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |3|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Ghoulish Power}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |10|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Labotomizer}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |1.5|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Individuality}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Primo Prisma}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |6|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Essential Essence}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |500|4}}
+{{patchnote|X2| |220|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Passion Of The Summon}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |6|4}}
+{{patchnote|X2| |300|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |100|4}}
+{{patchnote|X2| |150|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Absolute Stardom}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.15|4}}
+{{patchnote|Base| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Tachyon Truth}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |12|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Backup Energy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |0.5|4}}
+{{patchnote|X2| |250|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |intervalAdd|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|Special Talent 1|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Cash Money}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |70|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quest KAPOW!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |5|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Studious Quester}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Quest Chungus}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |4|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Crystals 4 Dayys}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |174|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Will Of The Eldest}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Tick Tock}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |8|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Stonks!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |130|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Roll Da Dice}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |-25|4}}
+{{patchnote|Base| |10000|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Attacks On Simmer}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |40|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Beginner Best Class}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Exp Converter}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |150|4}}
+{{patchnote|X2| |200|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Goblet Of Hemoglobin}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |6|4}}
+{{patchnote|X2| |66|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|Special Talent 2|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Just Exp}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Frothy Malk}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Convert Better, Darnit!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |1.7|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Pulsation}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |75|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Cardiovascular!}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Milkyway Candies}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Telekinetic Storage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |60|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Printer Sampling}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |0.075|4}}
+{{patchnote|Base| |10|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Supersource}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |250|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Action Frenzy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |60|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Dungeonic Damage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Shrine Architect}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)|False|3}}
+{{patchnote/bold|{{TalentDisplay|Mega Crit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |2|4}}
+{{patchnote|Base| |200|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|Special Talent 3|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Tiptoe Quickness}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote/bold|Second curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Ubercharged Health}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |addRising|4}}
+{{patchnote|X1| |2|4}}
+{{patchnote|X2| |0.2|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Coins For Charon}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |75|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|American Tipper}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |80|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Overaccurate Crit}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |8|4}}
+{{patchnote|X2| |70|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Ancient Multitool}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |50|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Statue Metallurgy}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |15|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Toilet Paper Postage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decayMulti|4}}
+{{patchnote|X1| |0.7|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Filthy Damage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |20|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Rando Event Looty}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |0.75|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Spice Spillage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |200|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Stat Overload}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |1|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Dummy Thicc Stats}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |0.35|4}}
+{{patchnote|X2| |50|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|Special Talent 4|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Monolithialism}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |30|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Boss Battle Spillover}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |25|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Dreamer Damage}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |decay|4}}
+{{patchnote|X1| |5|4}}
+{{patchnote|X2| |100|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|{{TalentDisplay|Bored To Death}}|2}}
+{{patchnote/bold|Bonus curve|3}}
+{{patchnote|Kind| |add|4}}
+{{patchnote|Per| |-2|4}}
+{{patchnote|Base| |600|4}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|11|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|12|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|13|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|Special Talent 5|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Special53}}|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|5|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|6|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|7|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|8|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|9|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|10|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|11|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|12|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+{{patchnote/bold|13|2}}
+{{patchnote|Bonus curve|(no such field)| |3}}
+{{patchnote|Second curve|(no such field)| |3}}
+{{patchnote|Library book|(no such field)|True|3}}
+{{patchnote|Usable in dungeons|(no such field)| |3}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

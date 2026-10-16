@@ -38,6 +38,28 @@
     ]
   },
   {
+    "item": "ArcBallOmega",
+    "displayName": "Omega Arcade Ball",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "Killing a monster",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Handler",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "BabaYagaETC",
     "displayName": "Baba Yaga Baby Eggs",
     "sources": [
@@ -210,22 +232,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Hoggindaz: The Fresh Prince of the Tundra",
-        "page": "Hoggindaz#The Fresh Prince of the Tundra",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -248,22 +254,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Hoggindaz: The Fresh Prince of the Tundra",
-        "page": "Hoggindaz#The Fresh Prince of the Tundra",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -283,44 +273,6 @@
         "condition": "",
         "origin": "AnvilRecipeRepo",
         "namedBy": "Kind",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Hoggindaz: The Fresh Prince of the Tundra",
-        "page": "Hoggindaz#The Fresh Prince of the Tundra",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "BallJoePickle",
-    "displayName": "BallJoePickle",
-    "sources": [
-      {
-        "kind": "Arcade",
-        "reference": "",
-        "name": "Arcade",
-        "page": "Arcade",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -1235,6 +1187,28 @@
         "condition": "",
         "origin": "MonsterDropRepo",
         "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "CKsing",
+    "displayName": "Singularity Spiral",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Unnamed",
         "runtime": false,
         "when": [],
         "available": true
@@ -3871,6 +3845,22 @@
         "kind": "Drop",
         "reference": "SpelunkingCard5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "SpelunkingCard6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -6750,6 +6740,28 @@
         "page": "",
         "quantity": 1,
         "chance": 3e-07,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "CardsF51",
+    "displayName": "Burned Tunnel Card",
+    "sources": [
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 2e-07,
         "table": "",
         "rolls": null,
         "condition": "",
@@ -14088,7 +14100,29 @@
         "name": "Ancientfish",
         "page": "",
         "quantity": 1,
-        "chance": 2e-09,
+        "chance": 1e-08,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "Coral6",
+    "displayName": "Gilded Coral",
+    "sources": [
+      {
+        "kind": "Drop",
+        "reference": "w7b10",
+        "name": "Magni Pufferfin",
+        "page": "",
+        "quantity": 1,
+        "chance": 4e-09,
         "table": "",
         "rolls": null,
         "condition": "",
@@ -14994,160 +15028,6 @@
         "condition": "",
         "origin": "TrappingCritterRepo",
         "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard1",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard2",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard3",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard4",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard5",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard6",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CritterCard7",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Trapping",
-        "reference": "",
-        "name": "Trapping",
-        "page": "Trapping",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -18755,6 +18635,44 @@
     ]
   },
   {
+    "item": "EquipmentGown9",
+    "displayName": "Celebration Gown",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentHats1",
     "displayName": "Farmer Brim",
     "sources": [
@@ -19130,22 +19048,6 @@
         "condition": "",
         "origin": "MonsterDropRepo",
         "namedBy": "Monster",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Starter Hat",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -19567,22 +19469,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Starter Hat",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -19680,7 +19566,7 @@
         "namedBy": "Row",
         "runtime": false,
         "when": ["2025-06-23", "2025-11-29", "2026-06-21", "2026-09-18"],
-        "available": true
+        "available": false
       }
     ]
   },
@@ -19934,22 +19820,6 @@
         "condition": "",
         "origin": "MonsterDropRepo",
         "namedBy": "Monster",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Starter Hat",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -20238,22 +20108,6 @@
         "condition": "",
         "origin": "MonsterDropRepo",
         "namedBy": "Monster",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Starter Hat",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -21177,22 +21031,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -21260,22 +21098,6 @@
         "condition": "",
         "origin": "MonsterDropRepo",
         "namedBy": "Monster",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -21381,7 +21203,7 @@
       {
         "kind": "LimitedSpecial",
         "reference": "",
-        "name": "DEMON HORNS",
+        "name": "DIAMOND HORNS",
         "page": "",
         "quantity": 1,
         "chance": null,
@@ -21391,29 +21213,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Row",
         "runtime": false,
-        "when": ["2025-11-23", "2026-06-21"],
-        "available": false
-      }
-    ]
-  },
-  {
-    "item": "EquipmentHats36",
-    "displayName": "Halloween Pumpkin",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
+        "when": ["2025-11-23", "2026-06-21", "1.23"],
         "available": true
       }
     ]
@@ -21468,22 +21268,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Cropfall 2026"],
-        "available": true
-      },
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
         "available": true
       }
     ]
@@ -22383,22 +22167,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Steam Launch Event",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -22758,22 +22526,6 @@
         "condition": "",
         "origin": "AnvilRecipeRepo",
         "namedBy": "Kind",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "TaskUnlock",
-        "reference": "",
-        "name": "Frostbite Tundra Merit Shop",
-        "page": "Tasks/Frostbite_Tundra#Merit_Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -24070,7 +23822,7 @@
         "namedBy": "Row",
         "runtime": false,
         "when": ["2023-03-03", "2024-11-28", "2026-09-18"],
-        "available": true
+        "available": false
       },
       {
         "kind": "FlurboShop",
@@ -25345,6 +25097,22 @@
     "displayName": "Timeless Nametag",
     "sources": [
       {
+        "kind": "LimitedSpecial",
+        "reference": "",
+        "name": "TIMELESS NAMETAG",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Row",
+        "runtime": false,
+        "when": ["1.23"],
+        "available": true
+      },
+      {
         "kind": "Bundle",
         "reference": "bun_t",
         "name": "",
@@ -26389,6 +26157,28 @@
     ]
   },
   {
+    "item": "EquipmentNametagReplica43",
+    "displayName": "Tome Immortal Nametag",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentPants1",
     "displayName": "Torn Jeans",
     "sources": [
@@ -27165,22 +26955,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "TaskUnlock",
-        "reference": "",
-        "name": "Frostbite Tundra Merit Shop",
-        "page": "Tasks/Frostbite_Tundra#Merit_Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -27537,22 +27311,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "TaskUnlock",
-        "reference": "",
-        "name": "Frostbite Tundra Merit Shop",
-        "page": "Tasks/Frostbite_Tundra#Merit_Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -27760,7 +27518,7 @@
         "namedBy": "Row",
         "runtime": false,
         "when": ["2025-02-15", "2025-06-07", "2025-07-06", "2026-09-18"],
-        "available": true
+        "available": false
       }
     ]
   },
@@ -28261,22 +28019,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Drop",
-        "reference": "",
-        "name": "Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -28649,8 +28391,8 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Row",
         "runtime": false,
-        "when": ["2023-01-10", "2023-08-06", "2024-02-16", "2024-03-15", "2024-06-08"],
-        "available": false
+        "when": ["2023-01-10", "2023-08-06", "2024-02-16", "2024-03-15", "2024-06-08", "1.23"],
+        "available": true
       }
     ]
   },
@@ -28678,9 +28420,10 @@
           "2023-07-01",
           "2024-02-16",
           "2024-05-10",
-          "2025-04-22"
+          "2025-04-22",
+          "1.23"
         ],
-        "available": false
+        "available": true
       }
     ]
   },
@@ -28739,8 +28482,8 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Row",
         "runtime": false,
-        "when": ["2024-02-16", "2024-03-15", "2024-11-14", "2025-01-19", "2025-04-22"],
-        "available": false
+        "when": ["2024-02-16", "2024-03-15", "2024-11-14", "2025-01-19", "2025-04-22", "1.23"],
+        "available": true
       }
     ]
   },
@@ -28821,8 +28564,8 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Row",
         "runtime": false,
-        "when": ["2025-05-30", "2025-11-23", "2026-02-20", "2026-08-25"],
-        "available": false
+        "when": ["2025-05-30", "2025-11-23", "2026-02-20", "2026-08-25", "1.23"],
+        "available": true
       }
     ]
   },
@@ -29158,28 +28901,6 @@
         "condition": "",
         "origin": "GemShopItemRepo",
         "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "EquipmentRingsChat8",
-    "displayName": "Lava Sez Buy More Gems",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -30245,22 +29966,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "TaskUnlock",
-        "reference": "",
-        "name": "Frostbite Tundra Merit Shop",
-        "page": "Tasks/Frostbite_Tundra#Merit_Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -30500,22 +30205,6 @@
         "condition": "",
         "origin": "AnvilRecipeRepo",
         "namedBy": "Kind",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "TaskUnlock",
-        "reference": "",
-        "name": "Frostbite Tundra Merit Shop",
-        "page": "Tasks/Frostbite_Tundra#Merit_Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -39109,22 +38798,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Dungeon",
-        "reference": "",
-        "name": "Dungeons: Igloo's Basement",
-        "page": "Dungeons#Igloo's Basement",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -39236,22 +38909,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Unnamed",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Dungeon",
-        "reference": "",
-        "name": "Dungeons: Igloo's Basement",
-        "page": "Dungeons#Igloo's Basement",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -44202,6 +43859,22 @@
       },
       {
         "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
         "reference": "Crystal0",
         "name": "Crystal Carrot",
         "page": "",
@@ -48469,6 +48142,22 @@
         "available": true
       },
       {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 5,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
         "kind": "Vendor",
         "reference": "0",
         "name": "Blunder Hills",
@@ -52525,7 +52214,7 @@
           "2025-11-23",
           "2026-09-18"
         ],
-        "available": true
+        "available": false
       }
     ]
   },
@@ -52701,28 +52390,6 @@
         "kind": "GemShop",
         "reference": "",
         "name": "OPAL",
-        "page": "",
-        "quantity": 0,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "GemShopItemRepo",
-        "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "GemP44",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "EQUINOX PENGUINS",
         "page": "",
         "quantity": 0,
         "chance": null,
@@ -53330,28 +52997,6 @@
     ]
   },
   {
-    "item": "GemQ18",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "5 STAR CARDIFIER",
-        "page": "",
-        "quantity": 0,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "GemShopItemRepo",
-        "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
     "item": "GemQ2",
     "displayName": "Infinite Forge",
     "sources": [
@@ -53359,28 +53004,6 @@
         "kind": "GemShop",
         "reference": "",
         "name": "MORE SAMPLE SPACES",
-        "page": "",
-        "quantity": 0,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "GemShopItemRepo",
-        "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "GemQ20",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "INSTA OPERATION",
         "page": "",
         "quantity": 0,
         "chance": null,
@@ -55602,116 +55225,6 @@
     ]
   },
   {
-    "item": "InvBag22",
-    "displayName": "Inventory Bag V",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvBag23",
-    "displayName": "Inventory Bag W",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvBag24",
-    "displayName": "Inventory Bag X",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvBag25",
-    "displayName": "Inventory Bag Y",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvBag26",
-    "displayName": "Inventory Bag Z",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
     "item": "InvBag3",
     "displayName": "Inventory Bag C",
     "sources": [
@@ -56922,182 +56435,6 @@
     ]
   },
   {
-    "item": "InvStorage32",
-    "displayName": "Storage Chest 32",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage33",
-    "displayName": "Storage Chest 33",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage34",
-    "displayName": "Storage Chest 34",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage35",
-    "displayName": "Storage Chest 35",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage36",
-    "displayName": "Storage Chest 36",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage37",
-    "displayName": "Storage Chest 37",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage38",
-    "displayName": "Storage Chest 38",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage39",
-    "displayName": "Storage Chest 39",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
     "item": "InvStorage4",
     "displayName": "Storage Chest 4",
     "sources": [
@@ -57113,72 +56450,6 @@
         "condition": "",
         "origin": "NpcRepo",
         "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage40",
-    "displayName": "Storage Chest 40",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage41",
-    "displayName": "Storage Chest 41",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "InvStorage42",
-    "displayName": "Storage Chest 42",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "Gem Shop",
-        "page": "Gem Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -62966,22 +62237,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -63354,22 +62609,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Drop",
-        "reference": "",
-        "name": "Krunk",
-        "page": "Krunk",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -63477,22 +62716,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Scene",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Drop",
-        "reference": "",
-        "name": "TP Pete",
-        "page": "TP Pete",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -64068,22 +63291,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Hoggindaz: The Fresh Prince of the Tundra",
-        "page": "Hoggindaz#The Fresh Prince of the Tundra",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -64128,22 +63335,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Hoggindaz: The Fresh Prince of the Tundra",
-        "page": "Hoggindaz#The Fresh Prince of the Tundra",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -64163,22 +63354,6 @@
         "condition": "",
         "origin": "AnvilRecipeRepo",
         "namedBy": "Kind",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Hoggindaz: The Fresh Prince of the Tundra",
-        "page": "Hoggindaz#The Fresh Prince of the Tundra",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -65399,6 +64574,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -67535,6 +66726,22 @@
       },
       {
         "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
         "reference": "Crystal0",
         "name": "Crystal Carrot",
         "page": "",
@@ -68741,28 +67948,6 @@
         "condition": "",
         "origin": "RandomEventRewardRepo",
         "namedBy": "Monster",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "ObolGold",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "LiquidShop",
-        "reference": "",
-        "name": "Alchemy: Grand Obols",
-        "page": "Alchemy#Liquid Shop",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -74131,6 +73316,22 @@
       },
       {
         "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
         "reference": "Crystal0",
         "name": "Crystal Carrot",
         "page": "",
@@ -76287,6 +75488,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -81770,22 +80987,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Tiki Chief: Three Strikes, you're Out!",
-        "page": "Tiki Chief#Three Strikes, you're Out!",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -81942,8 +81143,8 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Row",
         "runtime": false,
-        "when": ["2026-02-20", "2026-06-16"],
-        "available": false
+        "when": ["2026-02-20", "2026-06-16", "1.23"],
+        "available": true
       },
       {
         "kind": "Quest",
@@ -82397,28 +81598,6 @@
         "condition": "",
         "origin": "VendorRepo",
         "namedBy": "Map",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "Quest2",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Glumlee: Literally Burning your Money",
-        "page": "Glumlee#Literally Burning your Money",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -89314,22 +88493,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Alchemy: Level up Gift",
-        "page": "Alchemy#Level up Gift",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -89698,22 +88861,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Drop",
-        "reference": "",
-        "name": "Active Mimics (1/100)",
-        "page": "Mimic",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -89755,22 +88902,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Handler",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Cactolyte: Peanut De-Aging",
-        "page": "Cactolyte#Peanut De-Aging",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -90065,22 +89196,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Handler",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Drop",
-        "reference": "",
-        "name": "King Doot",
-        "page": "King Doot",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -93975,6 +93090,22 @@
       },
       {
         "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
         "reference": "Crystal0",
         "name": "Crystal Carrot",
         "page": "",
@@ -97725,6 +96856,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -101876,116 +101023,6 @@
     ]
   },
   {
-    "item": "SoulCard1",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Worship",
-        "page": "Worship",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "SoulCard2",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Worship",
-        "page": "Worship",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "SoulCard3",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Worship",
-        "page": "Worship",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "SoulCard4",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Worship",
-        "page": "Worship",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "SoulCard5",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Worship",
-        "page": "Worship",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
     "item": "Spelunking0",
     "displayName": "Chapter One 'The Fear Within'",
     "sources": [
@@ -102103,6 +101140,28 @@
         "kind": "Drop",
         "reference": "SpelunkingCard5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 1,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "Spelunking6",
+    "displayName": "Chapter Seven 'Burning Crusade'",
+    "sources": [
+      {
+        "kind": "Drop",
+        "reference": "SpelunkingCard6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 1,
@@ -102543,28 +101602,6 @@
         "condition": "",
         "origin": "MonsterDropRepo",
         "namedBy": "Monster",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "StampA1",
-    "displayName": "Sword Stamp",
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Start",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -103056,6 +102093,22 @@
         "runtime": false,
         "when": [],
         "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
       }
     ]
   },
@@ -103313,28 +102366,6 @@
         "condition": "",
         "origin": "NpcRepo",
         "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "StampA2",
-    "displayName": "Heart Stamp",
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Start",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -104904,28 +103935,6 @@
     ]
   },
   {
-    "item": "StampB1",
-    "displayName": "Pickaxe Stamp",
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Start",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
     "item": "StampB10",
     "displayName": "Cool Diggy Tool Stamp",
     "sources": [
@@ -105307,6 +104316,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -105731,28 +104756,6 @@
         "condition": "",
         "origin": "NpcRepo",
         "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "StampB2",
-    "displayName": "Hatchet Stamp",
-    "sources": [
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Start",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -110364,6 +109367,22 @@
         "available": true
       },
       {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
         "kind": "Vendor",
         "reference": "0",
         "name": "Blunder Hills",
@@ -112287,6 +111306,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -115353,6 +114388,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 2,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 2,
         "chance": 0,
@@ -124589,22 +123640,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -124624,22 +123659,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Handler",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Quest",
-        "reference": "",
-        "name": "Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -125135,22 +124154,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Catch the Megalodon in the Fishing minigame",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -125192,22 +124195,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Unnamed",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Bundle",
-        "reference": "",
-        "name": "Summer Bundle Gem Offer",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -126254,6 +125241,22 @@
         "kind": "Drop",
         "reference": "Spelunking5",
         "name": "Kelp Forest",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "DropTable4",
+        "rolls": 1,
+        "condition": "",
+        "origin": "DropTableRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "Spelunking6",
+        "name": "Burned Tunnel",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -129795,22 +128798,6 @@
         "runtime": false,
         "when": [],
         "available": true
-      },
-      {
-        "kind": "Custom",
-        "reference": "",
-        "name": "Roll Da Dice",
-        "page": "Special Talents#Special Talent Book Sources",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -129874,22 +128861,6 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Unnamed",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Bundle",
-        "reference": "",
-        "name": "The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)",
-        "page": "",
-        "quantity": null,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "overrides/tables/custom_sources.toml",
-        "namedBy": "Written",
         "runtime": false,
         "when": [],
         "available": true
@@ -131814,7 +130785,7 @@
         "name": "Magni Pufferfin",
         "page": "",
         "quantity": 1,
-        "chance": 0.0001,
+        "chance": 1e-08,
         "table": "",
         "rolls": null,
         "condition": "",

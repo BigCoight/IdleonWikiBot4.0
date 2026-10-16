@@ -1,0 +1,43 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Big Fish Bonus}}
+{{patchnote/bold|Advice on Life and Death|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Advice on Being Tired|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |8|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Advice on Sleeping|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |20|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Advice on Murder One|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Advice on Being Smart|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |25|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Advice on Materialism|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |10|2}}
+{{patchnote|X2| |100|2}}
+{{patchnote/bold|Advice on Settlement|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |decay|2}}
+{{patchnote|X1| |15|2}}
+{{patchnote|X2| |100|2}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

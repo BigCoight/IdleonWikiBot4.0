@@ -1,4 +1,17 @@
 {
+  "ArcBallOmega": {
+    "item": "ArcBallOmega",
+    "displayName": "Omega Arcade Ball",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
   "Bone0": {
     "item": "Bone0",
     "displayName": "Femur",
@@ -48,6 +61,19 @@
         "bundle": "",
         "quantity": null,
         "runtime": true
+      }
+    ]
+  },
+  "CKsing": {
+    "item": "CKsing",
+    "displayName": "Singularity Spiral",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_713._event_10",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
       }
     ]
   },
@@ -1725,6 +1751,26 @@
       }
     ]
   },
+  "EquipmentGown9": {
+    "item": "EquipmentGown9",
+    "displayName": "Celebration Gown",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
   "EquipmentHats109": {
     "item": "EquipmentHats109",
     "displayName": "Husky Hat",
@@ -2335,6 +2381,19 @@
         "reference": "bun_p",
         "call": "_customBlock_GiveItem",
         "bundle": "bun_p",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametagReplica43": {
+    "item": "EquipmentNametagReplica43",
+    "displayName": "Tome Immortal Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_672._event_Click",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
         "quantity": 1,
         "runtime": false
       }

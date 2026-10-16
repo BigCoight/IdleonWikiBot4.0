@@ -1,0 +1,767 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Star Sign}}
+{{patchnote/bold|The Buff Guy|0}}
+{{patchnote|Keys|(no such field)|1) PctDmg · 2) STR|1}}
+{{patchnote|Starts unlocked|(no such field)|True|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|0|1}}
+{{patchnote/bold|Flexo Bendo|0}}
+{{patchnote|Keys|(no such field)|1) MoveSpd · 2) AGI|1}}
+{{patchnote|Starts unlocked|(no such field)|True|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|1|1}}
+{{patchnote/bold|The Book Worm|0}}
+{{patchnote|Keys|(no such field)|1) MainXP · 2) WIS|1}}
+{{patchnote|Starts unlocked|(no such field)|True|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|2|1}}
+{{patchnote/bold|The Fuzzy Dice|0}}
+{{patchnote|Keys|(no such field)|1) TalPts1 · 2) LUK|1}}
+{{patchnote|Starts unlocked|(no such field)|True|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|3|1}}
+{{patchnote/bold|Dwarfo Beardus|0}}
+{{patchnote|Keys|(no such field)|1) MiningEff · 2) MultiOre|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|4|1}}
+{{patchnote/bold|Hipster Logger|0}}
+{{patchnote|Keys|(no such field)|1) ChopEff · 2) MultiLog|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|5|1}}
+{{patchnote/bold|Pie Seas|0}}
+{{patchnote|Keys|(no such field)|1) FishEff · 2) MultiFish|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|7|1}}
+{{patchnote/bold|Shoe Fly|0}}
+{{patchnote|Keys|(no such field)|1) CatchingEff · 2) MultiBug|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|6|1}}
+{{patchnote/bold|Blue Hedgehog|0}}
+{{patchnote|Keys|(no such field)|1) MoveSpd · 2) RingDrop|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)|EquipmentRings15|1}}
+{{patchnote|Drop one in|(no such field)|1000000|1}}
+{{patchnote|Interface row|(no such field)|18|1}}
+{{patchnote/bold|Gum Drop|0}}
+{{patchnote|Keys|(no such field)|1) TimeCandy|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)|7.9|1}}
+{{patchnote/bold|Candy|1}}
+{{patchnote|1| |1) Timecandy4 · 2) 0.5|2}}
+{{patchnote|2| |1) Timecandy3 · 2) 2.5|2}}
+{{patchnote|3| |1) Timecandy2 · 2) 17|2}}
+{{patchnote|4| |1) Timecandy1 · 2) 80|2}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|23|1}}
+{{patchnote/bold|Activelius|0}}
+{{patchnote|Keys|(no such field)|1) ExpActive|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|22|1}}
+{{patchnote/bold|Pack Mule|0}}
+{{patchnote|Keys|(no such field)|1) CarryCap|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|9|1}}
+{{patchnote/bold|Ned Kelly|0}}
+{{patchnote|Keys|(no such field)|1) DefPct · 2) WepPow|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|19|1}}
+{{patchnote/bold|Robinhood|0}}
+{{patchnote|Keys|(no such field)|1) AccPct · 2) MoveSpd|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|17|1}}
+{{patchnote/bold|Pirate Booty|0}}
+{{patchnote|Keys|(no such field)|1) Drop|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|10|1}}
+{{patchnote/bold|Muscle Man|0}}
+{{patchnote|Keys|(no such field)|1) STR|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|12|1}}
+{{patchnote/bold|Fast Frog|0}}
+{{patchnote|Keys|(no such field)|1) AGI|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|13|1}}
+{{patchnote/bold|Smart Stooge|0}}
+{{patchnote|Keys|(no such field)|1) WIS|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|14|1}}
+{{patchnote/bold|Lucky Larry|0}}
+{{patchnote|Keys|(no such field)|1) LUK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|15|1}}
+{{patchnote/bold|Silly Snoozer|0}}
+{{patchnote|Keys|(no such field)|1) FightAFK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|28|1}}
+{{patchnote/bold|The Big Comatose|0}}
+{{patchnote|Keys|(no such field)|1) SkillAFK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|26|1}}
+{{patchnote/bold|Miniature Game|0}}
+{{patchnote|Keys|(no such field)|1) Minigame|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|8|1}}
+{{patchnote/bold|Mount Eaterest|0}}
+{{patchnote|Keys|(no such field)|1) NoConsumeFood · 2) FoodEffect|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|24|1}}
+{{patchnote/bold|Bob Build Guy|0}}
+{{patchnote|Keys|(no such field)|1) TownSkillSpd|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|25|1}}
+{{patchnote/bold|The Big Brain|0}}
+{{patchnote|Keys|(no such field)|1) MainXP|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|29|1}}
+{{patchnote/bold|The OG Skiller|0}}
+{{patchnote|Keys|(no such field)|1) CarryCap · 2) SkillAFK · 3) SkillProw|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|32|1}}
+{{patchnote/bold|Grim Reaper|0}}
+{{patchnote|Keys|(no such field)|1) MobRespawn|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|30|1}}
+{{patchnote/bold|The Fallen Titan|0}}
+{{patchnote|Keys|(no such field)|1) BossDamage · 2) CritChance|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|20|1}}
+{{patchnote/bold|The Forsaken|0}}
+{{patchnote|Keys|(no such field)|1) TotalHP · 2) DefPct · 3) FightAFK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|31|1}}
+{{patchnote/bold|Mr No Sleep|0}}
+{{patchnote|Keys|(no such field)|1) FightAFK · 2) SkillAFK · 3) CarryCap|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|33|1}}
+{{patchnote/bold|Sir Savvy|0}}
+{{patchnote|Keys|(no such field)|1) SkillEXP|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|27|1}}
+{{patchnote/bold|All Rounder|0}}
+{{patchnote|Keys|(no such field)|1) STR · 2) AGI · 3) WIS · 4) LUK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|11|1}}
+{{patchnote/bold|Fatty Doodoo|0}}
+{{patchnote|Keys|(no such field)|1) MoveSpd · 2) DefPct · 3) PctDmg|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|16|1}}
+{{patchnote/bold|Chronus Cosmos|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|21|1}}
+{{patchnote/bold|All Rounderi|0}}
+{{patchnote|Keys|(no such field)|1) pctSTR · 2) pctAGI · 3) pctWIS · 4) pctLUK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|34|1}}
+{{patchnote/bold|Centaurii|0}}
+{{patchnote|Keys|(no such field)|1) AccPct|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|35|1}}
+{{patchnote/bold|Murmollio|0}}
+{{patchnote|Keys|(no such field)|1) DefPct|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|36|1}}
+{{patchnote/bold|Strandissi|0}}
+{{patchnote|Keys|(no such field)|1) pctSTR|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|37|1}}
+{{patchnote/bold|Agitagi|0}}
+{{patchnote|Keys|(no such field)|1) pctAGI|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|38|1}}
+{{patchnote/bold|Wispommo|0}}
+{{patchnote|Keys|(no such field)|1) pctWIS|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|39|1}}
+{{patchnote/bold|Lukiris|0}}
+{{patchnote|Keys|(no such field)|1) pctLUK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|40|1}}
+{{patchnote/bold|Pokaminni|0}}
+{{patchnote|Keys|(no such field)|1) pctCardDrop|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|41|1}}
+{{patchnote/bold|Gor Bowzor|0}}
+{{patchnote|Keys|(no such field)|1) BossDamage|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|42|1}}
+{{patchnote/bold|Hydron Cosmos|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|43|1}}
+{{patchnote/bold|Trapezoidburg|0}}
+{{patchnote|Keys|(no such field)|1) pctCritter · 2) TrapEff|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|44|1}}
+{{patchnote/bold|Sawsaw Salala|0}}
+{{patchnote|Keys|(no such field)|1) ConstExp|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|45|1}}
+{{patchnote/bold|Preys Bea|0}}
+{{patchnote|Keys|(no such field)|1) WorshEff · 2) WorshExp|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|46|1}}
+{{patchnote/bold|Cullingo|0}}
+{{patchnote|Keys|(no such field)|1) MultiKill|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|47|1}}
+{{patchnote/bold|Gum Drop Major|0}}
+{{patchnote|Keys|(no such field)|1) TC40p|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)|39.8|1}}
+{{patchnote/bold|Candy|1}}
+{{patchnote|1| |1) Timecandy4 · 2) 18|2}}
+{{patchnote|2| |1) Timecandy3 · 2) 22|2}}
+{{patchnote|3| |1) Timecandy2 · 2) 60|2}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|48|1}}
+{{patchnote/bold|Grim Reaper Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|49|1}}
+{{patchnote/bold|Sir Savvy Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|50|1}}
+{{patchnote/bold|The Bulwark|0}}
+{{patchnote|Keys|(no such field)|1) PctDmg · 2) MoveSpd|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|51|1}}
+{{patchnote/bold|Big Brain Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|52|1}}
+{{patchnote/bold|The Fiesty|0}}
+{{patchnote|Keys|(no such field)|1) PctDmg|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|53|1}}
+{{patchnote/bold|The Overachiever|0}}
+{{patchnote|Keys|(no such field)|1) PctDmg · 2) FightAFK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|54|1}}
+{{patchnote/bold|Comatose Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|55|1}}
+{{patchnote/bold|S. Snoozer Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|56|1}}
+{{patchnote/bold|Breedabilli|0}}
+{{patchnote|Keys|(no such field)|1) 57a · 2) 57b|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|57|1}}
+{{patchnote/bold|Gordonius Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|58|1}}
+{{patchnote/bold|Power Bowower|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|59|1}}
+{{patchnote/bold|Scienscion|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|60|1}}
+{{patchnote/bold|Artifosho|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|61|1}}
+{{patchnote/bold|Divividov|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|62|1}}
+{{patchnote/bold|C. Shanti Minor|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|63|1}}
+{{patchnote/bold|Muscle Magnus|0}}
+{{patchnote|Keys|(no such field)|1) STR|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|64|1}}
+{{patchnote/bold|Cropiovo Minor|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|65|1}}
+{{patchnote/bold|Fabarmi|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|66|1}}
+{{patchnote/bold|O.G. Signalais|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|67|1}}
+{{patchnote/bold|Lightspeed Frog|0}}
+{{patchnote|Keys|(no such field)|1) AGI|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|68|1}}
+{{patchnote/bold|Beanbie Major|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|69|1}}
+{{patchnote/bold|Damarian Major|0}}
+{{patchnote|Keys|(no such field)|1) PctDmg|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|70|1}}
+{{patchnote/bold|Lotto Larrinald|0}}
+{{patchnote|Keys|(no such field)|1) LUK|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|71|1}}
+{{patchnote/bold|Intellostooge|0}}
+{{patchnote|Keys|(no such field)|1) WIS|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|72|1}}
+{{patchnote/bold|S. Tealio|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|73|1}}
+{{patchnote/bold|Sneekee E. X.|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|74|1}}
+{{patchnote/bold|Jadaciussi|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|75|1}}
+{{patchnote/bold|Druipi Major|0}}
+{{patchnote|Keys|(no such field)|1) Drop|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|76|1}}
+{{patchnote/bold|Sumo Magno|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|77|1}}
+{{patchnote/bold|Killian Maximus|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|78|1}}
+{{patchnote/bold|Seraph Cosmos|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|79|1}}
+{{patchnote/bold|Glimmer of Beyond|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|80|1}}
+{{patchnote/bold|Fillerz48|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|81|1}}
+{{patchnote/bold|Fillerz49|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|82|1}}
+{{patchnote/bold|Fillerz50|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|83|1}}
+{{patchnote/bold|Fillerz51|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|84|1}}
+{{patchnote/bold|Fillerz52|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|85|1}}
+{{patchnote/bold|Fillerz53|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|86|1}}
+{{patchnote/bold|Fillerz54|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|87|1}}
+{{patchnote/bold|Fillerz55|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|88|1}}
+{{patchnote/bold|Fillerz56|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|89|1}}
+{{patchnote/bold|Fillerz57|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|90|1}}
+{{patchnote/bold|Fillerz58|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|91|1}}
+{{patchnote/bold|Fillerz59|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|92|1}}
+{{patchnote/bold|Fillerz32|0}}
+{{patchnote|Keys|(no such field)|[]|1}}
+{{patchnote|Starts unlocked|(no such field)|False|1}}
+{{patchnote|Candy hours|(no such field)| |1}}
+{{patchnote|Candy|(no such field)|[]|1}}
+{{patchnote|Drop item|(no such field)| |1}}
+{{patchnote|Drop one in|(no such field)| |1}}
+{{patchnote|Interface row|(no such field)|93|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

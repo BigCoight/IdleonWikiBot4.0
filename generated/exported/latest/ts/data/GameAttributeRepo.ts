@@ -3119,6 +3119,15 @@ export const initGameAttributeRepo = () => {
             "startingLength": 0,
             "values": [],
             "entries": []
+        }),
+        new GameAttributeBase(254, <GameAttributeModel>{
+            "key": "Menagerie",
+            "kind": "list",
+            "startsNumber": undefined,
+            "startsText": "",
+            "startingLength": 0,
+            "values": [],
+            "entries": []
         })    
 ]
 }

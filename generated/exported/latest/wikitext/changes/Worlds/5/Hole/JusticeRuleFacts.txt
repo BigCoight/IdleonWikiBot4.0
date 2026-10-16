@@ -1,0 +1,813 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Justice Rule Facts}}
+{{patchnote/bold|rules|0}}
+{{patchnote/bold|Letters|1}}
+{{patchnote|M| |132|2}}
+{{patchnote|C| |133|2}}
+{{patchnote|H| |134|2}}
+{{patchnote|D| |135|2}}
+{{patchnote|R| |140|2}}
+{{patchnote|Every| |5|1}}
+{{patchnote/bold|Picks|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Cases| |1) 25|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Stat| |h|5}}
+{{patchnote|Op| |>|5}}
+{{patchnote|Value| |2|5}}
+{{patchnote|3 → Chance| |.4*h/(h+20)|4}}
+{{patchnote/bold|2|2}}
+{{patchnote|From| |5|3}}
+{{patchnote|To| |11|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2 → Not 1 → All|4}}
+{{patchnote|1 → Chance| |.4*h/(h+20)|5}}
+{{patchnote/bold|2|5}}
+{{patchnote|Stat| |h|6}}
+{{patchnote|Op| |>|6}}
+{{patchnote|Value| |2|6}}
+{{patchnote/bold|3|2}}
+{{patchnote|Cases| |1) 12|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2 → Not 1 → All|4}}
+{{patchnote|1 → Chance| |.4*h/(h+20)|5}}
+{{patchnote/bold|2|5}}
+{{patchnote|Stat| |h|6}}
+{{patchnote|Op| |>|6}}
+{{patchnote|Value| |2|6}}
+{{patchnote/bold|3|4}}
+{{patchnote|Stat| |h|5}}
+{{patchnote|Op| |==|5}}
+{{patchnote/bold|4|2}}
+{{patchnote|Cases| |1) 15|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2 → Not 1 → All|4}}
+{{patchnote|1 → Chance| |.4*h/(h+20)|5}}
+{{patchnote/bold|2|5}}
+{{patchnote|Stat| |h|6}}
+{{patchnote|Op| |>|6}}
+{{patchnote|Value| |2|6}}
+{{patchnote/bold|3|4}}
+{{patchnote|Stat| |c|5}}
+{{patchnote|Op| |==|5}}
+{{patchnote/bold|4|4}}
+{{patchnote|Op| |==|5}}
+{{patchnote|Value| |1|5}}
+{{patchnote|Mark| |BrokeDeath|5}}
+{{patchnote/bold|5|2}}
+{{patchnote|Cases| |1) 14|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2 → Not 1 → All|4}}
+{{patchnote|1 → Chance| |.4*h/(h+20)|5}}
+{{patchnote/bold|2|5}}
+{{patchnote|Stat| |h|6}}
+{{patchnote|Op| |>|6}}
+{{patchnote|Value| |2|6}}
+{{patchnote/bold|3|4}}
+{{patchnote|Stat| |c|5}}
+{{patchnote|Op| |==|5}}
+{{patchnote/bold|4 → Not 1|4}}
+{{patchnote|Op| |==|5}}
+{{patchnote|Value| |1|5}}
+{{patchnote|Mark| |BrokeDeath|5}}
+{{patchnote/bold|6|2}}
+{{patchnote|Cases| |1) 13|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2 → Not 1 → All|4}}
+{{patchnote|1 → Chance| |.4*h/(h+20)|5}}
+{{patchnote/bold|2|5}}
+{{patchnote|Stat| |h|6}}
+{{patchnote|Op| |>|6}}
+{{patchnote|Value| |2|6}}
+{{patchnote/bold|3 → Not 1|4}}
+{{patchnote|Stat| |c|5}}
+{{patchnote|Op| |==|5}}
+{{patchnote/bold|4|4}}
+{{patchnote|Op| |>=|5}}
+{{patchnote|Value| |3|5}}
+{{patchnote|Mark| |TimmyRejections|5}}
+{{patchnote/bold|7|2}}
+{{patchnote|From| |27|3}}
+{{patchnote|To| |29|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Not 1 → Every| |5|4}}
+{{patchnote|2 → Chance| |.15|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Mark| |BeanLoan|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|8|2}}
+{{patchnote|From| |21|3}}
+{{patchnote|To| |22|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Not 1 → Every| |5|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Every| |5|5}}
+{{patchnote|At| |1|5}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |3|5}}
+{{patchnote|Heard| |>|5}}
+{{patchnote|4 → Chance| |.4|4}}
+{{patchnote/bold|9|2}}
+{{patchnote|Cases| |1) 21 · 2) 22 · 3) 33 · 4) 37 · 5) 39 · 6) 52|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Not 1 → Every| |5|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |ChestMag|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|10|2}}
+{{patchnote|Cases| |1) 61|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Not 1 → Every| |5|4}}
+{{patchnote|2 → Mark| |ChestMag|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Op| |>=|5}}
+{{patchnote|Value| |3|5}}
+{{patchnote|Mark| |DrinksHad|5}}
+{{patchnote/bold|4|4}}
+{{patchnote|Mark| |DrinksHad|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|Redraws|1}}
+{{patchnote/bold|1 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |5|4}}
+{{patchnote|Case| |>=|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Value| |15|4}}
+{{patchnote|Case| |<=|4}}
+{{patchnote/bold|2 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |72|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Stat| |m|4}}
+{{patchnote|Op| |>|4}}
+{{patchnote|Value| |1|4}}
+{{patchnote/bold|3 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |81|4}}
+{{patchnote|Case| |>=|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Value| |84|4}}
+{{patchnote|Case| |<=|4}}
+{{patchnote/bold|3|3}}
+{{patchnote|Value| |81|4}}
+{{patchnote|Case| |!=|4}}
+{{patchnote|Plus| |TimmyIceCream|4}}
+{{patchnote/bold|4 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |75|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |PoppyLoan|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|5 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |86|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Op| |<|4}}
+{{patchnote|Value| |3|4}}
+{{patchnote|Mark| |RupieMagicz|4}}
+{{patchnote/bold|6 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |85|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |noDismissDeath|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|7 → When 1|2}}
+{{patchnote|Value| |25|3}}
+{{patchnote|Case| |==|3}}
+{{patchnote/bold|8 → When 1|2}}
+{{patchnote|Value| |61|3}}
+{{patchnote|Case| |==|3}}
+{{patchnote/bold|9 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |63|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |NoApprove|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|10 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |62|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |HandLaw|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|11 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |59|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote|2 → Mark| |ScareLegal|3}}
+{{patchnote/bold|12 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |55|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |ChestMag|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|13 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |53|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |RetireInvest|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|14 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |50|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |ScareLegal|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|15 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |43|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |CryptoInvest|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|16 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |36|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |TimeBizInvestT|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|17 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |26|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |BeanLoan|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|18 → When|2}}
+{{patchnote/bold|1|3}}
+{{patchnote|Value| |29|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|3}}
+{{patchnote|Mark| |BeanDeal|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|Changes|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Mark| |StudentLoanInvest|3}}
+{{patchnote|Value| |Math.abs(approve_c)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |2|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|2|2}}
+{{patchnote|Mark| |ScripticusLoan|3}}
+{{patchnote|Value| |Math.abs(approve_c)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |34|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|3|2}}
+{{patchnote|Mark| |TimeBizInvestQ|3}}
+{{patchnote|Value| |Math.abs(approve_c)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |36|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|4|2}}
+{{patchnote|Mark| |TimeBizInvestT|3}}
+{{patchnote|Value| |15|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |36|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|5|2}}
+{{patchnote|Mark| |NoApprove|3}}
+{{patchnote|Value| |3|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |63|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|6|2}}
+{{patchnote|Mark| |HandLaw|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |62|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|7|2}}
+{{patchnote|Mark| |BeanLoan|3}}
+{{patchnote|Value| |c|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |26|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|8|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |0|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |26|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|9|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.floor(c/2)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |27|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|10|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+Math.abs(6*approve_c))|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Chance| |1/3|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |60|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|11|2}}
+{{patchnote|Mark| |PermaPop|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |58|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|12|2}}
+{{patchnote|Mark| |BeanDeal|3}}
+{{patchnote|Value| |2|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |29|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|13|2}}
+{{patchnote|Mark| |DrinksHad|3}}
+{{patchnote|Value| |DrinksHad+1|3}}
+{{patchnote|When 2 → Npc| |13|3}}
+{{patchnote/bold|14|2}}
+{{patchnote|Mark| |CryptoInvest|3}}
+{{patchnote|Value| |15|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |43|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|15|2}}
+{{patchnote|Mark| |RetireInvest|3}}
+{{patchnote|Value| |10|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |53|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|16|2}}
+{{patchnote|Mark| |ChestMag|3}}
+{{patchnote|Value| |3|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |55|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|17|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c-1.65*approve_c)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Chance| |0.5|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |40|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|18|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.round(h-1.65*approve_h)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Chance| |0.5|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |41|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|19|2}}
+{{patchnote|Stat| |r|3}}
+{{patchnote|Value| |Math.max(-2,Math.round(r-3))|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Chance| |0.5|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |42|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|20|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |Math.max(-1,Math.round(m-3))|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Chance| |0.5|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |54|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|21|2}}
+{{patchnote|Mark| |RejectTimmyDeal|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |31|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|22|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |Math.round(m+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Stat| |m|5}}
+{{patchnote|Op| |>=|5}}
+{{patchnote|Value| |2|5}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |33|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|23|2}}
+{{patchnote|Mark| |ScareLegal|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |50|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|24|2}}
+{{patchnote|Mark| |ScripticusApprovePromise|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |24|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|25|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+2*h)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |3|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|26|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |0|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |3|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|27|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+4)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Mark| |BeanDeal|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|28|2}}
+{{patchnote|Mark| |HaveMoreCoinsOrLoseHP|3}}
+{{patchnote|Value| |c|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |64|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|29|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.ceil(c+.3*h)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |65|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|30|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.ceil(h-.2*h)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |65|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|31|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.ceil(h+Math.min(h/3,.3*c))|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |66|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|32|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.ceil(c-.2*c)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |66|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|33|2}}
+{{patchnote|Mark| |lifeInsurance|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |72|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|34|2}}
+{{patchnote|Mark| |popularityExample|3}}
+{{patchnote|Value| |h|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |74|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|35|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |74|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|36|2}}
+{{patchnote|Mark| |PoppyLoan|3}}
+{{patchnote|Value| |Math.abs(approve_c)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |75|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|37|2}}
+{{patchnote|Stat| |r|3}}
+{{patchnote|Value| |Math.round(r+2)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Value| |80|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote|3 → Chance| |0.3|4}}
+{{patchnote/bold|38|2}}
+{{patchnote|Stat| |r|3}}
+{{patchnote|Value| |Math.round(r+3)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Value| |80|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote|3 → Not 1 → Chance| |0.3|4}}
+{{patchnote|4 → Chance| |0.9|4}}
+{{patchnote/bold|39|2}}
+{{patchnote|Stat| |d|3}}
+{{patchnote|Value| |Math.round(d+2)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Value| |80|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote|3 → Not 1 → Chance| |0.3|4}}
+{{patchnote|4 → Not 1 → Chance| |0.9|4}}
+{{patchnote|5 → Chance| |0.5|4}}
+{{patchnote/bold|40|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+2)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Value| |80|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote|3 → Not 1 → Chance| |0.3|4}}
+{{patchnote|4 → Not 1 → Chance| |0.9|4}}
+{{patchnote|5 → Not 1 → Chance| |0.5|4}}
+{{patchnote/bold|41|2}}
+{{patchnote|Mark| |noDismissDeath|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |85|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|42|2}}
+{{patchnote|Mark| |RupieMagicz|3}}
+{{patchnote|Value| |c|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |86|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|43|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.ceil(h)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |86|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|44|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.ceil(RupieMagicz)|3}}
+{{patchnote/bold|When 2|3}}
+{{patchnote|Value| |86|4}}
+{{patchnote|Case| |==|4}}
+{{patchnote/bold|45|2}}
+{{patchnote|Mark| |RupieMagicz|3}}
+{{patchnote|Value| |RupieMagicz+1|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Value| |69|5}}
+{{patchnote|Case| |<=|5}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |65|5}}
+{{patchnote|Case| |>=|5}}
+{{patchnote/bold|46|2}}
+{{patchnote|Mark| |TimmyIceCream|3}}
+{{patchnote|Value| |Math.round(TimmyIceCream+1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|2|4}}
+{{patchnote|Value| |84|5}}
+{{patchnote|Case| |<=|5}}
+{{patchnote/bold|3|4}}
+{{patchnote|Value| |81|5}}
+{{patchnote|Case| |>=|5}}
+{{patchnote/bold|47|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |Math.round(m+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Verdict| |1|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Mark| |ScripticusApprovePromise|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|48|2}}
+{{patchnote|Mark| |TimmyRejections|3}}
+{{patchnote|Value| |TimmyRejections+1|3}}
+{{patchnote|When 2 → Verdict| |1|3}}
+{{patchnote/bold|49|2}}
+{{patchnote|Mark| |BeanDeal|3}}
+{{patchnote|Value| |Math.round(BeanDeal+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Verdict| |1|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Mark| |BeanDeal|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|50|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |0|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Verdict| |1|4}}
+{{patchnote/bold|3|4}}
+{{patchnote|Mark| |BeanDeal|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|4|4}}
+{{patchnote|Op| |==|5}}
+{{patchnote|Mark| |BeanDeal|5}}
+{{patchnote/bold|51|2}}
+{{patchnote|Stat| |d|3}}
+{{patchnote|Value| |Math.round(d-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Not 1 → Verdict| |1|4}}
+{{patchnote|3 → Verdict| |2|4}}
+{{patchnote/bold|52|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |Math.round(m+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Not 1 → Verdict| |1|4}}
+{{patchnote|3 → Verdict| |2|4}}
+{{patchnote/bold|4|4}}
+{{patchnote|Value| |15|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|53|2}}
+{{patchnote|Stat| |r|3}}
+{{patchnote|Value| |Math.round(r+1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Not 1 → Verdict| |1|4}}
+{{patchnote|3 → Verdict| |2|4}}
+{{patchnote/bold|4|4}}
+{{patchnote|Value| |28|5}}
+{{patchnote|Case| |==|5}}
+{{patchnote/bold|54|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |Math.round(m+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|2 → Not 1 → Verdict| |1|4}}
+{{patchnote|3 → Verdict| |2|4}}
+{{patchnote/bold|4|4}}
+{{patchnote|Mark| |ScripticusApprovePromise|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|55|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.max(5,h)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |PermaPop|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|56|2}}
+{{patchnote|Mark| |TimeBizInvestT|3}}
+{{patchnote|Value| |Math.round(TimeBizInvestT+-1)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |TimeBizInvestT|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|57|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+2.5*TimeBizInvestQ)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Mark| |TimeBizInvestT|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|2|4}}
+{{patchnote|Op| |<=|5}}
+{{patchnote|Mark| |TimeBizInvestT|5}}
+{{patchnote/bold|58|2}}
+{{patchnote|Mark| |CryptoInvest|3}}
+{{patchnote|Value| |Math.round(CryptoInvest+-1)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |CryptoInvest|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|59|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+1)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |CryptoInvest|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|60|2}}
+{{patchnote|Mark| |RetireInvest|3}}
+{{patchnote|Value| |Math.round(RetireInvest+-1)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |RetireInvest|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|61|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+2)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |RetireInvest|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|62|2}}
+{{patchnote|Mark| |NoApprove|3}}
+{{patchnote|Value| |Math.round(NoApprove+-1)|3}}
+{{patchnote/bold|When 1|3}}
+{{patchnote|Mark| |NoApprove|4}}
+{{patchnote|Held| |True|4}}
+{{patchnote/bold|63|2}}
+{{patchnote|Mark| |BrokeDeath|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Every| |5|4}}
+{{patchnote/bold|2 → Not 1 → All|4}}
+{{patchnote|1 → Chance| |.4*h/(h+20)|5}}
+{{patchnote/bold|2|5}}
+{{patchnote|Stat| |h|6}}
+{{patchnote|Op| |>|6}}
+{{patchnote|Value| |2|6}}
+{{patchnote/bold|3|4}}
+{{patchnote|Stat| |c|5}}
+{{patchnote|Op| |==|5}}
+{{patchnote/bold|4 → Not 1|4}}
+{{patchnote|Op| |==|5}}
+{{patchnote|Value| |1|5}}
+{{patchnote|Mark| |BrokeDeath|5}}
+{{patchnote/bold|64|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.max(0,Math.round(h+-1))|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Not 1 → Every| |5|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |ScareLegal|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|65|2}}
+{{patchnote|Mark| |ChestMag|3}}
+{{patchnote|Value| |Math.round(ChestMag+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Not 1 → Every| |5|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |ChestMag|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|66|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+2*StudentLoanInvest)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Npc| |2|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |StudentLoanInvest|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|67|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Npc| |2|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |lifeInsurance|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|68|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Npc| |2|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |lifeInsurance|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|69|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |1|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Npc| |2|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |lifeInsurance|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|70|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.round(c+BeanLoan)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Mark| |BeanLoan|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote|2 → Npc| |7|4}}
+{{patchnote/bold|71|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.ceil(c+1.25*ScripticusLoan)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Npc| |6|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |ScripticusLoan|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|72|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.ceil(c+1.35*PoppyLoan)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote|1 → Npc| |6|4}}
+{{patchnote/bold|2|4}}
+{{patchnote|Mark| |PoppyLoan|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote/bold|73|2}}
+{{patchnote|Stat| |c|3}}
+{{patchnote|Value| |Math.ceil(c+4)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Mark| |HandLaw|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote|2 → Npc| |1|4}}
+{{patchnote/bold|74|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |Math.ceil(h+-2)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Mark| |HandLaw|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote|2 → Npc| |1|4}}
+{{patchnote/bold|75|2}}
+{{patchnote|Stat| |m|3}}
+{{patchnote|Value| |Math.round(m+-1)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Mark| |HaveMoreCoinsOrLoseHP|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote|2 → Npc| |5|4}}
+{{patchnote/bold|76|2}}
+{{patchnote|Stat| |h|3}}
+{{patchnote|Value| |h+Math.round(1.6*popularityExample)|3}}
+{{patchnote/bold|When|3}}
+{{patchnote/bold|1|4}}
+{{patchnote|Mark| |popularityExample|5}}
+{{patchnote|Held| |True|5}}
+{{patchnote|2 → Npc| |15|4}}
+|}
+
+</div></div>

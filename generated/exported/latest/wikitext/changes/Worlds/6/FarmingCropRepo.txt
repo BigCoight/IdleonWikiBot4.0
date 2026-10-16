@@ -1,0 +1,2290 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Farming Crop}}
+{{patchnote/bold|0|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.22499999999999998|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.16874999999999998|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |0.1265625|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |0.094921875|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |0.07119140624999999|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |0.0533935546875|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |0.040045166015625|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |0.03003387451171875|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |0.02252540588378906|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |0.016894054412841798|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |0.012670540809631347|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|12|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |0.00950290560722351|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|13|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |0.0071271792054176325|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|14|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Evolve chance| |0.005345384404063225|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|15|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |15|1}}
+{{patchnote|Evolve chance| |0.004009038303047418|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|16|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |16|1}}
+{{patchnote|Evolve chance| |0.0030067787272855637|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|17|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |17|1}}
+{{patchnote|Evolve chance| |0.002255084045464173|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|18|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |18|1}}
+{{patchnote|Evolve chance| |0.0016913130340981298|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|19|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |19|1}}
+{{patchnote|Evolve chance| |0.0012684847755735972|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|20|0}}
+{{patchnote|Seed| |BASIC|1}}
+{{patchnote|Place| |20|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |14400|1}}
+{{patchnote|Base exp| |5|1}}
+{{patchnote/bold|21|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |55|1}}
+{{patchnote/bold|22|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.189|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |67.5|1}}
+{{patchnote/bold|23|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.11907000000000001|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |83.125|1}}
+{{patchnote/bold|24|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |0.0750141|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |102.65625|1}}
+{{patchnote/bold|25|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |0.047258883|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |127.0703125|1}}
+{{patchnote/bold|26|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |0.02977309629|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |157.587890625|1}}
+{{patchnote/bold|27|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |0.0187570506627|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |195.73486328125|1}}
+{{patchnote/bold|28|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |0.011816941917501|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |243.4185791015625|1}}
+{{patchnote/bold|29|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |0.00744467340802563|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |303.0232238769531|1}}
+{{patchnote/bold|30|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |0.0046901442470561475|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |377.5290298461914|1}}
+{{patchnote/bold|31|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |0.0029547908756453727|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |470.66128730773926|1}}
+{{patchnote/bold|32|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |0.0018615182516565848|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |587.0766091346741|1}}
+{{patchnote/bold|33|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |0.0011727564985436485|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |732.5957614183426|1}}
+{{patchnote/bold|34|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |0.0007388365940824985|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |914.4947017729282|1}}
+{{patchnote/bold|35|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Evolve chance| |0.0004654670542719741|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |1141.8683772161603|1}}
+{{patchnote/bold|36|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |15|1}}
+{{patchnote|Evolve chance| |0.0002932442441913437|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |1426.0854715202004|1}}
+{{patchnote/bold|37|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |16|1}}
+{{patchnote|Evolve chance| |0.00018474387384054652|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |1781.3568394002505|1}}
+{{patchnote/bold|38|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |17|1}}
+{{patchnote|Evolve chance| |0.0001163886405195443|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |2225.446049250313|1}}
+{{patchnote/bold|39|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |18|1}}
+{{patchnote|Evolve chance| |0.0000733248435273129|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |2780.5575615628914|1}}
+{{patchnote/bold|40|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |19|1}}
+{{patchnote|Evolve chance| |0.000046194651422207136|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |3474.446951953614|1}}
+{{patchnote/bold|41|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |20|1}}
+{{patchnote|Evolve chance| |0.000029102630395990495|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |4341.808689942018|1}}
+{{patchnote/bold|42|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |21|1}}
+{{patchnote|Evolve chance| |0.000018334657149474012|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |5426.010862427522|1}}
+{{patchnote/bold|43|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |22|1}}
+{{patchnote|Evolve chance| |0.000011550834004168628|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |6781.263578034403|1}}
+{{patchnote/bold|44|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |23|1}}
+{{patchnote|Evolve chance| |0.000007277025422626235|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |8475.329472543004|1}}
+{{patchnote/bold|45|0}}
+{{patchnote|Seed| |EARTHY|1}}
+{{patchnote|Seed id| |1|1}}
+{{patchnote|Place| |24|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |21600|1}}
+{{patchnote|Base exp| |10592.911840678755|1}}
+{{patchnote/bold|46|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |205|1}}
+{{patchnote/bold|47|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.09|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |255|1}}
+{{patchnote/bold|48|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.027|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |317.5|1}}
+{{patchnote/bold|49|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |0.008099999999999998|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |395.625|1}}
+{{patchnote/bold|50|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |0.00243|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |493.28125|1}}
+{{patchnote/bold|51|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |0.0007289999999999998|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |615.3515625|1}}
+{{patchnote/bold|52|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |0.00021869999999999995|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |767.939453125|1}}
+{{patchnote/bold|53|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |0.00006560999999999998|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |958.67431640625|1}}
+{{patchnote/bold|54|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |0.00001968299999999999|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |1197.0928955078125|1}}
+{{patchnote/bold|55|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |0.000005904899999999998|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |1495.1161193847656|1}}
+{{patchnote/bold|56|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |0.000001771469999999999|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |1867.645149230957|1}}
+{{patchnote/bold|57|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |5.314409999999998x10^-7|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |2333.3064365386963|1}}
+{{patchnote/bold|58|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |1.5943229999999992x10^-7|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |2915.3830456733704|1}}
+{{patchnote/bold|59|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |4.782968999999997x10^-8|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |3642.978807091713|1}}
+{{patchnote/bold|60|0}}
+{{patchnote|Seed| |BULBO|1}}
+{{patchnote|Seed id| |2|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |32400|1}}
+{{patchnote|Base exp| |4552.473508864641|1}}
+{{patchnote/bold|61|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |605|1}}
+{{patchnote/bold|62|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.12|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |755|1}}
+{{patchnote/bold|63|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.04800000000000001|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |942.5|1}}
+{{patchnote/bold|64|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |0.019200000000000005|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |1176.875|1}}
+{{patchnote/bold|65|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |0.007680000000000001|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |1469.84375|1}}
+{{patchnote/bold|66|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |0.0030720000000000005|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |1836.0546875|1}}
+{{patchnote/bold|67|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |0.0012288000000000004|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |2293.818359375|1}}
+{{patchnote/bold|68|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |0.0004915200000000002|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |2866.02294921875|1}}
+{{patchnote/bold|69|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |0.0001966080000000001|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |3581.2786865234375|1}}
+{{patchnote/bold|70|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |0.00007864320000000004|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |4475.348358154297|1}}
+{{patchnote/bold|71|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |0.00003145728000000001|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |5592.935447692871|1}}
+{{patchnote/bold|72|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |0.000012582912000000007|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |6989.919309616089|1}}
+{{patchnote/bold|73|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |0.000005033164800000003|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |8736.149137020111|1}}
+{{patchnote/bold|74|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |0.000002013265920000001|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |10918.936421275139|1}}
+{{patchnote/bold|75|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Evolve chance| |8.053063680000006x10^-7|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |13647.420526593924|1}}
+{{patchnote/bold|76|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |15|1}}
+{{patchnote|Evolve chance| |3.2212254720000026x10^-7|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |17058.025658242404|1}}
+{{patchnote/bold|77|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |16|1}}
+{{patchnote|Evolve chance| |1.288490188800001x10^-7|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |21321.282072803006|1}}
+{{patchnote/bold|78|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |17|1}}
+{{patchnote|Evolve chance| |5.153960755200005x10^-8|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |26650.352591003757|1}}
+{{patchnote/bold|79|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |18|1}}
+{{patchnote|Evolve chance| |2.061584302080002x10^-8|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |33311.690738754696|1}}
+{{patchnote/bold|80|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |19|1}}
+{{patchnote|Evolve chance| |8.246337208320009x10^-9|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |41638.36342344337|1}}
+{{patchnote/bold|81|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |20|1}}
+{{patchnote|Evolve chance| |3.2985348833280036x10^-9|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |52046.70427930421|1}}
+{{patchnote/bold|82|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |21|1}}
+{{patchnote|Evolve chance| |1.3194139533312016x10^-9|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |65057.13034913027|1}}
+{{patchnote/bold|83|0}}
+{{patchnote|Seed| |SUSHI|1}}
+{{patchnote|Seed id| |3|1}}
+{{patchnote|Place| |22|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |48600|1}}
+{{patchnote|Base exp| |81320.16293641283|1}}
+{{patchnote/bold|84|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |1605|1}}
+{{patchnote/bold|85|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.06|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |2005|1}}
+{{patchnote/bold|86|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.012000000000000002|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |2505|1}}
+{{patchnote/bold|87|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |0.0024000000000000007|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |3130|1}}
+{{patchnote/bold|88|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |0.00048000000000000007|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |3911.25|1}}
+{{patchnote/bold|89|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |0.00009600000000000002|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |4887.8125|1}}
+{{patchnote/bold|90|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |0.000019200000000000006|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |6108.515625|1}}
+{{patchnote/bold|91|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |0.000003840000000000001|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |7634.39453125|1}}
+{{patchnote/bold|92|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |7.680000000000004x10^-7|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |9541.7431640625|1}}
+{{patchnote/bold|93|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |1.5360000000000008x10^-7|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |11925.928955078125|1}}
+{{patchnote/bold|94|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |3.072000000000001x10^-8|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |14906.161193847656|1}}
+{{patchnote/bold|95|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |6.144000000000004x10^-9|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |18631.45149230957|1}}
+{{patchnote/bold|96|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |1.2288000000000008x10^-9|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |23288.064365386963|1}}
+{{patchnote/bold|97|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |2.4576000000000014x10^-10|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |29108.830456733704|1}}
+{{patchnote/bold|98|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Evolve chance| |4.9152000000000036x10^-11|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |36384.78807091713|1}}
+{{patchnote/bold|99|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |15|1}}
+{{patchnote|Evolve chance| |9.830400000000008x10^-12|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |45479.73508864641|1}}
+{{patchnote/bold|100|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |16|1}}
+{{patchnote|Evolve chance| |1.9660800000000017x10^-12|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |56848.418860808015|1}}
+{{patchnote/bold|101|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |17|1}}
+{{patchnote|Evolve chance| |3.932160000000004x10^-13|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |71059.27357601002|1}}
+{{patchnote/bold|102|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |18|1}}
+{{patchnote|Evolve chance| |7.864320000000007x10^-14|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |88822.84197001252|1}}
+{{patchnote/bold|103|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |19|1}}
+{{patchnote|Evolve chance| |1.5728640000000017x10^-14|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |111027.30246251565|1}}
+{{patchnote/bold|104|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |20|1}}
+{{patchnote|Evolve chance| |3.1457280000000035x10^-15|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |138782.87807814457|1}}
+{{patchnote/bold|105|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |21|1}}
+{{patchnote|Evolve chance| |6.291456000000008x10^-16|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |173477.3475976807|1}}
+{{patchnote/bold|106|0}}
+{{patchnote|Seed| |MUSHIE|1}}
+{{patchnote|Seed id| |4|1}}
+{{patchnote|Place| |22|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |72900|1}}
+{{patchnote|Base exp| |216845.43449710088|1}}
+{{patchnote/bold|107|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |4005|1}}
+{{patchnote/bold|108|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.015|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |5005|1}}
+{{patchnote/bold|109|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.0007500000000000001|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |6255|1}}
+{{patchnote/bold|110|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |0.00003750000000000001|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |7817.5|1}}
+{{patchnote/bold|111|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |0.0000018750000000000003|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |9770.625|1}}
+{{patchnote/bold|112|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |9.375000000000002x10^-8|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |12212.03125|1}}
+{{patchnote/bold|113|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |4.6875000000000014x10^-9|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |15263.7890625|1}}
+{{patchnote/bold|114|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |2.343750000000001x10^-10|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |19078.486328125|1}}
+{{patchnote/bold|115|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |1.1718750000000006x10^-11|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |23846.85791015625|1}}
+{{patchnote/bold|116|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |5.859375000000003x10^-13|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |29807.322387695312|1}}
+{{patchnote/bold|117|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |2.929687500000001x10^-14|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |37257.90298461914|1}}
+{{patchnote/bold|118|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |1.4648437500000009x10^-15|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |46571.128730773926|1}}
+{{patchnote/bold|119|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |7.324218750000005x10^-17|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |58212.66091346741|1}}
+{{patchnote/bold|120|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |3.662109375000002x10^-18|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |72764.57614183426|1}}
+{{patchnote/bold|121|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Evolve chance| |1.8310546875000013x10^-19|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |90954.47017729282|1}}
+{{patchnote/bold|122|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |15|1}}
+{{patchnote|Evolve chance| |9.155273437500007x10^-21|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |113691.83772161603|1}}
+{{patchnote/bold|123|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |16|1}}
+{{patchnote|Evolve chance| |4.577636718750004x10^-22|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |142113.54715202004|1}}
+{{patchnote/bold|124|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |17|1}}
+{{patchnote|Evolve chance| |2.2888183593750022x10^-23|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |177640.68394002505|1}}
+{{patchnote/bold|125|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |18|1}}
+{{patchnote|Evolve chance| |1.144409179687501x10^-24|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |222049.6049250313|1}}
+{{patchnote/bold|126|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |19|1}}
+{{patchnote|Evolve chance| |5.722045898437506x10^-26|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |277560.75615628914|1}}
+{{patchnote/bold|127|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |20|1}}
+{{patchnote|Evolve chance| |2.861022949218753x10^-27|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |346949.6951953614|1}}
+{{patchnote/bold|128|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |21|1}}
+{{patchnote|Evolve chance| |1.4305114746093768x10^-28|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |433685.86899420177|1}}
+{{patchnote/bold|129|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |22|1}}
+{{patchnote|Evolve chance| |7.152557373046883x10^-30|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |542106.0862427523|1}}
+{{patchnote/bold|130|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |23|1}}
+{{patchnote|Evolve chance| |3.576278686523442x10^-31|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |677631.3578034403|1}}
+{{patchnote/bold|131|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |24|1}}
+{{patchnote|Evolve chance| |1.788139343261721x10^-32|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |847037.9472543004|1}}
+{{patchnote/bold|132|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |25|1}}
+{{patchnote|Evolve chance| |8.940696716308606x10^-34|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1058796.1840678756|1}}
+{{patchnote/bold|133|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |26|1}}
+{{patchnote|Evolve chance| |4.4703483581543035x10^-35|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1323493.9800848444|1}}
+{{patchnote/bold|134|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |27|1}}
+{{patchnote|Evolve chance| |2.2351741790771518x10^-36|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1654366.2251060554|1}}
+{{patchnote/bold|135|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |28|1}}
+{{patchnote|Evolve chance| |1.117587089538576x10^-37|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2067956.531382569|1}}
+{{patchnote/bold|136|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |29|1}}
+{{patchnote|Evolve chance| |5.58793544769288x10^-39|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2584944.414228211|1}}
+{{patchnote/bold|137|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |30|1}}
+{{patchnote|Evolve chance| |2.7939677238464403x10^-40|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |3231179.2677852646|1}}
+{{patchnote/bold|138|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |31|1}}
+{{patchnote|Evolve chance| |1.39698386192322x10^-41|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |4038972.83473158|1}}
+{{patchnote/bold|139|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |32|1}}
+{{patchnote|Evolve chance| |6.984919309616101x10^-43|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |5048714.793414475|1}}
+{{patchnote/bold|140|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |33|1}}
+{{patchnote|Evolve chance| |3.4924596548080504x10^-44|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |6310892.241768094|1}}
+{{patchnote/bold|141|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |34|1}}
+{{patchnote|Evolve chance| |1.7462298274040253x10^-45|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |7888614.052210118|1}}
+{{patchnote/bold|142|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |35|1}}
+{{patchnote|Evolve chance| |8.731149137020127x10^-47|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |9860766.315262647|1}}
+{{patchnote/bold|143|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |36|1}}
+{{patchnote|Evolve chance| |4.365574568510064x10^-48|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |12325956.64407831|1}}
+{{patchnote/bold|144|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |37|1}}
+{{patchnote|Evolve chance| |2.1827872842550322x10^-49|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |15407444.555097885|1}}
+{{patchnote/bold|145|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |38|1}}
+{{patchnote|Evolve chance| |1.0913936421275161x10^-50|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |19259304.44387236|1}}
+{{patchnote/bold|146|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |39|1}}
+{{patchnote|Evolve chance| |5.456968210637582x10^-52|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |24074129.304840446|1}}
+{{patchnote/bold|147|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |40|1}}
+{{patchnote|Evolve chance| |2.7284841053187906x10^-53|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |30092660.38105056|1}}
+{{patchnote/bold|148|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |41|1}}
+{{patchnote|Evolve chance| |1.3642420526593954x10^-54|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |37615824.2263132|1}}
+{{patchnote/bold|149|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |42|1}}
+{{patchnote|Evolve chance| |6.821210263296977x10^-56|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |47019779.032891504|1}}
+{{patchnote/bold|150|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |43|1}}
+{{patchnote|Evolve chance| |3.410605131648489x10^-57|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |58774722.541114375|1}}
+{{patchnote/bold|151|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |44|1}}
+{{patchnote|Evolve chance| |1.7053025658242444x10^-58|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |73468401.92639297|1}}
+{{patchnote/bold|152|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |45|1}}
+{{patchnote|Evolve chance| |8.526512829121223x10^-60|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |91835501.1579912|1}}
+{{patchnote/bold|153|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |46|1}}
+{{patchnote|Evolve chance| |4.263256414560612x10^-61|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |114794375.19748901|1}}
+{{patchnote/bold|154|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |47|1}}
+{{patchnote|Evolve chance| |2.131628207280306x10^-62|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |143492967.74686128|1}}
+{{patchnote/bold|155|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |48|1}}
+{{patchnote|Evolve chance| |1.0658141036401531x10^-63|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |179366208.43357658|1}}
+{{patchnote/bold|156|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |49|1}}
+{{patchnote|Evolve chance| |5.329070518200766x10^-65|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |224207759.29197073|1}}
+{{patchnote/bold|157|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |50|1}}
+{{patchnote|Evolve chance| |2.664535259100383x10^-66|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |280259697.8649634|1}}
+{{patchnote/bold|158|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |51|1}}
+{{patchnote|Evolve chance| |1.3322676295501916x10^-67|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |350324621.0812043|1}}
+{{patchnote/bold|159|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |52|1}}
+{{patchnote|Evolve chance| |6.661338147750959x10^-69|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |437905775.10150534|1}}
+{{patchnote/bold|160|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |53|1}}
+{{patchnote|Evolve chance| |3.3306690738754794x10^-70|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |547382217.6268817|1}}
+{{patchnote/bold|161|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |54|1}}
+{{patchnote|Evolve chance| |1.6653345369377395x10^-71|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |684227770.7836021|1}}
+{{patchnote/bold|162|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |55|1}}
+{{patchnote|Evolve chance| |8.326672684688699x10^-73|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |855284712.2295026|1}}
+{{patchnote/bold|163|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |56|1}}
+{{patchnote|Evolve chance| |4.1633363423443496x10^-74|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1069105889.0368783|1}}
+{{patchnote/bold|164|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |57|1}}
+{{patchnote|Evolve chance| |2.0816681711721752x10^-75|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1336382360.046098|1}}
+{{patchnote/bold|165|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |58|1}}
+{{patchnote|Evolve chance| |1.0408340855860875x10^-76|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1670477948.8076222|1}}
+{{patchnote/bold|166|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |59|1}}
+{{patchnote|Evolve chance| |5.204170427930439x10^-78|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2088097434.7595277|1}}
+{{patchnote/bold|167|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |60|1}}
+{{patchnote|Evolve chance| |2.602085213965219x10^-79|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2610121792.1994095|1}}
+{{patchnote/bold|168|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |61|1}}
+{{patchnote|Evolve chance| |1.3010426069826097x10^-80|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |3262652238.9992623|1}}
+{{patchnote/bold|169|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |62|1}}
+{{patchnote|Evolve chance| |6.50521303491305x10^-82|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |4078315297.499078|1}}
+{{patchnote/bold|170|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |63|1}}
+{{patchnote|Evolve chance| |3.2526065174565243x10^-83|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |5097894120.623848|1}}
+{{patchnote/bold|171|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |64|1}}
+{{patchnote|Evolve chance| |1.6263032587282624x10^-84|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |6372367649.529809|1}}
+{{patchnote/bold|172|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |65|1}}
+{{patchnote|Evolve chance| |8.131516293641311x10^-86|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |7965459560.662261|1}}
+{{patchnote/bold|173|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |66|1}}
+{{patchnote|Evolve chance| |4.065758146820656x10^-87|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |9956824449.577826|1}}
+{{patchnote/bold|174|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |67|1}}
+{{patchnote|Evolve chance| |2.0328790734103283x10^-88|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |12446030560.722282|1}}
+{{patchnote/bold|175|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |68|1}}
+{{patchnote|Evolve chance| |1.0164395367051642x10^-89|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |15557538199.652853|1}}
+{{patchnote/bold|176|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |69|1}}
+{{patchnote|Evolve chance| |5.082197683525821x10^-91|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |19446922748.31607|1}}
+{{patchnote/bold|177|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |70|1}}
+{{patchnote|Evolve chance| |2.5410988417629107x10^-92|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |24308653434.14509|1}}
+{{patchnote/bold|178|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |71|1}}
+{{patchnote|Evolve chance| |1.2705494208814555x10^-93|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |30385816791.43136|1}}
+{{patchnote/bold|179|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |72|1}}
+{{patchnote|Evolve chance| |6.352747104407278x10^-95|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |37982270988.03919|1}}
+{{patchnote/bold|180|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |73|1}}
+{{patchnote|Evolve chance| |3.1763735522036392x10^-96|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |47477838733.798996|1}}
+{{patchnote/bold|181|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |74|1}}
+{{patchnote|Evolve chance| |1.5881867761018196x10^-97|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |59347298415.99874|1}}
+{{patchnote/bold|182|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |75|1}}
+{{patchnote|Evolve chance| |7.940933880509099x10^-99|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |74184123018.74843|1}}
+{{patchnote/bold|183|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |76|1}}
+{{patchnote|Evolve chance| |3.9704669402545493x10^-100|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |92730153772.18553|1}}
+{{patchnote/bold|184|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |77|1}}
+{{patchnote|Evolve chance| |1.985233470127275x10^-101|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |115912692213.98192|1}}
+{{patchnote/bold|185|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |78|1}}
+{{patchnote|Evolve chance| |9.926167350636374x10^-103|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |144890865266.2274|1}}
+{{patchnote/bold|186|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |79|1}}
+{{patchnote|Evolve chance| |4.963083675318187x10^-104|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |181113581581.53424|1}}
+{{patchnote/bold|187|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |80|1}}
+{{patchnote|Evolve chance| |2.481541837659094x10^-105|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |226391976975.66782|1}}
+{{patchnote/bold|188|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |81|1}}
+{{patchnote|Evolve chance| |1.240770918829547x10^-106|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |282989971218.3347|1}}
+{{patchnote/bold|189|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |82|1}}
+{{patchnote|Evolve chance| |6.203854594147735x10^-108|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |353737464021.66846|1}}
+{{patchnote/bold|190|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |83|1}}
+{{patchnote|Evolve chance| |3.101927297073868x10^-109|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |442171830025.8356|1}}
+{{patchnote/bold|191|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |84|1}}
+{{patchnote|Evolve chance| |1.550963648536934x10^-110|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |552714787531.0444|1}}
+{{patchnote/bold|192|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |85|1}}
+{{patchnote|Evolve chance| |7.754818242684671x10^-112|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |690893484412.5555|1}}
+{{patchnote/bold|193|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |86|1}}
+{{patchnote|Evolve chance| |3.8774091213423353x10^-113|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |863616855514.4445|1}}
+{{patchnote/bold|194|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |87|1}}
+{{patchnote|Evolve chance| |1.938704560671168x10^-114|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1079521069391.8055|1}}
+{{patchnote/bold|195|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |88|1}}
+{{patchnote|Evolve chance| |9.693522803355839x10^-116|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1349401336738.5068|1}}
+{{patchnote/bold|196|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |89|1}}
+{{patchnote|Evolve chance| |4.84676140167792x10^-117|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1686751670921.8838|1}}
+{{patchnote/bold|197|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |90|1}}
+{{patchnote|Evolve chance| |2.4233807008389603x10^-118|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2108439588651.1045|1}}
+{{patchnote/bold|198|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |91|1}}
+{{patchnote|Evolve chance| |1.2116903504194802x10^-119|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2635549485812.631|1}}
+{{patchnote/bold|199|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |92|1}}
+{{patchnote|Evolve chance| |6.058451752097401x10^-121|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |3294436857264.5386|1}}
+{{patchnote/bold|200|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |93|1}}
+{{patchnote|Evolve chance| |3.029225876048701x10^-122|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |4118046071579.4233|1}}
+{{patchnote/bold|201|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |94|1}}
+{{patchnote|Evolve chance| |1.5146129380243505x10^-123|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |5147557589473.029|1}}
+{{patchnote/bold|202|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |95|1}}
+{{patchnote|Evolve chance| |7.573064690121754x10^-125|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |6434446986840.036|1}}
+{{patchnote/bold|203|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |96|1}}
+{{patchnote|Evolve chance| |3.7865323450608766x10^-126|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |8043058733548.796|1}}
+{{patchnote/bold|204|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |97|1}}
+{{patchnote|Evolve chance| |1.8932661725304386x10^-127|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |10053823416934.744|1}}
+{{patchnote/bold|205|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |98|1}}
+{{patchnote|Evolve chance| |9.466330862652193x10^-129|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |12567279271167.18|1}}
+{{patchnote/bold|206|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |99|1}}
+{{patchnote|Evolve chance| |4.7331654313260966x10^-130|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |15709099088957.725|1}}
+{{patchnote/bold|207|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |100|1}}
+{{patchnote|Evolve chance| |2.3665827156630487x10^-131|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |19636373861195.906|1}}
+{{patchnote/bold|208|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |101|1}}
+{{patchnote|Evolve chance| |1.1832913578315243x10^-132|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |24545467326493.633|1}}
+{{patchnote/bold|209|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |102|1}}
+{{patchnote|Evolve chance| |5.916456789157622x10^-134|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |30681834158115.79|1}}
+{{patchnote/bold|210|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |103|1}}
+{{patchnote|Evolve chance| |2.958228394578811x10^-135|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |38352292697643.49|1}}
+{{patchnote/bold|211|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |104|1}}
+{{patchnote|Evolve chance| |1.4791141972894058x10^-136|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |47940365872053.11|1}}
+{{patchnote/bold|212|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |105|1}}
+{{patchnote|Evolve chance| |7.395570986447028x10^-138|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |59925457340065.13|1}}
+{{patchnote/bold|213|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |106|1}}
+{{patchnote|Evolve chance| |3.697785493223514x10^-139|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |74906821675080.19|1}}
+{{patchnote/bold|214|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |107|1}}
+{{patchnote|Evolve chance| |1.8488927466117573x10^-140|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |93633527093848.97|1}}
+{{patchnote/bold|215|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |108|1}}
+{{patchnote|Evolve chance| |9.244463733058787x10^-142|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |117041908867309.97|1}}
+{{patchnote/bold|216|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |109|1}}
+{{patchnote|Evolve chance| |4.622231866529394x10^-143|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |146302386084136.2|1}}
+{{patchnote/bold|217|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |110|1}}
+{{patchnote|Evolve chance| |2.311115933264697x10^-144|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |182877982605169|1}}
+{{patchnote/bold|218|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |111|1}}
+{{patchnote|Evolve chance| |1.1555579666323487x10^-145|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |228597478256460|1}}
+{{patchnote/bold|219|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |112|1}}
+{{patchnote|Evolve chance| |5.777789833161743x10^-147|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |285746847820573.75|1}}
+{{patchnote/bold|220|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |113|1}}
+{{patchnote|Evolve chance| |2.888894916580872x10^-148|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |357183559775715.94|1}}
+{{patchnote/bold|221|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |114|1}}
+{{patchnote|Evolve chance| |1.444447458290436x10^-149|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |446479449719643.7|1}}
+{{patchnote/bold|222|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |115|1}}
+{{patchnote|Evolve chance| |7.22223729145218x10^-151|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |558099312149553.3|1}}
+{{patchnote/bold|223|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |116|1}}
+{{patchnote|Evolve chance| |3.6111186457260904x10^-152|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |697624140186940.4|1}}
+{{patchnote/bold|224|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |117|1}}
+{{patchnote|Evolve chance| |1.8055593228630454x10^-153|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |872030175233674.2|1}}
+{{patchnote/bold|225|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |118|1}}
+{{patchnote|Evolve chance| |9.027796614315227x10^-155|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1090037719042091.5|1}}
+{{patchnote/bold|226|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |119|1}}
+{{patchnote|Evolve chance| |4.5138983071576137x10^-156|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1362547148802613.2|1}}
+{{patchnote/bold|227|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |120|1}}
+{{patchnote|Evolve chance| |2.2569491535788072x10^-157|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |1703183936003265.2|1}}
+{{patchnote/bold|228|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |121|1}}
+{{patchnote|Evolve chance| |1.1284745767894035x10^-158|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2128979920004080.5|1}}
+{{patchnote/bold|229|0}}
+{{patchnote|Seed| |GLASSY|1}}
+{{patchnote|Seed id| |5|1}}
+{{patchnote|Place| |122|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |109350|1}}
+{{patchnote|Base exp| |2661224900005099|1}}
+{{patchnote/bold|230|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Evolve chance| |0.3|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |9605|1}}
+{{patchnote/bold|231|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |1|1}}
+{{patchnote|Evolve chance| |0.0009|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |12005|1}}
+{{patchnote/bold|232|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |2|1}}
+{{patchnote|Evolve chance| |0.0000027|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |15005|1}}
+{{patchnote/bold|233|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |3|1}}
+{{patchnote|Evolve chance| |8.1x10^-9|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |18755|1}}
+{{patchnote/bold|234|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |4|1}}
+{{patchnote|Evolve chance| |2.43x10^-11|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |23442.5|1}}
+{{patchnote/bold|235|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |5|1}}
+{{patchnote|Evolve chance| |7.290000000000001x10^-14|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |29301.875|1}}
+{{patchnote/bold|236|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |6|1}}
+{{patchnote|Evolve chance| |2.1870000000000003x10^-16|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |36626.09375|1}}
+{{patchnote/bold|237|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |7|1}}
+{{patchnote|Evolve chance| |6.561000000000001x10^-19|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |45781.3671875|1}}
+{{patchnote/bold|238|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |8|1}}
+{{patchnote|Evolve chance| |1.9683x10^-21|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |57225.458984375|1}}
+{{patchnote/bold|239|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |9|1}}
+{{patchnote|Evolve chance| |5.904900000000001x10^-24|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |71530.57373046875|1}}
+{{patchnote/bold|240|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |10|1}}
+{{patchnote|Evolve chance| |1.7714700000000003x10^-26|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |89411.96716308594|1}}
+{{patchnote/bold|241|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |11|1}}
+{{patchnote|Evolve chance| |5.314410000000001x10^-29|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |111763.70895385742|1}}
+{{patchnote/bold|242|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |12|1}}
+{{patchnote|Evolve chance| |1.5943230000000004x10^-31|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |139703.38619232178|1}}
+{{patchnote/bold|243|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |13|1}}
+{{patchnote|Evolve chance| |4.782969000000002x10^-34|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |174627.98274040222|1}}
+{{patchnote/bold|244|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |14|1}}
+{{patchnote|Evolve chance| |1.4348907000000002x10^-36|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |218283.72842550278|1}}
+{{patchnote/bold|245|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |15|1}}
+{{patchnote|Evolve chance| |4.304672100000001x10^-39|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |272853.4105318785|1}}
+{{patchnote/bold|246|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |16|1}}
+{{patchnote|Evolve chance| |1.2914016300000003x10^-41|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |341065.5131648481|1}}
+{{patchnote/bold|247|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |17|1}}
+{{patchnote|Evolve chance| |3.874204890000001x10^-44|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |426330.6414560601|1}}
+{{patchnote/bold|248|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |18|1}}
+{{patchnote|Evolve chance| |1.1622614670000004x10^-46|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |532912.0518200751|1}}
+{{patchnote/bold|249|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |19|1}}
+{{patchnote|Evolve chance| |3.486784401000001x10^-49|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |666138.8147750939|1}}
+{{patchnote/bold|250|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |20|1}}
+{{patchnote|Evolve chance| |1.0460353203000004x10^-51|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |832672.2684688674|1}}
+{{patchnote/bold|251|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |21|1}}
+{{patchnote|Evolve chance| |3.1381059609000013x10^-54|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1040839.0855860843|1}}
+{{patchnote/bold|252|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |22|1}}
+{{patchnote|Evolve chance| |9.414317882700004x10^-57|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1301047.6069826053|1}}
+{{patchnote/bold|253|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |23|1}}
+{{patchnote|Evolve chance| |2.8242953648100012x10^-59|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1626308.2587282567|1}}
+{{patchnote/bold|254|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |24|1}}
+{{patchnote|Evolve chance| |8.472886094430005x10^-62|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |2032884.0734103208|1}}
+{{patchnote/bold|255|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |25|1}}
+{{patchnote|Evolve chance| |2.5418658283290013x10^-64|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |2541103.8417629013|1}}
+{{patchnote/bold|256|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |26|1}}
+{{patchnote|Evolve chance| |7.625597484987004x10^-67|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |3176378.5522036264|1}}
+{{patchnote/bold|257|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |27|1}}
+{{patchnote|Evolve chance| |2.2876792454961014x10^-69|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |3970471.9402545327|1}}
+{{patchnote/bold|258|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |28|1}}
+{{patchnote|Evolve chance| |6.863037736488304x10^-72|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |4963088.675318166|1}}
+{{patchnote/bold|259|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |29|1}}
+{{patchnote|Evolve chance| |2.058911320946491x10^-74|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |6203859.594147707|1}}
+{{patchnote/bold|260|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |30|1}}
+{{patchnote|Evolve chance| |6.176733962839474x10^-77|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |7754823.242684634|1}}
+{{patchnote/bold|261|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |31|1}}
+{{patchnote|Evolve chance| |1.853020188851842x10^-79|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |9693527.803355793|1}}
+{{patchnote/bold|262|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |32|1}}
+{{patchnote|Evolve chance| |5.559060566555527x10^-82|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |12116908.504194742|1}}
+{{patchnote/bold|263|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |33|1}}
+{{patchnote|Evolve chance| |1.6677181699666578x10^-84|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |15146134.380243426|1}}
+{{patchnote/bold|264|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |34|1}}
+{{patchnote|Evolve chance| |5.003154509899974x10^-87|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |18932666.725304283|1}}
+{{patchnote/bold|265|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |35|1}}
+{{patchnote|Evolve chance| |1.5009463529699922x10^-89|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |23665832.156630352|1}}
+{{patchnote/bold|266|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |36|1}}
+{{patchnote|Evolve chance| |4.5028390589099765x10^-92|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |29582288.945787944|1}}
+{{patchnote/bold|267|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |37|1}}
+{{patchnote|Evolve chance| |1.350851717672993x10^-94|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |36977859.93223493|1}}
+{{patchnote/bold|268|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |38|1}}
+{{patchnote|Evolve chance| |4.0525551530189794x10^-97|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |46222323.66529366|1}}
+{{patchnote/bold|269|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |39|1}}
+{{patchnote|Evolve chance| |1.2157665459056939x10^-99|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |57777903.33161707|1}}
+{{patchnote/bold|270|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |40|1}}
+{{patchnote|Evolve chance| |3.6472996377170814x10^-102|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |72222377.91452135|1}}
+{{patchnote/bold|271|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |41|1}}
+{{patchnote|Evolve chance| |1.0941898913151245x10^-104|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |90277971.14315169|1}}
+{{patchnote/bold|272|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |42|1}}
+{{patchnote|Evolve chance| |3.282569673945373x10^-107|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |112847462.67893961|1}}
+{{patchnote/bold|273|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |43|1}}
+{{patchnote|Evolve chance| |9.84770902183612x10^-110|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |141059327.0986745|1}}
+{{patchnote/bold|274|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |44|1}}
+{{patchnote|Evolve chance| |2.954312706550836x10^-112|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |176324157.62334314|1}}
+{{patchnote/bold|275|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |45|1}}
+{{patchnote|Evolve chance| |8.862938119652508x10^-115|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |220405195.7791789|1}}
+{{patchnote/bold|276|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |46|1}}
+{{patchnote|Evolve chance| |2.6588814358957528x10^-117|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |275506493.47397363|1}}
+{{patchnote/bold|277|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |47|1}}
+{{patchnote|Evolve chance| |7.976644307687258x10^-120|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |344383115.59246707|1}}
+{{patchnote/bold|278|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |48|1}}
+{{patchnote|Evolve chance| |2.3929932923061775x10^-122|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |430478893.24058384|1}}
+{{patchnote/bold|279|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |49|1}}
+{{patchnote|Evolve chance| |7.178979876918533x10^-125|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |538098615.3007298|1}}
+{{patchnote/bold|280|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |50|1}}
+{{patchnote|Evolve chance| |2.15369396307556x10^-127|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |672623267.8759122|1}}
+{{patchnote/bold|281|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |51|1}}
+{{patchnote|Evolve chance| |6.461081889226681x10^-130|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |840779083.5948902|1}}
+{{patchnote/bold|282|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |52|1}}
+{{patchnote|Evolve chance| |1.9383245667680038x10^-132|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1050973853.2436128|1}}
+{{patchnote/bold|283|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |53|1}}
+{{patchnote|Evolve chance| |5.814973700304012x10^-135|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1313717315.304516|1}}
+{{patchnote/bold|284|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |54|1}}
+{{patchnote|Evolve chance| |1.7444921100912035x10^-137|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1642146642.880645|1}}
+{{patchnote/bold|285|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |55|1}}
+{{patchnote|Evolve chance| |5.233476330273611x10^-140|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |2052683302.3508062|1}}
+{{patchnote/bold|286|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |56|1}}
+{{patchnote|Evolve chance| |1.5700428990820834x10^-142|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |2565854126.688508|1}}
+{{patchnote/bold|287|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |57|1}}
+{{patchnote|Evolve chance| |4.71012869724625x10^-145|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |3207317657.110635|1}}
+{{patchnote/bold|288|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |58|1}}
+{{patchnote|Evolve chance| |1.413038609173875x10^-147|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |4009147070.1382933|1}}
+{{patchnote/bold|289|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |59|1}}
+{{patchnote|Evolve chance| |4.2391158275216253x10^-150|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |5011433836.422867|1}}
+{{patchnote/bold|290|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |60|1}}
+{{patchnote|Evolve chance| |1.2717347482564876x10^-152|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |6264292294.278584|1}}
+{{patchnote/bold|291|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |61|1}}
+{{patchnote|Evolve chance| |3.815204244769463x10^-155|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |7830365366.598229|1}}
+{{patchnote/bold|292|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |62|1}}
+{{patchnote|Evolve chance| |1.144561273430839x10^-157|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |9787956706.997787|1}}
+{{patchnote/bold|293|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |63|1}}
+{{patchnote|Evolve chance| |3.433683820292517x10^-160|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |12234945882.497234|1}}
+{{patchnote/bold|294|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |64|1}}
+{{patchnote|Evolve chance| |1.0301051460877551x10^-162|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |15293682351.871542|1}}
+{{patchnote/bold|295|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |65|1}}
+{{patchnote|Evolve chance| |3.090315438263265x10^-165|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |19117102938.589428|1}}
+{{patchnote/bold|296|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |66|1}}
+{{patchnote|Evolve chance| |9.270946314789796x10^-168|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |23896378671.986782|1}}
+{{patchnote/bold|297|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |67|1}}
+{{patchnote|Evolve chance| |2.781283894436939x10^-170|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |29870473338.73348|1}}
+{{patchnote/bold|298|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |68|1}}
+{{patchnote|Evolve chance| |8.343851683310817x10^-173|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |37338091672.16685|1}}
+{{patchnote/bold|299|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |69|1}}
+{{patchnote|Evolve chance| |2.5031555049932448x10^-175|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |46672614588.958565|1}}
+{{patchnote/bold|300|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |70|1}}
+{{patchnote|Evolve chance| |7.509466514979736x10^-178|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |58340768234.948204|1}}
+{{patchnote/bold|301|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |71|1}}
+{{patchnote|Evolve chance| |2.2528399544939206x10^-180|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |72925960292.43526|1}}
+{{patchnote/bold|302|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |72|1}}
+{{patchnote|Evolve chance| |6.758519863481762x10^-183|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |91157450364.29407|1}}
+{{patchnote/bold|303|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |73|1}}
+{{patchnote|Evolve chance| |2.0275559590445286x10^-185|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |113946812954.11758|1}}
+{{patchnote/bold|304|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |74|1}}
+{{patchnote|Evolve chance| |6.082667877133586x10^-188|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |142433516191.39697|1}}
+{{patchnote/bold|305|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |75|1}}
+{{patchnote|Evolve chance| |1.824800363140076x10^-190|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |178041895237.99622|1}}
+{{patchnote/bold|306|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |76|1}}
+{{patchnote|Evolve chance| |5.474401089420227x10^-193|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |222552369046.2453|1}}
+{{patchnote/bold|307|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |77|1}}
+{{patchnote|Evolve chance| |1.6423203268260683x10^-195|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |278190461306.5566|1}}
+{{patchnote/bold|308|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |78|1}}
+{{patchnote|Evolve chance| |4.926960980478205x10^-198|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |347738076631.94574|1}}
+{{patchnote/bold|309|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |79|1}}
+{{patchnote|Evolve chance| |1.4780882941434618x10^-200|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |434672595788.6822|1}}
+{{patchnote/bold|310|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |80|1}}
+{{patchnote|Evolve chance| |4.4342648824303847x10^-203|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |543340744734.6027|1}}
+{{patchnote/bold|311|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |81|1}}
+{{patchnote|Evolve chance| |1.3302794647291155x10^-205|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |679175930917.0034|1}}
+{{patchnote/bold|312|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |82|1}}
+{{patchnote|Evolve chance| |3.990838394187347x10^-208|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |848969913645.0043|1}}
+{{patchnote/bold|313|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |83|1}}
+{{patchnote|Evolve chance| |1.197251518256204x10^-210|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1061212392055.0054|1}}
+{{patchnote/bold|314|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |84|1}}
+{{patchnote|Evolve chance| |3.591754554768612x10^-213|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1326515490067.5068|1}}
+{{patchnote/bold|315|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |85|1}}
+{{patchnote|Evolve chance| |1.0775263664305837x10^-215|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |1658144362583.1333|1}}
+{{patchnote/bold|316|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |86|1}}
+{{patchnote|Evolve chance| |3.2325790992917506x10^-218|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |2072680453227.6667|1}}
+{{patchnote/bold|317|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |87|1}}
+{{patchnote|Evolve chance| |9.697737297875253x10^-221|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |2590850566533.3335|1}}
+{{patchnote/bold|318|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |88|1}}
+{{patchnote|Evolve chance| |2.909321189362576x10^-223|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |3238563208165.4165|1}}
+{{patchnote/bold|319|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |89|1}}
+{{patchnote|Evolve chance| |8.727963568087728x10^-226|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |4048204010205.521|1}}
+{{patchnote/bold|320|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |90|1}}
+{{patchnote|Evolve chance| |2.6183890704263185x10^-228|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |5060255012755.651|1}}
+{{patchnote/bold|321|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |91|1}}
+{{patchnote|Evolve chance| |7.855167211278956x10^-231|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |6325318765943.314|1}}
+{{patchnote/bold|322|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |92|1}}
+{{patchnote|Evolve chance| |2.356550163383687x10^-233|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |7906648457427.893|1}}
+{{patchnote/bold|323|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |93|1}}
+{{patchnote|Evolve chance| |7.06965049015106x10^-236|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |9883310571783.615|1}}
+{{patchnote/bold|324|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |94|1}}
+{{patchnote|Evolve chance| |2.1208951470453182x10^-238|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |12354138214728.27|1}}
+{{patchnote/bold|325|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |95|1}}
+{{patchnote|Evolve chance| |6.362685441135955x10^-241|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |15442672768409.088|1}}
+{{patchnote/bold|326|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |96|1}}
+{{patchnote|Evolve chance| |1.9088056323407865x10^-243|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |19303340960510.11|1}}
+{{patchnote/bold|327|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |97|1}}
+{{patchnote|Evolve chance| |5.72641689702236x10^-246|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |24129176200636.387|1}}
+{{patchnote/bold|328|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |98|1}}
+{{patchnote|Evolve chance| |1.7179250691067078x10^-248|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |30161470250794.23|1}}
+{{patchnote/bold|329|0}}
+{{patchnote|Seed| |MEDAL|1}}
+{{patchnote|Seed id| |6|1}}
+{{patchnote|Place| |99|1}}
+{{patchnote|Last| |True|1}}
+{{patchnote|Grow seconds| |25200|1}}
+{{patchnote|Base exp| |37701837813491.54|1}}
+|}
+
+</div></div>

@@ -1,0 +1,3900 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Font Glyph}}
+{{patchnote/bold|6:32|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |32|1}}
+{{patchnote|Character| | |1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|6:33|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |33|1}}
+{{patchnote|Character| |!|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |21|1}}
+{{patchnote|Y| |45|1}}
+{{patchnote|Width| |366|1}}
+{{patchnote|Height| |47|1}}
+{{patchnote|Advance| |366|1}}
+{{patchnote/bold|6:34|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |34|1}}
+{{patchnote|Character| |"|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |197|1}}
+{{patchnote|Width| |84|1}}
+{{patchnote|Height| |33|1}}
+{{patchnote|Advance| |84|1}}
+{{patchnote/bold|6:35|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |35|1}}
+{{patchnote|Character| |#|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |106|1}}
+{{patchnote|Y| |244|1}}
+{{patchnote|Width| |25|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |25|1}}
+{{patchnote/bold|6:36|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |36|1}}
+{{patchnote|Character| |$|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |110|1}}
+{{patchnote|Y| |331|1}}
+{{patchnote|Width| |81|1}}
+{{patchnote|Height| |41|1}}
+{{patchnote|Advance| |81|1}}
+{{patchnote/bold|6:37|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |37|1}}
+{{patchnote|Character| |%|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |15|1}}
+{{patchnote|Y| |330|1}}
+{{patchnote|Width| |81|1}}
+{{patchnote|Height| |41|1}}
+{{patchnote|Advance| |81|1}}
+{{patchnote/bold|6:38|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |38|1}}
+{{patchnote|Character| |&|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |313|1}}
+{{patchnote|Y| |221|1}}
+{{patchnote|Width| |81|1}}
+{{patchnote|Height| |41|1}}
+{{patchnote|Advance| |81|1}}
+{{patchnote/bold|6:39|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |39|1}}
+{{patchnote|Character| |'|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |233|1}}
+{{patchnote|Width| |92|1}}
+{{patchnote|Height| |33|1}}
+{{patchnote|Advance| |92|1}}
+{{patchnote/bold|6:40|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |40|1}}
+{{patchnote|Character| |(|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |199|1}}
+{{patchnote|Y| |495|1}}
+{{patchnote|Width| |150|1}}
+{{patchnote|Height| |65|1}}
+{{patchnote|Advance| |150|1}}
+{{patchnote/bold|6:41|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |41|1}}
+{{patchnote|Character| |)|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |16|1}}
+{{patchnote|Y| |624|1}}
+{{patchnote|Width| |343|1}}
+{{patchnote|Height| |41|1}}
+{{patchnote|Advance| |343|1}}
+{{patchnote/bold|6:42|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |42|1}}
+{{patchnote|Character| |*|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |370|1}}
+{{patchnote|Y| |494|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |4|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|6:43|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |43|1}}
+{{patchnote|Character| |+|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |159|1}}
+{{patchnote|Width| |73|1}}
+{{patchnote|Height| |33|1}}
+{{patchnote|Advance| |73|1}}
+{{patchnote/bold|6:44|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |44|1}}
+{{patchnote|Character| |,|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |137|1}}
+{{patchnote|Y| |244|1}}
+{{patchnote|Width| |24|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |24|1}}
+{{patchnote/bold|6:45|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |45|1}}
+{{patchnote|Character| |-|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |232|1}}
+{{patchnote|Y| |112|1}}
+{{patchnote|Width| |35|1}}
+{{patchnote|Height| |38|1}}
+{{patchnote|Advance| |35|1}}
+{{patchnote/bold|6:46|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |46|1}}
+{{patchnote|Character| |.|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |95|1}}
+{{patchnote|Y| |175|1}}
+{{patchnote|Width| |54|1}}
+{{patchnote|Height| |54|1}}
+{{patchnote|Advance| |54|1}}
+{{patchnote/bold|6:47|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |47|1}}
+{{patchnote|Character| |/|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |159|1}}
+{{patchnote|Y| |112|1}}
+{{patchnote|Width| |35|1}}
+{{patchnote|Height| |38|1}}
+{{patchnote|Advance| |35|1}}
+{{patchnote/bold|6:48|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |48|1}}
+{{patchnote|Character| |0|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |1|1}}
+{{patchnote|Y| |1|1}}
+{{patchnote|Width| |16|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |16|1}}
+{{patchnote/bold|6:49|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |49|1}}
+{{patchnote|Character| |1|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |19|1}}
+{{patchnote|Y| |1|1}}
+{{patchnote|Width| |16|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |16|1}}
+{{patchnote/bold|6:50|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |50|1}}
+{{patchnote|Character| |2|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |37|1}}
+{{patchnote|Y| |1|1}}
+{{patchnote|Width| |16|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |16|1}}
+{{patchnote/bold|6:51|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |51|1}}
+{{patchnote|Character| |3|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |55|1}}
+{{patchnote|Y| |1|1}}
+{{patchnote|Width| |16|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |16|1}}
+{{patchnote/bold|6:52|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |52|1}}
+{{patchnote|Character| |4|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Width| |20|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |20|1}}
+{{patchnote/bold|6:53|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |53|1}}
+{{patchnote|Character| |5|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |93|1}}
+{{patchnote|Width| |16|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |16|1}}
+{{patchnote/bold|6:54|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |54|1}}
+{{patchnote|Character| |6|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |111|1}}
+{{patchnote|Y| |1|1}}
+{{patchnote|Width| |16|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |16|1}}
+{{patchnote/bold|6:55|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |55|1}}
+{{patchnote|Character| |7|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |208|1}}
+{{patchnote|Y| |2|1}}
+{{patchnote|Width| |19|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |19|1}}
+{{patchnote/bold|6:56|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |56|1}}
+{{patchnote|Character| |8|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |139|1}}
+{{patchnote|Width| |18|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |18|1}}
+{{patchnote/bold|6:57|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |57|1}}
+{{patchnote|Character| |9|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |157|1}}
+{{patchnote|Width| |19|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |19|1}}
+{{patchnote/bold|6:58|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |58|1}}
+{{patchnote|Character| |:|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |199|1}}
+{{patchnote|Y| |112|1}}
+{{patchnote|Width| |34|1}}
+{{patchnote|Height| |38|1}}
+{{patchnote|Advance| |34|1}}
+{{patchnote/bold|6:59|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |59|1}}
+{{patchnote|Character| |;|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |301|1}}
+{{patchnote|Y| |96|1}}
+{{patchnote|Width| |34|1}}
+{{patchnote|Height| |38|1}}
+{{patchnote|Advance| |34|1}}
+{{patchnote/bold|6:60|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |60|1}}
+{{patchnote|Character| |<|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |102|1}}
+{{patchnote|Y| |125|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |20|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|6:61|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |61|1}}
+{{patchnote|Character| |=|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |120|1}}
+{{patchnote|Width| |73|1}}
+{{patchnote|Height| |33|1}}
+{{patchnote|Advance| |73|1}}
+{{patchnote/bold|6:62|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |62|1}}
+{{patchnote|Character| |>|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |127|1}}
+{{patchnote|Y| |125|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |20|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|6:63|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |63|1}}
+{{patchnote|Character| |?|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |5|1}}
+{{patchnote|Y| |387|1}}
+{{patchnote|Width| |198|1}}
+{{patchnote|Height| |86|1}}
+{{patchnote|Advance| |198|1}}
+{{patchnote/bold|6:64|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |64|1}}
+{{patchnote|Character| |@|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |303|1}}
+{{patchnote|Y| |98|1}}
+{{patchnote|Width| |86|1}}
+{{patchnote|Height| |35|1}}
+{{patchnote|Advance| |86|1}}
+{{patchnote/bold|6:65|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |65|1}}
+{{patchnote|Character| |A|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |670|1}}
+{{patchnote|Width| |324|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |324|1}}
+{{patchnote/bold|6:66|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |66|1}}
+{{patchnote|Character| |B|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |694|1}}
+{{patchnote|Width| |324|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |324|1}}
+{{patchnote/bold|6:67|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |67|1}}
+{{patchnote|Character| |C|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |719|1}}
+{{patchnote|Width| |324|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |324|1}}
+{{patchnote/bold|6:68|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |68|1}}
+{{patchnote|Character| |D|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |744|1}}
+{{patchnote|Width| |324|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |324|1}}
+{{patchnote/bold|6:69|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |69|1}}
+{{patchnote|Character| |E|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |769|1}}
+{{patchnote|Width| |324|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |324|1}}
+{{patchnote/bold|6:80|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |80|1}}
+{{patchnote|Character| |P|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |274|1}}
+{{patchnote|Y| |2|1}}
+{{patchnote|Width| |122|1}}
+{{patchnote|Height| |42|1}}
+{{patchnote|Advance| |122|1}}
+{{patchnote/bold|6:83|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |83|1}}
+{{patchnote|Character| |S|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |328|1}}
+{{patchnote|Y| |136|1}}
+{{patchnote|Width| |71|1}}
+{{patchnote|Height| |42|1}}
+{{patchnote|Advance| |71|1}}
+{{patchnote/bold|6:84|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |84|1}}
+{{patchnote|Character| |T|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |5|1}}
+{{patchnote|Y| |475|1}}
+{{patchnote|Width| |144|1}}
+{{patchnote|Height| |65|1}}
+{{patchnote|Advance| |144|1}}
+{{patchnote/bold|6:85|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |85|1}}
+{{patchnote|Character| |U|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |207|1}}
+{{patchnote|Y| |461|1}}
+{{patchnote|Width| |106|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |106|1}}
+{{patchnote/bold|6:86|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |86|1}}
+{{patchnote|Character| |V|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |215|1}}
+{{patchnote|Y| |407|1}}
+{{patchnote|Width| |94|1}}
+{{patchnote|Height| |25|1}}
+{{patchnote|Advance| |94|1}}
+{{patchnote/bold|6:87|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |87|1}}
+{{patchnote|Character| |W|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |215|1}}
+{{patchnote|Y| |434|1}}
+{{patchnote|Width| |94|1}}
+{{patchnote|Height| |25|1}}
+{{patchnote|Advance| |94|1}}
+{{patchnote/bold|6:88|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |88|1}}
+{{patchnote|Character| |X|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |314|1}}
+{{patchnote|Y| |405|1}}
+{{patchnote|Width| |74|1}}
+{{patchnote|Height| |42|1}}
+{{patchnote|Advance| |74|1}}
+{{patchnote/bold|6:89|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |89|1}}
+{{patchnote|Character| |Y|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |215|1}}
+{{patchnote|Y| |338|1}}
+{{patchnote|Width| |144|1}}
+{{patchnote|Height| |65|1}}
+{{patchnote|Advance| |144|1}}
+{{patchnote/bold|6:90|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |90|1}}
+{{patchnote|Character| |Z|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |163|1}}
+{{patchnote|Y| |198|1}}
+{{patchnote|Width| |144|1}}
+{{patchnote|Height| |65|1}}
+{{patchnote|Advance| |144|1}}
+{{patchnote/bold|6:91|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |91|1}}
+{{patchnote|Character| |[|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |41|1}}
+{{patchnote|Y| |104|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|6:92|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |92|1}}
+{{patchnote|Character| |\|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |11|1}}
+{{patchnote|Y| |570|1}}
+{{patchnote|Width| |263|1}}
+{{patchnote|Height| |23|1}}
+{{patchnote|Advance| |263|1}}
+{{patchnote/bold|6:93|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |93|1}}
+{{patchnote|Character| |]|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |53|1}}
+{{patchnote|Y| |104|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|6:94|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |94|1}}
+{{patchnote|Character| |^|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |15|1}}
+{{patchnote|Y| |284|1}}
+{{patchnote|Width| |81|1}}
+{{patchnote|Height| |41|1}}
+{{patchnote|Advance| |81|1}}
+{{patchnote/bold|6:95|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |95|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |266|1}}
+{{patchnote|Y| |112|1}}
+{{patchnote|Width| |35|1}}
+{{patchnote|Height| |38|1}}
+{{patchnote|Advance| |35|1}}
+{{patchnote/bold|6:96|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |96|1}}
+{{patchnote|Character| |`|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |295|1}}
+{{patchnote|Y| |576|1}}
+{{patchnote|Width| |50|1}}
+{{patchnote|Height| |30|1}}
+{{patchnote|Advance| |50|1}}
+{{patchnote/bold|6:97|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |97|1}}
+{{patchnote|Character| |a|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |185|1}}
+{{patchnote|Y| |164|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |26|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|6:98|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |98|1}}
+{{patchnote|Character| |b|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |220|1}}
+{{patchnote|Y| |164|1}}
+{{patchnote|Width| |26|1}}
+{{patchnote|Height| |26|1}}
+{{patchnote|Advance| |26|1}}
+{{patchnote/bold|6:99|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |99|1}}
+{{patchnote|Character| |c|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |258|1}}
+{{patchnote|Y| |164|1}}
+{{patchnote|Width| |29|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Advance| |29|1}}
+{{patchnote/bold|6:100|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |100|1}}
+{{patchnote|Character| |d|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |295|1}}
+{{patchnote|Y| |166|1}}
+{{patchnote|Width| |25|1}}
+{{patchnote|Height| |26|1}}
+{{patchnote|Advance| |25|1}}
+{{patchnote/bold|6:101|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |101|1}}
+{{patchnote|Character| |e|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |67|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:102|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |102|1}}
+{{patchnote|Character| |f|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |94|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:103|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |103|1}}
+{{patchnote|Character| |g|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |119|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:104|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |104|1}}
+{{patchnote|Character| |h|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |143|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:105|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |105|1}}
+{{patchnote|Character| |i|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |169|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:106|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |106|1}}
+{{patchnote|Character| |j|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |194|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:107|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |107|1}}
+{{patchnote|Character| |k|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |219|1}}
+{{patchnote|Y| |93|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:121|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |121|1}}
+{{patchnote|Character| |y|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |321|1}}
+{{patchnote|Y| |451|1}}
+{{patchnote|Width| |65|1}}
+{{patchnote|Height| |34|1}}
+{{patchnote|Advance| |65|1}}
+{{patchnote/bold|6:122|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |122|1}}
+{{patchnote|Character| |z|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |107|1}}
+{{patchnote|Y| |271|1}}
+{{patchnote|Width| |286|1}}
+{{patchnote|Height| |57|1}}
+{{patchnote|Advance| |286|1}}
+{{patchnote/bold|6:123|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |123|1}}
+{{patchnote|Character| |{|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |102|1}}
+{{patchnote|Y| |146|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |20|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|6:124|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |124|1}}
+{{patchnote|Character| |||1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |11|1}}
+{{patchnote|Y| |594|1}}
+{{patchnote|Width| |263|1}}
+{{patchnote|Height| |23|1}}
+{{patchnote|Advance| |263|1}}
+{{patchnote/bold|6:125|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |125|1}}
+{{patchnote|Character| |}|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |127|1}}
+{{patchnote|Y| |146|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |20|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|6:126|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |126|1}}
+{{patchnote|Character| |~|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |328|1}}
+{{patchnote|Y| |181|1}}
+{{patchnote|Width| |70|1}}
+{{patchnote|Height| |38|1}}
+{{patchnote|Advance| |70|1}}
+{{patchnote/bold|6:20214|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |20214|1}}
+{{patchnote|Character| |件|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |149|1}}
+{{patchnote|Y| |845|1}}
+{{patchnote|Width| |32|1}}
+{{patchnote|Height| |30|1}}
+{{patchnote|Advance| |32|1}}
+{{patchnote/bold|6:20219|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |20219|1}}
+{{patchnote|Character| |任|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |149|1}}
+{{patchnote|Y| |814|1}}
+{{patchnote|Width| |32|1}}
+{{patchnote|Height| |30|1}}
+{{patchnote|Advance| |32|1}}
+{{patchnote/bold|6:20313|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |20313|1}}
+{{patchnote|Character| |余|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |346|1}}
+{{patchnote|Y| |576|1}}
+{{patchnote|Width| |52|1}}
+{{patchnote|Height| |30|1}}
+{{patchnote|Advance| |52|1}}
+{{patchnote/bold|6:20816|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |20816|1}}
+{{patchnote|Character| |児|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |295|1}}
+{{patchnote|Y| |576|1}}
+{{patchnote|Width| |50|1}}
+{{patchnote|Height| |45|1}}
+{{patchnote|Advance| |50|1}}
+{{patchnote/bold|6:20826|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |20826|1}}
+{{patchnote|Character| |党|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |14|1}}
+{{patchnote|Y| |879|1}}
+{{patchnote|Width| |343|1}}
+{{patchnote|Height| |41|1}}
+{{patchnote|Advance| |343|1}}
+{{patchnote/bold|6:28216|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |28216|1}}
+{{patchnote|Character| |游|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |289|1}}
+{{patchnote|Y| |816|1}}
+{{patchnote|Width| |106|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |106|1}}
+{{patchnote/bold|6:30149|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |30149|1}}
+{{patchnote|Character| |病|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |141|1}}
+{{patchnote|Y| |540|1}}
+{{patchnote|Width| |52|1}}
+{{patchnote|Height| |30|1}}
+{{patchnote|Advance| |52|1}}
+{{patchnote/bold|6:33922|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |33922|1}}
+{{patchnote|Character| |蒂|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |149|1}}
+{{patchnote|Y| |795|1}}
+{{patchnote|Width| |37|1}}
+{{patchnote|Height| |15|1}}
+{{patchnote|Advance| |37|1}}
+{{patchnote/bold|6:33945|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |33945|1}}
+{{patchnote|Character| |蒙|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |794|1}}
+{{patchnote|Width| |144|1}}
+{{patchnote|Height| |69|1}}
+{{patchnote|Advance| |144|1}}
+{{patchnote/bold|6:34180|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |34180|1}}
+{{patchnote|Character| |薄|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |297|1}}
+{{patchnote|Y| |949|1}}
+{{patchnote|Width| |50|1}}
+{{patchnote|Height| |44|1}}
+{{patchnote|Advance| |50|1}}
+{{patchnote/bold|6:36874|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |36874|1}}
+{{patchnote|Character| |逊|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |227|1}}
+{{patchnote|Y| |793|1}}
+{{patchnote|Width| |45|1}}
+{{patchnote|Height| |48|1}}
+{{patchnote|Advance| |45|1}}
+{{patchnote/bold|6:36879|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |36879|1}}
+{{patchnote|Character| |透|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |192|1}}
+{{patchnote|Y| |796|1}}
+{{patchnote|Width| |30|1}}
+{{patchnote|Height| |39|1}}
+{{patchnote|Advance| |30|1}}
+{{patchnote/bold|6:44620|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |44620|1}}
+{{patchnote|Character| |까|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |316|1}}
+{{patchnote|Y| |921|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|6:50634|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |50634|1}}
+{{patchnote|Character| |엊|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |291|1}}
+{{patchnote|Y| |921|1}}
+{{patchnote|Width| |24|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |24|1}}
+{{patchnote/bold|6:50636|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |50636|1}}
+{{patchnote|Character| |엌|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |958|1}}
+{{patchnote|Width| |285|1}}
+{{patchnote|Height| |35|1}}
+{{patchnote|Advance| |285|1}}
+{{patchnote/bold|6:50640|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |50640|1}}
+{{patchnote|Character| |에|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |922|1}}
+{{patchnote|Width| |287|1}}
+{{patchnote|Height| |35|1}}
+{{patchnote|Advance| |287|1}}
+{{patchnote/bold|6:53573|0}}
+{{patchnote|Font| |6|1}}
+{{patchnote|Code point| |53573|1}}
+{{patchnote|Character| |텅|1}}
+{{patchnote|Page| |assets/graphics/1x/font-6.png|1}}
+{{patchnote|X| |289|1}}
+{{patchnote|Y| |794|1}}
+{{patchnote|Width| |106|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |106|1}}
+{{patchnote/bold|9:32|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |32|1}}
+{{patchnote|Character| | |1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|9:48|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |48|1}}
+{{patchnote|Character| |0|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |122|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|9:49|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |49|1}}
+{{patchnote|Character| |1|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |6|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|9:50|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |50|1}}
+{{patchnote|Character| |2|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |16|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|9:51|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |51|1}}
+{{patchnote|Character| |3|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |29|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|9:52|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |52|1}}
+{{patchnote|Character| |4|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |43|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|9:53|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |53|1}}
+{{patchnote|Character| |5|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |55|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|9:54|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |54|1}}
+{{patchnote|Character| |6|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |68|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|9:55|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |55|1}}
+{{patchnote|Character| |7|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |82|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|9:56|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |56|1}}
+{{patchnote|Character| |8|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |95|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|9:57|0}}
+{{patchnote|Font| |9|1}}
+{{patchnote|Code point| |57|1}}
+{{patchnote|Character| |9|1}}
+{{patchnote|Page| |assets/graphics/1x/font-9.png|1}}
+{{patchnote|X| |109|1}}
+{{patchnote|Y| |5|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|33:32|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |32|1}}
+{{patchnote|Character| | |1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|33:33|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |33|1}}
+{{patchnote|Character| |!|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |142|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |5|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |5|1}}
+{{patchnote/bold|33:34|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |34|1}}
+{{patchnote|Character| |"|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |228|1}}
+{{patchnote|Y| |16|1}}
+{{patchnote|Width| |18|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |18|1}}
+{{patchnote/bold|33:35|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |35|1}}
+{{patchnote|Character| |#|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |178|1}}
+{{patchnote|Y| |29|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|33:36|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |36|1}}
+{{patchnote|Character| |$|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |192|1}}
+{{patchnote|Y| |56|1}}
+{{patchnote|Width| |54|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |54|1}}
+{{patchnote/bold|33:37|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |37|1}}
+{{patchnote|Character| |%|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |111|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:38|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |38|1}}
+{{patchnote|Character| |&|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |22|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |24|1}}
+{{patchnote|Y offset| |5|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|33:39|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |39|1}}
+{{patchnote|Character| |'|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |137|1}}
+{{patchnote|Y| |39|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|33:40|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |40|1}}
+{{patchnote|Character| |(|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |66|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |24|1}}
+{{patchnote|Y offset| |5|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|33:41|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |41|1}}
+{{patchnote|Character| |)|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |88|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |24|1}}
+{{patchnote|Y offset| |5|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|33:42|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |42|1}}
+{{patchnote|Character| |*|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |44|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |24|1}}
+{{patchnote|Y offset| |5|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|33:43|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |43|1}}
+{{patchnote|Character| |+|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |93|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:44|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |44|1}}
+{{patchnote|Character| |,|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |137|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|33:45|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |45|1}}
+{{patchnote|Character| |-|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:46|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |46|1}}
+{{patchnote|Character| |.|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |89|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|33:47|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |47|1}}
+{{patchnote|Character| |/|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |30|1}}
+{{patchnote|Y| |48|1}}
+{{patchnote|Width| |26|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |26|1}}
+{{patchnote/bold|33:48|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |48|1}}
+{{patchnote|Character| |0|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |80|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:49|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |49|1}}
+{{patchnote|Character| |1|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:50|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |50|1}}
+{{patchnote|Character| |2|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |8|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:51|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |51|1}}
+{{patchnote|Character| |3|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |17|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:52|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |52|1}}
+{{patchnote|Character| |4|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |26|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:53|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |53|1}}
+{{patchnote|Character| |5|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |35|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:54|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |54|1}}
+{{patchnote|Character| |6|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |44|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:55|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |55|1}}
+{{patchnote|Character| |7|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |53|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:56|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |56|1}}
+{{patchnote|Character| |8|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |62|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:57|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |57|1}}
+{{patchnote|Character| |9|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |71|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:58|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |58|1}}
+{{patchnote|Character| |:|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |178|1}}
+{{patchnote|Y| |43|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |8|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:59|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |59|1}}
+{{patchnote|Character| |;|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |104|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:60|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |60|1}}
+{{patchnote|Character| |<|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |191|1}}
+{{patchnote|Y| |14|1}}
+{{patchnote|Width| |17|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |17|1}}
+{{patchnote/bold|33:61|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |61|1}}
+{{patchnote|Character| |=|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |145|1}}
+{{patchnote|Y| |13|1}}
+{{patchnote|Width| |44|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |44|1}}
+{{patchnote/bold|33:62|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |62|1}}
+{{patchnote|Character| |>|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |209|1}}
+{{patchnote|Y| |14|1}}
+{{patchnote|Width| |17|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |17|1}}
+{{patchnote/bold|33:63|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |63|1}}
+{{patchnote|Character| |?|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |235|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:64|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |64|1}}
+{{patchnote|Character| |@|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |129|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|33:65|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |65|1}}
+{{patchnote|Character| |A|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:66|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |66|1}}
+{{patchnote|Character| |B|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |9|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:67|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |67|1}}
+{{patchnote|Character| |C|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:68|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |68|1}}
+{{patchnote|Character| |D|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |27|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:69|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |69|1}}
+{{patchnote|Character| |E|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |36|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:70|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |70|1}}
+{{patchnote|Character| |F|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |45|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:71|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |71|1}}
+{{patchnote|Character| |G|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |54|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:72|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |72|1}}
+{{patchnote|Character| |H|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |63|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:73|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |73|1}}
+{{patchnote|Character| |I|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:74|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |74|1}}
+{{patchnote|Character| |J|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |80|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:75|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |75|1}}
+{{patchnote|Character| |K|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |89|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:76|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |76|1}}
+{{patchnote|Character| |L|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |98|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:77|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |77|1}}
+{{patchnote|Character| |M|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |107|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:78|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |78|1}}
+{{patchnote|Character| |N|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |116|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:79|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |79|1}}
+{{patchnote|Character| |O|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |125|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:80|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |80|1}}
+{{patchnote|Character| |P|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:81|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |81|1}}
+{{patchnote|Character| |Q|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |143|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:82|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |82|1}}
+{{patchnote|Character| |R|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |153|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:83|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |83|1}}
+{{patchnote|Character| |S|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |162|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:84|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |84|1}}
+{{patchnote|Character| |T|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |127|1}}
+{{patchnote|Y| |58|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:85|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |85|1}}
+{{patchnote|Character| |U|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |180|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:86|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |86|1}}
+{{patchnote|Character| |V|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |189|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:87|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |87|1}}
+{{patchnote|Character| |W|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |198|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:88|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |88|1}}
+{{patchnote|Character| |X|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |207|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:89|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |89|1}}
+{{patchnote|Character| |Y|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |216|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:90|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |90|1}}
+{{patchnote|Character| |Z|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |225|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:91|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |91|1}}
+{{patchnote|Character| |[|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |161|1}}
+{{patchnote|Y| |38|1}}
+{{patchnote|Width| |7|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |7|1}}
+{{patchnote/bold|33:92|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |92|1}}
+{{patchnote|Character| |\|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |169|1}}
+{{patchnote|Y| |38|1}}
+{{patchnote|Width| |7|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |7|1}}
+{{patchnote/bold|33:93|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |93|1}}
+{{patchnote|Character| |]|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |123|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:94|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |94|1}}
+{{patchnote|Character| |^|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |24|1}}
+{{patchnote|Y offset| |5|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|33:95|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |95|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Y| |24|1}}
+{{patchnote|Width| |7|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |7|1}}
+{{patchnote/bold|33:96|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |96|1}}
+{{patchnote|Character| |`|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |48|1}}
+{{patchnote|Width| |26|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |26|1}}
+{{patchnote/bold|33:97|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |97|1}}
+{{patchnote|Character| |a|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:98|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |98|1}}
+{{patchnote|Character| |b|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |9|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:99|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |99|1}}
+{{patchnote|Character| |c|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:100|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |100|1}}
+{{patchnote|Character| |d|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |27|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:101|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |101|1}}
+{{patchnote|Character| |e|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |36|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:102|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |102|1}}
+{{patchnote|Character| |f|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |45|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:103|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |103|1}}
+{{patchnote|Character| |g|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |54|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:104|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |104|1}}
+{{patchnote|Character| |h|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |63|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:105|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |105|1}}
+{{patchnote|Character| |i|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:106|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |106|1}}
+{{patchnote|Character| |j|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |80|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:107|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |107|1}}
+{{patchnote|Character| |k|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |89|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:108|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |108|1}}
+{{patchnote|Character| |l|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |98|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:109|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |109|1}}
+{{patchnote|Character| |m|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |107|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:110|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |110|1}}
+{{patchnote|Character| |n|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |116|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:111|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |111|1}}
+{{patchnote|Character| |o|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |125|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:112|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |112|1}}
+{{patchnote|Character| |p|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:113|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |113|1}}
+{{patchnote|Character| |q|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |143|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:114|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |114|1}}
+{{patchnote|Character| |r|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |153|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:115|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |115|1}}
+{{patchnote|Character| |s|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |162|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:116|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |116|1}}
+{{patchnote|Character| |t|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |127|1}}
+{{patchnote|Y| |58|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:117|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |117|1}}
+{{patchnote|Character| |u|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |180|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:118|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |118|1}}
+{{patchnote|Character| |v|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |189|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:119|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |119|1}}
+{{patchnote|Character| |w|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |198|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:120|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |120|1}}
+{{patchnote|Character| |x|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |207|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:121|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |121|1}}
+{{patchnote|Character| |y|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |216|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:122|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |122|1}}
+{{patchnote|Character| |z|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |225|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:123|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |123|1}}
+{{patchnote|Character| |{|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |190|1}}
+{{patchnote|Y| |35|1}}
+{{patchnote|Width| |18|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |18|1}}
+{{patchnote/bold|33:124|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |124|1}}
+{{patchnote|Character| |||1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |209|1}}
+{{patchnote|Y| |35|1}}
+{{patchnote|Width| |18|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |18|1}}
+{{patchnote/bold|33:125|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |125|1}}
+{{patchnote|Character| |}|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |228|1}}
+{{patchnote|Y| |35|1}}
+{{patchnote|Width| |18|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |18|1}}
+{{patchnote/bold|33:126|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |126|1}}
+{{patchnote|Character| |~|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |150|1}}
+{{patchnote|Y| |32|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|33:163|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |163|1}}
+{{patchnote|Character| |£|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |102|1}}
+{{patchnote|Y| |53|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:165|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |165|1}}
+{{patchnote|Character| |¥|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |79|1}}
+{{patchnote|Y| |53|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:192|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |192|1}}
+{{patchnote|Character| |À|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |5|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:194|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |194|1}}
+{{patchnote|Character| |Â|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |56|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:196|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |196|1}}
+{{patchnote|Character| |Ä|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |4|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:198|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |198|1}}
+{{patchnote|Character| |Æ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |110|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|33:199|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |199|1}}
+{{patchnote|Character| |Ç|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |128|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:200|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |200|1}}
+{{patchnote|Character| |È|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |14|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:201|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |201|1}}
+{{patchnote|Character| |É|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |190|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:202|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |202|1}}
+{{patchnote|Character| |Ê|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |65|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:203|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |203|1}}
+{{patchnote|Character| |Ë|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |168|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:206|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |206|1}}
+{{patchnote|Character| |Î|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |23|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:207|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |207|1}}
+{{patchnote|Character| |Ï|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |179|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:212|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |212|1}}
+{{patchnote|Character| |Ô|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |82|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:214|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |214|1}}
+{{patchnote|Character| |Ö|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |15|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:217|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |217|1}}
+{{patchnote|Character| |Ù|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |40|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|33:219|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |219|1}}
+{{patchnote|Character| |Û|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |91|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:220|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |220|1}}
+{{patchnote|Character| |Ü|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:223|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |223|1}}
+{{patchnote|Character| |ß|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |37|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:224|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |224|1}}
+{{patchnote|Character| |à|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |5|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:225|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |225|1}}
+{{patchnote|Character| |á|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |129|1}}
+{{patchnote|Y| |44|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |7|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|33:226|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |226|1}}
+{{patchnote|Character| |â|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |56|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:228|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |228|1}}
+{{patchnote|Character| |ä|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |4|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:230|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |230|1}}
+{{patchnote|Character| |æ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |110|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|33:231|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |231|1}}
+{{patchnote|Character| |ç|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |128|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:232|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |232|1}}
+{{patchnote|Character| |è|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |14|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:233|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |233|1}}
+{{patchnote|Character| |é|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |190|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:234|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |234|1}}
+{{patchnote|Character| |ê|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |65|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:235|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |235|1}}
+{{patchnote|Character| |ë|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |168|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:237|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |237|1}}
+{{patchnote|Character| |í|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |130|1}}
+{{patchnote|Y| |45|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |7|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|33:238|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |238|1}}
+{{patchnote|Character| |î|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |74|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:239|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |239|1}}
+{{patchnote|Character| |ï|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |179|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:243|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |243|1}}
+{{patchnote|Character| |ó|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |124|1}}
+{{patchnote|Y| |45|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |7|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|33:244|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |244|1}}
+{{patchnote|Character| |ô|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |82|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:246|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |246|1}}
+{{patchnote|Character| |ö|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |15|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:249|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |249|1}}
+{{patchnote|Character| |ù|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |40|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|33:250|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |250|1}}
+{{patchnote|Character| |ú|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |116|1}}
+{{patchnote|Y| |44|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |7|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|33:251|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |251|1}}
+{{patchnote|Character| |û|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |91|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:252|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |252|1}}
+{{patchnote|Character| |ü|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |25|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:255|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |255|1}}
+{{patchnote|Character| |ÿ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |46|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:338|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |338|1}}
+{{patchnote|Character| |Œ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |142|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|33:339|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |339|1}}
+{{patchnote|Character| |œ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |142|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|33:376|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |376|1}}
+{{patchnote|Character| |Ÿ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |46|1}}
+{{patchnote|Y| |65|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|33:8355|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |8355|1}}
+{{patchnote|Character| |₣|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |56|1}}
+{{patchnote|Y| |53|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:8364|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |8364|1}}
+{{patchnote|Character| |€|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |143|1}}
+{{patchnote|Y| |53|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:8377|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |8377|1}}
+{{patchnote|Character| |₹|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |166|1}}
+{{patchnote|Y| |53|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:12464|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |12464|1}}
+{{patchnote|Character| |グ|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |7|1}}
+{{patchnote|Y| |101|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:20511|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |20511|1}}
+{{patchnote|Character| |借|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |174|1}}
+{{patchnote|Y| |132|1}}
+{{patchnote|Width| |13|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |13|1}}
+{{patchnote/bold|33:20853|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |20853|1}}
+{{patchnote|Character| |兵|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |1|1}}
+{{patchnote|Y| |81|1}}
+{{patchnote|Width| |108|1}}
+{{patchnote|Height| |3|1}}
+{{patchnote|Y offset| |5|1}}
+{{patchnote|Advance| |108|1}}
+{{patchnote/bold|33:21315|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21315|1}}
+{{patchnote|Character| |千|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |178|1}}
+{{patchnote|Y| |29|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:21507|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21507|1}}
+{{patchnote|Character| |吃|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |192|1}}
+{{patchnote|Y| |132|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|33:21547|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21547|1}}
+{{patchnote|Character| |含|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |104|1}}
+{{patchnote|Y| |160|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:21561|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21561|1}}
+{{patchnote|Character| |吹|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |79|1}}
+{{patchnote|Y| |160|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:21578|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21578|1}}
+{{patchnote|Character| |告|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |54|1}}
+{{patchnote|Y| |160|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:21619|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21619|1}}
+{{patchnote|Character| |味|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |29|1}}
+{{patchnote|Y| |160|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:21628|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |21628|1}}
+{{patchnote|Character| |呼|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |4|1}}
+{{patchnote|Y| |160|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:22827|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |22827|1}}
+{{patchnote|Character| |夫|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |36|1}}
+{{patchnote|Y| |101|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:27503|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |27503|1}}
+{{patchnote|Character| |歯|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |131|1}}
+{{patchnote|Y| |132|1}}
+{{patchnote|Width| |18|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |18|1}}
+{{patchnote/bold|33:28908|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |28908|1}}
+{{patchnote|Character| |烬|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |235|1}}
+{{patchnote|Y| |82|1}}
+{{patchnote|Width| |19|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |19|1}}
+{{patchnote/bold|33:28909|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |28909|1}}
+{{patchnote|Character| |热|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |215|1}}
+{{patchnote|Y| |82|1}}
+{{patchnote|Width| |19|1}}
+{{patchnote|Height| |18|1}}
+{{patchnote|Advance| |19|1}}
+{{patchnote/bold|33:29238|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |29238|1}}
+{{patchnote|Character| |父|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |66|1}}
+{{patchnote|Y| |101|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:29677|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |29677|1}}
+{{patchnote|Character| |班|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |149|1}}
+{{patchnote|Y| |153|1}}
+{{patchnote|Width| |13|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |13|1}}
+{{patchnote/bold|33:31143|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |31143|1}}
+{{patchnote|Character| |禧|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |202|1}}
+{{patchnote|Y| |86|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|33:31452|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |31452|1}}
+{{patchnote|Character| |竜|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |188|1}}
+{{patchnote|Y| |168|1}}
+{{patchnote|Width| |28|1}}
+{{patchnote|Height| |26|1}}
+{{patchnote|Advance| |28|1}}
+{{patchnote/bold|33:31456|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |31456|1}}
+{{patchnote|Character| |章|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Y| |171|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |21|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|33:33970|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |33970|1}}
+{{patchnote|Character| |蒲|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |119|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|33:35488|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |35488|1}}
+{{patchnote|Character| |誠|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |94|1}}
+{{patchnote|Y| |101|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:36855|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |36855|1}}
+{{patchnote|Character| |迷|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |120|1}}
+{{patchnote|Y| |101|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:38450|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |38450|1}}
+{{patchnote|Character| |防|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |104|1}}
+{{patchnote|Y| |191|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:38477|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |38477|1}}
+{{patchnote|Character| |降|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |79|1}}
+{{patchnote|Y| |191|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:38498|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |38498|1}}
+{{patchnote|Character| |院|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |54|1}}
+{{patchnote|Y| |191|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:38500|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |38500|1}}
+{{patchnote|Character| |除|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |29|1}}
+{{patchnote|Y| |191|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:38512|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |38512|1}}
+{{patchnote|Character| |陰|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |4|1}}
+{{patchnote|Y| |191|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:44648|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |44648|1}}
+{{patchnote|Character| |깨|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |2|1}}
+{{patchnote|Y| |130|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:44656|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |44656|1}}
+{{patchnote|Character| |깰|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |27|1}}
+{{patchnote|Y| |130|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:44734|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |44734|1}}
+{{patchnote|Character| |꺾|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |53|1}}
+{{patchnote|Y| |130|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:44748|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |44748|1}}
+{{patchnote|Character| |껌|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |79|1}}
+{{patchnote|Y| |130|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:44749|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |44749|1}}
+{{patchnote|Character| |껍|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |105|1}}
+{{patchnote|Y| |130|1}}
+{{patchnote|Width| |23|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Y offset| |2|1}}
+{{patchnote|Advance| |23|1}}
+{{patchnote/bold|33:51116|0}}
+{{patchnote|Font| |33|1}}
+{{patchnote|Code point| |51116|1}}
+{{patchnote|Character| |재|1}}
+{{patchnote|Page| |assets/graphics/1x/font-33.png|1}}
+{{patchnote|X| |157|1}}
+{{patchnote|Y| |168|1}}
+{{patchnote|Width| |28|1}}
+{{patchnote|Height| |26|1}}
+{{patchnote|Advance| |28|1}}
+{{patchnote/bold|74:32|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |32|1}}
+{{patchnote|Character| | |1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|74:33|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |33|1}}
+{{patchnote|Character| |!|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |181|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|74:34|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |34|1}}
+{{patchnote|Character| |"|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |184|1}}
+{{patchnote|Y| |46|1}}
+{{patchnote|Width| |53|1}}
+{{patchnote|Height| |53|1}}
+{{patchnote|Advance| |53|1}}
+{{patchnote/bold|74:35|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |35|1}}
+{{patchnote|Character| |#|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |136|1}}
+{{patchnote|Y| |28|1}}
+{{patchnote|Width| |11|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |11|1}}
+{{patchnote/bold|74:36|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |36|1}}
+{{patchnote|Character| |$|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |208|1}}
+{{patchnote|Y| |16|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|74:37|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |37|1}}
+{{patchnote|Character| |%|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |111|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:38|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |38|1}}
+{{patchnote|Character| |&|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |77|1}}
+{{patchnote|Y| |29|1}}
+{{patchnote|Width| |21|1}}
+{{patchnote|Height| |23|1}}
+{{patchnote|Advance| |21|1}}
+{{patchnote/bold|74:39|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |39|1}}
+{{patchnote|Character| |'|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |23|1}}
+{{patchnote|Y| |29|1}}
+{{patchnote|Width| |19|1}}
+{{patchnote|Height| |19|1}}
+{{patchnote|Advance| |19|1}}
+{{patchnote/bold|74:40|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |40|1}}
+{{patchnote|Character| |(|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |206|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |5|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |5|1}}
+{{patchnote/bold|74:41|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |41|1}}
+{{patchnote|Character| |)|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |214|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |5|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |5|1}}
+{{patchnote/bold|74:42|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |42|1}}
+{{patchnote|Character| |*|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |167|1}}
+{{patchnote|Y| |41|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|74:43|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |43|1}}
+{{patchnote|Character| |+|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |93|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|74:44|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |44|1}}
+{{patchnote|Character| |,|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |144|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |6|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |6|1}}
+{{patchnote/bold|74:45|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |45|1}}
+{{patchnote|Character| |-|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|74:46|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |46|1}}
+{{patchnote|Character| |.|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |89|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|74:48|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |48|1}}
+{{patchnote|Character| |0|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |80|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:49|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |49|1}}
+{{patchnote|Character| |1|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|74:50|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |50|1}}
+{{patchnote|Character| |2|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |8|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:51|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |51|1}}
+{{patchnote|Character| |3|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |17|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:52|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |52|1}}
+{{patchnote|Character| |4|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |26|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:53|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |53|1}}
+{{patchnote|Character| |5|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |35|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:54|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |54|1}}
+{{patchnote|Character| |6|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |44|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:55|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |55|1}}
+{{patchnote|Character| |7|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |53|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:56|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |56|1}}
+{{patchnote|Character| |8|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |62|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:57|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |57|1}}
+{{patchnote|Character| |9|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |71|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:59|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |59|1}}
+{{patchnote|Character| |;|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |103|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:61|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |61|1}}
+{{patchnote|Character| |=|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |43|1}}
+{{patchnote|Y| |55|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|74:62|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |62|1}}
+{{patchnote|Character| |>|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |148|1}}
+{{patchnote|Y| |38|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|74:63|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |63|1}}
+{{patchnote|Character| |?|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |28|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:64|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |64|1}}
+{{patchnote|Character| |@|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |152|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|74:65|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |65|1}}
+{{patchnote|Character| |A|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:66|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |66|1}}
+{{patchnote|Character| |B|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |9|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:67|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |67|1}}
+{{patchnote|Character| |C|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:68|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |68|1}}
+{{patchnote|Character| |D|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |27|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:69|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |69|1}}
+{{patchnote|Character| |E|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |36|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:70|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |70|1}}
+{{patchnote|Character| |F|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |45|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:71|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |71|1}}
+{{patchnote|Character| |G|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |54|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:72|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |72|1}}
+{{patchnote|Character| |H|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |63|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:73|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |73|1}}
+{{patchnote|Character| |I|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|74:74|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |74|1}}
+{{patchnote|Character| |J|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |80|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:75|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |75|1}}
+{{patchnote|Character| |K|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |89|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:76|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |76|1}}
+{{patchnote|Character| |L|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |98|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:77|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |77|1}}
+{{patchnote|Character| |M|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |107|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:78|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |78|1}}
+{{patchnote|Character| |N|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |116|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:79|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |79|1}}
+{{patchnote|Character| |O|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |125|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:80|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |80|1}}
+{{patchnote|Character| |P|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:81|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |81|1}}
+{{patchnote|Character| |Q|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |143|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|74:82|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |82|1}}
+{{patchnote|Character| |R|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |153|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:83|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |83|1}}
+{{patchnote|Character| |S|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |162|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:84|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |84|1}}
+{{patchnote|Character| |T|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |171|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:85|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |85|1}}
+{{patchnote|Character| |U|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |180|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:86|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |86|1}}
+{{patchnote|Character| |V|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |189|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:87|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |87|1}}
+{{patchnote|Character| |W|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |198|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:88|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |88|1}}
+{{patchnote|Character| |X|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |207|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:89|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |89|1}}
+{{patchnote|Character| |Y|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |216|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:90|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |90|1}}
+{{patchnote|Character| |Z|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |225|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:91|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |91|1}}
+{{patchnote|Character| |[|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |223|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|74:92|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |92|1}}
+{{patchnote|Character| |\|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |243|1}}
+{{patchnote|Y| |1|1}}
+{{patchnote|Width| |5|1}}
+{{patchnote|Height| |58|1}}
+{{patchnote|Advance| |5|1}}
+{{patchnote/bold|74:93|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |93|1}}
+{{patchnote|Character| |]|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |123|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:94|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |94|1}}
+{{patchnote|Character| |^|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |46|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |17|1}}
+{{patchnote|Height| |17|1}}
+{{patchnote|Advance| |17|1}}
+{{patchnote/bold|74:95|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |95|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |174|1}}
+{{patchnote|Y| |12|1}}
+{{patchnote|Width| |7|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |7|1}}
+{{patchnote/bold|74:96|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |96|1}}
+{{patchnote|Character| |`|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |11|1}}
+{{patchnote|Y| |55|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|74:97|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |97|1}}
+{{patchnote|Character| |a|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:98|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |98|1}}
+{{patchnote|Character| |b|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |9|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:99|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |99|1}}
+{{patchnote|Character| |c|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:100|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |100|1}}
+{{patchnote|Character| |d|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |27|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:101|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |101|1}}
+{{patchnote|Character| |e|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |36|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:102|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |102|1}}
+{{patchnote|Character| |f|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |45|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:103|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |103|1}}
+{{patchnote|Character| |g|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |54|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:104|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |104|1}}
+{{patchnote|Character| |h|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |63|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:105|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |105|1}}
+{{patchnote|Character| |i|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |72|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|74:106|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |106|1}}
+{{patchnote|Character| |j|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |80|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:107|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |107|1}}
+{{patchnote|Character| |k|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |89|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:108|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |108|1}}
+{{patchnote|Character| |l|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |98|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:109|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |109|1}}
+{{patchnote|Character| |m|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |107|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:110|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |110|1}}
+{{patchnote|Character| |n|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |116|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:111|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |111|1}}
+{{patchnote|Character| |o|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |125|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:112|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |112|1}}
+{{patchnote|Character| |p|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |134|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:113|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |113|1}}
+{{patchnote|Character| |q|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |143|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|74:114|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |114|1}}
+{{patchnote|Character| |r|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |153|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:115|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |115|1}}
+{{patchnote|Character| |s|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |162|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:116|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |116|1}}
+{{patchnote|Character| |t|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |171|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:117|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |117|1}}
+{{patchnote|Character| |u|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |180|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:118|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |118|1}}
+{{patchnote|Character| |v|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |189|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:119|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |119|1}}
+{{patchnote|Character| |w|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |198|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:120|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |120|1}}
+{{patchnote|Character| |x|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |207|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:121|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |121|1}}
+{{patchnote|Character| |y|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |216|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:122|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |122|1}}
+{{patchnote|Character| |z|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |225|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:123|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |123|1}}
+{{patchnote|Character| |{|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |156|1}}
+{{patchnote|Y| |14|1}}
+{{patchnote|Width| |15|1}}
+{{patchnote|Height| |16|1}}
+{{patchnote|Advance| |15|1}}
+{{patchnote/bold|74:124|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |124|1}}
+{{patchnote|Character| |||1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |59|1}}
+{{patchnote|Y| |55|1}}
+{{patchnote|Width| |15|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |15|1}}
+{{patchnote/bold|74:125|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |125|1}}
+{{patchnote|Character| |}|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |82|1}}
+{{patchnote|Y| |61|1}}
+{{patchnote|Width| |91|1}}
+{{patchnote|Height| |11|1}}
+{{patchnote|Advance| |91|1}}
+{{patchnote/bold|74:126|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |126|1}}
+{{patchnote|Character| |~|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |26|1}}
+{{patchnote|Y| |55|1}}
+{{patchnote|Width| |15|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |15|1}}
+{{patchnote/bold|74:20174|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |20174|1}}
+{{patchnote|Character| |从|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |33|1}}
+{{patchnote|Y| |77|1}}
+{{patchnote|Width| |20|1}}
+{{patchnote|Height| |20|1}}
+{{patchnote|Advance| |20|1}}
+{{patchnote/bold|74:21015|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |21015|1}}
+{{patchnote|Character| |列|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|Y| |72|1}}
+{{patchnote|Width| |30|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Advance| |30|1}}
+{{patchnote/bold|74:21315|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |21315|1}}
+{{patchnote|Character| |千|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |136|1}}
+{{patchnote|Y| |28|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|74:23567|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |23567|1}}
+{{patchnote|Character| |小|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |103|1}}
+{{patchnote|Y| |29|1}}
+{{patchnote|Width| |29|1}}
+{{patchnote|Height| |27|1}}
+{{patchnote|Advance| |29|1}}
+{{patchnote/bold|74:33150|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |33150|1}}
+{{patchnote|Character| |腾|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |95|1}}
+{{patchnote|Y| |83|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |14|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|74:35488|0}}
+{{patchnote|Font| |74|1}}
+{{patchnote|Code point| |35488|1}}
+{{patchnote|Character| |誠|1}}
+{{patchnote|Page| |assets/graphics/1x/font-74.png|1}}
+{{patchnote|X| |227|1}}
+{{patchnote|Y| |31|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |12|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|75:32|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |32|1}}
+{{patchnote|Character| | |1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|75:33|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |33|1}}
+{{patchnote|Character| |!|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |192|1}}
+{{patchnote|Y| |25|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|75:34|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |34|1}}
+{{patchnote|Character| |"|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |137|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |19|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |19|1}}
+{{patchnote/bold|75:35|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |35|1}}
+{{patchnote|Character| |#|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |241|1}}
+{{patchnote|Width| |15|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |15|1}}
+{{patchnote/bold|75:37|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |37|1}}
+{{patchnote|Character| |%|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |228|1}}
+{{patchnote|Y| |25|1}}
+{{patchnote|Width| |12|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |12|1}}
+{{patchnote/bold|75:38|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |38|1}}
+{{patchnote|Character| |&|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |186|1}}
+{{patchnote|Y| |51|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|75:39|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |39|1}}
+{{patchnote|Character| |'|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |211|1}}
+{{patchnote|Y| |25|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|75:40|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |40|1}}
+{{patchnote|Character| |(|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |197|1}}
+{{patchnote|Y| |40|1}}
+{{patchnote|Width| |5|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |5|1}}
+{{patchnote/bold|75:41|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |41|1}}
+{{patchnote|Character| |)|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |202|1}}
+{{patchnote|Y| |40|1}}
+{{patchnote|Width| |4|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |4|1}}
+{{patchnote/bold|75:42|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |42|1}}
+{{patchnote|Character| |*|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |182|1}}
+{{patchnote|Y| |38|1}}
+{{patchnote|Width| |9|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |9|1}}
+{{patchnote/bold|75:43|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |43|1}}
+{{patchnote|Character| |+|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |160|1}}
+{{patchnote|Y| |44|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |11|1}}
+{{patchnote|Advance| |14|1}}
+{{patchnote/bold|75:44|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |44|1}}
+{{patchnote|Character| |,|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |201|1}}
+{{patchnote|Y| |25|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|75:45|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |45|1}}
+{{patchnote|Character| |-|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |218|1}}
+{{patchnote|Y| |25|1}}
+{{patchnote|Width| |6|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |6|1}}
+{{patchnote/bold|75:46|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |46|1}}
+{{patchnote|Character| |.|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |228|1}}
+{{patchnote|Y| |6|1}}
+{{patchnote|Width| |3|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |3|1}}
+{{patchnote/bold|75:47|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |47|1}}
+{{patchnote|Character| |/|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |101|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |6|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |6|1}}
+{{patchnote/bold|75:48|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |48|1}}
+{{patchnote|Character| |0|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |74|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:49|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |49|1}}
+{{patchnote|Character| |1|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |3|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |7|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |7|1}}
+{{patchnote/bold|75:50|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |50|1}}
+{{patchnote|Character| |2|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |10|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:51|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |51|1}}
+{{patchnote|Character| |3|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |18|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:52|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |52|1}}
+{{patchnote|Character| |4|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |26|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:53|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |53|1}}
+{{patchnote|Character| |5|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |34|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:54|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |54|1}}
+{{patchnote|Character| |6|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |42|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:55|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |55|1}}
+{{patchnote|Character| |7|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |50|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:56|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |56|1}}
+{{patchnote|Character| |8|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |58|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:57|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |57|1}}
+{{patchnote|Character| |9|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |66|1}}
+{{patchnote|Y| |42|1}}
+{{patchnote|Width| |8|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |8|1}}
+{{patchnote/bold|75:58|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |58|1}}
+{{patchnote|Character| |:|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |217|1}}
+{{patchnote|Y| |6|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|75:59|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |59|1}}
+{{patchnote|Character| |;|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |180|1}}
+{{patchnote|Y| |25|1}}
+{{patchnote|Width| |10|1}}
+{{patchnote|Height| |13|1}}
+{{patchnote|Advance| |10|1}}
+{{patchnote/bold|75:60|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |60|1}}
+{{patchnote|Character| |<|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |156|1}}
+{{patchnote|Y| |48|1}}
+{{patchnote|Width| |2|1}}
+{{patchnote|Height| |2|1}}
+{{patchnote|Advance| |2|1}}
+{{patchnote/bold|75:61|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |61|1}}
+{{patchnote|Character| |=|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |156|1}}
+{{patchnote|Y| |44|1}}
+{{patchnote|Width| |2|1}}
+{{patchnote|Height| |11|1}}
+{{patchnote|Advance| |2|1}}
+{{patchnote/bold|75:62|0}}
+{{patchnote|Font| |75|1}}
+{{patchnote|Code point| |62|1}}
+{{patchnote|Character| |>|1}}
+{{patchnote|Page| |assets/graphics/1x/font-75.png|1}}
+{{patchnote|X| |160|1}}
+{{patchnote|Y| |48|1}}
+{{patchnote|Width| |14|1}}
+{{patchnote|Height| |2|1}}
+{{patchnote|Advance| |14|1}}
+|}
+
+</div></div>

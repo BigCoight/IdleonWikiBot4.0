@@ -1,0 +1,828 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Vault Upgrade}}
+{{patchnote/bold|Bigger Damage|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote/bold|Extra levels|1}}
+{{patchnote|1| |1) 1 · 2) 25|2}}
+{{patchnote|2| |1) 1 · 2) 50|2}}
+{{patchnote|3| |1) 1 · 2) 100|2}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Natural Talent|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) These talent points are just for the 1st Tab.|1}}
+{{patchnote/bold|Monster Tax|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Wicked Smart|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Bullseye|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) As a Beginner you... wait, why are you a beginner? Go get a class! · 2) As a Warrior, you get most of your Accuracy from the WIS stat! · 3) As an Archer, you get most of your Accuracy from the STR stat! · 4) As a Mage, you get most of your Accuracy from the AGI stat!|1}}
+{{patchnote/bold|Steel Guard|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Evolving Talent|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) These talent points are just for the 2nd Tab.|1}}
+{{patchnote/bold|Massive Whirl|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Rapid Arrows|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Dual Fireballs|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Weapon Craft|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) You can actually craft from ANYWHERE! Open your Codex, go to Quik Ref tab, then click Anvil! Boom!|1}}
+{{patchnote/bold|Carry Capacity|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Seriously, craft the Max Carry Bags at the anvil whenever you can! Being able to carry 1000s of items in each slot is baller!|1}}
+{{patchnote/bold|Baby on Board|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Create more characters at the Main Menu! Open MENU\SWAP PLAYERS\ PLAYER MENU in the top left corner! Ez Pz!|1}}
+{{patchnote/bold|Major Discount|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |4|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Bored to Death|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) POW 10 means Power of 10. So you get more bonus at 100, 1000, and so on! ALSO, this counts kills from ALL your players!|1}}
+{{patchnote/bold|Knockout!|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) A Knockout, or KO, is when you kill the target monster in a single hit using your bare hands, no weapon equipped!|1}}
+{{patchnote/bold|Stamp Bonanza|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Mining Payday$|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) This bonus INCREASES for every ore you mine! It also counts ores mined from any player, so go make a 2nd player!|1}}
+{{patchnote/bold|Drops for Days|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Happy Doggy|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) He a happy boi!|1}}
+{{patchnote/bold|Slice N Dice|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) POW 10 means Power of 10. So you get more bonus at 100, 1000, and so on! ALSO, this counts kills from ALL your players!|1}}
+{{patchnote/bold|Go Go Secret Owl|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Orion the Owl can be found in the SECRET portal on the Bored Beans map! Ok, it's not really a secret, but like whatever...|1}}
+{{patchnote/bold|Boss Decimation|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Sleepy Time|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Production Revolution|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Click the PRODUCE tab at the anvil, it will flash if you haven't found it yet!|1}}
+{{patchnote/bold|Statue Bonanza|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Beeg Forge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Stick Snapping|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) POW 10 means Power of 10. So you get more bonus at 100, 1000, and so on! ALSO, this counts kills from ALL your players!|1}}
+{{patchnote/bold|Liquid Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Bug Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Fish Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Dirty Money|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|32|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Can't find poops? The sewer entrance is literally where you started the game!|1}}
+{{patchnote/bold|Vault Mastery|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Storage Slots|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Recipe for Profit|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Talk to Grasslands Gary in World 1 town, then UNLOCKS in the top right. Spend trophies from completing tasks to get new Anvil Recipes!|1}}
+{{patchnote/bold|Schoolin' the Fish$|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) You don't know how to fish? World 2 my friend, left of town can't miss it!|1}}
+{{patchnote/bold|Straight to Storage|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Bubble Money|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) This bonus only counts the first 100 Levels of each bubble. Sorry endgamers, those big ahh bubbles you got dont count!|1}}
+{{patchnote/bold|Drip Drip Drip|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Active Learning|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Stunning Talent|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Bug Power En Masse$|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Vial Overtune|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Find vials in the 3rd tab at the top of ALCHEMY!|1}}
+{{patchnote/bold|Active Murdering|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Card Retirement|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) These are the first of MANY cards you will turn passive! You'll find more ways in the RIFT in World 4!|1}}
+{{patchnote/bold|Go Go Secret Kangaroo Mouse|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Poppy the Kangaroo Mouse is over at the SECRET oasis, buy the Map from the bottom of the World 2 town shop to go find them!!!|1}}
+{{patchnote/bold|All Armoured Up|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Daily Mailbox|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Buildie Sheepie|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) Construction is a World 3 feature. Sheepies are also World 3. Just tellin' ya incase you're still in World 2!|1}}
+{{patchnote/bold|Quest KAPOW!|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) This star talent tracks how many different quests you've done on ANY player. No need to do the same quest twice!!!|1}}
+{{patchnote/bold|Critters 'n Souls|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)|1) These will become a LOT easier to collect after building the Automation Arm in Construction! A LOT less running around!|1}}
+{{patchnote/bold|Slight Do-Over|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Duplicate Entries|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Special Talent|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Kitchen Dream-mare|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |6|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Lab Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Foraging Forever|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Teh TOM|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Pet Punchies|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Breeding Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Cooking Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|61|1}}
+{{patchnote/bold|Extra levels|1}}
+{{patchnote|1| |1) 1 · 2) 25|2}}
+{{patchnote|2| |1) 1 · 2) 50|2}}
+{{patchnote|3| |1) 2 · 2) 100|2}}
+{{patchnote|4| |1) 3 · 2) 200|2}}
+{{patchnote|5| |1) 5 · 2) 300|2}}
+{{patchnote|6| |1) 7 · 2) 400|2}}
+{{patchnote|7| |1) 10 · 2) 450|2}}
+{{patchnote|Every levels|(no such field)|1) 25 · 2) 5|1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Vault Mastery II|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Speedy Sailing|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.1|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Artifact Find Chance|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.2100000000000002|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Skulltrick|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.3310000000000004|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Go Go Bubba the Seal|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |10|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.4641000000000004|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Ocean Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.6105100000000006|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Sailing Loot|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.7715610000000008|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Mega Bits|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |5|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|1.9487171000000012|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Gamer Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|2.1435888100000016|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Collection Cashout|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|2.357947691000002|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Divinity Points|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|2.5937424601000023|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Divine Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|2.8531167061100025|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Smarter Villagers|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|3.138428376721003|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Super Slab|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|3.452271214393104|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Better Captains|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|3.7974983358324144|1}}
+{{patchnote|Hints|(no such field)|1) Captains gain EXP at the end of each sailing voyage, based on how far the trip was. Leveling them up increases their bonuses, as shown in the CREW tab.|1}}
+{{patchnote/bold|Big Blessings|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|4.177248169415656|1}}
+{{patchnote|Hints|(no such field)|1) Divinity Blessings are the passive, permanent upgrades that each Divinity has. You'll see them underneath the MINOR bonus description of each Divinity.|1}}
+{{patchnote/bold|Farming Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|4.594972986357222|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Croppius Evolvius|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |8|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|5.054470284992945|1}}
+{{patchnote|Hints|(no such field)|1) Crop Evo chance is the chance that a crop evolves to the next type. You want this to happen so you can collect more and more crop types, for bigger bonuses!|1}}
+{{patchnote/bold|Properly Funded Research|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|5.55991731349224|1}}
+{{patchnote|Hints|(no such field)|1) The Crop Depot bonuses can be found by clicking on the Scientist Blobulyte. He's the one with the giant pencil, left of the Farmer's Market!|1}}
+{{patchnote/bold|Raw Damage|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|6.115909044841464|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Finders Keepers|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|6.727499949325611|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Sneaking Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|7.400249944258173|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|White Essentials|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|8.14027493868399|1}}
+{{patchnote|Hints|(no such field)|1) You can find the Summoning Upgrades by clicking on the floating White Stone. It's on the left side of the World 6 town map!|1}}
+{{patchnote/bold|Summoning Knowledge|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|8.95430243255239|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Bigger Better Beans|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |2|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|9.84973267580763|1}}
+{{patchnote|Hints|(no such field)|1) Get Magic Beans by buying the 'Crop Transfer Ticket' from W6 Town Shop, and dropping it on Legumulyte found in the Mama Troll map deep in the Bamboo Forest of World 6!|1}}
+{{patchnote/bold|24 Karat Foods|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|10.834705943388395|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Rest of the Essentials|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)|89|1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|11.918176537727234|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Topheavy Charms|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|13.10999419149996|1}}
+{{patchnote|Hints|(no such field)| |1}}
+{{patchnote/bold|Vault Mastery III|0}}
+{{patchnote/bold|Bonus curve|1}}
+{{patchnote|Kind| |add|2}}
+{{patchnote|Per| |1|2}}
+{{patchnote|Mastery|(no such field)| |1}}
+{{patchnote|Extra levels|(no such field)| |1}}
+{{patchnote|Every levels|(no such field)| |1}}
+{{patchnote|Cost multiplier|(no such field)|14.420993610649957|1}}
+{{patchnote|Hints|(no such field)| |1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

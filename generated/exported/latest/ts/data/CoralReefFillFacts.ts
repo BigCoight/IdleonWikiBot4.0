@@ -23,6 +23,21 @@ export const initCoralReefFillFacts = () => {
             }
         }),
         new CoralReefFillBase(1, <CoralReefFillModel>{
+            "coral": 1,
+            "mark": "{",
+            "expression": "c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[13][1])",
+            "perLevel": 1,
+            "curve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            }
+        }),
+        new CoralReefFillBase(2, <CoralReefFillModel>{
             "coral": 4,
             "mark": "}",
             "expression": "Math.ceil(c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[13][4])/4)",
@@ -37,7 +52,7 @@ export const initCoralReefFillFacts = () => {
                 "round": ""
             }
         }),
-        new CoralReefFillBase(2, <CoralReefFillModel>{
+        new CoralReefFillBase(3, <CoralReefFillModel>{
             "coral": 4,
             "mark": "{",
             "expression": "3*c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[13][4])",

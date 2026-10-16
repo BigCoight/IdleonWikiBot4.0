@@ -1,0 +1,44 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Event Shop Lineup}}
+{{patchnote/bold|0|0}}
+{{patchnote|Upgrade index| |10|1}}
+{{patchnote|Upgrade| |Storage Chest|1}}
+{{patchnote/bold|1|0}}
+{{patchnote|Upgrade index| |7|1}}
+{{patchnote|Upgrade| |Gilded Vote Button|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Upgrade index| |53|1}}
+{{patchnote|Upgrade| |Dough Roller|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Upgrade index| |30|1}}
+{{patchnote|Upgrade| |King of the Rack|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Upgrade index| |19|1}}
+{{patchnote|Upgrade| |Smiley Statue|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Upgrade index| |13|1}}
+{{patchnote|Upgrade| |Ribbon Connoisseur|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Upgrade index| |55|1}}
+{{patchnote|Upgrade| |Boat Discount|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Upgrade index| |37|1}}
+{{patchnote|Upgrade| |Rift Guy Sticker|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Upgrade index| |51|1}}
+{{patchnote|Upgrade| |Elegant Ribbons|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Upgrade index| |43|1}}
+{{patchnote|Upgrade| |Magnate Exotica|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Upgrade index| |54|1}}
+{{patchnote|Upgrade| |Bejeweled Ladle|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Upgrade index| |52|1}}
+{{patchnote|Upgrade| |Fishmaxxing|1}}
+|}
+
+</div></div>

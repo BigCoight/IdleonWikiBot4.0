@@ -1,0 +1,53 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sneaking Twin}}
+{{patchnote/bold|0|0}}
+{{patchnote/bold|1|0}}
+{{patchnote|Start floor| |2|1}}
+{{patchnote|Untie required| |10|1}}
+{{patchnote|Untie bar x offset| |200|1}}
+{{patchnote/bold|2|0}}
+{{patchnote|Start floor| |3|1}}
+{{patchnote|Untie required| |60|1}}
+{{patchnote|Untie bar x offset| |650|1}}
+{{patchnote/bold|3|0}}
+{{patchnote|Start floor| |4|1}}
+{{patchnote|Untie required| |750|1}}
+{{patchnote|Untie bar x offset| |150|1}}
+{{patchnote/bold|4|0}}
+{{patchnote|Start floor| |4|1}}
+{{patchnote|Untie required| |3000|1}}
+{{patchnote|Untie bar x offset| |350|1}}
+{{patchnote/bold|5|0}}
+{{patchnote|Start floor| |5|1}}
+{{patchnote|Untie required| |17000|1}}
+{{patchnote|Untie bar x offset| |720|1}}
+{{patchnote/bold|6|0}}
+{{patchnote|Start floor| |6|1}}
+{{patchnote|Untie required| |80000|1}}
+{{patchnote|Untie bar x offset| |180|1}}
+{{patchnote/bold|7|0}}
+{{patchnote|Start floor| |6|1}}
+{{patchnote|Untie required| |500000|1}}
+{{patchnote|Untie bar x offset| |600|1}}
+{{patchnote/bold|8|0}}
+{{patchnote|Start floor| |6|1}}
+{{patchnote|Untie required| |1500000|1}}
+{{patchnote|Untie bar x offset| |760|1}}
+{{patchnote/bold|9|0}}
+{{patchnote|Start floor| |7|1}}
+{{patchnote|Untie required| |7000000|1}}
+{{patchnote|Untie bar x offset| |300|1}}
+{{patchnote/bold|10|0}}
+{{patchnote|Start floor| |10|1}}
+{{patchnote|Untie required| |30000000|1}}
+{{patchnote|Untie bar x offset| |170|1}}
+{{patchnote/bold|11|0}}
+{{patchnote|Start floor| |11|1}}
+{{patchnote|Untie required| |200000000|1}}
+{{patchnote|Untie bar x offset| |650|1}}
+|}
+
+</div></div>

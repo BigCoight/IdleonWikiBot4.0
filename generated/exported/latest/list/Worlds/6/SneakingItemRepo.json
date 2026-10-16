@@ -567,6 +567,15 @@
     "unreadColumn5": "1"
   },
   {
+    "internalName": "NjSym3",
+    "kind": "symbol",
+    "name": "Supra Symbol",
+    "particleHue": "4",
+    "chanceMultiplier": "50",
+    "description": "Hold down for a { chance to boost this slot to Lv }. Charms here will then give a $x higher bonus!",
+    "unreadColumn5": "1"
+  },
+  {
     "internalName": "NjTrP0",
     "kind": "pristineCharm",
     "name": "Sparkle Log",

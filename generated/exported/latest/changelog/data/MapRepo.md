@@ -1,8 +1,12 @@
 # Map — Misc
 
-1.21 → 1.22. *1 changed.*
+1.22 → 1.23. *1 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-|  | **Jellofish Fields  (uAquaB5)** | | |
-| | Main npc |  | Jelly |
+|  | **Ancient Fissure  (uAquaB9)** | | |
+| | *1 more, not shown* | | |
+|  | **Molten Edge  (uAquaB10)** | | |
+| | Name | fillername | Molten Edge |
+| | Afk target side |  | Spelunking6 |
+| | Transitions | -- | -- |

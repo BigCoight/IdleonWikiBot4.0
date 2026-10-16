@@ -1,6 +1,6 @@
 # GamingStatType
 
-42 rules, rewritten from the game bundle.
+44 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,7 +8,9 @@
 
 - [AcornShopBonus](#acornshopbonus)
 - [AcornShopCost](#acornshopcost)
+- [BlackStarsLEFT](#blackstarsleft)
 - [BoxCost](#boxcost)
+- [CanWeDoubleBlackstar](#canwedoubleblackstar)
 - [ExtraLuckFromEvo](#extraluckfromevo)
 - [FertilizerUpgCosts](#fertilizerupgcosts)
 - [GamingExpPCT](#gamingexppct)
@@ -78,6 +80,21 @@ if t == 2 then 4 + save.OptionsListAccount[415] + 3
 
 **Reads:** `GamingSprout`, `OptionsListAccount`  
 
+### BlackStarsLEFT
+
+```python
+cache.DNSM.PaletteDNz = 0
+for index in range(37):
+    cache.DNSM.PaletteDNz += save.Spelunk[49][index]
+return round(
+    MenagerieStuff("BlackStarsOwned", 0, 0)
+    - cache.DNSM.PaletteDNz
+)
+```
+
+**Uses:** `MenagerieStuff`  
+**Reads:** `DNSM`, `Spelunk`  
+
 ### BoxCost
 
 **Inputs:** `t`
@@ -88,6 +105,12 @@ CustomLists.GamingBoxes[floor(t)][1]
 ```
 
 **Reads:** `CustomLists`  
+
+### CanWeDoubleBlackstar
+
+```python
+1
+```
 
 ### ExtraLuckFromEvo
 
@@ -417,6 +440,11 @@ if cache.DNSM.PaletteBonz is not set or t == -1:
             cache.DNSM.PaletteBonz[index] *= (2
               + 0.5 * GamingStatType("SuperBitType", 59, 0))
         cache.DNSM.PaletteBonz[index] *= (1 + Thingies("LegendPTS_bonus", 10, 0) / 100)
+            * max(
+                1, 1
+                + save.Spelunk[49][index]
+                + floor(save.Spelunk[49][index] / 2)
+            )
             * (1 + 0.5 * Spelunk("DoWeHaveLoreN1", 8, 0))
     cache.DNSM.PaletteBonz.push(round(cache.DNSM.PaletteDNz))
     if cache.DNSM.PaletteDNz is set:

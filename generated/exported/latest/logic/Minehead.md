@@ -65,6 +65,7 @@
     )
     * (1 + ResearchStuff("Grid_Bonus", 167, 0) / 100)
     * (1 + 50 * save.Sailing[3][38] / 100)
+    * (1 + Thingies("LegendPTS_bonus", 40, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 9, 0) / 100)
 ```
 
@@ -371,12 +372,13 @@ ResearchStuff("Grid_Bonus", 129, 0)
             Minehead("UpgradeQTY", 5, 0)
             + Minehead("UpgradeQTY", 22, 0)
             + Minehead("UpgradeQTY", 28, 0) * getLOG(save.Research[7][6])
-            + ArcadeBonus(62 = +{% Minehead Currency)
             + Thingies("DancingCoralBonus", 5, 0)
         ) / 100
     )
     * (1 + Minehead("Button_Bonuses", 1, 0) / 100)
+    * (1 + ArcadeBonus(62 = }x Minehead Currency) / 100)
     * (1 + AtomCollider("AtomBonuses", 13, 0) / 100)
+    * (1 + Thingies("LegendPTS_bonus", 40, 0) / 100)
     * (
         1
         + (
@@ -595,11 +597,12 @@ CustomLists.Research[10 = MineheadID][floor(t)]
 **Inputs:** `t`
 
 ```python
-round(min(40, max(1, 1 - (min(1, GamingStatType("SuperBitType", 66, 0)) + (min(1, Dreamstuff("CloudBonus", 41)) + Ninja("EmporiumBonus", 45, 0)))
+round(min(40, max(1, 1 - (min(1, GamingStatType("SuperBitType", 66, 0)) + (min(1, Dreamstuff("CloudBonus", 41)) + (Ninja("EmporiumBonus", 45, 0) + min(3, ceil(save.Spelunk[18][40] / 2)))))
   + (floor(t / 3) + (floor(t / 7) + (floor(t / 13) + min(1, floor(t / 15)) + floor(t / 17)))))))
 ```
 
 **Uses:** `Dreamstuff`, `GamingStatType`, `Ninja`  
+**Reads:** `Spelunk`  
 
 ### Tiles_RowCol
 
@@ -683,11 +686,14 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 **Inputs:** `t`
 
 ```python
-CustomLists.MineheadUPG[floor(t)][3]
+if round(t) in save.Spelunk[51] then 2
+    * CustomLists.MineheadUPG[floor(t)][3]
+    * save.Research[8][floor(t)]
+    else CustomLists.MineheadUPG[floor(t)][3]
     * save.Research[8][floor(t)]
 ```
 
-**Reads:** `CustomLists`, `Research`  
+**Reads:** `CustomLists`, `Research`, `Spelunk`  
 
 ### WepPowDmgPCT
 

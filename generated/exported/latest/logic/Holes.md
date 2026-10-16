@@ -1818,7 +1818,7 @@ return max(1, cache.DNSM.HoleozDxp)
     * save.Holes[3][floor(t)]
     * (1 + save.Holes[23][floor(t)])
     * (1 + FarmingStuffs("ExoticBonusQTY", 51, 0) / 100)
-    * (1 + ArcadeBonus(38 = +{% Villager XP multi) / 100)
+    * (1 + ArcadeBonus(38 = }x Villager XP multi) / 100)
     * (1 + Summoning("GrimoireUpgBonus", 29, 0) / 100)
     * (1 + ArcaneType("ArcaneUpgBonus", 32, 0) / 100)
     * (
