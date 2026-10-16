@@ -1,0 +1,120 @@
+"""The Luminous Menagerie: its code facts, repositories and data page.
+
+The cost growth reader is checked on a snippet written the way the minified
+bundle writes it; the repositories and the page on build 1.23, against the
+game's own screen at rank 12 (``.claude/context/menagerie-1.23.png``).
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.extract.facts import FactNotFound, pointed
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.wiki.cost_formula import at, total
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROWTH
+from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
+from idleonwikibot.repos.world7.menagerie_mission_repo import MenagerieMissionRepo
+from idleonwikibot.repos.world7.menagerie_rank_repo import MenagerieRankRepo
+from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
+from idleonwikibot.subjects.menagerie import Menagerie
+
+GROWTH = (
+    'if("CostExponent"==e)return D.contains(["8","10","12"],""+i)?35:D.contains(["17","5","2"],""+i)?22.8'
+    ':6==i?3.5:D.contains(["0","1","7"],""+i)?{}:1.3;'
+)
+
+
+def block(branch: str) -> bytes:
+    return f"q._customBlock_MenagerieStuff=function(e,t,i){{{branch}return 0}};".encode()
+
+
+def read_growth(code: bytes) -> object:
+    """The cost growth fact read from ``code``, pointed at its branch as the facts pass points it."""
+    return MENAGERIE_COST_GROWTH.read(pointed(parse(code), code, MENAGERIE_COST_GROWTH.at, None), code)
+
+
+def test_the_cost_growth_is_read() -> None:
+    code = block(GROWTH.format("2.1"))
+    record = read_growth(code)
+    assert record == {
+        "groups": [
+            {"boosts": [8, 10, 12], "growth": 35.0}, {"boosts": [17, 5, 2], "growth": 22.8},
+            {"boosts": [6], "growth": 3.5}, {"boosts": [0, 1, 7], "growth": 2.1},
+        ],
+        "otherwise": 1.3,
+    }
+
+
+def test_a_growth_of_another_shape_is_refused() -> None:
+    code = block(GROWTH.format("Math.sqrt(i)"))
+    with pytest.raises(FactNotFound):
+        read_growth(code)
+
+
+@pytest.fixture(scope="module")
+def build(extracted: Callable[[str], Version]) -> Loader:
+    return Loader.for_version(extracted("1.23"))
+
+
+def test_build_123_lists_every_row(build: Loader) -> None:
+    assert len(build.get(MenagerieMissionRepo).by_key) == 33
+    assert len(build.get(MenagerieUnlockRepo).by_key) == 25
+    assert len(build.get(MenagerieBoostRepo).by_key) == 25
+
+
+def test_build_123_missions_rise_a_step_a_claim(build: Loader) -> None:
+    first = build.get(MenagerieMissionRepo).by_key["0"]
+    # The screen at 8 claims: "Reach a Total Account LV of 20,000".
+    assert (first.base, first.step) == (4000, 2000)
+    assert first.base + first.step * 8 == 20000
+
+
+def test_build_123_unlocks_cost_as_the_screen_shows(build: Loader) -> None:
+    unlocks = build.get(MenagerieUnlockRepo).as_list
+    assert [one.cost for one in unlocks[:5]] == [10, 27, 82, 259, 793]
+    assert [one.rank for one in unlocks[5:10]] == [6, 7, 9, 11, 13]
+    assert str(unlocks[0].text) == "You can now find the Verisimilitude Artifacts"
+    assert unlocks[4].hover is None
+    # 1 in 5,000 with no Omega Ball owned, before Drop Rarity.
+    assert unlocks[6].odds == 5000
+
+
+def test_build_123_boosts_cost_as_the_screen_shows(build: Loader) -> None:
+    boosts = build.get(MenagerieBoostRepo).as_list
+    # The screen: Lv 2 costs 31, Lv 1 costs 32, then 37, 100 and 253 at Lv 0.
+    shown = [(0, 2), (1, 1), (2, 0), (3, 0), (4, 0)]
+    assert [round(at(boosts[one].cost_formula, level)) for one, level in shown] == [31, 32, 37, 100, 253]
+    # Levels 0 and 1 of the first boost, by hand: 5 + (3 + 1 + 5 × 2.1).
+    assert total(boosts[0].cost_formula, 0, 2) == pytest.approx(19.5)
+    assert [one.rank for one in boosts[4:8]] == [5, 6, 8, 10]
+
+
+def test_build_123_ranks_take_the_shells_the_rule_gives(build: Loader) -> None:
+    ranks = build.get(MenagerieRankRepo).as_list
+    assert [one.shells for one in ranks[:4]] == [1, 2, 2, 3]
+    assert (ranks[8].shells, ranks[10].shells, ranks[22].shells, ranks[45].shells) == (4, 5, 8, 14)
+    assert ranks[-1].rank == 45
+    assert (ranks[-1].unlocks, ranks[-1].boosts) == (25, 25)
+    assert ranks[3].total_shells == 1 + 2 + 2
+
+
+def test_build_123_page(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
+    tables = page["_tables"]
+    assert {name: len(one["rows"]) for name, one in tables.items()} == {
+        "missions": 33, "unlocks": 25, "boosts": 25, "ranks": 46,
+    }
+    first = tables["missions"]["rows"][0]
+    assert first["requirement"] == {"kind": "add", "per": 2000, "base": 4000, "counter": "claim"}
+    assert first["picture_file"] == "Menagerie Mission 1.png"
+    rank_one = next(one for one in tables["ranks"]["rows"] if one["rank"] == 1)
+    assert rank_one["unlock_text"] == "You can now find the Verisimilitude Artifacts"
+    labels = [one[0] for one in tables["ranks"]["atLevel"]["outputs"]]
+    assert labels == ["Shells for the next rank", "Shells spent reaching it", "Unlocks open", "Boosts open"]
