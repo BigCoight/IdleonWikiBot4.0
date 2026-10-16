@@ -370,6 +370,7 @@ class SailingShips(Subject):
     def frame_rows(self) -> list[dict[str, Any]]:
         frames = list(self.source.repo(SailingShipFrameFacts).as_list)
         heads = [f"{max(1, int(one.level_from))}" + (" (with its grid square)" if one.needs_grid_square else "")
+                 + (" (with its Menagerie unlock)" if one.needs_menagerie_unlock else "")
                  for one in frames]
         return [{"key": "image", "what": "Image", "frame_heads": heads,
                  "frames": [{"tier": int(one.frame) + 1} for one in frames]}]

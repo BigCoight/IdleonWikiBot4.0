@@ -9,6 +9,11 @@ the slot::
     TerritoryInfo[14][9 + 4*k] = (75 + Math.pow(wave + cycle*rows + 4, 2)) * ...
 
 The expression is stored with the slot's variable as its input.
+
+With Crucible Mode (a Menagerie unlock) on (``OptionsListAccount[627]`` is 1) the
+health is that formula times ``1e5 * pow(1.03, this._GenINFO[66])``, ``_GenINFO[66]``
+being the round fought counted from the first wave (``wave + cycle*rows``);
+``hard_health`` holds that second formula.
 """
 
 from __future__ import annotations
@@ -22,6 +27,9 @@ from idleonwikibot.facts.shapes.holes import Named, Raw
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.base import Model
 
+#: What marks the second arena's formula: the round counted from the first wave.
+HARD_MARK = "_GenINFO"
+
 
 def _record(holes: dict[str, Any]) -> Record:
     """The health, kept as the bundle writes it, as a rule of the slot: of the
@@ -33,16 +41,28 @@ def _record(holes: dict[str, Any]) -> Record:
     formulas = {
         (slot, health) for slot, health in zip(holes["slot"], holes["health"], strict=True) if "Math.pow" in health
     }
-    if len(formulas) != 1:
-        raise FactNotFound(f"the arena's enemy health is computed in {len(formulas)} places, not one")
-    slot, health = formulas.pop()
-    return {"rules": {"health": {"inputs": [slot], "statements": [], "expression": health}}}
+    hard = {one for one in formulas if HARD_MARK in one[1]}
+    plain = formulas - hard
+    if len(plain) != 1 or len(hard) > 1:
+        raise FactNotFound(
+            f"the arena's enemy health is computed in {len(plain)} places, not one, and {len(hard)} harder ones"
+        )
+
+    def branch(slot: str, health: str) -> dict[str, Any]:
+        return {"inputs": [slot], "statements": [], "expression": health}
+
+    rules = {"health": branch(*plain.pop())}
+    if hard:
+        rules["hard_health"] = branch(*hard.pop())
+    return {"rules": rules}
 
 
 class RulesRecord(Model):
     """``PetArenaRulesRecord.rules``."""
 
     health: RuleBranch
+    #: The second arena, which the Menagerie unlocks; None before it.
+    hard_health: RuleBranch | None = None
 
 
 class PetArenaRulesRecord(Model):

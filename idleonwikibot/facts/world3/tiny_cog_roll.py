@@ -8,7 +8,8 @@ Each day the game fills an empty tiny slot with a cog it rolls::
 
 so the tier starts at 0 (a bonus can lift it, to at most ``startCap``), climbs
 one step at a time while a draw falls under ``climbChance``, at most ``climbs``
-times, and stops at ``tierCap``. Its kind is one of ``kinds`` letters, each as
+times (one more with the Menagerie unlock ``climbUnlock``: ``round(climbs +
+MenagerieStuff("UnlockOwned", climbUnlock))``), and stops at ``tierCap``. Its kind is one of ``kinds`` letters, each as
 likely. The tier digit is the game's T1 to T10, less one.
 """
 
@@ -18,14 +19,14 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Chance, Int
+from idleonwikibot.facts.shapes.holes import Chance, Int, Named
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
 
 def _record(holes: dict[str, Any]) -> Record:
     """The holes as the row: the last kind's index is one less than the kinds."""
-    kept = {name: value for name, value in holes.items() if name not in {"lastKind", "tierCap"}}
+    kept = {name: value for name, value in holes.items() if name not in {"lastKind", "tierCap", "limit"}}
     return {**kept, "kinds": holes["lastKind"] + 1, "tierCap": holes["tierCap"]}
 
 
@@ -38,7 +39,8 @@ TINY_COG_ROLL = Fact(
         pieces=(
             "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
             " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))",
-            "for ($_; $climbs > $_ && $climbChance > random.randomFloat(); $_)"
+            "for ($_, $_, $limit = round($climbs + MenagerieStuff(\"UnlockOwned\", $climbUnlock, 0));"
+            " $limit > $_ && $climbChance > random.randomFloat(); $_)"
             " DummyNumber2 = round(DummyNumber2 + 1)",
             "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))",
         ),
@@ -47,6 +49,8 @@ TINY_COG_ROLL = Fact(
             "gridBonus": Int(0, 999),
             "jellyBonus": Int(0, 999),
             "climbs": Int(1, 20),
+            "climbUnlock": Int(0, 99),
+            "limit": Named(),
             "climbChance": Chance(),
             "lastKind": Int(0, 25),
             "tierCap": Int(1, 20),

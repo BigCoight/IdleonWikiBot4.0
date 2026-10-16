@@ -8,10 +8,11 @@
                         if(2e7<=Divinity[24]) ... Divinity[24]-=2e7, .1>c.randomFloat() && unlock
     "DancingCoralBonus": perLevel * Math.max(0, TowerInfo[18+t] - 200)
     shrine max level:   Spelunk[4][6] > i-18 ? Math.round(... + 100 + ...)
-    Dancing Coral screen: this._DT1="Reef_Coral;Vibrant_Coral;...",this._DT1="BUY_THIS_DANCE_FOR_"+cost+"_"+name[s]
+    Dancing Coral screen: this._DT1="Reef_Coral;Vibrant_Coral;...",this._DT1="BUY_DANCE_FOR_"+cost+"_"+name[s]
 
-so each Kid upgrade costs ``base * position_growth ** t``, growing by its
-``level_growth`` per level; its bonus is ``per * level`` (``linear``) or
+so each Kid upgrade costs ``kid_cost_bases[t]`` (``base * position_growth ** t``
+for the first six; ``(2 * (t - 6) + step) ** (t - 6)`` for the ones the Menagerie
+added), growing by its ``level_growth`` per level; its bonus is ``per * level`` (``linear``) or
 ``most * level / (half + level)`` (``curve``); it unlocks at a total Divinity
 level; the first unlock costs ``first_cost`` Divinity points with a
 ``first_chance`` chance a try. Each Dancing Coral raises its shrine's max level
@@ -41,20 +42,32 @@ from idleonwikibot.models.world7.coral_rules import CoralRules
 LV = "OptionsListAccount[round($_ + 427)]"
 NUMBER = Number(0, 1e12)
 
-#: ``CoralKidUpgCost``: one upgrade's level grows the cost by its own factor.
+#: ``CoralKidUpgCost``: the first upgrades grow the cost by their own factor per level; the ones the
+#: Menagerie adds cost ``(2 * (t - first) + c) ** (t - first)``, grown per level by a factor of their own.
+LV_NEW = "OptionsListAccount[round($_ - $first + 616)]"
 COST = InBranch("Thingies", "CoralKidUpgCost", Pieces(
     (f"$_ == $special ? $base * pow($position, $_) * pow($special_growth, {LV})"
-     f" : $base * pow($position, $_) * pow($growth, {LV})",),
-    holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER},
+     f" : $_ < $first ? $base * pow($position, $_) * pow($growth, {LV})"
+     f" : ($_ == $late || $_ == $later) ? pow(($_ - $first) * 2 + $step_late, $_ - $first) * pow($growth_late, {LV_NEW})"
+     f" : pow(($_ - $first) * 2 + $step, $_ - $first) * pow($growth_new, {LV_NEW})",),
+    holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER,
+           "first": Int(1, 99), "late": Int(0, 99), "later": Int(0, 99), "step_late": Int(0, 99), "step": Int(0, 99),
+           "growth_late": NUMBER, "growth_new": NUMBER},
 ))
 
 #: ``CoralKidUpgBonus``: each upgrade's bonus, linear in its level or a curve.
 BONUS = OneOf((
     ("linear", f"{LV} * $per", {"per": NUMBER}),
     ("linear", f"round({LV} * $per)", {"per": NUMBER}),
+    ("none", "0", {}),
     ("one", f"round({LV})", {}),
     ("one", LV, {}),
     ("curve", f"{LV} / ({LV} + $half) * $most", {"half": NUMBER, "most": NUMBER}),
+    # The upgrades the Menagerie adds read their level from a place of their own.
+    ("linear", "round(OptionsListAccount[$at] * $per)", {"at": Int(0, 9999), "per": NUMBER}),
+    ("one", "round(OptionsListAccount[$at])", {"at": Int(0, 9999)}),
+    ("curve", "round(OptionsListAccount[$at] * $most / (OptionsListAccount[$at] + $half))",
+     {"at": Int(0, 9999), "half": NUMBER, "most": NUMBER}),
 ))
 BONUSES = InBranch("Thingies", "CoralKidUpgBonus", PerBranch(arm=BONUS, record=lambda read: {"read": read}))
 
@@ -73,8 +86,8 @@ FROM = InBranch("Thingies", "DancingCoralBonus", Pieces(
     holes={"from": NUMBER},
 ))
 DANCES = Pieces(
-    (Same('$$$, this._DT1 = $currencies, this._DT1 = "BUY_THIS_DANCE_FOR_" + $$$, $$$'),),
-    holes={"currencies": Text()}, anchor=Literal("BUY_THIS_DANCE_FOR_"),
+    (Same('$$$, this._DT1 = $currencies, this._DT1 = "BUY_DANCE_FOR_" + $$$, $$$'),),
+    holes={"currencies": Text()}, anchor=Literal("BUY_DANCE_FOR_"),
 )
 
 
@@ -82,6 +95,21 @@ def _bonus(arm: dict[str, Any]) -> dict[str, object]:
     if arm["kind"] == "curve":
         return {"kind": "curve", "most": arm["most"], "half": arm["half"]}
     return {"kind": "linear", "per": arm.get("per", 1.0)}
+
+
+def _growth(cost: dict[str, Any], at: int) -> float:
+    """The factor upgrade ``at``'s cost grows by per level."""
+    if at < cost["first"]:
+        return float(cost["special_growth"] if at == cost["special"] else cost["growth"])
+    return float(cost["growth_late"] if at in (cost["late"], cost["later"]) else cost["growth_new"])
+
+
+def _base(cost: dict[str, Any], at: int) -> float:
+    """Upgrade ``at``'s cost at level 0."""
+    if at < cost["first"]:
+        return float(cost["base"] * cost["position"] ** at)
+    step = cost["step_late"] if at in (cost["late"], cost["later"]) else cost["step"]
+    return float(((at - cost["first"]) * 2 + step) ** (at - cost["first"]))
 
 
 def _record(parts: dict[str, Any]) -> Record:
@@ -93,13 +121,16 @@ def _record(parts: dict[str, Any]) -> Record:
     read = parts["bonuses"]["read"]
     if list(read.keys) != [str(at) for at in range(len(read.keys))]:
         raise FactNotFound(f"CoralKidUpgBonus: branches out of order: {list(read.keys)}")
-    bonuses = [_bonus(arm) for arm in read.keys.values()] + [_bonus(read.otherwise)]
+    # The branches past the last upgrade return 0 (1.23); before that the last upgrade was the fall-through.
+    arms = [*read.keys.values(), read.otherwise]
+    bonuses = [_bonus(arm) for arm in arms if arm["kind"] != "none"]
     cost = parts["cost"]
     return {
         "dancing_currencies": [one for one in parts["dances"]["currencies"].split(";") if one],
         "kid_base": cost["base"],
         "kid_position_growth": cost["position"],
-        "kid_level_growth": [cost["special_growth"] if at == cost["special"] else cost["growth"] for at in range(len(bonuses))],
+        "kid_level_growth": [_growth(cost, at) for at in range(len(bonuses))],
+        "kid_cost_bases": [_base(cost, at) for at in range(len(bonuses))],
         "kid_bonuses": bonuses,
         "kid_unlock_levels": [float(one) for one in parts["unlocks"]["unlocks"].split(",")],
         "kid_first_cost": parts["first"]["cost"],

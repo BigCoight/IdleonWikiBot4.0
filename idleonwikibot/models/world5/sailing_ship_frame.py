@@ -15,6 +15,8 @@ class SailingShipFrame(Model):
     level_from: Count
     #: Whether the frame is drawn only once Research grid square 105 is owned.
     needs_grid_square: Flag = False
+    #: Whether it also needs the Menagerie unlock that adds the last frame.
+    needs_menagerie_unlock: Flag = False
 
     class Meta:
         match_on = "frame"

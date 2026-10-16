@@ -18,23 +18,23 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 
-#: The Tiny Cog roll as 1.22 writes it, cut to the function that holds it.
+#: The Tiny Cog roll as 1.23 writes it, cut to the function that holds it.
 ROLL = (
-    "r.prototype._event_Every1sec=function(){var s,i,d,_;"
+    "r.prototype._event_Every1sec=function(){var s,i,d,_,o;"
     "if(-1!=a.engine.getGameAttribute(\"DummyNumber\")){"
     "for(s=a.engine,i=Math.floor(Math.min(2,c.randomFloat()+(m._customBlock_ResearchStuff(\"Grid_Bonus\",69,0)"
-    "+q._customBlock_JellyOperation(\"RoG_BonusQTY\",29,0))/100)),s.gameAttributes.h.DummyNumber2=i,d=0;"
-    "9>d&&(_=d++,.5>c.randomFloat());)i=a.engine,s=Math.round(a.engine.getGameAttribute(\"DummyNumber2\")+1),"
+    "+q._customBlock_JellyOperation(\"RoG_BonusQTY\",29,0))/100)),s.gameAttributes.h.DummyNumber2=i,d=0,_=Math.round(9+q._customBlock_MenagerieStuff(\"UnlockOwned\",21,0));"
+    "d<_&&(o=d++,.5>c.randomFloat());)i=a.engine,s=Math.round(a.engine.getGameAttribute(\"DummyNumber2\")+1),"
     "i.gameAttributes.h.DummyNumber2=s;"
     "a.engine.getGameAttribute(\"CogOrder\")[0|a.engine.getGameAttribute(\"DummyNumber\")]=\"CogSm\""
     "+h.string(a.engine.getGameAttribute(\"Number2Letter\")[c.randomInt(0,2)])"
-    "+Math.max(0,Math.min(9,a.engine.getGameAttribute(\"DummyNumber2\")))}};"
+    "+Math.max(0,Math.min(10,a.engine.getGameAttribute(\"DummyNumber2\")))}};"
 )
 
-#: What the roll reads as on 1.22, from the code above by eye.
+#: What the roll reads as on 1.23, from the code above by eye.
 EXPECTED = {
-    "startCap": 2, "gridBonus": 69, "jellyBonus": 29, "climbs": 9,
-    "climbChance": 0.5, "kinds": 3, "tierCap": 9,
+    "startCap": 2, "gridBonus": 69, "jellyBonus": 29, "climbs": 9, "climbUnlock": 21,
+    "climbChance": 0.5, "kinds": 3, "tierCap": 10,
 }  # fmt: skip
 
 
@@ -147,16 +147,16 @@ def test_a_step_no_literal_names_is_refused() -> None:
 
 @pytest.mark.archive
 def test_the_migrated_facts_read_1_22_as_their_old_readers_did() -> None:
-    # The values the regex reader and the matched chain gave on 1.22; the
-    # shapes must give them byte for byte.
+    # The values the matched chain gave on 1.22; the shape must give them byte
+    # for byte. The Tiny Cog roll reads 1.23's code (its loop limit changed), so
+    # only the 1.23 snippet above holds it.
     archive = Archive()
     try:
         source = archive.read_bundle(archive.by_label("1.22").entry.sha256)
     except (KeyError, MissingArtefact) as error:
         pytest.skip(f"1.22's bundle is not archived here: {error}")
-    records, refused = read_facts(parse(source), source, (TINY_COG_ROLL, ANVIL_POINT_COSTS))
+    records, refused = read_facts(parse(source), source, (ANVIL_POINT_COSTS,))
     assert refused == {}
-    assert records["tiny_cog_roll"] == EXPECTED
     steps = json.loads(json.dumps(records["anvil_point_costs"]))["steps"]
     assert steps[:3] == [
         {"below": 5.0, "value": "Grasslands1"},

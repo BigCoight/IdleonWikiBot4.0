@@ -39,7 +39,8 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
     **The health the arena fights is not the shipped column**: the wave setup
     replaces it with a rule of the wave, the cycle and the enemy's slot
     (``_customblocks.pet_arena_rules``). ``hp_by_cycle`` is that rule summed
-    over the wave's enemies, per cycle.
+    over the wave's enemies, per cycle; ``hp_hard_by_cycle`` is the second
+    arena's, which the Menagerie unlocks.
     """
 
     sections = ("TerritoryINF",)
@@ -50,6 +51,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
         rows = self.section("TerritoryINF")
         found = self.fact(PET_ARENA_RULES)
         rule = found.rules.health if found is not None else None
+        hard = found.rules.hard_health if found is not None else None
         for index, row in enumerate(rows):
             try:
                 # Every slot the arena spawns, whatever its shipped health says.
@@ -63,10 +65,16 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
                     if rule is not None
                     else []
                 )
+                hard_health = (
+                    [_health(hard, index, cycle, len(rows), [slot for slot, _ in slots]) for cycle in CYCLES]
+                    if hard is not None
+                    else []
+                )
                 wave = BreedingInfiniteTerritory(
                     enemies=[enemy for _, enemy in slots],
                     unread_column_20=row[X1],
                     hp_by_cycle=health,
+                    hp_hard_by_cycle=hard_health,
                 )
             except RuleRefused as error:
                 self.version.problem(f"{PET_ARENA_RULES.name}: {error}")
@@ -84,7 +92,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
 def _health(rule: RuleBranch, wave: int, cycle: int, rows: int, slots: list[int]) -> float:
     """The wave's enemies' health summed, at ``cycle``."""
     bindings = {
-        "this": {"_DN1": wave, "_DN2": cycle},
+        "this": {"_DN1": wave, "_DN2": cycle, "_GenINFO": {66: wave + cycle * rows}},
         "CustomLists": {"h": {"TerritoryINF": [None] * rows}},
     }
     return sum(

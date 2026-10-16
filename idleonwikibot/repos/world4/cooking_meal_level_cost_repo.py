@@ -65,6 +65,7 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
             "Ninja(...)": lambda *_: 1,
             "Spelunk(...)": lambda *_: 1,
             "Summoning(...)": lambda *_: float("inf"),
+            "MenagerieStuff(...)": lambda *_: 1,
         }
         return int(rules[MOST].run(0, 0, bindings=bindings))
 

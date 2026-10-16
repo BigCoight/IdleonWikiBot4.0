@@ -20,6 +20,14 @@ class ResearchGridArctis(Model):
     all_bonus: int
 
 
+class MenagerieLegendTalents(Model):
+    """Legend Talents whose Max LV rises by ``levels`` with the Menagerie unlock ``unlock``."""
+
+    unlock: int
+    levels: int
+    talents: list[int]
+
+
 class ResearchGridFills(Model):
     """Constants of ``_customBlock_ResearchStuff`` (``facts.world7.research_grid_fills``).
 
@@ -31,6 +39,8 @@ class ResearchGridFills(Model):
     dollar_scales: dict[str, int]
     legend_talents: dict[str, list[int]]
     arctis: ResearchGridArctis
+    #: Absent before the Menagerie.
+    menagerie_legend_talents: MenagerieLegendTalents | None = None
     #: Squares to a row, and squares in all; square ``n`` is in column
     #: ``n % width`` and row ``n // width``.
     width: int
