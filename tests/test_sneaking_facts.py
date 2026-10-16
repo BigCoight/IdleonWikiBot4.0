@@ -16,6 +16,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.facts.world6.sneaking_mastery_loot import read_mastery_loot
 from idleonwikibot.facts.world6.sneaking_mastery_scaling import read_mastery_scaling
+from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
+from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
@@ -24,6 +26,7 @@ from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMaster
 from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
     SneakingMasteryScalingFacts,
 )
+from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 
 RANK = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[231])'
 
@@ -149,3 +152,67 @@ def test_build_122_prices_each_emporium_place(
     assert [slot.price for slot in slots[:3]] == pytest.approx([300, 2018.52, 8306.3232])
     # 47 places are priced; the three placeholders past them are not.
     assert [slot.position for slot in slots if slot.price is None] == [47, 48, 49]
+
+
+SLOT = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[232])'
+UPG = 'a.engine.getGameAttribute("CustomLists").h.NinjaUpg'
+
+
+def test_a_rank_rewrites_the_prerequisites_it_opens() -> None:
+    source = (
+        f"w.f=function(){{1<={SLOT}&&({UPG}[6][9]=10,{UPG}[3][9]=5),3<={SLOT}&&({UPG}[1][9]=4),"
+        f"5<={SLOT}&&({UPG}[0][9]=1)}};"
+    ).encode()
+    record = SNEAKING_UPGRADE_GATES.read(parse(source).root_node, source)
+    assert record == {
+        "rank_slot": 232,
+        "gates": [
+            {"rank": 1, "row": 6, "needs": 10},
+            {"rank": 1, "row": 3, "needs": 5},
+            {"rank": 3, "row": 1, "needs": 4},
+            {"rank": 5, "row": 0, "needs": 1},
+        ],
+    }
+
+
+def test_a_prerequisite_rewrite_under_no_rank_test_is_no_gate() -> None:
+    source = f"w.f=function(){{{UPG}[6][9]=10}};".encode()
+    with pytest.raises(FactNotFound):
+        SNEAKING_UPGRADE_GATES.read(parse(source).root_node, source)
+
+
+def test_the_open_row_is_read_from_the_screens_test() -> None:
+    test = f'13==r||1<=c.asNumber(a.engine.getGameAttribute("Ninja")[103][0|c.asNumber({UPG}[r][9])])'
+    source = f"w.f=function(){{return {test}}};w.g=function(){{return {test}}};".encode()
+    assert SNEAKING_UPGRADE_OPEN.read(parse(source).root_node, source) == {
+        "open_row": 13,
+        "prerequisite_level": 1,
+    }
+
+
+def test_screen_tests_that_disagree_on_the_open_row_are_refused() -> None:
+    first = f'13==r||1<=c.asNumber(a.engine.getGameAttribute("Ninja")[103][0|c.asNumber({UPG}[r][9])])'
+    second = first.replace("13==r", "12==r")
+    source = f"w.f=function(){{return {first}}};w.g=function(){{return {second}}};".encode()
+    with pytest.raises(FactNotFound):
+        SNEAKING_UPGRADE_OPEN.read(parse(source).root_node, source)
+
+
+def test_build_122_upgrades_carry_their_prerequisite_and_gate(
+    extracted: Callable[[str], Version],
+) -> None:
+    upgrades = SneakingUpgradeRepo.load(extracted("1.22"))
+    by_name = {str(key): one for key, one in upgrades.items()}
+    # The game's unfinished row 9 is left out, and the rows after it keep their place.
+    assert (by_name["Glove Ingenuity"].position, by_name["Strange Symbols"].position) == (10, 17)
+    assert by_name["Way of Stealth"].needs is None
+    assert str(by_name["Nunchaku Grip"].needs) == "Way of Stealth"
+    gated = {name: (str(one.needs), one.mastery_rank) for name, one in by_name.items() if one.mastery_rank}
+    assert gated == {
+        "Gemstone Pilfer": ("Glove Ingenuity", 1),
+        "Mastery Loot": ("Mahjong Boosters", 1),
+        "Way of Bargain": ("Way of Haste", 3),
+        "Centurion Lineage": ("Way of Bargain", 5),
+    }
+    assert by_name["Jadevalanche"].coral_level_required == 12
+    assert by_name["Jadevalanche"].needs is None

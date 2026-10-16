@@ -12,6 +12,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Pack Mule Hard Items",
+  "revid": 104525,
+  "summary": "The items the Pack Mule Crafter lists up to tab 2, 3 and 4 are chosen without",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Tournament Notes",
   "revid": 104414,
   "summary": "Notes page for the Tournament tables",
@@ -474,6 +480,36 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:PackMule",
+  "revid": 104446,
+  "summary": "Lays out the Pack Mule Crafter lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/data.json",
+  "revid": 104445,
+  "summary": "Pack Mule Crafter lists: the recipes to craft, in order, and the materials they take",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/doc",
+  "revid": 104447,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/sandbox",
+  "revid": 104458,
+  "summary": "Draft: items drawn as the wiki draws items; the items to craft and the materials as cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/sandbox/data.json",
+  "revid": 104492,
+  "summary": "Draft data for the sandbox module",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:PetMart",
   "revid": 104384,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
@@ -489,6 +525,12 @@
   "title": "Module:PetMart/doc",
   "revid": 104385,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/sandbox",
+  "revid": 104429,
+  "summary": "Draft: Pet Mart bundles table",
   "how": "created by the bot"
  },
  {
@@ -603,6 +645,12 @@
   "title": "Module:Sneaking/doc",
   "revid": 103669,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Sneaking/sandbox",
+  "revid": 104428,
+  "summary": "Draft: upgrades under headings by when they open",
   "how": "created by the bot"
  },
  {
@@ -819,6 +867,42 @@
   "title": "Quests/Shimmerfin Deep",
   "revid": 104114,
   "summary": "Quests drawn from the NPC data, by map",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide",
+  "revid": 104514,
+  "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Fewest Materials",
+  "revid": 104515,
+  "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Lowest Level First",
+  "revid": 104516,
+  "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 2",
+  "revid": 104529,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 3",
+  "revid": 104530,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 4",
+  "revid": 104531,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
   "how": "created by the bot"
  },
  {
@@ -1278,9 +1362,93 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Pack Mule",
+  "revid": 104486,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Crafter Guide",
+  "revid": 104432,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide",
+  "revid": 104494,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide Totals",
+  "revid": 104504,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Fewest Materials",
+  "revid": 104500,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Items to Craft",
+  "revid": 104495,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Lowest Level First",
+  "revid": 104501,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Materials Needed",
+  "revid": 104496,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 2",
+  "revid": 104522,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 3",
+  "revid": 104523,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 4",
+  "revid": 104524,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule/Fewest Materials",
+  "revid": 104487,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule/Lowest Level First",
+  "revid": 104488,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Pet Mart",
   "revid": 104388,
   "summary": "Sandbox draft: Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart Bundles",
+  "revid": 104431,
+  "summary": "Review draft",
   "how": "created by the bot"
  },
  {
@@ -1371,6 +1539,12 @@
   "title": "User:BigCoight/sandbox/Sections",
   "revid": 103919,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Sneaking Upgrades",
+  "revid": 104430,
+  "summary": "Review draft",
   "how": "created by the bot"
  },
  {

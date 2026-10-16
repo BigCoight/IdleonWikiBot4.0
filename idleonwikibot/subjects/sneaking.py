@@ -7,10 +7,12 @@
 - **Twins** (`SneakingTwinRepo`): the floor each character's twin starts on and
   the untie count it needs.
 - **Upgrades** (`SneakingUpgradeRepo`): the Ninja Knowledge upgrades, their text,
-  amount per level and cost, and the cost of a level as a formula on ``L`` in the
+  amount per level and cost, the game's row number, the upgrade each needs, the
+  Sneak Mastery rank that opens it and the Coral Reef level that opens it, and the cost of a level as a formula on ``L`` in the
   calculator gadget's language (``costFormula``): the game's ``JadeUpgCost``
   before the player's discounts, ``K × base × growth^L``, where ``K`` is
-  ``10^⌊2 × (t − 15)⌋`` past position 16, ``10^45`` at position 0 and 1 elsewhere.
+  ``10^⌊2 × (t − 15)⌋`` past row 16 (the game's row, which counts the unfinished row the
+  repository leaves out), ``10^45`` at position 0 and 1 elsewhere.
 - **Emporium** (`JadeEmporiumOrderRepo`, `JadeEmporiumUpgradeRepo`): the Jade Emporium's
   upgrades in the order the Emporium shows them, placeholders left out.
 - **Items** (`SneakingItemRepo`): helmets, weapons and gloves, charms, gemstones,
@@ -41,6 +43,7 @@ from idleonwikibot.models.world6.sneaking_item import (
     SneakingPristineCharm,
     SneakingSymbol,
 )
+from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
@@ -180,6 +183,22 @@ def _unlocks(source: Source, upgrade: int | None) -> dict[str, Any]:
     return out
 
 
+def _opening(upgrade: SneakingUpgrade) -> dict[str, Any]:
+    """What opens an upgrade: the upgrade whose first level it needs, the Sneak Mastery rank
+    that gives it that prerequisite, and the Coral Reef coral level that opens it. The game's
+    row number is carried because the table leaves the unfinished row out."""
+    out: dict[str, Any] = {}
+    if upgrade.position is not None:
+        out["position"] = upgrade.position
+    if upgrade.needs is not None:
+        out["needs"] = said(upgrade.needs)
+    if upgrade.mastery_rank is not None:
+        out["masteryRank"] = upgrade.mastery_rank
+    if upgrade.coral_level_required is not None:
+        out["coralLevel"] = upgrade.coral_level_required
+    return out
+
+
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
@@ -219,7 +238,12 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "perLevel": one.bonus_per_level,
                 "costBase": one.cost_base,
                 "costExponent": one.cost_exponent,
-                "costFormula": cost_formula(position, float(one.cost_base), float(one.cost_exponent)),
+                "costFormula": cost_formula(
+                    one.position if one.position is not None else position,
+                    float(one.cost_base),
+                    float(one.cost_exponent),
+                ),
+                **_opening(one),
             }
             for position, (_key, one) in enumerate(source.repo(SneakingUpgradeRepo).items())
         ],

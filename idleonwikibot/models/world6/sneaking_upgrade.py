@@ -35,6 +35,17 @@ class SneakingUpgrade(BonusCurved):
     #: the coral's level is above ``r - first_row``.
     coral_level_required: Count | None = None
 
+    #: The row's place in ``NinjaUpg``, counting the unfinished row the
+    #: repository leaves out: the screen's own numbering, which prices and
+    #: gates are read by.
+    position: Count | None = None
+    #: The upgrade whose first level opens this one, or `None` for the upgrade
+    #: open from the start and for the rows a coral's level opens.
+    needs: DisplayText | None = None
+    #: The Sneak Mastery rank that gives the row its prerequisite (below it
+    #: the row cannot be bought), or `None` for a row no rank gates.
+    mastery_rank: Count | None = None
+
     class Meta:
         width = 12
         match_on = "name"

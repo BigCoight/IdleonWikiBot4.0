@@ -18,6 +18,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.pacific import LABEL, pacific_date, pacific_minute
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineup
@@ -39,8 +40,14 @@ from idleonwikibot.repos.server.tournament_raid_repo import (
     TournamentRaidLootRepo,
 )
 from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo, utc
+from idleonwikibot.subjects.raid_odds import win_chance
 
 PICTURE = "{name} Idle.gif"
+#: The totals of pet power and the numbers of pets the win chances are drawn for.
+TOTAL_POWERS = (1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 50000)
+PET_COUNTS = (10, 20, 30, 50, 75, 100, 150)
+#: A win chance below one in a million is left out of the table.
+LEAST_SHOWN = 1e-6
 #: The season columns only the wiki's notes fill: the game names no winner.
 _UNNAMED = {"major_winner": None, "gold_winner": None, "raid_first": None}
 
@@ -52,8 +59,8 @@ class Tournament(Subject):
         "season_rows", key="season", caption="Seasons", form="table",
         columns=[
             col.amount("Season", "season"),
-            col.plain("Start (UTC)", "start", empty="Not recorded"),
-            col.plain("End (UTC)", "end"),
+            col.plain(f"Start ({LABEL})", "start", empty="Not recorded"),
+            col.plain(f"End ({LABEL})", "end"),
             col.plain("Major Championship Winner", "major_winner", empty=""),
             col.plain("Gold Division Winner", "gold_winner", empty=""),
             col.plain("Raid First Places", "raid_first", empty=""),
@@ -87,6 +94,14 @@ class Tournament(Subject):
         columns=[
             col.picture("Pet", file=PICTURE, size=40, name="entry", id="picture"),
             col.amount("Count", "count"),
+        ],
+    )
+    odds = Table(
+        "odds_rows", key="power", filters=("difficulty",), caption="{raid} Win Chance", form="table",
+        columns=[
+            col.amount("Total Pet Power", "power"),
+            col.spread("chances", heads=list(PET_COUNTS), head=lambda pets: f"{pets} Pets", each=col.chance(),
+                       empty="&mdash;"),
         ],
     )
     changes = Table(
@@ -177,7 +192,7 @@ class Tournament(Subject):
                               self.source.repo(TournamentRaidLootRepo).as_list)
         return [
             {**self._difficulty(one.difficulty), "name": self._name(one.companion_id, one.companion),
-             "chance": 1 / one.one_in, "date": one.taken[:10]}
+             "chance": 1 / one.one_in, "date": pacific_date(one.taken)}
             for one in latest
         ]
 
@@ -197,6 +212,36 @@ class Tournament(Subject):
             row["count"] += one.count
         return list(counted.values())
 
+    def _raid_powers(self) -> dict[int, list[float]]:
+        """Each difficulty's pets' power, one entry a pet, in the order the server sends the roster."""
+        companions = self.source.repo(CompanionRepo)
+        latest = self._latest(self.source.repo(TournamentRaidLineupHistoryRepo).as_list,
+                              self.source.repo(TournamentRaidLineupRepo).as_list)
+        powers: dict[int, list[float]] = {}
+        for one in sorted(latest, key=lambda row: (row.difficulty, row.order)):
+            known = companions.get(one.companion_id) if one.companion_id else None
+            power = (known.tournament_power_plus if one.plus else known.tournament_power) if known else None
+            if power is None:
+                self.source.version.problem(f"Tournament: no power for {one.companion_id or one.companion!r}")
+                continue
+            powers.setdefault(one.difficulty, []).extend([float(power)] * one.count)
+        return powers
+
+    def odds_rows(self) -> list[dict[str, Any]]:
+        """The chance of winning each raid for each total of pet power and number of pets."""
+        rows: list[dict[str, Any]] = []
+        for difficulty, raid in sorted(self._raid_powers().items()):
+            for power in TOTAL_POWERS:
+                rows.append({
+                    **self._difficulty(difficulty),
+                    "power": power,
+                    "chances": [
+                        chance if chance >= LEAST_SHOWN else None
+                        for chance in (win_chance(power, pets, raid) for pets in PET_COUNTS)
+                    ],
+                })
+        return rows
+
     def change_rows(self) -> list[dict[str, Any]]:
         """Each recorded day a difficulty's loot differed from the day recorded before it."""
         by_day: dict[tuple[int, int], list[TournamentRaidLoot]] = {}
@@ -209,7 +254,7 @@ class Tournament(Subject):
             if before.get(difficulty) != loot:
                 rows.append({
                     **self._difficulty(difficulty),
-                    "date": entries[0].taken[:10],
+                    "date": pacific_date(entries[0].taken),
                     "loot": [{"name": name, "chance": 1 / one_in} for name, one_in in loot],
                 })
             before[difficulty] = loot
@@ -239,5 +284,5 @@ def raid_seasons(
 
 
 def _shown(moment: str | None) -> str | None:
-    """An ISO 8601 UTC moment as the page shows it: ``2026-10-18 20:00``."""
-    return moment[:16].replace("T", " ") if moment else None
+    """An ISO 8601 UTC moment as the page shows it, in Pacific time: ``2026-10-18 13:00``."""
+    return pacific_minute(moment) if moment else None

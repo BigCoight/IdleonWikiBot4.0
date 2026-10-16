@@ -20,6 +20,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.pacific import pacific_date
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.pet_mart_rules import PET_MART_RULES
 from idleonwikibot.models.server.tournament_level_up_history import (
@@ -27,7 +28,11 @@ from idleonwikibot.models.server.tournament_level_up_history import (
 )
 from idleonwikibot.models.server.tournament_shop_history import TournamentShopHistory
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.misc.gem_shop_evolving_bundle_repo import (
+    GemShopEvolvingBundleRepo,
+)
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.server.tournament_level_up_history_repo import (
     TournamentLevelUpHistoryRepo,
 )
@@ -46,6 +51,14 @@ GRAPH_FROM = 30
 Offered = TournamentShopHistory | TournamentLevelUpHistory
 
 PICTURE = "{name} Idle.gif"
+#: The server variable listing the bundles the panel offers, by row of `EvolvingBundles`,
+#: in the order it offers them.
+BUNDLE_ORDER = "GemEvoOrder"
+#: The cents of a bundle's price: the panel draws a `*` after the dollars, which the Gem Shop's
+#: other prices show as .99.
+BUNDLE_CENTS = 0.99
+#: How the game's own text opens for a companion it has not released.
+UNRELEASED = "Not officially in the game"
 CURRENCY = "x {{ItemDisplay|Pet Crystal}}"
 
 
@@ -95,6 +108,18 @@ class PetMart(Subject):
         ],
     )
 
+    bundles = Table(
+        "bundle_rows", key="bundle", caption="Pet Mart Bundles", sortable=True,
+        columns=[
+            col.plain("Bundle", "bundle"),
+            col.picture("Pet", file="{pet} Idle.gif", size=60, name="pet", id="picture"),
+            col.amount("Offer Order", "offered", empty="&mdash;"),
+            col.amount("Gems", "gems", after="x {{ItemDisplay|Gem}}"),
+            col.amount("Pet Crystals", "crystals", after=CURRENCY),
+            col.number("Price", "price", format="%.2f", before="$"),
+        ],
+    )
+
     # -- what the history holds --------------------------------------------
 
     @functools.cached_property
@@ -107,11 +132,11 @@ class PetMart(Subject):
 
     @functools.cached_property
     def _recorded(self) -> dict[int, str]:
-        """Every recorded shop day and the date it was read, UTC."""
+        """Every recorded shop day and the Pacific date it was read."""
         found: dict[int, str] = {}
         for offers in self._days.values():
             for one in offers:
-                found.setdefault(one.shop_day, one.taken[:10])
+                found.setdefault(one.shop_day, pacific_date(one.taken))
         return dict(sorted(found.items()))
 
     def _name(self, one: Offered) -> str:
@@ -145,7 +170,7 @@ class PetMart(Subject):
                     "was": one.base_price if one.price != one.base_price else None,
                     "discount": self._badge(one),
                     "day": one.shop_day,
-                    "date": one.taken[:10],
+                    "date": pacific_date(one.taken),
                 })
         return rows
 
@@ -159,6 +184,29 @@ class PetMart(Subject):
             "slots": rules.slots if rules else None,
             "leastCompanions": rules.least_companions if rules else None,
         }
+
+    def bundle_rows(self) -> list[dict[str, Any]]:
+        """Each evolving bundle whose pet the game has opened, with its pet, gems, Pet Crystals and
+        price, and its place in the order the server offers them (`offered`, from 1), or none where
+        the server's order does not name it. A bundle whose pet the game's own text calls "Not
+        officially in the game" is left out. Offered bundles come first, in the server's order."""
+        var = self.source.repo(ServerVarRepo).get(BUNDLE_ORDER)
+        order = [int(part) for part in str(var.value).split(",") if part.strip()] if var is not None else []
+        companions = {one.order: one for one in self.source.repo(CompanionRepo).as_list}
+        rows: list[dict[str, Any]] = []
+        for position, bundle in enumerate(self.source.repo(GemShopEvolvingBundleRepo).as_list):
+            pet = companions.get(bundle.companion)
+            if pet is not None and str(pet.desc).startswith(UNRELEASED):
+                continue
+            rows.append({
+                "bundle": str(bundle.name).rstrip(":").title(),
+                "pet": str(pet.display_name or pet.id) if pet is not None else "",
+                "gems": bundle.gems,
+                "crystals": bundle.pet_crystals,
+                "price": bundle.price_dollars - 1 + BUNDLE_CENTS,
+                "offered": order.index(position) + 1 if position in order else None,
+            })
+        return sorted(rows, key=lambda one: (one["offered"] is None, one["offered"] or 0))
 
     def pool_rows(self) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
@@ -175,7 +223,7 @@ class PetMart(Subject):
                     "mart": mart,
                     "name": name,
                     "base": latest[name].base_price,
-                    "first": first[name].taken[:10],
+                    "first": pacific_date(first[name].taken),
                     "since": since,
                 })
         return rows
@@ -198,7 +246,7 @@ class PetMart(Subject):
                     "share": len(seen) / len(days),
                     "discounted": len(badges),
                     "deepest": max(badges, default=None),
-                    "last": seen[-1].taken[:10],
+                    "last": pacific_date(seen[-1].taken),
                     "mean_gap": round(sum(gaps) / len(gaps), 1) if gaps else None,
                     "longest_gap": max(gaps, default=None),
                     "days": len(days),

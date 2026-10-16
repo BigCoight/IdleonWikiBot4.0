@@ -112,3 +112,21 @@ def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
     assert (players["Ann"]["placed"], players["Ann"]["best"], players["Ann"]["firsts"], players["Ann"]["top_score"]) == (2, 1, 1, 11)
     assert players["Bo"]["firsts"] == 1
     assert [row["first"] for row in board.history_rows()] == ["Bo (12)", "Ann (10)"]
+
+
+def test_a_duel_is_won_by_power_over_combined_power() -> None:
+    from idleonwikibot.subjects.raid_odds import win_chance
+
+    assert win_chance(150, 1, [50]) == 0.75
+    assert win_chance(100, 1, [100]) == 0.5
+    # Two 50 power pets against one 100 power pet: the first wins 1 in 3, else the second does.
+    assert abs(win_chance(100, 2, [100]) - 5 / 9) < 1e-12
+    assert win_chance(100, 0, [100]) == 0.0
+    assert win_chance(100, 3, []) == 0.0
+
+
+def test_a_win_is_surer_with_more_power_and_a_longer_roster_is_harder() -> None:
+    from idleonwikibot.subjects.raid_odds import win_chance
+
+    assert win_chance(4000, 20, [130.0] * 12) < win_chance(8000, 20, [130.0] * 12)
+    assert win_chance(4000, 20, [130.0] * 24) < win_chance(4000, 20, [130.0] * 12)

@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_GATES
+from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos.base import Repository
 
-#: The record the facts pass writes the Coral Reef's gate under.
+#: The column of ``NinjaUpg`` naming the row whose first level opens this one.
+NEEDS_COLUMN = 9
+#: The column holding the upgrade's name.
+NAME_COLUMN = 4
 
 
 class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
@@ -16,6 +21,13 @@ class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
     opens it, from `_customblocks.coral_ninja_unlocks`: the screen shows row
     ``r`` while the coral's level exceeds ``r - first_row``, so row
     ``first_row`` opens at level 1.
+
+    Every other row is open once the row its column 9 names has a level; four
+    of those columns are rewritten by a Sneak Mastery rank
+    (`sneaking_upgrade_gates`), and the one open row needs nothing
+    (`sneaking_upgrade_open`). Each row carries its prerequisite and the rank
+    that gives it, and its place in the table, which the repository's own
+    order loses where the game's unfinished row is left out.
     """
 
     sections = ("NinjaUpg",)
@@ -25,14 +37,28 @@ class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
     def build(self) -> None:
         gate = self.fact(CORAL_UNLOCKS)
         first_row = int(gate.first_row) if gate is not None else None
-        for index, raw in enumerate(self.section()):
+        gates = self.fact(SNEAKING_UPGRADE_GATES)
+        opened = self.fact(SNEAKING_UPGRADE_OPEN)
+        ranked = {one.row: one for one in gates.gates} if gates is not None else {}
+        raw_rows = self.section()
+        for index, raw in enumerate(raw_rows):
             required = (
                 index - first_row + 1
                 if first_row is not None and index >= first_row
                 else None
             )
+            needs = None
+            rank = None
+            if required is None and not (opened is not None and index == opened.open_row):
+                one = ranked.get(index)
+                column = int(one.needs if one is not None else raw[NEEDS_COLUMN])
+                rank = one.rank if one is not None else None
+                if 0 <= column < len(raw_rows) and column != index:
+                    needs = raw_rows[column][NAME_COLUMN]
             try:
-                row = SneakingUpgrade.from_row(raw, coral_level_required=required)
+                row = SneakingUpgrade.from_row(
+                    raw, coral_level_required=required, position=index, needs=needs, mastery_rank=rank
+                )
             except ValueError as error:
                 self.version.problem(f"NinjaUpg row {index}: {error}")
                 continue

@@ -1,0 +1,43 @@
+''The items the Pack Mule Crafter Guide's lists up to tab 2, 3 and 4 are chosen without: a hard item is never crafted, and neither is a recipe that takes one. One item's name to a line, written <code>* Name</code>. Kept by hand; the bot reads this page when it builds the lists.''
+
+* Bandit Bob Token
+* Bellows Token
+* Bill Brr Token
+* Birthday Hat
+* Carpetiem Token
+* Cattleprod Token
+* Cowbo Jones Token
+* Crystalswine Token
+* Dazey Token
+* Djonnut Token
+* Dog Bone Token
+* Easy Blunderhills NPC Token
+* Easy FB Tundra NPC Token
+* Easy Yumyum Dez NPC Token
+* Fishpaste Token
+* Funguy Token
+* Glumlee Token
+* Goldric Token
+* Hard Blunderhills NPC Token
+* Hard FB Tundra NPC Token
+* Hard Yumyum Dez NPC Token
+* Hoggi Token
+* Krunk Token
+* Lonely Hunter Token
+* Loominadi Token
+* Med Blunderhills NPC Token
+* Med FB Tundra NPC Token
+* Med Yumyum Dez NPC Token
+* Papua Piggea Token
+* Scubidew Token
+* Shuvelle Token
+* Snake Jar Token
+* Snouts Token
+* Sproutinald Token
+* Stiltzcho Token
+* TP Pete Token
+* Tiki Chief Token
+* Wellington Token
+* Whattso Token
+* Woodsman Token
+* Yondergreen Token
