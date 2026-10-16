@@ -76,7 +76,7 @@ layout.boosts = {
             formula = { field = 'cost_formula' },
             format = 'full',
             prefix = LUMI,
-            today = { kind = 'number', field = 'first_cost', before = 'Cost: ' .. LUMI, commas = true },
+            today = { kind = 'number', field = 'first_cost', before = LUMI, commas = true },
         },
     },
 }
