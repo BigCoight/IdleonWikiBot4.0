@@ -1,0 +1,33 @@
+"""The Luminous Menagerie's rules, which the game keeps in ``_customBlock_MenagerieStuff``.
+
+Each branch is stored as the bundle writes it and run by the rule runner, on
+``t`` (which list: 0 missions, 1 unlocks, 2 boosts) and ``i`` (the row)::
+
+    Cost                mission: floor(Research[54][i] + Research[53][i] * claims)
+                        unlock:  (10 + i^2) * max(1.6, 2.5 - 0.15 * i / 4)^i
+                        boost:   3L + L^1.5 + (5 + i^1.5) * max(1.45, 2.25 - 0.15 * i / 4)^i
+                                 * CostExponent(i)^L
+    CostExponent        the growth of boost i's cost a level
+    UpgUnlocked         the missions shown (t 0), and the unlocks (t 1) and
+                        boosts (t 2) open at rank Menagerie[0][2]
+    ShellEXPreq         the Shells the next rank takes at rank Menagerie[0][2]
+    BoostQTY            boost t's bonus: Research[58][t] times its level
+    LumiGainRate        the Lumi gained an hour
+    OmegaArcBallChance  the chance a mob drops an Omega Arcade Ball
+
+A claimed mission adds one claim (``Menagerie[1][i]``) and one Shell
+(``Menagerie[0][1]``); a rank is reached when the Shells reach
+``ShellEXPreq``, which they are spent on.
+"""
+
+from __future__ import annotations
+
+from idleonwikibot.core.extract.rule_expressions import rules_fact
+
+#: The branches, by the game's key.
+KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance")
+
+MENAGERIE_RULES = rules_fact(
+    "menagerie_rules", "MenagerieStuff", KEYS,
+    "the Luminous Menagerie's mission requirements, unlock and boost costs, rank gates, Shells a rank and Lumi rate",
+)

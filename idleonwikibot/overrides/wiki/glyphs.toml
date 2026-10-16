@@ -51,6 +51,7 @@
 "Bubba Gifts" = 109
 "Spelunking Shop" = 360
 "Royal Statues" = 652
+"Menagerie Costs" = 650
 "Tome" = 109
 
 [[glyph]]
@@ -154,3 +155,10 @@ font = 109
 character = "贫"
 text = "_"
 seen = "Tome's Lava Dev Streams watched: 'Twitch.tv/ Lava贫Flame2' -- an underscore, drawn where the font's own _ is blank (cut 2026-10-12)"
+
+[[glyph]]
+font = 650
+character = "잽"
+file = "Lumi Text Icon.png"
+alt = "Lumi"
+seen = "Luminous Menagerie's unlocks and boosts: 'COST;10@잽' -- the Lumi coin after a price"

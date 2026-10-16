@@ -42,6 +42,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Luminous Menagerie",
+  "revid": 104706,
+  "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Alchemy/doc",
   "revid": 103684,
   "summary": "What this module is, and where its help is",
@@ -435,6 +441,24 @@
   "title": "Module:Mechanics/doc",
   "revid": 103428,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie",
+  "revid": 104698,
+  "summary": "Luminous Menagerie tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/data.json",
+  "revid": 104697,
+  "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/doc",
+  "revid": 104699,
+  "summary": "Luminous Menagerie tables: documentation",
   "how": "created by the bot"
  },
  {
@@ -1227,6 +1251,12 @@
   "title": "User:BigCoight/sandbox/Justice Cases/Changes",
   "revid": 103610,
   "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Luminous Menagerie",
+  "revid": 104700,
+  "summary": "Luminous Menagerie: draft",
   "how": "created by the bot"
  },
  {
