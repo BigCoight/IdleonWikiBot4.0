@@ -52,3 +52,18 @@ missions, unlocks, boosts, rank and Lumi.
    its own go.
 9. **Bonus lists**: this branch adds the 25 boosts to the bonus data code; the
    1.23 rollout publishes `Module:Bonuses/data.json`.
+
+## After the build (the maintainer, 2026-10-17)
+
+10. **Unlock 25 keeps its row with no picture.** Its icon, `MenaIconO24`, is
+    the game's blank slot (107 bytes, identical to the unused mission slots);
+    it is not uploaded, and the row draws a red link until the game ships one.
+11. **The Lumi sources are a bonus list.** The 1.23 rollout adds
+    `MenagerieStuff` to the stat blocks after this branch merges; that lists
+    the Lumi rate's sources and puts the boosts in the stat lists they raise.
+    The Lumi section then gets the bonus-list call.
+12. **The Main Page tile is the editors'**: it needs a curated
+    `Mainpage <name>.png`.
+13. `wiki-data --only` builds every subject before narrowing; on 1.23
+    Construction fails, so the new data page is created from the subject's
+    own page text with an edit that refuses if the page exists.

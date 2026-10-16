@@ -5,14 +5,14 @@ Lumi is gained every hour from Menagerie Rank 1, while the game runs and while i
 
 == Menagerie Rank ==
 Each claimed mission gives one Shell. A rank is reached when the Shells reach the rank's requirement, and those Shells are spent.
-{{#invoke:GameTable|table|Menagerie|ranks}}
+{{#invoke:Menagerie|ranks}}
 
 == Missions ==
 A mission shows once the Menagerie has a slot for it: one at the start, and more from the Boost "+1 more Menagerie Missions", the Research Grid, the Jade Emporium and a Gem Shop bundle. A mission can be claimed again and again; each claim gives one Shell and raises its requirement.
-{{#invoke:GameTable|table|Menagerie|missions}}
+{{#invoke:Menagerie|missions}}
 
 == Unlocks ==
-{{#invoke:GameTable|table|Menagerie|unlocks}}
+{{#invoke:Menagerie|unlocks}}
 
 == Boosts ==
-{{#invoke:GameTable|table|Menagerie|boosts}}
+{{#invoke:Menagerie|boosts}}

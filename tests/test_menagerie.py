@@ -92,8 +92,9 @@ def test_build_123_boosts_cost_as_the_screen_shows(build: Loader) -> None:
     shown = [(0, 2), (1, 1), (2, 0), (3, 0), (4, 0)]
     assert [round(at(boosts[one].cost_formula, level)) for one, level in shown] == [31, 32, 37, 100, 253]
     assert [one.first_cost for one in boosts[:5]] == [5, 13, 37, 100, 253]
-    # Levels 0 and 1 of the first boost, by hand: 5 + (3 + 1 + 5 × 2.1).
-    assert total(boosts[0].cost_formula, 0, 2) == pytest.approx(19.5)
+    # Levels 0 and 1 of the first boost, by hand, each rounded as the screen shows it:
+    # 5 + round(3 + 1 + 5 × 2.1).
+    assert total(boosts[0].cost_formula, 0, 2) == 5 + 15
     assert [one.rank for one in boosts[4:8]] == [5, 6, 8, 10]
 
 

@@ -23,8 +23,8 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
 
     A level's cost is ``MenagerieStuff("Cost", 2, i)`` written as a formula of
     the level, with the boost's growth (``menagerie_cost_growth``) put in; the
-    rank each opens at is ``("UpgUnlocked", 2)``. The first level's cost is as
-    the screen writes it below a billion: rounded.
+    rank each opens at is ``("UpgUnlocked", 2)``. A level's cost is rounded, as
+    the screen writes it below a billion.
     """
 
     sections = ("Research",)
@@ -48,7 +48,7 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
                 if rank is None:
                     raise ValueError("no rank opens it")
                 terms: dict[str, str | float] = {GROWTH: growth, LEVEL.format(position): "L"}
-                formula = level_formula(cost, terms, INPUTS, (BOOSTS, position))
+                formula = f"jsround({level_formula(cost, terms, INPUTS, (BOOSTS, position))})"
                 one = MenagerieBoost(
                     position=position, text=texts[position], per_level=amounts[position], rank=rank,
                     growth=growth, cost_formula=formula, first_cost=round(at(formula, 0)),
