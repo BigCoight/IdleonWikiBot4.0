@@ -1,6 +1,6 @@
 # Task W64 — Build 1.23 on the wiki: every data page republished, and the new content placed
 
-**Model:** Sonnet 5.5 · **Size:** L · **Touches:** every bot data page (`wiki-update --version 1.23`), subjects whose tables gain rows, articles that name new content, new item, monster, card and map pages, `Module:Bonuses/data.json`
+**Model:** Sonnet 5.5 · **Size:** L · **Touches:** `StatBonusRepo` and the stat facts (from W57), every bot data page (`wiki-update --version 1.23`), subjects whose tables gain rows, articles that name new content, new item, monster, card and map pages, `Module:Bonuses/data.json`
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **Lean**: fewest calls, batched scripts, short reports.
 
@@ -18,6 +18,23 @@ Build 1.23 was captured 2026-10-17 (`generated/exported/latest/changelog.md`). T
    - each new item, monster, card and map with its page where items of its kind have one.
 3. **Changed rules shown as the game now has them**: Royal Armory cost types (Wool Ball); sailing loot (the captains' LOOT bonus as its own multiplier: the check found it still inside the additive bracket, so read it in the code first); No Meal Left Behind's Lv.150 cap and the free What's Under The Log 75% cap (not found in the data: look in the 1.23 bundle's code; the archive holds no code, so read the bundle from the Steam install as `update` does).
 4. **The bonus lists**: `Module:Bonuses/data.json` on 1.23, so new bonuses (Menagerie boosts once W63 has their repository, the new card, coral, atom, Omega tier) list where they boost a stat.
+
+5. **Absorbed from W57 (bonus stats split by branch and item, issue #5's two items)**, done on 1.23 with item 4:
+
+**W55's follow-ups** (bonus list hand rows and stacking, merged 2026-10-14; its change note `.claude/changes/W55-skilling-hand-rows.md`):
+
+1. **A Talent Max Level stat**: the 14 talents raising a talent's max level (Str Summore, Agi Again, Wis Wumbo, …) left Talent Points and have no list.
+2. **A notes page of its own for the 31 kept mechanic rows** now on `Data:Skilling Bonus Notes`.
+3. **Per-branch stats**: `ExpMulti`'s Alchemy EXP branch (the Class EXP list carries Alchemy-only bonuses today), and `ForgeStats`' branches (forge speed, extra bar).
+4. **An all-skill AFK stat.**
+5. **Equipment and obol totals split by item**, not one row each.
+
+**GitHub issue #5** (`BigCoight/IdleonWikiBot4.0`, "Claude To-Do List (Part 4)"), added 2026-10-14:
+
+6. Every `Data:<Subject> notes` page with `notes` lowercase moved to `Notes`, nothing breaking (readers, Cargo, links; redirects left).
+7. Gaming, the Mutation upgrade card: the Chance to Evolve chip shows the level-0 chance by default, not nothing.
+
+8. **Hand-listed bonuses get their stacking** (the maintainer, 2026-10-15): a list's `bonuses=` names a bonus its stat's formula does not read, so it draws no Stacks chip. Broken Time is read by `Town Skill Production`, but `Anvil Production Speed` and `Bubble Cauldron Speed` neither list it nor `include` that stat, though `Template:Skillingbonus/Smithing` (Anvil Production) and `/Alchemy` (Bubble Cauldrons) name it. Trace whether those speeds read the town-skill term; where they do, the stat `includes` it and the chip follows. Then list every `bonuses=` name on the Skillingbonus subpages that draws no chip, and resolve each the same way.
 
 ## How it runs
 
