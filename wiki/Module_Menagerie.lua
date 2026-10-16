@@ -19,6 +19,8 @@ local layout = {}
 layout.missions = {
     caption = 'Missions',
     form = 'table',
+    -- Wide enough for the box's placeholder, Claim, beside the calculator's icon.
+    digits = 6,
     columns = {
         { kind = 'amount', head = 'Slot', id = 'number', field = 'number' },
         { kind = 'picture', head = 'Icon', id = 'picture', field = 'picture_file', size = 40 },
