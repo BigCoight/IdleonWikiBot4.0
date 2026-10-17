@@ -51,7 +51,7 @@ STAT_BLOCKS: tuple[str, ...] = (
     "FarmingStuffs", "FoodBonuses", "ForgeStats", "Gallery", "GamingStatType",
     "GetBuffBonuses", "GetSetBonus", "GoldFoodBonuses", "Holes", "Holes2",
     "HourlyKillRate", "JellyOperation", "Labb", "MainframeBonus", "MaxCapacity",
-    "Minehead", "MonsterDamage", "Ninja", "PetStuff", "PlayerAccTot", "PlayerHPmax",
+    "MenagerieStuff", "Minehead", "MonsterDamage", "Ninja", "PetStuff", "PlayerAccTot", "PlayerHPmax",
     "PlayerMPmax", "PlayerSpeedBonus", "Refinery", "ResearchStuff", "RoyalG",
     "RunCodeOfTypeXforThingY", "Sailing", "Shrine", "SkillStats", "Spelunk",
     "StampBonusOfTypeX", "StampCostss", "Summoning", "Summoning2", "SushiStuff",
