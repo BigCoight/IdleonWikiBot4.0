@@ -21,6 +21,11 @@ W64 (build 1.23 on the wiki) stopped for usage on 2026-10-17 and was merged as f
 7. **Not mine, failing the same on `main`:** `test_every_registered_repository_builds` on 1.22 (`MenagerieMissionRepo` builds empty with no problem recorded) and on 1.20b (`CardPackCardRepo`).
 8. **Local state:** `generated/sections` in `wt-W64` holds copies of 1.22 and 1.23 (gitignored). The shared `generated/sections/1.23` in the main checkout was overwritten once by another worker's facts run: extract into a worktree's own sections root.
 
+Also from issue #6 (2026-10-17):
+
+- `Module:Arcade/data.json`: the bonus and effect fields carry the game's `{` and `}` placeholders; publish them filled or marked as the other subjects' texts are, so no raw `{`/`}` reaches a page.
+- Spelunking's Lore Journal section gains Chapter 7, from the game's data.
+
 The Coral Reef sort and sprite are in W62 (pictures read from the game), not here.
 
 ## How it runs
