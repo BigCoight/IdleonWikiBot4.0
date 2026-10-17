@@ -35,11 +35,17 @@ layout.talents = {
                     before = 'Max Level increased by ',
                     to = { field = 'raised_link' },
                 },
+                {
+                    kind = 'link',
+                    field = 'unlocked_by',
+                    before = 'Unlocked by the Luminous Menagerie: ',
+                    to = { field = 'unlocked_link' },
+                },
             },
         },
         {
             kind = 'amount',
-            head = 'MaxLV',
+            head = 'Max Level',
             id = 'max',
             field = 'max_level',
             ['then'] = {

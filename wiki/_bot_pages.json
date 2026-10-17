@@ -6,6 +6,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Burned Tunnel Card",
+  "revid": 104821,
+  "summary": "A page for an item new in the game",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Celebration Gown",
+  "revid": 104819,
+  "summary": "A page for an item new in the game",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
@@ -1041,6 +1053,12 @@
   "title": "Template:TomeTable/sandbox",
   "revid": 103928,
   "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tome Immortal Nametag",
+  "revid": 104820,
+  "summary": "A page for an item new in the game",
   "how": "created by the bot"
  },
  {
