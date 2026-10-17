@@ -168,8 +168,8 @@ def _dancing(source: Source) -> list[dict[str, Any]]:
 #: Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
 #: drawn as the reef's picture of it: the wiki's files of both, by i.
 FISH_FILES = {0: "Coral Fishy Yellow.gif", 2: "Coral Fishy Purple.gif", 3: "Coral Fishy Green.gif",
-              4: "Coral Fishy Grey.gif"}
-CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png"}
+              4: "Coral Fishy Grey.gif", 1: "Coral Fishy Orange.gif"}
+CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png", 1: "Carnation Coral.png"}
 
 
 def _figure(value: float) -> str:
