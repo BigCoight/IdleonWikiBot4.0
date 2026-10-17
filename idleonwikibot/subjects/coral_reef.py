@@ -177,13 +177,20 @@ def _figure(value: float) -> str:
 
 
 def _without_saved(text: str) -> str:
-    """The game's text without the player's running totals: a "Total Bonus: ..."
-    tail, and lines reporting the player's own figures ($, ^)."""
+    """The game's text without the player's running totals.
+
+    Left out: a "Total Bonus: ..." tail, and a line that reports the player's
+    own figures, which the game writes as an aside in brackets ("(Your Divinity
+    LV of $ boosts ...)") or with `^`. A `$` anywhere else is the upgrade's own
+    value ("you only get $% as many hours"), so it becomes the per-level fill
+    `{` and the line stays.
+    """
     kept = []
     for line in text.split("@"):
         line = re.sub(r"\s*Total Bonus:.*$", "", line, flags=re.S)
-        if not re.search(r"[$^]", line):
-            kept.append(line)
+        if "^" in line or re.match(r"\s*\(.*\$", line):
+            continue
+        kept.append(line.replace("$", "{"))
     return "@".join(kept)
 
 
