@@ -1,0 +1,33 @@
+# Task W67 — Build 1.23 residue: issue #6's items, the code lookups and the Menagerie data page
+
+**Model:** Sonnet 5.5 · **Size:** M · **Touches:** `Module:Arcade` and its data, `Module:Menagerie` and its data, Breeding's arena tables, Sailing's loot, Royal Armory, the bonus lists' stacking
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, and W64's record: `.claude/context/decisions/build-1-23-open-items.md` (what is done and open) and `fact-breaks-build-1-23.md`. **Lean**: fewest calls, batched scripts, short reports.
+
+## Source
+
+W64 (build 1.23 on the wiki) stopped for usage on 2026-10-17 and was merged as far as it got. Its open items, as it wrote them:
+
+1. **Issue #6**
+   - Arcade values by rotation: `Module:Arcade/data.json` keeps each upgrade's older values with the rotations that held them; `{{ArcadeShop|ids=#|rotation=73}}` draws them. Not started.
+   - `Luminous Menagerie` unlocks, "The Mobs Drop Omega Arcade Balls": a calculator from the balls found to the chance (the unlock repository already computes the chance at none owned: `OMEGA_COUNT = OptionsListAccount[626]`). Not started.
+   - `Breeding#Arena_Bonuses`: the Crucible bonuses as a table of their own. The arena data (`BreedingArenaBonusRepo`, 32 rows) and the Crucible health rule (`hp_hard_by_cycle`) are in the data; no table is drawn. Not started.
+   - `Coral Reef`: the Molten Edge fish's animated sprite (needs the game's frames as a GIF, an upload with the maintainer's go) and the table sorted by POW Required. Not started.
+2. **Item 3 code lookups.** Royal Armory cost types (Wool Ball id not checked); the captains' LOOT bonus as its own multiplier (1.23 has `Sailing("LootMulti")` and `CaptainEXPmulti`, so the split is in the code: the stat now follows `CaptainEXPmulti`; `LootMulti` has no stat name); No Meal Left Behind's Lv.150 cap and the free What's Under The Log 75% cap were not found in the changed logic and not looked for in the bundle.
+3. **Brief extras not done:** a Talent Max Level notes page of its own (the `feeds` lines of the talents now carry the stat); the stacking chips for Broken Time (Anvil Production Speed, Bubble Cauldron Speed) and the other `bonuses=` names without a chip; issue #5 item 7 (Gaming's Mutation card chip) and the `Notes` capitalisation sweep (item 6).
+4. **Held:** "(White 1)" and "(White 2)" on the two new Legend Talents: not in the game's data or the code strings searched; belongs on the developer question list or the notes page. Pictures: `File:Legend Talent 41.png`, `42.png` and the new items' pictures are not uploaded (no go given).
+5. **Item pages for Singularity Spiral and Omega Arcade Ball** were skipped on purpose: items of their kinds have no pages.
+6. **The Menagerie data page** (`Module:Menagerie/data.json`): compare the build from `main` with the live page before any send.
+7. **Not mine, failing the same on `main`:** `test_every_registered_repository_builds` on 1.22 (`MenagerieMissionRepo` builds empty with no problem recorded) and on 1.20b (`CardPackCardRepo`).
+8. **Local state:** `generated/sections` in `wt-W64` holds copies of 1.22 and 1.23 (gitignored). The shared `generated/sections/1.23` in the main checkout was overwritten once by another worker's facts run: extract into a worktree's own sections root.
+
+The Coral Reef sort and sprite are in W62 (pictures read from the game), not here.
+
+## How it runs
+
+1. **Read-only, a stop**: each open item's state re-checked on `main` and the live wiki; the Menagerie data page diffed with the live one.
+2. **Build and publish** item by item, each with the maintainer's go, every send diffed table by table first.
+
+## Acceptance
+
+Each open item done, or listed with why it stays open; issue #6's boxes ticked as their items land. **CHECK, DON'T RECALL.**

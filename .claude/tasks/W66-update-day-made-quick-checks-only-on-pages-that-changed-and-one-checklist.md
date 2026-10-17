@@ -1,0 +1,44 @@
+# Task W66 — Update day made quick: checks only on pages that changed, and one checklist
+
+**Model:** Sonnet 5.5 · **Size:** L · **Touches:** `core/wiki/update_checks.py`, `core/cli/wiki_update.py`, `core/cli/wiki_data.py`, `core/wiki/handover.py`, a new update-day checklist command, `docs/publishing-to-the-wiki.md`, the guide's update-day section
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **Lean**: fewest calls, batched scripts, short reports.
+
+## What the maintainer asked (2026-10-17)
+
+> Make the update experience more streamlined. Including ONLY doing checks on the pages that actually changed. This is why I had the old system in the last bot. We cannot be wasting hours checking 3000 item pages for a single item that updates.
+
+Build 1.23 took about 12 hours on the wiki side, and content was missed. The causes, measured that day (see `.claude/context/decisions/build-1-23-open-items.md` and `fact-breaks-build-1-23.md`):
+
+- the pre-send render check parsed every reader of a data page (Item: about 105 minutes; W64 cut it to about 12 with one render per page, six at once, readers a changed row reaches plus a sample of 25);
+- `wiki-data --only` built every subject before narrowing, so one failing subject blocked every page;
+- facts that failed on the new build (`extract` says `failed`) built pages with nulls, and one was sent (Coral Reef, restored);
+- stray files in `wiki/` blocked every send twice;
+- what the build added and the bot does not read (new columns, new sections, missing pictures, renamed items) was found piecemeal, by readers.
+
+## What it builds
+
+1. **Checks only on pages that changed.** A data page's send checks only the pages showing a row that changed: the item page for a changed item, the article drawing a changed table, by the row's key. No sample of untouched pages; `--scan-all` stays for a full sweep. Ask the maintainer how the previous bot (3.0) tracked this, and match it where it fits.
+2. **A send is never built from a failed fact.** A page whose subject reads a fact that failed is refused, naming the fact. Every other page still builds: one failing subject never blocks another (`--only` builds only what it names).
+3. **Every send diffs every table, row and key against the live page** and shows that diff before the go; a change outside what the run expects is flagged.
+4. **One update-day checklist** (`update-checklist --version N`, read-only), run straight after `update`:
+   - sections, columns and rules the build gained that no model or repository reads (an artifact table growing from 15 to 17 columns is one line here);
+   - facts that failed on the new build, with the nearest code (`extract` already prints it);
+   - pictures the new rows name that the wiki lacks, matched to their sprites, ready for one `wiki-files` batch;
+   - items, monsters and pages the game renamed, with the moves they need;
+   - each data page that would change, with how many rows;
+   - the pasted patch notes checked against the build (as `.claude/context/patch-notes-1.23-check.md` was).
+5. **Guards**: `wiki/` refuses an article or a `data.json` at write time, not at the next send.
+6. **The guide's update-day section**: capture, regenerate facts on main, checklist, fix models and facts, images in one batch, data pages in batches with the maintainer's go, articles last.
+
+The Master Architect's side (not this task): `update` rebuilding the previous build in parallel. Message it once this task's checklist names what `update` should hand over.
+
+## How it runs
+
+1. **A short round**: how the previous bot tracked changed pages; the checklist's format.
+2. **Build and test**, with the 1.22 → 1.23 change as the test case: the checklist lists what 1.23 actually needed (tier 7 artifact columns, the Menagerie, coins, artifact pictures, the two renames, the Coral rules and tiny cog facts).
+3. **No wiki write** beyond dry runs, unless the maintainer gives a go.
+
+## Acceptance
+
+A send of one changed item checks that item's page and no other; a failed fact refuses its own pages only; the checklist on 1.22 → 1.23 lists everything above. **CHECK, DON'T RECALL.**
