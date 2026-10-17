@@ -32,6 +32,7 @@ from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
+from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
 from idleonwikibot.subjects.research import UNUSED_SQUARE
 
@@ -80,18 +81,40 @@ def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     return out
 
 
+#: Where the Luminous Menagerie article lists its unlocks.
+MENAGERIE_UNLOCKS = "Luminous Menagerie#Unlocks"
+
+
+def _menagerie_unlocks(source: Source) -> dict[int, str]:
+    """Each Menagerie unlock's text, by its place in the game's order, as the wiki words it."""
+    return {int(one.position): said(one.text).strip() for one in source.repo(MenagerieUnlockRepo).as_list}
+
+
+def _menagerie_extra(source: Source) -> tuple[dict[int, int], str]:
+    """The Max LV each talent gains from the Menagerie, and the unlock's text."""
+    grid = source.repo(published(RESEARCH_GRID_FILLS)).row()
+    given = grid.menagerie_legend_talents if grid is not None else None
+    if given is None:
+        return {}, ""
+    return {int(at): given.levels for at in given.talents}, _menagerie_unlocks(source).get(given.unlock, "")
+
+
 def _talents(source: Source) -> list[dict[str, Any]]:
     """The talents in the screen's order (Spelunky[26]); index is the talent's place in the game's list."""
     talents = source.repo(LegendTalentRepo)
     fills = {int(one.index): one for one in source.repo(LegendTalentFillRepo).as_list}
     raised = _raised_by(source)
+    extra, extra_text = _menagerie_extra(source)
+    unlocks = _menagerie_unlocks(source)
     return sorted(
         (
             {"index": index, "position": one.position, "name": said(one.name), "maxLevel": one.max_level,
              "perLevel": one.bonus_value, "text": said(one.description),
              **({"curve": curve("add", per=float(one.bonus_value))} if one.bonus_value is not None else {}),
              **_dollar(fills.get(index)),
-             **({"raisedBy": raised[index]} if index in raised else {})}
+             **({"raisedBy": raised[index]} if index in raised else {}),
+             **({"menagerieExtra": extra[index], "menagerieExtraText": extra_text} if index in extra else {}),
+             **({"unlockedBy": unlocks.get(int(one.menagerie_unlock), "")} if one.menagerie_unlock is not None else {})}
             for index, one in enumerate(talents.as_list)
             if talents.by_key.get(str(one.name)) is one
         ),
@@ -127,6 +150,8 @@ class LegendTalents(Subject):
                 "name": one["name"], "text": text, "max_level": one["maxLevel"],
                 "curve": one.get("curve"), "dollar_curve": one.get("dollarCurve"),
                 "raised_square": None, "raised_link": None, "raised_extra": None, "raised_hover": None,
+                "unlocked_by": one.get("unlockedBy") or None,
+                "unlocked_link": MENAGERIE_UNLOCKS if one.get("unlockedBy") else None,
             }
             if raised:
                 row |= {
@@ -137,5 +162,16 @@ class LegendTalents(Subject):
                                      f"({raised['name']}, +{_figure(raised['perLevel'])} per level, max level "
                                      f"{_figure(raised['maxLevel'])})"),
                 }
+            bonus = one.get("menagerieExtra")
+            if bonus:
+                # The Max LV a Menagerie unlock adds is shown as the Research Grid's is.
+                lines = f"+{_figure(bonus)} from the Luminous Menagerie unlock ({one['menagerieExtraText']})"
+                if raised:
+                    total = raised["extra"] + bonus
+                    row["raised_extra"] = f"(+{_figure(total)})"
+                    row["raised_hover"] = f"{row['raised_hover']}; {lines}"
+                else:
+                    row |= {"raised_square": "the Luminous Menagerie", "raised_link": MENAGERIE_UNLOCKS,
+                            "raised_extra": f"(+{_figure(bonus)})", "raised_hover": f"Up to {lines}"}
             out.append(row)
         return out
