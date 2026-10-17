@@ -38,7 +38,13 @@ Build 1.23 was captured 2026-10-17 (`generated/exported/latest/changelog.md`). T
 
 6. **Sneaking's Floors redesigned** (the maintainer, 2026-10-17, with phone screenshots): one card per floor: the boss picture beside the floor number; the loot as a grid of item pictures with names under them (not a bulleted list wrapping every name); stealth as one line (Base) with the Mastery Rank values in a fold-out. Drafted at 375 px and desktop for the maintainer's go.
 
-7. **`old=yes` on `{{ArcadeShop}}`** (the maintainer, 2026-10-17): `{{ArcadeShop|ids=64,37,13,9,73,63,59,71,47|old=yes}}` draws each upgrade's older value where it has one (the value before a build changed it), the current value otherwise. `Module:Arcade/data.json` holds only the current values today (`bonuses`: effect, maxBonus, costToMax, curve…): the bot publishes each changed bonus's previous values and the build they ended in (from the archived builds), and `Module:Arcade`'s `shop` takes `old`. 1.23 changed the Arcade (the Omega tier), so read which bonuses changed in which builds.
+7. **Arcade values by rotation** (issue #6, superseding the maintainer's `old=yes`): `Module:Arcade/data.json` keeps each upgrade's older values with the builds or rotations they held, so `Arcade/Gold Ball Shop Rotations` still shows the old values for old rotations. The call stays the same: `{{ArcadeShop|ids=#|rotation=73}}` draws the value that rotation had, `rotation=74` the newer one. Which rotations take which values may be kept by hand, in data the module reads (a notes page or a bot override), not in the article. Without `rotation=`, today's values.
+
+8. **From issue #6 (2026-10-17)**:
+   - `Luminous Menagerie`, Unlocks, "The Mobs Drop Omega Arcade Balls": its "1 in 5K" becomes a calculator: the balls already found in, the chance out, from the game's formula; 1 in 1 at 0 balls.
+   - White 1 and White 2 Legend Talents: unlock conditions, max levels and effects, added to `Module:LegendTalents/data.json` (they unlock differently from the rest, so look beyond the usual table).
+   - `Breeding#Arena_Bonuses`: the Crucible bonuses in a table of their own.
+   - `Coral Reef`: the Molten Edge fish gets an animated sprite (the game's frames as a GIF, as other fish have), and the table sorts by POW Required, smallest first.
 
 ## How it runs
 
