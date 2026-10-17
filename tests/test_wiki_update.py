@@ -148,3 +148,20 @@ def test_a_page_the_new_data_would_break_is_named_before_anything_is_sent() -> N
     # A problem the live page shows already is not the new data's; a page gone is skipped.
     found = update_checks.would_break(_Wiki(), _page([1]), ["Old", "New", "Fine", "Gone"])  # type: ignore[arg-type]
     assert found == {"New": ["error"]}
+
+
+class _Counting(_Wiki):
+    """The same wiki, counting how often each page is rendered as it stands."""
+
+    def __init__(self) -> None:
+        self.renders: list[str] = []
+
+    def rendered(self, title: str) -> str:
+        self.renders.append(title)
+        return super().rendered(title)
+
+
+def test_a_clean_page_is_rendered_once_and_only_a_problem_is_compared_with_the_page_as_it_stands() -> None:
+    wiki = _Counting()
+    update_checks.would_break(wiki, _page([1]), ["Fine", "New", "Old"])  # type: ignore[arg-type]
+    assert sorted(wiki.renders) == ["New", "Old"]

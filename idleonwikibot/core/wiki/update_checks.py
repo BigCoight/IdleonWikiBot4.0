@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Collection, Iterable
+from concurrent.futures import ThreadPoolExecutor
 
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.data_page import DataPage
@@ -36,6 +37,10 @@ SIGNS = {
 #: How many pages of each kind an ordinary run parses. A full scan of every item
 #: page is thousands of parses; `--scan-all` asks for it.
 SAMPLE = 50
+
+#: How many pages are parsed at once. Every parse only reads, so they overlap; the wiki
+#: answers a handful of readers at a time without throttling.
+WORKERS = 6
 
 
 def _queries(text: str, table: str) -> bool:
@@ -108,29 +113,39 @@ def chosen(articles: Iterable[str], system: Collection[str], everything: bool) -
 def would_break(
     wiki: Wiki, page: DataPage, titles: Iterable[str], note: Callable[[str], None] = lambda _: None
 ) -> dict[str, list[str]]:
-    """The problems each page would show with ``page``'s new text that it does not show now, by title."""
-    found: dict[str, list[str]] = {}
-    for title in titles:
+    """The problems each page would show with ``page``'s new text that it does not show now, by title.
+
+    A page is rendered once with the new data. Only where that render has a problem is it rendered
+    again as it stands, to tell the new data's problems from the ones the page already shows.
+    """
+
+    def check(title: str) -> list[str]:
         note(title)
         text = wiki.read(title)
         if text is None:
-            continue
-        now = problems(wiki.rendered(title))
+            return []
         then = problems(wiki.rendered_with(title, text, page.title, page.text, page.content_model))
-        new = [one for one in then if one not in now]
-        if new:
-            found[title] = new
-    return found
+        if not then:
+            return []
+        now = problems(wiki.rendered(title))
+        return [one for one in then if one not in now]
+
+    ordered = list(titles)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(check, ordered))
+    return {title: new for title, new in zip(ordered, results, strict=True) if new}
 
 
 def scan(
     wiki: Wiki, titles: Iterable[str], note: Callable[[str], None] = lambda _: None
 ) -> dict[str, list[str]]:
     """Parse each page and return the problems found, by title."""
-    found: dict[str, list[str]] = {}
-    for title in titles:
+
+    def check(title: str) -> list[str]:
         note(title)
-        bad = problems(wiki.rendered(title))
-        if bad:
-            found[title] = bad
-    return found
+        return problems(wiki.rendered(title))
+
+    ordered = list(titles)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(check, ordered))
+    return {title: bad for title, bad in zip(ordered, results, strict=True) if bad}
