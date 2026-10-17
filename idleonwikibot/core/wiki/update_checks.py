@@ -15,10 +15,11 @@ that gains a reader is purged without anyone remembering to say so.
 from __future__ import annotations
 
 import re
+import time
 from collections.abc import Callable, Collection, Iterable
 from concurrent.futures import ThreadPoolExecutor
 
-from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.data_page import DataPage
 
 #: The namespaces a reader can pass through on its way to an article. Everything
@@ -41,6 +42,25 @@ SAMPLE = 50
 #: How many pages are parsed at once. Every parse only reads, so they overlap; the wiki
 #: answers a handful of readers at a time without throttling.
 WORKERS = 6
+
+#: How often a parse the wiki's edge refused (a 5xx) is tried, and the seconds waited before the next.
+ATTEMPTS, PAUSE = 4, 5.0
+
+
+def _retried[T](call: Callable[[], T]) -> T:
+    """``call()``, tried again where the wiki's edge answered with a server error.
+
+    Raises:
+        WikiError: If the last attempt fails, or the wiki refused for any other reason.
+    """
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            return call()
+        except WikiError as error:
+            if attempt == ATTEMPTS or "HTTP Error 5" not in str(error):
+                raise
+            time.sleep(PAUSE * attempt)
+    raise AssertionError("unreachable")
 
 
 def _queries(text: str, table: str) -> bool:
@@ -124,10 +144,10 @@ def would_break(
         text = wiki.read(title)
         if text is None:
             return []
-        then = problems(wiki.rendered_with(title, text, page.title, page.text, page.content_model))
+        then = problems(_retried(lambda: wiki.rendered_with(title, text, page.title, page.text, page.content_model)))
         if not then:
             return []
-        now = problems(wiki.rendered(title))
+        now = problems(_retried(lambda: wiki.rendered(title)))
         return [one for one in then if one not in now]
 
     ordered = list(titles)
@@ -143,7 +163,7 @@ def scan(
 
     def check(title: str) -> list[str]:
         note(title)
-        return problems(wiki.rendered(title))
+        return problems(_retried(lambda: wiki.rendered(title)))
 
     ordered = list(titles)
     with ThreadPoolExecutor(WORKERS) as pool:

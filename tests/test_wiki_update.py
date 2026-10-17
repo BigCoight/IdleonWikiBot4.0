@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from typing import Any
 
+import pytest
+
 from idleonwikibot.core.wiki import update_checks
-from idleonwikibot.core.wiki.client import Revision
+from idleonwikibot.core.wiki.client import Revision, WikiError
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.update_plan import State, classify
 
@@ -165,3 +168,20 @@ def test_a_clean_page_is_rendered_once_and_only_a_problem_is_compared_with_the_p
     wiki = _Counting()
     update_checks.would_break(wiki, _page([1]), ["Fine", "New", "Old"])  # type: ignore[arg-type]
     assert sorted(wiki.renders) == ["New", "Old"]
+
+
+def test_a_parse_the_edge_refused_is_tried_again_and_any_other_refusal_is_not(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(update_checks, "PAUSE", 0.0)
+    answers: Iterator[WikiError | str] = iter(
+        [WikiError("api: HTTP Error 520: <none>"), WikiError("api: HTTP Error 502: x"), "<p>ok</p>"]
+    )
+
+    def call() -> str:
+        answer = next(answers)
+        if isinstance(answer, WikiError):
+            raise answer
+        return answer
+
+    assert update_checks._retried(call) == "<p>ok</p>"
+    with pytest.raises(WikiError, match="readonly"):
+        update_checks._retried(lambda: (_ for _ in ()).throw(WikiError("readonly")))
