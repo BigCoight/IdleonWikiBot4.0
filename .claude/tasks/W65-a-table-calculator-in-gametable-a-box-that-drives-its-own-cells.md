@@ -19,6 +19,8 @@ Found in W63 and confirmed by the maintainer (2026-10-17): a table's "enter N" b
 
 7. **A note on a card lands under the card's text**: a `note=` on a table with no Notes column goes under the row's first cell, which on a card is its picture (found on the Menagerie's boosts, which now carry a Notes column to avoid it). On cards it goes under the title or text instead, so no table needs a Notes column only for this.
 
+8. **`KINDS.coins` writes `%.15g`**, not its default `%.17g` (1e35 becomes 9.9999999999999997e+34 and splits into 99s).
+
 ## How it runs
 
 1. **A short round**: the option names and the formula-text look, on the Menagerie's real rows.
