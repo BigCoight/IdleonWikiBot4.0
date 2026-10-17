@@ -1310,6 +1310,217 @@
     "unlock_odds",
     "unlock_text"
    ]
+  },
+  "jellies": {
+   "key": "colour",
+   "notes": {
+    "page": "Data:Menagerie Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "colour": "Pink",
+     "words": "",
+     "unlock": 4,
+     "rank": 4,
+     "box_label": null,
+     "box_outputs": null,
+     "picture_file": "Menagerie Pink Jellyfish.png"
+    },
+    {
+     "colour": "Blue",
+     "words": "Give me ladles, and I'll use them every day!",
+     "unlock": 6,
+     "rank": 6,
+     "box_label": "Ladles given",
+     "box_outputs": [
+      [
+       "Hours of Cooking a day",
+       "L * 1"
+      ]
+     ],
+     "picture_file": "Menagerie Blue Jellyfish.png"
+    },
+    {
+     "colour": "Red",
+     "words": "I'll keep track of all the Spelunking Pages you read... so we can re-read them together!",
+     "unlock": 8,
+     "rank": 9,
+     "box_label": "Days kept",
+     "box_outputs": [
+      [
+       "Re-reading multiplier",
+       "floor(max(1, pow(L, 0.74)))"
+      ]
+     ],
+     "picture_file": "Menagerie Red Jellyfish.png"
+    },
+    {
+     "colour": "Silver",
+     "words": "Obols auto recycle into fragments!",
+     "unlock": 11,
+     "rank": 15,
+     "box_label": null,
+     "box_outputs": null,
+     "picture_file": "Menagerie Silver Jellyfish.png"
+    },
+    {
+     "colour": "Yellow",
+     "words": "Leave your 8th Construction Slot open for me to build in!",
+     "unlock": 13,
+     "rank": 19,
+     "box_label": "Build levels, added up",
+     "box_outputs": [
+      [
+       "Next build costs",
+       "pow(10, 5) * pow(max(3.2, 8 - 0.15 * (L + (0 + (0 + 0)))), L + (0 + (0 + 0)))"
+      ]
+     ],
+     "picture_file": "Menagerie Yellow Jellyfish.png"
+    },
+    {
+     "colour": "Green",
+     "words": "You must be good to get this far... but are you one of the greats? Turn in 12 Top 0.1% Nametags to claim the Top 0.01% Nametag!",
+     "unlock": 24,
+     "rank": 41,
+     "box_label": null,
+     "box_outputs": null,
+     "picture_file": "Menagerie Green Jellyfish.png"
+    }
+   ],
+   "fields": [
+    "box_label",
+    "box_outputs",
+    "colour",
+    "picture_file",
+    "rank",
+    "unlock",
+    "words"
+   ]
+  },
+  "jelly_panels": {
+   "key": "name",
+   "filters": [
+    "jelly"
+   ],
+   "notes": {
+    "page": "Data:Menagerie Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Shell",
+     "jelly": "Pink",
+     "text": "Gives you +1 Shell for your Luminous Menagerie",
+     "bonus": null,
+     "cost_formula": "pow(10, 35) * pow(350 + 150 * L, L)",
+     "first_cost": 1e+35
+    },
+    {
+     "name": "Lumi",
+     "jelly": "Pink",
+     "text": "Boost your hourly Lumi gains rate by +1%",
+     "bonus": null,
+     "cost_formula": "pow(10, 30) * pow(6, L)",
+     "first_cost": 1e+30
+    },
+    {
+     "name": "Obol MISC",
+     "jelly": "Silver",
+     "text": "Multiply the MISC bonuses of all obols by: }x",
+     "bonus": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost_formula": "2 * (100 + 25 * L + pow(L, 3)) * pow(1.065, L)",
+     "first_cost": 200
+    },
+    {
+     "name": "Fragments",
+     "jelly": "Silver",
+     "text": "Fragments earned per auto trash: {",
+     "bonus": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 0.1
+     },
+     "cost_formula": "(25 + 10 * L + pow(L, 2)) * pow(1.056, L)",
+     "first_cost": 25
+    },
+    {
+     "name": "Build 1",
+     "jelly": "Yellow",
+     "text": "Construction Build Rate +{%",
+     "bonus": {
+      "kind": "add",
+      "per": 25
+     },
+     "cost_formula": null,
+     "first_cost": null
+    },
+    {
+     "name": "Build 2",
+     "jelly": "Yellow",
+     "text": "Construction EXP Gain +{%",
+     "bonus": {
+      "kind": "add",
+      "per": 15
+     },
+     "cost_formula": null,
+     "first_cost": null
+    },
+    {
+     "name": "Build 3",
+     "jelly": "Yellow",
+     "text": "Flaggy Rate +{%",
+     "bonus": {
+      "kind": "add",
+      "per": 10
+     },
+     "cost_formula": null,
+     "first_cost": null
+    },
+    {
+     "name": "Build 4",
+     "jelly": "Yellow",
+     "text": "hourly Lumi gains rate +{%",
+     "bonus": {
+      "kind": "add",
+      "per": 3
+     },
+     "cost_formula": null,
+     "first_cost": null
+    }
+   ],
+   "shared": {
+    "by": [
+     "jelly"
+    ],
+    "values": {
+     "=Pink": {
+      "cost_format": "coins",
+      "cost_after": null
+     },
+     "=Silver": {
+      "cost_format": "game",
+      "cost_after": " Obol Fragments"
+     },
+     "=Yellow": {
+      "cost_format": null,
+      "cost_after": null
+     }
+    }
+   },
+   "fields": [
+    "bonus",
+    "cost_after",
+    "cost_format",
+    "cost_formula",
+    "first_cost",
+    "jelly",
+    "name",
+    "text"
+   ]
   }
  }
 }
