@@ -14,58 +14,6 @@ local T = require('Module:GameTable')
 -- every Lumi figure, as a coin does before its count.
 local LUMI = '[[File:Lumi Text Icon.png|link=Luminous Menagerie#Lumi|alt=Lumi]]'
 
--- The rank calculator: a page field (outside any gtc-container), so every field
--- in the ranks table can read it by name, as the Justice monument's case box is.
--- Until a rank is typed each line shows the game's formula (the data page's
--- <name>_note) and the table counts from rank 0.
-local RANK = 'menagerieRank'
-local RANK_VALUES = T.values('Menagerie', 'ranks')
-local RANK_OUTPUTS = {
-    { 'Shells for the next rank', 'shells_for_the_next_rank' },
-    { 'Shells spent reaching it', 'shells_spent_reaching_it' },
-    { 'Unlocks open', 'unlocks_open' },
-    { 'Boosts open', 'boosts_open' },
-}
-local PANEL = 'margin:0.5em 0.75em;padding:6px 10px;border:1px solid var(--accent-1);border-radius:3px;' ..
-    'background-color:var(--base-2)'
-
-local function field(id, formula, note)
-    return '<span class="gtc-field" id="gtc-field-' .. id .. '" data-calculator-type="plain" data-calculator-formula="' ..
-        mw.text.encode(formula) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(note) ..
-        '">' .. mw.text.nowiki(note) .. '</span>'
-end
-
-local function rankBox()
-    local out = { '<div class="gt-page-input" style="' .. PANEL .. '">',
-        "<div>'''Rank calculator'''</div>",
-        "<div>Type your Menagerie Rank. The lines below, and the table's Shells to Reach column, change to " ..
-        'what they are at that rank.</div>',
-        "<div class=\"gt-level\">'''Rank''' <span class=\"gtc-field\" id=\"gtc-field-" .. RANK ..
-        '" data-calculator-type="number" data-calculator-placeholder="Rank" data-calculator-min="0"' ..
-        ' data-calculator-size="6" style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
-        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></div>' }
-    for at, output in ipairs(RANK_OUTPUTS) do
-        local formula = RANK_VALUES[output[2]]
-        if formula then
-            out[#out + 1] = "<div>'''" .. output[1] .. ":''' " .. field(RANK .. '_' .. at,
-                'atlevel(' .. RANK .. ', ' .. formula .. ')', RANK_VALUES[output[2] .. '_note'] or '') .. '</div>'
-        end
-    end
-    out[#out + 1] = "<div><small>Until a rank is typed, each line shows the game's formula and the table " ..
-        'counts from rank 0.</small></div></div>[[Category:Pages using gadget GameCalculator]]'
-    return table.concat(out)
-end
-
--- A rank's Shells to Reach: the Shells spent reaching it, less those spent
--- reaching the typed rank.
-local function toReach(row)
-    local spent = RANK_VALUES.shells_for_the_next_rank
-    local total = string.format('%d', row.total_shells)
-    if not spent then return total end
-    return field('reach' .. string.format('%d', row.rank),
-        'max(0, ' .. total .. ' - atlevel(' .. RANK .. ', sumlevels(0, L, ' .. spent .. ')))', total)
-end
-
 local layout = {}
 
 layout.missions = {
@@ -142,8 +90,7 @@ layout.ranks = {
     columns = {
         { kind = 'amount', head = 'Rank', id = 'rank', field = 'rank' },
         { kind = 'amount', head = 'Shells to Next Rank', id = 'shells', field = 'shells' },
-        { kind = 'amount', head = 'Shells to Reach', id = 'total_shells', field = 'total_shells',
-            draw = function(row) return toReach(row) end },
+        { kind = 'amount', head = 'Shells Spent', id = 'total_shells', field = 'total_shells' },
         {
             kind = 'text',
             head = 'Unlock Opened',
@@ -166,17 +113,40 @@ layout.ranks = {
     },
 }
 
+-- The rank box over the ranks table: a rank typed in, then each output on its own
+-- line. Until a rank is typed a line shows its formula (the data page's
+-- <name>_note); the GameCalculator gadget then writes the value at that rank.
+local RANK_OUTPUTS = {
+    { 'Shells for the next rank', 'shells_for_the_next_rank' },
+    { 'Shells spent reaching it', 'shells_spent_reaching_it' },
+    { 'Unlocks open', 'unlocks_open' },
+    { 'Boosts open', 'boosts_open' },
+}
+
+local function rankBox(values)
+    local box = 'atmenagerieRank'
+    local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0">',
+        "<div class=\"gt-level\">'''Menagerie Rank''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
+        '" data-calculator-type="number" data-calculator-placeholder="Rank" data-calculator-min="0"' ..
+        ' data-calculator-size="6" style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></div>' }
+    for at, output in ipairs(RANK_OUTPUTS) do
+        local formula, note = values[output[2]], values[output[2] .. '_note'] or ''
+        if formula then
+            out[#out + 1] = "<div>'''" .. output[1] .. ":''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
+                '_' .. at .. '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. box .. ', ' ..
+                mw.text.encode(formula) .. ')" data-calculator-format="game" data-calculator-note="' ..
+                mw.text.encode(note) .. '">' .. mw.text.nowiki(note) .. '</span></div>'
+        end
+    end
+    out[#out + 1] = '</div>[[Category:Pages using gadget GameCalculator]]'
+    return table.concat(out)
+end
+
 local p = T.subject('Menagerie', layout)
 local drawRanks = p.ranks
--- The box sits inside the table's frame, under its caption, and folds with it;
--- where the frame is not found it is drawn above the table.
-local FRAME = '<div class="mw-collapsible-content">'
 function p.ranks(frame)
-    local box, drawn = rankBox(), drawRanks(frame)
-    local at = drawn:find(FRAME, 1, true)
-    if not at then return box .. drawn end
-    local after = at + #FRAME
-    return drawn:sub(1, after - 1) .. box .. drawn:sub(after)
+    return rankBox(T.values('Menagerie', 'ranks')) .. drawRanks(frame)
 end
 
 return p
