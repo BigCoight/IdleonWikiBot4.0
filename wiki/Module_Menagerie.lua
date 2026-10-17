@@ -138,7 +138,8 @@ layout.boosts = {
 layout.ranks = {
     caption = 'Menagerie Rank',
     form = 'table',
-    level = false,
+    -- Each row's level box sits beside the boost text it drives.
+    title = 'boost_text',
     columns = {
         { kind = 'amount', head = 'Rank', id = 'rank', field = 'rank' },
         { kind = 'amount', head = 'Shells to Next Rank', id = 'shells', field = 'shells' },
@@ -168,15 +169,10 @@ layout.ranks = {
 
 local p = T.subject('Menagerie', layout)
 local drawRanks = p.ranks
--- The box sits inside the table's frame, under its caption, and folds with it;
--- where the frame is not found it is drawn above the table.
-local FRAME = '<div class="mw-collapsible-content">'
+-- The rank calculator sits above the table; as a page field it still drives
+-- the table's Shells to Reach column.
 function p.ranks(frame)
-    local box, drawn = rankBox(), drawRanks(frame)
-    local at = drawn:find(FRAME, 1, true)
-    if not at then return box .. drawn end
-    local after = at + #FRAME
-    return drawn:sub(1, after - 1) .. box .. drawn:sub(after)
+    return rankBox() .. drawRanks(frame)
 end
 
 return p
