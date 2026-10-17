@@ -193,7 +193,8 @@ layout.jelly_panels = {
             format = { field = 'cost_format' },
             unit = { field = 'cost_after' },
             today = { kind = 'choose', by = { field = 'cost_format' }, kinds = {
-                coins = { kind = 'coins', field = 'first_cost' },
+                -- Fifteen figures: seventeen write 1e35 as 9.9999999999999997e+34, which the coins split wrongly.
+                coins = { kind = 'coins', field = 'first_cost', format = '%.15g' },
                 game = { kind = 'amount', field = 'first_cost', after = { field = 'cost_after' } },
             } },
         },
