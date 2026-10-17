@@ -31,6 +31,14 @@ Build 1.23 took about 12 hours on the wiki side, and content was missed. The cau
 5. **Guards**: `wiki/` refuses an article or a `data.json` at write time, not at the next send.
 6. **The guide's update-day section**: capture, regenerate facts on main, checklist, fix models and facts, images in one batch, data pages in batches with the maintainer's go, articles last.
 
+7. **Only changed subjects are built and sent.** A subject is rebuilt when a repository, section or fact it reads changed between the two builds (the update report names them); every other data page is left alone, without being built or diffed. The subject-to-repository map comes from what each subject reads, declared once and tested, so a subject reading something new is never skipped.
+8. **Fact breaks found, explained and contained** (W64's record: `.claude/context/decisions/fact-breaks-build-1-23.md`):
+   - the checklist lists every fact that read on the previous build and fails on the new one, with the code that changed (the nearest match `extract` prints, as a diff) and the pages that read it;
+   - every repository's row count on the previous build against the new one: one that falls to zero or errors is listed (on 1.23, 17 of 471 did, three of them silently);
+   - subjects read facts through one helper that records a problem and returns nothing, never `assert`, so a missing fact skips its own pages only;
+   - `wiki-update` refuses a page whose fact broke, until the fact is fixed or the maintainer says to send without it;
+   - the bot-core hardening in that record (completeness counts on `Each` pieces, `retired_in` facts, bounded-expression holes, the server snapshot in `update`) goes to the Master Architect as one message.
+
 The Master Architect's side (not this task): `update` rebuilding the previous build in parallel. Message it once this task's checklist names what `update` should hand over.
 
 ## How it runs

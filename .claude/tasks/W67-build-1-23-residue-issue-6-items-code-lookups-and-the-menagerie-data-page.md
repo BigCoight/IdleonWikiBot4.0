@@ -25,6 +25,7 @@ Also from issue #6 (2026-10-17):
 
 - `Module:Arcade/data.json`: the bonus and effect fields carry the game's `{` and `}` placeholders; publish them filled or marked as the other subjects' texts are, so no raw `{`/`}` reaches a page.
 - Spelunking's Lore Journal section gains Chapter 7, from the game's data.
+- Legend Talents, `Big Sig Fig`: "Max Level increased by" shows one source where there are two; every talent's max-level sources listed in full.
 
 The Coral Reef sort and sprite are in W62 (pictures read from the game), not here.
 
