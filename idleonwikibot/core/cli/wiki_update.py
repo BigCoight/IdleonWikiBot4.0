@@ -25,6 +25,7 @@ this checkout cannot build. ``--include`` sends one anyway.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -213,6 +214,28 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         return fail(error)
 
 
+def _readers_to_check(
+    wiki: Wiki, entry: Entry, readers: list[str], system: set[str], scan_all: bool
+) -> list[str]:
+    """The readers of a page to render: those its changed rows reach, or all of them with ``--scan-all``.
+
+    A page with no live text to compare with (a new page) has no changed rows, so it is checked
+    the way every reader once was: the system articles and a sample.
+    """
+    if scan_all or entry.live is None:
+        return update_checks.chosen(readers, system & set(readers), scan_all)
+    return update_checks.affected(readers, entry.live.text, entry.page.text, _item_names(wiki))
+
+
+def _item_names(wiki: Wiki) -> dict[str, str]:
+    """Item ids to the names of their pages, from the Item data page as it stands."""
+    try:
+        items = json.loads(wiki.read("Module:Item/data.json") or "{}").get("items", [])
+    except ValueError:
+        return {}
+    return {str(one["internalName"]): str(one["name"]) for one in items if "internalName" in one and "name" in one}
+
+
 def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
     filled = data_tables.filled_by_data_page()
     readers = {one.page.title: update_checks.readers_of(wiki, one.page.title, filled.get(one.page.title, set()))
@@ -221,7 +244,7 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
     # Each reader rendered with the new data first: nothing is sent where a page would break.
     broken: dict[str, list[str]] = {}
     for one in sending:
-        checked = update_checks.chosen(readers[one.page.title], system & set(readers[one.page.title]), scan_all)
+        checked = _readers_to_check(wiki, one, readers[one.page.title], system, scan_all)
         would = update_checks.would_break(wiki, one.page, checked)
         broken |= {f"{title} (with the new {one.page.title})": problems for title, problems in would.items()}
     if broken:
@@ -259,7 +282,8 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
     ordered = sorted(shown)
     purged = wiki.purge(ordered)
     print(f"purged {purged} of {len(ordered)} articles that show these pages")
-    checked = update_checks.chosen(ordered, system & shown, scan_all)
+    checked = sorted(set().union(*(set(_readers_to_check(wiki, one, readers[one.page.title], system, scan_all))
+                                   for one in sending)))
     bad = update_checks.scan(wiki, checked)
     print(f"parsed {len(checked)} of {len(ordered)}; {len(bad)} with a problem")
     for title, found in bad.items():

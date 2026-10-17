@@ -14,6 +14,7 @@ that gains a reader is purged without anyone remembering to say so.
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from collections.abc import Callable, Collection, Iterable
@@ -128,6 +129,96 @@ def chosen(articles: Iterable[str], system: Collection[str], everything: bool) -
     rest = [one for one in pages if one not in system_set]
     step = max(1, len(rest) // SAMPLE)
     return [one for one in pages if one in system_set] + rest[::step][:SAMPLE]
+
+
+#: How many of the readers a change does not touch are parsed anyway, as a sample.
+UNCHANGED_SAMPLE = 25
+
+
+def _rows(text: str) -> list[list[dict[str, object]]]:
+    """Every list of rows a data page holds: its top-level lists and its tables' rows."""
+    try:
+        document = json.loads(text)
+    except ValueError:
+        return []
+    if not isinstance(document, dict):
+        return []
+    found: list[list[dict[str, object]]] = []
+    for key, value in document.items():
+        if key == "_tables" and isinstance(value, dict):
+            found += [t["rows"] for t in value.values() if isinstance(t, dict) and isinstance(t.get("rows"), list)]
+        elif isinstance(value, list) and value and all(isinstance(one, dict) for one in value):
+            found.append(value)
+    return found
+
+
+def _strings(value: object, into: set[str]) -> None:
+    if isinstance(value, str):
+        if 0 < len(value) <= 80:
+            into.add(value)
+    elif isinstance(value, dict):
+        for one in value.values():
+            _strings(one, into)
+    elif isinstance(value, list):
+        for one in value:
+            _strings(one, into)
+
+
+#: Fields that only say where a row sits in a list. A row whose position alone moved shows the same
+#: values, so it cannot break a page that did not break before.
+ORDER_FIELDS = frozenset({"ordering", "slabOrder", "order"})
+
+
+def _plain(value: object) -> object:
+    """A whole float as its integer (the wiki lays JSON out again, so ``-1.0`` comes back ``-1``), without the order fields."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items() if k not in ORDER_FIELDS}
+    if isinstance(value, list):
+        return [_plain(v) for v in value]
+    return value
+
+
+def changed_names(old_text: str, new_text: str) -> tuple[set[str], set[str]]:
+    """What a data page's change touches: every text of the rows that differ, and every ``name`` it holds.
+
+    A row that is in one text and not the other differs, whichever way round the rows are
+    ordered. The first set is what names the pages that show those rows; the second is every
+    row name of either text, which tells a page about one row from one that lists many.
+    """
+    old_lists, new_lists = _rows(old_text), _rows(new_text)
+    touched: set[str] = set()
+    names: set[str] = set()
+    for old, new in zip(old_lists, new_lists, strict=False):
+        before = {json.dumps(_plain(r), sort_keys=True): r for r in old}
+        after = {json.dumps(_plain(r), sort_keys=True): r for r in new}
+        for key in before.keys() ^ after.keys():
+            _strings(before.get(key) or after.get(key), touched)
+        for row in (*old, *new):
+            if isinstance(row.get("name"), str):
+                names.add(str(row["name"]))
+    return touched, names
+
+
+def affected(
+    readers: Iterable[str], old_text: str, new_text: str, item_names: dict[str, str]
+) -> list[str]:
+    """The readers of a data page worth rendering before and after it changes.
+
+    A page that shows one row (an item, an enemy) can only change when that row does, so
+    of those only the pages named by a changed row are kept; ``item_names`` turns the item
+    ids a row holds into the pages' names. Every page that is not named by a row (a list,
+    a calculator, a table) is kept, and so is a small sample of the rest.
+    """
+    touched, names = changed_names(old_text, new_text)
+    named = {item_names[one] for one in touched if one in item_names} | touched
+    pages = sorted(readers)
+    entity_pages = names | set(item_names.values())
+    kept = [one for one in pages if one in named or one not in entity_pages]
+    rest = [one for one in pages if one not in set(kept)]
+    step = max(1, len(rest) // UNCHANGED_SAMPLE)
+    return sorted(set(kept) | set(rest[::step][:UNCHANGED_SAMPLE]))
 
 
 def would_break(
