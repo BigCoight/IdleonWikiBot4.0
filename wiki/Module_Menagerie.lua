@@ -123,6 +123,8 @@ layout.boosts = {
             },
         },
         { kind = 'amount', head = 'Lumi Rank', id = 'rank', field = 'rank' },
+        -- The editors' note on a boost (Data:Menagerie Notes, note=), a line under its text.
+        { kind = 'note', head = 'Notes', id = 'note', role = 'long' },
         {
             kind = 'costs',
             head = 'Cost',
