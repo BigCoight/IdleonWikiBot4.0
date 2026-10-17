@@ -111,7 +111,7 @@ def test_build_123_page(extracted: Callable[[str], Version]) -> None:
     page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
     tables = page["_tables"]
     assert {name: len(one["rows"]) for name, one in tables.items()} == {
-        "missions": 33, "unlocks": 25, "boosts": 25, "ranks": 46,
+        "missions": 33, "unlocks": 25, "boosts": 25, "ranks": 46, "jellies": 6, "jelly_panels": 8,
     }
     first = tables["missions"]["rows"][0]
     assert first["requirement"] == {"kind": "add", "per": 2000, "base": 4000, "counter": "claim"}
@@ -138,3 +138,34 @@ def test_build_123_rank_box_agrees_with_every_rank(build: Loader) -> None:
         assert total(shells, 0, one.rank) == one.total_shells
         assert (at(unlocks, one.rank), at(boosts, one.rank)) == (one.unlocks, one.boosts)
     assert outputs["Shells spent reaching it"] == f"sumlevels(0, L, {shells})"
+
+
+def test_build_123_jellies_open_with_their_unlocks(build: Loader) -> None:
+    from idleonwikibot.repos.world7.menagerie_jelly_repo import MenagerieJellyRepo
+
+    jellies = build.get(MenagerieJellyRepo).as_list
+    assert [one.colour for one in jellies] == ["Pink", "Blue", "Red", "Silver", "Yellow", "Green"]
+    # Unlocks 4, 6, 8, 11, 13 and 24 ("Unlock the ... Jellyfish within the Menagerie").
+    assert [one.unlock for one in jellies] == [4, 6, 8, 11, 13, 24]
+    assert [one.rank for one in jellies] == [4, 6, 9, 15, 19, 41]
+
+
+def test_build_123_jelly_calculators_are_the_games(build: Loader) -> None:
+    from idleonwikibot.repos.world7.menagerie_jelly_repo import (
+        MenagerieJellyPanelRepo,
+        MenagerieJellyRepo,
+    )
+
+    boxes = {one.colour: dict(one.box_outputs or []) for one in build.get(MenagerieJellyRepo).as_list}
+    # Each Ladle the Blue Jellyfish holds is an hour of Cooking a day (3,600 seconds).
+    assert at(boxes["Blue"]["Hours of Cooking a day"], 5) == 5
+    # Red: floor(days ^ 0.74), at least 1.
+    assert [at(boxes["Red"]["Re-reading multiplier"], days) for days in (1, 10, 100)] == [1, 5, 30]
+    # Yellow: 1e5 * max(3.2, 8 - 0.15 T) ^ T by the four builds' levels added up.
+    assert [round(at(boxes["Yellow"]["Next build costs"], levels)) for levels in (0, 1)] == [100000, 785000]
+    panels = build.get(MenagerieJellyPanelRepo).by_key
+    assert at(panels["Pink: Shell"].cost_formula or "", 1) == 5e37
+    assert at(panels["Pink: Lumi"].cost_formula or "", 2) == pytest.approx(3.6e31)
+    assert [panels[f"Silver: {name}"].first_cost for name in ("Obol MISC", "Fragments")] == [200, 25]
+    assert (panels["Silver: Obol MISC"].per_level, panels["Silver: Fragments"].base) == (1, 0.1)
+    assert [panels[f"Yellow: Build {n}"].per_level for n in (1, 2, 3, 4)] == [25, 15, 10, 3]

@@ -1,0 +1,28 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Luminous Menagerie tables need that the game does not state. [[Module:Menagerie]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>missions</code>: row = the mission's slot (1 to 33); columns <code>number</code>, <code>picture</code>, <code>text</code>
+* <code>unlocks</code>: row = the unlock's number (1 to 25); columns <code>picture</code>, <code>text</code>, <code>rank</code>, <code>hover</code>, <code>cost</code>
+* <code>boosts</code>: row = the boost's number (1 to 25); columns <code>picture</code>, <code>text</code>, <code>rank</code>, <code>cost</code>
+* <code>ranks</code>: row = the rank (0 to 45); columns <code>rank</code>, <code>shells</code>, <code>total_shells</code>, <code>unlock_text</code>, <code>boost_text</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|boosts|16|note=The Slow Roast Wiz's timer begins each wave at this many seconds, as if that much of the wave had already passed: a higher number is better.}}
+|}

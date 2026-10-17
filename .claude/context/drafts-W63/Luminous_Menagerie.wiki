@@ -17,5 +17,8 @@ A mission shows once the Menagerie has a slot for it: one at the start, and more
 == Boosts ==
 {{#invoke:Menagerie|boosts}}
 
+== Jellyfish ==
+{{#invoke:Menagerie|jellyfish}}
+
 == Bonuses ==
 {{BonusModifiers|title=Lumi Gains|stat=Lumi Gains}}

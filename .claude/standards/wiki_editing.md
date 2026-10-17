@@ -522,6 +522,10 @@ applied to every table of its kind.
 - **A page drawing many quest or item tables stays under the 2 MB include cap only without `ItemDisplay` hover cards** (one `NPCQuestTable` reaches 212 KB).
 - **A draft script never holds Lua in a Python triple-quoted string containing `'''`**: it turned `"'''" .. one.name .. "'''"` into literal code on the page. A render check scans for the module's own source text (`.. one.`, `local `), not only `class="error"`.
 - **The bot account recreates a Cargo table itself**: API `action=cargorecreatetables` with `template=<the store template>`, then a null edit of the storing page refills it.
+- **A card table whose notes page uses `note=` needs a Notes column** (`{ kind = 'note', id = 'note', role = 'long' }`) until GameTable places a card's note under its text; without one the note fills the first cell, which on a card is its picture.
+- **A coin price passed to `{{Coindisplay}}` from Lua is written with `%.15g`**, not `%.17g`: 17 figures turn 1e35 into 9.9999999999999997e+34, which the coins split into 99s.
+- **`wiki/` holds handed-over pages only** (templates, modules, notes and data pages with a `_pages.json` entry): never an article's copy or a generated `data.json`; drafts go to `.claude/context/drafts-<task>/`.
+- **A bonus term no table names is named in `overrides/names/named_bonuses.toml`**, never by a hand row on a notes page; a test checks every amount its text states against the game's rule.
 - **`wiki-data --only` builds every subject before it narrows**: one subject that refuses a build (on 1.23, Construction's `tiny_cog_roll`) stops every page. Fix that subject first, or build the one page from its `Subject.page()` and send it with a guarded edit (create-only for a new page).
 - **`wiki-update`'s pre-send check on `Module:ItemSource` or `Module:ItemExtras` data takes 35 to 50+ minutes.** A guarded edit that compares the parsed values (only the intended fields change) plus a render of the storing `Data:` page is the faster check.
 - **A cell's text never starts with a space.** A card draws a long cell on a
