@@ -23,6 +23,7 @@ from idleonwikibot.facts.misc.friend_bonuses import FriendBonusesRecord, FriendC
 from idleonwikibot.models.misc.friend_bonus_era import FriendBonusEra
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.friend_bonus_history_repo import FriendBonusHistoryRepo
+from idleonwikibot.repos.server.server_var_history_repo import ServerVarHistoryRepo
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 
 
@@ -38,13 +39,29 @@ def formula(curve: FriendCurve, base: float) -> str:
     return f"{base:g} * min({curve.cap:g}, {curve.floor:g} + {curve.scale:g} * {held} / ({held} + {curve.half:g}))"
 
 
-def _offered(record: FriendBonusesRecord, index: int, server: list[int] | None) -> str | None:
-    """``code`` or ``server`` where the record offers bonus ``index``, else None."""
+def _offered(record: FriendBonusesRecord, index: int, listed: set[int] | None) -> str | None:
+    """``code`` or ``server`` where the record offers bonus ``index``, else None.
+
+    ``listed`` is every index any reading of the server's list held; None where none is known.
+    """
     if index not in {one.index for one in record.bonuses}:
         return None
     if record.offered is not None:
         return "code" if index in record.offered else None
-    return "server" if server is None or index in server else None
+    return "server" if listed is None or index in listed else None
+
+
+def _readings(source: Any, eras: list[FriendBonusEra]) -> list[tuple[str, set[int]]]:
+    """Each reading of the server's list, oldest first: the day it was taken and the indexes it held."""
+    named = eras[-1].record.offered_by if eras else None
+    if not named:
+        return []
+    readings = []
+    for reading in source.repo(ServerVarHistoryRepo).as_list:
+        value = reading.fields.get(named)
+        if value is not None:
+            readings.append((str(reading.taken)[:10], {int(one) for one in str(value).split(",") if one.strip()}))
+    return sorted(readings, key=lambda one: one[0])
 
 
 def _server(source: Any, eras: list[FriendBonusEra]) -> tuple[list[int] | None, str | None]:
@@ -54,6 +71,14 @@ def _server(source: Any, eras: list[FriendBonusEra]) -> tuple[list[int] | None, 
     if held is None:
         return None, None
     return [int(one) for one in str(held.value).split(",") if one.strip()], str(held.taken)[:10]
+
+
+def _listing(readings: list[tuple[str, set[int]]], index: int) -> tuple[str | None, str | None]:
+    """The day of the last reading that listed ``index``, and of the first one after it that did not."""
+    last = next((at for at, held in reversed(readings) if index in held), None)
+    if last is None:
+        return None, None
+    return last, next((at for at, held in readings if at > last and index not in held), None)
 
 
 class FriendBonuses(Subject):
@@ -69,6 +94,8 @@ class FriendBonuses(Subject):
         if not eras:
             return []
         server, read = _server(self.source, eras)
+        readings = _readings(self.source, eras)
+        listed = set().union(*(held for _, held in readings)) if readings else (set(server) if server is not None else None)
         newest = eras[-1].record
         texts: dict[int, tuple[str, float]] = {}
         for era in eras:
@@ -77,9 +104,9 @@ class FriendBonuses(Subject):
         rows: list[dict[str, Any]] = []
         for index in sorted(texts):
             text, base = texts[index]
-            # Where the server chooses, its list as last read stands for every build that
-            # reads it: no older read is held.
-            offered = [(era, _offered(era.record, index, server)) for era in eras]
+            # Where the server chooses, a bonus any reading listed was offered by every build
+            # that reads the list.
+            offered = [(era, _offered(era.record, index, listed)) for era in eras]
             held = [(era, how) for era, how in offered if how is not None]
             if not held:
                 continue
@@ -88,6 +115,7 @@ class FriendBonuses(Subject):
             ended = None if current else eras[eras.index(last) + 1]
             # Offered by the server in the newest era, but not in its list as read.
             dropped = not current and newest.offered is None and index in {one.index for one in newest.bonuses}
+            last_listed, unlisted_since = _listing(readings, index)
             rows.append({
                 "index": index,
                 "name": text.replace("{%", "").strip(),
@@ -99,6 +127,8 @@ class FriendBonuses(Subject):
                 "server": held[-1][1] == "server" or dropped,
                 "server_read": read if newest.offered is None else None,
                 "in_server_list": (index in server) if server is not None and newest.offered is None else None,
+                "last_listed": last_listed if newest.offered is None and unlisted_since else None,
+                "unlisted_since": unlisted_since if newest.offered is None else None,
                 "formula": formula(newest.curve, base),
             })
         return rows

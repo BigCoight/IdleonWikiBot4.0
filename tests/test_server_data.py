@@ -101,10 +101,20 @@ def _version(tmp_path: Path, root: Path, sha256: str) -> Version:
     return Version("1.00", tmp_path / "sections")
 
 
+def _only_recorded(tmp_path: Path) -> Path:
+    """An archive holding the one recorded snapshot: the real archive gains a snapshot at every fetch."""
+    root = tmp_path / "server-archive"
+    snapshot.write(recorded(), root)
+    return root
+
+
 def test_the_pass_writes_each_document_read_and_nothing_refused(tmp_path: Path) -> None:
     held = recorded()
-    results = server_pass(held.bundle, tmp_path, 1, SERVER_ARCHIVE_ROOT)
-    assert [(one.name, one.entries) for one in results] == [(SECTIONS[VARS], 78)]
+    out = tmp_path / "out"
+    out.mkdir()
+    results = server_pass(held.bundle, out, 1, _only_recorded(tmp_path))
+    assert [(one.name, one.entries) for one in results] == [("_server_vars_history", 1), (SECTIONS[VARS], 78)]
+    tmp_path = out
     written = json.loads(
         (tmp_path / f"{SECTIONS[VARS]}.json").read_text(encoding="utf-8")
     )
@@ -112,14 +122,33 @@ def test_the_pass_writes_each_document_read_and_nothing_refused(tmp_path: Path) 
     assert not (tmp_path / f"{SECTIONS[TOURNAMENT]}.json").exists()
 
 
-def test_a_bundle_no_snapshot_was_taken_against_gets_no_section(tmp_path: Path) -> None:
-    assert server_pass("cd" * 32, tmp_path, 1, SERVER_ARCHIVE_ROOT) == []
-    assert server_pass("", tmp_path, 1, SERVER_ARCHIVE_ROOT) == []
-    assert list(tmp_path.iterdir()) == []
+def test_a_bundle_no_snapshot_was_taken_against_gets_no_section_of_its_own(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    out.mkdir()
+    root = _only_recorded(tmp_path)
+    # What every build gets is the readings so far; the build's own document needs a snapshot taken against it.
+    assert [one.name for one in server_pass("cd" * 32, out, 1, root)] == ["_server_vars_history"]
+    assert not (out / f"{SECTIONS[VARS]}.json").exists()
+    assert server_pass("", tmp_path / "none", 1, root) == []
+
+
+def test_every_reading_of_the_server_variables_is_kept(tmp_path: Path) -> None:
+    held = recorded()
+    later = snapshot.Snapshot(
+        held.taken.replace(day=held.taken.day + 1), held.bundle, held.firebase, held.documents
+    )
+    root = _only_recorded(tmp_path)
+    snapshot.write(later, root)
+    out = tmp_path / "out"
+    out.mkdir()
+    server_pass(held.bundle, out, 1, root)
+    readings = json.loads((out / "_server_vars_history.json").read_text(encoding="utf-8"))["readings"]
+    assert [one["taken"] for one in readings] == ["2026-09-28T23:20:33Z", "2026-09-29T23:20:33Z"]
+    assert len(readings[0]["fields"]) == 78 and readings[0]["bundle"] == held.bundle
 
 
 def test_server_variables_are_a_repository_keyed_by_name(tmp_path: Path) -> None:
-    version = _version(tmp_path, SERVER_ARCHIVE_ROOT, recorded().bundle)
+    version = _version(tmp_path, _only_recorded(tmp_path), recorded().bundle)
     found = ServerVarRepo.load(version)
     assert len(found.as_list) == 78
     assert found.get("A_MineHP").value == 1.01

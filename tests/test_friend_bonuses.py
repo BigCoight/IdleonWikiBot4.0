@@ -63,9 +63,21 @@ def test_a_bonus_is_worth_what_the_game_computes() -> None:
 def test_each_bonus_is_dated_by_the_builds_that_offered_it(extracted: Callable[[str], Version]) -> None:
     page = json.loads(FriendBonuses(Source.for_version(extracted("1.22")), "1.22").page().text)
     rows = {one["name"]: one for one in page["_tables"]["bonuses"]["rows"]}
-    assert (rows["Total Damage"]["from"], rows["Total Damage"]["until"]) == ("2025-11-06", None)
-    assert (rows["more Coins"]["until"], rows["more Coins"]["until_build"]) == ("2026-06-21", "1.19")
+    assert (rows["Total Damage"]["from"], rows["Total Damage"].get("until")) == ("2025-11-06", None)
     assert (rows["Extra Kills"]["from"], rows["Extra Kills"]["from_build"]) == ("2026-06-21", "1.19")
+    # The server listed Extra Kills on 28 September and no longer on 14 October: its row stays.
+    assert rows["Extra Kills"]["in_server_list"] is False
+    assert (rows["Extra Kills"]["last_listed"], rows["Extra Kills"]["unlisted_since"]) == ("2026-09-28", "2026-10-14")
+    assert rows["more Coins"]["in_server_list"] is True
     assert rows["Total Damage"]["most"] == pytest.approx(100 * (0.25 + 30000 / 42000 * 1.5))
     curves = page["_tables"]["bonuses"]["values"]["curves"]
     assert [one["curve"]["level_cap"] for one in curves] == [30000, 12000]
+
+
+def test_a_listing_names_the_last_reading_that_held_a_bonus_and_the_first_after_it_that_did_not() -> None:
+    from idleonwikibot.subjects.friend_bonuses import _listing
+
+    readings = [("2026-09-28", {0, 6}), ("2026-10-14", {0, 5}), ("2026-10-16", {0, 5})]
+    assert _listing(readings, 6) == ("2026-09-28", "2026-10-14")
+    assert _listing(readings, 5) == ("2026-10-16", None)
+    assert _listing(readings, 3) == (None, None)
