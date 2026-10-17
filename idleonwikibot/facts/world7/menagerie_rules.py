@@ -16,6 +16,13 @@ Each branch is stored as the bundle writes it and run by the rule runner, on
     OmegaArcBallChance  the chance a mob drops an Omega Arcade Ball
     PinkJellyBonus      the Pink Jellies bought, Menagerie[0][4]
     ConstBuildBONUSES   build t's bonus: [25, 15, 10, 3][t] times its level, Menagerie[0][11 + t]
+    PinkJellyCosts      the Pink Jellyfish's next Shell (t 0) and next +1% Lumi (t 1), in coins
+    SilverJellyCosts    the Silver Jellyfish's next Obol MISC level (t 0) and fragments level (t 1)
+    RedJellyReadingMulti  the Red Jellyfish's page re-reading multiplier from the days it has kept
+    ObolMISCmulti       the multiplier on all Obols' MISC bonuses, from Silver's first upgrade
+    ObolAutoTrashRate   the Obol Fragments earned per auto trash, from Silver's second upgrade
+    ConstBuildREQ       the Yellow Jellyfish's next build cost, from its four builds' levels added up
+    SideJellyUnlocked   whether side jelly t + 1 is out: the unlock that opens each
 
 A claimed mission adds one claim (``Menagerie[1][i]``) and one Shell
 (``Menagerie[0][1]``); a rank is reached when the Shells reach
@@ -28,7 +35,8 @@ from idleonwikibot.core.extract.rule_expressions import rules_fact
 
 #: The branches, by the game's key.
 KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance",
-        "PinkJellyBonus", "ConstBuildBONUSES")
+        "PinkJellyBonus", "ConstBuildBONUSES", "PinkJellyCosts", "SilverJellyCosts", "RedJellyReadingMulti",
+        "ObolMISCmulti", "ObolAutoTrashRate", "ConstBuildREQ", "SideJellyUnlocked")
 
 MENAGERIE_RULES = rules_fact(
     "menagerie_rules", "MenagerieStuff", KEYS,

@@ -169,12 +169,72 @@ layout.ranks = {
     },
 }
 
+-- A side jellyfish's purchases and upgrades, as its screen lists them: a card each,
+-- its level box driving the bonus a level and the cost lines.
+layout.jelly_panels = {
+    title = 'name',
+    columns = {
+        { kind = 'name', head = 'Name', id = 'name', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'text',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'bonus' },
+                ['}'] = { kind = 'perLevel', field = 'bonus', form = 'multi' },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            format = { field = 'cost_format' },
+            unit = { field = 'cost_after' },
+            today = { kind = 'choose', by = { field = 'cost_format' }, kinds = {
+                -- Fifteen figures: seventeen write 1e35 as 9.9999999999999997e+34, which the coins split wrongly.
+                coins = { kind = 'coins', field = 'first_cost', format = '%.15g' },
+                game = { kind = 'amount', field = 'first_cost', after = { field = 'cost_after' } },
+            } },
+        },
+    },
+}
+
 local p = T.subject('Menagerie', layout)
 local drawRanks = p.ranks
 -- The rank calculator sits above the table; as a page field it still drives
 -- the table's Shells to Reach column.
 function p.ranks(frame)
     return rankBox() .. drawRanks(frame)
+end
+
+-- The Jellyfish section: each side jellyfish in the game's order under its own
+-- heading, with its picture, the unlock that lets it out, its screen's words,
+-- its purchases or upgrades (jelly_panels), and its calculator where it has one.
+function p.jellyfish(frame)
+    local out = {}
+    for _, jelly in ipairs(T.rows('Menagerie', 'jellies')) do
+        local name = jelly.colour .. ' Jellyfish'
+        out[#out + 1] = '=== ' .. name .. ' ==='
+        local intro = '[[File:' .. jelly.picture_file .. '|48px|link=|' .. name .. ']] Opened by Unlock ' ..
+            string.format('%d', jelly.unlock) .. ', at Lumi Rank ' .. string.format('%d', jelly.rank) .. '.'
+        if jelly.words and jelly.words ~= '' then intro = intro .. " ''\"" .. jelly.words .. "\"''" end
+        out[#out + 1] = intro
+        if #T.rows('Menagerie', 'jelly_panels', { jelly = jelly.colour }) > 0 then
+            out[#out + 1] = p.jelly_panels(frame:newChild({ title = frame:getTitle(),
+                args = { jelly = jelly.colour, caption = name } }))
+        end
+        if jelly.box_label and jelly.box_outputs then
+            local outputs = {}
+            for _, one in ipairs(jelly.box_outputs) do
+                outputs[#outputs + 1] = { label = one[1], formula = one[2] }
+            end
+            out[#out + 1] = T.atLevel({ name = 'jelly' .. jelly.colour, label = jelly.box_label, min = 0,
+                outputs = outputs })
+        end
+    end
+    return frame:preprocess(table.concat(out, '\n\n'))
 end
 
 return p
