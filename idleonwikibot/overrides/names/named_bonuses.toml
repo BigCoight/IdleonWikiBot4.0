@@ -9,14 +9,16 @@
 # term the wiki's name for it, and a `[[source]]` in `bonus_terms.toml`
 # points the term at its entry here by `key`, so the bonus lists show it.
 #
-# **The name and the text are the wiki's words, not the game's.** What the
-# bonus is worth and how it stacks still come from the formula.
+# **The name and the text are the wiki's words where the game has none**: a
+# bundle's name and amount are read off its banner picture. Every amount a
+# text states is checked against the game's formula by tests/test_named_bonuses.py,
+# and how a bonus stacks still comes from the formula.
 #
 # ## An entry
 #
 #   [[bonus]]
 #   key      = "Have_ban_k"        # the key its bonus_terms source matches
-#   name     = "Gem Shop Bundle K" # the name the bonus lists show
+#   name     = "Alpha Omega Pack"  # the name the bonus lists show
 #   system   = "Gem Shop"          # the lists' category cell
 #   page     = "Gem Shop"          # the page the category links to
 #   family   = "Account"           # the heading a grouped list puts it under
@@ -25,30 +27,30 @@
 
 [[bonus]]
 key = "Have_ban_k"
-name = "Gem Shop Bundle K"
+name = "Alpha Omega Pack"
 system = "Gem Shop"
 page = "Gem Shop"
 family = "Account"
-text = "Lumi gains multiplier while the bundle is owned"
-evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + Thingies(\"Have_ban_k\")); the bundle's code is ban_k (GemPopupBundleMessages)."
+text = "2x Lumi/hr"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + Thingies(\"Have_ban_k\")); the bundle's banner (ban_k.png) names it and reads the same, and its code is ban_k (GemPopupBundleMessages)."
 
 [[bonus]]
 key = "Have_ban_l"
-name = "Gem Shop Bundle L"
+name = "Imperial Power Pack"
 system = "Gem Shop"
 page = "Gem Shop"
 family = "Account"
-text = "Lumi gains multiplier while the bundle is owned"
-evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_l\")); the bundle's code is ban_l (GemPopupBundleMessages)."
+text = "3x Lumi/hr"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_l\")); the bundle's banner (ban_l.png) names it and reads the same, and its code is ban_l (GemPopupBundleMessages)."
 
 [[bonus]]
 key = "Have_ban_m"
-name = "Gem Shop Bundle M"
+name = "Pack of Magnificence"
 system = "Gem Shop"
 page = "Gem Shop"
 family = "Account"
-text = "Lumi gains multiplier while the bundle is owned"
-evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_m\")); the bundle's code is ban_m (GemPopupBundleMessages)."
+text = "3x Lumi/hr"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_m\")); the bundle's banner (ban_m.png) names it and reads the same, and its code is ban_m (GemPopupBundleMessages)."
 
 [[bonus]]
 key = "PinkJellyBonus"
@@ -56,7 +58,7 @@ name = "Pink Jelly"
 system = "Luminous Menagerie"
 page = "Luminous Menagerie"
 family = "World 7"
-text = "Lumi gains for each Pink Jelly bought with coins"
+text = "+1% Lumi gains for each Pink Jelly bought with coins"
 evidence = "MenagerieStuff(\"PinkJellyBonus\") is Menagerie[0][4], raised by one each time the Pink Jelly's coin price (PinkJellyCosts 1) is paid; LumiGainRate adds it as a percentage."
 
 [[bonus]]
@@ -65,7 +67,7 @@ name = "Menagerie Build 4"
 system = "Luminous Menagerie"
 page = "Luminous Menagerie"
 family = "World 7"
-text = "Lumi gains for each level of the Menagerie's fourth build"
+text = "+3% Lumi gains for each level of the Menagerie's fourth build"
 evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is [25, 15, 10, 3][3] times Menagerie[0][14], the fourth build's level; LumiGainRate adds it as a percentage."
 
 [[bonus]]
@@ -74,7 +76,7 @@ name = "Crucible Bonus 5"
 system = "Breeding"
 page = "Breeding"
 family = "World 4"
-text = "Lumi gains once the Breeding Arena's Crucible reaches this bonus"
+text = "+10% Lumi gains once the Breeding Arena's Crucible reaches this bonus"
 evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 4) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 4; LumiGainRate adds 10 times it as a percentage."
 
 [[bonus]]
@@ -83,5 +85,5 @@ name = "Crucible Bonus 15"
 system = "Breeding"
 page = "Breeding"
 family = "World 4"
-text = "Lumi gains once the Breeding Arena's Crucible reaches this bonus"
+text = "+25% Lumi gains once the Breeding Arena's Crucible reaches this bonus"
 evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 14) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 14; LumiGainRate adds 25 times it as a percentage."
