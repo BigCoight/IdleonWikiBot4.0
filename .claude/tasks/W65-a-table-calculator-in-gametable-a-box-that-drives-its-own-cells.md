@@ -17,6 +17,8 @@ Found in W63 and confirmed by the maintainer (2026-10-17): a table's "enter N" b
 5. **Docs**: `Module:GameTable/doc`, `Help:Bot Data/Modules`, `docs/adding-a-wiki-table.md`, the editing guide.
 6. **The Menagerie uses it**: the rank table declares `at_level=AtLevel(..., page=True, inside=True)` and `col.formula("Shells to Reach", ...)`; Justice (`Module:Caverns`) moves to it where it fits.
 
+7. **A note on a card lands under the card's text**: a `note=` on a table with no Notes column goes under the row's first cell, which on a card is its picture (found on the Menagerie's boosts, which now carry a Notes column to avoid it). On cards it goes under the title or text instead, so no table needs a Notes column only for this.
+
 ## How it runs
 
 1. **A short round**: the option names and the formula-text look, on the Menagerie's real rows.
