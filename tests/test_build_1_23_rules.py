@@ -93,8 +93,8 @@ def test_the_endless_arena_has_a_second_health_rule(build: Source) -> None:
     assert first.hp_hard_by_cycle[1] == pytest.approx(first.hp_by_cycle[1] * 1e5 * 1.03**50)
 
 
-def test_the_cooking_levels_count_the_menagerie_ten(build: Source) -> None:
-    assert len(rows(build, CookingMealLevelCostRepo)) == 170
+def test_the_cooking_levels_count_the_menagerie_ten_and_the_seventh_artifact_form(build: Source) -> None:
+    assert len(rows(build, CookingMealLevelCostRepo)) == 180
 
 
 def test_a_statue_flair_has_a_fourth_tier_with_the_menagerie_unlock(build: Source) -> None:
@@ -119,3 +119,12 @@ def test_the_menagerie_adds_two_named_legend_talents(build: Source) -> None:
     assert (first.max_level, first.bonus_value, first.menagerie_unlock) == (6, 50, 14)
     assert (second.max_level, second.menagerie_unlock) == (6, 14)
     assert talents["Coral Restoration"].menagerie_unlock is None
+
+
+def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(build: Source) -> None:
+    import json
+
+    from idleonwikibot.subjects.talent_book_library import TalentBookLibrary
+
+    most = json.loads(TalentBookLibrary(build, "1.23").page().text)["_tables"]["levels"]["values"]["most"]
+    assert most["sources"]["artifact"] == {"name": "Fury Relic", "each": 25, "times": 7}

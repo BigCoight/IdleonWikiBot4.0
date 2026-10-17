@@ -129,8 +129,8 @@ def upgrade_table(kind: int) -> dict[str, Any]:
 #: upgrade raises one (`EmporiumUnlockFacts`; The Edge's to 4).
 ISLAND_COUNTS, COUNT_COLUMN = "IslandInfobox", 2
 
-#: The five forms an artifact takes after its base, in the order the game lists them.
-FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent")
+#: The forms an artifact takes after its base, in the order the game lists them.
+FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "verisimilitude")
 
 #: The captain tiers the game rolls for, and its roll's constants
 #: (`CaptainPedastalBonusQTYGen`).

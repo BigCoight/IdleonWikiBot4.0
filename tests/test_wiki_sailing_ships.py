@@ -144,7 +144,7 @@ def test_an_artifact_publishes_the_amount_its_brace_stands_for() -> None:
     one = sailing.artifacts(source)[0]
     assert one["bonusQty"] == 2
     assert one["bonus"] == "+{% Genie Lamp"
-    assert one["forms"][-1] == "Genie Lamp transcendent"
+    assert one["forms"][-1] == "Genie Lamp verisimilitude"
 
 
 def test_a_captain_bonus_rolls_as_the_game_rolls_it() -> None:

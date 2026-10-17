@@ -24,6 +24,9 @@ class SailingArtifact(Model):
     omnipotent_bonus_qty: Numeric | None = column(12, default=None)
     transcendent_bonus: DisplayText | None = column(13, default=None)
     transcendent_bonus_qty: Numeric | None = column(14, default=None)
+    #: The seventh form, which 1.23 adds ("seventupled").
+    verisimilitude_bonus: DisplayText | None = column(15, late=True, default=None)
+    verisimilitude_bonus_qty: Numeric | None = column(16, late=True, default=None)
 
     class Meta:
         width = 15

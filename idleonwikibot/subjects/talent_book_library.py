@@ -37,7 +37,7 @@ from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.subjects.atom_collider import _cap as atom_most
 
 #: An artifact's tiers past the first, each multiplying its main bonus by one more.
-TIERS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent")
+TIERS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "verisimilitude")
 
 
 def js_round(value: float) -> int:
