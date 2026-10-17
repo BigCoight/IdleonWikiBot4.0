@@ -675,7 +675,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "WorshipTrialRepo",
     ]
     by_text = {"MenagerieBoostRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo"}
-    headed = {name: "text" for name in by_text} | {"MenagerieJellyRepo": "colour"}
+    headed = dict.fromkeys(by_text, "text") | {"MenagerieJellyRepo": "colour"}
     assert all(style.title_field == headed.get(name, "name")
                for name, style in styles().items() if name in declared)
 
