@@ -505,6 +505,78 @@ text = "text"
 evidence = "MenagerieStuff(\"BoostQTY\", t) = CustomLists.Research[58][t] * Menagerie[3][t]: boost t's bonus a level times its level."
 
 [[source]]
+call = "Thingies"
+dispatch = "Have_ban_k"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Thingies(\"Have_ban_k\") is whether the Gem Shop bundle ban_k is owned; named in named_bonuses.toml."
+
+[[source]]
+call = "Thingies"
+dispatch = "Have_ban_l"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Thingies(\"Have_ban_l\") is whether the Gem Shop bundle ban_l is owned; named in named_bonuses.toml."
+
+[[source]]
+call = "Thingies"
+dispatch = "Have_ban_m"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Thingies(\"Have_ban_m\") is whether the Gem Shop bundle ban_m is owned; named in named_bonuses.toml."
+
+[[source]]
+call = "MenagerieStuff"
+dispatch = "PinkJellyBonus"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "MenagerieStuff(\"PinkJellyBonus\") is Menagerie[0][4], the Pink Jellies bought; named in named_bonuses.toml."
+
+[[source]]
+call = "MenagerieStuff"
+dispatch = "ConstBuildBONUSES"
+key = 1
+key_min = 3
+key_max = 4
+key_prefix = "ConstBuildBONUSES:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is the fourth Menagerie build's bonus; named in named_bonuses.toml."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaCrucBonus"
+key = 2
+key_min = 4
+key_max = 5
+key_prefix = "PetArenaCrucBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 4) is 1 once the Crucible passes 4; named in named_bonuses.toml."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaCrucBonus"
+key = 2
+key_min = 14
+key_max = 15
+key_prefix = "PetArenaCrucBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 14) is 1 once the Crucible passes 14; named in named_bonuses.toml."
+
+[[source]]
 call = "Sailing"
 dispatch = "ArtifactBonus"
 key = 1

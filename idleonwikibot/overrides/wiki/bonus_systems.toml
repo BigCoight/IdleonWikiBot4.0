@@ -686,6 +686,14 @@ curve = "perLevel"
 picture = "Menagerie Boost {position+1}.png"
 family = "World 7"
 
+# Bonuses the game names nowhere (overrides/names/named_bonuses.toml): each
+# row carries its own system, page and family.
+[[system]]
+repository = "NamedBonusRepo"
+system = "{system}"
+page = "{page}"
+family = "{family}"
+
 [[system]]
 repository = "FarmingMarketUpgradeRepo"
 system = "Farming Market"

@@ -1,0 +1,87 @@
+# Bonuses the game computes but names nowhere.
+#
+# WRITTEN BY CODE: no. A person writes each entry.
+#
+# A stat's formula reads some terms that no table names: a Gem Shop bundle
+# the game knows only by its code (`Thingies("Have_ban_k")`), a count kept in
+# the save (`MenagerieStuff("PinkJellyBonus")`), a numbered check
+# (`Breeding("PetArenaCrucBonus", "0", 4)`). `NamedBonusRepo` gives each such
+# term the wiki's name for it, and a `[[source]]` in `bonus_terms.toml`
+# points the term at its entry here by `key`, so the bonus lists show it.
+#
+# **The name and the text are the wiki's words, not the game's.** What the
+# bonus is worth and how it stacks still come from the formula.
+#
+# ## An entry
+#
+#   [[bonus]]
+#   key      = "Have_ban_k"        # the key its bonus_terms source matches
+#   name     = "Gem Shop Bundle K" # the name the bonus lists show
+#   system   = "Gem Shop"          # the lists' category cell
+#   page     = "Gem Shop"          # the page the category links to
+#   family   = "Account"           # the heading a grouped list puts it under
+#   text     = "..."               # what the bonus does, in the wiki's words
+#   evidence = "..."               # the code that reads the term
+
+[[bonus]]
+key = "Have_ban_k"
+name = "Gem Shop Bundle K"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "Lumi gains multiplier while the bundle is owned"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + Thingies(\"Have_ban_k\")); the bundle's code is ban_k (GemPopupBundleMessages)."
+
+[[bonus]]
+key = "Have_ban_l"
+name = "Gem Shop Bundle L"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "Lumi gains multiplier while the bundle is owned"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_l\")); the bundle's code is ban_l (GemPopupBundleMessages)."
+
+[[bonus]]
+key = "Have_ban_m"
+name = "Gem Shop Bundle M"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "Lumi gains multiplier while the bundle is owned"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_m\")); the bundle's code is ban_m (GemPopupBundleMessages)."
+
+[[bonus]]
+key = "PinkJellyBonus"
+name = "Pink Jelly"
+system = "Luminous Menagerie"
+page = "Luminous Menagerie"
+family = "World 7"
+text = "Lumi gains for each Pink Jelly bought with coins"
+evidence = "MenagerieStuff(\"PinkJellyBonus\") is Menagerie[0][4], raised by one each time the Pink Jelly's coin price (PinkJellyCosts 1) is paid; LumiGainRate adds it as a percentage."
+
+[[bonus]]
+key = "ConstBuildBONUSES:3"
+name = "Menagerie Build 4"
+system = "Luminous Menagerie"
+page = "Luminous Menagerie"
+family = "World 7"
+text = "Lumi gains for each level of the Menagerie's fourth build"
+evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is [25, 15, 10, 3][3] times Menagerie[0][14], the fourth build's level; LumiGainRate adds it as a percentage."
+
+[[bonus]]
+key = "PetArenaCrucBonus:4"
+name = "Crucible Bonus 5"
+system = "Breeding"
+page = "Breeding"
+family = "World 4"
+text = "Lumi gains once the Breeding Arena's Crucible reaches this bonus"
+evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 4) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 4; LumiGainRate adds 10 times it as a percentage."
+
+[[bonus]]
+key = "PetArenaCrucBonus:14"
+name = "Crucible Bonus 15"
+system = "Breeding"
+page = "Breeding"
+family = "World 4"
+text = "Lumi gains once the Breeding Arena's Crucible reaches this bonus"
+evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 14) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 14; LumiGainRate adds 25 times it as a percentage."
