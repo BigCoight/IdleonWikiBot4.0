@@ -39,6 +39,15 @@ Build 1.23 took about 12 hours on the wiki side, and content was missed. The cau
    - `wiki-update` refuses a page whose fact broke, until the fact is fixed or the maintainer says to send without it;
    - the bot-core hardening in that record (completeness counts on `Each` pieces, `retired_in` facts, bounded-expression holes, the server snapshot in `update`) goes to the Master Architect as one message.
 
+9. **A hotfix fast path**: a build that changes little is captured, its changed facts, subjects and pages handled, in under 15 minutes; the next hotfix is the test.
+10. **Notes aimed at renamed rows**: the checklist lists every `TableNote` that matches no row on the new build, with the rename that caused it.
+11. **Models that miss new columns**: the checklist names each model whose game table gained columns it does not read (the tier 7 artifact columns were missed this way).
+12. **A standing update-day worker prompt**, kept ready in `.claude/prompts/`, whose brief is the checklist: no brief written on the day.
+13. **One go per batch from a change list**: each batch of writes (data pages, pictures, moves) comes with a short readable change list; the maintainer approves the batch; the chain stops at its first failure.
+14. **A two-minute review after each update**, kept in `.claude/context/updates/<build>.md`: what broke, what was slow, what was missed; the next update reads the last one first.
+
+**Never automatic** (the maintainer, 2026-10-17): nothing here starts `update`, an extract or a wiki write on its own; every run is started by the maintainer or a worker they started.
+
 The Master Architect's side (not this task): `update` rebuilding the previous build in parallel. Message it once this task's checklist names what `update` should hand over.
 
 ## How it runs
