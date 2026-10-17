@@ -48,7 +48,7 @@ STAT_BLOCKS: tuple[str, ...] = (
     "Bubbastuff", "CastAttackofID1", "CauldronStats", "CookingR", "CreateDmgPixel",
     "CritChance", "CritDamage", "DamageDealed", "DamageMultipliers", "DealDmgToPlayer", "Divinity",
     "Dreamstuff", "DungeonCalc", "DungeonStat", "EXPconverter", "ExpMulti",
-    "FarmingStuffs", "FoodBonuses", "ForgeStats", "Gallery", "GamingStatType",
+    "FarmingStuffs", "FoodBonuses", "ForgeEtcDetails", "ForgeSpeeed", "ForgeStats", "Gallery", "GamingStatType",
     "GetBuffBonuses", "GetSetBonus", "GoldFoodBonuses", "Holes", "Holes2",
     "HourlyKillRate", "JellyOperation", "Labb", "MainframeBonus", "MaxCapacity",
     "MenagerieStuff", "Minehead", "MonsterDamage", "Ninja", "PetStuff", "PlayerAccTot", "PlayerHPmax",
@@ -60,6 +60,23 @@ STAT_BLOCKS: tuple[str, ...] = (
     "afkAttackBonses", "performETCaction", "prayersReal", "skillstats2",
 )
 
+
+#: The blocks whose branches are chosen by a number (``0 == e``, ``5 == e``), not a
+#: string: each branch is its own rule, keyed by that number. Other functions
+#: compare numbers for other reasons, so a block is listed here, never found.
+NUMERIC_BLOCKS: tuple[str, ...] = ("ExpMulti", "ForgeStats")
+
+#: The total a dispatch function computes ahead of its branches and every branch
+#: reads, kept as a rule of its own: block -> (the rule's key, the branch whose
+#: shared statements compute it, what it is). ``AFKgainrates`` adds the away
+#: gain every skill shares into ``AFKgainzzALL``, and scales it by
+#: ``AFKgainzzALLmulti``; the Mining branch reads exactly those two, so its
+#: shared statements are the total's.
+SHARED_TOTALS: dict[str, tuple[str, str, str]] = {
+    "AFKgainrates": (
+        "AllSkills", "Mining",
+        'a.engine.getGameAttribute("DNSM").h.AFKgainzzALL*a.engine.getGameAttribute("DNSM").h.AFKgainzzALLmulti'),
+}
 
 #: Every ``_customBlock_<name> = function (...) {...}`` in the bundle, in one query.
 _FUNCTIONS = (
@@ -103,6 +120,77 @@ def _definition(body: Node, source: bytes) -> Definition:
     )
 
 
+def _number_key(condition: Node | None, param: str, source: bytes) -> str | None:
+    """``N`` of ``N == param`` (either way round, parentheses opened), as text."""
+    node = condition
+    while node is not None and node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[0]
+    if node is None or node.type != "binary_expression":
+        return None
+    operator = node.child_by_field_name("operator")
+    left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+    if operator is None or left is None or right is None or text_of(operator, source) not in ("==", "==="):
+        return None
+    for number, other in ((left, right), (right, left)):
+        if number.type == "number" and text_of(other, source) == param:
+            return text_of(number, source)
+    return None
+
+
+def _unparenthesized(node: Node) -> Node:
+    while node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[0]
+    return node
+
+
+def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
+    """Each branch of a block that is chosen by a number, by that number.
+
+    Two shapes are read: a top-level ``if (N == e) { ...; return value }``, whose
+    statements are the branch's own, and the chain the function returns,
+    ``return N == e ? value : M == e ? value : …``, where a comma sequence ahead
+    of a link (``(DNSM.x = 0, 1 == e ? …)``) holds statements that run for every
+    link after it. The last link's fallback is no branch. A branch that is read
+    twice keeps its first reading.
+    """
+    definition = _definition(body, source)
+    if not definition.parameters:
+        return {}
+    param = definition.parameters[0]
+    found: dict[str, dict[str, object]] = {}
+
+    def keep(key: str, statements: list[str], expression: Node) -> None:
+        found.setdefault(key, {"inputs": [param], "statements": statements,
+                               "expression": text_of(expression, source)})
+
+    for statement in body.named_children:
+        if statement.type == "if_statement":
+            key = _number_key(statement.child_by_field_name("condition"), param, source)
+            block = statement.child_by_field_name("consequence")
+            if key is None or block is None or block.type != "statement_block":
+                continue
+            items = list(block.named_children)
+            if items and items[-1].type == "return_statement" and items[-1].named_children:
+                keep(key, [text_of(one, source) for one in items[:-1]], items[-1].named_children[0])
+        elif statement.type == "return_statement" and statement.named_children:
+            link = _unparenthesized(statement.named_children[0])
+            ahead: list[str] = []
+            while True:
+                if link.type == "sequence_expression" and link.named_children:
+                    ahead += [text_of(one, source) for one in link.named_children[:-1]]
+                    link = _unparenthesized(link.named_children[-1])
+                    continue
+                if link.type != "ternary_expression":
+                    break
+                key = _number_key(link.child_by_field_name("condition"), param, source)
+                value, rest = link.child_by_field_name("consequence"), link.child_by_field_name("alternative")
+                if key is None or value is None or rest is None:
+                    break
+                keep(key, list(ahead), value)
+                link = _unparenthesized(rest)
+    return found
+
+
 def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object], dict[str, str]]:
     """Every readable branch of one block, and the reason each other one is not.
 
@@ -113,6 +201,11 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
     """
     rules: dict[str, object] = {}
     refused: dict[str, str] = {}
+    if block in NUMERIC_BLOCKS:
+        numbered = numeric_branches(body, source)
+        if not numbered:
+            refused[f"{block}.{block}"] = "no branch chosen by a number was read"
+        return dict(numbered), refused
     dispatch = scan(_definition(body, source), source)
     for skipped in dispatch.refused:
         refused[f"{block}.{skipped.key}"] = skipped.reason
@@ -125,6 +218,7 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
     definition = _definition(body, source)
     param = next((one for one in definition.parameters if one not in dispatch.taken[0].params), "")
     shared = shared_statements(body, param, source) if param else []
+    totals: dict[str, list[str]] = {}
     for branch in dispatch.taken:
         try:
             rule = rule_of_branch(branch, source)
@@ -132,9 +226,16 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
             rule = _setting_rule(branch, source)
         said = [*branch.prelude, branch.body] if isinstance(rule, dict) else []
         before = shared_for(shared, branch.key, branch.body.start_byte, said, param, source)
+        totals[branch.key] = before
         if before and isinstance(rule, dict):
             rule = {**rule, "statements": [*before, *rule.get("statements", [])]}
         rules[branch.key] = rule
+    if block in SHARED_TOTALS:
+        key, donor, total = SHARED_TOTALS[block]
+        if totals.get(donor) and key not in rules:
+            rules[key] = {"inputs": [param], "statements": totals[donor], "expression": total}
+        else:
+            refused[f"{block}.{key}"] = f"the {donor} branch shares no statements, or {key} is a branch"
     return rules, refused
 
 

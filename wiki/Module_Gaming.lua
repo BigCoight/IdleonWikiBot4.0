@@ -180,6 +180,7 @@ layout.mutate = {
             lines = { { 'Each Growth Cycle', 'next' } },
             format = { field = 'effect_format' },
             unit = { field = 'effect_unit' },
+            today = { kind = 'amount', field = 'first_effect', before = "'''Level 0:''' ", after = { field = 'effect_unit' } },
         },
         {
             kind = 'costs',

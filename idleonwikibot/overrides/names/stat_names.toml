@@ -25,6 +25,19 @@
 # stat of its own: the damage code multiplies a hit by these when the monster
 # is a boss.
 #
+# ## A store
+#
+#   [[store]]
+#   rule     = "TotalTalentPoints.TotalTalentPoints"
+#   into     = "SkillLevelsMAX"   # the game attribute the rule writes
+#   name     = "Talent Max Level"
+#   labels   = "TalentRepo"       # the repository the written index is a key of
+#   evidence = "..."
+#
+# A list of the terms a rule only writes into an attribute its returned value
+# never reads: Talent Points also sets each talent's max level. Each row names
+# what it raises.
+#
 # **The name is the wiki's word for the stat, not a translation of the rule's.**
 # `TotalStats.Mining_Power` is "Mining Power"; `Divinity.DivPerHr` is
 # "Divinity Gain", the heading the wiki's list has always had. Where the wiki's
@@ -228,6 +241,10 @@ rule = "TotalStats.Drop_Rarity"
 name = "Drop Rate"
 
 [[stat]]
+rule = "AFKgainrates.AllSkills"
+name = "All Skill AFK Gains"
+
+[[stat]]
 rule = "AFKgainrates.Fighting"
 name = "Fighting AFK Gains"
 
@@ -279,6 +296,13 @@ name = "Crystal Spawn Chance"
 rule = "ArbitraryCode.CardChanceMulti"
 name = "Card Drop Chance"
 
+[[store]]
+rule = "TotalTalentPoints.TotalTalentPoints"
+into = "SkillLevelsMAX"
+name = "Talent Max Level"
+labels = "TalentRepo"
+evidence = "TotalTalentPoints assigns SkillLevelsMAX[n] = 100 + GetTalentNumber(..) (Str Summore, Agi Again, Wis Wumbo, ...) and Math.max(100 + Math.min(talent, cauldron level), SkillLevelsMAX[n]); the sum it returns never reads the entries, and the talent screens read SkillLevelsMAX[n] as talent n's max level."
+
 [[stat]]
 rule = "ArbitraryCode.AllStatPCT"
 name = "Percentage All Stats"
@@ -296,8 +320,12 @@ rule = "ArbitraryCode.GiantMob"
 name = "Giant Monster Chance"
 
 [[stat]]
-rule = "ExpMulti.ExpMulti"
+rule = "ExpMulti.0"
 name = "Class EXP"
+
+[[stat]]
+rule = "ExpMulti.5"
+name = "Alchemy EXP"
 
 [[stat]]
 rule = "DamageDealed.Max"
@@ -620,8 +648,16 @@ rule = "AnvilProduceStats.ProdSpdBonus"
 name = "Anvil Production Speed"
 
 [[stat]]
-rule = "ForgeStats.ForgeStats"
+rule = "ForgeStats.1"
 name = "Forge Capacity"
+
+[[stat]]
+rule = "ForgeSpeeed.ForgeSpeeed"
+name = "Forge Speed"
+
+[[stat]]
+rule = "ForgeEtcDetails.BarsMade"
+name = "Extra Bar Chance"
 
 [[stat]]
 rule = "Windwalker.ExtraDust"

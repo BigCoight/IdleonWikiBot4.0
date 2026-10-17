@@ -113,6 +113,37 @@ def test_a_value_only_stored_where_the_rule_never_reads_it_is_not_the_stats() ->
     assert found["Bonus('B', 0, 0)"] == {"added"}
 
 
+def test_a_max_or_min_written_to_the_same_entry_is_a_store() -> None:
+    # `SkillLevelsMAX[87] = Math.max(100 + Math.min(talent, level), SkillLevelsMAX[87])`:
+    # the entry is read only by its own write, so the talent is no point of the sum.
+    entry = 'a.engine.getGameAttribute("SkillLevelsMAX")[87]'
+    code = (f"{entry}=Math.max(100+Math.min({A},3),{entry});return {B}")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == {"stored"}
+    assert found["Bonus('B', 0, 0)"] == {"added"}
+
+
+def test_a_test_that_only_decides_a_store_is_part_of_the_store() -> None:
+    entry = 'a.engine.getGameAttribute("SkillLevelsMAX")[658]'
+    code = f"0<{A}&&({entry}={A});return {B}"
+    assert _named(code)["Bonus('A', 0, 0)"] == {"stored"}
+
+
+def test_a_rule_that_sets_values_and_returns_a_constant_stores_nothing() -> None:
+    # A setter's writes are its purpose: the gate stays a gate.
+    entry = 'a.engine.getGameAttribute("Shrine")[4]'
+    code = f"0=={A}&&({entry}=0);return 1"
+    assert _named(code)["Bonus('A', 0, 0)"] == {"gate"}
+
+
+def test_an_entry_written_by_a_computed_key_is_read_by_any_entry_read() -> None:
+    # Talent Points adds a bubble into `TalentDLbonus[i]` for the tab `i` and
+    # later reads `TalentDLbonus[4]`: the bubble is part of the points.
+    code = (f"{DNSM}.h.L=[1,2,3,4,5];for(i=0;i<4;i++){DNSM}.h.L[i]={DNSM}.h.L[i]+{A};"
+            f"return {DNSM}.h.L[4]+{B}")
+    assert _named(code)["Bonus('A', 0, 0)"] == {"added"}
+
+
 def test_a_value_pushed_onto_a_returned_list_is_the_stats() -> None:
     # Talent Points pushes one entry per tab, tab 4 in one branch of a test or
     # the other, and returns the list: every pushed term is part of the value.

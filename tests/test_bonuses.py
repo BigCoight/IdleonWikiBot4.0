@@ -219,7 +219,7 @@ def test_every_source_in_the_file_has_evidence_and_a_repository() -> None:
     # RNG items), or one table by either of two arguments (NinjaBonus's charm
     # number); one table described twice by the same argument is a duplicate.
     described = [(one.call, one.table, one.dispatch, one.prefix, str(one.key), one.key_min, one.key_max,
-                  one.repository) for one in sources]
+                  one.repository, one.rule, one.where) for one in sources]
     assert len(described) == len(set(described)), "a term is described twice"
 
 
@@ -498,3 +498,107 @@ def test_the_repositories_hold_the_bonus_curves(extracted: Callable[..., Version
     gem = loader.get(SneakingItemRepo).by_key["NjGem0"]
     assert gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
     assert all(one.bonus_curve is not None for one in loader.get(CompassUpgradeRepo).as_list)
+
+
+# ----------------------------------------------------------------------
+# What a rule stores instead of returns
+# ----------------------------------------------------------------------
+
+
+def test_the_talents_that_raise_a_max_level_are_a_stat_of_their_own(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    raised = repo.require("TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX")
+    points = repo.require("TotalTalentPoints.TotalTalentPoints")
+    assert raised.name == "Talent Max Level"
+    by_name = {(one.name, one.into_name) for one in raised.grants}
+    assert {("STR Summore", "Fist of Rage"), ("Beefy Bottles", "Critikill"),
+            ("Buncha Banana", "Toilet Paper Postage"), ("Quest KAPOW!", "Quest KAPOW!")} <= by_name
+    assert len(raised.grants) == 21
+    # None of them adds a point, and the bubbles that give the tabs points stay.
+    left = {one.name for one in points.grants}
+    assert not left & {one.name for one in raised.grants}
+    assert {"FAST BOI TALENT", "BUFF BOI TALENT", "SMART BOI TALENT"} <= left
+
+
+# ----------------------------------------------------------------------
+# Branches chosen by a number
+# ----------------------------------------------------------------------
+
+NUMBERED = (
+    'x._customBlock_ExpMulti=function(e){if(0==e){var t=1;return t+w._customBlock_EtcBonuses("4")}'
+    'return 9==e?m._customBlock_Summoning("WinBonus",23,0):'
+    '(a.engine.getGameAttribute("DNSM").h.Z=0,1==e?x._customBlock_SkillStats("MiningEXPmulti"):'
+    '5==e?1+k._customBlock_StampBonusOfTypeX("AlchExp")/100:1)};'
+    'x._customBlock_ForgeStats=function(e){return 0==e?a.engine.getGameAttribute("FurnaceLevels")[0]:'
+    '2==e?5*c.asNumber(a.engine.getGameAttribute("FurnaceLevels")[2])+30*x._customBlock_RunCodeOfTypeXforThingY("CardLv","Godshard")+100:1};'
+)
+
+
+def test_a_block_chosen_by_a_number_has_one_rule_per_number() -> None:
+    from idleonwikibot.facts.misc.stat_formulas import numeric_branches
+
+    source = NUMBERED.encode()
+    bodies = function_bodies(parse(source).root_node, source)
+    exp = numeric_branches(bodies["ExpMulti"], source)
+    assert set(exp) == {"0", "9", "1", "5"}
+    # The statements a comma sequence holds run for the links after it.
+    assert exp["5"]["statements"] == ['a.engine.getGameAttribute("DNSM").h.Z=0']
+    assert "AlchExp" in str(exp["5"]["expression"]) and "AlchExp" not in str(exp["1"]["expression"])
+    forge = numeric_branches(bodies["ForgeStats"], source)
+    assert set(forge) == {"0", "2"} and "Godshard" in str(forge["2"]["expression"])
+
+
+def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
+    from idleonwikibot.core.bonuses.terms import Formulas, Term
+
+    formulas = Formulas(rules={"ExpMulti.5": {"statements": [], "expression": "1"}})
+    assert formulas.reference(Term("call", "ExpMulti", (5.0,))) == "ExpMulti.5"
+    assert formulas.reference(Term("call", "ExpMulti", (None,))) is None
+
+
+def test_exp_and_forge_stats_are_split_by_branch(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    alchemy = repo.require("ExpMulti.5")
+    assert alchemy.name == "Alchemy EXP"
+    assert {"Brainstew Stamps", "Happy Dude", "Cauldron"} <= {one.name for one in alchemy.grants}
+    classes = {one.name for one in repo.require("ExpMulti.0").grants}
+    assert not classes & {one.name for one in alchemy.grants}
+    speed = {one.name for one in repo.require("ForgeSpeeed.ForgeSpeeed").grants}
+    bars = {one.name for one in repo.require("ForgeEtcDetails.BarsMade").grants}
+    assert {"Crude Oil", "Radioactive Waste", "Godshard Ore Card"} <= speed
+    assert {"Toxic Sludge", "Magma Barrel", "Plasma Barrel"} <= bars
+    assert "Crude Oil" not in bars and "Toxic Sludge" not in speed
+
+
+def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    shared = repo.require("AFKgainrates.AllSkills")
+    assert shared.name == "All Skill AFK Gains"
+    terms = {one.term for one in shared.grants}
+    # The Mining branch reads the shared total and adds its own terms to it.
+    mining = {one.term for one in repo.require("AFKgainrates.Mining").grants}
+    assert terms <= mining and mining - terms
+    assert "ArcadeBonus(6)" in terms and "DNSM.AlchBubbles['MinFshAFK']" not in terms
+    assert "DNSM.AlchBubbles['MinFshAFK']" in mining
+
+
+def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    strength = [one for one in repo.require("TotalStats.STR").grants if one.equipment]
+    names = {one.name for one in strength}
+    assert {"Farmer Brim", "Demon Horns"} <= names
+    assert all(one.equipment == "STR" and one.stacks for one in strength)
+    # Bags and obols are not worn in the rows the loop sums; the obols have a
+    # list of their own.
+    assert not {one.key for one in strength} & {"InvBag1", "ObolBronzeEXP"}
+    # The stat that is the equipment total alone reads only that term.
+    power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.equipment]
+    assert len(power) > 300 and all(one.stacks == ["multiplier"] for one in power)

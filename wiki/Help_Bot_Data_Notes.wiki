@@ -75,22 +75,22 @@ Each subject has one notes page. The index at the end of this page lists them. A
 ! Template !! Notes page !! Parameters !! Shown in
 |-
 | {{tl|CompanionNote}}
-| [[Data:Companion notes]]
+| [[Data:Companion Notes]]
 | <code>1</code> The companion's name. Required.<br><code>note</code> A remark under the effect.<br><code>source</code> Where it is obtained.<br><code>image</code> A different file.<br><code>colour</code> The row colour. Use it only for a companion the game gives no rarity band. Values are <code>Blue</code>, <code>Yellow</code>, <code>Purple</code>, <code>Green</code> or a CSS colour.<br><code>hasUpgrade</code>, <code>inPetMart</code>, <code>petMartPrice</code> The upgrade and Pet Mart columns.<br><code>page</code> Limits the note to one page.
 | The companion tables on [[Pets]]
 |-
 | {{tl|GemShopNote}}
-| [[Data:Gem shop notes]]
+| [[Data:Gem Shop Notes]]
 | <code>1</code> The purchase's name. Required.<br><code>note</code> A remark under the description.<br><code>source</code> Where or when it was offered.<br><code>image</code> A different file. Give the full file name.<br><code>hide</code> Keeps the purchase out of the table.<br><code>page</code> Limits the note to one page.
 | The gem shop tables on [[Gem Shop]]
 |-
 | {{tl|TalentNote}}
-| [[Data:Talent notes]]
+| [[Data:Talent Notes]]
 | <code>1</code> The talent's name. Required.<br><code>note</code> The text.<br><code>max</code> A level cap that the talent's data does not have.<br><code>source</code> Where it is obtained.<br><code>page</code> Limits the note to one page.
 | The talent tables on the class pages
 |-
 | {{tl|TomeNote}}
-| [[Data:Tome notes]]
+| [[Data:Tome Notes]]
 | <code>1</code> The metric's name as the game writes it. Required.<br><code>display</code> What the Metric column shows instead. Links go here.<br><code>note</code> The text in the Notes column.<br><code>source</code> Where the metric comes from.<br><code>hide</code> Keeps the line out of the table.<br><code>page</code> Limits the note to one page.
 | The metrics table on [[The Tome]]
 |-
@@ -102,7 +102,7 @@ Each subject has one notes page. The index at the end of this page lists them. A
 
 The <code>page</code> parameter limits a note to one page. If you leave it out, the note applies wherever the row is drawn. A note that names a page wins on that page.
 
-This is a real line from [[Data:Tome notes]].
+This is a real line from [[Data:Tome Notes]].
 <pre>{{TomeNote|Best Bravery Monument Round|display=Best [[Bravery Monument]] Round|note=Bravery Monument is the 4th Cavern in The Hole. The Hole is found in World 5.}}</pre>
 
 == Notes on a notes page, read from the page ==
@@ -192,7 +192,7 @@ The box at the top of an article names the notes page that its tables read. Ever
 | {{tl|TableNote}}
 | [[The Clamworks]]
 |-
-| [[Data:Companion notes]]
+| [[Data:Companion Notes]]
 | {{tl|CompanionNote}}
 | [[Pets]]
 |-
@@ -216,7 +216,7 @@ The box at the top of an article names the notes page that its tables read. Ever
 | {{tl|TableNote}}
 | [[Farming]]
 |-
-| [[Data:Gem shop notes]]
+| [[Data:Gem Shop Notes]]
 | {{tl|GemShopNote}}
 | [[Gem Shop]]
 |-
@@ -284,7 +284,7 @@ The box at the top of an article names the notes page that its tables read. Ever
 | {{tl|TableNote}}
 | [[Summoning]]
 |-
-| [[Data:Talent notes]]
+| [[Data:Talent Notes]]
 | {{tl|TalentNote}}
 | the class pages, such as [[Warrior]]
 |-
@@ -296,7 +296,7 @@ The box at the top of an article names the notes page that its tables read. Ever
 | {{tl|TableNote}}
 | [[Arcane Cultist]]
 |-
-| [[Data:Tome notes]]
+| [[Data:Tome Notes]]
 | {{tl|TomeNote}}
 | [[The Tome]]
 |-
@@ -319,4 +319,31 @@ The box at the top of an article names the notes page that its tables read. Ever
 | [[Data:Zenith Market Notes]]
 | {{tl|TableNote}}
 | [[Zenith Market]]
+|}
+
+== What a note can change on any generated table ==
+Every table a subject module draws reads its subject's notes page, <code>Data:&lt;Subject&gt; Notes</code> (for example [[Data:Friend Bonuses Notes]]), even if the page does not exist yet: create it and add a line per note.
+
+<pre>{{TableNote|bonuses|more Coins|offered=4 March 2021 – 2 October 2026}}
+{{TableNote|bonuses|Drop Rate|name=Drop Rate (Friends)|name_tip=Counts each friend once|note=Changed in the October update}}
+{{TableNote|bonuses|Extra Kills|hide=yes}}</pre>
+
+{| class="wikitable"
+! Argument !! What it does
+|-
+| <code>1</code> || The table (as the notes page or the article's call names it). Required.
+|-
+| <code>2</code> || The row, by its key: the name as the game spells it, or its number. Required.
+|-
+| any column's id || Shown instead of that cell: the title (<code>name=</code>), the picture, a value, a date.
+|-
+| <code>&lt;column&gt;_tip</code> || A tooltip on that cell (<code>name_tip=</code>).
+|-
+| <code>note</code> || The Notes cell where the table has one; otherwise a note under the row's first cell.
+|-
+| <code>hide</code> || <code>yes</code> leaves the row out of the table; its data stays.
+|-
+| <code>row</code> || Attributes on the row itself (<code>row=style="opacity:0.6"</code>).
+|-
+| row <code>before &lt;row&gt;</code> with <code>raw=</code> || A row of your own wikitext drawn before that row.
 |}

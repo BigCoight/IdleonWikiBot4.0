@@ -55,6 +55,18 @@ def _misc_text(value: Any) -> str:
 NORMALISE: dict[str, Callable[[Any], str]] = {"same": _same, "misc": _misc_text}
 
 
+def _keeps(where: str, row: Mapping[str, Any]) -> bool:
+    """Whether ``row`` meets every condition of ``where``: ``path=a|b``, or
+    ``path!=a|b`` for all but those, conditions joined with ``&``."""
+    for condition in filter(None, (one.strip() for one in where.split("&"))):
+        negate = "!=" in condition
+        path, _, value = condition.partition("!=" if negate else "=")
+        held = {_same(one) for one, _ in _values(row, path.strip())}
+        if any(one.strip() in held for one in value.split("|")) == negate:
+            return False
+    return True
+
+
 @dataclass(frozen=True, slots=True)
 class Source:
     """One kind of term, and the rows its key reads."""
@@ -104,7 +116,9 @@ class Source:
     slot_from: int = 0
     repository: str = ""
     #: The field the key is compared with: a path (``bonuses[].bonusKey``),
-    #: ``#position`` for the row's place, or ``#key`` for the repository's key.
+    #: ``#position`` for the row's place, ``#key`` for the repository's key, or
+    #: ``#all`` for every row ``where`` keeps, whatever the key (a key computed
+    #: from the row, as the forge's is from the item in its slot).
     #: Paths joined with ``|`` are each compared (an item's ``misc1`` or ``misc2``).
     match: str = "#position"
     #: Where the key first finds another repository's row whose ``via_value``
@@ -118,6 +132,11 @@ class Source:
     #: tables, and a key is only ever read in its own. Values joined with ``|``
     #: are each compared (``skill!=0|2|18``).
     where: str = ""
+    #: Only terms read in this rule (``ForgeSpeeed.ForgeSpeeed``), where the
+    #: same call means different things in different rules. ``FoodBonuses(·)``
+    #: with a computed argument is the effect of whichever item sits in a forge
+    #: slot, and each forge stat asks for its own effect.
+    rule: str = ""
     #: The field holding the game's words for this effect, as the export
     #: writes it. ``a,b`` picks by the slot (a prayer's ``bonus,curse``); a
     #: ``[]`` takes the slot's entry (``bonuses[].bonus``); ``#match`` is the
@@ -127,15 +146,12 @@ class Source:
 
     def keeps(self, row: Mapping[str, Any]) -> bool:
         """Whether ``row`` is in the table this source reads."""
-        if not self.where:
-            return True
-        negate = "!=" in self.where
-        path, _, value = self.where.partition("!=" if negate else "=")
-        held = {_same(one) for one, _ in _values(row, path.strip())}
-        return any(one.strip() in held for one in value.split("|")) != negate
+        return _keeps(self.where, row)
 
-    def reads(self, term: Term) -> bool:
-        """Whether this source describes ``term``."""
+    def reads(self, term: Term, rule: str = "") -> bool:
+        """Whether this source describes ``term``, read in ``rule``."""
+        if self.rule and self.rule != rule:
+            return False
         if self.table:
             return term.kind == "table" and term.name == self.table
         if self.save:
@@ -208,7 +224,30 @@ class Working:
         return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
 
 
+@dataclass(frozen=True, slots=True)
+class Total:
+    """A total the game builds before a stat's rule runs, from the rows that carry
+    a field: ``TotalStats`` sums ``ItemDefinitions[item].STR`` over what the
+    character wears into ``TotalStatsDN``, and ``TotalStats.STR`` reads the sum
+    back. The rule's own code never reads an item, so no term names the rows;
+    this does, and each row carrying the field is one bonus to the stat."""
+
+    #: The rule that reads the total back (``TotalStats.STR``).
+    rule: str
+    repository: str
+    #: The field the loop adds, as the repository's export writes it.
+    field: str
+    #: The stat's name in the row's words, for the row's text (``STR``).
+    label: str
+    #: The ``DNSM`` field the total is kept in.
+    total: str = "TotalStatsDN"
+    #: Which rows count, in :func:`_keeps`' grammar.
+    where: str = ""
+    evidence: str = ""
+
+
 _SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
+_TOTAL_FIELDS = frozenset(Total.__dataclass_fields__)
 _WORKING_FIELDS = frozenset(Working.__dataclass_fields__)
 
 
@@ -243,6 +282,25 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
             raise ValueError(f"bonus_terms working {entry}: needs call, table or save, and a reason")
         working.append(one)
     return tuple(sources), tuple(working)
+
+
+def equipment_totals() -> tuple[Total, ...]:
+    """The ``[[total]]`` entries in ``overrides/names/bonus_terms.toml``.
+
+    Raises:
+        ValueError: If an entry names a field the file does not define or has
+            no evidence.
+    """
+    found: list[Total] = []
+    for entry in load("bonus_terms").get("total", []):
+        unknown = set(entry) - _TOTAL_FIELDS
+        if unknown:
+            raise ValueError(f"bonus_terms total {entry}: unknown field(s) {sorted(unknown)}")
+        one = Total(**entry)
+        if not (one.rule and one.repository and one.field and one.label and one.evidence):
+            raise ValueError(f"bonus_terms total {entry}: needs rule, repository, field, label, evidence")
+        found.append(one)
+    return tuple(found)
 
 
 @dataclass(frozen=True, slots=True)
@@ -323,14 +381,14 @@ class Resolver:
         self.working = tuple(working)
         self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, Any]]]] = {}
 
-    def source_of(self, term: Term) -> Source | None:
-        """The first source that describes ``term``, or None."""
-        return next((one for one in self.sources if one.reads(term)), None)
+    def source_of(self, term: Term, rule: str = "") -> Source | None:
+        """The first source that describes ``term`` read in ``rule``, or None."""
+        return next((one for one in self.sources if one.reads(term, rule)), None)
 
-    def sources_of(self, term: Term) -> list[Source]:
+    def sources_of(self, term: Term, rule: str = "") -> list[Source]:
         """Every source that describes ``term``: one table may be read in two
         repositories, each for its own keys."""
-        return [one for one in self.sources if one.reads(term)]
+        return [one for one in self.sources if one.reads(term, rule)]
 
     def is_working(self, term: Term) -> bool:
         return any(one.reads(term) for one in self.working)
@@ -346,8 +404,10 @@ class Resolver:
             for position, (key, row) in enumerate(rows.items()):
                 if where is not None and not where.keeps(row):
                     continue
-                if match == "#position":
-                    pairs: list[tuple[Any, int | None]] = [(row.get(POSITION, position), None)]
+                if match == "#all":
+                    pairs: list[tuple[Any, int | None]] = [("*", None)]
+                elif match == "#position":
+                    pairs = [(row.get(POSITION, position), None)]
                 elif match == "#key":
                     pairs = [(key, None)]
                 else:
@@ -359,21 +419,34 @@ class Resolver:
             self._indexes[wanted] = index
         return self._indexes[wanted]
 
-    def rows(self, term: Term) -> tuple[Source | None, list[Row]]:
+    def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[Row]]:
         """The first source that describes ``term`` and the rows every
         describing source reads.
 
         A source whose key argument is computed rather than literal reads no
         row that can be named, and adds none.
         """
-        sources = self.sources_of(term)
+        sources = self.sources_of(term, rule)
         found: list[Row] = []
         for source in sources:
             found.extend(self._rows_of(source, term))
         return (sources[0] if sources else None), list(dict.fromkeys(found))
 
+    def carriers(self, total: Total) -> list[tuple[str, float]]:
+        """The rows of ``total``'s repository that carry its field, each with the
+        amount: a row whose field is a nonzero number and that meets ``where``."""
+        found: list[tuple[str, float]] = []
+        for key, row in self.repositories.get(total.repository, {}).items():
+            if not _keeps(total.where, row):
+                continue
+            amount = next((value for value, _ in _values(row, total.field)
+                           if isinstance(value, int | float) and not isinstance(value, bool)), 0)
+            if amount:
+                found.append((key, float(amount)))
+        return found
+
     def _rows_of(self, source: Source, term: Term) -> list[Row]:
-        key = source.key_of(term)
+        key = "*" if source.match == "#all" else source.key_of(term)
         if key is None:
             return []
         slot = source.slot_of(term)

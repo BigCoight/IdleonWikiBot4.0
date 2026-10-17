@@ -192,7 +192,8 @@ def _read_index(root: Node, source: bytes, names: _Names) -> dict[str, list[Node
             parent = node.parent
             written = parent is not None and (
                 (parent.type == "variable_declarator" and parent.child_by_field_name("name") == node)
-                or (parent.type == "assignment_expression" and parent.child_by_field_name("left") == node))
+                or (parent.type == "assignment_expression" and parent.child_by_field_name("left") == node)
+                or _is_base_of_write(node))
             if not written:
                 name = _name(node, source, names)
                 found.setdefault(name, []).append(node)
@@ -208,6 +209,15 @@ def _read_index(root: Node, source: bytes, names: _Names) -> dict[str, list[Node
     return found
 
 
+def _is_base_of_write(node: Node) -> bool:
+    """Whether ``node`` is the table an assignment writes an entry of
+    (``DNSM.F`` in ``DNSM.F[i] = v``): writing an entry does not read the table."""
+    top = node
+    while top.parent is not None and top.parent.type in ("subscript_expression", "member_expression")             and top.parent.child_by_field_name("object") == top:
+        top = top.parent
+    return top is not node and top.parent is not None and top.parent.type == "assignment_expression"         and top.parent.child_by_field_name("left") == top
+
+
 def _literal_key(key: str) -> bool:
     """Whether an entry's key is written out: a number or a quoted string."""
     return key.isdigit() or (len(key) > 1 and key[0] == key[-1] and key[0] in "\"'")
@@ -218,7 +228,12 @@ def _reads_of(reads: Mapping[str, list[Node]], local: str) -> list[Node]:
     computed key too."""
     found = list(reads.get(local, []))
     if local.startswith("DNSM.") and local.endswith("]"):
-        found += reads.get(local.split("[", 1)[0] + "[*]", [])
+        field, key = local[:-1].split("[", 1)
+        found += reads.get(field + "[*]", [])
+        if not _literal_key(key):
+            # An entry written by a computed key may be any entry: a read of
+            # the field or of any one of its entries reads it.
+            found += [read for read in reads.get(field, []) if read not in found]
     return found
 
 

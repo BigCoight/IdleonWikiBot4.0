@@ -1,6 +1,6 @@
 """The names of the pages the bot sets up.
 
-New wiki pages are named in Title Case. Fourteen predate that decision and are
+New wiki pages are named in Title Case. Ten predate that decision and are
 expected to move; they are listed here rather than left as a rule with holes in
 it, so a fifteenth cannot be added quietly.
 """
@@ -16,12 +16,8 @@ from idleonwikibot.core.wiki import handover
 #: every one of these will have to be moved by hand.
 PREDATES_THE_CONVENTION = frozenset(
     {
-        "Data:Companion notes",
         "Data:Gem shop",
-        "Data:Gem shop notes",
-        "Data:Talent notes",
         "Data:Talent tabs",
-        "Data:Tome notes",
         "Template:CompanionTable/image",
         "Template:CompanionTable/row",
         "Template:GemShopTable/image",
@@ -61,7 +57,7 @@ def _capitalised(title: str) -> bool:
 
 def test_a_new_page_is_named_in_title_case() -> None:
     # Caught by eye twice, on `Data:Spelunking notes`, which was copied from
-    # `Data:Tome notes` without noticing that one is the debt rather than the
+    # `Data:Tome Notes` without noticing that one is the debt rather than the
     # pattern.
     wrong = [
         one.title

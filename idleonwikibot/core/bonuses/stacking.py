@@ -33,6 +33,7 @@ guessed.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from tree_sitter import Node
@@ -48,7 +49,14 @@ from idleonwikibot.core.bonuses.flow import (
     _replaced,
     _write_index,
 )
-from idleonwikibot.core.bonuses.terms import Term, _aliases, term_nodes
+from idleonwikibot.core.bonuses.terms import (
+    Term,
+    _aliases,
+    _is_written,
+    _table_field,
+    _walk,
+    term_nodes,
+)
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
 
@@ -73,6 +81,18 @@ class Stacking:
     divides: bool = False
     #: The code around an unclassified term.
     code: str = ""
+    #: Where a ``stored`` term's value goes, the way the game names it
+    #: (``SkillLevelsMAX[10]``); "" for any other kind.
+    into: str = ""
+
+
+STORE = re.compile(r'(?:\w+\.)*getGameAttribute\("(\w+)"\)')
+
+
+def store_name(local: str) -> str:
+    """A written entry named the way the game does: ``SkillLevelsMAX[10]`` for
+    ``a.engine.getGameAttribute("SkillLevelsMAX")[10]``."""
+    return STORE.sub(r"\1", local)
 
 
 def _op(node: Node, source: bytes) -> str:
@@ -181,6 +201,7 @@ class _Walk:
         self.reads = _read_index(root, source, self.names)
         self.writes = _write_index(root, source, self.names)
         self._places: dict[tuple[int, int], set[Stacking]] = {}
+        self.valued = _returns_a_value(root)
 
     def place(self, node: Node) -> set[Stacking]:
         key = (node.start_byte, node.end_byte)
@@ -215,7 +236,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
             later = [read for read in _reads_of(walk.reads, local)
                      if read.start_byte > child.end_byte and not _replaced(writes, child.end_byte, read)]
             if not later:
-                return {Stacking("stored")}
+                return {Stacking("stored", into=store_name(local))}
             return {_through(outer, members, group) for read in later for outer in walk.place(read)}
         if parent.type == "binary_expression":
             op = _op(parent, source)
@@ -250,10 +271,16 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                     return {Stacking("multiplier group", group=f"{group}", divides=inverted)}
                 return {Stacking("multiplier", divides=inverted)}
             if op in ("==", "!=", "===", "!==", "<", ">", "<=", ">=", "&&", "||"):
+                into = _guards_store(parent, child, walk)
+                if into:
+                    return {Stacking("stored", into=into)}
                 return {Stacking("gate")}
             return {Stacking("unclassified", code=text_of(parent, source)[:160])}
         if parent.type == "arguments":
             called = _callee(parent.parent, source)
+            into = _reaches_store(parent.parent, walk)                 if called in ("min", "max", "pow") and parent.parent is not None else ""
+            if into:
+                return {Stacking("stored", into=into)}
             if called == "min":
                 return {Stacking("cap")}
             if called == "max":
@@ -264,6 +291,88 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 parent.type == "subscript_expression" and parent.child_by_field_name("index") == child):
             return {Stacking("gate")}
         return {Stacking("unclassified", code=text_of(parent, source)[:160])}
+
+
+def _guards_store(test: Node, term: Node, walk: _Walk) -> str:
+    """Whether ``test`` only decides whether a store of ``term`` happens:
+    ``0 < x && (SkillLevelsMAX[658] = x)``, the test of an ``&&`` whose right
+    side stores the same term in something nothing later reads. Returns the
+    entry stored into; "" otherwise."""
+    source = walk.source
+    outer = test.parent
+    if outer is None or outer.type != "binary_expression" or _op(outer, source) != "&&"             or outer.child_by_field_name("left") != test:
+        return ""
+    action = outer.child_by_field_name("right")
+    while action is not None and action.type == "parenthesized_expression" and action.named_children:
+        action = action.named_children[0]
+    if action is None or action.type != "assignment_expression":
+        return ""
+    value = action.child_by_field_name("right")
+    if value is None or text_of(term, source) not in text_of(value, source):
+        return ""
+    return _stores_only(value, walk)
+
+
+def _returns_a_value(root: Node) -> bool:
+    """Whether the rule's function returns something other than a constant: a
+    rule that returns ``1`` (or nothing) sets values, and what it stores is its
+    effect, not a side effect of computing a stat."""
+    found = [node for node in _walk(root) if node.type == "return_statement"]
+    if not found:
+        return False
+    value = found[-1].named_children[0] if found[-1].named_children else None
+    return value is not None and not _number(value)
+
+
+def _returned(node: Node) -> bool:
+    """Whether ``node`` is part of the expression the rule returns: a store there
+    is the rule's effect (a rule that sets and returns nothing), not a side
+    effect of computing a value."""
+    while node.parent is not None and node.parent.type not in ("statement_block", "program"):
+        if node.parent.type == "return_statement":
+            return True
+        node = node.parent
+    return False
+
+
+def _stores_only(value: Node, walk: _Walk) -> str:
+    """The entry the assignment whose value is ``value`` writes, where nothing
+    reads it after; "" otherwise."""
+    source = walk.source
+    local = _local(value, source, walk.names)
+    if local is None or value.parent is None or _returned(value) or not walk.valued:
+        return ""
+    end = value.parent.end_byte
+    writes = [] if local.startswith("DNSM.") else walk.writes.get(local, [])
+    if any(read.start_byte >= end and not _replaced(writes, end, read)
+           for read in _reads_of(walk.reads, local)):
+        return ""
+    return store_name(local)
+
+
+def _reaches_store(call: Node, walk: _Walk) -> str:
+    """Whether the value of ``call`` (a ``min``, ``max`` or ``pow``) only goes
+    to a local, field or entry that nothing later reads: the talent max-level
+    writes are ``SkillLevelsMAX[n] = Math.max(100 + Math.min(talent, level), SkillLevelsMAX[n])``,
+    where the entry is read only by its own write. The call is followed up
+    through sums, parentheses and the arguments of other ``min`` / ``max`` /
+    ``pow`` calls to the assignment it is the value of. Returns the entry
+    stored into; "" otherwise."""
+    source = walk.source
+    node = call
+    while True:
+        node = _up(node, source)
+        if _local(node, source, walk.names) is not None:
+            return _stores_only(node, walk)
+        parent = node.parent
+        if parent is None or parent.type in STOPS:
+            return ""
+        if parent.type in ("binary_expression", "parenthesized_expression"):
+            node = parent
+        elif parent.type == "arguments" and _callee(parent.parent, source) in ("min", "max", "pow")                 and parent.parent is not None:
+            node = parent.parent
+        else:
+            return ""
 
 
 def _joined(factor: Node, walk: _Walk, seen: frozenset[str] = frozenset()) -> str:
@@ -314,6 +423,22 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
         for one in places:
             found.setdefault(term, set()).add(Stacking("added") if one.kind == "whole" else one)
     for places in found.values():
-        if len(places) > 1:
-            places.discard(Stacking("stored"))
+        if any(one.kind != "stored" for one in places):
+            places.difference_update({one for one in places if one.kind == "stored"})
+    return found
+
+
+def field_stacking(code: str, field: str) -> set[Stacking]:
+    """How the rule reads the ``DNSM`` field ``field`` into its value, every
+    place: for a total the game builds before the rule runs (``TotalStatsDN``,
+    which the equipment loop sums), where the rule resets it and so reads it
+    back as no term."""
+    source = code.encode()
+    root = parse(source).root_node
+    walk = _Walk(source, root)
+    found: set[Stacking] = set()
+    for node in _walk(root):
+        hit = _table_field(node, source, walk.names.tables)
+        if hit is not None and hit[0] == field and not _is_written(node):
+            found |= {Stacking("added") if one.kind == "whole" else one for one in walk.place(node)}
     return found
