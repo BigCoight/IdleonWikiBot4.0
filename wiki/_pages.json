@@ -1752,8 +1752,16 @@
   "title": "Module:Leaderboards"
  },
  {
+  "file": "Module_Menagerie.lua",
+  "title": "Module:Menagerie"
+ },
+ {
   "file": "Module_Leaderboards_doc.wiki",
   "title": "Module:Leaderboards/doc"
+ },
+ {
+  "file": "Module_Menagerie_doc.wiki",
+  "title": "Module:Menagerie/doc"
  },
  {
   "file": "Module_PackMule.lua",

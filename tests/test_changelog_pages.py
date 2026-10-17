@@ -637,6 +637,10 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # entries of one ragged list (`ResearchMagnifierRepo`, `BubbaCharismaRepo`,
     # `BubbaMegafleshRepo`, `SpelunkingToolRepo`) are keyed by the index the
     # game reads them at, and each carries the name a player knows the row by.
+    #
+    # `MenagerieMissionRepo`, `MenagerieUnlockRepo` and `MenagerieBoostRepo` are
+    # keyed by their place on the Luminous Menagerie's screen and have no name:
+    # each is headed by its text, the line the screen draws for it.
     assert declared == [
         "AlchemyBubbleRepo",
         "BubbaCharismaRepo",
@@ -647,6 +651,9 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "JellyFeverFacts",
         "JellyObstructionRepo",
         "MapRepo",
+        "MenagerieBoostRepo",
+        "MenagerieMissionRepo",
+        "MenagerieUnlockRepo",
         "MineheadOpponentRepo",
         "MonumentRepo",
         "OrionUpgradeRepo",
@@ -659,8 +666,9 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "TalentRepo",
         "WorshipTrialRepo",
     ]
-    assert all(style.title_field == "name" for name, style in styles().items()
-               if name in declared)
+    by_text = {"MenagerieBoostRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo"}
+    assert all(style.title_field == ("text" if name in by_text else "name")
+               for name, style in styles().items() if name in declared)
 
 
 # ----------------------------------------------------------------------

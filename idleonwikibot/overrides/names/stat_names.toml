@@ -730,3 +730,7 @@ name = "Printer Output Multi"
 [[stat]]
 rule = "TrappingStuffs.CollectAllPCT"
 name = "Remote Trap Collection"
+
+[[stat]]
+rule = "MenagerieStuff.LumiGainRate"
+name = "Lumi Gains"

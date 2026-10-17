@@ -678,6 +678,15 @@ curve = "bonusCurve"
 family = "World 7"
 
 [[system]]
+repository = "MenagerieBoostRepo"
+system = "Luminous Menagerie"
+page = "Luminous Menagerie"
+name = "Menagerie Boost {position+1}"
+curve = "perLevel"
+picture = "Menagerie Boost {position+1}.png"
+family = "World 7"
+
+[[system]]
 repository = "FarmingMarketUpgradeRepo"
 system = "Farming Market"
 page = "Farming"

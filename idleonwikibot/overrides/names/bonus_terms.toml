@@ -496,6 +496,15 @@ text = "description"
 evidence = "Thingies(\"ZenithMarketBonus\", t) reads CustomLists.ZenithMarket[t]."
 
 [[source]]
+call = "MenagerieStuff"
+dispatch = "BoostQTY"
+key = 1
+repository = "MenagerieBoostRepo"
+match = "#position"
+text = "text"
+evidence = "MenagerieStuff(\"BoostQTY\", t) = CustomLists.Research[58][t] * Menagerie[3][t]: boost t's bonus a level times its level."
+
+[[source]]
 call = "Sailing"
 dispatch = "ArtifactBonus"
 key = 1

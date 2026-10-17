@@ -1,0 +1,21 @@
+The '''Luminous Menagerie''' is a World 7 feature in the Molten Edge map. Missions are claimed for Shells, Shells raise the Menagerie Rank, and the rank opens Unlocks and Boosts bought with Lumi.
+
+== Lumi ==
+Lumi is gained every hour from Menagerie Rank 1; both active and offline give the same rate.
+
+== Menagerie Rank ==
+Each claimed mission gives one Shell. A rank is achieved when the Shell count reaches the rank's requirement, upon which the Shell count starts over.
+{{#invoke:Menagerie|ranks}}
+
+== Missions ==
+A mission shows once the Menagerie has a slot for it: one at the start, and more from the Boost "+1 more Menagerie Missions", the Research Grid, the Jade Emporium and a Gem Shop bundle. A mission can be claimed again and again; each claim gives one Shell and raises its requirement.
+{{#invoke:Menagerie|missions}}
+
+== Unlocks ==
+{{#invoke:Menagerie|unlocks}}
+
+== Boosts ==
+{{#invoke:Menagerie|boosts}}
+
+== Bonuses ==
+{{BonusModifiers|title=Lumi Gains|stat=Lumi Gains}}
