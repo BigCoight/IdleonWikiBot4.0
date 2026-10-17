@@ -20,6 +20,8 @@ class LegendTalent(BonusCurved):
     #: The talent's place in the Legend Talents screen, ``Spelunky[26]``: the
     #: screen lists them in that order, ten to a tier.
     position: Count | None = None
+    #: The Menagerie unlock that adds the talent; None for the talents every account has.
+    menagerie_unlock: Count | None = None
 
     #: What the screen fills the text's ``$`` with at each level, where it
     #: computes it from the level (its fill repository); None where it reads

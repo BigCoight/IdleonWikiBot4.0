@@ -108,3 +108,14 @@ def test_the_last_ship_frame_waits_on_the_square_and_the_unlock(build: Source) -
     last = frames[-1]
     assert (last.level_from, last.needs_grid_square, last.needs_menagerie_unlock) == (600, True, True)
     assert not frames[6].needs_menagerie_unlock and frames[6].needs_grid_square
+
+
+def test_the_menagerie_adds_two_named_legend_talents(build: Source) -> None:
+    from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
+
+    talents = {one.name: one for one in rows(build, LegendTalentRepo)}
+    assert len([name for name in talents if name != "filler"]) == 42
+    first, second = talents["Minehead My Beloved"], talents["Two Time Jelly Operation"]
+    assert (first.max_level, first.bonus_value, first.menagerie_unlock) == (6, 50, 14)
+    assert (second.max_level, second.menagerie_unlock) == (6, 14)
+    assert talents["Coral Restoration"].menagerie_unlock is None

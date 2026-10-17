@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.legend_talent_names import LEGEND_TALENT_NAMES
 from idleonwikibot.models.world7.legend_talent import LegendTalent
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
@@ -11,7 +12,11 @@ ORDER = 26
 
 
 class LegendTalentRepo(Repository[LegendTalent]):
-    """`LegendTalents`, keyed by name, each with its place on the screen (`Spelunky[26]`)."""
+    """`LegendTalents`, keyed by name, each with its place on the screen (`Spelunky[26]`).
+
+    The talents a Menagerie unlock adds are `filler` in the data and named by the Legend Talents
+    screen when it opens (``legend_talent_names``); they take that name, and the unlock.
+    """
 
     sections = ("LegendTalents", "Spelunky")
     #: The talents are `LegendTalents` rows; `Spelunky` gives only their positions.
@@ -23,11 +28,17 @@ class LegendTalentRepo(Repository[LegendTalent]):
     def build(self) -> None:
         spelunky = self.section("Spelunky")
         order = [str(one) for one in spelunky[ORDER]] if len(spelunky) > ORDER else []
+        added = self.fact(LEGEND_TALENT_NAMES)
+        named = added.names if added else {}
         for index, raw in enumerate(self.section("LegendTalents")):
+            if str(index) in named and raw[0] == "filler":
+                raw = [named[str(index)], *raw[1:]]
             try:
                 row = LegendTalent.from_row(
                     raw, position=order.index(str(index)) if str(index) in order else None
                 )
+                if added is not None and str(index) in named:
+                    row.menagerie_unlock = added.unlock
             except ValueError as error:
                 self.version.problem(f"LegendTalents row {index}: {error}")
                 continue

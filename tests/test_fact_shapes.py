@@ -254,3 +254,18 @@ def test_cases_reads_the_numbers_one_term_is_tested_against() -> None:
     assert shape.values([canonical_of(parse(code.encode()).root_node)]) == {"tested": [4, 18, 26]}
     with pytest.raises(FactNotFound, match="more than one term"):
         shape.values([canonical_of(parse(code.replace("18==G", "18==H").encode()).root_node)])
+
+
+def test_the_legend_talents_the_menagerie_names_are_read_with_their_unlock() -> None:
+    from idleonwikibot.facts.world7.legend_talent_names import LEGEND_TALENT_NAMES
+
+    code = (
+        "function f(){if(0==g&&1==q._customBlock_MenagerieStuff(\"UnlockOwned\",14,0)&&"
+        "(a.engine.getGameAttribute(\"CustomLists\").h.LegendTalents[40][0]=\"Minehead_My_Beloved\","
+        "a.engine.getGameAttribute(\"CustomLists\").h.LegendTalents[41][0]=\"Two_Time_Jelly_Operation\"),0){}}"
+    )
+    records, refused = read(LEGEND_TALENT_NAMES, code)
+    assert refused == {}
+    assert records["legend_talent_names"] == {
+        "unlock": 14, "names": {"40": "Minehead_My_Beloved", "41": "Two_Time_Jelly_Operation"}
+    }
