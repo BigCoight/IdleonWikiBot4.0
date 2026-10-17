@@ -374,12 +374,13 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     for bonus in feeds:
         row = rows.get(bonus.repository, {}).get(bonus.key, {})
         system = systems.get(bonus.repository, System(bonus.repository, bonus.repository))
-        label, page = system.system, system.page
+        # A system whose entries differ by row writes them as `{field}` (NamedBonusRepo).
+        label, page = _filled(system.system, row, 0), _filled(system.page, row, 0)
         if bonus.repository == "ItemRepo":
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
         entry: dict[str, Any] = {"base": _named(system, row, bonus.key, bonus.slot), "system": label}
-        family = families.get(label, system.family)
+        family = families.get(label, _filled(system.family, row, 0))
         if family:
             entry["family"] = family
         if page:

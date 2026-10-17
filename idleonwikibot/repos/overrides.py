@@ -72,6 +72,7 @@ FOLDER_OF: dict[str, str] = {
     "save_containers": "names",
     "save_indexes": "names",
     "section_indexes": "names",
+    "named_bonuses": "names",
     "stat_names": "names",
     # tables/ -- the game ships no data for this, so a person wrote it down.
     "cauldrons": "tables",

@@ -641,6 +641,9 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MenagerieMissionRepo`, `MenagerieUnlockRepo` and `MenagerieBoostRepo` are
     # keyed by their place on the Luminous Menagerie's screen and have no name:
     # each is headed by its text, the line the screen draws for it.
+    #
+    # `NamedBonusRepo` is keyed by the key its bonus term matches
+    # (`Have_ban_k`, `PetArenaCrucBonus:4`) and carries the wiki's name.
     assert declared == [
         "AlchemyBubbleRepo",
         "BubbaCharismaRepo",
@@ -656,6 +659,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "MenagerieUnlockRepo",
         "MineheadOpponentRepo",
         "MonumentRepo",
+        "NamedBonusRepo",
         "OrionUpgradeRepo",
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",

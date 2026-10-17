@@ -14,6 +14,8 @@ Each branch is stored as the bundle writes it and run by the rule runner, on
     BoostQTY            boost t's bonus: Research[58][t] times its level
     LumiGainRate        the Lumi gained an hour
     OmegaArcBallChance  the chance a mob drops an Omega Arcade Ball
+    PinkJellyBonus      the Pink Jellies bought, Menagerie[0][4]
+    ConstBuildBONUSES   build t's bonus: [25, 15, 10, 3][t] times its level, Menagerie[0][11 + t]
 
 A claimed mission adds one claim (``Menagerie[1][i]``) and one Shell
 (``Menagerie[0][1]``); a rank is reached when the Shells reach
@@ -25,7 +27,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract.rule_expressions import rules_fact
 
 #: The branches, by the game's key.
-KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance")
+KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance",
+        "PinkJellyBonus", "ConstBuildBONUSES")
 
 MENAGERIE_RULES = rules_fact(
     "menagerie_rules", "MenagerieStuff", KEYS,

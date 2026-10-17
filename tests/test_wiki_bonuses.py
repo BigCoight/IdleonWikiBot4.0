@@ -12,6 +12,7 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.stat_bonus import StatBonusPlace
+from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.bonuses import (
     System,
@@ -75,7 +76,10 @@ def test_every_family_is_one_the_module_groups_by() -> None:
     assert listed
     families = set(re.findall(r"'([^']+)'", listed.group(1)))
     systems, _ = bonus_systems()
-    assert {one.family for one in systems.values() if one.family} <= families
+    # A system whose rows carry their own family (`{family}`) is checked by its rows'.
+    fixed = {one.family for one in systems.values() if one.family and "{" not in one.family}
+    per_row = {one["family"] for one in load("named_bonuses")["bonus"]}
+    assert fixed | per_row <= families
 
 
 @pytest.fixture(scope="module")
