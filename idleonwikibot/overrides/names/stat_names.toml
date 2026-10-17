@@ -444,7 +444,7 @@ rule = "Sailing.Minimumtraveltime"
 name = "Minimum Sailing Time"
 
 [[stat]]
-rule = "Sailing.CaptainEXPgain"
+rule = "Sailing.CaptainEXPmulti"
 name = "Captain EXP"
 
 [[stat]]
