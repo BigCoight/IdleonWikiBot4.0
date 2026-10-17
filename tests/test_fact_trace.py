@@ -49,9 +49,11 @@ def test_the_tiny_cog_roll_marks_each_hole_with_its_value_on_the_code_it_read() 
         "gridBonus": ("69", "69"),
         "jellyBonus": ("29", "29"),
         "climbs": ("9", "9"),
+        "climbUnlock": ("21", "21"),
+        "limit": ("_", '"_"'),
         "climbChance": (".5", "0.5"),
         "lastKind": ("2", "2"),
-        "tierCap": ("9", "9"),
+        "tierCap": ("10", "10"),
     }
     assert [one.label for one in found.marks if one.kind == "piece"] == ["piece 1", "piece 2", "piece 3"]
 
@@ -111,7 +113,7 @@ def test_the_page_draws_the_function_marked_and_names_each_value() -> None:
     assert "climbChance = 0.5" in page and "piece 3" in page
     assert context["undrawn"] == []
     # Every hole mark is a node of the drawn function, so the page can mark it.
-    assert sum(1 for one in context["marks"] if one["kind"] == "hole") == 7
+    assert sum(1 for one in context["marks"] if one["kind"] == "hole") == 9
 
 
 def test_a_published_repository_names_the_fact_it_is_read_from() -> None:

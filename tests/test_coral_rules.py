@@ -19,34 +19,54 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.coral_reef import CoralReef
 
 LV = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(427+t)])'
+NEW = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(t-6+616)])'
 SPEND = 'a.engine.getGameAttribute("Divinity")[24]'
 
 
-def code(last_bonus: str) -> bytes:
+def level(at: int) -> str:
+    return f'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[{at}])'
+
+
+def code(fifth: str) -> bytes:
+    """The rules as 1.23 writes them: twelve upgrades, the last six read from places of their own."""
+    bonuses = (
+        f"0==t?10*{LV}:1==t?Math.round(2*{LV}):2==t?{LV}/(25+{LV})*20:3==t?Math.round({LV}):4==t?Math.round(2*{LV}):"
+        f"5==t?{fifth}:6==t?Math.round(100*{level(616)}):7==t?Math.round(10*{level(617)}):"
+        f"8==t?Math.round(50*{level(618)}):9==t?Math.round(125*{level(619)}/({level(619)}+100)):"
+        f"10==t?Math.round(5*{level(620)}):11==t?Math.round({level(621)}):0"
+    )
     rules = (
-        f'if("CoralKidUpgCost"==e)return 1==t?1e7*Math.pow(6,t)*Math.pow(1.25,{LV}):1e7*Math.pow(6,t)*Math.pow(1.1,{LV});'
-        f'if("CoralKidUpgBonus"==e)return 0==t?10*{LV}:1==t?Math.round(2*{LV}):{last_bonus};'
+        f'if("CoralKidUpgCost"==e)return 1==t?1e7*Math.pow(6,t)*Math.pow(1.25,{LV}):6>t?1e7*Math.pow(6,t)*Math.pow(1.1,{LV})'
+        f":10==t||11==t?Math.pow(5+2*(t-6),t-6)*Math.pow(1.85,{NEW}):Math.pow(7+2*(t-6),t-6)*Math.pow(1.13,{NEW});"
+        f'if("CoralKidUpgBonus"==e)return {bonuses};'
         'if("DancingCoralBonus"==e)return 999==i?x:m._customBlock_Thingies("DancingCoralBonus",t,999)*Math.max(0,'
         'c.asNumber(a.engine.getGameAttribute("TowerInfo")[Math.round(18+t)])-200);return 0'
     )
     screen = (
-        'this._GenINFO[118]="0,600,900",this._DivPTS=0;'
+        'this._GenINFO[118]="0,600,900,1200,1500,1750,500,3000,5000,8000,10000,12000,15000,20000",this._DivPTS=0;'
         f'if(2e7<=c.asNumber({SPEND}))if({SPEND}=c.asNumber({SPEND})-2e7,.1>c.randomFloat())x=1;'
         'y=18<=i&&c.asNumber(a.engine.getGameAttribute("Spelunk")[4][6])>i-18?Math.round(k(5)+100+j):0;'
-        'this._DT1="Reef_Coral;Vibrant_Coral;",this._DT1="BUY_THIS_DANCE_FOR_"+n;'
+        'this._DT1="Reef_Coral;Vibrant_Coral;",this._DT1="BUY_DANCE_FOR_"+n;'
     )
     return f"q._customBlock_Thingies=function(e,t,i){{{rules}}};function g(){{{screen}}}".encode()
 
 
 def test_the_rules_are_read() -> None:
-    source = code(f"{LV}/(25+{LV})*20")
+    source = code(f"{LV}/(40+{LV})*100")
     record = CORAL_RULES.read(parse(source).root_node, source)
-    assert record["kid_level_growth"] == [1.1, 1.25, 1.1]
-    assert record["kid_bonuses"] == [
+    assert record["kid_level_growth"] == [1.1, 1.25, 1.1, 1.1, 1.1, 1.1, 1.13, 1.13, 1.13, 1.13, 1.85, 1.85]
+    assert record["kid_cost_bases"] == [1e7, 6e7, 3.6e8, 2.16e9, 1.296e10, 7.776e10, 1, 9, 121, 2197, 28561, 759375]
+    assert record["kid_bonuses"][:3] == [
         {"kind": "linear", "per": 10.0},
         {"kind": "linear", "per": 2.0},
         {"kind": "curve", "most": 20.0, "half": 25.0},
     ]
+    # The upgrades the Menagerie added: linear in a level of their own, and one curve.
+    assert len(record["kid_bonuses"]) == 12
+    assert record["kid_bonuses"][6] == {"kind": "linear", "per": 100.0}
+    assert record["kid_bonuses"][9] == {"kind": "curve", "most": 125.0, "half": 100.0}
+    assert record["kid_bonuses"][11] == {"kind": "linear", "per": 1.0}
+    assert len(record["kid_unlock_levels"]) == 14
     assert (record["kid_first_cost"], record["kid_first_chance"]) == (2e7, 0.1)
     assert (record["shrine_levels"], record["bonus_from"]) == (100.0, 200.0)
     assert record["dancing_currencies"] == ["Reef_Coral", "Vibrant_Coral"]

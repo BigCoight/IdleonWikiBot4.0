@@ -74,7 +74,8 @@ def kid_rules(rules: CoralRules | None, index: int) -> dict[str, Any]:
         return {}
     first = index == 0
     return {
-        "cost": rules.kid_base * rules.kid_position_growth**index,
+        "cost": (rules.kid_cost_bases[index] if rules.kid_cost_bases
+                 else rules.kid_base * rules.kid_position_growth**index),
         "costGrowth": rules.kid_level_growth[index],
         "bonus": rules.kid_bonuses[index].model_dump(exclude_none=True),
         "curve": _kid_curve(rules.kid_bonuses[index]),

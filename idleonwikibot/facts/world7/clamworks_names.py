@@ -4,10 +4,11 @@ The names are in no list. The screen draws each upgrade's name from one
 space-separated literal, split and indexed by the upgrade's position, in the
 expression chain that draws the upgrade's cost::
 
-    this._DT1 = "" + "PEARL_VALUE CLAM_COMRADES ... ANTI_INFLATION".split(" ")[0|this._DRI]
+    this._DT1 = "" + "PEARL_VALUE CLAM_COMRADES ... TRUE_SCURGE".split(" ")[Math.round(this._DRI + 9 * this._GenINFO[179])]
 
 so the names are the literal split on its own separator, in the upgrades'
-order (``Spelunky[27]``).
+order (``Spelunky[27]``): the screen shows nine upgrades a page, the page
+number in ``_GenINFO[179]``.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Text
+from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
@@ -39,8 +40,8 @@ CLAMWORKS_NAMES = Fact(
     about="the Clamworks upgrades' names, as the Clamworks screen draws them",
     read=Pieces(
         anchor=Literal("Clam_Cost"),
-        pieces=('"" + $names.split($by)[this._DRI]',),
-        holes={"names": Text(), "by": Text()},
+        pieces=('"" + $names.split($by)[round(this._DRI + 9 * this._GenINFO[$page])]',),
+        holes={"names": Text(), "by": Text(), "page": Int(0, 999)},
         record=_record,
     ),
     gives=ClamworksNamesRecord,

@@ -22,12 +22,17 @@ TIERS = "RoyalG"
 ARMORY_BONUS = "ArmoryUpgBonus"
 
 
+#: The Menagerie unlock that adds a tier is owned: the tiers there are at the most the game gives.
+OWNED: dict[str, Any] = {"MenagerieStuff(...)": lambda *_: 1}
+
+
 class StatueFlairRepo(Repository[StatueFlair]):
     """One row per statue of `StatueRepo` with a flair marble, keyed by the statue's number.
 
     Every number is a rule run with the tier bound: ``SF_costo`` the price of
     the next tier, ``StatueEXPmulti`` (through ``SF_bonus``) the multiplier at a
-    tier, ``SF_maxLV`` the tiers there are. The marble is ``RGshard`` and the
+    tier, ``SF_maxLV`` the tiers there are (one more with a Menagerie unlock,
+    counted as owned). The marble is ``RGshard`` and the
     statue's :attr:`StatueData.flair_marble`, as the flair's purchase spends it.
     The unlocking upgrade is the one whose bonus ``SF_unlocked`` reads. A marble
     is obtainable where the drop's own expression of the map gives it on some
@@ -48,7 +53,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
             return
         try:
             unlock = self._unlocked_by(rules["SF_unlocked"].run)
-            most = int(rules["SF_maxLV"].run(0, 0))
+            most = int(rules["SF_maxLV"].run(0, 0, bindings=OWNED))
         except RuleRefused as error:
             self.version.problem(f"{type(self).__name__}: {error}")
             return

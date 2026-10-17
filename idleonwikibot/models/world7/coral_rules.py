@@ -24,8 +24,8 @@ class KidBonus(BonusCurved):
 class CoralRules(Model):
     """Constants of the game's code (``facts.world7.coral_rules``).
 
-    Coral Kid upgrade ``t`` costs ``kid_base * kid_position_growth ** t``,
-    growing by ``kid_level_growth[t]`` per level; its bonus is
+    Coral Kid upgrade ``t`` costs ``kid_cost_bases[t]`` (or ``kid_base *
+    kid_position_growth ** t``), growing by ``kid_level_growth[t]`` per level; its bonus is
     ``kid_bonuses[t]``: ``per * level`` (``linear``) or
     ``most * level / (half + level)`` (``curve``); it unlocks at total Divinity
     level ``kid_unlock_levels[t]``. The first unlock costs ``kid_first_cost``
@@ -38,6 +38,9 @@ class CoralRules(Model):
     kid_base: Numeric
     kid_position_growth: Numeric
     kid_level_growth: list[float]
+    #: Each upgrade's cost at level 0; absent before the Menagerie, when it was
+    #: ``kid_base * kid_position_growth ** t``.
+    kid_cost_bases: list[float] | None = None
     kid_bonuses: list[KidBonus]
     kid_unlock_levels: list[float]
     kid_first_cost: Numeric

@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from typing import Any
 
+import pytest
+
 from idleonwikibot.core.wiki import update_checks
-from idleonwikibot.core.wiki.client import Revision
+from idleonwikibot.core.wiki.client import Revision, WikiError
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.update_plan import State, classify
 
@@ -148,3 +151,81 @@ def test_a_page_the_new_data_would_break_is_named_before_anything_is_sent() -> N
     # A problem the live page shows already is not the new data's; a page gone is skipped.
     found = update_checks.would_break(_Wiki(), _page([1]), ["Old", "New", "Fine", "Gone"])  # type: ignore[arg-type]
     assert found == {"New": ["error"]}
+
+
+class _Counting(_Wiki):
+    """The same wiki, counting how often each page is rendered as it stands."""
+
+    def __init__(self) -> None:
+        self.renders: list[str] = []
+
+    def rendered(self, title: str) -> str:
+        self.renders.append(title)
+        return super().rendered(title)
+
+
+def test_a_clean_page_is_rendered_once_and_only_a_problem_is_compared_with_the_page_as_it_stands() -> None:
+    wiki = _Counting()
+    update_checks.would_break(wiki, _page([1]), ["Fine", "New", "Old"])  # type: ignore[arg-type]
+    assert sorted(wiki.renders) == ["New", "Old"]
+
+
+def test_a_parse_the_edge_refused_is_tried_again_and_any_other_refusal_is_not(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(update_checks, "PAUSE", 0.0)
+    answers: Iterator[WikiError | str] = iter(
+        [WikiError("api: HTTP Error 520: <none>"), WikiError("api: HTTP Error 502: x"), "<p>ok</p>"]
+    )
+
+    def call() -> str:
+        answer = next(answers)
+        if isinstance(answer, WikiError):
+            raise answer
+        return answer
+
+    assert update_checks._retried(call) == "<p>ok</p>"
+    with pytest.raises(WikiError, match="readonly"):
+        update_checks._retried(lambda: (_ for _ in ()).throw(WikiError("readonly")))
+
+
+class TestChangedReaders:
+    OLD = '{"items": [{"internalName": "A1", "name": "Alpha", "price": 1}, {"internalName": "B1", "name": "Beta", "price": 2}]}'
+
+    def test_only_the_rows_that_differ_name_the_pages_to_check(self) -> None:
+        new = '{"items": [{"internalName": "B1", "name": "Beta", "price": 2}, {"internalName": "A1", "name": "Alpha", "price": 9}]}'
+        touched, names = update_checks.changed_names(self.OLD, new)
+        assert "Alpha" in touched and "Beta" not in touched
+        assert names == {"Alpha", "Beta"}
+
+    def test_a_whole_float_is_the_same_row_as_its_integer(self) -> None:
+        new = self.OLD.replace('"price": 1}', '"price": 1.0}')
+        assert update_checks.changed_names(self.OLD, new)[0] == set()
+
+    def test_a_renamed_row_names_both_its_old_page_and_its_new_one(self) -> None:
+        new = self.OLD.replace("Alpha", "Omega")
+        assert {"Alpha", "Omega"} <= update_checks.changed_names(self.OLD, new)[0]
+
+    def test_tables_rows_count_too(self) -> None:
+        old = '{"_tables": {"t": {"rows": [{"name": "X", "v": 1}, {"name": "Y", "v": 1}]}}}'
+        new = old.replace('"X", "v": 1', '"X", "v": 2')
+        assert update_checks.changed_names(old, new)[0] >= {"X"}
+
+    def test_a_page_about_an_unchanged_row_is_left_out_but_a_list_page_and_a_changed_row_are_kept(self) -> None:
+        names = {f"I{n}": f"Item {n}" for n in range(300)} | {"A1": "Alpha"}
+        new = self.OLD.replace('"price": 1}', '"price": 9}')
+        readers = [*names.values(), "All items"]
+        picked = update_checks.affected(readers, self.OLD, new, names)
+        assert {"Alpha", "All items"} <= set(picked)
+        assert len(picked) == 2 + update_checks.UNCHANGED_SAMPLE
+
+    def test_an_item_id_in_a_row_names_the_items_page(self) -> None:
+        old = '{"sources": [{"item": "I7", "kind": "Drop"}, {"item": "I8", "kind": "Drop"}]}'
+        new = old.replace('"I7", "kind": "Drop"', '"I7", "kind": "Vendor"')
+        names = {f"I{n}": f"Item {n}" for n in range(300)}
+        picked = update_checks.affected(list(names.values()), old, new, names)
+        assert "Item 7" in picked
+        assert len(picked) == 1 + update_checks.UNCHANGED_SAMPLE
+
+    def test_a_row_whose_position_alone_moved_is_unchanged(self) -> None:
+        old = '{"sources": [{"item": "I7", "kind": "Drop", "ordering": 3}]}'
+        new = old.replace('"ordering": 3', '"ordering": 4')
+        assert update_checks.changed_names(old, new)[0] == set()

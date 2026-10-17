@@ -25,7 +25,7 @@ from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.server import leaderboards
 from idleonwikibot.core.server.bridge import TOURNAMENT, VARS
 from idleonwikibot.core.server.record import HISTORY, read_lines
-from idleonwikibot.core.server.snapshot import NoSnapshot, newest
+from idleonwikibot.core.server.snapshot import NoSnapshot, every, load, newest
 
 #: Each document read, and the section it is written as.
 SECTIONS = {VARS: "_server_vars", TOURNAMENT: "_server_tournament"}
@@ -35,6 +35,27 @@ HISTORY_SECTION = "_server_tournament_history"
 
 #: The leaderboard history: every line recorded, not a snapshot's document.
 LEADERBOARD_SECTION = "_server_leaderboard_history"
+
+#: Every reading of the server variables, from every snapshot: a variable that changes
+#: on the server is known by the readings that saw each value, not by the newest alone.
+VARS_HISTORY_SECTION = "_server_vars_history"
+
+
+def _vars_readings(root: Path) -> list[dict[str, object]]:
+    """The ``_vars`` document of every snapshot, oldest first, as read."""
+    readings: list[dict[str, object]] = []
+    for path in every(root):
+        found = load(path)
+        reading = found.documents.get(VARS)
+        if reading is None or reading.document is None:
+            continue
+        readings.append({
+            "taken": found.to_json()["taken"],
+            "bundle": found.bundle,
+            "updated": reading.document.get("updateTime"),
+            "fields": reading.fields or {},
+        })
+    return readings
 
 
 def server_pass(
@@ -89,6 +110,21 @@ def server_pass(
                 offset=0,
                 status="extracted",
                 entries=len(boards),
+            )
+        )
+    readings = _vars_readings(root)
+    if readings:
+        (destination / f"{VARS_HISTORY_SECTION}.json").write_text(
+            json.dumps({"readings": readings}, indent=indent, ensure_ascii=False), encoding="utf-8"
+        )
+        results.append(
+            SectionResult(
+                name=VARS_HISTORY_SECTION,
+                owner=VARS,
+                module=None,
+                offset=0,
+                status="extracted",
+                entries=len(readings),
             )
         )
     try:

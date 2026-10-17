@@ -18,7 +18,7 @@ CAUSTICOLUMN = 17
 #: How the game multiplies an artifact's bonus at each tier past the first:
 #: it tests the tier's text, "The artifact's main bonus is doubled!", and
 #: multiplies by the number the word names.
-TIER_WORDS = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6}
+TIER_WORDS = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6, "seventupled": 7}
 
 #: The player's state the rule reads, held at none: the companion that divides
 #: the cost, achievement 233, and the dream cloud applied over the upgrades
@@ -58,13 +58,14 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
         """
         artifact = self.artifacts.as_list[CAUSTICOLUMN]
         tiers = [artifact.ancient_bonus, artifact.eldritch_bonus, artifact.sovereign_bonus,
-                 artifact.omnipotent_bonus, artifact.transcendent_bonus]
+                 artifact.omnipotent_bonus, artifact.transcendent_bonus, artifact.verisimilitude_bonus]
         times = max([1] + [number for text in tiers if text for word, number in TIER_WORDS.items() if word in str(text)])
         bindings: dict[str, Any] = {
             "Sailing(...)": lambda *_: float(artifact.qty_bonus) * times,
             "Ninja(...)": lambda *_: 1,
             "Spelunk(...)": lambda *_: 1,
             "Summoning(...)": lambda *_: float("inf"),
+            "MenagerieStuff(...)": lambda *_: 1,
         }
         return int(rules[MOST].run(0, 0, bindings=bindings))
 

@@ -13,7 +13,9 @@ a companion is owned; owning it with the square levelled also raises every
 grid bonus by ``arctis.all_bonus`` percent (``Grid_Bonus_Allmulti``).
 
 ``LegendTalent_MaxLV`` raises the Max LV of the Legend Talents listed per
-square by that square's level: ``legend_talents``.
+square by that square's level: ``legend_talents``; and the Legend Talents
+listed in ``menagerie_legend_talents`` by ``levels`` with the Menagerie
+unlock ``unlock``.
 
 The grid is ``width`` squares wide: ``Grid_CanWeSelect`` finds a square's
 neighbours at ``t % width`` and ``t - width``, and clamps to the last square,
@@ -26,7 +28,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.holes import Int, Named, Number, Strings, Text
+from idleonwikibot.facts.shapes.holes import Int, Named, Number, Strings, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 
@@ -42,7 +44,9 @@ def _record(holes: dict[str, Any]) -> Record:
         },
         "legend_talents": {
             str(square): [int(one) for one in listed]
-            for listed, square in zip(holes["talents"], holes["raising"], strict=True)
+            for listed, square in zip(
+                holes["talents"] + holes["last_talents"], holes["raising"] + holes["last_raising"], strict=True
+            )
         },
         "arctis": {
             "square": holes["square"],
@@ -50,6 +54,11 @@ def _record(holes: dict[str, Any]) -> Record:
             "owned": holes["owned"].replace("_", " "),
             "other": holes["other"].replace("_", " "),
             "all_bonus": holes["all_bonus"],
+        },
+        "menagerie_legend_talents": {
+            "unlock": holes["menagerie_unlock"],
+            "levels": holes["menagerie_levels"],
+            "talents": [int(one) for one in holes["menagerie_talents"]],
         },
         "width": holes["width"],
         "size": holes["last"] + 1,
@@ -66,7 +75,12 @@ RESEARCH_GRID_FILLS = Fact(
         anchor=(Name("ResGridSquares"), Literal("LegendTalent_MaxLV")),
         pieces=(
             Each("$at == $scaled ? Research[0][$at] * $scale : $_"),
-            Each('$_.contains($talents, "" + $_) ? floor(ResearchStuff("Grid_Bonus", $raising, 1) + $_) : $_'),
+            Each('$_.contains($talents, "" + $_) ? $_ = floor(ResearchStuff("Grid_Bonus", $raising, 1) + $_) : $_'),
+            Each('$_.contains($last_talents, "" + $_) && $_ = floor(ResearchStuff("Grid_Bonus", $last_raising, 1) + $_)'),
+            Same(
+                '$_.contains($menagerie_talents.split(" "), "" + $_) && MenagerieStuff("UnlockOwned", $menagerie_unlock, 0) == 1'
+                " && $_ = floor($menagerie_levels + $_)"
+            ),
             Same(
                 "this._GenINFO[1] == $square && (Companions($companion) == 1"
                 ' ? $_ = $_.replace($_, "<", $owned) : $_ = $_.replace($_, "<", $other))'
@@ -80,6 +94,11 @@ RESEARCH_GRID_FILLS = Fact(
             "scale": Number(1, 1e6),
             "talents": Strings(),
             "raising": SQUARES,
+            "last_talents": Strings(),
+            "last_raising": SQUARES,
+            "menagerie_talents": Words(),
+            "menagerie_unlock": Int(0, 99),
+            "menagerie_levels": Int(1, 999),
             "square": SQUARES,
             "companion": Int(0, 9999),
             "owned": Text(),

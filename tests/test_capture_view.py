@@ -11,14 +11,18 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.offer import Where, body_tree, hole_offers, offers, snake
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write, written_test
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
-from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.facts.world3.tiny_cog_roll import _record
+from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
 #: A small bundle: a function with a roll in it.
 SOURCE = (
@@ -126,6 +130,32 @@ def build_1_22() -> Archive:
     return archive
 
 
+#: The roll as 1.22 wrote it, which the archived 1.22 bundle holds: the declared
+#: fact reads the loop's limit as an expression since 1.23.
+TINY_COG_ROLL_122 = Fact(
+    name="tiny_cog_roll",
+    at=WHOLE_FILE,
+    about="how a new Tiny Cog's tier and kind are rolled",
+    read=Pieces(
+        anchor=Literal("CogSm"),
+        pieces=(
+            "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
+            " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))",
+            "for ($_; $climbs > $_ && $climbChance > random.randomFloat(); $_)"
+            " DummyNumber2 = round(DummyNumber2 + 1)",
+            "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))",
+        ),
+        holes={
+            "startCap": Int(1, 9), "gridBonus": Int(0, 999), "jellyBonus": Int(0, 999), "climbs": Int(1, 20),
+            "climbChance": Chance(), "lastKind": Int(0, 25), "tierCap": Int(1, 20),
+        },
+        record=_record,
+    ),
+    gives=TinyCogRoll,
+    publish=OneRow("tiny_cogs", category="Worlds/3"),
+)
+
+
 @pytest.mark.archive
 def test_the_tiny_cog_roll_is_captured_from_three_clicks(build_1_22: Archive, tmp_path: Path) -> None:
     from idleonwikibot.core.app import capture_view
@@ -155,7 +185,7 @@ def test_the_tiny_cog_roll_is_captured_from_three_clicks(build_1_22: Archive, tm
         hole["hole"] = hole["hole"] and hole["code"] != "100"
     payload = {"query": query, "pieces": pieces, "chosen": {"holes": holes, "anchor": "CogSm"}}
     offered = capture_view.offer_payload(build_1_22, payload)["offers"][0]
-    expected = TINY_COG_ROLL.read(parse(source).root_node, source)
+    expected = TINY_COG_ROLL_122.read(parse(source).root_node, source)
     read = offered["record"]
     # The same values as the declared fact; its `kinds` is the last kind's
     # index plus one, which its record function adds.

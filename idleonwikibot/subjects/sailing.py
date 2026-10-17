@@ -129,8 +129,8 @@ def upgrade_table(kind: int) -> dict[str, Any]:
 #: upgrade raises one (`EmporiumUnlockFacts`; The Edge's to 4).
 ISLAND_COUNTS, COUNT_COLUMN = "IslandInfobox", 2
 
-#: The five forms an artifact takes after its base, in the order the game lists them.
-FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent")
+#: The forms an artifact takes after its base, in the order the game lists them.
+FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "verisimilitude")
 
 #: The captain tiers the game rolls for, and its roll's constants
 #: (`CaptainPedastalBonusQTYGen`).
@@ -370,6 +370,7 @@ class SailingShips(Subject):
     def frame_rows(self) -> list[dict[str, Any]]:
         frames = list(self.source.repo(SailingShipFrameFacts).as_list)
         heads = [f"{max(1, int(one.level_from))}" + (" (with its grid square)" if one.needs_grid_square else "")
+                 + (" (with its Menagerie unlock)" if one.needs_menagerie_unlock else "")
                  for one in frames]
         return [{"key": "image", "what": "Image", "frame_heads": heads,
                  "frames": [{"tier": int(one.frame) + 1} for one in frames]}]

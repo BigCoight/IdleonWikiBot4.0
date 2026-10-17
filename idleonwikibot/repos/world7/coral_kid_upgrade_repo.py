@@ -29,10 +29,8 @@ class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
             return
         texts = section[SPELUNKY_ROW]
         if rules is not None and not (
-            len(texts)
-            == len(rules.kid_bonuses)
-            == len(rules.kid_level_growth)
-            == len(rules.kid_unlock_levels)
+            len(texts) == len(rules.kid_bonuses) == len(rules.kid_level_growth)
+            and len(texts) <= len(rules.kid_unlock_levels)
         ):
             self.version.problem(
                 f"Spelunky[{SPELUNKY_ROW}] holds {len(texts)} Coral Kid upgrades and "

@@ -54,7 +54,7 @@ from idleonwikibot.repos.version import Version
 type Source = Literal["table", "code", "server", "derived", "hand"]
 
 #: The sections the server pass writes.
-SERVER_SECTIONS = frozenset({"_server_vars", "_server_tournament"})
+SERVER_SECTIONS = frozenset({"_server_vars", "_server_vars_history", "_server_tournament"})
 
 
 class DependencyCycle(Exception):

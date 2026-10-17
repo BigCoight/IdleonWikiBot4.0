@@ -552,13 +552,13 @@ def _numbered(handler: str) -> int | None:
 
 
 #: What each form's main-bonus line multiplies the artifact's bonus by.
-FORM_TIMES = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6}
+FORM_TIMES = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6, "seventupled": 7}
 
 
 def _best_form(artifact: Any) -> int:
     """The most an artifact's forms multiply its main bonus by, as their lines say (1 for none)."""
     best = 1
-    for form in ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent"):
+    for form in ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "verisimilitude"):
         line = str(getattr(artifact, f"{form}_bonus", "") or "")
         for word, times in FORM_TIMES.items():
             if f"main bonus is {word}" in line.replace("_", " "):

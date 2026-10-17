@@ -25,6 +25,9 @@ class BreedingInfiniteTerritory(Model):
     #: The wave's enemies' health summed as the arena fights them, for cycle
     #: 0, 1, 2 and 3 of the fifty waves; empty for a build with no rule for it.
     hp_by_cycle: list[Numeric] = []
+    #: The same in the second arena the Menagerie unlocks: the health times
+    #: ``1e5 * 1.03 ** round``, the round counted from the first wave.
+    hp_hard_by_cycle: list[Numeric] = []
 
     def render(self) -> str:
         return ", ".join(self.enemies)

@@ -366,6 +366,11 @@ class Formulas:
             key = f"{term.name}.{term.args[0]}"
             if key in self.rules:
                 return key
+        if term.args and isinstance(term.args[0], int | float) and not isinstance(term.args[0], bool):
+            # A block chosen by a number: ExpMulti(5) is the rule ExpMulti.5.
+            key = f"{term.name}.{term.args[0]:g}"
+            if key in self.rules:
+                return key
         whole = f"{term.name}.{term.name}"
         return whole if whole in self.rules else None
 

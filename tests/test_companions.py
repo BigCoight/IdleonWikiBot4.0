@@ -228,7 +228,7 @@ class TestOnlyDataIsSent:
             ("Template:TalentTable/row", ""),
             ("Module:Talent", ""),
             ("Data:Talents", ""),
-            ("Data:Talent notes", ""),
+            ("Data:Talent Notes", ""),
             # The right name under the wrong model is still not a data page.
             ("Module:Talent/data.json", ""),
         ],
