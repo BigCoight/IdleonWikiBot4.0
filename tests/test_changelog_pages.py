@@ -641,6 +641,8 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MenagerieMissionRepo`, `MenagerieUnlockRepo` and `MenagerieBoostRepo` are
     # keyed by their place on the Luminous Menagerie's screen and have no name:
     # each is headed by its text, the line the screen draws for it.
+    # `MenagerieJellyRepo` is keyed by the jelly's number and headed by its
+    # colour; `MenagerieJellyPanelRepo` by its panel's name.
     #
     # `NamedBonusRepo` is keyed by the key its bonus term matches
     # (`Have_ban_k`, `PetArenaCrucBonus:4`) and carries the wiki's name.
@@ -655,6 +657,8 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "JellyObstructionRepo",
         "MapRepo",
         "MenagerieBoostRepo",
+        "MenagerieJellyPanelRepo",
+        "MenagerieJellyRepo",
         "MenagerieMissionRepo",
         "MenagerieUnlockRepo",
         "MineheadOpponentRepo",
@@ -671,7 +675,8 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "WorshipTrialRepo",
     ]
     by_text = {"MenagerieBoostRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo"}
-    assert all(style.title_field == ("text" if name in by_text else "name")
+    headed = {name: "text" for name in by_text} | {"MenagerieJellyRepo": "colour"}
+    assert all(style.title_field == headed.get(name, "name")
                for name, style in styles().items() if name in declared)
 
 

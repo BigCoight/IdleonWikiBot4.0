@@ -96,3 +96,56 @@ class MenagerieRank(Model):
 
     def render(self) -> str:
         return f"Rank {self.rank}"
+
+
+class MenagerieJelly(Model):
+    """A side jellyfish of the Menagerie, in the game's order (side jelly 1 to 6).
+
+    ``colour`` and ``words`` are as its screen's banner prints them
+    (``MenaJellyBG<n - 1>.png``); ``unlock`` and ``rank`` are the unlock that
+    lets it out and the Lumi Rank that opens that unlock. ``box`` is its
+    calculator where it has one: a label for the number typed and each output's
+    label and formula of it (``L``), in the calculator's language.
+    """
+
+    number: Count
+    colour: str
+    words: str
+    unlock: Count
+    rank: Count
+    box_label: str | None = None
+    box_outputs: list[list[str]] | None = None
+
+    class Meta:
+        match_on = "number"
+        title = "colour"
+
+    def render(self) -> str:
+        return f"{self.colour} Jellyfish"
+
+
+class MenagerieJellyPanel(Model):
+    """One of a jellyfish's purchases or upgrades, as its screen lists them.
+
+    ``text`` is the screen's words; ``{`` is the bonus a level (``per_level``,
+    from ``base``) and ``}`` the same as a multiplier. ``cost_formula`` is the
+    next level's cost at level ``L``, paid in ``cost_unit`` (coins where it is
+    "coins").
+    """
+
+    jelly: str
+    position: Count
+    name: str
+    text: str
+    per_level: Numeric | None = None
+    base: Numeric | None = None
+    cost_formula: str | None = None
+    first_cost: Numeric | None = None
+    cost_unit: str | None = None
+
+    class Meta:
+        match_on = "name"
+        title = "name"
+
+    def render(self) -> str:
+        return f"{self.jelly}: {self.name}"

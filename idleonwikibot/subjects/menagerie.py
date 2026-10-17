@@ -28,11 +28,16 @@ from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world7.menagerie import (
     MenagerieBoost,
+    MenagerieJellyPanel,
     MenagerieMission,
     MenagerieRank,
     MenagerieUnlock,
 )
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
+from idleonwikibot.repos.world7.menagerie_jelly_repo import (
+    MenagerieJellyPanelRepo,
+    MenagerieJellyRepo,
+)
 from idleonwikibot.repos.world7.menagerie_mission_repo import MenagerieMissionRepo
 from idleonwikibot.repos.world7.menagerie_rank_repo import MenagerieRankRepo
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
@@ -107,6 +112,14 @@ class Menagerie(Subject):
         files={"picture_file": BOOST_PICTURE},
     )
     ranks = Table("rank_rows", key="rank", values="rank_values")
+    jellies = Table(
+        MenagerieJellyRepo, key="colour", fields=("words", "unlock", "rank", "box_label", "box_outputs"),
+        files={"picture_file": "Menagerie {colour} Jellyfish.png"},
+    )
+    jelly_panels = Table(
+        MenagerieJellyPanelRepo, key="name", filters=("jelly",),
+        fields=("jelly", "text", "bonus", "cost_formula", "first_cost", "cost_format", "cost_after"),
+    )
 
     def number(self, one: MenagerieMission | MenagerieUnlock | MenagerieBoost) -> int:
         """The row's place in the game's order, from 1: its slot, and its key."""
@@ -115,6 +128,22 @@ class Menagerie(Subject):
     def requirement(self, one: MenagerieMission) -> dict[str, Any]:
         """The requirement after ``claims`` claims: ``base + step × claims``."""
         return curve("add", per=float(one.step), base=float(one.base), counter="claim")
+
+    def bonus(self, one: MenagerieJellyPanel) -> dict[str, Any] | None:
+        """A jellyfish panel's bonus a level, from where it starts: its text's ``{`` and ``}``."""
+        if one.per_level is None:
+            return None
+        return curve("add", per=float(one.per_level), base=float(one.base or 0))
+
+    def cost_format(self, one: MenagerieJellyPanel) -> str | None:
+        """How a panel's cost is written: in coins, or as the game writes a number."""
+        if one.cost_formula is None:
+            return None
+        return "coins" if one.cost_unit == "coins" else "game"
+
+    def cost_after(self, one: MenagerieJellyPanel) -> str | None:
+        """What a panel's cost is written after, where it is not in coins: " Obol Fragments"."""
+        return None if one.cost_unit in (None, "coins") else one.cost_unit
 
     def rank_rows(self) -> list[dict[str, Any]]:
         """Each rank, with the unlock and the boost that open at it."""
