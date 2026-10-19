@@ -153,7 +153,7 @@ layout.artifacts = {
             id = 'form',
             field = 'forms',
             each = { kind = 'plain' },
-            heads = { 'Ancient', 'Eldritch', 'Sovereign', 'Omnipotent', 'Transcendent' },
+            heads = { 'Ancient', 'Eldritch', 'Sovereign', 'Omnipotent', 'Transcendent', 'Verisimilitude' },
         },
     },
 }
