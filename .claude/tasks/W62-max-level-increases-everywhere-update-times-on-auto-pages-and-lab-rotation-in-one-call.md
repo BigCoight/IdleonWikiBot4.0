@@ -64,3 +64,14 @@ Each traced in the game's code and written up on issue #2 (what the game says, w
 ## Also: every override's claim about the game, tested (the maintainer, 2026-10-19)
 
 Overrides (`idleonwikibot/overrides/`, 79 files) hold hand claims about the game: names the game lacks, rows called filler or placeholders, counts, positions, unused indexes. The Spelunking chapters override called chapter 7 the game's padding, so 1.23's Chapter 7 was dropped. Sweep them as the notes were swept: each claim the game's data can check gets a test or a check in its repository that refuses or reports when a build contradicts it; each claim the game holds itself is read from the game and the override entry removed; the rest kept with their reason.
+
+---
+
+## Also from issue #6 (read 2026-10-19, later)
+
+- Farming, List of Seeds: whether the Medal Seed's requirement includes Level 120, from the game's code; show only the real requirements.
+- Spelunking, Lore Bosses: SCP 4745's image upscaled to the other bosses' size (with the picture sweep).
+- Skillingbonus: keep turning "Not yet read from the game" bonuses into read ones, with their category and stacking.
+- Cooking, Ribbon Sources: every source from the game's code, generated (a table, not a hand list).
+- The Caverns, Hole Bonuses: beside Bucket Fill Rate, tables for Villager EXP, Bell Ring & Ping Rate, Harp Note Gain, Daily Lamp Wishes, Jar Rupie Value, Gambit Points, Monument AFK Gain, Fountain Currency, Fountain Fill Rate (regular, marble and rubber ducky fill).
+- Construction, Trimmed Construction Slots: Trimmed Slot Sources as a table read from the game's code, missing sources added.
