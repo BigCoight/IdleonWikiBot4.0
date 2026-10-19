@@ -33,6 +33,12 @@ Question round of 2026-10-19, with the survey it rested on. Measured on build 1.
 - **What's Under The Log 75%.** No `BogLogGuess` or equivalent in the 1.23 bundle; not found.
 - **Royal Armory cost types.** The game names no resource (`RGres<N>.png`, ten to a world). The four changed upgrades use resources 11, 14, 32 and 36 on the live data; the Wool Ball's index is not in the game's text. Developer list.
 
+## Read from the game's code, not written
+
+The prose and numbers this task publishes about the game are read by facts or run from the game's own rules, each fact refusing when the code changes its shape: the Clamworks `$` fills of both pages (`clamworks_fills`, `clam_value_rules`, run and fitted by `ClamworksFillRepo`, the discount and decay constants taken as the roundest that still fit every level), the Scurge kill (`scurge_kill`), the Red Jellyfish's days, totals and re-read loop (`red_jelly_reread`), the Omega ball drop (`omega_ball_drop`) and the chapter names (checked against the page items). Prose the code does not pin was dropped: the Crucible Mode's description, what the extra Tiny Cog tier does to the chances, and the word "active" before the Scurgeworks' kills.
+
+Still written by hand, each named for a decision: the rotation boundary of the Arcade (`arcade_rotations.toml`), the Multikill formula of MULTI-SCALPING and the Clamworks cost formulas in `subjects/clamworks.py`, the side jellyfish's colours, banner words and panel texts in `repos/world7/menagerie_jelly_repo.py` (pictures and screen literals), the GIF canvas and ship box, and the stat names. The 80 hand-listed bonus names on the Skillingbonus pages are the wiki's own lists; see `stacking-chip-names.md`.
+
 ## Open items settled after the first report
 
 - **"White 1" and "White 2" Legend Talents** are `Minehead My Beloved` and `Two Time Jelly Operation` (talents 41 and 42): the game sets both names when the Menagerie unlock "Adds 2 new White Legend Talents to Whallamus" is owned (`UnlockOwned` 14). The wiki carries both, with their pictures, from the 1.23 rollout; "White 1" and "White 2" are the issue's words, not the game's.
