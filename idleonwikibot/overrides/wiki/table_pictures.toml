@@ -15,16 +15,22 @@
 #   row       the row's key, as the data page writes it.
 #   field     the row's file field the entry sets (`file_name` where the module adds the extension).
 #   file      the wiki's file name, without `File:`.
+#   asset     in place of `file`, where the picture is a game sprite: its internal path, whose wiki
+#             file `asset_files.toml` finds by its bytes.
 #
 # EVIDENCE: each file is the one the subject's notes page drew for the row on 2026-10-14,
 # moved here from that page.
+#
+# A row whose picture the game holds is found by its asset instead (`asset_files.toml`), and
+# has no entry here. The Post Office boxes left here are drawn by the wiki with its own art: the
+# game's `UIboxUpg<n>` sprite for them is not the wiki file's bytes.
 
 [[picture]]
 subject = "AtomCollider"
 table = "atoms"
 row = "Silicon - Minehead Currency Printer"
 field = "image_file"
-file = "Silicon - Minehead Money Printer.png"
+asset = "assets/data/Atom13.png"
 
 [[picture]]
 subject = "Bubba"
@@ -46,13 +52,6 @@ table = "shop"
 row = "Another Page"
 field = "upgrade_file"
 file = "Extra Page.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Civil War Memory Box"
-field = "image_file"
-file = "Fight Shipment.png"
 
 [[picture]]
 subject = "PostOffice"
@@ -132,102 +131,11 @@ field = "image_file"
 file = "Drop Shipment.png"
 
 [[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Deaths Storage Unit"
-field = "image_file"
-file = "DMG Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Utilitarian Capsule"
-field = "image_file"
-file = "Utility2 Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Lazzzy Lootcrate"
-field = "image_file"
-file = "BigZ Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Science Spare Parts"
-field = "image_file"
-file = "Lab Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Trapping Lockbox"
-field = "image_file"
-file = "Trap Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Construction Container"
-field = "image_file"
-file = "Cons Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Crate of the Creator"
-field = "image_file"
-file = "WSP Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Chefs Essentials"
-field = "image_file"
-file = "Cooking Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Myriad Crate"
-field = "image_file"
-file = "Myriad Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Scurvy C'arr'ate"
-field = "image_file"
-file = "Scurvy Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Box of Gosh"
-field = "image_file"
-file = "Divine Shipment.png"
-
-[[picture]]
-subject = "PostOffice"
-table = "boxes"
-row = "Gaming Lootcrate"
-field = "image_file"
-file = "Gaming Shipment.png"
-
-[[picture]]
 subject = "TheRift"
 table = "challenges"
 row = "41"
 field = "picture_file"
 file = "Ghost (Event) Idle.gif"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Civil War Memory Box"
-field = "file_name"
-file = "Fight Shipment"
 
 [[picture]]
 subject = "PostOffice"
@@ -305,90 +213,6 @@ table = "calculator"
 row = "Non Predatory Loot Box"
 field = "file_name"
 file = "Drop Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Deaths Storage Unit"
-field = "file_name"
-file = "DMG Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Utilitarian Capsule"
-field = "file_name"
-file = "Utility2 Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Lazzzy Lootcrate"
-field = "file_name"
-file = "BigZ Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Science Spare Parts"
-field = "file_name"
-file = "Lab Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Trapping Lockbox"
-field = "file_name"
-file = "Trap Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Construction Container"
-field = "file_name"
-file = "Cons Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Crate of the Creator"
-field = "file_name"
-file = "WSP Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Chefs Essentials"
-field = "file_name"
-file = "Cooking Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Myriad Crate"
-field = "file_name"
-file = "Myriad Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Scurvy C'arr'ate"
-field = "file_name"
-file = "Scurvy Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Box of Gosh"
-field = "file_name"
-file = "Divine Shipment"
-
-[[picture]]
-subject = "PostOffice"
-table = "calculator"
-row = "Gaming Lootcrate"
-field = "file_name"
-file = "Gaming Shipment"
 
 [[picture]]
 subject = "Worship"

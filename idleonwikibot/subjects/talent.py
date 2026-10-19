@@ -6,6 +6,7 @@ import functools
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -44,10 +45,13 @@ def _talent_said(text: object) -> str:
 
 def pictures() -> dict[str, str]:
     """The wiki file of each talent whose picture is not ``<name>.png``, by talent name."""
-    return {
-        str(entry["talent"]): str(entry["file"])
-        for entry in load("talent_pictures").get("picture", [])
-    }
+    found = {}
+    for entry in load("talent_pictures").get("picture", []):
+        # An entry names the wiki's file, or the game's asset whose file the asset map finds.
+        named = str(entry["file"]) if "file" in entry else asset_file(str(entry["asset"]))
+        if named is not None:
+            found[str(entry["talent"])] = named
+    return found
 
 
 #: The internal name a liquid has, before its number.

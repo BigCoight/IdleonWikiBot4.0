@@ -29,6 +29,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.part import said as said_value
 from idleonwikibot.core.wiki.source import Source
@@ -117,16 +118,14 @@ def _payload(source: Source) -> dict[str, Any]:
     }
 
 
-#: Each upgrade's picture, by the game's sprite: the wiki's own files, found by
-#: the sprite's SHA-1 (Grand Martial's is an editor's crop of PetUpg11).
-UPGRADE_PICTURES = {
-    "PetUpg0": "Genetic Splicing Icon.png", "PetUpg1": "Egg Capacity Icon.png",
-    "PetUpg2": "Breedability Pulse Icon.png", "PetUpg3": "Fence Extension Icon.png",
-    "PetUpg4": "Rarity of the Egg Icon.png", "PetUpg5": "Blooming Axe Icon.png",
-    "PetUpg6": "Pastpresent Brood Icon.png", "PetUpg7": "Paint Bucket Icon.png",
-    "PetUpg8": "Overwhelmed Golden Egg Icon.png", "PetUpg9": "Failsafe Restitution Cloud Icon.png",
-    "PetUpg10": "Shattershell Iteration Icon.png", "PetUpg11": "Grand Martial of Shinytown Icon.png",
-}
+#: An upgrade's picture the wiki draws with its own art, by the game's sprite: an editor's crop of
+#: PetUpg11, not the sprite's bytes. Every other upgrade's is the wiki file holding its sprite.
+EDITORS_PICTURES = {"PetUpg11": "Grand Martial of Shinytown Icon.png"}
+
+
+def upgrade_picture(sprite: str) -> str | None:
+    """An upgrade's picture: the wiki's own art where it has one, else the file holding its sprite."""
+    return EDITORS_PICTURES.get(sprite) or asset_file(f"assets/data/{sprite}.png") if sprite else None
 
 #: A shiny bonus split as the game's text splits it: the amount (the word
 #: holding the game's mark), then what it is.
@@ -183,7 +182,7 @@ class Breeding(Subject):
             unit = re.search(r"}(.*)$", one.get("effectText") or "")
             achievement = one.get("achievement")
             out.append({
-                "name": one["name"], "picture": UPGRADE_PICTURES.get(one.get("sprite") or ""),
+                "name": one["name"], "picture": upgrade_picture(one.get("sprite") or ""),
                 "unlock": one["unlock"], "max": one["max"],
                 "dna": one["dna"], "dna_formula": one.get("dnaCostFormula"),
                 "meal": one.get("meal"), "meal_cost": one.get("mealCost") if one.get("meal") else None,

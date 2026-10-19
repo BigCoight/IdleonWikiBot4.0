@@ -47,6 +47,7 @@ from enum import Enum
 from types import ModuleType
 from typing import Any, ClassVar
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.columns import Picture
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
@@ -669,7 +670,10 @@ def _table_pictures() -> dict[tuple[str, str, str], dict[str, str]]:
     found: dict[tuple[str, str, str], dict[str, str]] = {}
     for entry in load("table_pictures").get("picture", []):
         key = (str(entry["subject"]), str(entry["table"]), str(entry["row"]))
-        found.setdefault(key, {})[str(entry["field"])] = str(entry["file"])
+        # An entry names the wiki's file, or the game's asset whose file the asset map finds.
+        named = str(entry["file"]) if "file" in entry else asset_file(str(entry["asset"]))
+        if named is not None:
+            found.setdefault(key, {})[str(entry["field"])] = named
     return found
 
 

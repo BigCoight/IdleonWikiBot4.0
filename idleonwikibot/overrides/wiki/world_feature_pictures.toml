@@ -13,6 +13,8 @@
 #   area      the area's name, as the Worlds data names it.
 #   feature   the feature's key: its name, `vendor`, `portal <world>`, or a sprite's name.
 #   file      the wiki's file name, without `File:`; or `none = true`.
+#   asset     in place of `file`, where the picture is a game sprite: its internal path, whose wiki
+#             file `asset_files.toml` finds by its bytes.
 #   link      the page the picture links to, where it links (optional).
 #
 # EVIDENCE: each is the picture Data:Worlds Notes drew for the feature on 2026-10-14, moved here.
@@ -261,22 +263,22 @@ file = "Refinery.gif"
 [[picture]]
 area = "Frostbite Towndra"
 feature = "Printer"
-file = "3D Printer.png"
+asset = "assets/data/ConTower0.png"
 
 [[picture]]
 area = "Frostbite Towndra"
 feature = "Books"
-file = "Talent Book Library.png"
+asset = "assets/data/ConTower1.png"
 
 [[picture]]
 area = "Frostbite Towndra"
 feature = "Deathnote"
-file = "Death Note.png"
+asset = "assets/data/ConTower2.png"
 
 [[picture]]
 area = "Frostbite Towndra"
 feature = "SaltLick"
-file = "Salt Lick.png"
+asset = "assets/data/ConTower3.png"
 
 [[picture]]
 area = "Frostbite Towndra"
@@ -393,17 +395,17 @@ file = "The Slab Icon.png"
 [[picture]]
 area = "Magma Rivertown"
 feature = "Map"
-file = "Sailing Skill Icon.png"
+asset = "assets/data/ClassIcons54.png"
 
 [[picture]]
 area = "Magma Rivertown"
 feature = "Computer"
-file = "Gaming Skill Icon.png"
+asset = "assets/data/ClassIcons56.png"
 
 [[picture]]
 area = "Magma Rivertown"
 feature = "Altare"
-file = "Divinity Skill Icon.png"
+asset = "assets/data/ClassIcons55.png"
 
 [[picture]]
 area = "Magma Rivertown"
@@ -548,7 +550,7 @@ file = "World 7 Embargo.gif"
 [[picture]]
 area = "Balloon Bay"
 feature = "Prehistrium"
-file = "Prehistrium_Ore.png"
+asset = "assets/data/Prehistrium.png"
 
 [[picture]]
 area = "The Clamworks"

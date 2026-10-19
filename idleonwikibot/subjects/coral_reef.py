@@ -26,6 +26,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.max_levels import max_level
@@ -182,7 +183,14 @@ def _dancing(source: Source) -> list[dict[str, Any]]:
 #: drawn as the reef's picture of it: the wiki's files of both, by i.
 FISH_FILES = {0: "Coral Fishy Yellow.gif", 2: "Coral Fishy Purple.gif", 3: "Coral Fishy Green.gif",
               4: "Coral Fishy Grey.gif", 1: "Coral Fishy Orange.gif"}
-CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png", 1: "Carnation Coral.png"}
+#: Each coral's name on the wiki, by its place: the game draws corals only as pictures and names none.
+CORAL_NAMES = {0: "Brain Coral", 1: "Carnation Coral", 2: "Anemone Coral", 3: "Pillar Coral", 4: "Paragorgia Coral"}
+
+
+def coral_file(at: int) -> str:
+    """A coral's picture: the wiki file holding the game's ``ReefA<n>`` sprite, else the wiki's own
+    art under the coral's name (Brain, Anemone, Pillar and Paragorgia are drawn so on 1.23)."""
+    return asset_file(f"assets/data/ReefA{at}.png") or (f"{CORAL_NAMES[at]}.png" if at in CORAL_NAMES else "")
 
 
 def _figure(value: float) -> str:
@@ -228,8 +236,7 @@ class CoralReef(Subject):
         if unlocks is None or CORAL_RULE not in unlocks.rules:
             return {}
         held = max_level(self.source, CORAL_RULE)
-        # The game draws corals only as pictures; the wiki's name is its picture's.
-        named = CORAL_FILES.get(held["row"], f"Coral {held['row'] + 1}").removesuffix(".png")
+        named = CORAL_NAMES.get(held["row"], f"Coral {held['row'] + 1}")
         return {"coral": {**held, "appliesTo": [named]}}
 
     def fish_rows(self) -> list[dict[str, Any]]:
@@ -239,7 +246,7 @@ class CoralReef(Subject):
         return FISH_FILES.get(int(one["index"]), "")
 
     def coral_picture(self, one: dict[str, Any]) -> str:
-        return CORAL_FILES.get(int(one["index"]), "")
+        return coral_file(int(one["index"]))
 
     def kid_rows(self) -> list[dict[str, Any]]:
         out = []

@@ -22,6 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.overrides import load, path_of
@@ -76,7 +77,9 @@ def aliases(wanted: set[str], files: set[str]) -> dict[str, str]:
         matched = by_loose.get(loose(name), [])
         if len(matched) == 1:
             found[name] = matched[0]
-    for name, file in load("bonus_picture_aliases").get("aliases", {}).items():
+    for name, held in load("bonus_picture_aliases").get("aliases", {}).items():
+        # A value names the wiki's file, or the game's asset (``assets/...``) whose file the asset map finds.
+        file = asset_file(str(held)) if str(held).startswith("assets/") else held
         if name in wanted and name not in files and file in files:
             found[str(name)] = str(file)
     return found
