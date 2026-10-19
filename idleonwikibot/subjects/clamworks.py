@@ -21,7 +21,7 @@ import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number
+from idleonwikibot.core.wiki.cost_formula import check, folded, number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -67,7 +67,7 @@ def cost_formula(rules: dict[str, GameRule], position: int, growth: float) -> st
         f"OptionsListAccount[{LEVELS + position}]": "L", PROMOTION: "promotion",
         f"CustomLists.h.Spelunky[29][{position}]": growth, 'Thingies("Clam_PearlUpgReq",t,0)': f"({asked})",
     }
-    return check(level_formula(cost.expression, terms, cost.inputs, (position, 0), others=0))
+    return check(folded(level_formula(cost.expression, terms, cost.inputs, (position, 0), others=0)))
 
 
 def multikill_text(rules: dict[str, GameRule], position: int, amount: float) -> str | None:
@@ -77,7 +77,7 @@ def multikill_text(rules: dict[str, GameRule], position: int, amount: float) -> 
         f"OptionsListAccount[{LEVELS + position}]": "level", MULTIKILL: "Multikill",
         f"CustomLists.h.Spelunky[28][{position}]": amount,
     }
-    formula = level_formula(bonus.expression, terms, bonus.inputs, (position, 0), others=0)
+    formula = folded(level_formula(bonus.expression, terms, bonus.inputs, (position, 0), others=0))
     if "Multikill" not in formula:
         return None
     shown = formula.replace(" * ", " × ").replace(" / ", " ÷ ").replace("1000", "1,000")

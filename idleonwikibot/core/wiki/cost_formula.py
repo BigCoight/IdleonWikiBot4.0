@@ -159,6 +159,64 @@ def level_plus(base: float, growth: float, times: float = 1) -> str:
     return check(rule if times == 1 else f"({rule}) * {number(times)}")
 
 
+def folded(formula: str) -> str:
+    """``formula`` with each part that reads no name worked out, and ``x * 1``, ``x / 1``,
+    ``x + 0``, ``x - 0``, ``0 * x``, ``pow(x, 1)`` and ``pow(x, 0)`` written as their value.
+
+    The value is unchanged for every finite input; a rule written with each bonus at none
+    (``1 / (1 + 0 / 100) * x``) folds to ``x``. Names are kept as they are, so a formula
+    shown to a reader (over ``level`` or ``Multikill``) folds too.
+    """
+    return ast.unparse(_fold(ast.parse(formula, mode="eval").body))
+
+
+def _constant(value: float) -> ast.expr:
+    """A number as a node that unparses the way the gadget reads it (:func:`number`)."""
+    return ast.Name(id=number(value), ctx=ast.Load())
+
+
+def _known(node: ast.expr) -> float | None:
+    """The value of a node :func:`_fold` worked out, or None where it reads a name."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, int | float):
+        return float(node.value)
+    if isinstance(node, ast.Name) and not node.id.isidentifier():
+        return float(node.id.replace("(0 - ", "-").rstrip(")"))
+    return None
+
+
+def _fold(node: ast.expr) -> ast.expr:
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        operand = _fold(node.operand)
+        value = _known(operand)
+        return _constant(-value) if value is not None else ast.UnaryOp(op=node.op, operand=operand)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        args = [_fold(arg) for arg in node.args]
+        values = [_known(arg) for arg in args]
+        if node.func.id in _FUNCTIONS and all(value is not None for value in values):
+            return _constant(float(_FUNCTIONS[node.func.id](*values)))
+        if node.func.id == "pow" and len(args) == 2 and values[1] in (0.0, 1.0):
+            return _constant(1) if values[1] == 0 else args[0]
+        return ast.Call(func=node.func, args=args, keywords=[])
+    if isinstance(node, ast.BinOp):
+        left, right = _fold(node.left), _fold(node.right)
+        a, b = _known(left), _known(right)
+        if a is not None and b is not None:
+            return _constant(_value(ast.BinOp(left=ast.Constant(a), op=node.op, right=ast.Constant(b)), {}))
+        if isinstance(node.op, ast.Mult):
+            if a == 0 or b == 0:
+                return _constant(0)
+            if a == 1 or b == 1:
+                return right if a == 1 else left
+        if isinstance(node.op, ast.Div) and b == 1:
+            return left
+        if isinstance(node.op, ast.Add) and (a == 0 or b == 0):
+            return right if a == 0 else left
+        if isinstance(node.op, ast.Sub) and b == 0:
+            return left
+        return ast.BinOp(left=left, op=node.op, right=right)
+    return node
+
+
 def check(formula: str) -> str:
     """``formula`` unchanged, once the gadget is known to read every part of it.
 
