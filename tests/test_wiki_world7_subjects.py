@@ -148,7 +148,7 @@ def test_a_legend_talent_lists_every_source_of_its_extra_levels(extracted: Calla
     assert sources["raised_extra"] == "(+6)"
     assert "from the Luminous Menagerie unlock" in sources["raised_hover"]
     # A talent only the Menagerie raises names it alone; one nothing raises names none.
-    assert [len(one["raised_by"]) for one in talents].count(2) == 4
+    assert [len(one.get("raised_by", [])) for one in talents].count(2) == 4
     assert all(one.get("raised_by") for one in talents if one.get("raised_extra"))
 
 
