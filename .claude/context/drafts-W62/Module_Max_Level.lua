@@ -3,10 +3,10 @@
 --   {{#invoke:Max Level|table|subject=Divinity|name=blessing|caption=Blessing Max Level}}
 --   {{#invoke:Max Level|sources|subject=Divinity|name=blessing}}   -> the same as a list
 --   {{#invoke:Max Level|base|subject=Divinity|name=blessing}}   -> 100
---   {{#invoke:Max Level|most|subject=Divinity|name=blessing}}   -> the max with every source at its most, or "no top"
+--   {{#invoke:Max Level|most|subject=Divinity|name=blessing}}   -> the max with every source at its most, or "no cap"
 --
 -- The subject publishes `max_levels` values, one entry per max level (`name`): its base, its
--- most (empty where a source has no top) and each source with its system, its page, the
+-- most (empty where a source has no cap) and each source with its system, its page, the
 -- game's text and what it adds: a flat amount, or an amount a level up to its most levels.
 local T = require("Module:GameTable")
 
@@ -76,13 +76,13 @@ function p.table(frame)
         local picture = one.picture and ("[[File:" .. one.picture .. "|28px|link=]] ") or ""
         rows[#rows + 1] = { key = tostring(at), cells = {
             source = picture .. named(one), system = one.system or "", adds = adds(one, true),
-            most = one.most and ("+" .. number(one.most)) or "no top" } }
+            most = one.most and ("+" .. number(one.most)) or "no cap" } }
     end
     rows[#rows + 1] = { key = "max", cells = {
         source = BOLD .. "Max level" .. BOLD, system = "", adds = number(held.base) .. " base",
-        most = BOLD .. (held.most and number(held.most) or "no top") .. BOLD } }
+        most = BOLD .. (held.most and number(held.most) or "no cap") .. BOLD } }
     local caption = frame.args.caption
-    return frame:preprocess(T.draw(frame, { name = frame.args.name or "max", form = "table", class = "wikitable",
+    return frame:preprocess(T.draw(frame, { name = frame.args.name or "max", form = "table", class = "wikitable mw-collapsible",
         caption = (caption and caption ~= "") and caption or "Max Level", level = false,
         columns = { { id = "source", head = "Source" }, { id = "system", head = "System" },
             { id = "adds", head = "Adds" }, { id = "most", head = "Up to" } },
@@ -95,7 +95,7 @@ end
 
 function p.most(frame)
     local most = entry(frame).most
-    return most and frame:preprocess(number(most)) or "no top"
+    return most and frame:preprocess(number(most)) or "no cap"
 end
 
 return p
