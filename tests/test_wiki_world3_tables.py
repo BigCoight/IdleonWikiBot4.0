@@ -200,3 +200,10 @@ def test_the_menagerie_unlock_adds_a_climb_and_a_tier(extracted: Callable[[str],
     assert [one["chance_unlocked"] for one in tiers[8:]] == [0.5**9, 0.5**10, 0.5**10]
     assert sum(one["chance_unlocked"] for one in tiers) == pytest.approx(1)
     assert tiers[0]["unlock_text"] == "Boost the Max Tiny Cog Tier to T11"
+
+
+def test_the_collider_opens_one_atom_for_the_luminous_menagerie(extracted: Callable[[str], Version]) -> None:
+    atoms = json.loads(AtomCollider(Source.for_version(extracted("1.23")), "1.23").page().text)["_tables"]["atoms"]
+    heading = next(one["opens_heading"] for one in expanded(atoms) if one["opens_heading"])
+    # The block the game opens it with is MenagerieStuff; the page it is explained on is the Menagerie's.
+    assert "[[Luminous Menagerie]]" in heading and "MenagerieStuff" not in heading

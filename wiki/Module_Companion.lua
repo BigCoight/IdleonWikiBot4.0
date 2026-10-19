@@ -18,6 +18,16 @@ local function value(one)
     return tostring(one)
 end
 
+-- The upgraded copy's effect as stored: where the game's text for it is the
+-- companion's own, it says so, so the row shows both and the table's own test (an
+-- upgraded effect equal to the effect is hidden) does not hide it.
+local function upgradedEffect(c)
+    if c.effectUpgraded ~= nil and c.effectUpgraded == c.effect then
+        return c.effectUpgraded .. ' (no change in bonus)'
+    end
+    return c.effectUpgraded
+end
+
 function p.store(frame)
     local out = {}
     for _, c in ipairs(T.rows('Companion', 'companions')) do
@@ -30,7 +40,7 @@ function p.store(frame)
             '|order=', value(c.order),
             '|effect=', value(c.effect),
             '|bonus=', value(c.bonus),
-            '|effectUpgraded=', value(c.effectUpgraded),
+            '|effectUpgraded=', value(upgradedEffect(c)),
             '|bonusUpgraded=', value(c.bonusUpgraded),
             '|recycle=', value(c.recycleCrystals),
             '|power=', value(c.tournamentPower),
