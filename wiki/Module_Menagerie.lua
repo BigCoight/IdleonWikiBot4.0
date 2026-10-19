@@ -83,6 +83,10 @@ local function omegaBox(frame)
     local balls = 'coalesce(atlevel(' .. OMEGA_BALLS .. ', 1 / (' .. chance .. ')), 1 / (' .. atZero .. '))'
     local mine = 'max(1, ' .. balls .. ' / coalesce(max(1, atlevel(' .. OMEGA_DROP .. ', L)), 1))'
     local shown = T.amount(base)
+    -- The tooltip of a result names the rule it is worked from, so each note is plain text (never the
+    -- amount's own markup): N in "1 in N" is the inverse of the chance's rule.
+    local rule = (T.values('Menagerie', 'unlocks').omega_chance_note or ''):match('^1 / (.*)$') or ''
+    local baseNote, mineNote = rule, rule .. ' / Drop Rarity'
     local out = { '<div class="gt-page-input" style="' .. PANEL .. '">',
         "<div>'''Omega Arcade Ball chance'''</div>",
         "<div>The unlock's chance is the '''base chance''', with no Omega Arcade Balls found yet and no Drop Rarity. " ..
@@ -93,11 +97,11 @@ local function omegaBox(frame)
         " &nbsp; '''Your Drop Rarity''' " .. numberBox(OMEGA_DROP, '1', 'any', '1') .. '</div>',
         "<div>'''Base chance for the next ball:''' 1 in " ..
         '<span class="gtc-field" id="gtc-field-omegaBase" data-calculator-type="plain" data-calculator-formula="' ..
-        mw.text.encode(balls) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(shown) ..
+        mw.text.encode(balls) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(baseNote) ..
         '">' .. shown .. '</span></div>',
         "<div>'''Your chance (base chance times Drop Rarity):''' 1 in " ..
         '<span class="gtc-field" id="gtc-field-omegaMine" data-calculator-type="plain" data-calculator-formula="' ..
-        mw.text.encode(mine) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(shown) ..
+        mw.text.encode(mine) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(mineNote) ..
         '">' .. shown .. '</span></div>',
         "<div><small>The game's rule for the base chance: " ..
         mw.text.nowiki(T.values('Menagerie', 'unlocks').omega_chance_note or '') .. '.</small></div></div>' ..
