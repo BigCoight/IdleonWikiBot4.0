@@ -44,7 +44,7 @@ from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.mbs_resources import Animation, Sprite, read_catalogue
 from idleonwikibot.core.extract.mbs_types import read_typedefs
 from idleonwikibot.core.extract.pak import Pak
-from idleonwikibot.core.sprites.animate import upscaled
+from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archive import SPRITES, ArchivedVersion
@@ -223,10 +223,8 @@ def _write_one(
         )
         return
     grid = Grid(animation.across, animation.down)
-    # The whole cell, not cropped to what it draws: the wiki's NPC and scenery GIFs
-    # are each cell at two pixels to one (Bandit Bob's 45x50 cell is its 90x100 file),
-    # so a cut the same size replaces one without moving a page's layout.
-    frames = upscaled([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
+    # Trimmed to what the frames draw, one box for them all so nothing jumps.
+    frames = upscaled(framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)]))
     save_transparent_gif(frames, _durations(animation), result.root / f"{_name(animation)}.gif")
     result.written += 1
     result.single += 1 if animation.single else 0
@@ -243,12 +241,18 @@ def _name(animation: Animation) -> str:
     return animation.name.replace("_", " ")
 
 
+#: The longest a GIF holds one frame. The game holds some for seconds (Bandit Bob's
+#: 10 s idle wait, the Auto Arm's 4 s pause); on a page such a hold reads as a
+#: frozen picture, so it plays for this long and every other frame keeps its time.
+LONGEST_HOLD = 1000
+
+
 def _durations(animation: Animation) -> list[int]:
-    """One duration per frame, filled out where the record is short."""
+    """One duration per frame, filled out where the record is short, none past :data:`LONGEST_HOLD`."""
     stated = list(animation.durations)
-    if len(stated) >= animation.frames:
-        return stated[: animation.frames]
-    return stated + [DEFAULT_DURATION] * (animation.frames - len(stated))
+    held = stated[: animation.frames] if len(stated) >= animation.frames else (
+        stated + [DEFAULT_DURATION] * (animation.frames - len(stated)))
+    return [min(one, LONGEST_HOLD) for one in held]
 
 
 def _absent(sprite: Sprite) -> tuple[int, ...]:

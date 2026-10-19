@@ -82,6 +82,20 @@ it is sent.
 goes to its subject's data, read from the game where the sprite exists, or to
 the subject's notes page where the data has no place for it.
 
+*The maintainer, 2026-10-20, on the animation review.*
+
+**792. A GIF holds no frame longer than 1 second.** The game holds some for
+seconds (Bandit Bob 10 s, the Auto Arm 4 s); every other frame keeps the
+game's own duration.
+
+**793. Every NPC and scenery animation is trimmed** to the union of what its
+frames draw, one box for all frames.
+
+**794. A wiki animation is replaced only by the animation it is**: the one
+whose frame count and cell fit the wiki's file (the same animation cropped
+smaller counts). One the wiki assembled from several animations, or with
+motion the game's code adds, keeps the wiki's GIF.
+
 ## Rules the survey settled (game facts, not choices)
 
 - The rotation's swap follows the code, not the Bling's text: index 21-23 of
