@@ -128,7 +128,9 @@ def test_an_entry_marked_as_padding_by_hand_is_listed_with_its_place(tmp_path: P
     assert update_day.hand_marked_padding(tmp_path) == ["tables/chapters.toml: FILLER (chapter[1])"]
 
 
-def test_the_real_overrides_mark_the_spelunking_chapter_as_padding() -> None:
+def test_the_spelunking_chapters_mark_no_padding_by_hand() -> None:
+    # A chapter is padding only while the build's rows say so; the override
+    # that called chapter 7 padding after the game filled it is gone.
     from idleonwikibot import paths
 
-    assert any("spelunking_chapters.toml: FILLER" in one for one in update_day.hand_marked_padding(paths.OVERRIDES_DIR))
+    assert not any("spelunking_chapters.toml" in one for one in update_day.hand_marked_padding(paths.OVERRIDES_DIR))
