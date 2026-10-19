@@ -1,0 +1,3 @@
+Some weeks might have 2 types of chips/jewels in a single slot, to buy the second chip/jewel the [[File:Emporium_Laboratory_Bling.png|link=Sneaking#Laboratory_Bling|32px]][[Sneaking#Laboratory_Bling|Laboratory Bling]] upgrade must be bought from [[Sneaking]].
+<includeonly>{{#invoke:Lab Rotation|table|weeks=2|from=0}}</includeonly><noinclude>{{#invoke:Lab Rotation|table|weeks=101|from=-1}}
+</noinclude>

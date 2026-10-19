@@ -402,6 +402,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Lab Rotation/data.json",
+  "revid": 104901,
+  "summary": "Lab Rotation: the chips, the jewels and the weekly roll, drawn from the game",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Lab Rotation/sandbox",
+  "revid": 104902,
+  "summary": "Lab Rotation: draft reading the game's roll",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Laboratory/doc",
   "revid": 103479,
   "summary": "What this module is, and where its help is",
@@ -525,6 +537,12 @@
   "title": "Module:Orion/doc",
   "revid": 103404,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Pacific Time",
+  "revid": 104900,
+  "summary": "Pacific time as the game's day turns, for pages that show dates",
   "how": "created by the bot"
  },
  {
@@ -820,6 +838,12 @@
   "revid": 102935,
   "summary": "Trap box tiers drawn as a sortable table (draft)",
   "how": "named in .claude/scratch/w39_sandbox.py"
+ },
+ {
+  "title": "Module:Update Schedule",
+  "revid": 104903,
+  "summary": "Update Schedule: how often a page's server readings are taken, the newest and the next",
+  "how": "created by the bot"
  },
  {
   "title": "Module:UpgradeVault/doc",
@@ -1317,6 +1341,18 @@
   "title": "User:BigCoight/sandbox/Justice Cases/Changes",
   "revid": 103610,
   "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Lab Rotation",
+  "revid": 104904,
+  "summary": "Lab Rotation draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Lab Rotation/Changes",
+  "revid": 104905,
+  "summary": "Lab Rotation draft: what changes",
   "how": "created by the bot"
  },
  {
