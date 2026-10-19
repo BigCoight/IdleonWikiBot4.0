@@ -1,0 +1,244 @@
+"""``update-checklist`` -- everything a new build gained, broke, renamed and would change, read-only.
+
+Run straight after ``update``. It reads the build and the one before it, builds the
+data pages (nothing is written but the checklist file), compares each with the live
+page, and prints one report a worker acts on: see :mod:`core.wiki.update_day` for its
+parts. **Nothing is sent**; the wiki is only read, through ``api.php``.
+
+The report is also written to ``.claude/context/updates/<build>-checklist.md`` and shown
+in the app at ``/update-checklist?version=<build>``. ``--offline`` leaves out the parts that
+read the wiki (the pages that would change, renames, pictures, notes).
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import io
+import json
+import sys
+from pathlib import Path
+
+from idleonwikibot import paths
+from idleonwikibot.core.cli.common import (
+    add_api,
+    add_archive_root,
+    add_common,
+    add_exported_root,
+    api_for,
+    fail,
+)
+from idleonwikibot.core.cli.wiki_data import (
+    add_build_arguments,
+    build_run,
+    recorded_reads,
+)
+from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.store.update_report import UpdateReport, load_report
+from idleonwikibot.core.wiki import (
+    data_pages,
+    files,
+    files_client,
+    reads_map,
+    update_checks,
+    update_day,
+    update_plan,
+)
+from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.repos.version import Version
+
+#: Where a build's review and checklist are kept.
+UPDATES_DIR = paths.REPO_ROOT / ".claude" / "context" / "updates"
+
+
+def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    command = subcommands.add_parser(
+        "update-checklist",
+        help="Read-only checklist of a new build: what it gained, broke, renamed and would change on the wiki.",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    add_build_arguments(command)
+    command.add_argument("--patch-notes", type=Path, help="The pasted patch notes, one note per line, to check against the build.")
+    command.add_argument("--offline", action="store_true", help="Leave out the parts that read the wiki.")
+    command.add_argument("--json", action="store_true", help="Print the findings as JSON instead of markdown.")
+    command.add_argument("--no-file", action="store_true", help="Do not write the checklist file.")
+    add_api(command)
+    add_common(command)
+    add_exported_root(command)
+    add_archive_root(command)
+    command.set_defaults(handler=run)
+
+
+def _widths(version: Version) -> dict[str, int]:
+    return update_day.section_widths({name: version.section(name) for name in version.available_sections()})
+
+
+def _row_counts(root: Path) -> dict[str, int]:
+    """Each repository's exported row count, by class name (the file's stem)."""
+    counts: dict[str, int] = {}
+    for file in root.rglob("*.json"):
+        try:
+            data = json.loads(file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        counts[file.stem] = len(data) if isinstance(data, (dict, list)) else 0
+    return counts
+
+
+def _section_rows(version: Version, names: set[str]) -> dict[str, int]:
+    rows: dict[str, int] = {}
+    for name in names:
+        if version.has_section(name):
+            data = version.section(name)
+            rows[name] = len(data) if isinstance(data, (dict, list)) else 1
+    return rows
+
+
+def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.Findings) -> None:
+    """The parts that read the two builds' files."""
+    from idleonwikibot.repos.registry import all_repositories
+
+    assert report.previous
+    now, then = Version(found.label, args.sections_root), Version(report.previous, args.sections_root)
+    found.gained = {
+        "section": report.new_sections,
+        "column": report.new_columns,
+        "unnamed column": report.new_unnamed,
+        "code": report.new_code,
+    }
+    found.gained = {kind: items for kind, items in found.gained.items() if items}
+    repos = all_repositories()
+    readers: dict[str, tuple[tuple[str, int], ...]] = {}
+    for repo in repos:
+        declared = 0
+        with contextlib.suppress(TypeError, AttributeError, KeyError):
+            declared = repo.model_class().expected_width()
+        for section in repo.sections:
+            readers[section] = (*readers.get(section, ()), (repo.__name__, declared))
+    found.padding = update_day.hand_marked_padding(paths.PACKAGE_ROOT / "overrides")
+    found.widths = update_day.width_changes(_widths(then), _widths(now), readers)
+
+    map_ = recorded_reads(args, found.label)
+    after_facts = set(now.section(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
+    before_facts = set(then.section(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
+    found.facts = update_day.fact_breaks(
+        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {}
+    )
+    if map_ is None:
+        found.skipped["2. pages reading each fact"] = "no reads are recorded; run wiki-data once"
+
+    before = _row_counts(args.exported_root / report.previous / "repo")
+    after = _row_counts(args.exported_root / found.label / "repo")
+    found.repositories = update_day.repository_counts(before, after, report.failed_repositories)
+    sections_of = {
+        repo.__name__: tuple(one for one in repo.sections if not one.startswith("_")) for repo in repos if repo.sections
+    }
+    sections_of = {name: one for name, one in sections_of.items() if one}
+    names = {s for one in sections_of.values() for s in one}
+    found.stalled = update_day.stalled(_section_rows(then, names), _section_rows(now, names), sections_of, before, after)
+
+
+def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """The parts that read the wiki: pages that would change, renames, pictures and notes."""
+    run = build_run(args)
+    found.refused = dict(run.built.refused)
+    wiki = Wiki(api_for(args.api))
+    live = wiki.revisions([one.title for one in run.pages])
+    classes = {one.title(): one for one in data_pages.declared()}
+    index = None
+    try:
+        index = files.ImageIndex(args.exported_root / found.label / "images")
+    except FileNotFoundError:
+        found.skipped["6. matching sprites"] = "no images export for this build"
+
+    def exists(batch: list[str]) -> set[str]:
+        body = wiki._call({"action": "query", "titles": "|".join(f"File:{one}" for one in batch), "prop": "imageinfo"})  # noqa: SLF001
+        return {files_client.bare_file(str(p["title"])) for p in body["query"]["pages"].values() if p.get("imageinfo")}
+
+    for page in run.pages:
+        revision = live.get(page.title)
+        entry = update_plan.classify(page, revision, run.label, "", (), (), ())
+        broken = run.built.broken.get(page.title)
+        if entry.state is update_plan.State.UNCHANGED:
+            found.unchanged += 1
+            continue
+        old_text = revision.text if revision else None
+        changes = update_checks.table_changes(old_text, page.text) if old_text else []
+        expected = run.changed is None or reads_map.must_build(run.built.reads, [page.title], run.changed) != {}
+        flags = list(update_checks.flags(changes, expected))
+        if broken:
+            flags.append(f"reads {', '.join(broken)}, which this build lacks: the send holds it")
+        lines = update_checks.describe(changes) or ["a new page"]
+        found.pages.append(update_day.PageChange(page.title, entry.state.value, tuple(lines), tuple(flags)))
+        if old_text:
+            found.renames += update_day.renames(page.title, old_text, page.text)
+        names = update_day.picture_names(old_text, page.text)
+        for name in update_day.missing_pictures(names, exists):
+            asset = "no sprite: no export of this build"
+            if index is not None:
+                candidate = index.named(name)
+                asset = candidate.source if candidate.path else f"no sprite: {candidate.problem}"
+            found.pictures.append(update_day.Picture(name, asset, page.title))
+        subject = classes.get(page.title)
+        if subject is not None and run.source is not None and old_text:
+            found.notes += _notes(subject(run.source, run.label), wiki, old_text)
+
+
+def _table_keys(text: str) -> dict[str, list[str]]:
+    """Each declared table's row keys, by the table's name, as the notes address them."""
+    try:
+        tables = json.loads(text).get("_tables", {})
+    except ValueError:
+        return {}
+    return {
+        name: [str(row.get(table.get("key"), "")) for row in table.get("rows", [])]
+        for name, table in tables.items()
+        if isinstance(table, dict)
+    }
+
+
+def _notes(subject: object, wiki: Wiki, old_text: str) -> list[str]:
+    problems = subject.notes_problems(wiki.read)  # type: ignore[attr-defined]
+    if not problems:
+        return []
+    new_text = subject.page().text  # type: ignore[attr-defined]
+    return update_day.orphaned_notes(problems, _table_keys(new_text), _table_keys(old_text))
+
+
+def run(args: argparse.Namespace) -> int:
+    try:
+        report = load_report(args.version or "", args.exported_root) if args.version else None
+    except FileNotFoundError:
+        report = None
+    if report is None:
+        return fail("no update report for this build: run `update` (or `update-report --version N`) first")
+    found = update_day.Findings(report.label, report.previous, update_day.last_review(UPDATES_DIR, report.label))
+    args.version = report.label
+    args.changed_only = False
+    steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found))]
+    if not args.offline:
+        steps.append(("4-7. wiki parts", lambda: _wiki_parts(args, found)))
+    for name, step in steps:
+        try:
+            step()  # type: ignore[operator]
+        except (WikiError, OSError, KeyError, LookupError, ValueError, AssertionError, TypeError, AttributeError) as error:
+            found.skipped[name] = f"{type(error).__name__}: {error}"
+    if args.offline:
+        found.skipped["4-7. wiki parts"] = "--offline"
+    if args.patch_notes:
+        changelog = args.exported_root / found.label / "changelog.md"
+        try:
+            found.patch_notes = update_day.patch_lines(
+                args.patch_notes.read_text(encoding="utf-8"), changelog.read_text(encoding="utf-8")
+            )
+        except OSError as error:
+            found.skipped["8. patch notes"] = str(error)
+    text = update_day.as_json(found) if args.json else update_day.render(found)
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
+    print(text)
+    if not args.no_file:
+        UPDATES_DIR.mkdir(parents=True, exist_ok=True)
+        (UPDATES_DIR / f"{found.label}-checklist.md").write_text(update_day.render(found), encoding="utf-8", newline="\n")
+    return 0

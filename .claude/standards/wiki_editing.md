@@ -181,7 +181,7 @@ cap.
   save, then purge.
 - Changing a `#cargo_declare` needs **Recreate data**, which empties the table.
   The maintainer runs it. Then null-edit every page that calls the store
-  (`.claude/scratch/refill_written.py`, `.claude/scratch/null_edit_items.py`).
+  (`wiki-purge --embedding Template:ItemWrittenSourceStore --null-edit --missing-rows WrittenSourceData`; for the item search image `--embedding Template:ItemInfobox --namespace 0 --null-edit`).
 - **A module page is re-parsed by Cargo.** A `{{XStore}}` written in a Lua
   comment is taken as a call and stores a blank row. In module comments, name a
   store template without braces.
@@ -474,7 +474,7 @@ applied to every table of its kind.
   default caption in its own module. An article's `|caption=` stands over both.
 - **On a phone a table's caption wraps** and stays in view while the table
   scrolls, so its [Collapse] is on screen.
-- **The check and the sheet stay.** `.claude/scratch/card_check.py` renders
+- **The check and the sheet stay.** `wiki-check cards` renders
   every article drawing through `Module:GameTable` and reports a quantity
   after its item, a leaked placeholder, an empty field, a narrow table at full
   width, a nameless card and an untitled table; it reports nothing on a
@@ -527,10 +527,12 @@ applied to every table of its kind.
 - **An override's claim about the game is tested against the game on every build.** "This row is filler", "there are seven chapters", "this index is unused" each states the check it rests on (an empty row, a placeholder name, a count), and the code refuses or reports when the build contradicts it. On 1.23 the Spelunking chapter override still called chapter 7 the game's padding after the game filled it, so Chapter 7 never reached the wiki.
 - **Before sending a data page, diff every table, row and key against the live page**, and stop on any change you did not intend. A page built where a fact failed (`extract` says `failed`) sends nulls over live values: build where the facts read, or wait for the branch that fixed them.
 - **A coin price passed to `{{Coindisplay}}` from Lua is written with `%.15g`**, not `%.17g`: 17 figures turn 1e35 into 9.9999999999999997e+34, which the coins split into 99s.
-- **`wiki/` holds handed-over pages only** (templates, modules, notes and data pages with a `_pages.json` entry): never an article's copy or a generated `data.json`; drafts go to `.claude/context/drafts-<task>/`.
+- **`wiki/` holds handed-over pages only** (templates, modules, notes and data pages with a `_pages.json` entry): never an article's copy or a generated `data.json`; drafts go to `.claude/context/drafts-<task>/`. `handover.save_local(title, text)` is the one way to write a page there and refuses an article or a `Module:*/data.json` at that moment; `wiki-check folder` lists any file that would stop a send.
 - **A bonus term no table names is named in `overrides/names/named_bonuses.toml`**, never by a hand row on a notes page; a test checks every amount its text states against the game's rule.
-- **`wiki-data --only` builds every subject before it narrows**: one subject that refuses a build (on 1.23, Construction's `tiny_cog_roll`) stops every page. Fix that subject first, or build the one page from its `Subject.page()` and send it with a guarded edit (create-only for a new page).
-- **`wiki-update`'s pre-send check on `Module:ItemSource` or `Module:ItemExtras` data takes 35 to 50+ minutes.** A guarded edit that compares the parsed values (only the intended fields change) plus a render of the storing `Data:` page is the faster check.
+- **`wiki-data --only` and `wiki-update --only` build only the pages whose title holds the text.** A subject that cannot be built is refused and named, and every other page still builds and goes; the run exits 1. A subject reads a fact it cannot build without through `needs(value, "the <name> code fact")` (`core/wiki/subject.py`), never `assert`; a missing one refuses its own page as `fact missing`. A page that read a code fact the build lacks is held (`State.FACT_MISSING`), naming the fact; `--accept-missing-facts` is the maintainer's word to send it anyway.
+- **A send checks only the pages a change reaches.** The readers rendered before the go are the pages a changed row names, the articles whose text quotes a changed row's name or id or names a changed table: no sample of untouched pages (one changed item checked 81 of Item data's 3,241 readers). `--scan-all` is the full sweep. Every changed page's diff is printed table by table before the go, and a `FLAG` marks a change nothing the page reads explains, or a table that loses half its rows.
+- **Update day starts with `update-checklist --version N`** (read-only): what the build gained that nothing reads, the models reading fewer columns than a table holds, the facts that broke and the pages reading each, repositories short of rows, the pages that would change, renamed rows and their page moves, pictures the wiki lacks, notes that match no row, the patch notes beside the changelog. The order: capture; regenerate facts on `main`; checklist; fix models and facts; pictures in one `wiki-files` batch; data pages in batches with the maintainer's go (`wiki-update --changed-only`); articles; the changelog (`wiki-changes <old> <new> --rebuild`, then `wiki-upload --tree changes` with a go: `Changelog/<new>/<repository>`); a review in `.claude/context/updates/N.md` that the next update reads first.
+- **`wiki-update --changed-only` builds only the pages that read something that changed** (traced while pages build, `_reads.json` beside the build's pages); a page whose own code, the shared page-writing code or the overrides differ from the recorded ones, or that was never confirmed equal to the live page, is built too.
 - **A cell's text never starts with a space.** A card draws a long cell on a
   line of its own, and a line starting with a space is preformatted (`<pre>`,
   monospace in a box); a bare `+` after a table's `|` is a caption. Start such
@@ -545,7 +547,7 @@ applied to every table of its kind.
   `User:.../sandbox/<Subject>`. Pages there get no categories, because of the
   namespace guard above.
 - **After publishing:** purge every page that transcludes the changed template
-  or module (`.claude/scratch/purge_embedding.py "Template:X" --go`). Then parse a
+  or module (`wiki-purge --embedding "Template:X" --upload`). Then parse a
   sample and report measured counts: rows drawn, errors found, links resolved.
 
 ## Where the work is
@@ -575,10 +577,11 @@ applied to every table of its kind.
   presentation pages, once), `wiki-edit-once` (one article, one edit, no marker),
   `wiki-item-migrate`, `wiki-upload`, `wiki-changes`. Every one prints its plan
   and sends nothing without `--upload`.
-- Scripts, in `.claude/scratch/`:
-  `purge_embedding.py`, `null_edit_items.py`, `refill_written.py`, and
-  `npc_migrate.py`, the model for an article migration:
-  notes carried word for word, store calls counted before and after, text
+- Maintenance commands: `wiki-sandbox --write` (local files into the account's
+  sandbox, `--upload` to save), `wiki-purge` (purge or `--null-edit` the pages
+  that transclude a template), `wiki-check cards|help` (read-only),
+  `wiki-help-index`. Each prints its plan and sends nothing without `--upload`.
+- An article migration carries its notes word for word: notes carried word for word, store calls counted before and after, text
   between rows refused, idempotence checked, and the page re-read at write time.
 - **Use the default archive root.** A relative `--archive-root` loses the
   version labels.

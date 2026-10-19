@@ -5,10 +5,10 @@ the pages **the bot owns outright**: created by it, replaced by it, and
 carrying a notice saying so. **It sends nothing**: `wiki-update` compares them
 with the wiki and sends the ones that differ.
 
-``--only`` narrows a run to one subject. A run that rewrites every data page
-is the ordinary one, but a build extracted at an older format than the code
-reads is a reason to put up the page that has been checked and leave the rest
-alone rather than rewrite eight pages nobody has looked at.
+``--only`` narrows a run to the pages whose title holds the text, and **builds only
+those**. ``--changed-only`` builds only the pages that read something that changed
+between the build and the one before it (``reads_map``); the others are named as left
+alone. **A page that cannot be built is refused and named; the others still build.**
 
 **Only the data pages are ever sent**, by `wiki-update`. The module, the store
 template, the display templates and the notes page are written once by a person
@@ -26,12 +26,13 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.wiki import data_pages, glyphs
+from idleonwikibot.core.wiki import data_pages, glyphs, reads_map
 from idleonwikibot.core.wiki.data_page import DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
@@ -60,12 +61,80 @@ def add_build_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--version", help="Which build. Omit to use the newest capture.")
     parser.add_argument(
         "--only",
-        help="Just the pages whose title mentions this, case-insensitively.",
+        help="Just the pages whose title mentions this, case-insensitively. Only those are built.",
+    )
+    parser.add_argument(
+        "--changed-only",
+        action="store_true",
+        help="Build only the pages that read a repository, section or fact that changed since the "
+        "previous build (or whose code changed), by the reads recorded on the last full run.",
     )
 
 
-def build_pages(args: argparse.Namespace) -> tuple[str, list[DataPage]]:
-    """The build's label and every page it produces, narrowed by ``--only``.
+@dataclass
+class Run:
+    """One build of the pages: the label, what was built, and what was left out and why."""
+
+    label: str
+    built: data_pages.Built
+    #: A page's title to why it was left alone (``--changed-only``).
+    left_alone: dict[str, str] = field(default_factory=dict)
+    #: Why every page was built although ``--changed-only`` was asked.
+    note: str = ""
+    #: What moved between the builds, when the update report was read.
+    changed: reads_map.Changed | None = None
+    source: Source | None = None
+
+    @property
+    def pages(self) -> list[DataPage]:
+        return self.built.pages
+
+
+def _exported(args: argparse.Namespace) -> Path:
+    sections: Path = args.sections_root
+    return sections.parent / "exported"
+
+
+def _section_moved(sections: Path, label: str, previous: str, name: str) -> bool:
+    now, then = sections / label / f"{name}.json", sections / previous / f"{name}.json"
+    if now.is_file() != then.is_file():
+        return True
+    return now.is_file() and now.read_bytes() != then.read_bytes()
+
+
+def changed_between(args: argparse.Namespace, label: str, direct_sections: set[str]) -> reads_map.Changed:
+    """What the update report says moved, with the sections pages read directly compared on disk.
+
+    Raises:
+        FileNotFoundError: The build has no update report.
+    """
+    from idleonwikibot.core.store.update_report import load_report
+
+    report = load_report(label, _exported(args))
+    moved = frozenset(
+        name for name in direct_sections
+        if report.previous and _section_moved(args.sections_root, label, report.previous, name)
+    )
+    return reads_map.Changed(
+        frozenset(report.changed_repositories) | frozenset(report.new_problems) | frozenset(report.failed_repositories),
+        frozenset(report.changed_facts) | frozenset(report.refused_facts),
+        moved,
+    )
+
+
+def recorded_reads(args: argparse.Namespace, label: str) -> reads_map.ReadsMap | None:
+    """The reads recorded beside this build's pages, else beside the newest build that has them."""
+    root = _exported(args)
+    folders = [root / label / FOLDER] + [one / FOLDER for one in sorted(root.glob("*"), reverse=True) if one.name != label]
+    for folder in folders:
+        found = reads_map.load(folder)
+        if found is not None:
+            return found
+    return None
+
+
+def build_run(args: argparse.Namespace) -> Run:
+    """Build the pages, narrowed by ``--only`` and ``--changed-only``.
 
     Raises:
         MissingArtefact, NotExtracted, FileNotFoundError, KeyError: The build
@@ -75,18 +144,57 @@ def build_pages(args: argparse.Namespace) -> tuple[str, list[DataPage]]:
     _directory, resolved = sections_for(
         Archive(args.archive_root), args.version, args.sections_root
     )
-    source = Source.for_version(Version(resolved.label, args.sections_root))
-    owned = data_pages.pages(source, resolved.label, args.only)
-    if args.only:
-        wanted = args.only.lower()
-        owned = [one for one in owned if wanted in one.title.lower()]
-        if not owned:
-            raise LookupError(f"no data page's title mentions {args.only!r}")
-    return resolved.label, owned
+    label = resolved.label
+    source = Source.for_version(Version(label, args.sections_root))
+    titles: set[str] | None = None
+    left: dict[str, str] = {}
+    note = ""
+    changed: reads_map.Changed | None = None
+    recorded = recorded_reads(args, label)
+    if recorded is not None:
+        try:
+            changed = changed_between(args, label, {name for r in recorded.pages.values() for name in r.sections})
+        except FileNotFoundError:
+            changed = None
+    if getattr(args, "changed_only", False):
+        if recorded is None:
+            note = "no reads are recorded yet (a full run records them), so every page is built"
+        elif (stale := reads_map.stale_everywhere(recorded)) is not None:
+            note = f"{stale}, so every page is built"
+        elif changed is None:
+            note = "no update report for this build, so every page is built"
+        else:
+            every = data_pages.titles_of(args.only)
+            why = reads_map.must_build(recorded, every, changed)
+            titles = set(why)
+            left = {t: "nothing it reads changed" for t in every if t not in why}
+    built = data_pages.build_each(source, label, args.only, titles)
+    if args.only and not built.pages and not built.refused:
+        raise LookupError(f"no data page's title mentions {args.only!r}")
+    if recorded is not None and (titles is not None or args.only):
+        built.reads = recorded.merged(built.reads)
+    return Run(label, built, left, note, changed, source)
 
 
-def write_local(args: argparse.Namespace, label: str, owned: list[DataPage]) -> Path:
-    """Write the pages and their manifest under ``exported/<label>/wiki/``."""
+def build_pages(args: argparse.Namespace) -> tuple[str, list[DataPage]]:
+    """The build's label and every page it produces, narrowed by ``--only``; a refusal is raised.
+
+    Raises:
+        MissingArtefact, NotExtracted, FileNotFoundError, KeyError: The build
+            cannot be read.
+        LookupError: ``--only`` matches no page, or a page could not be built.
+    """
+    run = build_run(args)
+    if run.built.refused:
+        first = next(iter(run.built.refused.items()))
+        raise LookupError(f"{first[0]} could not be built: {first[1]}")
+    return run.label, run.pages
+
+
+def write_local(
+    args: argparse.Namespace, label: str, owned: list[DataPage], reads: reads_map.ReadsMap | None = None
+) -> Path:
+    """Write the pages, their manifest and the reads recorded for them under ``exported/<label>/wiki/``."""
     sections: Path = args.sections_root
     root = sections.parent / "exported" / label / FOLDER
     root.mkdir(parents=True, exist_ok=True)
@@ -96,20 +204,35 @@ def write_local(args: argparse.Namespace, label: str, owned: list[DataPage]) -> 
         json.dumps([one.as_manifest() for one in owned], indent=2) + "\n",
         encoding="utf-8",
     )
+    if reads is not None:
+        reads_map.save(reads, root)
     return root
 
 
 def run_wiki_data(args: argparse.Namespace) -> int:
     try:
-        label, owned = build_pages(args)
+        run = build_run(args)
     except (MissingArtefact, NotExtracted, FileNotFoundError, KeyError, LookupError) as error:
         return fail(error)
-    root = write_local(args, label, owned)
-    for page in owned:
+    root = write_local(args, run.label, run.pages, run.built.reads)
+    for page in run.pages:
         print(f"  {len(page.text):8,} bytes  {page.title}")
-    print(f"{len(owned)} pages -> {root}")
-    for line in glyphs.unmapped((page.title, page.text) for page in owned):
+    print(f"{len(run.pages)} pages -> {root}")
+    report_run(run)
+    for line in glyphs.unmapped((page.title, page.text) for page in run.pages):
         print(f"  glyph not drawn  {line}")
     print()
     print("nothing was sent. `wiki-update` puts these on the wiki.")
-    return 0
+    return 1 if run.built.refused else 0
+
+
+def report_run(run: Run, with_facts: bool = True) -> None:
+    """Say what a run refused, found short of a fact and left alone."""
+    if run.note:
+        print(f"  note: {run.note}")
+    if run.left_alone:
+        print(f"{len(run.left_alone)} pages left alone: nothing they read changed")
+    for title, error in run.built.refused.items():
+        print(f"  REFUSED {title}: {error}")
+    for title, facts in run.built.broken.items() if with_facts else []:
+        print(f"  FACT MISSING {title}: {', '.join(facts)}")

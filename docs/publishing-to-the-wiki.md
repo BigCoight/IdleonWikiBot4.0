@@ -227,6 +227,24 @@ urllib.parse.urlencode({
 
 `prop=limitreportdata` on a page returns the limit table above.
 
+
+### Commands for trying and tidying
+
+Each prints what it would do and sends nothing without `--upload` (`wiki-check` and
+`wiki-help-index` never write to the wiki).
+
+- `wiki-sandbox --write --page "<sub title>=<file>"` saves local files as pages
+  under `User:<account>/sandbox/` and enters the new ones in the ledger, so
+  `wiki-sandbox --delete` can remove them. A title outside that sandbox is refused.
+- `wiki-purge --embedding "Template:X"` purges every page that transcludes a
+  template; `--null-edit` saves each page's own text instead, which stores Cargo
+  rows and a page's search image (a purge stores neither); `--namespace 0` keeps
+  articles; `--missing-rows TABLE` keeps the pages that hold no row in a Cargo table.
+- `wiki-check cards` renders the pages drawn through `Module:GameTable` and reports
+  leaked placeholders, empty fields and untitled tables; `wiki-check help` compares
+  the `Help:Bot Data` pages in `wiki/` with the live templates.
+- `wiki-help-index --write` rebuilds the notes-page index in `wiki/Help_Bot_Data_Notes.wiki`.
+
 ## Adding a subject
 
 1. Build the rows in `core/wiki/data_pages.py`. Include a `nameKey`; see
@@ -282,13 +300,66 @@ values, so the wiki's re-laid-out JSON is not a difference). Then:
 | last saved by an account other than the bot's | **stops the run before anything is sent**, naming every such page. `--skip <titles>` leaves some out; `--take-over <titles>` overwrites them |
 | on another build than this run (the live `_generated.from` differs) | left alone and listed. `--include <titles>` sends them |
 | missing a key the live page holds | left alone and listed: it was published from a branch this checkout does not have. `--include <titles>` sends them |
+| built from a code fact the build lacks (`extract` says `failed`) | held, naming the fact: the page would carry nulls where the fact's values go. `--accept-missing-facts <titles>` sends it anyway |
+| a subject that cannot be built | refused and named; every other page still builds and goes. The run exits 1 |
 
-After sending, it purges every article that shows a sent page (found through
-the modules and templates that load it, and the templates that query its Cargo
-tables), then parses a sample of them, and every system article, for
-`class="error"`, `<BAD NUMBER>` and `1 in INF`. `--scan-all` parses every one.
-A run with a problem exits 1 and names the pages. `--only <subject>` narrows a
-run to the pages whose title mentions it.
+Before the go, every changed page's diff is printed table by table (rows added,
+removed and changed, the first few named), with a `FLAG` on a change nothing the
+page reads can explain, and on a table that loses half its rows.
+
+**Only pages a change reaches are checked.** Before the first write, each reader
+of a changed page is rendered with the new data. The readers are the pages a
+changed row names (an item's page for a changed item), and the articles whose text
+quotes a changed row's name or id or names a changed table. No sample of untouched
+pages is taken: one changed item on `Module:Item/data.json` checked 81 of its 3,241
+readers. A list page that draws every row without naming one is not found this way;
+`--scan-all` is the sweep for it. After sending, it purges every article that
+shows a sent page (found through the modules and templates that load it, and the
+templates that query its Cargo tables), then parses the readers a change reached for
+`class="error"`, `<BAD NUMBER>` and `1 in INF`. `--scan-all` checks and parses every
+reader instead. A run with a problem exits 1 and names the pages. `--only <subject>`
+narrows a run to the pages whose title mentions it, and **builds only those**.
+
+**`--changed-only` builds only the pages a change can reach.** A full run records,
+beside the build's pages (`generated/exported/<build>/wiki/_reads.json`), what each page
+read while it was built: its repositories, the sections it reads itself and the code
+facts, followed through the repositories to the sections and facts beneath. A later
+`--changed-only` run builds a page when a repository, section or fact it reads changed
+between the two builds (the update report names them), or when its own module, a
+repository module it reads, the shared page-writing code or the overrides differ from
+the recorded ones, or when the page was never confirmed equal to the live page; every
+other page is named as left alone and is neither built nor diffed. The map is traced
+as pages build, so a subject that reads something new is recorded the next time it
+builds; nothing is declared by hand. On a large build nearly every page is reached
+(1.23: 98 of 99); on a hotfix few are.
+
+### Update day
+
+The order of an update, each step started by the maintainer or a worker they started:
+
+1. `update` captures the build and writes the update report.
+2. On `main`, `extract --facts-only` for the previous build and the new one, so the facts read the same code.
+3. `update-checklist --version N` (read-only; add `--patch-notes FILE`). It lists what
+   the build gained that nothing reads, the models that read fewer columns than the table
+   now holds, the facts that broke and the pages reading each, repositories short of rows,
+   the pages that would change, renamed rows and the page moves they need, pictures the
+   wiki lacks (with the `wiki-files` call), notes that match no row, and the patch notes
+   beside the changelog. The text is also in `.claude/context/updates/N-checklist.md` and
+   in the app at `/update-checklist`.
+4. Fix models, facts and subjects the checklist names; run its sections again.
+5. Pictures in one `wiki-files` batch, with the maintainer's go.
+6. Data pages in batches: `wiki-update --changed-only`, the printed diff, the maintainer's
+   go per batch, `--upload`; a chain stops at its first failure.
+7. Articles last, one-off edits with a go each.
+8. A two-minute review in `.claude/context/updates/N.md`: what broke, what was slow, what
+   was missed. The next update reads the newest earlier review first (the checklist names it).
+
+A build that changes little (a hotfix) goes through the same steps; steps 3 and 6 show a
+short list, and `--changed-only` builds only the pages that list reaches.
+
+`wiki/` holds handed-over pages only. `handover.save_local(title, text)` is the one way
+to write a page there, and refuses an article and a `Module:*/data.json`;
+`wiki-check folder` lists any file that would stop a send.
 
 `wiki-data` builds the same pages into `generated/exported/<build>/wiki/` and
 sends nothing.

@@ -25,7 +25,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import floored_below, number, total
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
@@ -79,7 +79,7 @@ LINKS = {"Compass": "Wind Walker#Compass"}
 
 def _cap(source: Source) -> int:
     rules = source.repo(AtomRulesFacts).get(ONLY)
-    assert rules is not None, "the atom_rules code fact is missing: run extract --facts-only"
+    rules = needs(rules, "the atom_rules code fact")
     return round(rules.max_base + sum(one.times * _most(source, one) for one in rules.max_sources))
 
 
@@ -117,7 +117,7 @@ class AtomCollider(Subject):
 
     def atom_rows(self) -> list[dict[str, Any]]:
         rules = self.source.repo(AtomRulesFacts).get(ONLY)
-        assert rules is not None
+        rules = needs(rules, "the atom_rules code fact")
         named = []
         for rule in rules.opens:
             opened = _opens(self.source, rule)

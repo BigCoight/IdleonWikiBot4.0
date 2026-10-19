@@ -16,6 +16,7 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.repos.reads import note_section
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
 
@@ -74,6 +75,7 @@ class Version:
                 string here makes a section renamed by a patch produce no data,
                 silently.
         """
+        note_section(name)
         if name not in self._cache:
             path = self.directory / f"{name}.json"
             if not path.is_file():

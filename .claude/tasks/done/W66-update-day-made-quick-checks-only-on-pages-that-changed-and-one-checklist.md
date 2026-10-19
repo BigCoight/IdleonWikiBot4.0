@@ -54,6 +54,10 @@ The Master Architect's side (not this task): `update` rebuilding the previous bu
 
 The checklist lists every override whose claim the new build contradicts: a row called filler or a placeholder that now has content, a count or position that moved, a name for a row that no longer exists. On 1.23, `spelunking` chapter 7 was still marked as the game's padding (`placeholder`) after the game filled it.
 
+## The changelog is part of every update (the maintainer, 2026-10-19)
+
+The bot's changelog pages (`Changelog/<build>/<repository>`, one per changed repository, as 1.20 to 1.22 have) were not published for 1.23: no step on update day named them. Put them in every update path: the guide's update-day order, `docs/workflow.md`, the standing update-day worker prompt and the checklist. The step is `wiki-changes <old> <new> --rebuild` (re-derived; the at-the-time comparison is refused for publishing), then `wiki-upload --tree changes` dry run, then `--upload` with the maintainer's go. With the parallel rebuild (the Master Architect's), the re-derivation `update` already does is reused, not run twice.
+
 ## Running beside W67
 
 W67 (finishing 1.23) runs at the same time and edits many subjects. Build the send path, the checklist, the guards and the commands first; leave the changes that touch every subject (the read-fact helper replacing `assert`, each subject's declared reads) until W67 has merged, then merge `main` and do them. Never change how a send behaves under W67 mid-run: W67 sends from `main`.

@@ -15,7 +15,7 @@
 {% endif %}
 
 {{ c.picker("/report", page) }}
-<p class="dim"><a href="/report">Update day</a> &middot; <a href="/not-yet-read/tables">Not yet read: tables</a>
+<p class="dim"><a href="/report">Update day</a> &middot; <a href="/update-checklist{% if page.label %}?version={{ page.label|urlencode }}{% endif %}">Checklist</a> &middot; <a href="/not-yet-read/tables">Not yet read: tables</a>
   &middot; <a href="/not-yet-read/code">code</a> &middot; <a href="/changelog">Changelog</a></p>
 {% if page.missing %}{{ c.missing(page) }}{% else %}
 {% set R = page.report %}

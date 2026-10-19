@@ -149,7 +149,7 @@ prints its plan and sends nothing without `--upload`.
 | What | Write | Send |
 | --- | --- | --- |
 | Entity pages -- one per repository | `wiki --version 1.22` | `wiki-upload --tree repo --upload` |
-| The changelog, one page per repository | `wiki-changes 1.21 1.22` | `wiki-upload --tree changes --upload` |
+| The changelog, one page per repository (every update; `--rebuild` so it is re-derived) | `wiki-changes 1.22 1.23 --rebuild` | `wiki-upload --tree changes --upload` |
 | Data pages (`Module:*/data.json`) | -- | `wiki-update --upload` |
 
 Pictures go up with `wiki-files`. What the bot may write and what it leaves to

@@ -3,21 +3,20 @@
 Reads the live wiki: every ``Data:`` page ending in ``Notes``, the template its
 calls use, and the articles that name it in a ``{{TableNotes}}`` box.
 
-    python .claude/scratch/w5_help_index.py            # print the rows
-    python .claude/scratch/w5_help_index.py --write    # rewrite the local file
+    wiki-help-index            # print the rows
+    wiki-help-index --write    # rewrite the local file
 """
 
 from __future__ import annotations
 
 import collections
 import re
-import sys
 from pathlib import Path
+from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+from idleonwikibot.core.wiki.client import Wiki
 
-FILE = Path(__file__).resolve().parents[2] / "wiki" / "Help_Bot_Data_Notes.wiki"
+FILE = Path(__file__).resolve().parents[3] / "wiki" / "Help_Bot_Data_Notes.wiki"
 HEAD = "! Notes page !! Template !! Drawn on\n"
 
 #: Notes pages that no ``{{TableNotes}}`` box names, and where they are drawn.
@@ -32,11 +31,9 @@ KNOWN = {
 #: Not a notes page a table reads.
 SKIP = {"Data:NPCNotes"}
 
-wiki = Wiki(DEFAULT_API)
 
-
-def paged(query: dict[str, str], key: str, cont: str) -> list[dict]:
-    out: list[dict] = []
+def paged(wiki: Wiki, query: dict[str, str], key: str, cont: str) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
     ask = dict(query)
     while True:
         got = wiki._call(ask)
@@ -47,10 +44,12 @@ def paged(query: dict[str, str], key: str, cont: str) -> list[dict]:
         ask[cont] = more
 
 
-def main() -> None:
+def build(wiki: Wiki) -> tuple[str, int]:
+    """The index rows as wikitext, and how many there are."""
     pages = [
         p["title"]
         for p in paged(
+            wiki,
             {"action": "query", "list": "allpages", "apnamespace": "3000",
              "aplimit": "500"},
             "allpages", "apcontinue",
@@ -60,6 +59,7 @@ def main() -> None:
     users = [
         p["title"]
         for p in paged(
+            wiki,
             {"action": "query", "list": "embeddedin", "eititle": "Template:TableNotes",
              "eilimit": "500"},
             "embeddedin", "eicontinue",
@@ -73,7 +73,9 @@ def main() -> None:
                 for name in (a.strip() for a in call.split("|")):
                     if name:
                         drawn[f"Data:{name} Notes"].append(title)
-    bodies = wiki.read_many(pages[:20]) | wiki.read_many(pages[20:40])
+    bodies: dict[str, str | None] = {}
+    for at in range(0, len(pages), 20):
+        bodies |= wiki.read_many(pages[at : at + 20])
     rows = []
     for page in sorted(pages, key=str.lower):
         used = collections.Counter(re.findall(r"\{\{(\w+Note)\|", bodies[page] or ""))
@@ -84,14 +86,12 @@ def main() -> None:
             where += f" and {extra} more"
         rows.append(f"|-\n| [[{page}]]\n| {{{{tl|{template}}}}}\n| {where}\n")
     text = "".join(rows)
-    if "--write" not in sys.argv:
-        print(text)
-        return
+    return text, len(rows)
+
+
+def write(text: str) -> None:
+    """Replace the rows in the local notes page with ``text``."""
     current = FILE.read_text(encoding="utf-8")
     start = current.index(HEAD) + len(HEAD)
     end = current.rindex("|}")
     FILE.write_text(current[:start] + text + current[end:], encoding="utf-8", newline="")
-    print(f"{len(rows)} rows written to {FILE.name}")
-
-
-main()

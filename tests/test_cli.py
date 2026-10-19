@@ -48,6 +48,10 @@ COMMANDS = (
     "wiki-star-maps",
     "wiki-lab-board",
     "wiki-sandbox",
+    "wiki-purge",
+    "wiki-check",
+    "wiki-help-index",
+    "update-checklist",
     "logic",
     "sections",
     "new-repo",
@@ -81,6 +85,7 @@ COMMANDS = (
 #: parser next.
 READS_THE_EXPORT = (
     "export",
+    "update-checklist",
     "validate",
     # All four wiki commands live under `exported/<version>/wikitext/`: one
     # writes it, one writes the changelog beside it, one scores it against a

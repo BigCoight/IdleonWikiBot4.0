@@ -214,16 +214,14 @@ class TestChangedReaders:
         new = self.OLD.replace('"price": 1}', '"price": 9}')
         readers = [*names.values(), "All items"]
         picked = update_checks.affected(readers, self.OLD, new, names)
-        assert {"Alpha", "All items"} <= set(picked)
-        assert len(picked) == 2 + update_checks.UNCHANGED_SAMPLE
+        assert picked == ["All items", "Alpha"] or set(picked) == {"Alpha", "All items"}
 
     def test_an_item_id_in_a_row_names_the_items_page(self) -> None:
         old = '{"sources": [{"item": "I7", "kind": "Drop"}, {"item": "I8", "kind": "Drop"}]}'
         new = old.replace('"I7", "kind": "Drop"', '"I7", "kind": "Vendor"')
         names = {f"I{n}": f"Item {n}" for n in range(300)}
         picked = update_checks.affected(list(names.values()), old, new, names)
-        assert "Item 7" in picked
-        assert len(picked) == 1 + update_checks.UNCHANGED_SAMPLE
+        assert picked == ["Item 7"]
 
     def test_a_row_whose_position_alone_moved_is_unchanged(self) -> None:
         old = '{"sources": [{"item": "I7", "kind": "Drop", "ordering": 3}]}'
