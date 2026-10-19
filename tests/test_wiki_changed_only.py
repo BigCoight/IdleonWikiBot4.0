@@ -257,6 +257,10 @@ def test_a_page_reading_a_fact_the_build_lacks_is_listed(version: Version, monke
 # which readers a send checks
 
 
+def _read(texts: dict[str, str]) -> Any:
+    return lambda pages: {page: texts.get(page) for page in pages}
+
+
 OLD_TABLE = json.dumps(
     {"_tables": {"plates": {"rows": [{"name": "A", "v": 1}, {"name": "B", "v": 1}]}, "other": {"rows": [{"name": "Z", "v": 1}]}}}
 )
@@ -265,23 +269,24 @@ OLD_TABLE = json.dumps(
 def test_a_declared_tables_change_reaches_only_the_articles_drawing_it() -> None:
     new = OLD_TABLE.replace('"name": "A", "v": 1', '"name": "A", "v": 2')
     texts = {"Cooking": "{{#invoke:Cooking|plates}}", "Gems": "{{#invoke:Cooking|other}}", "Unrelated": "no table"}
-    picked = update_checks.affected(["Cooking", "Gems", "Unrelated"], OLD_TABLE, new, {}, texts.get)
+    picked = update_checks.affected(["Cooking", "Gems", "Unrelated"], OLD_TABLE, new, {}, _read(texts))
     assert picked == ["Cooking"]
 
 
-def test_a_top_level_list_that_changed_reaches_every_page_that_is_not_one_row() -> None:
+def test_a_top_level_lists_change_reaches_the_pages_quoting_the_changed_row() -> None:
     old = '{"items": [{"internalName": "A1", "name": "Alpha"}, {"internalName": "B1", "name": "Beta"}]}'
     new = old.replace("Alpha", "Omega")
     names = {"A1": "Alpha", "B1": "Beta"}
-    picked = update_checks.affected(["Alpha", "Beta", "Omega", "All items"], old, new, names, lambda _: None)
-    assert picked == ["All items", "Alpha", "Omega"], "Beta shows a row that did not change"
+    texts = {"Quest": "Bring {{ItemDisplay|Omega}} to Bob", "Other": "Nothing here", "Blank": ""}
+    picked = update_checks.affected(["Alpha", "Beta", "Omega", "Quest", "Other", "Blank"], old, new, names, _read(texts))
+    assert picked == ["Alpha", "Blank", "Omega", "Quest"], "Beta shows a row that did not change; a page it cannot read is kept"
 
 
 def test_no_untouched_page_is_sampled() -> None:
     old = '{"items": [{"internalName": "A1", "name": "Alpha", "p": 1}]}'
     new = old.replace('"p": 1', '"p": 2')
     names = {f"I{n}": f"Item {n}" for n in range(500)} | {"A1": "Alpha"}
-    assert update_checks.affected([*names.values()], old, new, names, lambda _: None) == ["Alpha"]
+    assert update_checks.affected([*names.values()], old, new, names, _read({})) == ["Alpha"]
 
 
 # ----------------------------------------------------------------------

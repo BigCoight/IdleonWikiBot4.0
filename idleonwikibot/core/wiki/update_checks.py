@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import re
 import time
-from collections.abc import Callable, Collection, Iterable
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
@@ -228,38 +228,68 @@ def _table_names(old_text: str, new_text: str) -> tuple[set[str], bool]:
     return tables, undeclared
 
 
+def read_in_batches(wiki: Wiki, titles: Sequence[str], size: int = 50) -> dict[str, str | None]:
+    """The text of each page, read ``size`` titles to a call (the wiki's limit)."""
+    found: dict[str, str | None] = {}
+    for start in range(0, len(titles), size):
+        found.update(wiki.read_many(titles[start : start + size]))
+    return found
+
+
+#: The fields that name a row, the strings an article quotes to show it.
+KEY_FIELDS = ("name", "internalName", "internalname", "id", "key", "Name", "NameKey")
+
+
+def changed_keys(old_text: str, new_text: str) -> set[str]:
+    """The names and ids of the rows that differ, on either side: what an article quotes to show one."""
+    old_lists, new_lists = _rows(old_text), _rows(new_text)
+    keys: set[str] = set()
+    for old, new in zip(old_lists, new_lists, strict=False):
+        before = {json.dumps(_plain(r), sort_keys=True): r for r in old}
+        after = {json.dumps(_plain(r), sort_keys=True): r for r in new}
+        for key in before.keys() ^ after.keys():
+            row = before.get(key) or after.get(key) or {}
+            keys.update(str(row[f]) for f in KEY_FIELDS if isinstance(row.get(f), (str, int)) and str(row[f]))
+    return keys
+
+
 def affected(
     readers: Iterable[str],
     old_text: str,
     new_text: str,
     item_names: dict[str, str],
-    texts: Callable[[str], str | None] | None = None,
+    texts: Callable[[Sequence[str]], Mapping[str, str | None]] | None = None,
 ) -> list[str]:
     """The readers of a data page worth rendering before and after it changes: those a changed row reaches, and no others.
 
     A page that shows one row (an item, an enemy) is kept only when a changed row names it;
-    ``item_names`` turns the item ids a row holds into the pages' names. A page that draws a
-    declared table is kept only when its text names a table that changed (``texts`` reads it).
-    A page of a module that reads a top-level list is kept whenever that list changed, since
-    nothing in the article says which rows it shows. **No page nothing reaches is sampled.**
+    ``item_names`` turns the item ids a row holds into the pages' names. Any other page is kept
+    only when its text quotes a changed row's name or id, or names a table that changed
+    (``texts`` reads a batch of pages, as ``Wiki.read_many`` does; a page it cannot read is kept).
+    **No page nothing reaches is sampled.** A list page that draws every row without naming one
+    is not found this way; ``--scan-all`` is the sweep for it.
     """
     touched, names = changed_names(old_text, new_text)
-    tables, undeclared = _table_names(old_text, new_text)
+    tables, _undeclared = _table_names(old_text, new_text)
+    wanted = tables | changed_keys(old_text, new_text)
+    needle = re.compile("|".join(rf"(?<!\w){re.escape(one)}(?!\w)" for one in sorted(wanted)), re.IGNORECASE) if wanted else None
     named = {item_names[one] for one in touched if one in item_names} | touched
     entity_pages = names | set(item_names.values())
     kept: list[str] = []
+    others: list[str] = []
     for page in sorted(readers):
         if page in named:
             kept.append(page)
-        elif page in entity_pages:
-            continue
-        elif undeclared or texts is None:
+        elif page not in entity_pages:
+            others.append(page)
+    if texts is None:
+        return sorted(kept + others)
+    read = texts(others) if others else {}
+    for page in others:
+        text = read.get(page) or ""
+        if not text or (needle is not None and needle.search(text)):
             kept.append(page)
-        elif tables:
-            text = (texts(page) or "").lower()
-            if not text or any(table.lower() in text for table in tables):
-                kept.append(page)
-    return kept
+    return sorted(kept)
 
 
 @dataclass(frozen=True)

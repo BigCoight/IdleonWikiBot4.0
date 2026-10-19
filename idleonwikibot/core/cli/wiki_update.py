@@ -296,7 +296,8 @@ def _readers_to_check(
     """
     if scan_all or entry.live is None:
         return update_checks.chosen(readers, system & set(readers), scan_all)
-    return update_checks.affected(readers, entry.live.text, entry.page.text, _item_names(wiki), wiki.read)
+    return update_checks.affected(readers, entry.live.text, entry.page.text, _item_names(wiki),
+                                  lambda pages: update_checks.read_in_batches(wiki, pages))
 
 
 def _item_names(wiki: Wiki) -> dict[str, str]:

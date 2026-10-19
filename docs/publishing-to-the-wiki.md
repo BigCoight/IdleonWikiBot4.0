@@ -308,10 +308,12 @@ removed and changed, the first few named), with a `FLAG` on a change nothing the
 page reads can explain, and on a table that loses half its rows.
 
 **Only pages a change reaches are checked.** Before the first write, each reader
-of a changed page is rendered with the new data; the readers are the pages a
-changed row names (an item's page for a changed item), the articles drawing a
-changed table, and, for a module that reads a plain list, every page that is not one
-row. No sample of untouched pages is taken. After sending, it purges every article that
+of a changed page is rendered with the new data. The readers are the pages a
+changed row names (an item's page for a changed item), and the articles whose text
+quotes a changed row's name or id or names a changed table. No sample of untouched
+pages is taken: one changed item on `Module:Item/data.json` checked 81 of its 3,241
+readers. A list page that draws every row without naming one is not found this way;
+`--scan-all` is the sweep for it. After sending, it purges every article that
 shows a sent page (found through the modules and templates that load it, and the
 templates that query its Cargo tables), then parses the readers a change reached for
 `class="error"`, `<BAD NUMBER>` and `1 in INF`. `--scan-all` checks and parses every
