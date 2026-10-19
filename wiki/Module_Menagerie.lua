@@ -7,6 +7,7 @@
 -- option.
 --
 -- An article draws a table with {{#invoke:Menagerie|<table>}}. The tables: missions, unlocks, boosts, ranks.
+-- {{#invoke:Menagerie|omega}} draws the Omega Arcade Ball chance calculator.
 
 local T = require('Module:GameTable')
 
@@ -54,6 +55,54 @@ local function rankBox()
     out[#out + 1] = "<div><small>Until a rank is typed, each line shows the game's formula and the table " ..
         'counts from rank 0.</small></div></div>[[Category:Pages using gadget GameCalculator]]'
     return table.concat(out)
+end
+
+-- The Omega Arcade Ball calculator: the balls already found and the player's Drop
+-- Rarity, and the chance a mob drops the next ball from the game's rule. The
+-- fields start empty: no balls found and no extra Drop Rarity, the unlock's own 1 in N.
+local OMEGA_BALLS, OMEGA_DROP = 'omegaBalls', 'omegaDropRarity'
+
+local function numberBox(id, placeholder, step, least)
+    return '<span class="gtc-field" id="gtc-field-' .. id .. '" data-calculator-type="number" ' ..
+        'data-calculator-placeholder="' .. placeholder .. '" data-calculator-min="' .. least ..
+        '" data-calculator-step="' .. step .. '" data-calculator-size="6" ' ..
+        'style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span>'
+end
+
+local function omegaBox(frame)
+    local chance = T.values('Menagerie', 'unlocks').omega_chance
+    if not chance then return '' end
+    local base
+    for _, unlock in ipairs(T.rows('Menagerie', 'unlocks')) do
+        if unlock.odds then base = unlock.odds end
+    end
+    if not base then return '' end
+    local atZero = chance:gsub('L', '0')
+    -- N in "1 in N" for the balls typed (none typed: none found), then with Drop Rarity dividing it.
+    local balls = 'coalesce(atlevel(' .. OMEGA_BALLS .. ', 1 / (' .. chance .. ')), 1 / (' .. atZero .. '))'
+    local mine = 'max(1, ' .. balls .. ' / coalesce(max(1, atlevel(' .. OMEGA_DROP .. ', L)), 1))'
+    local shown = T.amount(base)
+    local out = { '<div class="gt-page-input" style="' .. PANEL .. '">',
+        "<div>'''Omega Arcade Ball chance'''</div>",
+        "<div>The unlock's chance is the '''base chance''', with no Omega Arcade Balls found yet and no Drop Rarity. " ..
+        'A mob drops a ball when a random draw falls under your Drop Rarity times the base chance, so Drop Rarity ' ..
+        'multiplies it: a Drop Rarity of 2 makes a ball twice as likely. Each ball already found makes the next ' ..
+        'rarer. Type the balls you have found and your Drop Rarity to see the chance for the next one.</div>',
+        "<div>'''Balls found''' " .. numberBox(OMEGA_BALLS, '0', '1', '0') ..
+        " &nbsp; '''Your Drop Rarity''' " .. numberBox(OMEGA_DROP, '1', 'any', '1') .. '</div>',
+        "<div>'''Base chance for the next ball:''' 1 in " ..
+        '<span class="gtc-field" id="gtc-field-omegaBase" data-calculator-type="plain" data-calculator-formula="' ..
+        mw.text.encode(balls) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(shown) ..
+        '">' .. shown .. '</span></div>',
+        "<div>'''Your chance (base chance times Drop Rarity):''' 1 in " ..
+        '<span class="gtc-field" id="gtc-field-omegaMine" data-calculator-type="plain" data-calculator-formula="' ..
+        mw.text.encode(mine) .. '" data-calculator-format="game" data-calculator-note="' .. mw.text.encode(shown) ..
+        '">' .. shown .. '</span></div>',
+        "<div><small>The game's rule for the base chance: " ..
+        mw.text.nowiki(T.values('Menagerie', 'unlocks').omega_chance_note or '') .. '.</small></div></div>' ..
+        '[[Category:Pages using gadget GameCalculator]]' }
+    return frame:preprocess(table.concat(out))
 end
 
 -- A rank's Shells to Reach: the Shells spent reaching it, less those spent
@@ -202,11 +251,36 @@ layout.jelly_panels = {
 }
 
 local p = T.subject('Menagerie', layout)
+p.omega = omegaBox
 local drawRanks = p.ranks
 -- The rank calculator sits above the table; as a page field it still drives
 -- the table's Shells to Reach column.
 function p.ranks(frame)
     return rankBox() .. drawRanks(frame)
+end
+
+-- How the Red Jellyfish re-reads the pages it keeps, from the code's numbers.
+local ORDINALS = { 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh' }
+
+local function redReread(jelly)
+    if not jelly.reread_divisor then return nil end
+    local tries = {}
+    for at, chance in ipairs(jelly.reread_tries or {}) do
+        tries[#tries + 1] = (ORDINALS[at] or tostring(at)) .. ' try ' .. T.chance(chance)
+    end
+    return table.concat({
+        'While the Red Jellyfish is out it keeps one more day each day, and every Spelunking Page you read adds to a ' ..
+        "total it keeps for that chapter (the totals on its panel). Those totals are not held in one stack, so they are " ..
+        "not limited by a stack's cap, and can pass the most pages a single read can use (see " ..
+        '[[Spelunking#Levels per Read|Levels per Read]]).',
+        'Using it needs at least one day kept. It then re-reads each chapter it holds a total for: the re-reading ' ..
+        'multiplier (below) divided by ' .. T.amount(jelly.reread_divisor) .. ', rounded up after adding a random ' ..
+        'amount from 0 to ' .. T.amount(jelly.reread_spread) .. ', and at most ' .. T.amount(jelly.reread_most) ..
+        " times. Each re-read tries the chapter's bonuses from the last one back, and a try raises its bonus with " ..
+        "the chance shown, but only if the chapter's total reaches that bonus's page requirement (the chapter's " ..
+        'first bonus asks for none): ' .. table.concat(tries, ', ') .. '. The first bonus a try raises ends that re-read; it ' ..
+        'gains the levels a read of that many pages gives, times the re-reading multiplier. Then the days kept start again at 0.',
+    }, '\n\n')
 end
 
 -- The Jellyfish section: each side jellyfish in the game's order under its own
@@ -221,6 +295,8 @@ function p.jellyfish(frame)
             string.format('%d', jelly.unlock) .. ', at Lumi Rank ' .. string.format('%d', jelly.rank) .. '.'
         if jelly.words and jelly.words ~= '' then intro = intro .. " ''\"" .. jelly.words .. "\"''" end
         out[#out + 1] = intro
+        local explained = redReread(jelly)
+        if explained then out[#out + 1] = explained end
         if #T.rows('Menagerie', 'jelly_panels', { jelly = jelly.colour }) > 0 then
             out[#out + 1] = p.jelly_panels(frame:newChild({ title = frame:getTitle(),
                 args = { jelly = jelly.colour, caption = name } }))

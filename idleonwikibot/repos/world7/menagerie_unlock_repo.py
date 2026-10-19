@@ -6,7 +6,14 @@ from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.world7.menagerie_rules import UNLOCKS, open_at, run
+from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos.world7.menagerie_rules import (
+    INPUTS,
+    UNLOCKS,
+    expression,
+    open_at,
+    run,
+)
 
 #: The entries of `Research` holding the unlocks' texts and their hover texts.
 TEXTS, HOVERS = 56, 62
@@ -56,3 +63,15 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
                 self.version.problem(f"Menagerie unlock {position}: {error}")
                 continue
             self.add(str(position), one)
+
+    def omega_chance_formula(self) -> str | None:
+        """The chance a mob drops an Omega Arcade Ball, before Drop Rarity, as a formula of the
+        balls found ``L``, in the calculator's language: the game's rule. None where the build has none."""
+        rules = self.fact(MENAGERIE_RULES)
+        if rules is None:
+            return None
+        try:
+            return level_formula(expression(rules, "OmegaArcBallChance"), {OMEGA_COUNT: "L"}, INPUTS, (UNLOCKS, 0))
+        except (RuleRefused, KeyError) as error:
+            self.version.problem(f"Menagerie Omega Arcade Ball chance formula: {error}")
+            return None

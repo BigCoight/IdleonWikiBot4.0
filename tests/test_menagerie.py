@@ -169,3 +169,34 @@ def test_build_123_jelly_calculators_are_the_games(build: Loader) -> None:
     assert [panels[f"Silver: {name}"].first_cost for name in ("Obol MISC", "Fragments")] == [200, 25]
     assert (panels["Silver: Obol MISC"].per_level, panels["Silver: Fragments"].base) == (1, 0.1)
     assert [panels[f"Yellow: Build {n}"].per_level for n in (1, 2, 3, 4)] == [25, 15, 10, 3]
+
+
+REREAD = (
+    b'q._customBlock_Spot=function(){o=0|Math.min(Math.ceil(q._customBlock_MenagerieStuff("RedJellyReadingMulti",0,0)'
+    b"/3+c.randomFloatBetween(0,3)),7);for(;_<o;){var l=u++;"
+    b"if(c.randomFloat()<Math.min(.5,(l+.5)/4)&&d>=e){break}}};"
+)
+
+
+def test_the_red_jelly_reread_is_read() -> None:
+    from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
+
+    record = RED_JELLY_REREAD.read(parse(REREAD).root_node, REREAD)
+    assert record == {"divisor": 3.0, "spread": 3.0, "most": 7, "cap": 0.5, "offset": 0.5, "over": 4.0}
+    with pytest.raises(FactNotFound):
+        RED_JELLY_REREAD.read(parse(REREAD.replace(b"/3+", b"/3*")).root_node, REREAD.replace(b"/3+", b"/3*"))
+
+
+def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
+    red = next(one for one in page["_tables"]["jellies"]["rows"] if one["colour"] == "Red")
+    # 100 days kept: multiplier 30, so 10 re-reads of a chapter, and at most 7 are allowed;
+    # 1 day: multiplier 1, so 1 re-read, up to 4 with the random 0 to 3 added.
+    outputs = dict(red["box_outputs"])
+    assert [at(outputs[name], 100) for name in outputs] == [30, 7, 7]
+    assert [at(outputs[name], 1) for name in outputs] == [1, 1, 4]
+    # Each try's chance, as many tries as the longest chapter has bonuses.
+    assert red["reread_tries"] == [0.125, 0.375, 0.5, 0.5]
+    # The Omega Arcade Ball chance: 1 in 5,000 at none found, 1 in 122,500 at one (before Drop Rarity).
+    chance = page["_tables"]["unlocks"]["values"]["omega_chance"]
+    assert [round(1 / at(chance, balls)) for balls in (0, 1, 2)] == [5000, 122500, 796250]
