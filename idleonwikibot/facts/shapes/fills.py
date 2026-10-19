@@ -29,6 +29,10 @@ follow the start in its block, at any depth:
   written as the key's number**, so it runs without knowing where on the
   screen its upgrade was drawn.
 
+- **a subject may say what its test's other branch means**: ``otherwise=(("page", 1),)`` reads the
+  code run when ``page == 0`` fails as page 1, for a screen with two pages whose second page is
+  written as the else of the first's chain.
+
 **Refused rather than guessed:** a start that matches nowhere (naming the
 nearest code); a key two arms fill; and more than one start whose following
 code fills the marks. A place the screen does not fill has no entry.
@@ -105,6 +109,8 @@ class Fills:
     marks: tuple[str, ...] = ("$",)
     #: The record from what was filled; the default is :func:`dollar`.
     record: Callable[[Filled], Record] = field(default=dollar)
+    #: ``(subject, n)``: the code run when a test on the subject fails is read as the subject being ``n``.
+    otherwise: tuple[tuple[str, int], ...] = ()
 
     def __post_init__(self) -> None:
         if not holes_in(pattern(self.start)):
@@ -156,10 +162,15 @@ class Fills:
         start = min(starts, key=lambda one: one.following[0].start if one.following else 0)
         return [
             (key, body)
-            for values, body in _arms(start.following, start.subjects)
+            for values, body in _arms(start.following, start.subjects, self.elsewhere())
             if _first_fills(body, self.marks, source)
             for key in _keys(values)
         ]
+
+    def elsewhere(self) -> dict[int, int]:
+        """:attr:`otherwise` by the subject's place in a key."""
+        names = self.subjects
+        return {names.index(name): number for name, number in self.otherwise}
 
     def following(self, trees: list[Canon], source: bytes) -> list[Canon]:
         """The statements after the start, for a reader of its own: the first
@@ -207,7 +218,7 @@ class Fills:
             FactNotFound: If two arms fill one key.
         """
         filled: Filled = {}
-        for values, body in _arms(start.following, start.subjects):
+        for values, body in _arms(start.following, start.subjects, self.elsewhere()):
             marks = _first_fills(body, self.marks, source)
             if not marks:
                 continue
@@ -272,14 +283,16 @@ def _bare(written: str) -> str:
 type Values = tuple[tuple[int, ...] | None, ...]
 
 
-def _arms(nodes: tuple[Canon, ...], subjects: tuple[Canon, ...]) -> Iterator[tuple[Values, Canon]]:
+def _arms(nodes: tuple[Canon, ...], subjects: tuple[Canon, ...],
+          otherwise: dict[int, int] | None = None) -> Iterator[tuple[Values, Canon]]:
     """Each arm under ``nodes`` testing every subject, with the body it guards."""
     empty: Values = tuple(None for _one in subjects)
     for node in nodes:
-        yield from _arms_in(node, subjects, empty)
+        yield from _arms_in(node, subjects, empty, otherwise or {})
 
 
-def _arms_in(node: Canon, subjects: tuple[Canon, ...], known: Values) -> Iterator[tuple[Values, Canon]]:
+def _arms_in(node: Canon, subjects: tuple[Canon, ...], known: Values,
+             otherwise: dict[int, int]) -> Iterator[tuple[Values, Canon]]:
     guarded = _guarded(node)
     if guarded is not None:
         tests, body, rest = guarded
@@ -288,12 +301,14 @@ def _arms_in(node: Canon, subjects: tuple[Canon, ...], known: Values) -> Iterato
             if all(one is not None for one in values):
                 yield values, body
             else:
-                yield from _arms_in(body, subjects, values)
+                yield from _arms_in(body, subjects, values, otherwise)
             if rest is not None:
-                yield from _arms_in(rest, subjects, known)
+                after = tuple((otherwise[at],) if at in otherwise and values[at] != known[at] else one
+                              for at, one in enumerate(known))
+                yield from _arms_in(rest, subjects, after, otherwise)
             return
     for child in node.children:
-        yield from _arms_in(child, subjects, known)
+        yield from _arms_in(child, subjects, known, otherwise)
 
 
 def _guarded(node: Canon) -> tuple[tuple[Canon, ...], Canon, Canon | None] | None:

@@ -6,6 +6,7 @@ import re
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.rule_text import level_formula
@@ -50,12 +51,17 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         if len(section) <= TEXTS or rules is None:
             return
         hovers = section[HOVERS] if len(section) > HOVERS else []
+        drop = self.fact(OMEGA_BALL_DROP)
+        if drop is not None and f"OptionsListAccount[{drop.found}]" != OMEGA_COUNT:
+            self.version.problem(f"Omega Arcade Balls are counted in OptionsListAccount[{drop.found}], not {OMEGA_COUNT}")
         for position, text in enumerate(section[TEXTS]):
             hover = hovers[position] if position < len(hovers) else NO_HOVER
             try:
                 rank = open_at(rules, UNLOCKS, position)
                 if rank is None:
                     raise ValueError("no rank opens it")
+                if ODDS_MARK in str(text) and drop is not None and position != drop.unlock:
+                    raise ValueError(f"its chance is the Omega Arcade Ball drop of unlock {drop.unlock}")
                 one = MenagerieUnlock(
                     position=position, text=str(text).replace(HOVER_MARK, "").rstrip("_"),
                     hover=None if hover == NO_HOVER else hover,

@@ -11,12 +11,13 @@ from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
 from idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo import (
     ClamworksScurgeUpgradeRepo,
 )
 from idleonwikibot.repos.world7.menagerie_rules import run
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
-from idleonwikibot.subjects.clamworks import START_EXP, Clamworks
+from idleonwikibot.subjects.clamworks import Clamworks
 
 
 def test_the_scurgeworks_has_nine_upgrades_with_the_games_costs_and_levels(extracted: Callable[[str], Version]) -> None:
@@ -41,10 +42,26 @@ def test_the_scurgeworks_page_publishes_its_rows_and_rules(extracted: Callable[[
     assert values["unlock_text"] == "New Musselini Upgrades at The Clamworks" and values["monster"] == "Noble Clam"
 
 
+def test_the_fills_are_read_from_both_pages_of_the_screen(extracted: Callable[[str], Version]) -> None:
+    fills = Source.for_version(extracted("1.23")).repo(ClamworksFillRepo).by_key
+    # Page 0 is the Pearl upgrades, page 1 the Scurgeworks, which the screen writes as the else of the first.
+    assert {"0:0", "1:0", "2:0", "4:0", "5:0", "2:1", "3:1", "6:1"} <= set(fills)
+    assert fills["2:1"].curve is not None and fills["2:1"].curve.kind == "power" and fills["2:1"].curve.per == 100
+    assert fills["3:1"].curve is not None and fills["3:1"].curve.kind == "cheaper" and fills["3:1"].curve.per == 25
+    assert fills["4:0"].curve is not None and fills["4:0"].curve.kind == "cheaper" and fills["4:0"].curve.per == 12
+    assert fills["5:0"].curve is not None and (fills["5:0"].curve.base, fills["5:0"].curve.per) == (50, 50)
+    # A count that stops at a most is no curve: its rule is written out. A fill that reads the map is left empty.
+    assert fills["1:0"].curve is None and fills["1:0"].formula == "floor(min(25, 2 + L))"
+    assert fills["7:1"].curve is None and fills["7:1"].formula is None
+
+
 def test_gravestarts_fill_is_the_games_starting_exp(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.23")
-    rules = Source.for_version(version).repo(MenagerieUnlockRepo).fact(MENAGERIE_RULES)
-    x1, x2 = START_EXP
+    source = Source.for_version(version)
+    rules = source.repo(MenagerieUnlockRepo).fact(MENAGERIE_RULES)
+    assert rules is not None
+    drawn = source.repo(ClamworksFillRepo).by_key["6:1"].curve
+    assert drawn is not None and drawn.kind == "decay"
     for level in (1, 10, 100, 1000):
         game = run(rules, "ScurgeStartingEXP", 0, bindings={"Menagerie[5][6]": level})
-        assert x1 * level / (x2 + level) == pytest.approx(100 * game)
+        assert drawn.x1 * level / (drawn.x2 + level) == pytest.approx(100 * game)

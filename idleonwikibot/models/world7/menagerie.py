@@ -121,6 +121,7 @@ class MenagerieJelly(Model):
     reread_divisor: Numeric | None = None
     reread_spread: Numeric | None = None
     reread_most: Count | None = None
+    reread_power: Numeric | None = None
     reread_tries: list[Numeric] | None = None
 
     class Meta:

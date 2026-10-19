@@ -65,7 +65,7 @@ layout.tinyCogs = {
     columns = {
         { kind = 'plain', head = 'Tier', id = 'tier', field = 'tier_shown' },
         { kind = 'chance', head = 'Chance', id = 'chance', field = 'chance' },
-        -- The chances once the Menagerie unlock that adds a climb is owned: T10 halves and T11 opens.
+        -- The chances once the Menagerie unlock that adds a climb is owned.
         { kind = 'chance', head = 'With the Menagerie unlock', id = 'chance_unlocked', field = 'chance_unlocked' },
         {
             kind = 'spread',
@@ -272,9 +272,8 @@ function p.tinyCogs(frame)
     local first = T.rows('Construction', 'tinyCogs')[1]
     local intro = ''
     if first and first.unlock_text then
-        intro = "The last column is for the [[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" ..
-            first.unlock_text .. "'' (Lumi Rank " .. string.format('%d', first.unlock_rank) .. '). ' ..
-            'It adds one more climb, so T10 is half as likely and T11 opens, as likely as T10 then.\n\n'
+        intro = "The last column is the chance once the [[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" ..
+            first.unlock_text .. "'' (Lumi Rank " .. string.format('%d', first.unlock_rank) .. ') is owned.\n\n'
     end
     return intro .. drawTinyCogs(frame)
 end

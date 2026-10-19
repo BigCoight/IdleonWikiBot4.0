@@ -18,16 +18,20 @@
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import curve
+from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
+from idleonwikibot.facts.world7.scurge_kill import SCURGE_KILL
 from idleonwikibot.models.types import GameText
+from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
 from idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo import (
     ClamworksScurgeUpgradeRepo,
@@ -54,24 +58,15 @@ def cost_formula(position: int, growth: float) -> str:
 #: raises the last row's class EXP multiplier.
 PROMOTIONS = 15
 
-#: CLAM COMRADES' ``$``: 2 + its level, at most 25, which no curve kind writes.
-COMRADES = "{2 + 1 per level, at most 25}"
-
 #: MULTI-SCALPING: its bonus also grows with Multikill, which no curve kind writes.
 MULTI_SCALPING = 3
 
 
-#: The monster whose kills give Scurge EXP: ``"w7a6" == MonsterType && ScurgeUnlocked``.
-SCURGE_MONSTER = "w7a6"
-
-#: The Scurgeworks upgrades whose ``$`` is a function of their own level alone, by place on the
-#: page, as the screen fills them (``Thingies``' text fill): SELF AFFLICTION's ``100^level`` DMG
-#: cut, COST DISSOLVING's ``100 × (1 − 1 ÷ (1 + 25 × level ÷ 100))`` per cent and GRAVESTART's
-#: ``ScurgeStartingEXP``, ``0.75 × level ÷ (level + 25)`` of a level's EXP. The rest's ``$`` reads
-#: other upgrades or the players on the map and stays unfilled. A test runs each against the game's rule.
-SELF_AFFLICTION, COST_DISSOLVING, GRAVESTART = 2, 3, 6
-DMG_CUT_BASE = 100
-START_EXP = (75, 25)
+def _shown(fill: ClamworksFill) -> dict[str, Any] | str | None:
+    """A fill as the row draws it: its curve, or its rule as a formula of the level; None where it reads the save."""
+    if fill.curve is not None:
+        return fitted_curve(fill.curve)
+    return "{" + re.sub(r"\bL\b", "level", fill.formula) + "}" if fill.formula else None
 
 
 def _class_exp(per: float, above: float, won: int) -> str:
@@ -106,16 +101,13 @@ class Clamworks(Subject):
     def upgrade_rows(self) -> list[dict[str, Any]]:
         """Each upgrade with its marks as the Clamworks screen fills them."""
         out = []
+        fills = self.source.repo(ClamworksFillRepo).by_key
         for _key, one in self.source.repo(ClamworksUpgradeRepo).items():
             at, amount = int(one.index), float(one.bonus_per_level or 0)
-            dollars: dict[int, dict[str, Any] | str] = {
-                0: curve("add", per=amount, base=1),
-                1: COMRADES,
-                2: curve("cheaper", per=amount),
-                4: curve("cheaper", per=amount),
-                5: curve("add", per=amount, base=50),
-            }
-            dollar = dollars.get(at)
+            fill = fills.get(f"{at}:0")
+            dollar: dict[str, Any] | str | None = None
+            if fill is not None:
+                dollar = _shown(fill)
             multikill = at == MULTI_SCALPING
             out.append({
                 "name": said(one.name) if one.name else "", "text": said(one.description),
@@ -133,16 +125,16 @@ class Clamworks(Subject):
         """Each Scurgeworks upgrade: ``}`` is one plus its bonus per level in hundredths, ``$`` as
         :data:`SELF_AFFLICTION` and the others fill it, a Scurge point's cost and the Scurge level it opens at."""
         out = []
+        fills = self.source.repo(ClamworksFillRepo).by_key
         for _key, one in self.source.repo(ClamworksScurgeUpgradeRepo).items():
             at, amount = int(one.index), float(one.bonus_per_level)
-            dollars: dict[int, dict[str, Any]] = {
-                SELF_AFFLICTION: curve("power", per=DMG_CUT_BASE),
-                COST_DISSOLVING: curve("cheaper", per=amount),
-                GRAVESTART: curve("decay", x1=START_EXP[0], x2=START_EXP[1]),
-            }
+            fill = fills.get(f"{at}:1")
+            dollar = _shown(fill) if fill is not None else None
             out.append({
                 "name": said(one.name) if one.name else "", "text": said(one.description),
-                "per_level": curve("add", per=amount), "dollar_curve": dollars.get(at),
+                "per_level": curve("add", per=amount),
+                "dollar_curve": dollar if isinstance(dollar, dict) else None,
+                "dollar_text": dollar if isinstance(dollar, str) else None,
                 "level_required": int(one.level_required), "cost": float(one.cost),
                 "cost_formula": check(number(float(one.cost))),
             })
@@ -153,7 +145,8 @@ class Clamworks(Subject):
         and the monster whose kills give Scurge EXP."""
         unlocks = self.source.repo(MenagerieUnlockRepo)
         formula, unlock = unlocks.scurge_exp_formula(), unlocks.scurge_unlock()
-        monster = self.source.repo(MonsterRepo).by_key.get(SCURGE_MONSTER)
+        kill = self.source.repo(published(SCURGE_KILL)).row()
+        monster = self.source.repo(MonsterRepo).by_key.get(kill.monster) if kill is not None else None
         if formula is None or unlock is None:
             return {}
         return {

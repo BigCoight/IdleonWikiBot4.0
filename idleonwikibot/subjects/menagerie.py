@@ -115,7 +115,7 @@ class Menagerie(Subject):
     jellies = Table(
         MenagerieJellyRepo, key="colour",
         fields=("words", "unlock", "rank", "box_label", "box_outputs",
-                "reread_divisor", "reread_spread", "reread_most", "reread_tries"),
+                "reread_divisor", "reread_spread", "reread_most", "reread_power", "reread_tries"),
         files={"picture_file": "Menagerie {colour} Jellyfish.png"},
     )
     jelly_panels = Table(

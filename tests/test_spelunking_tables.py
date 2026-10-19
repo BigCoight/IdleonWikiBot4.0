@@ -27,7 +27,7 @@ def test_a_read_gives_one_more_level_each_breakpoint(extracted: Callable[[str], 
     assert reads["boostedBy"] == "{% extra Chapter LVs from Pages"
 
 
-def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(extracted: Callable[[str], Callable[..., object]]) -> None:
+def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
         SpelunkingChapterRepo,
     )
@@ -38,3 +38,15 @@ def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(extracted: Calla
     assert len(before.as_list) == len(after.as_list) == 7
     assert "Burning Crusade" not in before.by_key and "Burning Crusade" in after.by_key
     assert [len(one.bonuses) for one in after.by_key.values()] == [3, 4, 3, 4, 3, 3, 3]
+
+
+def test_every_chapter_name_is_the_one_the_games_pages_carry(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+        SpelunkingChapterRepo,
+    )
+
+    for build in ("1.22", "1.23"):
+        version = extracted(build)
+        SpelunkingChapterRepo.load(version)
+        mine = version.problems_by_repository().get("SpelunkingChapterRepo", [])
+        assert [one for one in mine if "chapter" in one and "name" in one] == [], build

@@ -18,6 +18,11 @@ class RedJellyReread(Model):
     with chance ``min(cap, (n + offset) / over)`` provided the chapter's total
     reaches its page requirement (the first bonus asks for none), and the first
     raised bonus stops the re-read.
+
+    The jellyfish keeps one day more each day it is out (``Menagerie[0][days]``, while the
+    side jelly ``jelly`` is out); the multiplier is ``floor(max(1, days^power))``; using it
+    needs a day kept and starts the days again at 0. A try compares the chapter's page total with
+    the bonus's page requirement, the ``column`` of the chapter's row.
     """
 
     divisor: Numeric
@@ -26,6 +31,10 @@ class RedJellyReread(Model):
     cap: Numeric
     offset: Numeric
     over: Numeric
+    column: Count
+    power: Numeric
+    jelly: Count
+    days: Count
 
     def rereads(self, multiplier: float) -> tuple[int, int]:
         """The fewest and the most re-reads a chapter gets at ``multiplier``."""

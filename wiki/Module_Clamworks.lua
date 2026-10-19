@@ -129,7 +129,7 @@ function p.scurge(frame)
     if not first or not values.exp_formula then return '' end
     local intro = "The Scurgeworks is the second page of the Clamworks' upgrades. It opens with the " ..
         "[[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" .. values.unlock_text .. "'' (Lumi Rank " ..
-        string.format('%d', values.unlock_rank) .. '). While it is open, active kills of a ' ..
+        string.format('%d', values.unlock_rank) .. '). While it is open, kills of a ' ..
         (values.monster and ('[[' .. values.monster .. ']]') or 'clam') ..
         " give Scurge EXP, and each Scurge level reached gives Scurge points to spend on these upgrades: the " ..
         'points left are the Scurge level less those spent. An upgrade opens at the Scurge level shown.\n\n'

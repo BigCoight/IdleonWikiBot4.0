@@ -341,7 +341,7 @@ function p.crucible(frame)
     local values = T.values('Breeding', 'crucible')
     local intro = ''
     if values.unlock_text then
-        intro = "The Crucible Mode is the Arena's harder second mode, with a bonus set of its own. It is opened by the " ..
+        intro = "These bonuses are for the Crucible Mode, opened by the " ..
             "[[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" .. values.unlock_text .. "'' (Lumi Rank " ..
             string.format('%d', values.unlock_rank) .. '). ' ..
             (values.unlock_details and ("''" .. values.unlock_details .. "''") or '') .. '\n\n'

@@ -276,7 +276,8 @@ local function redReread(jelly)
         'While the Red Jellyfish is out it keeps one more day each day, and every Spelunking Page you read adds to a ' ..
         "total it keeps for that chapter (the totals on its panel). Those totals are not held in one stack, so they are " ..
         "not limited by a stack's cap, and can pass the most pages a single read can use (see " ..
-        '[[Spelunking#Levels per Read|Levels per Read]]).',
+        '[[Spelunking#Levels per Read|Levels per Read]]). The re-reading multiplier is the days kept to the power of ' ..
+        T.amount(jelly.reread_power) .. ', rounded down, and at least 1.',
         'Using it needs at least one day kept. It then re-reads each chapter it holds a total for: the re-reading ' ..
         'multiplier (below) divided by ' .. T.amount(jelly.reread_divisor) .. ', rounded up after adding a random ' ..
         'amount from 0 to ' .. T.amount(jelly.reread_spread) .. ', and at most ' .. T.amount(jelly.reread_most) ..

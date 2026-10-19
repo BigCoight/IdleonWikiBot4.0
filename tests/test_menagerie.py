@@ -17,6 +17,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.cost_formula import at, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROWTH
+from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.repos.base import Loader
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
@@ -171,20 +172,59 @@ def test_build_123_jelly_calculators_are_the_games(build: Loader) -> None:
     assert [panels[f"Yellow: Build {n}"].per_level for n in (1, 2, 3, 4)] == [25, 15, 10, 3]
 
 
+CHAPTERS = 'a.engine.getGameAttribute("CustomLists").h.SpelunkChapters'
+DAYS = 'a.engine.getGameAttribute("Menagerie")'
+SPELUNK = 'a.engine.getGameAttribute("Spelunk")'
+#: The button, the daily tick, the page read and the multiplier's rule, as the game writes them.
 REREAD = (
-    b'q._customBlock_Spot=function(){o=0|Math.min(Math.ceil(q._customBlock_MenagerieStuff("RedJellyReadingMulti",0,0)'
-    b"/3+c.randomFloatBetween(0,3)),7);for(;_<o;){var l=u++;"
-    b"if(c.randomFloat()<Math.min(.5,(l+.5)/4)&&d>=e){break}}};"
-)
+    "q._customBlock_Spot=function(){"
+    f"if(3==this._PersonalNUM&&1==q._customBlock_IsXYmouseWithinBounds(this._DN3+254,this._DN3+347,this._DN4+145,this._DN4+191)&&0<{DAYS}[0][6]){{"
+    f"for(r=0;14>r;){{o=r++;if(0<{DAYS}[4][o]){{"
+    'for(DummyNumber=o,DummyNumber3=1,_=0,o=0|Math.min(Math.ceil(q._customBlock_MenagerieStuff("RedJellyReadingMulti",0,0)/3'
+    "+c.randomFloatBetween(0,3)),7);o>_;){_++;"
+    f"for(u=0,g={CHAPTERS}[DummyNumber].length;g>u;){{l=u++;"
+    f"if(c.randomFloat()<Math.min(.5,(l+.5)/4)&&DummyNumber3>={CHAPTERS}[DummyNumber][Math.round({CHAPTERS}[DummyNumber].length-(l+1))][5]"
+    f"||0==Math.round({CHAPTERS}[DummyNumber].length-(l+1))){{"
+    f"{SPELUNK}[8][Math.round(4*DummyNumber+Math.round({CHAPTERS}[DummyNumber].length-(l+1)))]"
+    '=q._customBlock_MenagerieStuff("RedJellyReadingMulti",0,0)*m._customBlock_Spelunk("PageReadingLVgains",DummyNumber3,0)'
+    f"+{SPELUNK}[8][Math.round(4*DummyNumber+Math.round({CHAPTERS}[DummyNumber].length-(l+1)))],"
+    'PopupType=DummyNumber,DummyText2="SpelunkRead",'
+    'DummyNumber2=q._customBlock_MenagerieStuff("RedJellyReadingMulti",0,0)*m._customBlock_Spelunk("PageReadingLVgains",DummyNumber3,0),'
+    "DummyNumber3=l,c.createRecycledActor(c.getActorType(262),Math.min(865,c.randomInt(100,500)),c.randomInt(40,450),0);break}}}}}}}}"
+    f"{DAYS}[0][6]=0}}}};"
+    'q._customBlock_Day=function(){q._customBlock_JellyOperation("BloodcellDaily",0,0);'
+    f'1==q._customBlock_MenagerieStuff("SideJellyUnlocked",2,0)&&({DAYS}[0][6]=Math.round({DAYS}[0][6]+1))}};'
+    "q._customBlock_Read=function(){PageReadingLVgains;"
+    f'1==q._customBlock_MenagerieStuff("SideJellyUnlocked",2,0)&&({DAYS}[4][0|DummyNumber]={DAYS}[4][0|DummyNumber]'
+    '+a.engine.getGameAttribute("ItemQuantity")[0|this._ItemDragID])};'
+    f'if("RedJellyReadingMulti"==e)return Math.floor(Math.max(1,Math.pow({DAYS}[0][6],.74)));'
+).encode()
+
+
+def _reread(code: bytes) -> dict[str, object]:
+    from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
+
+    return dict(RED_JELLY_REREAD.read(parse(code).root_node, code))
 
 
 def test_the_red_jelly_reread_is_read() -> None:
-    from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
+    assert _reread(REREAD) == {
+        "divisor": 3.0, "spread": 3.0, "most": 7, "cap": 0.5, "offset": 0.5, "over": 4.0,
+        "column": 5, "power": 0.74, "jelly": 2, "days": 6,
+    }
 
-    record = RED_JELLY_REREAD.read(parse(REREAD).root_node, REREAD)
-    assert record == {"divisor": 3.0, "spread": 3.0, "most": 7, "cap": 0.5, "offset": 0.5, "over": 4.0}
+
+@pytest.mark.parametrize(("old", "new"), [
+    (b"/3+", b"/3*"),
+    (b"[0][6]=0}", b"[0][7]=0}"),
+    (b";break}", b"}"),
+    (b'"SideJellyUnlocked",2,0)&&(a.engine.getGameAttribute("Menagerie")[0][6]', b'"SideJellyUnlocked",2,0)&&(a.engine.getGameAttribute("Menagerie")[0][7]'),
+    (b'"SideJellyUnlocked",2,0)&&(a.engine.getGameAttribute("Menagerie")[4]', b'"SideJellyUnlocked",3,0)&&(a.engine.getGameAttribute("Menagerie")[4]'),
+], ids=["count", "reset slot", "first raise ends", "tick slot", "totals of another jelly"])
+def test_a_changed_reread_refuses_the_fact(old: bytes, new: bytes) -> None:
+    assert old in REREAD
     with pytest.raises(FactNotFound):
-        RED_JELLY_REREAD.read(parse(REREAD.replace(b"/3+", b"/3*")).root_node, REREAD.replace(b"/3+", b"/3*"))
+        _reread(REREAD.replace(old, new, 1))
 
 
 def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str], Version]) -> None:
@@ -198,5 +238,27 @@ def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str],
     # Each try's chance, as many tries as the longest chapter has bonuses.
     assert red["reread_tries"] == [0.125, 0.375, 0.5, 0.5]
     # The Omega Arcade Ball chance: 1 in 5,000 at none found, 1 in 122,500 at one (before Drop Rarity).
+    unlocks = Source.for_version(extracted("1.23")).repo(MenagerieUnlockRepo)
+    drop = unlocks.fact(OMEGA_BALL_DROP)
+    assert drop is not None and [one.position for one in unlocks.as_list if one.odds is not None] == [drop.unlock]
     chance = page["_tables"]["unlocks"]["values"]["omega_chance"]
     assert [round(1 / at(chance, balls)) for balls in (0, 1, 2)] == [5000, 122500, 796250]
+
+
+OMEGA_DROP = (
+    b'q._customBlock_Kill=function(){-1==u.getCurrentSceneName().indexOf("Tutorial")&&216!=CurrentMap'
+    b'&&-1==u.getCurrentSceneName().indexOf("wLavaAhole")&&1==q._customBlock_MenagerieStuff("UnlockOwned",6,0)'
+    b'&&q._customBlock_MenagerieStuff("OmegaArcBallChance",0,0)*h._customBlock_TotalStats("Drop_Rarity")>c.randomFloat()'
+    b'&&(a.engine.getGameAttribute("OptionsListAccount")[625]=Math.round(a.engine.getGameAttribute("OptionsListAccount")[625]+1),'
+    b'a.engine.getGameAttribute("OptionsListAccount")[626]=Math.round(a.engine.getGameAttribute("OptionsListAccount")[626]+1),'
+    b'DropSomething("ArcBallOmega",1,0,0,0,node,0,x,y))};'
+)
+
+
+def test_the_omega_ball_drop_is_read() -> None:
+    from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP as FACT
+
+    assert dict(FACT.read(parse(OMEGA_DROP).root_node, OMEGA_DROP)) == {"map": 216, "unlock": 6, "found": 626}
+    changed = OMEGA_DROP.replace(b'"Drop_Rarity")>', b'"Drop_Rarity")<')
+    with pytest.raises(FactNotFound):
+        FACT.read(parse(changed).root_node, changed)
