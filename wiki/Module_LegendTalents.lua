@@ -29,11 +29,13 @@ layout.talents = {
                 ['$'] = { kind = 'perLevel', field = 'dollar_curve' },
             },
             under = {
+                -- Every source of the extra levels, each linked to where it is explained.
                 {
-                    kind = 'link',
-                    field = 'raised_square',
+                    kind = 'list',
+                    field = 'raised_by',
                     before = 'Max Level increased by ',
-                    to = { field = 'raised_link' },
+                    sep = ' and ',
+                    each = { kind = 'link', field = 'name', to = { field = 'link' } },
                 },
                 {
                     kind = 'link',
