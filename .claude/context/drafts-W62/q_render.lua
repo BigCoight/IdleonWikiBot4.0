@@ -1,0 +1,5 @@
+=(function() local f=mw.getCurrentFrame(); local now=math.floor(os.time()/604800)
+local t=p.table(f:newChild{title="Module:Lab Rotation", args={weeks="6", from="2", week=tostring(now)}})
+local d=p.display(f:newChild{title="Module:Lab Rotation", args={}})
+local w1=p._when({"North Winds Jewel"}); local w2=p._when({"Poker Chip"}); local w3=p._when({"Grounded Nanochip"})
+return t.."\n----\n"..d.."\n----\n"..w1.."\n"..w2.."\n"..w3 end)()

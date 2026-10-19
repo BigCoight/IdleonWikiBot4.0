@@ -19,6 +19,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import LABEL, pacific_date, pacific_minute
+from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineup
@@ -40,6 +41,9 @@ from idleonwikibot.repos.server.tournament_raid_repo import (
     TournamentRaidLootRepo,
 )
 from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo, utc
+from idleonwikibot.repos.server.tournament_shop_history_repo import (
+    TournamentShopHistoryRepo,
+)
 from idleonwikibot.subjects.raid_odds import win_chance
 
 PICTURE = "{name} Idle.gif"
@@ -113,7 +117,16 @@ class Tournament(Subject):
         ],
     )
 
+    updates = Table("_no_rows", key="key", notes=False, values="update_values")
+
     # -- readings -----------------------------------------------------------
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def update_values(self) -> dict[str, Any]:
+        """How often the readings are taken and the newest one (:mod:`core.wiki.schedule`)."""
+        return update_values(one.taken for one in self.source.repo(TournamentShopHistoryRepo).as_list)
 
     def _name(self, companion_id: str | None, index: int) -> str:
         known = self.source.repo(CompanionRepo).get(companion_id) if companion_id else None
