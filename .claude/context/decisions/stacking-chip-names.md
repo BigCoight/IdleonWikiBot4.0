@@ -97,3 +97,7 @@ Another gap, found on the way and not on these lists: Cooking Speed reports one 
 | read as MSA_Bonus(t); numeric branch not followed | Gaming | Gaming Bits | Gaming Bits | MSA Big Bits |  | MSA now gives +50% Bits for Gaming per 10 total Waves |
 | read as MSA_Bonus(t); numeric branch not followed | General | Skilling EXP Gain | Skill EXP | MSA Skill EXP |  | MSA now gives +1% bonus Skill Exp per 10 total Waves |
 | read as MSA_Bonus(t); numeric branch not followed | Sailing | Sailing Speed | Sailing Speed | MSA Sailing |  | MSA now gives +1% bonus Sailing Speed per 10 total Waves |
+
+## Resolved (2026-10-19)
+
+All 80 are settled, as recorded in `build-1-23-residue.md`, decision 12: 55 draw their holders' code through `Module:Bonuses`; 8 duplicates and 10 names applied elsewhere are removed from their lists; 5 belong to the named stat Shiny Critter Chance When Collected; Toilet Paper Postage and Apocalypse Chow wait on the stat graph.
