@@ -10,7 +10,13 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.cli import wiki_update
-from idleonwikibot.core.wiki import data_pages, reads_map, update_checks, update_plan
+from idleonwikibot.core.wiki import (
+    data_pages,
+    handover,
+    reads_map,
+    update_checks,
+    update_plan,
+)
 from idleonwikibot.core.wiki.client import Revision
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.repos.base import Loader
@@ -335,3 +341,45 @@ def test_a_page_accepted_without_its_fact_is_sent() -> None:
     held = wiki_update._hold_missing_facts(run, [_entry("Module:A/data.json")], ("Module:A/data.json",))  # type: ignore[arg-type]
     assert held[0].state is update_plan.State.CHANGED
 
+
+
+# ----------------------------------------------------------------------
+# wiki/ refuses an article or a generated data page when it is written
+
+
+def _folder(tmp_path: Path) -> Path:
+    (tmp_path / "_pages.json").write_text("[]\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_an_article_is_refused_when_it_is_written(tmp_path: Path) -> None:
+    with pytest.raises(handover.NotHandedOver, match="never written from here"):
+        handover.save_local("Cooking", "text", _folder(tmp_path))
+    assert list(tmp_path.glob("*.wiki")) == []
+
+
+def test_a_generated_data_page_is_refused_when_it_is_written(tmp_path: Path) -> None:
+    with pytest.raises(handover.NotHandedOver, match="generates every run"):
+        handover.save_local("Module:Cooking/data.json", "{}", _folder(tmp_path))
+
+
+def test_a_handed_over_page_is_kept_with_its_manifest_entry(tmp_path: Path) -> None:
+    folder = _folder(tmp_path)
+    path = handover.save_local("Template:CookingStore", "x", folder)
+    assert path.name == "Template_CookingStore.wiki"
+    assert handover.save_local("Module:Cooking", "y", folder).name == "Module_Cooking.lua"
+    assert [one.title for one in handover.read(folder)] == ["Module:Cooking", "Template:CookingStore"]
+    assert handover.strays(folder) == []
+    handover.save_local("Template:CookingStore", "z", folder)
+    kept = json.loads((folder / "_pages.json").read_text(encoding="utf-8"))
+    assert kept.count({"title": "Template:CookingStore", "file": path.name}) == 1
+
+
+def test_a_stray_file_is_named_by_the_folder_check(tmp_path: Path) -> None:
+    folder = _folder(tmp_path)
+    (folder / "Cooking-data.json").write_text("{}", encoding="utf-8")
+    assert handover.strays(folder) == ["Cooking-data.json: no title in _pages.json"]
+
+
+def test_the_real_folder_holds_only_handed_over_pages() -> None:
+    assert handover.strays() == []
