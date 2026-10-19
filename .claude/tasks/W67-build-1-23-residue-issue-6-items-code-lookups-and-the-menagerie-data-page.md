@@ -1,6 +1,6 @@
 # Task W67 — Finish build 1.23 on the wiki: every new feature, table and picture
 
-**Model:** Sonnet 5.5 · **Size:** L · **Touches:** `Module:Arcade` and its data, `Module:Menagerie` and its data, Breeding's arena tables, Sailing's loot, Royal Armory, the bonus lists' stacking
+**Model:** Opus · **Size:** L · **Touches:** `Module:Arcade` and its data, `Module:Menagerie` and its data, Breeding's arena tables, Sailing's loot, Royal Armory, the bonus lists' stacking
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, and W64's record: `.claude/context/decisions/build-1-23-open-items.md` (what is done and open) and `fact-breaks-build-1-23.md`. **Lean**: fewest calls, batched scripts, short reports.
 
@@ -71,3 +71,15 @@ Done on the branch, now on `main`: the Scurgeworks `$` fills, the Scurge kill mo
 **Not started:** the Sailing Loot Value section; the Tiny Cogs section on raising a higher-tier chance.
 
 **Still hand-written:** the Multikill text and Clamworks cost formulas (`subjects/clamworks.py`); the jellyfish colours, banner words and panel texts; the 80 hand-listed bonus names (`.claude/context/decisions/stacking-chip-names.md`).
+
+---
+
+## The remaining work, as one Opus task (the maintainer, 2026-10-19)
+
+Everything above that is not yet live, in this order:
+
+1. **Review what the first hand-off read from the code**, against the 1.23 bundle, before any of it is sent: the Omega Arcade Ball chance, the Tier 10 and 11 tiny cog chances, the Scurge EXP rule and Scurgeworks levels, the Red Jellyfish days and re-read multiplier, the Crucible rounds, White 1 and 2, the captains' loot multiplier. Each one confirmed with its code line, or corrected.
+2. **The two unstarted sections**, from the code: Sailing Loot Value; Tiny Cogs, how bonuses raise a higher-tier chance, with the formula and every source.
+3. **What is still hand-written** (the Multikill text, the Clamworks cost formulas, the jellyfish colours, banner words and panel texts, the 80 hand-listed bonus names): read from the game where the game holds it; the rest kept with its reason.
+4. **Send**, batch by batch, each diffed table by table against the live page and sent with the maintainer's go: Clamworks and Menagerie data, the four modules, the stacking chips (with the 82-page purge), the remaining 1.23 data pages, the pictures (one go per upload plan), PR #7 merged or closed.
+5. Issue #6's boxes ticked as their items go live.
