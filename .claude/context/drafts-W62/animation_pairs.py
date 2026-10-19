@@ -1,12 +1,16 @@
-"""Pair each wiki animation with the one the bot cuts from the game, and check each pair.
+"""Pair each wiki animation with the one the bot cuts from the game, by fit, and check each pair.
 
     python animation_pairs.py <out.json>
 
 Pairs: every NPC (``<Name>.gif`` on the wiki, the NPC export's file); every world
 feature the override names a GIF for, by its key (the scenery animation of that
 name, or the NPC's); the reef's fish (``Fishie<n>``, by the fish's place). Each
-pair is checked against the wiki file's frame count and size: ``same frames``,
-or the difference, so a pairing by name is never taken on trust.
+pair is then fitted: the cut with the wiki file's frame count and size (each cell
+at two pixels to one) is the match, the name-alike one where several fit;
+``fits`` where the paired cut is it, ``fits, wiki cropped`` where it has the same frames
+and the wiki's file is the cell cropped smaller, ``refit`` where another cut fits better, and
+``no fit`` where none does (a GIF the wiki assembled from several animations, or
+with motion the game's code adds), so a pairing by name is never taken on trust.
 """
 
 from __future__ import annotations
@@ -75,19 +79,45 @@ def main(out: str) -> None:
             meta = {m["name"]: m["value"] for m in ii.get("metadata") or []}
             info[name] = {"missing": "missing" in page, "url": ii.get("url"), "width": ii.get("width"),
                           "height": ii.get("height"), "frames": meta.get("frameCount"), "user": ii.get("user")}
+    shapes: dict[Path, tuple[int, tuple[int, int]]] = {}
+    for one in [*(IMAGES / "Scenery" / "Sprites").rglob("*.gif"), *(IMAGES / "Npc" / "Sprites").glob("*.gif")]:
+        with Image.open(one) as im:
+            shapes[one] = (getattr(im, "n_frames", 1), im.size)
+
+    def fitting(frames: int, size: tuple[int, int]) -> list[Path]:
+        return [path for path, (n, (w, h)) in shapes.items()
+                if n == frames and abs(w - size[0]) <= 2 and abs(h - size[1]) <= 2]
+
     for one in found:
-        with Image.open(one["built"]) as im:
-            one |= {"builtFrames": getattr(im, "n_frames", 1), "builtSize": list(im.size)}
+        frames, size = shapes[Path(one["built"])]
         w = info.get(one["wiki"], {})
-        one |= {"wikiFrames": w.get("frames"), "wikiSize": [w.get("width"), w.get("height")], "url": w.get("url"),
+        one |= {"builtFrames": frames, "builtSize": list(size), "wikiFrames": w.get("frames"),
+                "wikiSize": [w.get("width"), w.get("height")], "url": w.get("url"),
                 "missing": w.get("missing", True), "uploader": w.get("user")}
-        one["check"] = ("new file" if one["missing"] else
-                        "same frames" if w.get("frames") == one["builtFrames"] else
-                        f"frames {w.get('frames')} on the wiki, {one['builtFrames']} cut")
+        if one["missing"]:
+            one["check"] = "new file"
+            continue
+        fits = fitting(int(w.get("frames") or 0), (int(w.get("width") or 0), int(w.get("height") or 0)))
+        if Path(one["built"]) in fits:
+            one["check"] = "fits"
+        elif fits:
+            named = [path for path in fits if loose(path.stem)[:5] in loose(one["wiki"]) or
+                     loose(one["wiki"].rsplit(".", 1)[0])[:5] in loose(path.stem)]
+            choice = (named or fits)[0] if len(named) == 1 or len(fits) == 1 else None
+            if choice is None:
+                one["check"] = "several fit: " + ", ".join(path.stem for path in fits[:4])
+            else:
+                one |= {"check": "refit", "was": one["built"], "built": str(choice)}
+                one["builtFrames"], one["builtSize"] = shapes[choice][0], list(shapes[choice][1])
+        elif (w.get("frames") == frames and int(w.get("width") or 0) <= size[0] + 2
+              and int(w.get("height") or 0) <= size[1] + 2):
+            # The same animation by name and frames, cropped smaller on the wiki.
+            one["check"] = "fits, wiki cropped"
+        else:
+            one["check"] = "no fit"
     Path(out).write_text(json.dumps(found, indent=1), encoding="utf-8")
     from collections import Counter
-    print(len(found), "pairs;", Counter(one["check"] if one["check"] in ("new file", "same frames") else "frames differ"
-                                       for one in found))
+    print(len(found), "pairs;", Counter(one["check"].split(":")[0] for one in found))
 
 
 if __name__ == "__main__":

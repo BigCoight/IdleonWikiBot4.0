@@ -44,7 +44,7 @@ from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.mbs_resources import Animation, Sprite, read_catalogue
 from idleonwikibot.core.extract.mbs_types import read_typedefs
 from idleonwikibot.core.extract.pak import Pak
-from idleonwikibot.core.sprites.animate import framed, upscaled
+from idleonwikibot.core.sprites.animate import upscaled
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archive import SPRITES, ArchivedVersion
@@ -223,9 +223,10 @@ def _write_one(
         )
         return
     grid = Grid(animation.across, animation.down)
-    frames = upscaled(
-        framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
-    )
+    # The whole cell, not cropped to what it draws: the wiki's NPC and scenery GIFs
+    # are each cell at two pixels to one (Bandit Bob's 45x50 cell is its 90x100 file),
+    # so a cut the same size replaces one without moving a page's layout.
+    frames = upscaled([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
     save_transparent_gif(frames, _durations(animation), result.root / f"{_name(animation)}.gif")
     result.written += 1
     result.single += 1 if animation.single else 0
