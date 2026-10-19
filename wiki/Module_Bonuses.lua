@@ -64,6 +64,9 @@ local listPictures = {}
 -- How each bonus of the list being drawn stacks in its stat, by bonus: the
 -- stat's `stacks`, one code per bonus in the order of its `bonuses`.
 local listStacks = {}
+-- A hand-listed bonus the list's stat does not hold itself but one of the stats it includes does:
+-- that stat's code for it and the stat's name, by bonus. It is drawn as a chip saying where it adds.
+local listVia = {}
 
 -- What each stacking code says, for its tooltip. A number after `%` or `x` is
 -- the group the bonus is summed in; a leading `/` is a factor that divides.
@@ -217,6 +220,18 @@ local function row(name, data)
         for code in listStacks[name]:gmatch('%S+') do chips[#chips + 1] = chip(code, listStacks['\0letters'] or {}) end
         cells.stack = table.concat(chips, ' ') ..
             (bonus.growth and ('<br><small>' .. bonus.growth .. '</small>') or '')
+    end
+    if not listStacks[name] and listVia[name] then
+        -- Its groups are the other stat's, not this list's: a group code is written without its letter.
+        local chips = {}
+        for code in listVia[name].code:gmatch('%S+') do
+            local bare = code:gsub('^/', '')
+            local kind = bare:match('^([%%x])%d+$')
+            local shown = (code:sub(1, 1) == '/' and '÷' or '') .. (kind and (kind == '%' and '%' or '×') or (bare == 'x' and '×' or bare))
+            local said = 'In ' .. listVia[name].stat .. ': ' .. (STACKS[kind or bare] or bare)
+            chips[#chips + 1] = '<abbr title="' .. said .. '" style="cursor:help;white-space:nowrap">' .. shown .. '</abbr>'
+        end
+        cells.stack = table.concat(chips, ' ') .. '<br><small>in ' .. listVia[name].stat .. '</small>'
     end
     local note = sharedNotes()[name]
     local picture = listPictures[name] or (note and note.picture)
@@ -439,6 +454,31 @@ function p.list(frame)
         for at, group in ipairs(order) do letters[group] = string.char(64 + at) end
         listStacks['\0sizes'], listStacks['\0order'], listStacks['\0letters'] = sizes, order, letters
     end
+    -- A bonus held by a stat this one includes (Broken Time in Town Skill Production, which multiplies
+    -- the anvil's speed) keeps that stat's code, with the stat named.
+    listVia = {}
+    for _, stat in ipairs(split(args.stat)) do
+        -- Breadth first through the stats it includes, the nearest holder naming a bonus.
+        local queue, seen = { stat }, { [stat] = true }
+        local at = 1
+        while queue[at] do
+            for _, other in ipairs((data.stats[queue[at]] or {}).includes or {}) do
+                if not seen[other] then
+                    seen[other] = true
+                    queue[#queue + 1] = other
+                    local held = data.stats[other]
+                    if held and held.stacks then
+                        for place, name in ipairs(held.bonuses) do
+                            if held.stacks[place] and not listStacks[name] and not listVia[name] then
+                                listVia[name] = { code = held.stacks[place], stat = other }
+                            end
+                        end
+                    end
+                end
+            end
+            at = at + 1
+        end
+    end
     listPictures = {}
     for _, one in ipairs(readNotes(page, 'TableNote').notes) do
         if mw.text.trim(one.args[1] or '') == title and mw.text.trim(one.args.picture or '') ~= '' then
@@ -458,7 +498,7 @@ function p.list(frame)
     local function draw(name, listed, shown, sections)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
-        if next(listStacks) then columns[#columns + 1] = { id = 'stack', head = 'Stacks' } end
+        if next(listStacks) or next(listVia) then columns[#columns + 1] = { id = 'stack', head = 'Stacks' } end
         for _, one in ipairs(readNotes(page, 'TableNote').notes) do
             if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
                 columns[#columns + 1] = { id = 'note', head = 'Notes' }

@@ -102,3 +102,21 @@ def test_build_123_sailing_loot_value_is_a_stat_of_its_own(extracted: Callable[[
     assert stat_names()["Sailing.LootMulti"] == "Loot Value"
     loot = Loader.for_version(extracted("1.23")).get(StatBonusRepo).by_key["Sailing.LootMulti"]
     assert len(loot.grants) >= 10 and loot.unresolved == []
+
+
+def test_build_123_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
+    extracted: Callable[[str], Version],
+) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
+
+    by_name = {name: rule for rule, name in stat_names().items()}
+    stats = Loader.for_version(extracted("1.23")).get(StatBonusRepo).by_key
+    # The anvil's speed is `ProdSpdBonus * (1 + Town Skill Production / 100)`: a total with no game row of its own.
+    anvil = stats[by_name["Anvil Production Speed"]]
+    assert by_name["Anvil Production Speed"] == "AnvilProduceStats.ProductionSpeed"
+    assert "SkillStats.TownProdSpeedPCT" in anvil.includes and len(anvil.grants) >= 5
+    # A bubble brews at the player's brew speed times its cauldron's bonuses: the list is that product.
+    bubble = stats[by_name["Bubble Cauldron Speed"]]
+    assert by_name["Bubble Cauldron Speed"] == "Screen.BubbleBrewing"
+    assert "CauldronStats.ResearchSpeed" in bubble.includes
+    assert {"COPPER CORONA", "MUSHROOM SOUP"} <= {grant.name for grant in bubble.grants}

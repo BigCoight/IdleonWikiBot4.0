@@ -372,7 +372,10 @@ rule = "CauldronStats.ResearchSpeed"
 name = "Alchemy Research Speed"
 
 [[stat]]
-rule = "CauldronStats.SpecificSpdBonuses"
+# A bubble brews at the player's brew speed times its cauldron's own bonuses
+# (`CauldronStats("ResearchSpeed") * CauldronStats("SpecificSpdBonuses")`, found in the brewing code), so
+# the list is that product; the two rules it reads are unnamed and their rows are its own.
+rule = "Screen.BubbleBrewing"
 name = "Bubble Cauldron Speed"
 
 [[stat]]
@@ -648,7 +651,9 @@ rule = "MaxCapacity.AllCapBonuses"
 name = "Carry Capacity"
 
 [[stat]]
-rule = "AnvilProduceStats.ProdSpdBonus"
+# The anvil's speed is `ProdSpdBonus * (1 + Town Skill Production / 100)` (`ProductionSpeed`), which reads
+# no game row of its own; naming it makes it the stat, with `ProdSpdBonus`'s rows and Town Skill Production in it.
+rule = "AnvilProduceStats.ProductionSpeed"
 name = "Anvil Production Speed"
 
 [[stat]]
