@@ -1,0 +1,53 @@
+# Issue #6, second part: max levels, update times, Lab Rotation (W62)
+
+*The maintainer, 2026-10-19, answering the question round.*
+
+**778. A page fed by the recording workflow states its readings and its
+publish.** Pet Mart, Pet Mart/History, the Tournament pages and Leaderboards
+say the interval the workflow reads at (`tournament-record.yml`, cron
+`17 */6 * * *`), the last reading (the newest history line's `at`), the next
+reading as a live countdown, and when the page was published. The page itself
+is published by hand (decision 772), so it names no "next update" of its own.
+Times are Pacific, as the Pet Mart and Tournament pages show them.
+
+**779. Lab Rotation reads the game.** A `LabRotation` subject publishes the
+chips, the jewels, their pictures and the rule's numbers (the slot seed step,
+the reroll step, the Laboratory Bling swap and its index ranges), read as a
+code fact. `Module:Lab Rotation` gains one function drawing any number of weeks
+from one `#invoke`; `Template:Lab Rotation` becomes that one call. The
+hand-written `Module:Lab Rotation/Data` stops being read.
+
+**780. Lab Rotation's dates are Pacific**, with the start time, since a week
+turns at Thursday 00:00 UTC (Wednesday evening in Pacific time).
+
+**781. The whole brief is surveyed before any code**, including caps not
+named `*MaxLV` in the game's code (a `min(N, level)` on a level).
+
+*The maintainer, 2026-10-19, after the survey.*
+
+**782. Talent max levels are published with the talents.** The talents whose
+max the game raises one by one (`TotalTalentPoints`: the stat talents, the
+bubble-capped class talents, Sleepin' On The Job, Toilet Paper Postage, the
+vault's star talent) carry their raised max and its sources in the bot's talent
+data; the class pages' talent cards name them and the calculators take the
+raised max. The Talent Library book max (`maxBookLv`) goes in Construction's
+Library text.
+
+**783. A subject whose max levels change moves to 1.23** (Divinity, Farming,
+Upgrade Vault), with every row 1.23 changes listed in the change list before
+the go.
+
+**784. Order**: Lab Rotation; the update line; Divinity; the unread max-level
+systems (towers, library and talents, land rank, markets, snail, sneaking,
+coral pillar, shiny); pictures; issue #2's traces; overrides; issue #6's later
+items; the text-against-effect command.
+
+## Rules the survey settled (game facts, not choices)
+
+- The rotation's swap follows the code, not the Bling's text: index 21-23 of
+  any slot always becomes index -10; 18-20 becomes -10 unless Jade Emporium
+  upgrade 37 (Laboratory Bling) is bought. It reaches the chip slots too,
+  while the Bling's text names jewels only, so the page carries the generated
+  text-against-effect note.
+- The server's `ChipRepo` replaces a slot when it is not -1 (all -1 in the
+  three snapshots of 2026-09-28 to 2026-10-16).
