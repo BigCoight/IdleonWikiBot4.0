@@ -479,6 +479,39 @@ function p.list(frame)
             at = at + 1
         end
     end
+    -- A typed-in bonus still without a code is one the game adds in other stats than the list's
+    -- (Equinox Ring's % All Stats is a term of STR, AGI, WIS and LUK, not of the % All Stats total):
+    -- it keeps the code those stats give it, with them named. Stats giving it different codes are
+    -- named by the code most of them give.
+    local typed = {}
+    for _, name in ipairs(split(args.bonuses)) do
+        if not listStacks[name] and not listVia[name] then typed[name] = {} end
+    end
+    if next(typed) then
+        for stat, held in pairs(data.stats) do
+            if held.stacks then
+                for place, name in ipairs(held.bonuses) do
+                    if typed[name] and held.stacks[place] then
+                        local byCode = typed[name][held.stacks[place]] or {}
+                        byCode[#byCode + 1] = stat
+                        typed[name][held.stacks[place]] = byCode
+                    end
+                end
+            end
+        end
+        for name, codes in pairs(typed) do
+            local best, holders = nil, nil
+            for code, stats in pairs(codes) do
+                if not holders or #stats > #holders or (#stats == #holders and code < best) then
+                    best, holders = code, stats
+                end
+            end
+            if holders then
+                table.sort(holders)
+                listVia[name] = { code = best, stat = mw.text.listToText(holders, ', ', ' and ') }
+            end
+        end
+    end
     listPictures = {}
     for _, one in ipairs(readNotes(page, 'TableNote').notes) do
         if mw.text.trim(one.args[1] or '') == title and mw.text.trim(one.args.picture or '') ~= '' then
