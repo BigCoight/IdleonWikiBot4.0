@@ -21,6 +21,8 @@ NEW_ACCOUNT: dict[str, Any] = {
     "GamingStatType(...)": lambda *_: 0,
     "Dreamstuff(...)": lambda *_: 0,
     "Ninja(...)": lambda *_: 0,
+    # A new account's save: build 1.23 reads `Spelunk[18][40]` in the depth charges.
+    "Spelunk": [[0] * 64 for _ in range(64)],
 }
 
 
