@@ -58,3 +58,9 @@ Each traced in the game's code and written up on issue #2 (what the game says, w
 - The Clamworks +10 Kattlekruk Bubbles worker-compensation reward does not apply to the daily bubbles.
 - `Average Mana Potion` disappeared from every mob drop table around World 7's release.
 - Many land rank EXP bonuses (all the Exotic Market upgrades and the talent) do not apply to the land rank EXP formula.
+
+---
+
+## Also: every override's claim about the game, tested (the maintainer, 2026-10-19)
+
+Overrides (`idleonwikibot/overrides/`, 79 files) hold hand claims about the game: names the game lacks, rows called filler or placeholders, counts, positions, unused indexes. The Spelunking chapters override called chapter 7 the game's padding, so 1.23's Chapter 7 was dropped. Sweep them as the notes were swept: each claim the game's data can check gets a test or a check in its repository that refuses or reports when a build contradicts it; each claim the game holds itself is read from the game and the override entry removed; the rest kept with their reason.
