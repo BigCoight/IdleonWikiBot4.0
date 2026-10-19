@@ -247,7 +247,8 @@ class Breeding(Subject):
         """What raises the shiny level's max past its base (:mod:`core.wiki.max_levels`), where a build has it."""
         unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
         if unlocks is None or SHINY_RULE not in unlocks.rules:
-            return {}
+            # A build before the Menagerie raises nothing: the entry is there, empty.
+            return {"shiny": None}
         return {"shiny": max_level(self.source, SHINY_RULE)}
 
     def shiny_rows(self) -> list[dict[str, Any]]:

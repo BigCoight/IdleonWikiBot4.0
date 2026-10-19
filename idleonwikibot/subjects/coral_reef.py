@@ -234,7 +234,8 @@ class CoralReef(Subject):
         """What raises a coral's max level past its own (:mod:`core.wiki.max_levels`), where a build has it."""
         unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
         if unlocks is None or CORAL_RULE not in unlocks.rules:
-            return {}
+            # A build before the Menagerie raises nothing: the entry is there, empty.
+            return {"coral": None}
         held = max_level(self.source, CORAL_RULE)
         named = CORAL_NAMES.get(held["row"], f"Coral {held['row'] + 1}")
         return {"coral": {**held, "appliesTo": [named]}}
