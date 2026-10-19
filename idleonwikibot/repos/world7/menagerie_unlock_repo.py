@@ -2,11 +2,21 @@
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.world7.menagerie_rules import UNLOCKS, open_at, run
+from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos.world7.menagerie_rules import (
+    INPUTS,
+    UNLOCKS,
+    expression,
+    open_at,
+    run,
+)
 
 #: The entries of `Research` holding the unlocks' texts and their hover texts.
 TEXTS, HOVERS = 56, 62
@@ -17,6 +27,8 @@ NO_HOVER = "_"
 #: The mark the screen fills with a chance's N ("1 in $"), and the save count the chance falls with.
 ODDS_MARK = "$"
 OMEGA_COUNT = "OptionsListAccount[626]"
+#: The save slot holding the Scurge level, as the rules name it.
+SCURGE_LEVEL = "Menagerie[0][8]"
 
 
 class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
@@ -39,12 +51,17 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         if len(section) <= TEXTS or rules is None:
             return
         hovers = section[HOVERS] if len(section) > HOVERS else []
+        drop = self.fact(OMEGA_BALL_DROP)
+        if drop is not None and f"OptionsListAccount[{drop.found}]" != OMEGA_COUNT:
+            self.version.problem(f"Omega Arcade Balls are counted in OptionsListAccount[{drop.found}], not {OMEGA_COUNT}")
         for position, text in enumerate(section[TEXTS]):
             hover = hovers[position] if position < len(hovers) else NO_HOVER
             try:
                 rank = open_at(rules, UNLOCKS, position)
                 if rank is None:
                     raise ValueError("no rank opens it")
+                if ODDS_MARK in str(text) and drop is not None and position != drop.unlock:
+                    raise ValueError(f"its chance is the Omega Arcade Ball drop of unlock {drop.unlock}")
                 one = MenagerieUnlock(
                     position=position, text=str(text).replace(HOVER_MARK, "").rstrip("_"),
                     hover=None if hover == NO_HOVER else hover,
@@ -56,3 +73,35 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
                 self.version.problem(f"Menagerie unlock {position}: {error}")
                 continue
             self.add(str(position), one)
+
+    def scurge_exp_formula(self) -> str | None:
+        """The Scurge EXP the next Scurge level takes, as a formula of the Scurge level ``L``:
+        the game's rule. None where the build has none."""
+        rules = self.fact(MENAGERIE_RULES)
+        if rules is None or "ScurgeEXP_Req" not in rules.rules:
+            return None
+        try:
+            return level_formula(expression(rules, "ScurgeEXP_Req"), {SCURGE_LEVEL: "L"}, INPUTS, (UNLOCKS, 0))
+        except (RuleRefused, KeyError) as error:
+            self.version.problem(f"Menagerie Scurge EXP formula: {error}")
+            return None
+
+    def scurge_unlock(self) -> MenagerieUnlock | None:
+        """The unlock that opens the Scurgeworks: the one ``ScurgeUnlocked`` tests ownership of."""
+        rules = self.fact(MENAGERIE_RULES)
+        if rules is None or "ScurgeUnlocked" not in rules.rules:
+            return None
+        found = re.search(r'"UnlockOwned",\s*(\d+)', expression(rules, "ScurgeUnlocked"))
+        return self.by_key.get(found.group(1)) if found else None
+
+    def omega_chance_formula(self) -> str | None:
+        """The chance a mob drops an Omega Arcade Ball, before Drop Rarity, as a formula of the
+        balls found ``L``, in the calculator's language: the game's rule. None where the build has none."""
+        rules = self.fact(MENAGERIE_RULES)
+        if rules is None:
+            return None
+        try:
+            return level_formula(expression(rules, "OmegaArcBallChance"), {OMEGA_COUNT: "L"}, INPUTS, (UNLOCKS, 0))
+        except (RuleRefused, KeyError) as error:
+            self.version.problem(f"Menagerie Omega Arcade Ball chance formula: {error}")
+            return None

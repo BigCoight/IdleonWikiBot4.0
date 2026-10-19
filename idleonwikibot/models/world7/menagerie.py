@@ -115,6 +115,14 @@ class MenagerieJelly(Model):
     rank: Count
     box_label: str | None = None
     box_outputs: list[list[str]] | None = None
+    #: The Red Jellyfish's re-reading, from the code (``red_jelly_reread``): its
+    #: divisor, the random spread and the most re-reads a chapter gets, and the
+    #: chance of each try a re-read makes down a chapter's bonuses.
+    reread_divisor: Numeric | None = None
+    reread_spread: Numeric | None = None
+    reread_most: Count | None = None
+    reread_power: Numeric | None = None
+    reread_tries: list[Numeric] | None = None
 
     class Meta:
         match_on = "number"

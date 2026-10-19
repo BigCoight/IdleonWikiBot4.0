@@ -37,6 +37,7 @@ FEATURES = {
     "JellyOperation": "Jelly Operation",
     "Minehead": "Minehead",
     "SushiStuff": "Sushi Station",
+    "MenagerieStuff": "Luminous Menagerie",
 }
 
 

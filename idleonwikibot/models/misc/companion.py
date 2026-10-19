@@ -142,15 +142,13 @@ class Companion(Model):
         for a `+` that does not exist. The four describe one thing, and either
         the whole of it is there or none of it is.
 
-        A row with a real price whose description merely repeats its own is
-        handled separately: three rows are like that, and what they lack is the
-        sentence rather than the upgrade.
+        A row with a real price whose description repeats its own keeps both:
+        the upgrade is for sale and the game's second sentence is the first
+        again (Sheepie), which is a fact about it, not a sentinel.
         """
         if self.upgrade_cost == NO_UPGRADE:
             for name in ("upgrade_cost", "tournament_power_plus", "desc2", "bonus2"):
                 object.__setattr__(self, name, None)
-        if self.desc2 is not None and str(self.desc2) == str(self.desc):
-            object.__setattr__(self, "desc2", None)
         return self
 
     def render(self) -> str:

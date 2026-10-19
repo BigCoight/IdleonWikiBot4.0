@@ -70,5 +70,6 @@ def test_sailing_slots_frames_and_chests(extracted: Callable[[str], Version]) ->
     captain, ship = expanded(tables["slots"])
     assert (captain["slots"][0], ship["slots"][0], tables["slots"]["values"]["s_heads"][0]) == (
         {"value": 69}, {"value": 117}, "2")
-    assert tables["frames"]["values"]["f_heads"] == ["1", "25", "50", "100", "200", "300", "400 (with its grid square)"]
+    assert tables["frames"]["values"]["f_heads"] == ["1", "25", "50", "100", "200", "300", "400"]
+    assert tables["frames"]["values"]["f_notes"] == [""] * 6 + ["with its grid square"]
     assert [one["tier"] for one in expanded(tables["chests"])] == list(range(6))

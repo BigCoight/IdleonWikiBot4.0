@@ -256,3 +256,14 @@ def test_a_repeated_name_publishes_the_later_row(extracted: Callable[[str], Vers
     rows = companion.companion_rows(Source.for_version(extracted("1.22")))
     glunko = [row for row in rows if row["internalName"] == "slimeB"]
     assert [(row["name"], row["order"]) for row in glunko] == [("Glunko The Massive", 160)]
+
+
+def test_an_upgrade_that_repeats_the_effect_keeps_it(extracted: Callable[[str], Version]) -> None:
+    rows = {one["name"]: one for one in companion.companion_rows(Source.for_version(extracted("1.23")))}
+    # Sheepie sells an upgrade (1,500) whose text is its own again: both are the game's.
+    sheepie = rows["Sheepie"]
+    assert sheepie["effectUpgraded"] == sheepie["effect"] == "All big bubbles in Alchemy count as equipped"
+    assert sheepie["upgradeCost"] == 1500
+    # A companion with no upgrade for sale has none, not the word "None".
+    assert rows["Abacus Frog"]["upgradeCost"] is not None
+    assert [one for one in rows.values() if one["upgradeCost"] is None and one["effectUpgraded"] is not None] == []

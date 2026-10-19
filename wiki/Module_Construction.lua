@@ -65,6 +65,8 @@ layout.tinyCogs = {
     columns = {
         { kind = 'plain', head = 'Tier', id = 'tier', field = 'tier_shown' },
         { kind = 'chance', head = 'Chance', id = 'chance', field = 'chance' },
+        -- The chances once the Menagerie unlock that adds a climb is owned.
+        { kind = 'chance', head = 'With the Menagerie unlock', id = 'chance_unlocked', field = 'chance_unlocked' },
         {
             kind = 'spread',
             id = 'k',
@@ -262,4 +264,18 @@ layout.salts = {
     },
 }
 
-return T.subject('Construction', layout)
+local p = T.subject('Construction', layout)
+local drawTinyCogs = p.tinyCogs
+
+-- The tiers, under a line naming the Menagerie unlock the second chance column is for.
+function p.tinyCogs(frame)
+    local first = T.rows('Construction', 'tinyCogs')[1]
+    local intro = ''
+    if first and first.unlock_text then
+        intro = "The last column is the chance once the [[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" ..
+            first.unlock_text .. "'' (Lumi Rank " .. string.format('%d', first.unlock_rank) .. ') is owned.\n\n'
+    end
+    return intro .. drawTinyCogs(frame)
+end
+
+return p

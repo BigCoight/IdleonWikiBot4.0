@@ -23,6 +23,10 @@ Each branch is stored as the bundle writes it and run by the rule runner, on
     ObolAutoTrashRate   the Obol Fragments earned per auto trash, from Silver's second upgrade
     ConstBuildREQ       the Yellow Jellyfish's next build cost, from its four builds' levels added up
     SideJellyUnlocked   whether side jelly t + 1 is out: the unlock that opens each
+    ScurgeUnlocked      whether the Scurgeworks is open: the unlock that opens it
+    ScurgeEXP_Req       the Scurge EXP the next Scurge level takes, at level Menagerie[0][8]
+    ScurgeUpg_LvREQ     the Scurge level Scurgeworks upgrade t needs
+    ScurgeStartingEXP   the share of the next level's Scurge EXP a level up starts with
 
 A claimed mission adds one claim (``Menagerie[1][i]``) and one Shell
 (``Menagerie[0][1]``); a rank is reached when the Shells reach
@@ -36,7 +40,8 @@ from idleonwikibot.core.extract.rule_expressions import rules_fact
 #: The branches, by the game's key.
 KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance",
         "PinkJellyBonus", "ConstBuildBONUSES", "PinkJellyCosts", "SilverJellyCosts", "RedJellyReadingMulti",
-        "ObolMISCmulti", "ObolAutoTrashRate", "ConstBuildREQ", "SideJellyUnlocked")
+        "ObolMISCmulti", "ObolAutoTrashRate", "ConstBuildREQ", "SideJellyUnlocked",
+        "ScurgeUnlocked", "ScurgeEXP_Req", "ScurgeUpg_LvREQ", "ScurgeStartingEXP")
 
 MENAGERIE_RULES = rules_fact(
     "menagerie_rules", "MenagerieStuff", KEYS,

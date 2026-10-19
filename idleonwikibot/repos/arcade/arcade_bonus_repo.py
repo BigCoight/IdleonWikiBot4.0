@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from idleonwikibot.models.arcade.arcade_bonus import ArcadeBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.never_shown import NeverShown
 
 
 class ArcadeBonusRepo(Repository[ArcadeBonus]):
     sections = ("ArcadeShopInfo",)
     category = "Arcade"
+    never_shown = (
+        NeverShown("effect", "+{% who knows", "the game's placeholder for a bonus it has not given a name or a picture yet"),
+    )
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

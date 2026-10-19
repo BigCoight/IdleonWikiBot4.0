@@ -23,6 +23,9 @@ class BreedingArenaBonus(Model):
     #: The Arena round that unlocks it: entry ``rank`` of the ``RANDOlist``
     #: list ``round_for_pet_unlock_bonus``, which the screen draws as "ROUND n".
     round: Count | None = None
+    #: Whether it belongs to the Crucible Mode (the Arena's harder second mode),
+    #: whose own round is entry ``rank - arena bonuses`` of its list.
+    crucible: bool = False
 
     class Meta:
         match_on = "rank"

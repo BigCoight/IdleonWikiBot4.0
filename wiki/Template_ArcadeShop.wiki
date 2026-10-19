@@ -21,6 +21,8 @@ nine bonuses on offer at once, so nine ids is three rows.
 | <code>caption</code> || A caption over the grid. Omitted if not given.
 |-
 | <code>collapsed</code> || Any value makes the grid collapsed to begin with, as the older rotations are. Omit to leave it open. A collapsed grid gets the caption <code>Bonuses</code> if you do not give one — see below.
+|-
+| <code>rotation</code> || The rotation's number. A bonus the game has reworded since is drawn as that rotation showed it (<code><nowiki>{{ArcadeShop|ids=24|rotation=73}}</nowiki></code> writes Trapping Critters as a percentage, <code>rotation=74</code> as a multiplier). Omit to draw every bonus as it is now. Which rotation first shows each build's wording is kept with the data, on [[Module:Arcade/data.json]].
 |}
 
 === A collapsed grid always has a caption ===
@@ -46,4 +48,4 @@ a wiki page has none.
 
 '''Cost to Max is the undiscounted figure.''' The [[Gold Ball Stamp]] takes up
 to 40% off, which is also a save.
-</noinclude><includeonly>{{#invoke:Arcade|shop|ids={{{ids|}}}|caption={{{caption|}}}|collapsed={{{collapsed|}}}}}</includeonly>
+</noinclude><includeonly>{{#invoke:Arcade|shop|ids={{{ids|}}}|caption={{{caption|}}}|collapsed={{{collapsed|}}}|rotation={{{rotation|}}}}}</includeonly>

@@ -15,6 +15,7 @@ its own figure.
 from __future__ import annotations
 
 import functools
+import re
 from collections.abc import Container
 from typing import Any
 
@@ -28,6 +29,8 @@ from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
+from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.version import Version
 
 #: What the arcade caps a shop bonus at. The game's own `ArcadeCost` returns a
 #: flat 5 once a bonus reaches this, which is the branch that says where the top
@@ -102,17 +105,83 @@ def _arcade_cost_to_max(at: int) -> int:
     return int(total(_arcade_cost_formula(at), 0, ARCADE_MAX_LEVEL))
 
 
-def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
+#: A bonus's text: the mark the running game fills with the bonus's value, then
+#: its unit, then what it does. ``+{`` is a plain amount, ``+{%`` a percentage and
+#: ``}x`` a multiplier (``1 + value / 100``), which the shop shows since 1.23.
+_BONUS_TEXT = re.compile(r"^\+?(?P<mark>[{}])(?P<unit>[%x])?\s*(?P<name>\S.*)$")
+
+
+def _bonus_text(effect: str) -> tuple[str, str]:
+    """What a bonus does and its unit (``flat``, ``percent`` or ``multiplier``) from the game's text.
+
+    Raises:
+        ValueError: The text has a form the shop has not shown before, which
+            would otherwise reach a page with its mark unfilled.
+    """
+    found = _BONUS_TEXT.match(effect)
+    mark, unit = (found["mark"], found["unit"]) if found else (None, None)
+    if found is None or (mark == "}") != (unit == "x") or unit not in (None, "%", "x"):
+        raise ValueError(f"an arcade bonus text this reader does not know: {effect!r}")
+    return found["name"].strip(), "multiplier" if unit == "x" else "percent" if unit == "%" else "flat"
+
+
+def _label_key(label: str) -> tuple[int, int, str]:
+    """A build's label in release order: ``1.20b`` after ``1.20a`` after ``1.20``."""
+    found = re.fullmatch(r"(\d+)\.(\d+)([a-z]*)", label)
+    if found is None:
+        raise ValueError(f"build label {label!r} is not a version")
+    return int(found[1]), int(found[2]), found[3]
+
+
+#: The fields of a bonus a build can change, and so the fields history keeps.
+_VERSIONED = ("bonus", "effect", "unit", "isPercent", "maxBonus", "func", "x1", "x2", "curve")
+
+
+def _history(source: Source, rows: list[dict[str, Any]]) -> None:
+    """Give each bonus a ``history``: its earlier versions and the last rotation each showed.
+
+    ``overrides/wiki/arcade_rotations.toml`` names the first rotation each
+    build shows. For every such build the current build has reached, the
+    bonuses whose wording or curve differ from the build before it keep that
+    build's version with ``through``, the last rotation that showed it, so
+    ``{{ArcadeShop|ids=N|rotation=R}}`` draws the version held at R.
+
+    Raises:
+        ValueError: An entry has no evidence, names no build before it, or
+            names builds the sections do not hold.
+    """
+    entries = sorted(load("arcade_rotations").get("build", []), key=lambda one: _label_key(str(one["build"])))
+    here = _label_key(source.version.version)
+    for entry in entries:
+        if not str(entry.get("why", "")).strip():
+            raise ValueError(f"arcade_rotations: {entry['build']}: no evidence for its first rotation")
+        if _label_key(str(entry["build"])) > here:
+            continue
+        roots = source.version.sections_root
+        after = arcade_shop_rows(Source.for_version(Version(str(entry["build"]), roots)), history=False)
+        before = arcade_shop_rows(Source.for_version(Version(str(entry["before"]), roots)), history=False)
+        through = int(entry["first_rotation"]) - 1
+        for old, new in zip(before, after, strict=False):
+            if any(old[field] != new[field] for field in _VERSIONED):
+                kept = {field: old[field] for field in _VERSIONED if old[field] != new[field]}
+                rows[int(old["order"]) - 1].setdefault("history", []).append({"through": through, **kept})
+
+
+def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any]]:
     """Every bonus the arcade's gold ball shop sells.
 
     ``order`` counts from 1, which is what the wiki numbers its pictures by:
     ``Gold Ball Shop 28.png`` is the 28th, and the game's own row 27.
 
-    ``bonus`` is the game's sentence with its ``+{`` taken off -- the mark is
-    where the running game writes your current total, and the words after it are
-    what the bonus does. ``maxBonus`` is the curve at level 100, and
-    ``isPercent`` says whether the mark stood in front of a ``%``, because a
-    page printing *15* where the game means *15%* has published a wrong number.
+    ``bonus`` is what the bonus does, with the game's mark and its unit taken
+    off -- the mark is where the running game writes your current total.
+    ``effect`` is the game's whole sentence, its mark left for the module to
+    fill from ``curve`` as every other subject's text is. ``unit`` says what the
+    mark stood for: an amount, a percentage or a multiplier (``}x``, shown as
+    ``1 + value / 100``), and ``isPercent`` whether it stood in front of a
+    ``%``, because a page printing *15* where the game means *15%* has
+    published a wrong number. ``maxBonus`` is the curve at level 100.
+    ``history`` holds the versions an earlier build showed (:func:`_history`).
 
     ``costFormula`` is what the next level costs at level ``L``, in the
     calculator gadget's language, and ``costToMax`` is it summed over the
@@ -127,14 +196,15 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(ArcadeBonusRepo).as_list):
         effect = str(one.effect).replace("_", " ").strip()
-        said = effect.removeprefix("+{").strip()
+        said, unit = _bonus_text(effect)
         curve = one.scaling
         rows.append(
             {
                 "order": at + 1,
-                "bonus": said.removeprefix("%").strip() if said.startswith("%") else said,
+                "bonus": said,
                 "effect": effect,
-                "isPercent": 1 if said.startswith("%") else 0,
+                "unit": unit,
+                "isPercent": 1 if unit == "percent" else 0,
                 "maxBonus": whole(curve.at(ARCADE_MAX_LEVEL)) if curve else None,
                 "maxLevel": ARCADE_MAX_LEVEL,
                 "costToMax": _arcade_cost_to_max(at),
@@ -145,6 +215,8 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "curve": _arcade_curve(str(curve.func), whole(curve.x1), whole(curve.x2)) if curve else None,
             }
         )
+    if history:
+        _history(source, rows)
     return rows
 
 

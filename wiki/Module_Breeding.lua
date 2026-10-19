@@ -7,7 +7,7 @@
 -- option.
 --
 -- An article draws a table with {{#invoke:Breeding|<table>}}. The tables:
--- genetics, territories, spices, arena, eggs, hearts, shinyLevels, arenaWaves,
+-- genetics, territories, spices, arena, crucible, eggs, hearts, shinyLevels, arenaWaves,
 -- mobs, upgrades.
 
 local T = require('Module:GameTable')
@@ -104,6 +104,15 @@ layout.spices = {
 -- The game writes the rewards in capitals, a bar for a line break.
 layout.arena = {
     caption = 'Arena Bonuses',
+    columns = {
+        { kind = 'amount', head = 'Rounds Defeated', id = 'rounds', field = 'round', empty = '' },
+        { kind = 'name', head = 'Reward Unlocked', id = 'reward', field = 'reward' },
+    },
+}
+
+-- The Crucible Mode's bonuses: the same rewards, by the best Crucible round.
+layout.crucible = {
+    caption = 'Crucible Bonuses',
     columns = {
         { kind = 'amount', head = 'Rounds Defeated', id = 'rounds', field = 'round', empty = '' },
         { kind = 'name', head = 'Reward Unlocked', id = 'reward', field = 'reward' },
@@ -324,4 +333,20 @@ layout.upgrades = {
     },
 }
 
-return T.subject('Breeding', layout)
+local p = T.subject('Breeding', layout)
+local drawCrucible = p.crucible
+
+-- The Crucible Mode's bonuses, under a line naming the Menagerie unlock that opens the mode.
+function p.crucible(frame)
+    local values = T.values('Breeding', 'crucible')
+    local intro = ''
+    if values.unlock_text then
+        intro = "These bonuses are for the Crucible Mode, opened by the " ..
+            "[[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" .. values.unlock_text .. "'' (Lumi Rank " ..
+            string.format('%d', values.unlock_rank) .. '). ' ..
+            (values.unlock_details and ("''" .. values.unlock_details .. "''") or '') .. '\n\n'
+    end
+    return intro .. drawCrucible(frame)
+end
+
+return p

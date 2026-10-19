@@ -105,7 +105,7 @@ class Menagerie(Subject):
     )
     unlocks = Table(
         MenagerieUnlockRepo, key="number", fields=("text", "odds", "rank", "hover", "cost"),
-        files={"picture_file": UNLOCK_PICTURE},
+        files={"picture_file": UNLOCK_PICTURE}, values="unlock_values",
     )
     boosts = Table(
         MenagerieBoostRepo, key="number", fields=("text", "per_level", "rank", "cost_formula", "first_cost"),
@@ -113,7 +113,9 @@ class Menagerie(Subject):
     )
     ranks = Table("rank_rows", key="rank", values="rank_values")
     jellies = Table(
-        MenagerieJellyRepo, key="colour", fields=("words", "unlock", "rank", "box_label", "box_outputs"),
+        MenagerieJellyRepo, key="colour",
+        fields=("words", "unlock", "rank", "box_label", "box_outputs",
+                "reread_divisor", "reread_spread", "reread_most", "reread_power", "reread_tries"),
         files={"picture_file": "Menagerie {colour} Jellyfish.png"},
     )
     jelly_panels = Table(
@@ -144,6 +146,14 @@ class Menagerie(Subject):
     def cost_after(self, one: MenagerieJellyPanel) -> str | None:
         """What a panel's cost is written after, where it is not in coins: " Obol Fragments"."""
         return None if one.cost_unit in (None, "coins") else one.cost_unit
+
+    def unlock_values(self) -> dict[str, Any]:
+        """The Omega Arcade Ball unlock's calculator: the chance a mob drops a ball as a formula of
+        the balls found ``L`` (the game's rule, before Drop Rarity), and the same written for a reader."""
+        formula = self.source.repo(MenagerieUnlockRepo).omega_chance_formula()
+        if formula is None:
+            return {}
+        return {"omega_chance": formula, "omega_chance_note": formula.replace("L", "balls found")}
 
     def rank_rows(self) -> list[dict[str, Any]]:
         """Each rank, with the unlock and the boost that open at it."""

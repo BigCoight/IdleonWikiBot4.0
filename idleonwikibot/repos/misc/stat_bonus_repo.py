@@ -192,7 +192,9 @@ class StatBonusRepo(Repository[StatBonus]):
         place_names = self._place_names()
         for rule in formulas.rules:
             mine = own(rule)
-            if len({one.term for one in mine.grants}) < LEAST_SOURCES:
+            # A named rule is a stat whatever it reads of its own: a total made of other rules (the
+            # anvil's speed is a bonus rule times Town Skill Production) has no game row of its own.
+            if len({one.term for one in mine.grants}) < LEAST_SOURCES and rule not in names:
                 continue
             grants, includes, unresolved, held, aimed = self._expanded(rule, own, names)
             targets = sorted({one.target for one in grants if one.target} | set(aimed))

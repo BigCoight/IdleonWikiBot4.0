@@ -277,7 +277,8 @@ class SailingShips(Subject):
         "frame_rows",
         key="key",
         notes=False,
-        values={"f_heads": lambda rows: rows[0]["frame_heads"] if rows else []},
+        values={"f_heads": lambda rows: rows[0]["frame_heads"] if rows else [],
+                "f_notes": lambda rows: rows[0]["frame_notes"] if rows else []},
     )
     chests = Table(
         "chest_rows",
@@ -369,10 +370,13 @@ class SailingShips(Subject):
 
     def frame_rows(self) -> list[dict[str, Any]]:
         frames = list(self.source.repo(SailingShipFrameFacts).as_list)
-        heads = [f"{max(1, int(one.level_from))}" + (" (with its grid square)" if one.needs_grid_square else "")
-                 + (" (with its Menagerie unlock)" if one.needs_menagerie_unlock else "")
-                 for one in frames]
-        return [{"key": "image", "what": "Image", "frame_heads": heads,
+        heads = [f"{max(1, int(one.level_from))}" for one in frames]
+        # What a frame waits on besides its level, for the module to put in a tooltip: "" where nothing.
+        notes = [" and ".join(part for part in (
+            "with its grid square" if one.needs_grid_square else "",
+            "Menagerie unlock" if one.needs_menagerie_unlock else "") if part)
+            for one in frames]
+        return [{"key": "image", "what": "Image", "frame_heads": heads, "frame_notes": notes,
                  "frames": [{"tier": int(one.frame) + 1} for one in frames]}]
 
     def chest_rows(self) -> list[dict[str, Any]]:
