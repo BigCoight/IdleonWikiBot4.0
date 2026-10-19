@@ -461,6 +461,17 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     return out, names
 
 
+def grant_entries(source: Source, stat: StatBonus) -> dict[str, dict[str, Any]]:
+    """Each of one stat's bonuses as :func:`bonus_entries` draws it, by the grant's
+    term, with its ``name``, ``repository`` and ``key``."""
+    entries, names = bonus_entries(source, [stat])
+    return {
+        grant.term: {**entries[names[_identity(grant)]], "name": names[_identity(grant)],
+                     "repository": grant.repository, "key": grant.key}
+        for grant in stat.grants if _identity(grant) in names
+    }
+
+
 def _worn_text(row: dict[str, Any]) -> str:
     """What a worn item adds to the stats the game totals over what is worn: each
     field that has an amount, in the order ``bonus_terms.toml`` lists the totals."""

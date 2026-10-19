@@ -42,6 +42,22 @@ systems (towers, library and talents, land rank, markets, snail, sneaking,
 coral pillar, shiny); pictures; issue #2's traces; overrides; issue #6's later
 items; the text-against-effect command.
 
+*The maintainer, 2026-10-20.*
+
+**785. A calculator whose max a source raises without a top has no cap.**
+Divinity's blessing max is 100 + Threadhead 80 + Big Blessings up to 30 +
+Pointed Prism 25 + Sharpened Axe 25 + Coral Kid upgrade 2's 2 per level, which
+has no most; the Blessing and Minor Link level box takes any level and the cost
+column drops its "to max" line. Where every source has a top, the cap is the
+base plus every source at its most.
+
+**786. One shared reader and one shared module for max levels.** A bot helper
+reads a formula's sources from `StatBonusRepo` (named, with the game's text)
+and each source's value from its own row (a flat amount, or a per-level value
+up to a most); each subject publishes a `maxLevels` values block; the new
+`Module:Max Level` draws the list in an article's text. A source the game
+names nowhere is named by its system and number.
+
 ## Rules the survey settled (game facts, not choices)
 
 - The rotation's swap follows the code, not the Bling's text: index 21-23 of

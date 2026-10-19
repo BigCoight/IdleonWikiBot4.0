@@ -10,13 +10,19 @@
   Divinity level and the most it approaches), and its blessing: the game's
   text, its curve by blessing level, its most level, and its price in the
   currency it is paid in: the next level's at ``L`` (``costFormula``) and
-  every level's to the most.
+  every level's to the most. The most is the base and every source that
+  raises it at its most (``max_levels``, :mod:`core.wiki.max_levels`); a
+  source with no top leaves the most, and the total, empty.
 
 """
 
 from __future__ import annotations
 
+import functools
+from typing import Any
+
 from idleonwikibot.core.wiki.cost_formula import geometric
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
@@ -24,6 +30,9 @@ from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
 from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
+
+#: The rule that raises every blessing's max level past its base.
+BLESSING_MAX = "Divinity.BlessingMaxLV"
 
 #: The wiki's file for a god's name where it spells the god as the game does not.
 GOD_FILES = {"Kattlekruk": "Kattlecruk"}
@@ -76,6 +85,8 @@ class Divinity(Subject):
         files={"name_file": "Divine Name- {god_file}.png"},
     )
 
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+
     def gods(self) -> list[DivinityGod]:
         """Every god, in the game's order."""
         return [one for one in self.source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
@@ -87,10 +98,26 @@ class Divinity(Subject):
         """The next blessing level's price at level ``L``: ``baseCost × increment^L``."""
         return geometric(float(one.blessing_base_cost), float(one.blessing_increment))
 
+    @functools.cached_property
+    def _blessing_max(self) -> dict[str, Any]:
+        return max_level(self.source, BLESSING_MAX)
+
+    def blessing_max_level(self, one: DivinityGod) -> int | None:
+        """The blessing's most level with every source at its most; None where a source has no top."""
+        most = self._blessing_max["most"]
+        return None if most is None else int(most)
+
     def total_cost(self, one: DivinityGod) -> float | None:
-        """Every blessing level's price, from none to the most."""
-        most = one.blessing_max_level
+        """Every blessing level's price, from none to the most; None where the most has no top."""
+        most = self.blessing_max_level(one)
         return None if most is None else sum(one.blessing_cost_at(level) for level in range(most))
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises the blessings' max level past its base (:mod:`core.wiki.max_levels`)."""
+        return {"blessing": self._blessing_max}
 
     def cost_format(self, one: DivinityGod) -> str:
         return COST_FORMATS.get(one.blessing_currency or "", "game")

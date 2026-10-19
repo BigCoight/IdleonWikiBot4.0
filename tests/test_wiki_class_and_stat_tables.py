@@ -92,12 +92,14 @@ def test_divinity_gods_grant_what_their_bonus_index_names(extracted: Callable[[s
     assert gods["Arctis"]["granted_major"].startswith("This character is always active within the Lab Mainframe")
     assert gods["Flutterbis"]["granted_passive"] == "+{% skill exp"
     assert gods["Flutterbis"]["passive_curve"] == {"kind": "decay", "x1": 150, "x2": 60}
-    # A blessing is priced base × increment^level in its god's currency, up to level 100:
-    # Arctis's every level to 100 is 10 × (1.15^100 − 1) ÷ 0.15 Treasure.
+    # A blessing is priced base × increment^level in its god's currency. Its max
+    # level has no top (a Coral Kid upgrade raises it 2 a level, with no most), so
+    # it publishes no max and no total to the max.
     blessings = {one["name"]: one for one in expanded(tables["blessings"])}
     arctis = blessings["Arctis"]
-    assert (arctis["blessing_currency"], arctis["blessing_max_level"], round(arctis["total_cost"])) == (
-        "Treasure", 100, 78287497)
+    assert (arctis["blessing_currency"], arctis.get("blessing_max_level"), arctis.get("total_cost")) == (
+        "Treasure", None, None)
+    assert arctis["cost_formula"] == "10 * pow(1.15, L)"
     assert [blessings[name]["blessing_currency"] for name in ("Snehebatu", "Harriep", "Omniphau")] == [
         "Bits", "Coins", "Atoms"]
     # The wiki's file for Kattlekruk's name spells it Kattlecruk.
