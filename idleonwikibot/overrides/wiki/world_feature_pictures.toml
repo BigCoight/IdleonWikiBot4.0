@@ -508,34 +508,9 @@ feature = "Whale"
 file = "Whallamus.gif"
 
 [[picture]]
-area = "Shimmerfin Grove"
-feature = "Wavey Wayne"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Refraction Bend"
-feature = "Equinox Broadbass"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Doodle Reef"
-feature = "Doodlefish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
 area = "Doodle Reef"
 feature = "Ancient Seaweed"
 file = "Ancient Seaweed_Tree.png"
-
-[[picture]]
-area = "Seaweed Street"
-feature = "Eamsy Earl"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Barnacle Curb"
-feature = "Shellslug"
-file = "World 7 Embargo.gif"
 
 [[picture]]
 area = "Barnacle Curb"
@@ -544,28 +519,13 @@ file = "Dancing Coral.gif"
 
 [[picture]]
 area = "Balloon Bay"
-feature = "Balloonfish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Balloon Bay"
 feature = "Prehistrium"
 asset = "assets/data/Prehistrium.png"
 
 [[picture]]
 area = "The Clamworks"
-feature = "Noble Clam"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "The Clamworks"
 feature = "Musselini"
 file = "Mr._Musselini.png"
-
-[[picture]]
-area = "Plastic Basin"
-feature = "Litterfish"
-file = "World 7 Embargo.gif"
 
 [[picture]]
 area = "Plastic Basin"
@@ -578,121 +538,12 @@ feature = "Skull"
 file = "Billroy.gif"
 
 [[picture]]
-area = "Puffpuff Overpass"
-feature = "Pufferblob"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Pinpoint Summit"
-feature = "Demonblub"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Middle of Nowhere"
-feature = "Spearfish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Coralcave Outskirts"
-feature = "Coralcave Crab"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Coralcave Perimeter"
-feature = "Coralcave Guardian"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Ancient Fissure"
-feature = "Ancientfish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Minefield"
-feature = "Boomy Mine"
-file = "World 7 Embargo.gif"
-
-[[picture]]
 area = "Blunder Hills"
 feature = "Bort"
 none = true
-
-[[picture]]
-area = "Dreadnaught Chamber"
-feature = "Dreadnaught Captain"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Sushi Perimeter"
-feature = "Eggroll"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Pirate Upper Deck"
-feature = "Glimbo"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "The Glowing Underbelly"
-feature = "Glowfish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Jellofish Fields"
-feature = "Jellofish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Jellofish Fields"
-feature = "Jelly"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Where the Kelp Meets Trench"
-feature = "Kelpfish"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Trench Precipice"
-feature = "Mantaray"
-file = "World 7 Embargo.gif"
 
 [[picture]]
 area = "YumYum Islands"
 feature = "Medium Fish"
 none = true
 
-[[picture]]
-area = "Minefield"
-feature = "Minehead"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Pirate Mess Hall"
-feature = "Pirate Deckhand"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Pirate Upper Deck"
-feature = "Pirate Underling"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Seaweed Street"
-feature = "Snootie"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Sushi Perimeter"
-feature = "Sushi Station"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Trench Precipice"
-feature = "The Button"
-file = "World 7 Embargo.gif"
-
-[[picture]]
-area = "Deep End of the Koipond"
-feature = "Trench Fish"
-file = "World 7 Embargo.gif"

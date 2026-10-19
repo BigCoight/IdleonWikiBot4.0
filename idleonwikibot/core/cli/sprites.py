@@ -5,7 +5,8 @@ animations the game's own markers divide that strip into, as GIFs, beside the
 sheet in ``images/Enemies/Sprites/<world>/``.
 
 The NPCs are cut in the same run and reported separately, into
-``images/Npc/Sprites/``. They are a different job wearing the same coat: a
+``images/Npc/Sprites/``, and so is the scenery (a forge, a chest, a shop, the
+reef's fish), into ``images/Scenery/Sprites/<actor type>/``. They are a different job wearing the same coat: a
 monster's strip has to have its grid worked out and its three animations found
 by two markers, while an NPC animation states its own grid and is one animation
 whole. See :mod:`store.npcs`.
@@ -30,7 +31,11 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.images import NoPictures, Pictures
-from idleonwikibot.core.store.npcs import NoNpcs, export_version_npcs
+from idleonwikibot.core.store.npcs import (
+    NoNpcs,
+    export_version_npcs,
+    export_version_scenery,
+)
 from idleonwikibot.core.store.sprites import export_version_sprites, write_report
 
 
@@ -123,5 +128,17 @@ def run(args: argparse.Namespace) -> int:
     except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
         return fail(error)
     print(npcs.render())
+    try:
+        bar = counter("scenery")
+        scenery = export_version_scenery(
+            Pictures(archive, ImageCache(), pak, manifest),
+            version,
+            args.exported_root / args.version,
+            progress=bar,
+        )
+    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+        return fail(error)
+    for one in scenery:
+        print(one.render().replace("NPC animations", "scenery animations"))
     return 0
 

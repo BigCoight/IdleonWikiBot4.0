@@ -98,15 +98,28 @@ class NpcExport:
         )
 
 
+#: The actor types the world's scenery is drawn as (a forge, a chest, a shop, the reef's fish),
+#: each cut like the NPCs into ``Scenery/Sprites/<actor type>/``.
+SCENERY_ACTORS = ("Scenery", "Scenery2", "Scenery3")
+
+#: The folder the scenery animations go in.
+SCENERY_CATEGORY = "Scenery"
+
+
 def npc_sprite(source: bytes, pak: Pak) -> Sprite:
-    """The sprite the resource table says the NPCs are drawn with.
+    """The sprite the resource table says the NPCs are drawn with."""
+    return actor_sprite(source, pak, NPC_ACTOR)
+
+
+def actor_sprite(source: bytes, pak: Pak, actor: str) -> Sprite:
+    """The sprite the resource table says the actor type ``actor`` is drawn with.
 
     Args:
         source: The bundle, for the format's type declarations.
         pak: The packed blob holding ``resources.mbs``.
 
     Raises:
-        NoNpcs: If no actor type is called :data:`NPC_ACTOR`, or its sprite is
+        NoNpcs: If no actor type is called ``actor``, or its sprite is
             not in the table. Raised rather than falling back to a sprite id:
             the name is the whole claim, and a build that renamed the actor type
             should stop this rather than have it export whatever sprite 84 has
@@ -118,15 +131,15 @@ def npc_sprite(source: bytes, pak: Pak) -> Sprite:
             continue
         catalogue = read_catalogue(pak.read(asset), read_typedefs(parse(source)))
         for one in catalogue.actor_types.values():
-            if one.name == NPC_ACTOR:
+            if one.name == actor:
                 sprite = catalogue.sprites.get(one.sprite_id)
                 if sprite is None:
                     raise NoNpcs(
-                        f"Actor type {one.id} is called {NPC_ACTOR} and names "
+                        f"Actor type {one.id} is called {actor} and names "
                         f"sprite {one.sprite_id}, which the table does not hold."
                     )
                 return sprite
-        raise NoNpcs(f"No actor type in the resource table is called {NPC_ACTOR}.")
+        raise NoNpcs(f"No actor type in the resource table is called {actor}.")
     raise NoNpcs("The asset manifest does not list the resource table.")
 
 
@@ -136,7 +149,32 @@ def export_version_npcs(
     destination: Path,
     progress: Progress | None = None,
 ) -> NpcExport:
-    """Write every NPC's animation as a GIF.
+    """Write every NPC's animation as a GIF: :func:`export_version_actor` for the NPCs."""
+    return export_version_actor(pictures, version, destination, NPC_ACTOR, NPC_CATEGORY, progress=progress)
+
+
+def export_version_scenery(
+    pictures: Pictures,
+    version: ArchivedVersion,
+    destination: Path,
+    progress: Progress | None = None,
+) -> list[NpcExport]:
+    """Write every scenery animation as a GIF, each actor type into its own folder."""
+    return [export_version_actor(pictures, version, destination, actor, SCENERY_CATEGORY, actor, progress)
+            for actor in SCENERY_ACTORS]
+
+
+def export_version_actor(
+    pictures: Pictures,
+    version: ArchivedVersion,
+    destination: Path,
+    actor: str,
+    category: str,
+    subfolder: str | None = None,
+    progress: Progress | None = None,
+) -> NpcExport:
+    """Write every animation of the actor type ``actor`` as a GIF, into
+    ``images/<category>/Sprites/[<subfolder>/]``.
 
     Args:
         pictures: Where art can be found on this machine.
@@ -154,9 +192,9 @@ def export_version_npcs(
     pak = pictures.pak or Pak(
         data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label
     )
-    sprite = npc_sprite(source, pak)
+    sprite = actor_sprite(source, pak, actor)
     read = picture_source(pictures, entry, version.read(Artefact.ASSETS)).read
-    root = destination / IMAGES_DIR / NPC_CATEGORY / SPRITES
+    root = destination / IMAGES_DIR / category / SPRITES / (subfolder or "")
     result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
     root.mkdir(parents=True, exist_ok=True)
 
