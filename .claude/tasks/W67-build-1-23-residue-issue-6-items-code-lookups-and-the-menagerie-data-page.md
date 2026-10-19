@@ -48,3 +48,11 @@ The Coral Reef sort and sprite are in W62 (pictures read from the game), not her
 ## Acceptance
 
 Each open item done, or listed with why it stays open; issue #6's boxes ticked as their items land. **CHECK, DON'T RECALL.**
+
+---
+
+## Also from issue #6 (read 2026-10-19, later)
+
+- `Module:SailingShips/data.json`, Ships `f_heads`: the parenthesised parts become tooltips so columns stay narrow: `400 {{Tooltip|(with its grid square)|*}}`, `600 {{Tooltip|(with its grid square and Menagerie unlock)|*}}`.
+- Sailing, Sailing Bonuses: a Sailing Loot Value section (1.23 makes the captains' LOOT bonus its own multiplier).
+- Construction, Tiny Cogs: under the tiers table, how bonuses raise the chance of a higher-tier cog, the formula, and every source that does, from the game's code.
