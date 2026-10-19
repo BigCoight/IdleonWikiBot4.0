@@ -8,7 +8,8 @@
 --
 -- p.store  emits one ArcadeShopStore per bonus. Data:Arcade calls this, and
 --          that is what fills the ArcadeShop Cargo table.
--- p.shop   draws a named set of bonuses as a grid, for a shop rotation.
+-- p.shop   draws a named set of bonuses as a grid, for a shop rotation. `rotation=`
+--          draws each bonus as that rotation showed it (a bonus's `history`).
 -- p.count  how many bonuses the shop holds.
 -- p.buckets every bucket's rewards, one tab each: amount, reward, chance. An
 --          item reward is a row per item it can hand out, at its share of the
@@ -66,6 +67,32 @@ local function commas(number)
     return said
 end
 
+-- A bonus as the given rotation showed it: the earliest `history` entry that ends
+-- at or after the rotation replaces the fields it names, and a bonus no entry
+-- covers (or a call with no rotation) is as it is now.
+local function atRotation(row, rotation)
+    if not rotation then return row end
+    local best
+    for _, entry in ipairs(row.history or {}) do
+        if entry.through >= rotation and (not best or entry.through < best.through) then best = entry end
+    end
+    if not best then return row end
+    -- A row's fields the data publishes once are found through its metatable, so it is
+    -- layered rather than copied.
+    local shown = setmetatable({}, { __index = row })
+    for key, value in pairs(best) do shown[key] = value end
+    return shown
+end
+
+-- The bonus at level 100 in its unit: an amount, a percentage, or a multiplier
+-- (the game's `}x`, one plus the value in hundredths).
+local function mostBonus(row)
+    local value = tonumber(row.maxBonus) or 0
+    if row.unit == 'multiplier' then return T.amount(1 + value / 100) .. 'x' end
+    if row.unit == 'percent' then return T.amount(value) .. '%' end
+    return T.amount(value)
+end
+
 -- How many cards a row holds. Nine bonuses are on offer at once, so a rotation
 -- is three of these.
 local ACROSS = 3
@@ -91,19 +118,12 @@ function p.shop(frame)
             '<code>ids=1,2,8</code>.</span>'
     end
 
-    local wanted = {}
-    for _, one in ipairs(ids) do wanted[#wanted + 1] = tostring(one) end
-    local ok, rows = pcall(mw.ext.cargo.query, 'ArcadeShop',
-        'Ordering,Bonus,MaxBonus,IsPercent,MaxLevel,CostToMax',
-        {
-            where = 'Ordering IN (' .. table.concat(wanted, ',') .. ')',
-            limit = tostring(#ids),
-        })
-    if not ok or not rows or #rows == 0 then return '' end
-
+    -- The bonuses as the data holds them: a bonus keeps the versions earlier
+    -- builds showed, each with the last rotation that showed it.
+    local rotation = tonumber(frame.args.rotation)
     local byId = {}
-    for _, row in ipairs(rows) do
-        if row.Ordering ~= nil then byId[tonumber(row.Ordering)] = row end
+    for _, row in ipairs(T.rows('Arcade', 'bonuses')) do
+        byId[row.order] = atRotation(row, rotation)
     end
 
     -- The rotations page shows the newest open and the rest collapsed, so the
@@ -130,18 +150,16 @@ function p.shop(frame)
             rows[#rows + 1] = { key = tostring(id), cells = {
                 bonus = '<span class="error">no bonus ' .. tostring(id) .. '</span>' } }
         else
-            local most = tostring(row.MaxBonus or '')
-            if tostring(row.IsPercent) == '1' then most = most .. '%' end
             rows[#rows + 1] = { key = tostring(id), cells = {
-                icon = '[[File:Gold Ball Shop ' .. tostring(row.Ordering) .. '.png|' .. ICON .. '|link=]]',
-                bonus = "'''" .. tostring(row.Bonus or '') .. "'''",
+                icon = '[[File:Gold Ball Shop ' .. tostring(row.order) .. '.png|' .. ICON .. '|link=]]',
+                bonus = "'''" .. tostring(row.bonus or '') .. "'''",
                 -- No max level on a card: it is 100 for every bonus in the
                 -- shop. `MaxLevel` is in Cargo for a page that wants to state
                 -- it once.
-                most = most,
+                most = mostBonus(row),
                 -- No ball beside the number: the wiki has no file for a plain
                 -- gold ball, and a red link is worse than a bare figure.
-                cost = commas(row.CostToMax),
+                cost = commas(row.costToMax),
             } }
         end
     end
@@ -184,14 +202,18 @@ function p.all(frame)
         -- one empty row behind in the table every time -- it clears on the next
         -- `Special:RecreateCargoData` -- and drawing it would put a blank line
         -- and a red picture link in the middle of the shop.
-        if row.Ordering ~= nil and tostring(row.Ordering) ~= '' then
-            local most = tostring(row.MaxBonus or '')
-            if tostring(row.IsPercent) == '1' then most = most .. '%' end
-            local one = byOrder[tonumber(row.Ordering)] or {}
-            -- The game's sentence with its mark filled by the curve: +{1 per level} Base Damage.
-            local effect = one.curve and tostring(one.effect or ''):gsub('{', function()
-                return PerLevel.text(one.curve)
-            end, 1) or ''
+        -- Nor is a row the data no longer holds (a bonus the game dropped, or one it has not named).
+        if row.Ordering ~= nil and tostring(row.Ordering) ~= '' and byOrder[tonumber(row.Ordering)] then
+            local one = byOrder[tonumber(row.Ordering)]
+            local most = mostBonus(one)
+            -- The game's sentence with its mark filled by the curve: +{1 per level} Base Damage,
+            -- and for a multiplier ({1 + 0.15 per level}x Trapping Critters).
+            local effect = ''
+            if one.curve then
+                effect = tostring(one.effect or ''):gsub('[{}]', function(mark)
+                    return PerLevel.text(one.curve, mark == '}' and 'multi' or 'value')
+                end, 1)
+            end
             -- Typed a level, the costs show under the bonus, so a narrow screen reads
             -- the box, the bonus and its costs without scrolling the table sideways.
             if one.costFormula then
@@ -199,7 +221,7 @@ function p.all(frame)
                     note = 'Before the Gold Ball Stamp.' })
             end
             drawn[#drawn + 1] = { key = tostring(row.Ordering), maxLevel = one.maxLevel, cells = {
-                bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(row.Bonus or '') .. '}}',
+                bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(one.bonus or row.Bonus or '') .. '}}',
                 effect = effect,
                 most = most, cost = commas(row.CostToMax),
                 buying = buying[tonumber(row.Ordering)] and 'Purchasable' or '',
