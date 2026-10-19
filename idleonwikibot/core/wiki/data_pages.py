@@ -30,12 +30,16 @@ that is not valid JSON is refused there rather than published broken here.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
+from dataclasses import dataclass, field
+from functools import partial
 
 from idleonwikibot import subjects as subjects_package
+from idleonwikibot.core.wiki import reads_map
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, discover
+from idleonwikibot.repos.reads import Reads, recording
 from idleonwikibot.subjects import (
     enemy,
     item,
@@ -107,6 +111,15 @@ def declared() -> list[type[Subject]]:
     return discover(subjects_package)
 
 
+def _wanted(title: str | None, only: str | None, titles: Collection[str] | None) -> bool:
+    """Whether a page is built: named by ``titles`` when given, and by ``only`` as a part of its title."""
+    if title is None:
+        return True
+    if titles is not None and title not in titles:
+        return False
+    return not only or only.lower() in title.lower()
+
+
 def pages(source: Source, version: str, only: str | None = None) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -116,14 +129,93 @@ def pages(source: Source, version: str, only: str | None = None) -> list[DataPag
     anything new about should not appear in a diff.
 
     Args:
-        only: The text ``--only`` names, or None. A builder in `ON_REQUEST`, or a
-            subject built on request, runs only when this text is in its page's title.
+        only: The text ``--only`` names, or None. **Only the pages whose title holds it
+            are built**; a builder in `ON_REQUEST`, or a subject built on request,
+            runs only when this text is in its page's title.
     """
     wanted = (only or "").lower()
     built = [
         build(source, version)
         for build in BUILDERS
-        if build not in ON_REQUEST or (wanted and wanted in ON_REQUEST[build].lower())
+        if (build not in ON_REQUEST or (wanted and wanted in ON_REQUEST[build].lower()))
+        and _wanted(reads_map.builder_title(build), only, None)
     ]
     return built + [subject(source, version).page() for subject in declared()
-                    if not subject.on_request or (wanted and wanted in subject.title().lower())]
+                    if (not subject.on_request or (wanted and wanted in subject.title().lower()))
+                    and _wanted(subject.title(), only, None)]
+
+
+@dataclass
+class Built:
+    """The pages one run built, those it refused, those it left alone, and what each read."""
+
+    pages: list[DataPage] = field(default_factory=list)
+    #: A page's title to why it could not be built; one refused never stops another.
+    refused: dict[str, str] = field(default_factory=dict)
+    #: A page's title to the code fact it read that the build lacks (the page is built, but not to be sent).
+    broken: dict[str, list[str]] = field(default_factory=dict)
+    reads: reads_map.ReadsMap = field(default_factory=reads_map.ReadsMap)
+
+
+def titles_of(only: str | None = None) -> list[str]:
+    """The title of every page the project can build, narrowed by ``only``; a builder with no literal title is left out."""
+    found = [reads_map.builder_title(one) for one in BUILDERS if one not in ON_REQUEST]
+    found += [one.title() for one in declared() if not one.on_request]
+    return sorted(t for t in found if t and _wanted(t, only, None))
+
+
+def _subject_page(subject: type[Subject], source: Source, version: str) -> DataPage:
+    return subject(source, version).page()
+
+
+def build_each(
+    source: Source,
+    version: str,
+    only: str | None = None,
+    titles: Collection[str] | None = None,
+) -> Built:
+    """Build the pages, each inside a recorder, one at a time.
+
+    **A page that cannot be built is refused and the others still build**: a subject
+    reading something this build lacks stops its own page only. A page whose reads
+    include a code fact the build lacks is built and listed in ``broken``.
+
+    Args:
+        only: As for :func:`pages`.
+        titles: Build just these pages (a page not named is neither built nor refused).
+    """
+    done = Built()
+    wanted = (only or "").lower()
+    work: list[tuple[str | None, object, Callable[[], DataPage]]] = []
+    for build in BUILDERS:
+        if build in ON_REQUEST and not (wanted and wanted in ON_REQUEST[build].lower()):
+            continue
+        work.append((reads_map.builder_title(build), build, partial(build, source, version)))
+    for subject in declared():
+        if subject.on_request and not (wanted and wanted in subject.title().lower()):
+            continue
+        work.append((subject.title(), subject, partial(_subject_page, subject, source, version)))
+    for title, owner, run in work:
+        if not _wanted(title, only, titles):
+            continue
+        reads = Reads()
+        try:
+            with recording(reads):
+                page = run()
+        except Exception as error:  # noqa: BLE001 -- any failure of one subject is that page's refusal
+            done.refused[title or str(getattr(owner, "__name__", "?"))] = f"{type(error).__name__}: {error}"
+            continue
+        done.pages.append(page)
+        done.reads.pages[page.title] = reads
+        reads_map.record_code(done.reads, page.title, owner, {})
+    classes = {type(one).__name__: type(one) for one in source.loader.built()}
+    done.reads.repositories = dict(source.loader.repo_reads)
+    for name, cls in classes.items():
+        done.reads.repository_modules[name] = cls.__module__
+        done.reads.hashes[cls.__module__] = reads_map.module_hash(cls.__module__)
+    done.reads.framework = reads_map.framework_hash()
+    done.reads.overrides = reads_map.overrides_hash()
+    for title in done.reads.pages:
+        if gone := reads_map.broken_facts(done.reads.closure(title)):
+            done.broken[title] = gone
+    return done

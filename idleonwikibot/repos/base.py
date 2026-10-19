@@ -42,6 +42,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.never_shown import NeverShown
 from idleonwikibot.repos.overrides import is_placeholder
+from idleonwikibot.repos.reads import Reads, note_fact, note_repository, recording
 from idleonwikibot.repos.version import Version
 
 #: Where a repository's rows come from, as the export stamps it.
@@ -231,6 +232,12 @@ class Repository[T: Model](ABC):
         return self.version.section(name)
 
     def fact[M: BaseModel](self, fact: Fact[M]) -> M | None:
+        """The record ``fact`` holds for this build, as its model, or ``None``; the ask is recorded."""
+        held = self._read_fact(fact)
+        note_fact(fact.name, held is not None)
+        return held
+
+    def _read_fact[M: BaseModel](self, fact: Fact[M]) -> M | None:
         """The record ``fact`` holds for this build, as its model, or ``None``.
 
         **A build extracted before a fact existed has no record of it**, and is
@@ -612,6 +619,8 @@ class Loader:
         self.version = version
         self._built: dict[type[Repository[Any]], Repository[Any]] = {}
         self._building: list[str] = []
+        #: What each built repository read: its dependencies, sections and code facts.
+        self.repo_reads: dict[str, Reads] = {}
 
     @classmethod
     def for_version(cls, version: Version) -> Loader:
@@ -630,23 +639,27 @@ class Loader:
             DependencyCycle: If the repository is already being built further up
                 this call, with the whole chain in the message.
         """
+        name = repo_cls.__name__
+        note_repository(name)
         if repo_cls in self._built:
             return self._built[repo_cls]
 
-        name = repo_cls.__name__
         if name in self._building:
             raise DependencyCycle([*self._building, name])
         self._building.append(name)
+        own = Reads()
         try:
-            instance = repo_cls(self.version)
-            for attribute, dependency in repo_cls.dependencies().items():
-                setattr(instance, attribute, self.get(dependency))
-            for attribute, dependency in repo_cls.optional_dependencies().items():
-                present = dependency(self.version).sections_present()
-                setattr(instance, attribute, self.get(dependency) if present else None)
-            instance.build()
+            with recording(own):
+                instance = repo_cls(self.version)
+                for attribute, dependency in repo_cls.dependencies().items():
+                    setattr(instance, attribute, self.get(dependency))
+                for attribute, dependency in repo_cls.optional_dependencies().items():
+                    present = dependency(self.version).sections_present()
+                    setattr(instance, attribute, self.get(dependency) if present else None)
+                instance.build()
         finally:
             self._building.pop()
+            self.repo_reads[name] = own
 
         self._built[repo_cls] = instance
         return instance
