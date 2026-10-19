@@ -650,3 +650,10 @@ name = "tempest_ring_glyphs"
 sample = ["抢", "抠", "扯"]
 system = "Tempest"
 interface = true
+
+# The round each Crucible Mode bonus unlocks at (the `crucible_rules` fact names
+# this list's place in the code); the Arena's own list is entry 53.
+[[entry]]
+index = 115
+name = "round_for_crucible_unlock_bonus"
+sample = ["5", "10", "15"]
