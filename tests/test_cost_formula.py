@@ -128,6 +128,17 @@ def test_a_number_is_written_in_full_for_the_gadget() -> None:
     assert cost_formula.number(-3.0) == "(0 - 3)"
 
 
+def test_a_folded_formula_drops_what_reads_no_name_and_keeps_its_value() -> None:
+    # A rule written with each discount at none carries `1 / (1 + 0 / 100)` factors.
+    rule = "1 / (1 + 0 / 100) * ((20 * pow(10 + 3 * promotion, 1 - 1)) / 5 * pow(5, L) + (2 * L + pow(L, 1.5)))"
+    shown = cost_formula.folded(rule)
+    assert shown == "4 * pow(5, L) + (2 * L + pow(L, 1.5))"
+    for level in (0, 7, 30):
+        assert cost_formula.at(shown, level, {"promotion": 2}) == cost_formula.at(rule, level, {"promotion": 2})
+    assert cost_formula.folded("Multikill / 1000 * 1 * level") == "Multikill / 1000 * level"
+    assert cost_formula.folded("-(2) * L + 0 * pow(L, 3)") == "(0 - 2) * L"
+
+
 @pytest.mark.parametrize("formula", ["L ** 2", "x + 1", "1e7 * L", "round(L)", "L if L else 1", "-L < 2"])
 def test_what_the_gadget_cannot_read_is_refused(formula: str) -> None:
     # `round` is refused on purpose: the gadget's takes halves away from zero,
@@ -476,7 +487,7 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
         pytest.skip("1.22's facts predate clamworks_cost_rules: extract --facts-only --version 1.22")
     for _key, one in repo.items():
         position, growth = int(one.index), float(one.cost_growth)
-        formula = clamworks.cost_formula(position, growth)
+        formula = clamworks.cost_formula(rules, position, growth)
         for promotion in (0, 3):
             requirement = rules["Clam_PearlUpgReq"].run(position, 0, bindings={"OptionsListAccount": {464: promotion}})
             for level in (0, 10, 25):

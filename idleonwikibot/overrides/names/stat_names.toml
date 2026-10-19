@@ -647,6 +647,10 @@ rule = "TrappingStuffs.TotalRareChance"
 name = "Shiny Critter Chance"
 
 [[stat]]
+rule = "TrappingStuffs.RareBonusOnOpen"
+name = "Shiny Critter Chance When Collected"
+
+[[stat]]
 rule = "MaxCapacity.AllCapBonuses"
 name = "Carry Capacity"
 

@@ -50,7 +50,10 @@ from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world3.refinery_unlock_facts import RefineryUnlockFacts
 from idleonwikibot.repos.world3.tiny_cog_bonus_facts import TinyCogBonusFacts
+from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
+from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
+from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 
 
 def _board(source: Source, kind: str) -> list[list[Any]]:
@@ -73,12 +76,38 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
     # With the Menagerie unlock that adds a climb the tiers' chances change and one more tier is reached.
     unlocked = roll.tier_chances(unlocked=True) if roll.climb_unlock is not None else []
     unlock = source.repo(MenagerieUnlockRepo).by_key.get(str(roll.climb_unlock)) if unlocked else None
+    # At the start cap every cog starts at its highest start tier, the most any bonus gives.
+    most = roll.tier_chances(bonus=100 * roll.start_cap, unlocked=True)
     return {
         "kinds": roll.kinds,
-        "tiers": [{"tier": at, "chance": chance, "chanceUnlocked": unlocked[at - 1] if unlocked else None}
+        "tiers": [{"tier": at, "chance": chance, "chanceUnlocked": unlocked[at - 1] if unlocked else None,
+                   "chanceMost": most[at - 1]}
                   for at, chance in enumerate(roll.tier_chances(), start=1)],
+        "start": _tiny_cog_start(source, roll),
         "unlock": None if unlock is None else {"text": str(unlock.text), "details": unlock.hover, "rank": unlock.rank},
         "bonuses": [bonuses[kind] for kind in sorted(bonuses)],
+    }
+
+
+def _tiny_cog_start(source: Source, roll: Any) -> dict[str, Any]:
+    """What lifts a new Tiny Cog's start tier: the roll's Research square and Jelly Operation bonus.
+
+    ``Grid_Bonus`` multiplies a square's bonus by the research shape over it (any shape's
+    bonus, ``1 + Research[5][shape] / 100``) and by the multiplier of all grid bonuses.
+    """
+    square = source.repo(ResearchGridBonusRepo).by_key.get(str(roll.grid_bonus))
+    jelly = source.repo(JellyObstructionRepo).by_key.get(str(roll.jelly_bonus))
+    assert square is not None and jelly is not None, "the tiny cog roll names a square or obstruction no repository holds"
+    shapes = [float(one.bonus) for one in source.repo(ResearchShapeRepo).as_list]
+    return {
+        "startCap": roll.start_cap,
+        "climbs": roll.climbs,
+        "climbChance": float(roll.climb_chance),
+        "tierCap": roll.tier_cap,
+        "square": {"name": str(square.name), "perLevel": float(square.bonus_per_level),
+                   "maxLevel": int(square.max_level)},
+        "shapes": [1 + min(shapes) / 100, 1 + max(shapes) / 100] if shapes else None,
+        "jelly": {"name": str(jelly.name), "bonus": float(jelly.bonus_amount)},
     }
 
 
@@ -185,7 +214,7 @@ class Construction(Subject):
         "tiny_cog_rows",
         key="tier",
         notes=False,
-        values={"k_heads": lambda rows: rows[0]["kind_heads"] if rows else []},
+        values={"k_heads": lambda rows: rows[0]["kind_heads"] if rows else [], "start": "tiny_cog_start"},
     )
     jewelCogs = Table("jewel_rows", key="name", notes=False, files={"type_file": "{name}.png"})
     # A tier rolls a body of rank 0 to its most; the broken body on every tier.
@@ -235,13 +264,18 @@ class Construction(Subject):
             multipliers = [kind["multipliers"][at] if at < len(kind["multipliers"]) else None for kind in kinds]
             unlock = cogs["unlock"]
             out.append({"tier": one["tier"], "tier_shown": f"T{int(one['tier'])}", "chance": one["chance"],
-                        "chance_unlocked": one["chanceUnlocked"],
+                        "chance_unlocked": one["chanceUnlocked"], "chance_most": one["chanceMost"],
                         "unlock_text": unlock["text"] if unlock else None,
                         "unlock_details": unlock["details"] if unlock else None, "unlock_rank": unlock["rank"] if unlock else None,
                         "kind_heads": heads,
                         "multipliers": [f"{float(multi):.10g}x" if multi is not None else "&mdash;"
                                         for multi in multipliers]})
         return out
+
+    def tiny_cog_start(self, rows: list[dict[str, Any]]) -> dict[str, Any]:
+        """What lifts a new cog's start tier, and the rule the module writes out."""
+        start: dict[str, Any] = _tiny_cogs(self.source)["start"]
+        return start
 
     def jewel_rows(self) -> list[dict[str, Any]]:
         return [
