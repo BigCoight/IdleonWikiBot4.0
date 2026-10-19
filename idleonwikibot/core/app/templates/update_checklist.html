@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Update checklist{% endblock %}
+{% block content %}
+<h1>Update checklist{% if label %} -- {{ label }}{% endif %}</h1>
+<p class="dim"><a href="/report{% if label %}?version={{ label|urlencode }}{% endif %}">Update day</a></p>
+{% if text %}
+<pre class="checklist">{{ text }}</pre>
+<p class="dim">Written by <code>update-checklist --version {{ label }}</code> to <code>{{ path }}</code>. Run it again to refresh.</p>
+{% else %}
+<div class="note">
+  <p>No checklist has been written for this build.</p>
+  <p class="actions"><a class="button" href="/commands/update-checklist">Run <code>update-checklist</code></a>
+     <span class="dim">or <code>python -m idleonwikibot update-checklist --version {{ label or "N" }}</code> in a terminal</span></p>
+</div>
+{% endif %}
+{% endblock %}

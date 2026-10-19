@@ -223,6 +223,8 @@ class Handler(SubjectRoutes, WorkRoutes):
             self._handlers_page(archive, query.get("version"))
         elif parts[0] == "report" and len(parts) == 1:
             self._report_page(archive, query.get("version"))
+        elif parts[0] == "update-checklist" and len(parts) == 1:
+            self._update_checklist_page(archive, query.get("version"))
         elif parts[0] == "not-yet-read" and len(parts) == 2 and parts[1] in ("tables", "code"):
             self._not_yet_read_page(
                 archive, parts[1], query.get("version"), query.get("new") == "1"
@@ -417,6 +419,14 @@ class Handler(SubjectRoutes, WorkRoutes):
         self._send(HTTPStatus.OK, "text/html; charset=utf-8",
                    _html("report.html", page=page, update=update, status=None,
                          wiki=update_view.page_url()))
+
+    def _update_checklist_page(self, archive: Archive, version: str | None) -> None:
+        """The checklist ``update-checklist`` wrote for a build, as it wrote it."""
+        label = version or coverage_view.report_page(archive, self.server.exported_root, None).label or ""
+        path = self.server.repo_root / ".claude" / "context" / "updates" / f"{label}-checklist.md"
+        text = path.read_text(encoding="utf-8") if label and path.is_file() else ""
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8",
+                   _html("update_checklist.html", label=label, text=text, path=path.as_posix()))
 
     def _update(self, label: str) -> update_view.UpdatePage:
         return update_view.page(label, self.server.exported_root, self.server.repo_root, self.server.updates_root)

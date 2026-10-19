@@ -44,6 +44,7 @@ NAV_SECTION = {
     "not_yet_read_tables.html": "/not-yet-read/tables",
     "not_yet_read_code.html": "/not-yet-read/tables",
     "report.html": "/report",
+    "update_checklist.html": "/report",
     "label.html": "/label",
     "label_list.html": "/label",
     "facts.html": "/facts",
