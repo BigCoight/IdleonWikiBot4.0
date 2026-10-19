@@ -84,15 +84,14 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
             self.add(str(names[index]["name"]), chapter)
 
     def is_placeholder(self, key: str, value: SpelunkingChapter) -> bool:
-        """The game pads the list with a chapter called `FILLER`.
+        """The game pads the list with a chapter whose bonuses are called `Filler`.
 
-        Marked in the override rather than sniffed from the name, so a real
-        chapter that happens to be called something odd is never dropped.
+        Decided from the bonuses of the build in hand, never from a flag the
+        override carries: a flag outlives the padding, and on 1.23 it kept the
+        seventh chapter off the wiki after the game filled it. A chapter whose
+        bonuses are all `Filler` is padding; one with a real bonus is published.
         """
-        names = load("spelunking_chapters").get("chapter", [])
-        if value.index < len(names):
-            return bool(names[value.index].get("placeholder"))
-        return False
+        return bool(value.bonuses) and all("filler" in str(one.name).lower() for one in value.bonuses)
 
 
 def _with_reads(chapter: SpelunkingChapter, read: LorePageReadRecord) -> SpelunkingChapter:

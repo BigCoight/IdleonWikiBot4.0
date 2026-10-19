@@ -25,3 +25,16 @@ def test_a_read_gives_one_more_level_each_breakpoint(extracted: Callable[[str], 
     # Each count can come from the stack that guarantees the one before it (exact below float precision).
     assert all(later["canFrom"] == earlier["alwaysFrom"] for earlier, later in zip(rows[1:48], rows[2:49], strict=False))
     assert reads["boostedBy"] == "{% extra Chapter LVs from Pages"
+
+
+def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(extracted: Callable[[str], Callable[..., object]]) -> None:
+    from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+        SpelunkingChapterRepo,
+    )
+
+    # 1.22's seventh chapter holds three `Filler` bonuses and is left out; 1.23 fills them, and it is published.
+    before = SpelunkingChapterRepo.load(extracted("1.22"))
+    after = SpelunkingChapterRepo.load(extracted("1.23"))
+    assert len(before.as_list) == len(after.as_list) == 7
+    assert "Burning Crusade" not in before.by_key and "Burning Crusade" in after.by_key
+    assert [len(one.bonuses) for one in after.by_key.values()] == [3, 4, 3, 4, 3, 3, 3]

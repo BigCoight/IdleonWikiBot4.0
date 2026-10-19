@@ -13,9 +13,10 @@
 # every run and reports a mismatch rather than leaving a chapter unnamed or
 # naming one that is not there.
 #
-# A chapter the game has not named is padding: it is kept so the count matches,
-# and `placeholder = true` keeps it out of the keyed export -- the position still
-# matters, because the game indexes these by number.
+# A chapter whose bonuses are all called `Filler` is the game's padding. The
+# repository decides that from the build's own rows, never from this file, so a
+# chapter the game fills in is published without an edit here; its name is still
+# needed, and the position still matters, because the game indexes these by number.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a
 # regeneration cannot touch what you type here.
