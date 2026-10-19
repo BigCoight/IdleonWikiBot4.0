@@ -116,6 +116,7 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
             declared = repo.model_class().expected_width()
         for section in repo.sections:
             readers[section] = (*readers.get(section, ()), (repo.__name__, declared))
+    found.padding = update_day.hand_marked_padding(paths.PACKAGE_ROOT / "overrides")
     found.widths = update_day.width_changes(_widths(then), _widths(now), readers)
 
     map_ = recorded_reads(args, found.label)

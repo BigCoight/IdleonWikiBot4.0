@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from idleonwikibot.core.wiki import update_day
@@ -117,3 +118,17 @@ def test_the_last_review_is_the_newest_earlier_one(tmp_path: Path) -> None:
         (tmp_path / name).write_text("x", encoding="utf-8")
     assert update_day.last_review(tmp_path, "1.23").endswith("1.22.md")
     assert update_day.last_review(tmp_path / "none", "1.23") == ""
+
+
+def test_an_entry_marked_as_padding_by_hand_is_listed_with_its_place(tmp_path: Path) -> None:
+    (tmp_path / "tables").mkdir()
+    lines = ["[[chapter]]", 'name = "One"', "", "[[chapter]]", 'name = "FILLER"', "placeholder = true"]
+    (tmp_path / "tables" / "chapters.toml").write_text(os.linesep.join(lines), encoding="utf-8")
+    (tmp_path / "other.toml").write_text('key = "x"', encoding="utf-8")
+    assert update_day.hand_marked_padding(tmp_path) == ["tables/chapters.toml: FILLER (chapter[1])"]
+
+
+def test_the_real_overrides_mark_the_spelunking_chapter_as_padding() -> None:
+    from idleonwikibot import paths
+
+    assert any("spelunking_chapters.toml: FILLER" in one for one in update_day.hand_marked_padding(paths.OVERRIDES_DIR))

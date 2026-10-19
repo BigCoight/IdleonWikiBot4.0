@@ -110,6 +110,7 @@ class Findings:
     last_review: str = ""
     gained: dict[str, list[str]] = field(default_factory=dict)
     widths: list[WidthChange] = field(default_factory=list)
+    padding: list[str] = field(default_factory=list)
     facts: list[FactBreak] = field(default_factory=list)
     repositories: list[RepoCount] = field(default_factory=list)
     stalled: list[RepoCount] = field(default_factory=list)
@@ -162,6 +163,32 @@ def section_widths(sections: Mapping[str, Any]) -> dict[str, int]:
         sizes = {len(one) for one in rows}
         if len(sizes) == 1:
             found[name] = sizes.pop()
+    return found
+
+
+def hand_marked_padding(overrides: Path) -> list[str]:
+    """Every entry an override file marks ``placeholder = true``, as ``file: name (position)``.
+
+    A repository leaves such an entry out of its keyed view, whatever the build now holds
+    there: the game padded a list with ``FILLER`` once, and filled it in a later build. Each
+    mark is the worker's to confirm against the new build.
+    """
+    import tomllib
+
+    found: list[str] = []
+
+    def walk(node: object, where: str, file: str) -> None:
+        if isinstance(node, dict):
+            if node.get("placeholder") is True:
+                found.append(f"{file}: {node.get('name') or node.get('id') or node.get('key') or '?'} ({where})")
+            for key, value in node.items():
+                walk(value, f"{where}.{key}" if where else str(key), file)
+        elif isinstance(node, list):
+            for position, value in enumerate(node):
+                walk(value, f"{where}[{position}]", file)
+
+    for file in sorted(overrides.rglob("*.toml")):
+        walk(tomllib.loads(file.read_text(encoding="utf-8")), "", file.relative_to(overrides).as_posix())
     return found
 
 
@@ -361,6 +388,7 @@ def render(found: Findings) -> str:
         "1b. Sections whose row width changed",
         [f"- {w.section}: {w.before} -> {w.after} columns; read by {'; '.join(w.readers) or 'no repository'}" for w in found.widths],
     )
+    section("1c. Entries marked as padding by hand: confirm each is still padding", [f"- {one}" for one in found.padding])
     section(
         "2. Facts that read before and fail now",
         [f"- {f.name}: {f.why}; read by {', '.join(f.pages) or 'no page recorded'}" for f in found.facts],
