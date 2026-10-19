@@ -462,7 +462,7 @@ function p.pageReads(frame)
             -- No stack holds more than the stack cap; a Red Jellyfish's running total of a chapter's pages has no cap.
             marked = true
             rows[#rows + 1] = { raw = '! colspan="3" | More than ' .. pages(reads.stackCap) ..
-                ' pages: only a Red Jellyfish's page total for a chapter reaches these, as no stack holds so many' }
+                " pages: only a Red Jellyfish's page total for a chapter reaches these, as no stack holds so many" }
         end
         rows[#rows + 1] = { key = one.levels, cells = {
             levels = string.format('%d', one.levels),
