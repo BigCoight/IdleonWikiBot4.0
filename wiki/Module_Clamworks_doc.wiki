@@ -10,4 +10,6 @@ This module lays out the tables of [[Module:Clamworks/data.json]], which IdleonW
 | promotions || <code><nowiki>{{#invoke:Clamworks|promotions}}</nowiki></code>
 |-
 | upgrades || <code><nowiki>{{#invoke:Clamworks|upgrades}}</nowiki></code>
+|-
+| scurge || <code><nowiki>{{#invoke:Clamworks|scurge}}</nowiki></code> (the Scurgeworks: what opens it, a Scurge level calculator and its upgrades)
 |}
