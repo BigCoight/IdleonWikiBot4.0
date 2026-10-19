@@ -98,6 +98,32 @@ failed to build is not kept after the capture, so it lists none and says so.
 python -m idleonwikibot update-report --version 1.22
 ```
 
+### `update-checklist`
+
+Read-only. Run it straight after `update`: it reads the build, the one before it
+and the live wiki, and prints what a worker acts on, in this order: sections,
+columns, rules and code the build gained that no repository reads, and the
+sections whose row width changed (with the models that read fewer columns than
+the section now holds); the facts that read on the previous build and fail on this
+one, with the code nearest to them and the pages that read each; every repository
+whose rows fall to zero, error or halve, and those whose section grew while their
+rows did not; each data page that would change, table by table, with flags for a
+change nothing it reads explains; the rows the game renamed and the page moves
+they need; the pictures the changed rows name that the wiki lacks, matched to the
+build's sprites, with the `wiki-files` call for them; the notes that match no row
+on the new build; and, with `--patch-notes`, each line of the pasted notes beside
+the words the changelog holds and lacks. The text is also written to
+`.claude/context/updates/<build>-checklist.md` and shown in the app at
+`/update-checklist?version=<build>`.
+
+- `--offline` -- leave out the parts that read the wiki.
+- `--patch-notes FILE` -- the notes, one per line.
+- `--json`, `--no-file` -- the findings as JSON; do not write the file.
+
+```bash
+python -m idleonwikibot update-checklist --version 1.23 --patch-notes notes.txt
+```
+
 ### `changelog`
 
 The full report between two captures, read out of the archive: the sections
@@ -512,9 +538,15 @@ tables, purges the articles that show them and parses those for errors. A page
 last saved by an editor stops the run, named. See
 [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
 
-- `--only Spelunking` -- just the pages whose title mentions the text.
-- `--skip`, `--take-over`, `--include` -- page titles, separated by commas.
-- `--scan-all` -- parse every reader afterwards, not a sample.
+- `--only Spelunking` -- just the pages whose title mentions the text; only those are built.
+- `--changed-only` -- build only the pages that read a repository, section or fact that
+  changed since the previous build, or whose code changed (the reads a full run records).
+- `--skip`, `--take-over`, `--include`, `--accept-missing-facts` -- page titles, separated by commas.
+- `--scan-all` -- parse every reader afterwards, not only those a changed row reaches.
+
+Every changed page's diff is printed table by table before the go, flagged where
+nothing it reads changed. A page that cannot be built is refused and named while the
+others go on. A page that read a code fact the build lacks is held, naming the fact.
 
 ```bash
 python -m idleonwikibot wiki-update

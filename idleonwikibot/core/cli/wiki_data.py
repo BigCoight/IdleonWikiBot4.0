@@ -83,6 +83,7 @@ class Run:
     note: str = ""
     #: What moved between the builds, when the update report was read.
     changed: reads_map.Changed | None = None
+    source: Source | None = None
 
     @property
     def pages(self) -> list[DataPage]:
@@ -172,7 +173,7 @@ def build_run(args: argparse.Namespace) -> Run:
         raise LookupError(f"no data page's title mentions {args.only!r}")
     if recorded is not None and (titles is not None or args.only):
         built.reads = recorded.merged(built.reads)
-    return Run(label, built, left, note, changed)
+    return Run(label, built, left, note, changed, source)
 
 
 def build_pages(args: argparse.Namespace) -> tuple[str, list[DataPage]]:
