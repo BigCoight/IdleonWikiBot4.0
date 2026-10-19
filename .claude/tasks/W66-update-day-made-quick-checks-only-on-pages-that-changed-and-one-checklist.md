@@ -50,6 +50,10 @@ Build 1.23 took about 12 hours on the wiki side, and content was missed. The cau
 
 The Master Architect's side (not this task): `update` rebuilding the previous build in parallel. Message it once this task's checklist names what `update` should hand over.
 
+## Running beside W67
+
+W67 (finishing 1.23) runs at the same time and edits many subjects. Build the send path, the checklist, the guards and the commands first; leave the changes that touch every subject (the read-fact helper replacing `assert`, each subject's declared reads) until W67 has merged, then merge `main` and do them. Never change how a send behaves under W67 mid-run: W67 sends from `main`.
+
 ## How it runs
 
 1. **A short round**: how the previous bot tracked changed pages; the checklist's format.
