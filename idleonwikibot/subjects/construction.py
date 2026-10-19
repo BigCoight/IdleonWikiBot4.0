@@ -36,12 +36,17 @@ import math
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.max_levels import drawn_calls, max_level
+from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyFacts, BasicCogTierRepo
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
+from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
 from idleonwikibot.repos.world3.construction_flag_slot_repo import (
     ConstructionFlagSlotRepo,
 )
@@ -50,6 +55,9 @@ from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world3.refinery_unlock_facts import RefineryUnlockFacts
 from idleonwikibot.repos.world3.tiny_cog_bonus_facts import TinyCogBonusFacts
+from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
+    RiftConstructMasteryFacts,
+)
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
@@ -194,6 +202,10 @@ def _slot(one: dict[str, Any]) -> dict[str, Any]:
     return {"kind": "open" if one.get("open") else "requirement", "requirement": one.get("requirement")}
 
 
+#: The bonus flow's stat for a tower's raised max level (``WorkbenchStuff("ExtraMaxLvAtom")``).
+TOWER_MAX = "WorkbenchStuff.ExtraMaxLvAtom"
+
+
 class Construction(Subject):
     """The flag boards, the Tiny, Jewel, Basic and Boost Cogs, and the Refinery."""
 
@@ -238,6 +250,57 @@ class Construction(Subject):
         values={"r_heads": lambda rows: [f"Resource {at}" for at in range(1, max(
                 (len(one["costs"]) for one in rows), default=0) + 1)]},
     )
+
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises each Construction tower's max level past its base, by base (``tower<base>``),
+        with the towers each reaches (:mod:`core.wiki.max_levels`)."""
+        rules = self.source.repo(published(MAX_LEVEL_RULES)).row()
+        if rules is None:
+            return {}
+        buildings = list(self.source.repo(ConstructionBuildingRepo).as_list)
+        atom_most = max_level(self.source, "AtomCollider.AtomMaxLv")["most"]
+        atoms = self.source.repo(AtomColliderRepo).as_list
+        masteries = self.source.repo(RiftConstructMasteryFacts)
+        out: dict[str, Any] = {}
+        for group in rules.towers:
+            sources: list[dict[str, Any]] = []
+            calls = [one for one in group.sources if "block" in one]
+            drawn, unread = drawn_calls(self.source, TOWER_MAX, calls)
+            for one in group.sources:
+                if "atom" in one:
+                    atom = atoms[one["atom"]] if one["atom"] < len(atoms) else None
+                    sources.append({"name": said(atom.name) if atom else f"Atom {one['atom'] + 1}",
+                                    "system": "Atom Collider", "page": "Atom Collider",
+                                    "perLevel": one["times"], "per": "atom level",
+                                    "most": None if atom_most is None else one["times"] * atom_most})
+                elif "mastery" in one:
+                    line = masteries.get(str(one["line"]))
+                    sources.append({"name": said(line.bonus).title() if line else f"Construct Mastery {one['line'] + 1}",
+                                    "system": "Construct Mastery", "page": "The Rift",
+                                    "fixed": one["adds"], "most": one["adds"],
+                                    **({"text": f"Reached at {line.level_required} total Construction levels"}
+                                       if line else {})})
+                elif "later" in one:
+                    sources.append({"name": "Later shrines", "system": "Spelunking", "page": "Spelunking",
+                                    "fixed": one["later"], "most": one["later"],
+                                    "text": (f"Each shrine from the {one['from'] + 1}th on, while Spelunking currency "
+                                             f"{one['currency'] + 1} is more than its place past the {one['from']}th")})
+            sources.extend(drawn)
+            if unread:
+                self.source.version.problem(f"tower max level {group.base}: no game row for {', '.join(unread)}; left out")
+            tops = [one["most"] for one in sources]
+            adds = None if None in tops else sum(tops)
+            out[f"tower{group.base}"] = {
+                "base": group.base, "adds": adds, "most": None if adds is None else group.base + adds,
+                "sources": sources,
+                "appliesTo": [said(one.name) for one in buildings if int(one.max_level) == group.base],
+            }
+        return out
 
     def flag_rows(self) -> list[dict[str, Any]]:
         return [{"row": at, "slots": [_slot(one) for one in slots]}

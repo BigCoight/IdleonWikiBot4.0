@@ -29,12 +29,18 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.part import said as said_value
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
+from idleonwikibot.facts.world7.menagerie_max_levels import (
+    MENAGERIE_MAX_LEVELS,
+    SHINY_RULE,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
 from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
 from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
@@ -145,6 +151,7 @@ class Breeding(Subject):
     eggs = Table("egg_rows", key="rarity", pictures=("picture",))
     hearts = Table("heart_rows", key="heart", pictures=("picture",))
     shinyLevels = Table("shiny_rows", key="level")
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
     arenaWaves = Table("wave_rows", key="wave")
     # A world's mobs unlock in order, each bred once the one before it is found:
     # `from` is that mob; a world's first is its note's from=.
@@ -233,6 +240,16 @@ class Breeding(Subject):
 
     def heart_rows(self) -> list[dict[str, Any]]:
         return [one | {"picture": f"Breeding_Heart_{one['heart']}.png"} for one in _payload(self.source)["hearts"]]
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises the shiny level's max past its base (:mod:`core.wiki.max_levels`), where a build has it."""
+        unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+        if unlocks is None or SHINY_RULE not in unlocks.rules:
+            return {}
+        return {"shiny": max_level(self.source, SHINY_RULE)}
 
     def shiny_rows(self) -> list[dict[str, Any]]:
         return list(_payload(self.source)["shinyLevels"])

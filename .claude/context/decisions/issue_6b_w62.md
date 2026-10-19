@@ -58,6 +58,15 @@ up to a most); each subject publishes a `maxLevels` values block; the new
 `Module:Max Level` draws the list in an article's text. A source the game
 names nowhere is named by its system and number.
 
+**787. The max-level sources are a table** (source, system, adds, up to; the
+base and the max; "no cap" where a source has no most), collapsible and open.
+
+**788. The rest of the max levels are built all at once, then reviewed
+together.** *(The maintainer, 2026-10-20: "Make all the max level changes
+once, then lets see the changes.")* Every remaining system's data, module and
+article change is built locally; one sandbox and one change list show them
+all before a single go. Farming's step, ready on 2026-10-20, waits for it.
+
 ## Rules the survey settled (game facts, not choices)
 
 - The rotation's swap follows the code, not the Bling's text: index 21-23 of

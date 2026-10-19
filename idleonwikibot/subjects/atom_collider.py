@@ -24,6 +24,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import floored_below, number, total
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
@@ -49,14 +50,6 @@ def _compass(source: Source, number: int) -> Any:
     return source.repo(CompassUpgradeRepo).as_list[number]
 
 
-def _most(source: Source, one: AtomRuleSource) -> float:
-    """A cap source's value at its most."""
-    if one.bonus == "CompassBonus":
-        upgrade = _compass(source, one.number)
-        return float(upgrade.max_level) * float(upgrade.bonus_value)
-    return 1.0
-
-
 def _opens(source: Source, one: AtomRuleSource) -> dict[str, Any]:
     opened: dict[str, Any] = {"feature": FEATURES.get(one.block, one.block), "number": one.number}
     if one.bonus == "CompassBonus":
@@ -77,10 +70,15 @@ def cost_formula(base: float, growth: float, exponent: float) -> str:
 LINKS = {"Compass": "Wind Walker#Compass"}
 
 
-def _cap(source: Source) -> int:
-    rules = source.repo(AtomRulesFacts).get(ONLY)
-    rules = needs(rules, "the atom_rules code fact")
-    return round(rules.max_base + sum(one.times * _most(source, one) for one in rules.max_sources))
+#: The rule that raises every atom's max level past its base.
+ATOM_MAX = "AtomCollider.AtomMaxLv"
+
+
+def _cap(source: Source) -> int | None:
+    """Every atom's max level with each source at its most; None where a source has no top
+    (a Menagerie boost's levels have none)."""
+    most = max_level(source, ATOM_MAX)["most"]
+    return None if most is None else round(most)
 
 
 def _atoms(source: Source) -> list[dict[str, Any]]:
@@ -92,7 +90,7 @@ def _atoms(source: Source) -> list[dict[str, Any]]:
             "name": _said(one.name), "text": _said(one.desc), "perLevel": one.bonus_per_lv,
             "baseCost": base, "costGrowth": growth, "costExponent": exponent,
             "costFormula": cost_formula(base, growth, exponent),
-            "totalCost": total(cost_formula(base, growth, exponent), 0, cap),
+            "totalCost": None if cap is None else total(cost_formula(base, growth, exponent), 0, cap),
         })
     return atoms
 
@@ -112,8 +110,17 @@ class AtomCollider(Subject):
         "atom_rows",
         key="name",
         files={"image_file": "{name}.png"},
-        values={"cost_head": lambda rows: f"style='width: 230px;'|Atoms to Lvl {rows[0]['max_level']}" if rows else ""},
+        values={"cost_head": lambda rows: "style='width: 230px;'|Atoms" + (
+            f" to Lvl {rows[0]['max_level']}" if rows and rows[0]["max_level"] is not None else "") if rows else ""},
     )
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises every atom's max level past its base (:mod:`core.wiki.max_levels`)."""
+        return {"atom": max_level(self.source, ATOM_MAX)}
 
     def atom_rows(self) -> list[dict[str, Any]]:
         rules = self.source.repo(AtomRulesFacts).get(ONLY)

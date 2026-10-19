@@ -20,6 +20,13 @@ CAUSTICOLUMN = 17
 #: multiplies by the number the word names.
 TIER_WORDS = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6, "seventupled": 7}
 
+
+def top_tier_times(artifact: Any) -> int:
+    """What an artifact's last tier multiplies its main bonus by: the number its tier text names."""
+    tiers = [artifact.ancient_bonus, artifact.eldritch_bonus, artifact.sovereign_bonus,
+             artifact.omnipotent_bonus, artifact.transcendent_bonus, artifact.verisimilitude_bonus]
+    return max([1] + [number for text in tiers if text for word, number in TIER_WORDS.items() if word in str(text)])
+
 #: The player's state the rule reads, held at none: the companion that divides
 #: the cost, achievement 233, and the dream cloud applied over the upgrades
 #: counted in ``OptionsListAccount[193]`` and ``Dream[11]``.
@@ -57,9 +64,7 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
             RuleRefused: The rule reads anything else.
         """
         artifact = self.artifacts.as_list[CAUSTICOLUMN]
-        tiers = [artifact.ancient_bonus, artifact.eldritch_bonus, artifact.sovereign_bonus,
-                 artifact.omnipotent_bonus, artifact.transcendent_bonus, artifact.verisimilitude_bonus]
-        times = max([1] + [number for text in tiers if text for word, number in TIER_WORDS.items() if word in str(text)])
+        times = top_tier_times(artifact)
         bindings: dict[str, Any] = {
             "Sailing(...)": lambda *_: float(artifact.qty_bonus) * times,
             "Ninja(...)": lambda *_: 1,

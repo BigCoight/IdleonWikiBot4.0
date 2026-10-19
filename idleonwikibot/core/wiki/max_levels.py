@@ -5,13 +5,13 @@ the ``max_level_rules`` code fact. Each source's name, system, page and the
 game's text are the bonus flow's (`StatBonusRepo` through
 :func:`subjects.bonuses.grant_entries`, named by ``bonus_systems.toml``); what
 it adds is its own row's: a flat amount, or an amount a level up to the row's
-most levels. A source whose row has no most (Coral Kid's upgrades) raises the
+most levels; an artifact's at its last tier. A source whose row has no most (Coral Kid's upgrades) raises the
 max without a top, and then so does the rule: ``most`` is None and a
 calculator takes any level.
 
 A source read by one of the game's owned-or-not calls (``OWNED``: an Event
 Shop item, a super bit, an Emporium upgrade, a Menagerie unlock, a lore
-chapter) counts 1 when owned, so it adds its multiplier. Any other source the
+chapter, a Gambit milestone) counts 1 when owned, so it adds its multiplier. Any other source the
 flow draws with no amount has no known top.
 """
 
@@ -23,9 +23,12 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
 from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
+from idleonwikibot.facts.world7.menagerie_max_levels import MENAGERIE_MAX_LEVELS
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import top_tier_times
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
 #: The fields a row holds its most levels in, as the export writes them.
 MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
@@ -33,8 +36,16 @@ MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
 #: The calls that answer 1 when the player owns the thing and 0 otherwise, by block and key.
 OWNED = frozenset({
     ("Summoning", "EventShopOwned"), ("GamingStatType", "SuperBitType"), ("Ninja", "EmporiumBonus"),
-    ("MenagerieStuff", "UnlockOwned"), ("Spelunk", "DoWeHaveLoreN1"),
+    ("MenagerieStuff", "UnlockOwned"), ("Spelunk", "DoWeHaveLoreN1"), ("Holes", "GambitBonuses"),
 })
+
+#: An owned-or-not source the bonus flow names nowhere: its system, the page it lives on, and the
+#: word its number follows. The game gives such a row no name, so the page names it by its system
+#: and its number from 1.
+UNNAMED = {
+    ("MenagerieStuff", "UnlockOwned"): ("Luminous Menagerie", "Luminous Menagerie", "Unlock"),
+    ("Spelunk", "DoWeHaveLoreN1"): ("Spelunking", "Spelunking", "Lore Chapter"),
+}
 
 #: ``Block('key', number, ...)``: a grant's term.
 TERM = re.compile(r"^(\w+)\('([^']*)', (\d+)")
@@ -68,7 +79,14 @@ def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> di
     out: dict[str, Any] = {key: entry[key] for key in ("name", "system", "page", "text", "picture") if entry.get(key)}
     out["times"] = times
     curve = entry.get("curve")
-    if "fixed" in entry:
+    if "fixed" in entry and entry.get("repository") == "SailingArtifactRepo":
+        # An artifact's main bonus at its last tier, as the meals' own rule counts it.
+        artifact = source.repo(SailingArtifactRepo).get(entry["key"])
+        tier = top_tier_times(artifact) if artifact is not None else 1
+        out["fixed"] = entry["fixed"] * times * tier
+        out["tier"] = tier
+        out["most"] = out["fixed"]
+    elif "fixed" in entry:
         out["fixed"] = entry["fixed"] * times
         out["most"] = out["fixed"]
     elif curve and curve.get("kind") == "add":
@@ -87,6 +105,45 @@ def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> di
     return out
 
 
+def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Each block call (``block``, ``bonus``, ``number``, ``times``, ``cap``) as a page lists it,
+    named by the bonus flow's ``rule`` stat where it lists the call, by :data:`UNNAMED` where
+    the game names it nowhere; and the calls whose row the build's data does not hold."""
+    # A rule with one owned-or-not source is no stat the bonus flow keeps; its source is named below.
+    stat = source.repo(StatBonusRepo).get(rule)
+    # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
+    from idleonwikibot.subjects.bonuses import grant_entries
+
+    by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
+    for term, entry in (grant_entries(source, stat) if stat is not None else {}).items():
+        found = TERM.match(term)
+        if found:
+            by_call[(found.group(1), found.group(2), int(found.group(3)))] = entry
+    sources, unread = [], []
+    for one in calls:
+        block, bonus, number = _get(one, "block"), _get(one, "bonus"), _get(one, "number")
+        found_entry = by_call.get((block, bonus, number))
+        if found_entry is None and (block, bonus) in UNNAMED:
+            system, page, word = UNNAMED[(block, bonus)]
+            found_entry = {"name": f"{system} {word} {number + 1}", "system": system, "page": page}
+        if found_entry is None:
+            # The code reads a row the build's data does not hold: not yet in the game.
+            unread.append(f"{block}('{bonus}', {number})")
+            continue
+        drawn = _drawn(source, found_entry, _get(one, "times") or 1, (block, bonus) in OWNED)
+        cap = _get(one, "cap")
+        if cap is not None:
+            drawn["cap"] = cap
+            drawn["most"] = cap if drawn["most"] is None else min(cap, drawn["most"])
+        sources.append(drawn)
+    return sources, unread
+
+
+def _get(one: Any, name: str) -> Any:
+    """A call's field, from a model or a mapping."""
+    return one.get(name) if isinstance(one, dict) else getattr(one, name, None)
+
+
 def max_level(source: Source, rule: str) -> dict[str, Any]:
     """``{"base", "adds", "most", "sources"}`` for a ``Block.Key`` rule: ``adds`` is every source at
     its most, ``most`` the base and that; each None where a source has no top, and ``most``
@@ -96,24 +153,9 @@ def max_level(source: Source, rule: str) -> dict[str, Any]:
     left out and listed in ``unread``, and reported as a problem.
     """
     rules = needs(source.repo(published(MAX_LEVEL_RULES)).row(), "the max_level_rules code fact")
-    held = rules.rules[rule]
-    stat = needs(source.repo(StatBonusRepo).get(rule), f"the bonus flow's {rule}")
-    # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
-    from idleonwikibot.subjects.bonuses import grant_entries
-
-    by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
-    for term, entry in grant_entries(source, stat).items():
-        found = TERM.match(term)
-        if found:
-            by_call[(found.group(1), found.group(2), int(found.group(3)))] = entry
-    sources, unread = [], []
-    for one in held.sources:
-        found_entry = by_call.get((one.block, one.bonus, one.number))
-        if found_entry is None:
-            # The code reads a row the build's data does not hold: not yet in the game.
-            unread.append(f"{one.block}('{one.bonus}', {one.number})")
-            continue
-        sources.append(_drawn(source, found_entry, one.times, (one.block, one.bonus) in OWNED))
+    unlocks = source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+    held = {**rules.rules, **(unlocks.rules if unlocks is not None else {})}[rule]
+    sources, unread = drawn_calls(source, rule, held.sources)
     if unread:
         source.version.problem(f"max level {rule}: no game row for {', '.join(unread)}; left out")
     tops = [one["most"] for one in sources]
@@ -123,5 +165,6 @@ def max_level(source: Source, rule: str) -> dict[str, Any]:
         "most": None if adds is None or held.base is None else held.base + adds, "sources": sources,
         **({"exempt": [one.model_dump(exclude_none=True) for one in held.exempt]} if held.exempt else {}),
         **({"every": held.every} if held.every else {}),
+        **({"row": held.row} if held.row is not None else {}),
         **({"unread": unread} if unread else {}),
     }
