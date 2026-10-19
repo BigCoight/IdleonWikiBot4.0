@@ -57,6 +57,24 @@ def test_the_unlock_adds_a_climb_and_every_chance_sums_to_one() -> None:
     assert sum(without) == pytest.approx(1) and sum(owned) == pytest.approx(1)
 
 
+def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_changes_nothing(build: Source) -> None:
+    roll = build.repo(published(TINY_COG_ROLL)).row()
+    assert roll is not None
+    assert roll.tier_chances(bonus=20)[10] == pytest.approx(1 / 2560)
+    most = roll.tier_chances(bonus=100 * roll.start_cap)
+    assert most == pytest.approx(roll.tier_chances(bonus=100 * roll.start_cap, unlocked=True))
+    assert most[:2] == [0, 0] and most[10] == pytest.approx(1 / 256)
+
+
+def test_the_construction_page_names_what_lifts_a_tiny_cog_s_start(build: Source) -> None:
+    from idleonwikibot.subjects.construction import _tiny_cogs
+
+    start = _tiny_cogs(build)["start"]
+    assert start["square"] == {"name": "Adequate Sized, Actually", "perLevel": 50.0, "maxLevel": 2}
+    assert start["jelly"] == {"name": "Cosmico", "bonus": 20.0}
+    assert start["shapes"] == pytest.approx([1.15, 1.6])
+
+
 def test_the_clamworks_names_run_over_both_pages(build: Source) -> None:
     record = build.repo(ClamworksUpgradeRepo).fact(CLAMWORKS_NAMES)
     assert record is not None
