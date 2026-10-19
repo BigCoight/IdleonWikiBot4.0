@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
@@ -24,6 +26,8 @@ NO_HOVER = "_"
 #: The mark the screen fills with a chance's N ("1 in $"), and the save count the chance falls with.
 ODDS_MARK = "$"
 OMEGA_COUNT = "OptionsListAccount[626]"
+#: The save slot holding the Scurge level, as the rules name it.
+SCURGE_LEVEL = "Menagerie[0][8]"
 
 
 class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
@@ -63,6 +67,26 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
                 self.version.problem(f"Menagerie unlock {position}: {error}")
                 continue
             self.add(str(position), one)
+
+    def scurge_exp_formula(self) -> str | None:
+        """The Scurge EXP the next Scurge level takes, as a formula of the Scurge level ``L``:
+        the game's rule. None where the build has none."""
+        rules = self.fact(MENAGERIE_RULES)
+        if rules is None or "ScurgeEXP_Req" not in rules.rules:
+            return None
+        try:
+            return level_formula(expression(rules, "ScurgeEXP_Req"), {SCURGE_LEVEL: "L"}, INPUTS, (UNLOCKS, 0))
+        except (RuleRefused, KeyError) as error:
+            self.version.problem(f"Menagerie Scurge EXP formula: {error}")
+            return None
+
+    def scurge_unlock(self) -> MenagerieUnlock | None:
+        """The unlock that opens the Scurgeworks: the one ``ScurgeUnlocked`` tests ownership of."""
+        rules = self.fact(MENAGERIE_RULES)
+        if rules is None or "ScurgeUnlocked" not in rules.rules:
+            return None
+        found = re.search(r'"UnlockOwned",\s*(\d+)', expression(rules, "ScurgeUnlocked"))
+        return self.by_key.get(found.group(1)) if found else None
 
     def omega_chance_formula(self) -> str | None:
         """The chance a mob drops an Omega Arcade Ball, before Drop Rarity, as a formula of the
