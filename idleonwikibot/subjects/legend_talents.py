@@ -151,7 +151,7 @@ class LegendTalents(Subject):
                 "number": (one["position"] if one["position"] is not None else at) + 1,
                 "name": one["name"], "text": text, "max_level": one["maxLevel"],
                 "curve": one.get("curve"), "dollar_curve": one.get("dollarCurve"),
-                "raised_by": [], "raised_link": None, "raised_extra": None, "raised_hover": None,
+                "raised_link": None, "raised_extra": None, "raised_hover": None,
                 "unlocked_by": one.get("unlockedBy") or None,
                 "unlocked_link": MENAGERIE_UNLOCKS if one.get("unlockedBy") else None,
             }
@@ -175,6 +175,6 @@ class LegendTalents(Subject):
                 else:
                     row |= {"raised_link": MENAGERIE_UNLOCKS,
                             "raised_extra": f"(+{_figure(bonus)})", "raised_hover": f"Up to {lines}"}
-                row["raised_by"] = [*row["raised_by"], {"name": "the Luminous Menagerie", "link": MENAGERIE_UNLOCKS}]
+                row["raised_by"] = [*row.get("raised_by", []), {"name": "the Luminous Menagerie", "link": MENAGERIE_UNLOCKS}]
             out.append(row)
         return out
