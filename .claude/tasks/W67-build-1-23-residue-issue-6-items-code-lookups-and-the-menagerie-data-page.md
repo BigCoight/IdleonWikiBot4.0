@@ -56,3 +56,18 @@ Each open item done, or listed with why it stays open; issue #6's boxes ticked a
 - `Module:SailingShips/data.json`, Ships `f_heads`: the parenthesised parts become tooltips so columns stay narrow: `400 {{Tooltip|(with its grid square)|*}}`, `600 {{Tooltip|(with its grid square and Menagerie unlock)|*}}`.
 - Sailing, Sailing Bonuses: a Sailing Loot Value section (1.23 makes the captains' LOOT bonus its own multiplier).
 - Construction, Tiny Cogs: under the tiers table, how bonuses raise the chance of a higher-tier cog, the formula, and every source that does, from the game's code.
+
+---
+
+## State at the first hand-off (2026-10-19, merged to main)
+
+Done on the branch, now on `main`: the Scurgeworks `$` fills, the Scurge kill monster, the Red Jellyfish loop and days, the Omega ball drop and the chapter names, read from the game's code by facts. Records: `.claude/changes/W67-residue.md`, `.claude/context/decisions/build-1-23-residue.md`.
+
+**Built, not sent (each needs the maintainer's go, diffed against the live page first):**
+- data: `Module:Clamworks/data.json`, `Module:Menagerie/data.json`;
+- modules: Clamworks, Menagerie, Breeding, Construction;
+- the stacking chips: `Module:Bonuses/data.json`, then `Module:Bonuses`, then purge 82 pages and 2 Skillingbonus templates (review page: `User:BigCoight/sandbox/Build 1.23 Residue/Stacking Chips`).
+
+**Not started:** the Sailing Loot Value section; the Tiny Cogs section on raising a higher-tier chance.
+
+**Still hand-written:** the Multikill text and Clamworks cost formulas (`subjects/clamworks.py`); the jellyfish colours, banner words and panel texts; the 80 hand-listed bonus names (`.claude/context/decisions/stacking-chip-names.md`).
