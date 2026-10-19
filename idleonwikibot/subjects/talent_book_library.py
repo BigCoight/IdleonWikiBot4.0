@@ -116,7 +116,10 @@ class TalentBookLibrary(Subject):
             "atom": {"each": most.atom_each, "times": 1},
             "artifact": artifact,
         }
-        least_total = least.base + sum(one["each"] * one["times"] for one in least_sources.values())
+        # The atom's level has no top where the atoms have none (a Menagerie boost's levels):
+        # the least level is then given without it, the page adding the atom's level in words.
+        least_total = least.base + sum(one["each"] * one["times"] for one in least_sources.values()
+                                       if one["times"] is not None)
         most_total = most.base + sum(one["each"] * one["times"] for one in most_sources.values()) + winner["most"]
         return {
             "least": {"base": least.base, "sources": least_sources, "total": js_round(least_total)},

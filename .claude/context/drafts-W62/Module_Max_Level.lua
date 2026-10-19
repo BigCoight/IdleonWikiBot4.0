@@ -29,6 +29,9 @@ end
 local function adds(one, short)
     if one.fixed then
         return "+" .. number(one.fixed)
+    elseif one.perLevel and one.per then
+        -- A source counted by something other than its own level (a trade, an atom's level).
+        return "+" .. number(one.perLevel) .. " per " .. one.per
     elseif one.perLevel then
         local text = "+{" .. number(one.perLevel) .. " per level}"
         if one.mostLevels and not short then

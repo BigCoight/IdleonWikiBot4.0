@@ -47,3 +47,30 @@ def test_a_source_the_data_does_not_hold_is_left_out_and_named(build: Source) ->
     held = max_level(build, "GamingStatType.MaxSnailLV")
     assert held["unread"] == ["GamingStatType('SuperBitType', 40)"]
     assert held["most"] == 25 + 10 + 5
+
+
+def test_a_menagerie_unlock_raises_one_coral_and_the_shiny_level(build: Source) -> None:
+    coral = max_level(build, "CoralReef.MaxLevel")
+    assert (coral["base"], coral["most"], coral["row"]) == (12, 15, 3)
+    assert max_level(build, "Breeding.ShinyLevel")["most"] == 30
+
+
+def test_an_artifact_counts_at_its_last_tier_and_a_capped_source_at_its_cap(build: Source) -> None:
+    meal = max_level(build, "CookingR.CookingMealMaxLVlol")
+    by_name = {one["name"]: one for one in meal["sources"]}
+    assert by_name["Causticolumn"]["most"] == 70
+    assert by_name["Supreme Head Chef Status"]["most"] == 20
+    assert meal["most"] == 180
+
+
+def test_a_menagerie_boost_leaves_the_atoms_open(build: Source) -> None:
+    assert max_level(build, "AtomCollider.AtomMaxLv")["most"] is None
+
+
+def test_the_vault_rule_and_each_tower_base_are_read(build: Source) -> None:
+    rules = build.repo(published(MAX_LEVEL_RULES)).row()
+    assert rules is not None and rules.vault is not None
+    assert (rules.vault.grid, rules.vault.shop, rules.vault.bundle, rules.vault.bundle_adds, rules.vault.least) == (
+        169, 40, "bon_u", 10, 2)
+    assert {one.base: [source.get("adds") for source in one.sources if "mastery" in source] for one in rules.towers} == {
+        50: [30], 101: [100], 15: [35], 100: [100]}

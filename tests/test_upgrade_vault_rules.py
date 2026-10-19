@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.misc.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.upgrade_vault import UpgradeVault
+from idleonwikibot.subjects.upgrade_vault import UpgradeVault, total_cost
 
 LV = 'c.asNumber(a.engine.getGameAttribute("UpgVault")[Math.round(t)])'
 UV = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.UpgradeVault[0|t][5])'
@@ -61,6 +61,9 @@ def test_build_122_draws_every_cost_and_mastery(extracted: Callable[[str], Versi
     assert [sum(1 for one in rows if one.mastery == m) for m in (32, 61, 89)] == [26, 17, 18]
     payload = json.loads(UpgradeVault(Source.for_version(version), "1.22").page().text)
     upgrades = payload["_tables"]["upgrades"]["rows"]
-    # The wiki's own figure for Bigger Damage's every level.
-    assert round(upgrades[0]["total_cost"]) == 4298553191
+    # Every level of Bigger Damage to its own most is the wiki's figure; the page's total runs to the
+    # most the Potluck bundle raises it to (its own 500, and 10).
+    assert (upgrades[0]["own_max_level"], upgrades[0]["max_level"]) == (500, 510)
+    assert round(total_cost(VaultUpgradeRepo.load(version).as_list[0])) == 4298553191
+    assert round(upgrades[0]["total_cost"]) == 5620304580
     assert (upgrades[0]["mastery"], upgrades[16]["second"]) == (32, "Target, and Shield Stamps")

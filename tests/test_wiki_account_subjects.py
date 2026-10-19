@@ -105,8 +105,9 @@ def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
 def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None:
     upgrades = _rows(UpgradeVault, "upgrades", extracted("1.22"))
     assert len(upgrades) == 90
-    # Needing no upgrades first, it is there initially.
-    assert (upgrades[0]["name"], upgrades[0]["max_level"], upgrades[0]["requires"]) == ("Bigger Damage", 500, None)
+    # Needing no upgrades first, it is there initially; the Potluck bundle raises its own 500 by 10.
+    assert (upgrades[0]["name"], upgrades[0]["own_max_level"], upgrades[0]["max_level"], upgrades[0]["requires"]) == (
+        "Bigger Damage", 500, 510, None)
 
 
 def test_class_systems_on_build_122(extracted: Callable[[str], Version]) -> None:
