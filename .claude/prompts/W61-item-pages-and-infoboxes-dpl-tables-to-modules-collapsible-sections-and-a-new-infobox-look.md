@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W61 — Item pages and infoboxes: DPL tables to modules, collapsible sections, and a new infobox look |
+| **Task** | W61 — How pages and tables look: GameTable calculator, item pages, infoboxes, tabber, DPL tables |
 | **Brief** | [`.claude/tasks/W61-item-pages-and-infoboxes-dpl-tables-to-modules-collapsible-sections-and-a-new-infobox-look.md`](../tasks/W61-item-pages-and-infoboxes-dpl-tables-to-modules-collapsible-sections-and-a-new-infobox-look.md) |
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** The survey and the question round are the first stop. Start it in a fresh session. |
+| **Status** | ⏸ **Parked; after W67.** |
 
-**Why this model.** Sonnet 5.5: templates, styles and a few subject tables of a known shape; the design questions go to the maintainer, not into deep code tracing.
+**Why this model.** Sonnet 5.5: library and template work set out item by item; the design questions go to the maintainer, not to code tracing.
 
-**Why this effort.** `high`: the changes reach every item page, and the tabber must keep its tabs while folding. L: four pieces across many templates, more than one session.
+**Why this effort.** `high`: changes reach every page drawn by GameTable and every item page, and the 8 calculator pages must stay unchanged. L: two task's worth of pieces.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W61 — Item pages and infoboxes: DPL tables to modules, collapsible sections, and a new infobox look
+TASK: W61 — How pages and tables look: GameTable calculator, item pages, infoboxes, tabber, DPL tables
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W61-item-pages-and-infoboxes-dpl-tables-to-modules-collapsible-sections-and-a-new-infobox-look.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

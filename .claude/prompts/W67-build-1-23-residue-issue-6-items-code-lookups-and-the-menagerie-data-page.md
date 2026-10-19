@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W67 — Build 1.23 residue: issue #6's items, the code lookups and the Menagerie data page |
+| **Task** | W67 — Finish build 1.23 on the wiki: every new feature, table and picture |
 | **Brief** | [`.claude/tasks/W67-build-1-23-residue-issue-6-items-code-lookups-and-the-menagerie-data-page.md`](../tasks/W67-build-1-23-residue-issue-6-items-code-lookups-and-the-menagerie-data-page.md) |
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **Parked** until there is usage; start it in a fresh session. |
+| **Size** | **L** |
+| **Status** | ⏸ **Parked; first when there is usage.** |
 
-**Why this model.** Sonnet 5.5: each item is written down with its state and where it stopped; two are code lookups in named rules.
+**Why this model.** Sonnet 5.5: each item is stated with its page and where it stopped; the few code lookups (tiny cog tier 11, Red Jellyfish, Scurgeworks) are in named rules.
 
-**Why this effort.** `high`: data pages go live and each must be diffed against the live page first. M: a list of separate items, about a session.
+**Why this effort.** `high`: many data pages go live, each diffed against the live page first. L: some twenty items across eight subjects, more than one session.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W67 — Build 1.23 residue: issue #6's items, the code lookups and the Menagerie data page
+TASK: W67 — Finish build 1.23 on the wiki: every new feature, table and picture
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W67-build-1-23-residue-issue-6-items-code-lookups-and-the-menagerie-data-page.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

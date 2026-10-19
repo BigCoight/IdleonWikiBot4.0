@@ -1,4 +1,4 @@
-# Task W66 — Update day made quick: checks only on pages that changed, and one checklist
+# Task W66 — Update and publishing made quick: changed pages and subjects only, one checklist, commands for the scratch tools
 
 **Model:** Sonnet 5.5 · **Size:** L · **Touches:** `core/wiki/update_checks.py`, `core/cli/wiki_update.py`, `core/cli/wiki_data.py`, `core/wiki/handover.py`, a new update-day checklist command, `docs/publishing-to-the-wiki.md`, the guide's update-day section
 
@@ -59,3 +59,41 @@ The Master Architect's side (not this task): `update` rebuilding the previous bu
 ## Acceptance
 
 A send of one changed item checks that item's page and no other; a failed fact refuses its own pages only; the checklist on 1.22 → 1.23 lists everything above. **CHECK, DON'T RECALL.**
+
+---
+
+## Merged in: W59 — Scratch wiki tools made commands, and a sandbox writer
+
+
+### Source
+
+The Master Architect, from the maintainer (2026-10-14): `.claude/scratch/` is no longer committed (`.gitignore`, 570f721d). Seven files stay tracked only because the guide and `wiki/README.md` tell workers to use them. Move them into the package as real commands, point the docs at them, and remove them from scratch.
+
+### What it builds
+
+| Scratch file | Becomes (names proposed; agree in the round) |
+|---|---|
+| `W54/sandbox.py` | **`wiki-sandbox --write`**: new or replaced pages under `User:<account>/sandbox/`, each from a local file (`--page "<sub title>=<file>"`, several, or `--pages-file`). Without `--upload` it prints each title, size, and new or whose page it replaces, and writes nothing; `--upload` logs in through the bot's own login, saves, checks each save by revision (one retry on a DBQueryError), and records each page in the ledger (`core/wiki/ledger.py`) so `--delete` can remove it. Refuses any title outside the account's own sandbox. No `--yes` that skips the listing |
+| `purge_embedding.py`, `null_edit_items.py` | **`wiki-purge`**: purge every page transcluding a template (`--embedding "Template:X"`), or null-edit them (`--null-edit`, for stored data such as the search image); dry run lists the count first |
+| `refill_written.py` | a `wiki-cargo` subcommand (or a flag on the existing Cargo recreate path) refilling `WrittenSourceData` after a recreate |
+| `card_check.py`, `w5_check_help.py` | **`wiki-check cards`** and **`wiki-check help`**: read-only, same output as today |
+| `w5_help_index.py` | **`wiki-help-index`**: the notes-pages index on `Help:Bot Data/Notes`, dry run then `--upload` |
+
+Each reuses the package's wiki client and login; none has a login of its own. Each has a test (no network: the client faked as the existing CLI tests do). Then the guide, `wiki/README.md` and `docs/publishing-to-the-wiki.md` name the commands, and the seven files are `git rm`'d.
+
+### How it runs
+
+1. **Question round, short**: the names above and anything the files do that a command should not (a hard-coded page list, a one-off fix).
+2. **Build and test**, file by file. **No wiki write** in this task: every command is tried as a dry run against the live wiki only.
+
+### Acceptance
+
+- The seven files are gone from `.claude/scratch/`; nothing in the guide, `wiki/README.md` or `docs/` names a scratch file.
+- `wiki-sandbox --write` dry-runs W58's four drafts (`wt-W58/.claude/context/drafts-W58/`) correctly.
+- Touched tests pass; ruff and mypy clean. **CHECK, DON'T RECALL.**
+
+---
+
+## Also from issue #6 (read 2026-10-19)
+
+- Why some repositories did not pick up new content on 1.23 (Spelunking's Chapter 7 among them): trace each to its cause (a fixed count, a range, a filter) and make the update-day checklist catch that kind of miss.

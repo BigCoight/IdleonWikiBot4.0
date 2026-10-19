@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W62 — Max level increases everywhere, update times on auto-updated pages, and Lab Rotation in one call |
+| **Task** | W62 — Read from the game, not by hand: max levels, pictures, update times, Lab Rotation, and bugs for Lava |
 | **Brief** | [`.claude/tasks/W62-max-level-increases-everywhere-update-times-on-auto-pages-and-lab-rotation-in-one-call.md`](../tasks/W62-max-level-increases-everywhere-update-times-on-auto-pages-and-lab-rotation-in-one-call.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** The survey and the question round are the first stop. Start it in a fresh session. |
+| **Status** | ⏸ **Parked; after W67.** |
 
-**Why this model.** Opus: item 1 is open-ended tracing — every system's max-level formula and each source that raises it, across the game's code; the brief cannot list them in advance.
+**Why this model.** Opus: max-level sources across every system and the three bug investigations are open-ended tracing in the game's code.
 
-**Why this effort.** `high`: many systems, each calculator changed and its sources named on the page. L: the breadth of item 1.
+**Why this effort.** `high`: calculators and pictures change on many pages, and the bug write-ups must name exact code. L: several systems and a full picture sweep.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W62 — Max level increases everywhere, update times on auto-updated pages, and Lab Rotation in one call
+TASK: W62 — Read from the game, not by hand: max levels, pictures, update times, Lab Rotation, and bugs for Lava
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W62-max-level-increases-everywhere-update-times-on-auto-pages-and-lab-rotation-in-one-call.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

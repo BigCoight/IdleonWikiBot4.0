@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W66 — Update day made quick: checks only on pages that changed, and one checklist |
+| **Task** | W66 — Update and publishing made quick: changed pages and subjects only, one checklist, commands for the scratch tools |
 | **Brief** | [`.claude/tasks/W66-update-day-made-quick-checks-only-on-pages-that-changed-and-one-checklist.md`](../tasks/W66-update-day-made-quick-checks-only-on-pages-that-changed-and-one-checklist.md) |
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Parked** until there is usage; then a short round first, in a fresh session. |
+| **Status** | ⏸ **Parked; after W67.** |
 
-**Why this model.** Sonnet 5.5: each part is stated with its measured cause and the code it touches; the one open design question (how 3.0 tracked changed pages) goes to the maintainer.
+**Why this model.** Sonnet 5.5: every part is stated with its measured cause and the code it touches; how 3.0 tracked changed pages is asked of the maintainer.
 
-**Why this effort.** `high`: the send path every data page uses changes, and must refuse exactly the right pages. L: five parts across the send path and a new command, more than one session.
+**Why this effort.** `high`: the send path every data page uses changes and must refuse exactly the right pages. L: many parts across the send path and new commands.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W66 — Update day made quick: checks only on pages that changed, and one checklist
+TASK: W66 — Update and publishing made quick: changed pages and subjects only, one checklist, commands for the scratch tools
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W66-update-day-made-quick-checks-only-on-pages-that-changed-and-one-checklist.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

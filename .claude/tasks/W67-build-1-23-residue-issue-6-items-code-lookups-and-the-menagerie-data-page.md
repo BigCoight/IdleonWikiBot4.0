@@ -1,6 +1,6 @@
-# Task W67 — Build 1.23 residue: issue #6's items, the code lookups and the Menagerie data page
+# Task W67 — Finish build 1.23 on the wiki: every new feature, table and picture
 
-**Model:** Sonnet 5.5 · **Size:** M · **Touches:** `Module:Arcade` and its data, `Module:Menagerie` and its data, Breeding's arena tables, Sailing's loot, Royal Armory, the bonus lists' stacking
+**Model:** Sonnet 5.5 · **Size:** L · **Touches:** `Module:Arcade` and its data, `Module:Menagerie` and its data, Breeding's arena tables, Sailing's loot, Royal Armory, the bonus lists' stacking
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, and W64's record: `.claude/context/decisions/build-1-23-open-items.md` (what is done and open) and `fact-breaks-build-1-23.md`. **Lean**: fewest calls, batched scripts, short reports.
 
@@ -28,6 +28,17 @@ Also from issue #6 (2026-10-17):
 - Legend Talents, `Big Sig Fig`: "Max Level increased by" shows one source where there are two; every talent's max-level sources listed in full.
 
 The Coral Reef sort and sprite are in W62 (pictures read from the game), not here.
+
+## Also 1.23, from issue #6 (read 2026-10-19)
+
+- The Clamworks: a Scurgeworks section, its upgrades and bonuses, with calculators.
+- Luminous Menagerie: the Red Jellyfish explained in more detail, from the game's code.
+- `Module:AtomCollider/data.json`: `opens_heading` links `[[Luminous Menagerie]]`, not `[[MenagerieStuff]]`.
+- `Module:Companion/data.json`: `DESC2` keeps CompanionDB's value when it equals `DESC` (Sheepie: both "All big bubbles in Alchemy count as equipped"); in `Module:Companion`, an `effectUpgraded` equal to `effect` shows both, the upgraded one ending " (no change in bonus)".
+- Construction, Tiny Cog Tiers: the chance for a Tier 11 tiny cog (blank today), from the `tiny_cog_roll` fact.
+- Sailing: an upscaled `Sailing Ship Tier 8.png`, and `Sailing Ship Tier 7.png` redone at the size of tiers 1 to 6.
+- Spelunking, Lore Journal: Levels per Read expanded from 2 billion pages to 1 quintillion (nearest level).
+- Coral Reef: the fish table sorted by POW Required, smallest first; the Molten Edge fish's sprite (`Coral Fishy Orange.gif`) made from its frames; PR #7 (tomxc) merged or superseded.
 
 ## How it runs
 

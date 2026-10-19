@@ -1,4 +1,4 @@
-# Task W62 — Max level increases everywhere, update times on auto-updated pages, and Lab Rotation in one call
+# Task W62 — Read from the game, not by hand: max levels, pictures, update times, Lab Rotation, and bugs for Lava
 
 **Model:** Opus · **Size:** L · **Touches:** code facts and repositories for max-level sources, every subject whose calculators cap at a level, `Module:Divinity`, the auto-updated subjects (Pet Mart, Tournament, Leaderboards), `Template:Lab Rotation` and its module
 
@@ -12,8 +12,6 @@ GitHub issue #6 on `BigCoight/IdleonWikiBot4.0`, read 2026-10-16:
 2. **Pages updated on a schedule say so**: every page the GitHub workflow feeds (Pet Mart, Pet Mart/History, the Tournament pages, Leaderboards) shows how often it updates, the last update time and the next scheduled one, from the workflow's schedule and the data's own reading time.
 3. **`Template:Lab Rotation` in one call**: one invoke draws the dates, not many manual ones; where two chips or jewels share a date, a tooltip says which one a player sees and why (the game's rule).
 
-4. **Coral Reef's fish table sorted by POW Required**, smallest first (issue #6). Its pictures moved to W68.
-
 ## How it runs
 
 1. **Read-only, a stop**: the max-level sources per system (code lines) and the pages each changes; the workflow's schedule; Lab Rotation's rule for which item shows.
@@ -23,3 +21,40 @@ GitHub issue #6 on `BigCoight/IdleonWikiBot4.0`, read 2026-10-16:
 ## Acceptance
 
 Each item from the game's code or the workflow's own schedule; issue #6's boxes ticked on merge. **CHECK, DON'T RECALL.**
+
+---
+
+## Merged in: W68 — Every hand-maintained picture read from the game, and uploaded by the bot
+
+
+### What the maintainer asked (2026-10-17)
+
+> We gotta do a sweep of all hand maintaining images and see if it can be automated too
+
+Found on 1.23: Coral Reef's fish and coral pictures come from a hand-written list (`FISH_FILES`, `CORAL_FILES` in `subjects/coral_reef.py`, numbers 0, 2, 3, 4), so the new Molten Edge fish drew blanks; a pull request (#7, by tomxc) adds number 1 by hand, and `Coral Fishy Orange.gif` does not exist yet. The 5 new coins and 4 new artifacts needed their pictures uploaded by hand the same day.
+
+### What it builds
+
+1. **The sweep, read-only, a stop**: every place a picture name is written by hand, with what it covers and whether the game holds the sprite. Starting points measured 2026-10-17: picture names in 35 Python files under `subjects/`, `repos/` and `core/wiki/`; overrides (`overrides/sprites/*.toml`, `overrides/names/asset_families.toml`, `overrides/layout/asset_groups.toml`, others naming `.png`/`.gif`); 21 wiki modules with literal file names; notes pages setting `picture=`/`image=`/`*_file=`.
+2. **Each one automated where the game holds the sprite**: the picture named from the game's asset (as the coins, artifacts and Menagerie icons were), the wiki file found by its content where one exists under another name, and the missing ones uploaded in wiki naming in one `wiki-files` batch (animated pictures as GIFs from their frames, like the reef's fish); the hand list removed. Coral Reef first (with PR #7 merged or superseded).
+3. **What stays by hand**, each with its reason (the game has no sprite, or the wiki's own art).
+4. **New content needs no hand step**: a new row's picture is found or uploaded by the update-day run (W66's checklist lists missing pictures; this task makes them uploadable in one command).
+
+### How it runs
+
+1. **The sweep**, then the plan, a stop for the maintainer.
+2. **Code and uploads** in batches, each upload batch with the maintainer's go (dry run first).
+
+### Acceptance
+
+Every hand-written picture list replaced, or kept with its reason; Coral Reef draws every fish and coral; a dry run on 1.23 finds no missing picture the game has a sprite for. **CHECK, DON'T RECALL.**
+
+---
+
+## Also: issue #2's open bugs, investigated for Lava (read 2026-10-19)
+
+Each traced in the game's code and written up on issue #2 (what the game says, what it does, the code line, the fix), posted with the maintainer's go:
+
+- The Clamworks +10 Kattlekruk Bubbles worker-compensation reward does not apply to the daily bubbles.
+- `Average Mana Potion` disappeared from every mob drop table around World 7's release.
+- Many land rank EXP bonuses (all the Exotic Market upgrades and the talent) do not apply to the land rank EXP formula.
