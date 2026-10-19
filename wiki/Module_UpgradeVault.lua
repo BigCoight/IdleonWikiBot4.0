@@ -74,7 +74,7 @@ layout.upgrades = {
             },
             under = {
                 { kind = 'plain', field = 'extras', small = true },
-                { kind = 'amount', field = 'max_level', before = "'''Max Level:''' " },
+                { kind = 'amount', field = 'max_level', before = "'''Max Level:''' ", empty = "'''Max Level:''' no cap" },
             },
         },
         {

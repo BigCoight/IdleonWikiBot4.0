@@ -15,6 +15,7 @@ local layout = {}
 
 layout.meals = {
     caption = 'Meals',
+    max_level = 'max_level',
     collapsible = true,
     columns = {
         {

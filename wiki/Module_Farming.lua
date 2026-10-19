@@ -77,7 +77,8 @@ end
 function p.landRanks(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Farming', 'landRanks')) do
-        rows[#rows + 1] = { key = one.name, cells = {
+        -- A fifth-column upgrade's level box stops at its max level (the data's maxLevel).
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
             image = '[[File:Land Rank Icon Rank ' .. string.format('%.0f', one.rank) .. '.png|link=]]',
             rank = T.amount(one.rank), name = one.name, value = T.amount(one.value),
             -- { is the upgrade's bonus at its level (the game's LankRankUpgBonus),
