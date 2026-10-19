@@ -1,4 +1,5 @@
-"""Lab Rotation, step 1: create the data page and the sandbox module, and the sandbox pages that call them.
+"""Step 1: create the Lab Rotation data page, its sandbox module, Module:Pacific Time and
+Module:Update Schedule, and the sandbox pages that call them.
 
     python lab_rotation_step1.py <data.json> <old_weeks.txt> <new_weeks.txt> [--go]
 
@@ -92,9 +93,13 @@ def main(data: str, old_weeks: str, new_weeks: str, go: bool) -> None:
         line_table(MODULE, module_live, draft),
     ])
     pages = [
+        ("Module:Pacific Time", (HERE / "Module_Pacific_Time.lua").read_text(encoding="utf-8"), True,
+         "Pacific time as the game's day turns, for pages that show dates"),
         ("Module:Lab Rotation/data.json", Path(data).read_text(encoding="utf-8"), True,
          "Lab Rotation: the chips, the jewels and the weekly roll, drawn from the game"),
         ("Module:Lab Rotation/sandbox", draft, True, "Lab Rotation: draft reading the game's roll"),
+        ("Module:Update Schedule", (HERE / "Module_Update_Schedule.lua").read_text(encoding="utf-8"), True,
+         "Update Schedule: how often a page's server readings are taken, the newest and the next"),
         (SANDBOX, calls, False, "Lab Rotation draft"),
         (SANDBOX + "/Changes", changes, False, "Lab Rotation draft: what changes"),
     ]
