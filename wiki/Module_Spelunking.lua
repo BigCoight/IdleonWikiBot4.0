@@ -456,8 +456,14 @@ end
 function p.pageReads(frame)
     local reads = T.values('Spelunking', 'values').pageReads
     if not reads then return '' end
-    local rows = {}
+    local rows, marked = {}, false
     for _, one in ipairs(reads.rows) do
+        if one.pastCap and not marked then
+            -- No stack holds more than the stack cap; a Red Jellyfish's running total of a chapter's pages has no cap.
+            marked = true
+            rows[#rows + 1] = { raw = '! colspan="3" | More than ' .. pages(reads.stackCap) ..
+                " pages: only a Red Jellyfish's page total for a chapter reaches these, as no stack holds so many" }
+        end
         rows[#rows + 1] = { key = one.levels, cells = {
             levels = string.format('%d', one.levels),
             can = pages(one.canFrom),

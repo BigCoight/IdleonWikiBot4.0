@@ -153,7 +153,7 @@ layout.artifacts = {
             id = 'form',
             field = 'forms',
             each = { kind = 'plain' },
-            heads = { 'Ancient', 'Eldritch', 'Sovereign', 'Omnipotent', 'Transcendent' },
+            heads = { 'Ancient', 'Eldritch', 'Sovereign', 'Omnipotent', 'Transcendent', 'Verisimilitude' },
         },
     },
 }
@@ -214,6 +214,18 @@ layout.slots = {
     },
 }
 
+-- Each frame's heading is the level it is drawn from; what else it waits on (a Research grid
+-- square, a Menagerie unlock) is a tooltip on the level: 400{{Tooltip|(with its grid square)|*}}.
+local function frameHeads()
+    local values = T.values('SailingShips', 'frames')
+    local out = {}
+    for at, level in ipairs(values.f_heads or {}) do
+        local note = values.f_notes and values.f_notes[at]
+        out[at] = (note and note ~= '') and (level .. '{{Tooltip|(' .. note .. ')|*}}') or level
+    end
+    return out
+end
+
 layout.frames = {
     caption = 'Ships',
     form = 'table',
@@ -230,7 +242,7 @@ layout.frames = {
                 args = { 'Sailing Ship Tier {tier}' },
                 named = {},
             },
-            heads = { value = 'f_heads' },
+            heads = frameHeads(),
         },
     },
 }

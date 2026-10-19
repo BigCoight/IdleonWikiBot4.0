@@ -143,3 +143,36 @@ def test_no_bubble_left_behind_names_the_bubbles_it_levels(extracted: Callable[[
     node = rows["No Bubble Left Behind"]
     assert (node["bubbles_least"], node["bubbles_most"], node["least_level"], node["below_level"]) == (3, 10, 2, 10000)
     assert (node["first_bubbles"], node["wide_bubbles"], node["wide_chance"]) == (15, 30, 0.15)
+
+
+CRUCIBLE_SCAN = (
+    b'q._customBlock_Calc=function(){for(a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arena=0;16>s&&(r=s++,'
+    b'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[89])>=c.asNumber('
+    b'a.engine.getGameAttribute("CustomLists").h.RANDOlist[53][r]));)x=r+1;'
+    b'if(a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arenaCruc=0,1==q._customBlock_MenagerieStuff("UnlockOwned",8,0))'
+    b'for(s=0;16>s&&(r=s++,c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[628])>=c.asNumber('
+    b'a.engine.getGameAttribute("CustomLists").h.RANDOlist[115][r]));)'
+    b'a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arenaCruc=r+1};'
+)
+
+
+def test_the_crucible_rules_are_read_from_the_arena_scan() -> None:
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
+
+    record = CRUCIBLE_RULES.read(parse(CRUCIBLE_SCAN).root_node, CRUCIBLE_SCAN)
+    assert record == {"unlock": 8, "arena_list": 53, "crucible_list": 115}
+
+
+def test_breeding_draws_the_crucible_bonuses_apart_from_the_arena_ones(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(Breeding(Source.for_version(extracted("1.23")), "1.23").page().text)
+    tables = page["_tables"]
+    assert [len(tables[name]["rows"]) for name in ("arena", "crucible")] == [16, 16]
+    assert [one["round"] for one in tables["crucible"]["rows"]] == [
+        5, 10, 15, 20, 25, 35, 50, 60, 70, 85, 100, 125, 150, 175, 200, 250,
+    ]
+    assert tables["arena"]["rows"][-1]["round"] == 200
+    assert tables["crucible"]["values"]["unlock_text"] == "Unlock the Crucible Mode in the Breeding Arena"
+    # A build before the Crucible Mode has none of it.
+    before = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)
+    assert before["_tables"]["crucible"]["rows"] == [] and before["_tables"]["crucible"].get("values", {}) == {}

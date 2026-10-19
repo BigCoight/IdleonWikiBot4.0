@@ -14,4 +14,6 @@ This module lays out the tables of [[Module:Menagerie/data.json]], which IdleonW
 | boosts || <code><nowiki>{{#invoke:Menagerie|boosts}}</nowiki></code>
 |-
 | ranks || <code><nowiki>{{#invoke:Menagerie|ranks}}</nowiki></code>
+|-
+| omega || <code><nowiki>{{#invoke:Menagerie|omega}}</nowiki></code> (the Omega Arcade Ball chance calculator)
 |}

@@ -8,11 +8,16 @@ from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.facts.world7.menagerie_ladles import MENAGERIE_LADLES
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
 from idleonwikibot.models.world7.menagerie import MenagerieJelly, MenagerieJellyPanel
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import INPUTS, expression, run
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+    PAGES_COLUMN,
+    SpelunkingChapterRepo,
+)
 
 #: A save slot of the Menagerie, as the rules name it.
 SLOT = "Menagerie[0][{}]"
@@ -57,12 +62,16 @@ class MenagerieJellyRepo(Repository[MenagerieJelly]):
     with each unlock owned in turn); Red's, Blue's and Yellow's calculators are
     its rules written as formulas of the number typed: the days kept, the
     Ladles given (``menagerie_ladles``), the four builds' levels added up.
+    Red's also holds how it re-reads the pages it keeps (``red_jelly_reread``):
+    the re-reads a chapter gets at the days typed, and the chance of each try
+    down a chapter's bonuses, for as many tries as the longest chapter has.
     """
 
     category = "Worlds/7"
     source = "derived"
 
     unlocks: MenagerieUnlockRepo
+    chapters: SpelunkingChapterRepo
 
     def build(self) -> None:
         rules = self.fact(MENAGERIE_RULES)
@@ -75,17 +84,36 @@ class MenagerieJellyRepo(Repository[MenagerieJelly]):
                 owned = {f'MenagerieStuff("UnlockOwned",{u},0)': 0 for u in ranks}
                 unlock = next(u for u in ranks if run(rules, "SideJellyUnlocked", number - 1,
                                                      bindings=owned | {f'MenagerieStuff("UnlockOwned",{u},0)': 1}) == 1)
-                label, outputs = self._box(rules, ladles, colour)
+                reread = self.fact(RED_JELLY_REREAD) if colour == "Red" else None
+                if reread is not None and (int(reread.jelly) != number - 1 or int(reread.column) != PAGES_COLUMN):
+                    raise ValueError(
+                        f"the re-read code counts days while side jelly {reread.jelly} is out and compares column "
+                        f"{reread.column} of a chapter's bonus, not side jelly {number - 1} and column {PAGES_COLUMN}")
+                label, outputs = self._box(rules, ladles, colour, reread)
+                tries = max((len(one.bonuses) for one in self.chapters.as_list), default=0)
                 self.add(str(number), MenagerieJelly(
                     number=number, colour=colour, words=words, unlock=unlock + 1, rank=ranks[unlock],
-                    box_label=label, box_outputs=outputs))
+                    box_label=label, box_outputs=outputs,
+                    reread_divisor=None if reread is None else reread.divisor,
+                    reread_spread=None if reread is None else reread.spread,
+                    reread_most=None if reread is None else reread.most,
+                    reread_power=None if reread is None else reread.power,
+                    reread_tries=None if reread is None else [reread.try_chance(attempt) for attempt in range(tries)]))
             except (StopIteration, RuleRefused, ValueError) as error:
                 self.version.problem(f"Menagerie jelly {number}: {error}")
 
     @staticmethod
-    def _box(rules: Any, ladles: Any, colour: str) -> tuple[str | None, list[list[str]] | None]:
+    def _box(rules: Any, ladles: Any, colour: str, reread: Any = None) -> tuple[str | None, list[list[str]] | None]:
         if colour == "Red":
-            return "Days kept", [["Re-reading multiplier", _formula(rules, "RedJellyReadingMulti", 0, {SLOT.format(6): "L"})]]
+            if reread is None:
+                return None, None
+            multiplier = _formula(rules, "RedJellyReadingMulti", 0, {SLOT.format(reread.days): "L"})
+            divisor, spread, most = (f"{float(one):g}" for one in (reread.divisor, reread.spread, reread.most))
+            return "Days kept", [
+                ["Re-reading multiplier", multiplier],
+                ["Fewest re-reads of a chapter", f"min(ceil(({multiplier}) / {divisor}), {most})"],
+                ["Most re-reads of a chapter", f"min(ceil(({multiplier}) / {divisor} + {spread}), {most})"],
+            ]
         if colour == "Blue" and ladles is not None:
             return "Ladles given", [["Hours of Cooking a day", f"L * {float(ladles.seconds) / 3600:g}"]]
         if colour == "Yellow":

@@ -58,3 +58,28 @@ Each traced in the game's code and written up on issue #2 (what the game says, w
 - The Clamworks +10 Kattlekruk Bubbles worker-compensation reward does not apply to the daily bubbles.
 - `Average Mana Potion` disappeared from every mob drop table around World 7's release.
 - Many land rank EXP bonuses (all the Exotic Market upgrades and the talent) do not apply to the land rank EXP formula.
+
+---
+
+## Also: every override's claim about the game, tested (the maintainer, 2026-10-19)
+
+Overrides (`idleonwikibot/overrides/`, 79 files) hold hand claims about the game: names the game lacks, rows called filler or placeholders, counts, positions, unused indexes. The Spelunking chapters override called chapter 7 the game's padding, so 1.23's Chapter 7 was dropped. Sweep them as the notes were swept: each claim the game's data can check gets a test or a check in its repository that refuses or reports when a build contradicts it; each claim the game holds itself is read from the game and the override entry removed; the rest kept with their reason.
+
+---
+
+## Also from issue #6 (read 2026-10-19, later)
+
+- Farming, List of Seeds: whether the Medal Seed's requirement includes Level 120, from the game's code; show only the real requirements.
+- Spelunking, Lore Bosses: SCP 4745's image upscaled to the other bosses' size (with the picture sweep).
+- Skillingbonus: keep turning "Not yet read from the game" bonuses into read ones, with their category and stacking.
+- Cooking, Ribbon Sources: every source from the game's code, generated (a table, not a hand list).
+- The Caverns, Hole Bonuses: beside Bucket Fill Rate, tables for Villager EXP, Bell Ring & Ping Rate, Harp Note Gain, Daily Lamp Wishes, Jar Rupie Value, Gambit Points, Monument AFK Gain, Fountain Currency, Fountain Fill Rate (regular, marble and rubber ducky fill).
+- Construction, Trimmed Construction Slots: Trimmed Slot Sources as a table read from the game's code, missing sources added.
+
+---
+
+## Also: game text against game effect, shown and found (Eleven via the maintainer, 2026-10-19)
+
+When a description and the code that applies it disagree (a ring labelled "% All Stats" the code does not apply to all stats; Killroy's Skull Shop offers printing a multiplier the code uses as a percentage, issue #2), the page shows the value the code applies, keeps the game's text, and carries a generated note explaining the mismatch (what the text says, what the code does, the rule). The guide's rule says how.
+
+**Finding them automatically**: the bonus flow (`StatBonusRepo`, the stacking reader) already knows which stats each bonus term reaches and how it stacks. Compare that with what each description claims (the stat it names, `%` against `x`, "all" against a list) and list every disagreement for review: each confirmed one gets its note, and its write-up on issue #2 with the maintainer's go. Run it on every build, as part of the update-day checklist (W66).

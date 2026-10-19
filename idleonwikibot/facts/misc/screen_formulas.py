@@ -42,6 +42,10 @@ SITES: dict[str, tuple[Anchor, str]] = {
     "CraftedStatRoll": (Literal("28"), 'random.randomInt(GetBribeBonus("28") * 6 + 1, $$$)'),
     # Worship Tower Defence's starting points.
     "WorshipStartPoints": (Literal("18c"), 'DNSM.h.BoxRewards.h["18c"]'),
+    # A bubble cauldron's brewing: the player's brew speed times the cauldron's own speed bonuses,
+    # per second (the progress step; the display and the task total repeat the product without `/ 3600`).
+    "BubbleBrewing": (Literal("SpecificSpdBonuses"),
+                      '$_ * CauldronStats("ResearchSpeed", $_, 0, 0) * CauldronStats("SpecificSpdBonuses", $_, 0, 0) / 3600'),
 }
 
 #: Calls that only wrap a value; a term inside one belongs to the expression around it.

@@ -15,7 +15,9 @@ and `Module:GameTable` anchors the n-th as ``research-grid-<n>``.
 
 The table draws each talent's picture, name, the game's text with the wiki's
 links put in and, for a raised talent, the square that raises it, and its
-most levels with the square's extra on hover.
+most levels with the square's extra on hover. ``raised_by`` lists every source
+of the talent's extra levels (the square, the Menagerie unlock) for the line under
+its text.
 """
 
 from __future__ import annotations
@@ -149,13 +151,13 @@ class LegendTalents(Subject):
                 "number": (one["position"] if one["position"] is not None else at) + 1,
                 "name": one["name"], "text": text, "max_level": one["maxLevel"],
                 "curve": one.get("curve"), "dollar_curve": one.get("dollarCurve"),
-                "raised_square": None, "raised_link": None, "raised_extra": None, "raised_hover": None,
+                "raised_link": None, "raised_extra": None, "raised_hover": None,
                 "unlocked_by": one.get("unlockedBy") or None,
                 "unlocked_link": MENAGERIE_UNLOCKS if one.get("unlockedBy") else None,
             }
             if raised:
                 row |= {
-                    "raised_square": f"Research Grid {raised['square']}",
+                    "raised_by": [{"name": f"Research Grid {raised['square']}", "link": f"Research#{raised['anchor']}"}],
                     "raised_link": f"Research#{raised['anchor']}",
                     "raised_extra": f"(+{_figure(raised['extra'])})",
                     "raised_hover": (f"Up to +{_figure(raised['extra'])} from Research Grid {raised['square']} "
@@ -171,7 +173,8 @@ class LegendTalents(Subject):
                     row["raised_extra"] = f"(+{_figure(total)})"
                     row["raised_hover"] = f"{row['raised_hover']}; {lines}"
                 else:
-                    row |= {"raised_square": "the Luminous Menagerie", "raised_link": MENAGERIE_UNLOCKS,
+                    row |= {"raised_link": MENAGERIE_UNLOCKS,
                             "raised_extra": f"(+{_figure(bonus)})", "raised_hover": f"Up to {lines}"}
+                row["raised_by"] = [*row.get("raised_by", []), {"name": "the Luminous Menagerie", "link": MENAGERIE_UNLOCKS}]
             out.append(row)
         return out

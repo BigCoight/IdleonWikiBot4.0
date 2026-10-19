@@ -4,7 +4,8 @@
   fighting and secondary effects.
 - **Territories** (`BreedingTerritoryFightRepo`, `MonsterRepo`): each territory's group,
   the foraging it needs, and its enemies by name with their health.
-- **Arena bonuses** (`BreedingArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
+- **Arena bonuses** (`BreedingArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at;
+  the Crucible Mode's bonuses (1.23) are a table of their own, with the Menagerie unlock that opens the mode.
 - **Mobs** and **upgrades**: the Unlockable Mobs and the Upgrade Tab, built in
   :mod:`.breeding_tables`.
 - **Eggs** (`BreedingEggRarityFacts`): each rarity's EXP and power factors, its
@@ -31,6 +32,7 @@ from typing import Any
 from idleonwikibot.core.wiki.part import said as said_value
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
@@ -44,6 +46,7 @@ from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyL
 from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
     BreedingTerritoryFightRepo,
 )
+from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
 
 
@@ -84,7 +87,7 @@ def _payload(source: Source) -> dict[str, Any]:
             for _key, one in source.repo(BreedingTerritoryFightRepo).items()
         ],
         "arena": [
-            {"rank": one.rank, "text": said(one.description), "round": one.round}
+            {"rank": one.rank, "text": said(one.description), "round": one.round, "crucible": one.crucible}
             for one in source.repo(BreedingArenaBonusRepo).as_list
         ],
         "mobs": mobs(source),
@@ -136,6 +139,8 @@ class Breeding(Subject):
     # Territory i forages spice i (the game sets it to CookingSpice<i>).
     spices = Table("territory_rows", key="group")
     arena = Table("arena_rows", key="rank_key")
+    # The Crucible Mode's bonuses (1.23): the Arena's harder second mode, a Menagerie unlock.
+    crucible = Table("crucible_rows", key="rank_key", values="crucible_values")
     # A rarity's name is the wiki's: a note's egg= on this table.
     eggs = Table("egg_rows", key="rarity", pictures=("picture",))
     hearts = Table("heart_rows", key="heart", pictures=("picture",))
@@ -200,11 +205,28 @@ class Breeding(Subject):
         return [one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"])}
                 for one in _payload(self.source)["territories"] if one["group"] not in placeholders]
 
-    def arena_rows(self) -> list[dict[str, Any]]:
+    def _bonus_rows(self, crucible: bool) -> list[dict[str, Any]]:
         return [
-            one | {"rank_key": f"{float(one['rank']) + 1:.0f}", "reward": one["text"].replace("|", " ")}
-            for one in _payload(self.source)["arena"]
+            {key: value for key, value in one.items() if key != "crucible"}
+            | {"rank_key": f"{float(one['rank']) + 1:.0f}", "reward": one["text"].replace("|", " ")}
+            for one in _payload(self.source)["arena"] if bool(one["crucible"]) == crucible
         ]
+
+    def arena_rows(self) -> list[dict[str, Any]]:
+        return self._bonus_rows(False)
+
+    def crucible_rows(self) -> list[dict[str, Any]]:
+        return self._bonus_rows(True)
+
+    def crucible_values(self) -> dict[str, Any]:
+        """The Menagerie unlock the Crucible Mode needs, as the Menagerie draws it."""
+        rules = self.source.repo(BreedingArenaBonusRepo).fact(CRUCIBLE_RULES)
+        if rules is None:
+            return {}
+        unlock = self.source.repo(MenagerieUnlockRepo).by_key.get(str(rules.unlock))
+        if unlock is None:
+            return {}
+        return {"unlock_text": str(unlock.text), "unlock_details": unlock.hover, "unlock_rank": unlock.rank}
 
     def egg_rows(self) -> list[dict[str, Any]]:
         return [one | {"picture": f"Egg_Rarity_{said_value(one['rarity'])}.png"} for one in _payload(self.source)["eggs"]]

@@ -4,7 +4,7 @@ Each day the game fills an empty tiny slot with a cog it rolls::
 
     tier = Math.floor(Math.min(2, Math.random() + (ResearchStuff("Grid_Bonus", 69) + JellyOperation("RoG_BonusQTY", 29)) / 100))
     for (d = 0; 9 > d && .5 > Math.random(); d++) tier += 1
-    CogOrder[slot] = "CogSm" + Number2Letter[randomInt(0, 2)] + Math.max(0, Math.min(9, tier))
+    CogOrder[slot] = "CogSm" + Number2Letter[randomInt(0, 2)] + Math.max(0, Math.min(10, tier))
 
 so the tier starts at 0 (a bonus can lift it, to at most ``startCap``), climbs
 one step at a time while a draw falls under ``climbChance``, at most ``climbs``

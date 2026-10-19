@@ -8,6 +8,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
+from idleonwikibot.facts.world7.table_rules import STACK_CAP
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_amber_repo import (
     SpelunkingAmberRepo,
@@ -20,6 +21,7 @@ from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
 )
 from idleonwikibot.repos.world7.spelunking.spelunking_haul_repo import SpelunkingHaulRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_page_read_facts import (
+    CAP,
     SpelunkingPageReadFacts,
 )
 from idleonwikibot.subjects.shared import name_key, scaling
@@ -100,15 +102,19 @@ def spelunking_page_read_rows(source: Source) -> dict[str, Any] | None:
     ``rows`` holds, per count, the fewest pages that can give it and the fewest
     that always give at least it (`SpelunkingPageReadFacts`), with no chapter
     bonus to the levels; ``boostedBy`` names the chapter bonus the rule
-    multiplies by, read from the rule itself.
+    multiplies by, read from the rule itself. A row no single stack reaches has
+    ``pastCap``, and ``stackCap`` is the most one stack holds.
     """
+    repo = source.repo(SpelunkingPageReadFacts)
     rows = [
-        {"levels": one.levels, "canFrom": one.can_from, "alwaysFrom": one.always_from}
-        for one in source.repo(SpelunkingPageReadFacts).as_list
+        {"levels": one.levels, "canFrom": one.can_from, "alwaysFrom": one.always_from,
+         **({"pastCap": True} if one.past_cap else {})}
+        for one in repo.as_list
     ]
     if not rows:
         return None
-    read = source.repo(SpelunkingPageReadFacts).fact(LORE_PAGE_READ)
+    caps = repo.rules(STACK_CAP)
+    read = repo.fact(LORE_PAGE_READ)
     found = CHAPTER_BONUS.search(read.levels_gained.expression if read is not None else "")
     boosted = None
     if found:
@@ -116,7 +122,7 @@ def spelunking_page_read_rows(source: Source) -> dict[str, Any] | None:
         chapter, bonus = int(found.group(1)), int(found.group(2))
         if chapter < len(chapters) and bonus < len(chapters[chapter].bonuses):
             boosted = str(chapters[chapter].bonuses[bonus].name).replace("_", " ")
-    return {"rows": rows, "boostedBy": boosted}
+    return {"rows": rows, "boostedBy": boosted, "stackCap": int(caps[CAP].run()) if caps else None}
 
 
 def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:

@@ -1,0 +1,29 @@
+# The first Gold Ball Shop rotation each build's arcade bonuses show from.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
+# NOTHING IN THE GAME DATES A ROTATION. A rotation is an event with no date in
+# the game's files, so which rotation first shows a build's wording is the
+# wiki's to say. `Module:Arcade/data.json` keeps, on each bonus whose text or
+# curve a build changed, the earlier version with the last rotation that showed
+# it (`through`, one less than `first_rotation`). `{{ArcadeShop|ids=N|rotation=R}}`
+# draws the version held at rotation R, and a call with no rotation draws the
+# current one.
+#
+#   build           the archive's label of the build whose values begin the
+#                   rotation. It and `before` must be extracted.
+#   before          the label of the build whose values it replaced; the bonuses
+#                   that differ between the two are the ones that get history.
+#   first_rotation  the first rotation that shows `build`'s values.
+#   why             the evidence for `first_rotation`. An entry without one is
+#                   refused.
+#
+# ADDING A BUILD: extract it, add an entry and regenerate
+# `Module:Arcade/data.json`. The entries already here never change with a new
+# build.
+
+[[build]]
+build = "1.23"
+before = "1.22"
+first_rotation = 74
+why = "Rotation 74 began on 16 October 2026 and build 1.23 was captured on 17 October 2026; the game's update note says the shop now shows whether a bonus is multiplicative. Not yet confirmed against the update's release date."

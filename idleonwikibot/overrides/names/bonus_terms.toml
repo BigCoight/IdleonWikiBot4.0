@@ -1374,6 +1374,17 @@ text = "upgrade"
 evidence = "Dream[2 + t] is Equinox upgrade t's level: a full bar raises Dream[2 + RoyalG[3][6]] by one while below Dreamstuff(\"UpgMaxLV\", t). Laboratory Connection Range adds Dream[8], upgrade 6, Laboratory Fuse."
 
 [[source]]
+save = "NONdummies"
+key = 0
+key_min = 60
+key_max = 61
+key_offset = 28
+repository = "JadeEmporiumUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "NONdummies[60] counts the first 30 captains whose type (Captains[r][0]) is 6; CaptainPedastalTypeGen rolls type 6 only while Ninja(\"EmporiumBonus\", 32) is bought, Jade Emporium upgrade 32, The Endercaptain. Sailing(\"LootMulti\") and Sailing(\"BoatArtiMulti\") add 25 * min(30, NONdummies[60])."
+
+[[source]]
 save = "TowerInfo"
 key = 0
 key_max = 27

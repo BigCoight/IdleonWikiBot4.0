@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | W67 — Finish build 1.23 on the wiki: every new feature, table and picture |
 | **Brief** | [`.claude/tasks/W67-build-1-23-residue-issue-6-items-code-lookups-and-the-menagerie-data-page.md`](../tasks/W67-build-1-23-residue-issue-6-items-code-lookups-and-the-menagerie-data-page.md) |
-| **Model** | **Sonnet 5.5** |
+| **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | ⏸ **Parked; first when there is usage.** |
+| **Status** | **Ready.** Continue on `task-W67-residue` (worktree `wt-W67`); read the brief's last two sections first. Start it in a fresh session. |
 
-**Why this model.** Sonnet 5.5: each item is stated with its page and where it stopped; the few code lookups (tiny cog tier 11, Red Jellyfish, Scurgeworks) are in named rules.
+**Why this model.** Opus: most of what is left is reading the game's code (a review of the formulas read so far, two new sections, the hand-written text) before anything is sent.
 
-**Why this effort.** `high`: many data pages go live, each diffed against the live page first. L: some twenty items across eight subjects, more than one session.
+**Why this effort.** `high`: formulas go live on many pages and must match the code; L: the review, two sections and every send batch.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -42,7 +42,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W67-residue main
+         git switch task-W67-residue
    If you have no worktree of your own:
          git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W67-residue ../wt-W67 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**

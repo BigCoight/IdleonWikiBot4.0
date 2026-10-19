@@ -54,3 +54,9 @@ Found in W63 and confirmed by the maintainer (2026-10-17): a table's "enter N" b
 
 The 8 existing pages render unchanged; on the Menagerie, typing rank 12 makes the rows for ranks 12, 13 and 45 read 0, 5 and 294 (checked in a browser); no error at 375 px or desktop. **CHECK, DON'T RECALL.**
 
+---
+
+## Also from issue #6 (read 2026-10-19, later)
+
+- Spelunking, Tunnels: each tunnel's text above its table gets padding inside the box; the table stays flush.
+- The Alchemy page loads more slowly than others: measure where the time goes (parse time, module calls, include size) and make it faster.

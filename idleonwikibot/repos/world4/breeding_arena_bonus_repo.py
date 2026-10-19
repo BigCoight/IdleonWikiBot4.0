@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
 from idleonwikibot.models.world4.breeding_arena_bonus import BreedingArenaBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry holding the round each bonus unlocks at, by rank.
 ROUNDS = "round_for_pet_unlock_bonus"
+#: The `RANDOlist` entry holding the round each Crucible bonus unlocks at.
+CRUCIBLE_ROUNDS = "round_for_crucible_unlock_bonus"
 
 
 class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
@@ -17,12 +20,18 @@ class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
     `LabMainBonus`, this reads the parallel `...DESC` list. Keyed by the number
     rather than by the text, because two ranks may describe the same bonus at
     different sizes and the number is what the game indexes.
+
+    **The list holds the Arena's bonuses, then the Crucible Mode's** (1.23): the
+    ranks past the Arena's rounds are the Crucible's, each at the round
+    ``CRUCIBLE_ROUNDS`` gives. A build without the ``crucible_rules`` fact has
+    every bonus in the Arena.
     """
 
     sections = ("LabMainBonusDESC",)
     category = "Worlds/4"
     #: It reaches other repositories through the loader.
     source = "derived"
+    facts_optional = True
 
     def build(self) -> None:
         # Loaded only where the build has the list: an older build lacks it,
@@ -33,9 +42,19 @@ class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
                 rounds = [int(float(one)) for one in RandoListRepo.load(self.version).elements(ROUNDS)]
             except KeyError:
                 self.version.problem(f"RANDOlist has no entry named {ROUNDS!r}; the Arena bonuses have no rounds")
+        crucible: list[int] = []
+        if self.fact(CRUCIBLE_RULES) is not None and self.version.has_section("RANDOlist"):
+            try:
+                crucible = [int(float(one)) for one in RandoListRepo.load(self.version).elements(CRUCIBLE_ROUNDS)]
+            except KeyError:
+                self.version.problem(f"RANDOlist has no entry named {CRUCIBLE_ROUNDS!r}; the Crucible bonuses have no rounds")
+        arena = len(rounds)
         for rank, description in enumerate(self.section()):
+            past = bool(crucible) and rank >= arena
+            at = rank - arena if past else rank
+            by_round = crucible if past else rounds
             self.add(
                 str(rank),
                 BreedingArenaBonus(rank=rank, description=str(description),
-                                   round=rounds[rank] if rank < len(rounds) else None),
+                                   round=by_round[at] if at < len(by_round) else None, crucible=past),
             )

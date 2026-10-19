@@ -41,7 +41,7 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
                 "order": one.order,
                 "effect": _said(one.desc),
                 "bonus": one.bonus,
-                "effectUpgraded": _said(one.desc2),
+                "effectUpgraded": None if one.desc2 is None else _said(one.desc2),
                 "bonusUpgraded": one.bonus2,
                 "recycleCrystals": one.recycle_crystals,
                 "tournamentPower": one.tournament_power,
