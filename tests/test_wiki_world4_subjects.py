@@ -146,14 +146,14 @@ def test_no_bubble_left_behind_names_the_bubbles_it_levels(extracted: Callable[[
 
 
 CRUCIBLE_SCAN = (
-    'q._customBlock_Calc=function(){for(a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arena=0;16>s&&(r=s++,'
-    'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[89])>=c.asNumber('
-    'a.engine.getGameAttribute("CustomLists").h.RANDOlist[53][r]));)x=r+1;'
-    'if(a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arenaCruc=0,1==q._customBlock_MenagerieStuff("UnlockOwned",8,0))'
-    'for(s=0;16>s&&(r=s++,c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[628])>=c.asNumber('
-    'a.engine.getGameAttribute("CustomLists").h.RANDOlist[115][r]));)'
-    'a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arenaCruc=r+1};'
-).encode()
+    b'q._customBlock_Calc=function(){for(a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arena=0;16>s&&(r=s++,'
+    b'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[89])>=c.asNumber('
+    b'a.engine.getGameAttribute("CustomLists").h.RANDOlist[53][r]));)x=r+1;'
+    b'if(a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arenaCruc=0,1==q._customBlock_MenagerieStuff("UnlockOwned",8,0))'
+    b'for(s=0;16>s&&(r=s++,c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[628])>=c.asNumber('
+    b'a.engine.getGameAttribute("CustomLists").h.RANDOlist[115][r]));)'
+    b'a.engine.getGameAttribute("DNSM").h.CalcTalentMAP.h.arenaCruc=r+1};'
+)
 
 
 def test_the_crucible_rules_are_read_from_the_arena_scan() -> None:
