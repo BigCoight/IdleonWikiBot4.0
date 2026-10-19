@@ -88,7 +88,9 @@ def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> di
 
 
 def max_level(source: Source, rule: str) -> dict[str, Any]:
-    """``{"base", "most", "sources"}`` for a ``Block.Key`` rule; ``most`` is None where a source has no top.
+    """``{"base", "adds", "most", "sources"}`` for a ``Block.Key`` rule: ``adds`` is every source at
+    its most, ``most`` the base and that; each None where a source has no top, and ``most``
+    None where each row holds its own base (``exempt`` then names the rows not raised).
 
     A source whose row the build does not hold (code ahead of the data) is
     left out and listed in ``unread``, and reported as a problem.
@@ -115,5 +117,11 @@ def max_level(source: Source, rule: str) -> dict[str, Any]:
     if unread:
         source.version.problem(f"max level {rule}: no game row for {', '.join(unread)}; left out")
     tops = [one["most"] for one in sources]
-    return {"base": held.base, "most": None if None in tops else held.base + sum(tops), "sources": sources,
-            **({"unread": unread} if unread else {})}
+    adds = None if None in tops else sum(tops)
+    return {
+        "base": held.base, "adds": adds,
+        "most": None if adds is None or held.base is None else held.base + adds, "sources": sources,
+        **({"exempt": [one.model_dump(exclude_none=True) for one in held.exempt]} if held.exempt else {}),
+        **({"every": held.every} if held.every else {}),
+        **({"unread": unread} if unread else {}),
+    }

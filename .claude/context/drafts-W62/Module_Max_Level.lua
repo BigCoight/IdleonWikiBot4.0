@@ -78,9 +78,27 @@ function p.table(frame)
             source = picture .. named(one), system = one.system or "", adds = adds(one, true),
             most = one.most and ("+" .. number(one.most)) or "no cap" } }
     end
+    -- A rule whose rows each hold their own base (a market's upgrades) shows what it adds to it.
+    local base, most
+    if held.base then
+        base = number(held.base) .. " base"
+        most = held.most and number(held.most) or "no cap"
+    else
+        base = "each upgrade's own"
+        most = held.adds and ("own + " .. number(held.adds)) or "no cap"
+    end
     rows[#rows + 1] = { key = "max", cells = {
-        source = BOLD .. "Max level" .. BOLD, system = "", adds = number(held.base) .. " base",
-        most = BOLD .. (held.most and number(held.most) or "no cap") .. BOLD } }
+        source = BOLD .. "Max level" .. BOLD, system = "", adds = base, most = BOLD .. most .. BOLD } }
+    -- The rows a rule reaches where it reaches only some, or the ones it leaves out.
+    for _, part in ipairs({ { "appliesTo", "Applies to" }, { "exemptNames", "Not raised" } }) do
+        local names = held[part[1]]
+        if names and #names > 0 then
+            local listed = {}
+            for _, name in ipairs(names) do listed[#listed + 1] = name end
+            rows[#rows + 1] = { key = part[1], cells = {
+                source = part[2], system = table.concat(listed, ", "), adds = "", most = "" } }
+        end
+    end
     local caption = frame.args.caption
     return frame:preprocess(T.draw(frame, { name = frame.args.name or "max", form = "table", class = "wikitable mw-collapsible",
         caption = (caption and caption ~= "") and caption or "Max Level", level = false,
@@ -90,7 +108,8 @@ function p.table(frame)
 end
 
 function p.base(frame)
-    return frame:preprocess(number(entry(frame).base))
+    local base = entry(frame).base
+    return base and frame:preprocess(number(base)) or "each upgrade's own"
 end
 
 function p.most(frame)
