@@ -474,6 +474,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Max Level",
+  "revid": 104919,
+  "summary": "Max Level: what raises a max level past its base, from a subject's data page",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Mechanics/doc",
   "revid": 103428,
   "summary": "What this module is, and where its help is",
@@ -1365,6 +1371,12 @@
   "title": "User:BigCoight/sandbox/Masterclass Drops",
   "revid": 103961,
   "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Max Level/Divinity",
+  "revid": 104921,
+  "summary": "Max Level draft",
   "how": "created by the bot"
  },
  {

@@ -65,7 +65,7 @@ def _most_levels(source: Source, repository: str, key: str) -> int | None:
 
 def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> dict[str, Any]:
     """One source as the page lists it, with what it adds at its most (None: no top)."""
-    out: dict[str, Any] = {key: entry[key] for key in ("name", "system", "page", "text") if entry.get(key)}
+    out: dict[str, Any] = {key: entry[key] for key in ("name", "system", "page", "text", "picture") if entry.get(key)}
     out["times"] = times
     curve = entry.get("curve")
     if "fixed" in entry:

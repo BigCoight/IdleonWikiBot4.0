@@ -1,6 +1,7 @@
 -- What raises a max level past its base, from a subject's data page.
 --
---   {{#invoke:Max Level|sources|subject=Divinity|name=blessing}}
+--   {{#invoke:Max Level|table|subject=Divinity|name=blessing|caption=Blessing Max Level}}
+--   {{#invoke:Max Level|sources|subject=Divinity|name=blessing}}   -> the same as a list
 --   {{#invoke:Max Level|base|subject=Divinity|name=blessing}}   -> 100
 --   {{#invoke:Max Level|most|subject=Divinity|name=blessing}}   -> the max with every source at its most, or "no top"
 --
@@ -23,13 +24,14 @@ local function number(n)
     return "{{Numdisplay|" .. string.format("%.15g", n) .. "}}"
 end
 
---- What one source adds, in the wiki's per-level notation.
-local function adds(one)
+--- What one source adds, in the wiki's per-level notation; `short` leaves out how far it
+--- goes (a table shows that in a column of its own).
+local function adds(one, short)
     if one.fixed then
         return "+" .. number(one.fixed)
     elseif one.perLevel then
         local text = "+{" .. number(one.perLevel) .. " per level}"
-        if one.mostLevels then
+        if one.mostLevels and not short then
             text = text .. ", up to +" .. number(one.most)
         end
         return text
@@ -39,25 +41,52 @@ local function adds(one)
     return ""
 end
 
+--- The source's name, linked to its page, with the game's text as a tooltip,
+--- its mark filled with what the source adds.
+local function named(one)
+    local name = one.page and ("[[" .. one.page .. "|" .. one.name .. "]]") or one.name
+    if not one.text then
+        return name
+    end
+    local filled = one.text:gsub("@", " "):gsub("%s+", " "):gsub("[{$]", function()
+        return one.fixed and string.format("%.15g", one.fixed)
+            or one.perLevel and ("{" .. string.format("%.15g", one.perLevel) .. " per level}")
+            or one.approaches and string.format("%.15g", one.approaches) or ""
+    end)
+    return name .. "{{Tooltip|" .. mw.text.nowiki(filled) .. "|*}}"
+end
+
+local BOLD = "'''"
+
 function p.sources(frame)
-    local held = entry(frame)
     local items = {}
-    for _, one in ipairs(held.sources) do
-        local name = one.page and ("[[" .. one.page .. "|" .. one.name .. "]]") or one.name
+    for _, one in ipairs(entry(frame).sources) do
         local system = (one.system and one.system ~= one.name) and (" (" .. one.system .. ")") or ""
-        local tip = ""
-        if one.text then
-            -- The game's text, its mark filled with what the source adds.
-            local filled = one.text:gsub("@", " "):gsub("%s+", " "):gsub("[{$]", function()
-                return one.fixed and string.format("%.15g", one.fixed)
-                    or one.perLevel and ("{" .. string.format("%.15g", one.perLevel) .. " per level}")
-                    or one.approaches and string.format("%.15g", one.approaches) or ""
-            end)
-            tip = "{{Tooltip|" .. mw.text.nowiki(filled) .. "|*}}"
-        end
-        items[#items + 1] = "* " .. name .. system .. tip .. ": " .. adds(one)
+        items[#items + 1] = "* " .. named(one) .. system .. ": " .. adds(one)
     end
     return frame:preprocess(table.concat(items, "\n"))
+end
+
+--- The sources as a table: each source, its system, what it adds and how far it goes; then
+--- the base and the max level with every source at its most.
+function p.table(frame)
+    local held = entry(frame)
+    local rows = {}
+    for at, one in ipairs(held.sources) do
+        local picture = one.picture and ("[[File:" .. one.picture .. "|28px|link=]] ") or ""
+        rows[#rows + 1] = { key = tostring(at), cells = {
+            source = picture .. named(one), system = one.system or "", adds = adds(one, true),
+            most = one.most and ("+" .. number(one.most)) or "no top" } }
+    end
+    rows[#rows + 1] = { key = "max", cells = {
+        source = BOLD .. "Max level" .. BOLD, system = "", adds = number(held.base) .. " base",
+        most = BOLD .. (held.most and number(held.most) or "no top") .. BOLD } }
+    local caption = frame.args.caption
+    return frame:preprocess(T.draw(frame, { name = frame.args.name or "max", form = "table", class = "wikitable",
+        caption = (caption and caption ~= "") and caption or "Max Level", level = false,
+        columns = { { id = "source", head = "Source" }, { id = "system", head = "System" },
+            { id = "adds", head = "Adds" }, { id = "most", head = "Up to" } },
+        rows = rows }))
 end
 
 function p.base(frame)
