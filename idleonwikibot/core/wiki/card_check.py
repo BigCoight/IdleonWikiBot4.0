@@ -19,23 +19,20 @@ Cards are W19's forms (Template:GameTable/styles.css): upgrade cards
 plain table's rows (.gt-table). Articles that only draw an item page's
 tables (Module:CardTable, Module:ItemUsedIn on 2,000+ items) are sampled.
 
-    python .claude/scratch/card_check.py [--page TITLE ...] [--sample N] [--out FILE]
+    wiki-check cards [--page TITLE ...] [--sample N] [--out FILE]
 
 Exit status 1 when anything is reported.
 """
 
 from __future__ import annotations
 
-import argparse
 import collections
 import html
 import json
 import re
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+from idleonwikibot.core.wiki.client import Wiki
 
 REQUIRE = re.compile(r"require\(\s*['\"]Module:GameTable['\"]\s*\)")
 QUANTITY = re.compile(
@@ -147,7 +144,8 @@ def wide_tables(page: str) -> list[str]:
 
 
 def pages_drawing(w: Wiki, sample: int) -> list[str]:
-    modules, more = [], {}
+    modules: list[str] = []
+    more: dict[str, str] = {}
     while True:
         got = w._call({"action": "query", "list": "allpages", "apnamespace": "828", "aplimit": "500", **more})
         modules += [p["title"] for p in got["query"]["allpages"] if not p["title"].endswith((".json", "/sandbox"))]
@@ -165,17 +163,12 @@ def pages_drawing(w: Wiki, sample: int) -> list[str]:
     return sorted(pages)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--page", action="append", help="check only this page (repeatable)")
-    parser.add_argument("--sample", type=int, default=25, help="pages kept of a module drawn on 100+ articles")
-    parser.add_argument("--out", help="write the findings as JSON")
-    args = parser.parse_args()
-    w = Wiki(DEFAULT_API)
-    pages = args.page or pages_drawing(w, args.sample)
+def run(w: Wiki, pages_asked: list[str] | None, sample: int, out: str | None) -> int:
+    """Check the pages (all that draw a GameTable table when none is named); exit status."""
+    pages = pages_asked or pages_drawing(w, sample)
     print(len(pages), "pages", flush=True)
-    found: dict[str, list] = collections.defaultdict(list)
-    counted = collections.Counter()
+    found: dict[str, list[tuple[str, ...]]] = collections.defaultdict(list)
+    counted: collections.Counter[str] = collections.Counter()
     for title in pages:
         try:
             page = w._call({"action": "parse", "page": title, "prop": "text", "disablelimitreport": "1"})["parse"]["text"]["*"]
@@ -198,10 +191,6 @@ def main() -> int:
         for page, count in by_page.most_common():
             first = next(h for h in hits if h[0] == page)
             print(f"  {page}  x{count}  {first[1]}  | {first[2]}")
-    if args.out:
-        Path(args.out).write_text(json.dumps(found, indent=1, ensure_ascii=False), encoding="utf-8")
+    if out:
+        Path(out).write_text(json.dumps(found, indent=1, ensure_ascii=False), encoding="utf-8")
     return 1 if any(found.values()) else 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

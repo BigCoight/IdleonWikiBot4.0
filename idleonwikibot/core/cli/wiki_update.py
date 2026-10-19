@@ -16,6 +16,12 @@ not the bot's own stops the run before anything is sent, with every such page
 named. ``--skip`` leaves a page out; ``--take-over`` overwrites it, which is a
 decision somebody makes for that page.
 
+**A page that read a code fact the build lacks is not sent.** The fact is named; the page
+would carry nulls where the fact's values go. ``--accept-missing-facts`` sends one anyway.
+**A page that cannot be built is refused and named, and every other page still goes.**
+Before the go, every changed page's diff is printed table by table (rows added, removed and
+changed), with a flag on any change outside what the run expects.
+
 **A page on another build is left alone, and so is one that would lose a key.**
 A subject may sit on an older build on purpose, and sending it from a newer one
 publishes that build's rows too; a page published from another branch holds keys
@@ -38,12 +44,20 @@ from idleonwikibot.core.cli.common import (
 )
 from idleonwikibot.core.cli.resolve import NotExtracted
 from idleonwikibot.core.cli.wiki_data import (
+    Run,
     add_build_arguments,
-    build_pages,
+    build_run,
+    report_run,
     write_local,
 )
 from idleonwikibot.core.store.archive import MissingArtefact
-from idleonwikibot.core.wiki import data_pages, data_tables, update_checks, update_plan
+from idleonwikibot.core.wiki import (
+    data_pages,
+    data_tables,
+    reads_map,
+    update_checks,
+    update_plan,
+)
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
 
@@ -89,6 +103,13 @@ def add_parser(
         help="Send these pages although the live one is on another build or holds a key this build lacks. Separated by commas.",
     )
     update.add_argument(
+        "--accept-missing-facts",
+        type=_titles,
+        default=(),
+        metavar="TITLE,TITLE",
+        help="Send these pages although they read a code fact the build lacks. Separated by commas.",
+    )
+    update.add_argument(
         "--scan-all",
         action="store_true",
         help="Parse every reader after the run, not a sample.",
@@ -131,6 +152,31 @@ def log_in(wiki: Wiki, args: argparse.Namespace, required: bool) -> str | None:
     return None
 
 
+def _expected(run: Run, title: str) -> bool:
+    """Whether anything the page reads changed between the two builds (True when that is not known)."""
+    if run.changed is None or title not in run.built.reads.pages:
+        return True
+    return reads_map.must_build(run.built.reads, [title], run.changed) != {}
+
+
+def print_diffs(run: Run, entries: list[Entry]) -> list[str]:
+    """Every changed page's diff against the live page; the titles carrying a flag."""
+    flagged: list[str] = []
+    for one in entries:
+        if one.state not in SENDS or one.live is None:
+            continue
+        changes = update_checks.table_changes(one.live.text, one.page.text)
+        flags = update_checks.flags(changes, _expected(run, one.page.title))
+        print(f"  diff {one.page.title}")
+        for line in update_checks.describe(changes):
+            print(f"    {line}")
+        for line in flags:
+            print(f"    FLAG {line}")
+        if flags:
+            flagged.append(one.page.title)
+    return flagged
+
+
 def _print_plan(entries: list[Entry]) -> None:
     for state in State:
         group = [one for one in entries if one.state is state]
@@ -143,10 +189,21 @@ def _print_plan(entries: list[Entry]) -> None:
             print(f"  {one.page.title}  -- {one.note}")
 
 
+def _hold_missing_facts(run: Run, entries: list[Entry], accepted: tuple[str, ...]) -> list[Entry]:
+    """The entries with every sendable page that read a missing code fact held, naming the fact."""
+    held: list[Entry] = []
+    for one in entries:
+        facts = run.built.broken.get(one.page.title)
+        if facts and one.state in SENDS and one.page.title not in accepted:
+            one = Entry(one.page, update_plan.State.FACT_MISSING, one.live, f"reads {', '.join(facts)}, which this build lacks")
+        held.append(one)
+    return held
+
+
 def run_wiki_update(args: argparse.Namespace) -> int:
     try:
-        label, owned = build_pages(args)
-        data_pages.only_data(owned)
+        run = build_run(args)
+        data_pages.only_data(run.pages)
     except (
         MissingArtefact,
         NotExtracted,
@@ -156,7 +213,8 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         data_pages.NotOurs,
     ) as error:
         return fail(error)
-    write_local(args, label, owned)
+    label, owned = run.label, run.pages
+    write_local(args, label, owned, run.built.reads)
 
     wiki = Wiki(api_for(args.api))
     try:
@@ -178,6 +236,11 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         ]
     except WikiError as error:
         return fail(error)
+    entries = _hold_missing_facts(run, entries, args.accept_missing_facts)
+    for one in entries:
+        if one.state is State.UNCHANGED:
+            run.built.reads.synced[one.page.title] = update_plan.content_hash(one.page.text)
+    write_local(args, label, owned, run.built.reads)
 
     who = (
         f"logged in as {wiki.account}"
@@ -185,7 +248,9 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         else "not logged in, so the last editor was NOT checked"
     )
     print(f"build {label}; {len(owned)} data pages; {who}")
+    report_run(run, with_facts=False)
     _print_plan(entries)
+    refused = 1 if run.built.refused else 0
 
     edited = [one for one in entries if one.state is State.EDITED]
     if edited:
@@ -203,28 +268,36 @@ def run_wiki_update(args: argparse.Namespace) -> int:
     if not sending:
         print()
         print("nothing has changed; nothing was sent.")
-        return 0
+        return refused
+    print()
+    print_diffs(run, sending)
     if not args.upload:
         print()
         print(f"{len(sending)} page(s) would be sent. Pass --upload to send them.")
-        return 0
+        return refused
     try:
-        return send_pages(wiki, sending, label, args.scan_all)
+        sent = send_pages(wiki, sending, label, args.scan_all)
     except WikiError as error:
         return fail(error)
+    if sent == 0:
+        for one in sending:
+            run.built.reads.synced[one.page.title] = update_plan.content_hash(one.page.text)
+        write_local(args, label, owned, run.built.reads)
+    return sent or refused
 
 
 def _readers_to_check(
     wiki: Wiki, entry: Entry, readers: list[str], system: set[str], scan_all: bool
 ) -> list[str]:
-    """The readers of a page to render: those its changed rows reach, or all of them with ``--scan-all``.
+    """The readers of a page to render: those its changed rows reach and no others, or all of them with ``--scan-all``.
 
     A page with no live text to compare with (a new page) has no changed rows, so it is checked
     the way every reader once was: the system articles and a sample.
     """
     if scan_all or entry.live is None:
         return update_checks.chosen(readers, system & set(readers), scan_all)
-    return update_checks.affected(readers, entry.live.text, entry.page.text, _item_names(wiki))
+    return update_checks.affected(readers, entry.live.text, entry.page.text, _item_names(wiki),
+                                  lambda pages: update_checks.read_in_batches(wiki, pages))
 
 
 def _item_names(wiki: Wiki) -> dict[str, str]:

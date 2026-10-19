@@ -168,11 +168,11 @@ join needs.
 | File | Page | Written by |
 |---|---|---|
 | `Help_Bot_Data.wiki` | `Help:Bot Data` | a person |
-| `Help_Bot_Data_Notes.wiki` | `Help:Bot Data/Notes` | a person, index rows by `.claude/scratch/w5_help_index.py` |
+| `Help_Bot_Data_Notes.wiki` | `Help:Bot Data/Notes` | a person, index rows by `wiki-help-index` |
 | `Help_Bot_Data_Sources.wiki` | `Help:Bot Data/Sources` | a person |
 | `Help_Bot_Data_Tables.wiki` | `Help:Bot Data/Tables` | a person |
 
-`.claude/scratch/w5_check_help.py` compares every documented parameter with the live
+`wiki-check help` compares every documented parameter with the live
 template. Run it before a change to these pages is written to the wiki.
 
 ## Keeping these in step

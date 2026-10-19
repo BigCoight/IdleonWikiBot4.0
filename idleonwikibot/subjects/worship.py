@@ -24,7 +24,7 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
@@ -49,9 +49,7 @@ def said(text: object) -> str:
 
 
 def _screen(source: Source) -> Any:
-    screen = source.repo(WorshipScreenFacts).get(ONLY)
-    assert screen is not None, "the worship_enemies code fact is missing: run extract --facts-only"
-    return screen
+    return needs(source.repo(WorshipScreenFacts).get(ONLY), "the worship_enemies code fact")
 
 
 def _totems(source: Source, soul: Callable[[str], str]) -> list[dict[str, Any]]:

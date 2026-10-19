@@ -37,7 +37,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyFacts, BasicCogTierRepo
@@ -68,7 +68,7 @@ def _board(source: Source, kind: str) -> list[list[Any]]:
 
 def _tiny_cogs(source: Source) -> dict[str, Any]:
     roll = source.repo(published(TINY_COG_ROLL)).row()
-    assert roll is not None, "the tiny_cog_roll code fact is missing: run extract --facts-only"
+    roll = needs(roll, "the tiny_cog_roll code fact")
     bonuses: dict[int, dict[str, Any]] = {}
     for one in source.repo(TinyCogBonusFacts).as_list:
         kind = bonuses.setdefault(one.kind, {"label": one.label, "multipliers": []})
@@ -97,7 +97,8 @@ def _tiny_cog_start(source: Source, roll: Any) -> dict[str, Any]:
     """
     square = source.repo(ResearchGridBonusRepo).by_key.get(str(roll.grid_bonus))
     jelly = source.repo(JellyObstructionRepo).by_key.get(str(roll.jelly_bonus))
-    assert square is not None and jelly is not None, "the tiny cog roll names a square or obstruction no repository holds"
+    square = needs(square, "the research grid square the tiny cog roll names")
+    jelly = needs(jelly, "the jelly obstruction the tiny cog roll names")
     shapes = [float(one.bonus) for one in source.repo(ResearchShapeRepo).as_list]
     return {
         "startCap": roll.start_cap,
@@ -113,7 +114,7 @@ def _tiny_cog_start(source: Source, roll: Any) -> dict[str, Any]:
 
 def _jewel_cogs(source: Source) -> list[dict[str, Any]]:
     tiers = source.repo(JewelCogTierFacts).as_list
-    assert tiers, "the jewel_cog_roll code fact is missing: run extract --facts-only"
+    tiers = needs(tiers, "the jewel_cog_roll code fact")
     return [
         {"name": one.name, "chance": one.chance, "chanceOrBetter": one.chance_or_better,
          "boost": [one.boost_low, one.boost_high] if one.boost_low is not None else None}

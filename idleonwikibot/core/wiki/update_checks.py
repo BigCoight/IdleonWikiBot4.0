@@ -17,8 +17,9 @@ from __future__ import annotations
 import json
 import re
 import time
-from collections.abc import Callable, Collection, Iterable
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.data_page import DataPage
@@ -131,25 +132,31 @@ def chosen(articles: Iterable[str], system: Collection[str], everything: bool) -
     return [one for one in pages if one in system_set] + rest[::step][:SAMPLE]
 
 
-#: How many of the readers a change does not touch are parsed anyway, as a sample.
-UNCHANGED_SAMPLE = 25
+def named_lists(text: str) -> dict[str, list[dict[str, object]]]:
+    """Every list of rows a data page holds, by name: its top-level lists and its tables' rows.
 
-
-def _rows(text: str) -> list[list[dict[str, object]]]:
-    """Every list of rows a data page holds: its top-level lists and its tables' rows."""
+    A table is named ``table:<name>`` and a top-level list by its key.
+    """
     try:
         document = json.loads(text)
     except ValueError:
-        return []
+        return {}
     if not isinstance(document, dict):
-        return []
-    found: list[list[dict[str, object]]] = []
+        return {}
+    found: dict[str, list[dict[str, object]]] = {}
     for key, value in document.items():
         if key == "_tables" and isinstance(value, dict):
-            found += [t["rows"] for t in value.values() if isinstance(t, dict) and isinstance(t.get("rows"), list)]
+            for name, table in value.items():
+                if isinstance(table, dict) and isinstance(table.get("rows"), list):
+                    found[f"table:{name}"] = table["rows"]
         elif isinstance(value, list) and value and all(isinstance(one, dict) for one in value):
-            found.append(value)
+            found[key] = value
     return found
+
+
+def _rows(text: str) -> list[list[dict[str, object]]]:
+    """Every list of rows a data page holds."""
+    return list(named_lists(text).values())
 
 
 def _strings(value: object, into: set[str]) -> None:
@@ -201,24 +208,166 @@ def changed_names(old_text: str, new_text: str) -> tuple[set[str], set[str]]:
     return touched, names
 
 
-def affected(
-    readers: Iterable[str], old_text: str, new_text: str, item_names: dict[str, str]
-) -> list[str]:
-    """The readers of a data page worth rendering before and after it changes.
+def _table_names(old_text: str, new_text: str) -> tuple[set[str], bool]:
+    """The tables whose rows differ, and whether the change is in a list a table does not declare.
 
-    A page that shows one row (an item, an enemy) can only change when that row does, so
-    of those only the pages named by a changed row are kept; ``item_names`` turns the item
-    ids a row holds into the pages' names. Every page that is not named by a row (a list,
-    a calculator, a table) is kept, and so is a small sample of the rest.
+    The flag is True where a top-level list changed: a module that draws it reads it by a
+    key no article names, so every article drawing the page is a reader of the change.
+    """
+    old, new = named_lists(old_text), named_lists(new_text)
+    tables: set[str] = set()
+    undeclared = False
+    for name in old.keys() | new.keys():
+        before = {json.dumps(_plain(r), sort_keys=True) for r in old.get(name, [])}
+        after = {json.dumps(_plain(r), sort_keys=True) for r in new.get(name, [])}
+        if before != after:
+            if name.startswith("table:"):
+                tables.add(name.removeprefix("table:"))
+            else:
+                undeclared = True
+    return tables, undeclared
+
+
+def read_in_batches(wiki: Wiki, titles: Sequence[str], size: int = 50) -> dict[str, str | None]:
+    """The text of each page, read ``size`` titles to a call (the wiki's limit)."""
+    found: dict[str, str | None] = {}
+    for start in range(0, len(titles), size):
+        found.update(wiki.read_many(titles[start : start + size]))
+    return found
+
+
+#: The fields that name a row, the strings an article quotes to show it.
+KEY_FIELDS = ("name", "internalName", "internalname", "id", "key", "Name", "NameKey")
+
+
+def changed_keys(old_text: str, new_text: str) -> set[str]:
+    """The names and ids of the rows that differ, on either side: what an article quotes to show one."""
+    old_lists, new_lists = _rows(old_text), _rows(new_text)
+    keys: set[str] = set()
+    for old, new in zip(old_lists, new_lists, strict=False):
+        before = {json.dumps(_plain(r), sort_keys=True): r for r in old}
+        after = {json.dumps(_plain(r), sort_keys=True): r for r in new}
+        for key in before.keys() ^ after.keys():
+            row = before.get(key) or after.get(key) or {}
+            keys.update(str(row[f]) for f in KEY_FIELDS if isinstance(row.get(f), (str, int)) and str(row[f]))
+    return keys
+
+
+def affected(
+    readers: Iterable[str],
+    old_text: str,
+    new_text: str,
+    item_names: dict[str, str],
+    texts: Callable[[Sequence[str]], Mapping[str, str | None]] | None = None,
+) -> list[str]:
+    """The readers of a data page worth rendering before and after it changes: those a changed row reaches, and no others.
+
+    A page that shows one row (an item, an enemy) is kept only when a changed row names it;
+    ``item_names`` turns the item ids a row holds into the pages' names. Any other page is kept
+    only when its text quotes a changed row's name or id, or names a table that changed
+    (``texts`` reads a batch of pages, as ``Wiki.read_many`` does; a page it cannot read is kept).
+    **No page nothing reaches is sampled.** A list page that draws every row without naming one
+    is not found this way; ``--scan-all`` is the sweep for it.
     """
     touched, names = changed_names(old_text, new_text)
+    tables, _undeclared = _table_names(old_text, new_text)
+    wanted = tables | changed_keys(old_text, new_text)
+    needle = re.compile("|".join(rf"(?<!\w){re.escape(one)}(?!\w)" for one in sorted(wanted)), re.IGNORECASE) if wanted else None
     named = {item_names[one] for one in touched if one in item_names} | touched
-    pages = sorted(readers)
     entity_pages = names | set(item_names.values())
-    kept = [one for one in pages if one in named or one not in entity_pages]
-    rest = [one for one in pages if one not in set(kept)]
-    step = max(1, len(rest) // UNCHANGED_SAMPLE)
-    return sorted(set(kept) | set(rest[::step][:UNCHANGED_SAMPLE]))
+    kept: list[str] = []
+    others: list[str] = []
+    for page in sorted(readers):
+        if page in named:
+            kept.append(page)
+        elif page not in entity_pages:
+            others.append(page)
+    if texts is None:
+        return sorted(kept + others)
+    read = texts(others) if others else {}
+    for page in others:
+        text = read.get(page) or ""
+        if not text or (needle is not None and needle.search(text)):
+            kept.append(page)
+    return sorted(kept)
+
+
+@dataclass(frozen=True)
+class TableChange:
+    """How one list of rows differs between the live page and the new one."""
+
+    name: str
+    before: int
+    after: int
+    added: tuple[str, ...]
+    removed: tuple[str, ...]
+    changed: tuple[str, ...]
+
+
+def _row_id(row: dict[str, object], index: int) -> str:
+    for key in ("name", "internalName", "id", "key", "Name", "NameKey"):
+        if isinstance(row.get(key), (str, int)) and str(row[key]):
+            return str(row[key])
+    return f"#{index}"
+
+
+def table_changes(old_text: str, new_text: str) -> list[TableChange]:
+    """Every table, list and key that differs, with the rows added, removed and changed.
+
+    A row is identified by its name (or id, or key); a row present on both sides with different
+    values is *changed*, one on a single side is *added* or *removed*. Order alone is not a change.
+    """
+    old, new = named_lists(old_text), named_lists(new_text)
+    found: list[TableChange] = []
+    for name in sorted(old.keys() | new.keys()):
+        before = {json.dumps(_plain(r), sort_keys=True): _row_id(r, i) for i, r in enumerate(old.get(name, []))}
+        after = {json.dumps(_plain(r), sort_keys=True): _row_id(r, i) for i, r in enumerate(new.get(name, []))}
+        gone = [before[k] for k in before.keys() - after.keys()]
+        fresh = [after[k] for k in after.keys() - before.keys()]
+        both = set(gone) & set(fresh)
+        if not gone and not fresh:
+            continue
+        found.append(
+            TableChange(
+                name, len(old.get(name, [])), len(new.get(name, [])),
+                tuple(sorted(set(fresh) - both)), tuple(sorted(set(gone) - both)), tuple(sorted(both)),
+            )
+        )
+    return found
+
+
+#: A table that loses at least this share of its rows is flagged whatever the build changed.
+LOSS_SHARE = 0.5
+
+
+def flags(changes: Iterable[TableChange], expected: bool) -> list[str]:
+    """What in a page's diff is outside what the run expects, as lines.
+
+    Args:
+        changes: The page's :func:`table_changes`.
+        expected: Whether anything the page reads changed between the two builds.
+    """
+    out: list[str] = []
+    listed = list(changes)
+    if listed and not expected:
+        out.append("differs although nothing it reads changed between the builds")
+    for one in listed:
+        if one.before and one.after <= one.before * (1 - LOSS_SHARE):
+            out.append(f"{one.name}: {one.before} rows fall to {one.after}")
+    return out
+
+
+def describe(changes: Iterable[TableChange], examples: int = 4) -> list[str]:
+    """One line per changed table: the row counts and the first few rows of each kind."""
+    lines: list[str] = []
+    for one in changes:
+        parts = []
+        for label, rows in (("added", one.added), ("removed", one.removed), ("changed", one.changed)):
+            if rows:
+                shown = ", ".join(rows[:examples]) + (f", +{len(rows) - examples} more" if len(rows) > examples else "")
+                parts.append(f"{len(rows)} {label} ({shown})")
+        lines.append(f"{one.name}: {one.before} -> {one.after} rows; " + "; ".join(parts))
+    return lines
 
 
 def would_break(

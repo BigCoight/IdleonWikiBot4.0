@@ -29,7 +29,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import lab_board
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
@@ -68,8 +68,7 @@ def _cost(source: Source, requirements: list[Any]) -> dict[str, Any]:
 
 
 def _node(source: Source) -> int:
-    rules = source.repo(published(JEWEL_RULES)).row()
-    assert rules is not None, "the jewel_rules code fact is missing: run extract --facts-only"
+    rules = needs(source.repo(published(JEWEL_RULES)).row(), "the jewel_rules code fact")
     return int(rules.node)
 
 
@@ -91,8 +90,7 @@ def _unlocked_by(source: Source) -> dict[str, str]:
 def _jewels(source: Source) -> list[dict[str, Any]]:
     """Each jewel; ``unlockedBy`` names the Tesseract upgrade that unlocks one the spinner does not sell."""
     unlocked = _unlocked_by(source)
-    rules = source.repo(published(JEWEL_RULES)).row()
-    assert rules is not None, "the jewel_rules code fact is missing: run extract --facts-only"
+    rules = needs(source.repo(published(JEWEL_RULES)).row(), "the jewel_rules code fact")
     node = source.repo(LabBonusRepo).as_list[rules.node]
     out = []
     for at, one in enumerate(source.repo(LabJewelRepo).as_list):
@@ -119,8 +117,7 @@ BOARD_MARGIN, BOARD_STEP = 24, 100
 
 def board(source: Source) -> dict[str, Any]:
     """The mainframe board: every spot from `LabBoardSpotRepo`, its picture, and the board's own layout."""
-    layout = source.repo(published(LAB_BOARD)).row()
-    assert layout is not None, "the lab_board code fact is missing: run extract --facts-only"
+    layout = needs(source.repo(published(LAB_BOARD)).row(), "the lab_board code fact")
     spots = source.repo(LabBoardSpotRepo).as_list
     files = {"node": lab_board.node_file, "jewel": lab_board.jewel_file}
     halves = {"node": layout.node_frame, "jewel": layout.jewel_offset}

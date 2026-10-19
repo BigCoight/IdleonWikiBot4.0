@@ -32,6 +32,7 @@ class State(Enum):
     OTHER_BUILD = "other build"  # live page is on another build: left alone
     DROPS = "drops a key"  # live page holds a key this build lacks: left alone
     SKIPPED = "skipped"  # named in --skip: left alone
+    FACT_MISSING = "fact missing"  # the page read a code fact the build lacks: left alone
 
 
 #: The states a run sends.
@@ -79,6 +80,17 @@ def _without_build(value: Any) -> Any:
         header = {k: v for k, v in value["_generated"].items() if k != "from"}
         return {**value, "_generated": header}
     return value
+
+
+def content_hash(text: str) -> str:
+    """A hash of a data page's rows as the comparison sees them: the build's label and the layout left out."""
+    import hashlib
+
+    try:
+        value = _without_build(json.loads(text))
+    except ValueError:
+        return ""
+    return hashlib.sha1(_canonical(value).encode("utf-8")).hexdigest()[:16]
 
 
 def live_build(value: Any) -> Any:
