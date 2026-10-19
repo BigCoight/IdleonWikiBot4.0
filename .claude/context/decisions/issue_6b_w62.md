@@ -67,6 +67,21 @@ once, then lets see the changes.")* Every remaining system's data, module and
 article change is built locally; one sandbox and one change list show them
 all before a single go. Farming's step, ready on 2026-10-20, waits for it.
 
+*The maintainer, 2026-10-20, on the picture survey.*
+
+**789. A bot table finds a picture the game holds through an asset map.** A
+generated file maps each game asset to the wiki file holding the same bytes
+(SHA-1), refreshed by a command after uploads; subjects name the asset. The
+hand entries that are exact copies of a game sprite go (45 on 1.23).
+
+**790. Every animation is rebuilt from the game's frames**: the Coral Reef's
+fish, the vendors and the NPCs. Each overwrite of a wiki GIF is shown before
+it is sent.
+
+**791. A module's own icons move into data**: each file name a module writes
+goes to its subject's data, read from the game where the sprite exists, or to
+the subject's notes page where the data has no place for it.
+
 ## Rules the survey settled (game facts, not choices)
 
 - The rotation's swap follows the code, not the Bling's text: index 21-23 of
