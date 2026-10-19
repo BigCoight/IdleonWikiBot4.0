@@ -51,7 +51,7 @@ class ClamworksScurgeUpgradeRepo(Repository[ClamworksScurgeUpgrade]):
                     description=said[index],
                     bonus_per_level=per_level[index],
                     cost=costs["Clam_Cost"].run(index, SCURGE_PAGE),
-                    level_required=levels["ScurgeUpg_LvREQ"].run(index, 0),
+                    level_required=round(levels["ScurgeUpg_LvREQ"].run(index, 0)),
                 )
             except (ValueError, RuleRefused) as error:
                 self.version.problem(f"Scurgeworks upgrade {index}: {error}")
