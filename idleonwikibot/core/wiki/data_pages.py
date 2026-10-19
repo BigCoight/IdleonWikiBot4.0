@@ -38,7 +38,7 @@ from idleonwikibot import subjects as subjects_package
 from idleonwikibot.core.wiki import reads_map
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, discover
+from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
 from idleonwikibot.repos.reads import Reads, recording
 from idleonwikibot.subjects import (
     enemy,
@@ -202,6 +202,9 @@ def build_each(
         try:
             with recording(reads):
                 page = run()
+        except FactMissing as error:
+            done.refused[title or str(getattr(owner, "__name__", "?"))] = f"fact missing: {error}"
+            continue
         except Exception as error:  # noqa: BLE001 -- any failure of one subject is that page's refusal
             done.refused[title or str(getattr(owner, "__name__", "?"))] = f"{type(error).__name__}: {error}"
             continue

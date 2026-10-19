@@ -24,7 +24,7 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check, folded, number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.part import shown_name
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
 from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
@@ -132,7 +132,7 @@ class Clamworks(Subject):
         fills = self.source.repo(ClamworksFillRepo).by_key
         upgrades = self.source.repo(ClamworksUpgradeRepo)
         costs, values = upgrades.rules(CLAMWORKS_COST), upgrades.rules(CLAM_VALUE_RULES)
-        assert costs is not None and values is not None, "the Clamworks rules are missing: run extract --facts-only"
+        costs, values = needs(costs, "the Clamworks cost rules"), needs(values, "the Clamworks value rules")
         for _key, one in upgrades.items():
             at, amount = int(one.index), float(one.bonus_per_level or 0)
             fill = fills.get(f"{at}:0")

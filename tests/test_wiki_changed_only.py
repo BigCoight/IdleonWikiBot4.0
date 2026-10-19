@@ -388,3 +388,33 @@ def test_a_stray_file_is_named_by_the_folder_check(tmp_path: Path) -> None:
 
 def test_the_real_folder_holds_only_handed_over_pages() -> None:
     assert handover.strays() == []
+
+
+# ----------------------------------------------------------------------
+# a missing fact skips its own page
+
+
+def test_needs_returns_a_held_value_and_refuses_a_missing_one() -> None:
+    from idleonwikibot.core.wiki.subject import FactMissing, needs
+
+    assert needs([1], "the rule") == [1]
+    gone: Any
+    for gone in (None, [], {}):
+        with pytest.raises(FactMissing, match="the rule is missing from this build"):
+            needs(gone, "the rule")
+
+
+def test_a_page_whose_fact_is_missing_is_refused_by_name_and_another_still_builds(
+    version: Version, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from idleonwikibot.core.wiki.subject import FactMissing
+
+    class Lacking(_Bad):
+        def page(self) -> DataPage:
+            raise FactMissing("the tiny_cog_roll code fact is missing from this build: run extract --facts-only")
+
+    monkeypatch.setattr(data_pages, "BUILDERS", ())
+    monkeypatch.setattr(data_pages, "declared", lambda: [Lacking, _Good])
+    built = data_pages.build_each(SimpleNamespace(loader=Loader(version)), "1.00")  # type: ignore[arg-type]
+    assert [one.title for one in built.pages] == ["Module:Good/data.json"]
+    assert built.refused["Module:Bad/data.json"].startswith("fact missing: the tiny_cog_roll code fact")
