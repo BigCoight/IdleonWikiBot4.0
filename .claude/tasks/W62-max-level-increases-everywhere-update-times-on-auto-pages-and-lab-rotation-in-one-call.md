@@ -83,3 +83,9 @@ Overrides (`idleonwikibot/overrides/`, 79 files) hold hand claims about the game
 When a description and the code that applies it disagree (a ring labelled "% All Stats" the code does not apply to all stats; Killroy's Skull Shop offers printing a multiplier the code uses as a percentage, issue #2), the page shows the value the code applies, keeps the game's text, and carries a generated note explaining the mismatch (what the text says, what the code does, the rule). The guide's rule says how.
 
 **Finding them automatically**: the bonus flow (`StatBonusRepo`, the stacking reader) already knows which stats each bonus term reaches and how it stacks. Compare that with what each description claims (the stat it names, `%` against `x`, "all" against a list) and list every disagreement for review: each confirmed one gets its note, and its write-up on issue #2 with the maintainer's go. Run it on every build, as part of the update-day checklist (W66).
+
+---
+
+## Running beside W66
+
+W66 (update tooling) is running and builds the update-day checklist. Add the game-text mismatch check to that checklist only after W66 has merged (merge `main` then); until then, build the check as its own command. Agree with W66 before touching the send path or `core/wiki/update_checks.py`.

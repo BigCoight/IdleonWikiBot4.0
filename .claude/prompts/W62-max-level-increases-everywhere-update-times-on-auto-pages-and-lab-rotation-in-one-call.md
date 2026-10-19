@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | ⏸ **Parked; after W67.** |
+| **Status** | **Ready.** Runs beside W66; the survey is the first stop. Start it in a fresh session. |
 
 **Why this model.** Opus: max-level sources across every system and the three bug investigations are open-ended tracing in the game's code.
 
