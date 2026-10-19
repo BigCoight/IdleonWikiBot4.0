@@ -32,3 +32,9 @@ Question round of 2026-10-19, with the survey it rested on. Measured on build 1.
 - **No Meal Left Behind.** The code is the same in 1.22 and 1.23: the daily +1 stops at `CookingMealMaxLVlol`. No literal 150 exists; the cap is a sum.
 - **What's Under The Log 75%.** No `BogLogGuess` or equivalent in the 1.23 bundle; not found.
 - **Royal Armory cost types.** The game names no resource (`RGres<N>.png`, ten to a world). The four changed upgrades use resources 11, 14, 32 and 36 on the live data; the Wool Ball's index is not in the game's text. Developer list.
+
+## Open items settled after the first report
+
+- **"White 1" and "White 2" Legend Talents** are `Minehead My Beloved` and `Two Time Jelly Operation` (talents 41 and 42): the game sets both names when the Menagerie unlock "Adds 2 new White Legend Talents to Whallamus" is owned (`UnlockOwned` 14). The wiki carries both, with their pictures, from the 1.23 rollout; "White 1" and "White 2" are the issue's words, not the game's.
+- **Notes page names, the Mutation card's level-0 chip and the mechanic rows' notes page** were done on the wiki before this task (`Data:Companion Notes`, `Data:Gem Shop Notes`, `Data:Talent Notes`, `Data:Tome Notes`, `Data:Skilling Mechanics Notes`; `first_effect` on the Mutation card); the open-items record had carried them over unchecked.
+- **Stacking chips (open).** `AnvilProduceStats.ProductionSpeed` is `ProdSpdBonus * (1 + SkillStats(TownProdSpeedPCT) / 100)`, but the stat named Anvil Production Speed is `ProdSpdBonus`, which does not read it. A Bubble's brewing multiplies the player's `CauldronStats.ResearchSpeed` (grants: Busy Brewin', Alch Go Brrr Stamp, Make or Break, Brewstachio, Potion Package, Mafioso; includes Sigil Speed, WIS and Town Skill Production) by `SpecificSpdBonuses` in the brewing code, and only `SpecificSpdBonuses` is the stat named Bubble Cauldron Speed. Neither named stat reads the town-skill term, so Broken Time draws no chip on either list.
