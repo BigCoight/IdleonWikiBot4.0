@@ -14,6 +14,11 @@ from idleonwikibot.repos.code_rules import least_whole
 
 CAP = "HardCappy"
 
+#: The pages the rows run to: the Red Jellyfish keeps a running total of the
+#: pages read per chapter with no cap in the game's code, and the page lists
+#: the nearest level at one quintillion pages.
+PAGES_LIMIT = 10**18
+
 #: The draw's two ends: the least it gives, and the most short of 1.
 LEAST_DRAW, MOST_DRAW = 0.0, 1 - 1e-12
 
@@ -25,11 +30,12 @@ LOGS: dict[str, Any] = {
 
 
 class SpelunkingPageReadFacts(Repository[PageReadLevels]):
-    """One row per count of levels, from 1 to the most the largest stack can give.
+    """One row per count of levels, from 1 to the most :data:`PAGES_LIMIT` pages can give.
 
     The stacks run from the least a read accepts (the ``lore_page_read`` fact's
-    ``refused_below``, rounded up) to the game's stack cap
-    (``MaxCapacity("HardCappy")``); the chapter bonus to the levels is 0.
+    ``refused_below``, rounded up) to :data:`PAGES_LIMIT`; a count first reached
+    past the game's stack cap (``MaxCapacity("HardCappy")``) is marked
+    ``past_cap``. The chapter bonus to the levels is 0.
     """
     category = "Worlds/7"
 
@@ -47,16 +53,18 @@ class SpelunkingPageReadFacts(Repository[PageReadLevels]):
         try:
             cap = int(caps[CAP].run())
             least = math.ceil(float(read.refused_below))
-            most = int(levels(cap, MOST_DRAW))
+            limit = max(cap, PAGES_LIMIT)
+            most = int(levels(limit, MOST_DRAW))
             for count in range(1, most + 1):
 
                 def gives(draw: float, count: int = count) -> Any:
                     return lambda stack: levels(stack, draw) >= count
 
-                can = least_whole(gives(MOST_DRAW), least, cap)
-                always = least_whole(gives(LEAST_DRAW), least, cap)
+                can = least_whole(gives(MOST_DRAW), least, limit)
+                always = least_whole(gives(LEAST_DRAW), least, limit)
                 if can is None:
                     continue
-                self.add(str(count), PageReadLevels(levels=count, can_from=can, always_from=always))
+                self.add(str(count), PageReadLevels(levels=count, can_from=can, always_from=always,
+                                                    past_cap=can > cap))
         except RuleRefused as error:
             self.version.problem(f"{LORE_PAGE_READ.name}: {error}")
