@@ -50,6 +50,7 @@ from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world3.refinery_unlock_facts import RefineryUnlockFacts
 from idleonwikibot.repos.world3.tiny_cog_bonus_facts import TinyCogBonusFacts
+from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 
 
 def _board(source: Source, kind: str) -> list[list[Any]]:
@@ -69,9 +70,14 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
     for one in source.repo(TinyCogBonusFacts).as_list:
         kind = bonuses.setdefault(one.kind, {"label": one.label, "multipliers": []})
         kind["multipliers"].append(1 + one.bonus / 100)
+    # With the Menagerie unlock that adds a climb the tiers' chances change and one more tier is reached.
+    unlocked = roll.tier_chances(unlocked=True) if roll.climb_unlock is not None else []
+    unlock = source.repo(MenagerieUnlockRepo).by_key.get(str(roll.climb_unlock)) if unlocked else None
     return {
         "kinds": roll.kinds,
-        "tiers": [{"tier": at, "chance": chance} for at, chance in enumerate(roll.tier_chances(), start=1)],
+        "tiers": [{"tier": at, "chance": chance, "chanceUnlocked": unlocked[at - 1] if unlocked else None}
+                  for at, chance in enumerate(roll.tier_chances(), start=1)],
+        "unlock": None if unlock is None else {"text": str(unlock.text), "details": unlock.hover, "rank": unlock.rank},
         "bonuses": [bonuses[kind] for kind in sorted(bonuses)],
     }
 
@@ -227,7 +233,11 @@ class Construction(Subject):
         out = []
         for at, one in enumerate(cogs["tiers"]):
             multipliers = [kind["multipliers"][at] if at < len(kind["multipliers"]) else None for kind in kinds]
+            unlock = cogs["unlock"]
             out.append({"tier": one["tier"], "tier_shown": f"T{int(one['tier'])}", "chance": one["chance"],
+                        "chance_unlocked": one["chanceUnlocked"],
+                        "unlock_text": unlock["text"] if unlock else None,
+                        "unlock_details": unlock["details"] if unlock else None, "unlock_rank": unlock["rank"] if unlock else None,
                         "kind_heads": heads,
                         "multipliers": [f"{float(multi):.10g}x" if multi is not None else "&mdash;"
                                         for multi in multipliers]})
