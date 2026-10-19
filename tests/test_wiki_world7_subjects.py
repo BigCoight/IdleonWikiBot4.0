@@ -65,7 +65,7 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert [one["research"] for one in mine[:4]] == [1, 4, 7, 11]
     reef = _declared(CoralReef, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
-    assert expanded(reef["_tables"]["fish"])[0]["pow"] == 5000
+    assert [one["pow"] for one in expanded(reef["_tables"]["fish"])][:2] == [5000, 900000]
     talents = _declared(LegendTalents, version)["_tables"]["talents"]["rows"]
     assert len(talents) == 40
     # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
@@ -150,3 +150,13 @@ def test_a_legend_talent_lists_every_source_of_its_extra_levels(extracted: Calla
     # A talent only the Menagerie raises names it alone; one nothing raises names none.
     assert [len(one["raised_by"]) for one in talents].count(2) == 4
     assert all(one.get("raised_by") for one in talents if one.get("raised_extra"))
+
+
+def test_the_reefs_fish_are_listed_by_the_pow_they_need(extracted: Callable[[str], Version]) -> None:
+    fish = expanded(_declared(CoralReef, extracted("1.23"))["_tables"]["fish"])
+    # Sorted from the least POW, and every fish with a picture the wiki has a file for.
+    assert [one["pow"] for one in fish] == sorted(one["pow"] for one in fish)
+    assert [one["index"] for one in fish] == [0, 3, 2, 4, 1]
+    molten = fish[-1]
+    assert (molten["place"], molten["image_file"], molten["coral_file"]) == (
+        "Molten Edge", "Coral Fishy Orange.gif", "Carnation Coral.png")

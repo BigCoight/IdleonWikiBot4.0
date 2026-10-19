@@ -120,12 +120,14 @@ def _corals(source: Source) -> list[dict[str, Any]]:
 
 
 def _fish(source: Source) -> list[dict[str, Any]]:
+    """The reef's fish by the POW they need, the least first (the game lists them by position)."""
     maps = source.repo(MapNameRepo).as_list
-    return [
-        {"index": one.index, "pow": one.pow_mantissa * 10 ** one.pow_exponent, "mapId": one.map_id,
-         "place": said(maps[int(one.map_id)].name) if int(one.map_id) < len(maps) else None}
-        for _key, one in source.repo(CoralReefFishRepo).items()
-    ]
+    return sorted(
+        ({"index": one.index, "pow": one.pow_mantissa * 10 ** one.pow_exponent, "mapId": one.map_id,
+          "place": said(maps[int(one.map_id)].name) if int(one.map_id) < len(maps) else None}
+         for _key, one in source.repo(CoralReefFishRepo).items()),
+        key=lambda fish: fish["pow"],
+    )
 
 
 def _kid(source: Source) -> list[dict[str, Any]]:
@@ -169,8 +171,8 @@ def _dancing(source: Source) -> list[dict[str, Any]]:
 #: Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
 #: drawn as the reef's picture of it: the wiki's files of both, by i.
 FISH_FILES = {0: "Coral Fishy Yellow.gif", 2: "Coral Fishy Purple.gif", 3: "Coral Fishy Green.gif",
-              4: "Coral Fishy Grey.gif"}
-CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png"}
+              4: "Coral Fishy Grey.gif", 1: "Coral Fishy Orange.gif"}
+CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png", 1: "Carnation Coral.png"}
 
 
 def _figure(value: float) -> str:
