@@ -92,3 +92,13 @@ def test_build_123_named_amounts_are_the_games(extracted: Callable[[str], Versio
         figure = float(stated.group(1))
         expected = figure if stated.group(2) == "x" else 1 + figure / 100
         assert abs(effect - expected) < 1e-9, (key, effect, texts[key])
+
+
+def test_build_123_sailing_loot_value_is_a_stat_of_its_own(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
+
+    # 1.23 takes the captains' loot bonus out of the additive bracket: `BoatValue` multiplies it
+    # beside `LootMulti`, which holds the rest, so the multiplier has a name of its own.
+    assert stat_names()["Sailing.LootMulti"] == "Loot Value"
+    loot = Loader.for_version(extracted("1.23")).get(StatBonusRepo).by_key["Sailing.LootMulti"]
+    assert len(loot.grants) >= 10 and loot.unresolved == []

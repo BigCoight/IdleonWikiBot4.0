@@ -448,6 +448,10 @@ rule = "Sailing.CaptainEXPmulti"
 name = "Captain EXP"
 
 [[stat]]
+rule = "Sailing.LootMulti"
+name = "Loot Value"
+
+[[stat]]
 rule = "GamingStatType.SproutValueNonPlantMulti"
 name = "Gaming Bits"
 
