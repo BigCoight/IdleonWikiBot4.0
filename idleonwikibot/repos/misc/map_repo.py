@@ -54,6 +54,11 @@ class MapRepo(Repository[Map]):
             portals = self.portals.get(str(index))
             scene = self.scenes.get(str(index)) if self.scenes else None
             world = index // per_world
+            if world >= len(names) and not self.maps.is_placeholder(entry.internal_name, entry):
+                self.version.problem(
+                    f"map {index} ({entry.internal_name}) is in world {world + 1} by "
+                    f"enemy_tables' {per_world} maps a world, which names {len(names)} worlds"
+                )
             self.add(
                 entry.internal_name,
                 Map(

@@ -57,6 +57,12 @@ class BossDetailRepo(Repository[BossDetails]):
             )
             return
         attack_names = boss_attacks().get(boss, ())
+        longest = max((len(row[FIRST_DAMAGE + tier]) for tier in range(len(letters))), default=0)
+        if len(attack_names) > longest:
+            self.version.problem(
+                f"enemy_tables names {len(attack_names)} attack(s) for {boss} and its "
+                f"longest damage list holds {longest}; the names are by position"
+            )
         for tier, letter in enumerate(letters):
             ladders = (row[HEALTH], row[DEFENCE], row[EXP], row[KEYS])
             if any(len(ladder) <= tier for ladder in ladders):
