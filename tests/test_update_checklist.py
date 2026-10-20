@@ -142,3 +142,10 @@ def test_animations_to_send_carry_the_upload_command() -> None:
     text = update_day.render(found)
     assert "6b. Animations" in text and "New One.gif" in text
     assert "wiki-animations --version 1.23 --upload" in text
+
+
+def test_unread_bonus_rows_are_listed_as_part_3b() -> None:
+    found = update_day.Findings("1.23", "1.22")
+    found.unread = ["ClamworksPromotionRepo 2: +10 LV/day for Kattlekruk bubbles"]
+    text = update_day.render(found)
+    assert "3b. Bonus rows no code asks for" in text and "Kattlekruk" in text

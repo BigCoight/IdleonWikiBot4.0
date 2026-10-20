@@ -23,13 +23,14 @@ def test_every_named_bonus_has_evidence_and_a_source() -> None:
     sources, _ = bonus_terms()
     pointed = [one for one in sources if one.repository == "NamedBonusRepo"]
     # Every source names a field the entries hold, and every entry is matched by its key.
-    assert {one.match for one in pointed} == {"#key"}
-    assert len(pointed) == len(keys) == 7
+    assert {one.match for one in pointed} == {"#key", "#all"}
+    assert all(one.match == "#key" or one.where == f"key={one.table}" for one in pointed)
+    assert len(pointed) == len(keys) == 11
 
 
 def test_build_123_lumi_gains_lists_every_source(extracted: Callable[[str], Version]) -> None:
     loader = Loader.for_version(extracted("1.23"))
-    assert len(loader.get(NamedBonusRepo).by_key) == 7
+    assert len(loader.get(NamedBonusRepo).by_key) == 11
     lumi = loader.get(StatBonusRepo).by_key["MenagerieStuff.LumiGainRate"]
     named = {grant.name for grant in lumi.grants if grant.repository == "NamedBonusRepo"}
     assert named == {

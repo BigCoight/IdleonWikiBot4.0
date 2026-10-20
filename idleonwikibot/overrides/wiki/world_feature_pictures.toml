@@ -34,7 +34,7 @@ link = "Smithing"
 [[picture]]
 area = "Blunder Hills"
 feature = "Doggy"
-file = "Dog_Idle.gif"
+file = "Pet Dog.gif"
 link = "Companions"
 
 [[picture]]
@@ -76,7 +76,7 @@ link = "Worlds"
 [[picture]]
 area = "Pet Park"
 feature = "Pet Dog"
-file = "Dog_Idle.gif"
+file = "Pet Dog.gif"
 link = "Companions"
 
 [[picture]]

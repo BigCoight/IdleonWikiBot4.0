@@ -14,7 +14,9 @@ The parts, in the order a worker acts on them:
    code the extraction found nearest, and the pages that read each.
 3. **Repository row counts**: every repository's rows on the previous build against this
    one; one that falls to zero, errors or loses half is listed. A repository whose section
-   grew while its rows did not is listed as stalled.
+   grew while its rows did not is listed as stalled. **Bonus rows no code asks for**: a row
+   this build shows whose number no call in its code names, new since the previous build
+   (``unread-bonuses``), for a person to check and, where the game is wrong, to report.
 4. **Pages that would change**, each with its rows added, removed and changed; the page
    would be built from a failed fact, refused, or differs although nothing it reads changed.
 5. **Renames**: a row whose id stayed and whose name moved, with the page move it needs.
@@ -123,6 +125,8 @@ class Findings:
     pictures: list[Picture] = field(default_factory=list)
     #: Each animation to send, as the upload command prints it.
     animations: list[str] = field(default_factory=list)
+    #: Each bonus row no call asks for that the previous build did not show unread.
+    unread: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)
@@ -402,6 +406,7 @@ def render(found: Findings) -> str:
         [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.repositories]
         + [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.stalled],
     )
+    section("3b. Bonus rows no code asks for, new on this build", [f"- {one}" for one in found.unread])
     lines = [f"- REFUSED {title}: {why}" for title, why in found.refused.items()]
     for page in found.pages:
         lines.append(f"- {page.title} ({page.state})")

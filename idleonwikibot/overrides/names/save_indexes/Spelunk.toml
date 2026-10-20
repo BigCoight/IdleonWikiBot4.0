@@ -89,9 +89,9 @@ evidence = "`coralReef.ownedCoral = spelunkCurrencies[5]`, data/domain/world-7/c
 container = "Spelunk"
 path = [4, 6]
 name = "Dancing Coral bonuses purchased"
-verdict = "proposed"
-source = "idleon-efficiency"
-evidence = "`const buyingProgress = spelunkCurrencies[6]`, then `bonus.purchased = bonus.index < buyingProgress`, data/domain/world-7/dancingCoral.tsx:64."
+verdict = "confirmed"
+source = "write"
+evidence = "The Dancing Coral screen's buy: when save.Spelunk[4][5] (Coral owned) >= ceil(Thingies(\"DancingCoralCOST\", save.Spelunk[4][6])) it takes that Coral and adds 1 to save.Spelunk[4][6]. idleon-efficiency reads it the same way (`buyingProgress = spelunkCurrencies[6]`, data/domain/world-7/dancingCoral.tsx:64). The Construction atom and tower rules read it as the count of Dancing Coral bonuses bought (`save.Spelunk[4][6] > tower - 18`)."
 
 [[entry]]
 container = "Spelunk"

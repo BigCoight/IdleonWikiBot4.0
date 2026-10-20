@@ -541,6 +541,41 @@ text = "text"
 evidence = "Thingies(\"Have_ban_m\") is whether the Gem Shop bundle ban_m is owned; named in named_bonuses.toml."
 
 [[source]]
+save = "BundlesReceived"
+dispatch = "bun_v"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "BundlesReceived.bun_v is whether the Gem Shop bundle bun_v is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "ban_f"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "BundlesReceived.ban_f is whether the Gem Shop bundle ban_f is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "ban_a"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "BundlesReceived.ban_a is whether the Gem Shop bundle ban_a is owned; named in named_bonuses.toml."
+
+[[source]]
+table = "ArcMultBon"
+repository = "NamedBonusRepo"
+match = "#all"
+where = "key=ArcMultBon"
+text = "text"
+evidence = "DNSM.ArcMultBon[t] is the current map's Arcane Crystal multiplier for its bonus t, the slot computed from the stat; named in named_bonuses.toml."
+
+[[source]]
 call = "MenagerieStuff"
 dispatch = "PinkJellyBonus"
 key = 0

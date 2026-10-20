@@ -302,6 +302,12 @@
    "text": "+5 STR, +5 AGI, +5 WIS, +5 LUK, +5 Defence",
    "item": "5th Anniversary IdleOn Nametag"
   },
+  "5th Birthday Bundle": {
+   "system": "Gem Shop",
+   "family": "Account",
+   "page": "Gem Shop",
+   "text": "All daily ribbons earned are +1 rank higher"
+  },
   "6 O'Clock Crystals": {
    "system": "Legend Talents",
    "family": "Talents",
@@ -3228,6 +3234,12 @@
     "per": 1
    },
    "growth": "Linear"
+  },
+  "Arcane Crystal Bonus": {
+   "system": "Arcane Cultist",
+   "family": "Account",
+   "page": "Arcane Cultist",
+   "text": "The current map's Arcane Crystal multiplier, which grows with the kills on that map"
   },
   "Arcane Crystals": {
    "system": "Talents",
@@ -13395,6 +13407,12 @@
    "page": "Premium Armor",
    "text": "+1 STR, +1 AGI, +1 WIS",
    "item": "Deathbringer Hood of Death"
+  },
+  "Deathbringer Pack": {
+   "system": "Gem Shop",
+   "family": "Account",
+   "page": "Gem Shop",
+   "text": "+5 Ribbons every day"
   },
   "Deathly Cluster Pendant": {
    "system": "Pendants",
@@ -32957,6 +32975,12 @@
    "growth": "Diminishing",
    "picture": "Paperwork, Great....png",
    "item": "Paperwork, Great..."
+  },
+  "Paradise Pack": {
+   "system": "Gem Shop",
+   "family": "Account",
+   "page": "Gem Shop",
+   "text": "+5 Ribbons every day"
   },
   "Parallel Golden Food": {
    "system": "Tesseract",
@@ -53871,6 +53895,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -53956,6 +53981,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -53971,6 +53997,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -55257,6 +55284,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -55355,6 +55383,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -55370,6 +55399,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -55838,6 +55868,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -55936,6 +55967,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -55951,6 +55983,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -56489,6 +56522,7 @@
     "MSA Bonus (Class EXP)",
     "Exp Cultivation",
     "Winner Bonus (Class EXP)",
+    "Arcane Crystal Bonus",
     "Santas Little Helper",
     "The Shim Lantern",
     "Archlord Of The Pirates",
@@ -56679,6 +56713,7 @@
     "%1",
     "%1",
     "+",
+    "?",
     "x",
     "%",
     "x",
@@ -56745,6 +56780,7 @@
     "Blonde Hairpiece",
     "Sun Hat",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Santas Little Helper",
     "The Shim Lantern",
     "Archlord Of The Pirates",
@@ -57558,6 +57594,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -57650,6 +57687,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -57665,6 +57703,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -58671,6 +58710,8 @@
    "bonuses": [
     "Meritocracy (Daily Ribbons)",
     "Ribbon Connoisseur",
+    "Deathbringer Pack",
+    "Paradise Pack",
     "Blue Ribbon Certification",
     "Ribbon Winning (Daily Ribbons)",
     "Balmy Red"
@@ -58679,6 +58720,8 @@
    "stacks": [
     "%",
     "x1",
+    "cap",
+    "cap",
     "x1",
     "%1",
     "cap"
@@ -61368,6 +61411,7 @@
     "Divine Design",
     "Mama Troll",
     "Grounded Processor",
+    "Deathbringer Pack",
     "Plutus the Prosperous",
     "Menagerie Boost 25",
     "Coralcave Guardian Card",
@@ -61395,6 +61439,7 @@
     "Mallay",
     "Glunko The Massive",
     "Archlord Of The Pirates",
+    "Arcane Crystal Bonus",
     "Spearfish",
     "Mr Pig",
     "Friendly Slot",
@@ -61537,6 +61582,7 @@
     "%1",
     "%1 cap",
     "cap",
+    "gate",
     "%",
     "%",
     "%",
@@ -61564,6 +61610,7 @@
     "x",
     "x",
     "x",
+    "?",
     "cap",
     "cap",
     "cap",
@@ -61595,6 +61642,7 @@
     "Fanned Blossomage",
     "Shipinabottle",
     "Archlord Of The Pirates",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -62460,6 +62508,7 @@
     "Ruck Sack (Bonus 2)",
     "Conductive Software",
     "Royal Egg Card",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -62548,6 +62597,7 @@
     "x1",
     "x1",
     "x1",
+    "?",
     "+",
     "cap"
    ],
@@ -62563,6 +62613,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -62814,6 +62865,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -62913,6 +62965,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -62928,6 +62981,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -65465,6 +65519,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -65555,6 +65610,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -65570,6 +65626,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -66607,6 +66664,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -66703,6 +66761,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -66718,6 +66777,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -68167,6 +68227,7 @@
    "rule": "Screen.RibbonRankBonus",
    "bonuses": [
     "Tobiko Maki",
+    "5th Birthday Bundle",
     "Smoky",
     "Ribbonic Guardian",
     "Elegant Ribbons",
@@ -68174,6 +68235,7 @@
    ],
    "includes": [],
    "stacks": [
+    "gate",
     "gate",
     "cap gate",
     "gate",
@@ -68184,10 +68246,12 @@
   "Ribbon Rank Up Chance": {
    "rule": "Screen.RibbonRankChance",
    "bonuses": [
-    "Ribbon Winning (Ribbon Rank Up Chance)"
+    "Ribbon Winning (Ribbon Rank Up Chance)",
+    "Deathbringer Pack"
    ],
    "includes": [],
    "stacks": [
+    "cap",
     "cap"
    ]
   },
@@ -70519,6 +70583,7 @@
     "Sleepin' On The Job",
     "Green Tube",
     "Lucky Charms",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],
@@ -70615,6 +70680,7 @@
     "+",
     "+",
     "% gate",
+    "?",
     "+",
     "cap"
    ],
@@ -70630,6 +70696,7 @@
     "The Classic",
     "Funky Hat",
     "Spirited Mane",
+    "Arcane Crystal Bonus",
     "Overwhelming Energy",
     "Beyond All Limits"
    ],

@@ -691,7 +691,8 @@ python -m idleonwikibot wiki-animations --version 1.23 --unmapped
 Lists the bonus rows a build shows but whose number no call in its code asks
 for: text that promises an effect nothing applies. Each is a row to check and,
 where the game is wrong, to report. Systems the game reads with a computed
-number are not judged. Writes nothing.
+number are not judged. Writes nothing. The update checklist lists the ones new
+on a build as part 3b.
 
 ```bash
 python -m idleonwikibot unread-bonuses --version 1.23

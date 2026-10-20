@@ -143,17 +143,32 @@ def _key_after(node: Node, source: bytes) -> tuple[Argument, ...]:
 
 
 def _save_indexes(node: Node, source: bytes) -> tuple[Argument, ...]:
-    """The literal indexes after a save read, as far as they are literal."""
+    """The literal indexes after a save read, as far as they are literal: a
+    subscript's, or a keyed save's field (``BundlesReceived.h.bun_v`` is ``bun_v``)."""
     found: list[Argument] = []
-    while node.parent is not None and node.parent.type == "subscript_expression":
-        index = node.parent.child_by_field_name("index")
-        if node.parent.child_by_field_name("object") != node or index is None:
+    while node.parent is not None:
+        parent = node.parent
+        if parent.type == "member_expression" and parent.child_by_field_name("object") == node:
+            field = parent.child_by_field_name("property")
+            name = text_of(field, source) if field is not None else ""
+            if name != "h" or parent.parent is None or parent.parent.type != "member_expression":
+                break
+            keyed = parent.parent.child_by_field_name("property")
+            if keyed is None:
+                break
+            found.append(text_of(keyed, source))
+            node = parent.parent
+            continue
+        if parent.type != "subscript_expression":
+            break
+        index = parent.child_by_field_name("index")
+        if parent.child_by_field_name("object") != node or index is None:
             break
         value = _literal(index, source)
         if value is None:
             break
         found.append(value)
-        node = node.parent
+        node = parent
     return tuple(found)
 
 
