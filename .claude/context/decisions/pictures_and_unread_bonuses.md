@@ -37,3 +37,7 @@ The maintainer's answers of 2026-10-21, taken in the question round. Measurement
    - Rows the code does not keep (listed by `unread-bonuses`): Clamworks promotion 2 (`KrukBubblesDaily` has no
      Clamworks term), companion `w6a2` (the Summoning EXP formula reads `Companions(121)`, a placeholder row), the
      Burger arcade bonus (Burger is only list text), ballot 0, card set bonus 8, Crucible bonus 9, and the rest.
+6. **A system names its own files, and tries several in order.** The Artifacts system's picture is
+   `{name} (Sailing).png|{name}.png`: the first file the wiki holds is drawn, so an artifact named like a drop
+   (Genie Lamp) keeps its own picture. The Sailing page reads the same entry; its hand-kept one-name table is gone.
+   *Reason*: a picture found by a name match across systems draws the other system's file.

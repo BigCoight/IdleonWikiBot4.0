@@ -130,6 +130,19 @@ def test_a_picture_is_named_the_way_the_wiki_names_its_files() -> None:
     assert picture_name(System("X", "X"), {"name": "A"}, 0) == ""
 
 
+def test_a_system_tries_its_own_file_name_before_the_plain_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    from idleonwikibot.subjects import bonuses
+
+    artifacts = System("SailingArtifactRepo", "Artifacts", picture="{name} (Sailing).png|{name}.png")
+    assert bonuses.picture_names(artifacts, {"name": "Genie Lamp"}, 0) == ["Genie Lamp (Sailing).png", "Genie Lamp.png"]
+    assert bonuses.picture_name(artifacts, {"name": "Genie Lamp"}, 0) == "Genie Lamp (Sailing).png"
+    held = {"Genie Lamp.png", "Genie Lamp (Sailing).png", "Moai Head.png"}
+    monkeypatch.setattr(bonuses, "held_picture", lambda name: name if name in held else "")
+    assert bonuses.held_picture_of(artifacts, {"name": "Genie Lamp"}, 0) == "Genie Lamp (Sailing).png"
+    assert bonuses.held_picture_of(artifacts, {"name": "Moai Head"}, 0) == "Moai Head.png"
+    assert bonuses.held_picture_of(artifacts, {"name": "Unknown"}, 0) == ""
+
+
 def test_a_picture_the_wiki_does_not_hold_is_not_named(page: dict[str, Any]) -> None:
     # A file the wiki lacks would draw a red file link on every list holding it.
     from idleonwikibot.subjects.bonuses import wiki_pictures
