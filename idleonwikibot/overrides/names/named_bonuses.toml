@@ -5,7 +5,7 @@
 # A stat's formula reads some terms that no table names: a Gem Shop bundle
 # the game knows only by its code (`Thingies("Have_ban_k")`), a count kept in
 # the save (`MenagerieStuff("PinkJellyBonus")`), a numbered check
-# (`Breeding("PetArenaCrucBonus", "0", 4)`). `NamedBonusRepo` gives each such
+# (`MenagerieStuff("ConstBuildBONUSES", 3)`). `NamedBonusRepo` gives each such
 # term the wiki's name for it, and a `[[source]]` in `bonus_terms.toml`
 # points the term at its entry here by `key`, so the bonus lists show it.
 #
@@ -69,24 +69,6 @@ page = "Luminous Menagerie"
 family = "World 7"
 text = "+3% Lumi gains for each level of the Menagerie's fourth build"
 evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is [25, 15, 10, 3][3] times Menagerie[0][14], the fourth build's level; LumiGainRate adds it as a percentage."
-
-[[bonus]]
-key = "PetArenaCrucBonus:4"
-name = "Crucible Bonus 5"
-system = "Breeding"
-page = "Breeding"
-family = "World 4"
-text = "+10% Lumi gains once the Breeding Arena's Crucible reaches this bonus"
-evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 4) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 4; LumiGainRate adds 10 times it as a percentage."
-
-[[bonus]]
-key = "PetArenaCrucBonus:14"
-name = "Crucible Bonus 15"
-system = "Breeding"
-page = "Breeding"
-family = "World 4"
-text = "+25% Lumi gains once the Breeding Arena's Crucible reaches this bonus"
-evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 14) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 14; LumiGainRate adds 25 times it as a percentage."
 
 [[bonus]]
 key = "bun_v"

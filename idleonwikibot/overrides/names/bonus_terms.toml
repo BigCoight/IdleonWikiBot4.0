@@ -599,30 +599,6 @@ text = "text"
 evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is the fourth Menagerie build's bonus; named in named_bonuses.toml."
 
 [[source]]
-call = "Breeding"
-dispatch = "PetArenaCrucBonus"
-key = 2
-key_min = 4
-key_max = 5
-key_prefix = "PetArenaCrucBonus:"
-repository = "NamedBonusRepo"
-match = "#key"
-text = "text"
-evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 4) is 1 once the Crucible passes 4; named in named_bonuses.toml."
-
-[[source]]
-call = "Breeding"
-dispatch = "PetArenaCrucBonus"
-key = 2
-key_min = 14
-key_max = 15
-key_prefix = "PetArenaCrucBonus:"
-repository = "NamedBonusRepo"
-match = "#key"
-text = "text"
-evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 14) is 1 once the Crucible passes 14; named in named_bonuses.toml."
-
-[[source]]
 call = "Sailing"
 dispatch = "ArtifactBonus"
 key = 1
@@ -1214,8 +1190,22 @@ dispatch = "PetArenaBonus"
 key = 2
 repository = "BreedingArenaBonusRepo"
 match = "rank"
+where = "crucible=False"
 text = "description"
 evidence = "Breeding(\"PetArenaBonus\", \"0\", i): 1 once the arena's best wave (CalcTalentMAP.arena) passes i, the arena bonus i."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaCrucBonus"
+key = 2
+# The Crucible's bonuses follow the Arena's in the list, so bonus i is rank i + the Arena's count
+# (the first Crucible rank, which a test checks against the repository).
+key_offset = -16
+repository = "BreedingArenaBonusRepo"
+match = "rank"
+where = "crucible=True"
+text = "description"
+evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", i): 1 once the Crucible's best wave (CalcTalentMAP.arenaCruc) passes i, the Crucible bonus i."
 
 
 # --- Statues, clouds, jelly, shiny pets --------------------------------------------

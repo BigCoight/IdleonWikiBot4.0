@@ -191,19 +191,21 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
 
 
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
-    """Part 3b: the bonus rows no call in this build's code asks for, less those the previous build had."""
+    """Part 3b: the bonus rows no call in this build's code asks for and no one has judged, less those
+    the previous build had, and the verdicts that no longer fit."""
     archive = Archive(args.archive_root)
 
-    def unread(label: str) -> set[tuple[str, str, str]]:
+    def unread(label: str) -> unread_rows.Finding:
         resolved = bundle_for(archive, label)
         assert resolved.source is not None
-        return {(one.repository, one.key, one.text)
-                for one in unread_rows.unread_rows(resolved.source.data, Version(resolved.label)).unread}
+        return unread_rows.unread_rows(resolved.source.data, Version(resolved.label))
 
     now = unread(found.label)
-    before = {(repository, key) for repository, key, _ in unread(found.previous)} if found.previous else set()
-    found.unread = [f"{repository} {key}: {text}" for repository, key, text in sorted(now)
-                    if (repository, key) not in before]
+    before = {(one.repository, one.key) for one in unread(found.previous).unread} if found.previous else set()
+    found.unread = [f"{one.repository} {one.key}: {one.text}"
+                    for one in sorted(now.unread, key=lambda row: (row.repository, row.key, row.text))
+                    if (one.repository, one.key) not in before]
+    found.unread += [f"stale verdict: {one.repository} {one.key or one.text!r}" for one in now.stale]
 
 
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:

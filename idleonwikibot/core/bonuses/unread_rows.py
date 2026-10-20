@@ -11,6 +11,10 @@ call's number finds its row exactly as a stat's term does. Only a system every
 call reads by a literal is judged: one read with a computed number (a loop over
 the rows) may reach any row, and is left out by name; so is one also read
 through a table, a save list, a prefixed dispatch or a second repository.
+
+A person judges a row once (``overrides/names/unread_bonuses.toml``): a placeholder, an
+unlock, or a text the code does not keep. A judged row rests on its text, so a build that
+changes the text, or reads the row, makes the judgement stale and it is reported.
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ from dataclasses import dataclass
 from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
 #: A custom block's call in the bundle, up to its opening bracket.
@@ -41,11 +46,52 @@ class Unread:
     text: str
 
 
+#: What a judged row can be.
+KINDS = ("placeholder", "unlock", "not applied")
+
+
+@dataclass(frozen=True, slots=True)
+class Judgement:
+    """A person's verdict on unread rows: the rows of ``repository`` with this ``text`` (and this
+    ``key``, where it names one)."""
+
+    repository: str
+    text: str
+    kind: str
+    why: str
+    key: str = ""
+
+    def covers(self, row: Unread) -> bool:
+        return (row.repository == self.repository and row.text == self.text
+                and (not self.key or row.key == self.key))
+
+
+def judgements() -> list[Judgement]:
+    """Every verdict the override file holds.
+
+    Raises:
+        ValueError: If an entry has an unknown kind or no reason.
+    """
+    found = []
+    for one in load("unread_bonuses").get("row", []):
+        judged = Judgement(one["repository"], one["text"], one["kind"], one.get("why", ""), str(one.get("key", "")))
+        if judged.kind not in KINDS or not judged.why:
+            raise ValueError(f"unread_bonuses: {judged.repository} {judged.key or judged.text!r} needs a kind of "
+                             f"{', '.join(KINDS)} and a reason")
+        found.append(judged)
+    return found
+
+
 @dataclass(frozen=True, slots=True)
 class Finding:
     """The unread rows of one build, and the systems left out."""
 
+    #: The rows no one has judged.
     unread: list[Unread]
+    #: The rows a verdict covers, each with it.
+    judged: list[tuple[Unread, Judgement]]
+    #: The verdicts that cover no unread row: the row is read now, or its text changed.
+    stale: list[Judgement]
     #: Systems some call reads by a computed number, by repository.
     computed: list[str]
     #: Systems no call in the bundle reads at all.
@@ -136,7 +182,12 @@ def unread_rows(code: bytes, version: Version) -> Finding:
             unread.append(Unread(repository, key, _text(row, mine[0])))
     asked = set(reached)
     unasked = sorted({one.repository for one in judged} - asked)
-    return Finding(unread, sorted(computed), unasked)
+    verdicts = judgements()
+    covered = [(row, next(one for one in verdicts if one.covers(row))) for row in unread
+               if any(one.covers(row) for one in verdicts)]
+    held = {id(one) for _, one in covered}
+    return Finding([row for row in unread if not any(one.covers(row) for one in verdicts)], covered,
+                   [one for one in verdicts if id(one) not in held], sorted(computed), unasked)
 
 
 def _text(row: object, source: Source) -> str:

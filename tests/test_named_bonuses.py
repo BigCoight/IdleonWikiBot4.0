@@ -25,18 +25,18 @@ def test_every_named_bonus_has_evidence_and_a_source() -> None:
     # Every source names a field the entries hold, and every entry is matched by its key.
     assert {one.match for one in pointed} == {"#key", "#all"}
     assert all(one.match == "#key" or one.where == f"key={one.table}" for one in pointed)
-    assert len(pointed) == len(keys) == 11
+    assert len(pointed) == len(keys)
 
 
 def test_build_123_lumi_gains_lists_every_source(extracted: Callable[[str], Version]) -> None:
     loader = Loader.for_version(extracted("1.23"))
-    assert len(loader.get(NamedBonusRepo).by_key) == 11
+    assert len(loader.get(NamedBonusRepo).by_key) == len(load("named_bonuses")["bonus"])
     lumi = loader.get(StatBonusRepo).by_key["MenagerieStuff.LumiGainRate"]
     named = {grant.name for grant in lumi.grants if grant.repository == "NamedBonusRepo"}
-    assert named == {
-        "Alpha Omega Pack", "Imperial Power Pack", "Pack of Magnificence", "Pink Jelly", "Menagerie Build 4",
-        "Crucible Bonus 5", "Crucible Bonus 15",
-    }
+    assert named == {"Alpha Omega Pack", "Imperial Power Pack", "Pack of Magnificence", "Pink Jelly", "Menagerie Build 4"}
+    # The Crucible's two Lumi bonuses are the game's own rows, not names of the wiki's.
+    crucible = [grant for grant in lumi.grants if grant.repository == "BreedingArenaBonusRepo"]
+    assert len(crucible) == 2 and all("LUMI" in grant.text.upper() for grant in crucible)
     # Every term of the game's Lumi formula is listed or is the base rate: none is left unresolved.
     assert lumi.unresolved == []
     assert len({(grant.repository, grant.key) for grant in lumi.grants}) == 20
@@ -51,8 +51,6 @@ LUMI_TERMS = {
     "Have_ban_m": ('Thingies("Have_ban_m",0,0)', None),
     "PinkJellyBonus": ('MenagerieStuff("PinkJellyBonus",0,0)', ("PinkJellyBonus", 0, 4)),
     "ConstBuildBONUSES:3": ('MenagerieStuff("ConstBuildBONUSES",3,0)', ("ConstBuildBONUSES", 3, 14)),
-    "PetArenaCrucBonus:4": ('Breeding("PetArenaCrucBonus","0",4,0)', None),
-    "PetArenaCrucBonus:14": ('Breeding("PetArenaCrucBonus","0",14,0)', None),
 }
 
 

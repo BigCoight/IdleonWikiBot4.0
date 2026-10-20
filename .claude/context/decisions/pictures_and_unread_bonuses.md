@@ -24,3 +24,16 @@ The maintainer's answers of 2026-10-21, taken in the question round. Measurement
    applied nowhere; placeholders are listed in one override with the check they rest on.
 4. **The animation tests read the newest build with a sprites export** and skip with `run sprites --version N`
    when none has one; no test names a build.
+5. **A bonus the code reads is not also a hand row, and the Crucible's bonuses are read from their list.**
+   - Breeding's `PetArenaCrucBonus` dispatch reads the Crucible's bonuses (ranks 16 to 31 of the arena list); it gets
+     a source (`key_offset` = the first Crucible rank, which a test checks on every extracted build). The two Crucible
+     bonuses the wiki had named by hand (`Crucible Bonus 5` and `15`, the Lumi Gains ones) are the game's rows 20 and
+     30 now, and the hand names and their sources are gone: +15 bonuses and -2 on the data page, 5 stats gain rows
+     (Class EXP, Cooking Speed, Lumi Gains, Research EXP, Spelunking POW).
+   - A person judges the other rows once, in `overrides/names/unread_bonuses.toml`, by kind (placeholder, unlock,
+     not applied) with a reason; a verdict rests on the row's text and is reported stale when a call starts to read
+     the row or the text changes. 126 rows: 85 placeholder... see the command's count; the update checklist lists
+     only unjudged rows.
+   - Rows the code does not keep (listed by `unread-bonuses`): Clamworks promotion 2 (`KrukBubblesDaily` has no
+     Clamworks term), companion `w6a2` (the Summoning EXP formula reads `Companions(121)`, a placeholder row), the
+     Burger arcade bonus (Burger is only list text), ballot 0, card set bonus 8, Crucible bonus 9, and the rest.
