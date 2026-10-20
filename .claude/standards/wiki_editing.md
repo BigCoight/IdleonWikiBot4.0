@@ -17,6 +17,7 @@ The bot is maintained code, not a set of one-off fixes. Every change is judged b
 - **Read it from the game.** Anything the build holds (a value, a name, a picture, a list, a count) is read, never typed; an override is the last resort, with the check it rests on (the guide's override rule).
 - **No one-off scripts for lasting work.** A scratch script may explore; anything the next update needs is a command, a subject, a fact or a check in the package, tested, documented in `docs/`.
 - **Every change leaves the next update easier**: a new kind of break gets a check on `update-checklist`; a new manual step gets a command; a value that drifted gets read from the game.
+- **Tests check what holds on every build, never one build's values.** A test asserts invariants (it reads, it is not empty, costs rise with level, ids exist, two sources agree) on every archived build, or exact values in a small fixture kept with the test. No test names a build number; editing expected values to follow a patch is not a fix.
 - **Small, reviewable diffs**: the change note says what moved into the library and what the next update no longer has to do by hand. The wiki agent reads the diff at merge and sends back one-off code, duplicated helpers and hand-kept game data.
 
 ## Permission
