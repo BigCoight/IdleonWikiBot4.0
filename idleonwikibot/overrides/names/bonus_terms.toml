@@ -990,6 +990,15 @@ evidence = "FarmingStuffs(\"StickerBonus\", t): Research[9][t]*CustomLists.Resea
 
 [[source]]
 call = "Summoning2"
+dispatch = "BonusAmountcook"
+key = 1
+repository = "CookingMasteryRepo"
+match = "index"
+text = "text"
+evidence = "Summoning2(\"BonusAmountcook\", t, 99) is Cooking Mastery flavour t's bonus: ExpRateCook multiplies flavours 0, 1, 2, 4 and 5, the daily ribbons add floor(min(3, flavour 3 / 100 + random)) ranks."
+
+[[source]]
+call = "Summoning2"
 dispatch = "MeritocBonusz"
 key = 1
 repository = "MeritocracyBonusRepo"

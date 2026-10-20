@@ -22,6 +22,16 @@ def test_a_site_reads_the_expression_around_its_term() -> None:
     assert code[found.start_byte : found.end_byte] == b"Math.round(c.asNumber(A.h.T)+(5+p._customBlock_ArcadeBonus(15)))"
 
 
+def test_a_sequence_site_reads_the_whole_comma_sequence() -> None:
+    code = b'for(1<=p._customBlock_A(1)&&(i=1),1==p._customBlock_B(2)&&(i=2),g=0;28>g;)g++'
+    at = code.index(b"p._customBlock_B")
+    site = parse(code).root_node.descendant_for_byte_range(at, at + len(b"p._customBlock_B(2)"))
+    assert site is not None
+    found = enclosing(site, code, sequence=True)
+    assert code[found.start_byte : found.end_byte] == b"1<=p._customBlock_A(1)&&(i=1),1==p._customBlock_B(2)&&(i=2),g=0"
+    assert code[enclosing(site, code).start_byte : enclosing(site, code).end_byte] == b"1==p._customBlock_B(2)&&(i=2)"
+
+
 def test_fractal_island_bonuses_by_their_hours(extracted: Callable[[str], Version]) -> None:
     rows = Source.for_version(extracted("1.22")).repo(FractalIslandBonusFacts).as_list
     assert [one.hours for one in rows] == [24, 200, 750, 2500, 1e4, 2e4, 4e4, 6e4]
@@ -49,6 +59,11 @@ def test_the_rows_only_an_inline_rule_reads_are_grants(extracted: Callable[[str]
     assert keys("Artifact Chance", "FractalIslandBonusFacts") == ["3"]
     assert len(keys("Worship Totem HP", "GamingSuperbitRepo")) == 2
     assert keys("Cooking Speed", "GemShopItemRepo") == keys("Cooking Fire Speed", "GemShopItemRepo") != []
+    # The daily ribbons: their count, each one's rank-up chance, and the ranks added on top.
+    assert keys("Daily Ribbons", "LegendTalentRepo") == ["Blue Ribbon Certification"]
+    assert keys("Daily Ribbons", "EventShopUpgradeRepo") == ["Ribbon Connoisseur"]
+    assert keys("Ribbon Rank Up Chance", "GrimoireUpgradeRepo") == ["Ribbon Winning"]
+    assert len(keys("Ribbon Bonus Ranks", "CookingMasteryRepo")) == 1
 
 
 def test_a_merit_bonus_reads_both_of_its_lines(extracted: Callable[[str], Version]) -> None:

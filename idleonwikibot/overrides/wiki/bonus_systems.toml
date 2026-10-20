@@ -951,3 +951,10 @@ system = "Tome Epilogue"
 page = "The Tome"
 name = "Tome Epilogue {index+1}"
 family = "World 4"
+
+[[system]]
+repository = "CookingMasteryRepo"
+system = "Cooking Mastery"
+page = "Cooking"
+case = "title"
+family = "World 4"

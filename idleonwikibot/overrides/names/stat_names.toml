@@ -763,6 +763,18 @@ rule = "Screen.CraftedStatRoll"
 name = "Crafted Item Stats"
 
 [[stat]]
+rule = "Screen.DailyRibbons"
+name = "Daily Ribbons"
+
+[[stat]]
+rule = "Screen.RibbonRankChance"
+name = "Ribbon Rank Up Chance"
+
+[[stat]]
+rule = "Screen.RibbonRankBonus"
+name = "Ribbon Bonus Ranks"
+
+[[stat]]
 rule = "Screen.WorshipStartPoints"
 name = "Worship Tower Defence Starting Points"
 

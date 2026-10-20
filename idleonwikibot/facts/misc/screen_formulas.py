@@ -46,7 +46,17 @@ SITES: dict[str, tuple[Anchor, str]] = {
     # per second (the progress step; the display and the task total repeat the product without `/ 3600`).
     "BubbleBrewing": (Literal("SpecificSpdBonuses"),
                       '$_ * CauldronStats("ResearchSpeed", $_, 0, 0) * CauldronStats("SpecificSpdBonuses", $_, 0, 0) / 3600'),
+    # The daily ribbons Cooking gives: the count rolled each day.
+    "DailyRibbons": (Literal("MeritocBonusz"), 'floor((Summoning2("MeritocBonusz", 11, 0) / 100 + 1) * $_)'),
+    # Each daily ribbon's rank: rank 1, then one more for each roll won, at this chance...
+    "RibbonRankChance": (Literal("GrimoireUpgBonus"),
+                         'min(0.65, (BundlesReceived.h.bun_v * 15 + Summoning("GrimoireUpgBonus", 5, 0)) / 100 + 0.1)'),
+    # ...and the ranks added on top, each its own step of the loop's comma sequence.
+    "RibbonRankBonus": (Literal("BonusAmountcook"), 'Companions(169) == 1 && $_'),
 }
+
+#: Rules whose site is one step of a comma sequence: the rule is the whole sequence.
+SEQUENCES = frozenset({"RibbonRankBonus"})
 
 #: Calls that only wrap a value; a term inside one belongs to the expression around it.
 WRAPPERS = frozenset({"asNumber", "round", "min", "max", "floor", "ceil", "pow"})
@@ -63,13 +73,14 @@ def _wrapper(call: Node, source: bytes) -> bool:
     return called is not None and text_of(called, source).rsplit(".", 1)[-1] in WRAPPERS
 
 
-def enclosing(site: Node, source: bytes) -> Node:
+def enclosing(site: Node, source: bytes, sequence: bool = False) -> Node:
     """The expression a rule's site sits in: out through operators, brackets and
-    value wrappers, up to a comma sequence, an assignment or another call."""
+    value wrappers, up to a comma sequence, an assignment or another call; with
+    ``sequence``, out through the comma sequence too."""
     node = site
     while node.parent is not None:
         parent = node.parent
-        if parent.type in CLIMBED:
+        if parent.type in CLIMBED or (sequence and parent.type == "sequence_expression"):
             node = parent
         elif parent.type == "arguments" and parent.parent is not None and _wrapper(parent.parent, source):
             node = parent.parent
@@ -105,7 +116,7 @@ def read_screen_formulas(root: Node, source: bytes) -> Record:
         if len(sites) != 1:
             refused[f"{BLOCK}.{name}"] = f"{wanted} occurs {len(sites)} times"
             continue
-        expression = text_of(enclosing(sites[0], source), source).strip()
+        expression = text_of(enclosing(sites[0], source, name in SEQUENCES), source).strip()
         rules[name] = {"inputs": [], "statements": [], "expression": expression}
     if not rules:
         raise FactNotFound("screen formulas: none of the sites is in this build")
