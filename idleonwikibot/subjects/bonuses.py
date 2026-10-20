@@ -98,6 +98,12 @@ class System:
     brace: str = ""
     #: Where ``mark``, ``brace`` and ``counter`` hold for some rows only: ``field=value``.
     mark_where: str = ""
+    #: The wiki's names for the pages of a system the game shows over several
+    #: (Superbits, Duperbits, Zuperbits), by page from 0; ``pages_from`` is the
+    #: repository holding each row's ``page`` by the row's key. The row's system
+    #: then reads "System (Page)".
+    pages: tuple[str, ...] = ()
+    pages_from: str = ""
     #: The row's curve for ``$`` where its screen computes one from the level
     #: (``dollar_curve``, from the system's fill repository).
     dollar: str = ""
@@ -120,7 +126,7 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
     raw = load("bonus_systems")
     systems: dict[str, System] = {}
     for entry in raw.get("system", []):
-        one = System(**entry)
+        one = System(**{**entry, "pages": tuple(entry.get("pages", ()))})
         if one.repository in systems:
             raise ValueError(f"bonus_systems: {one.repository} has two entries")
         systems[one.repository] = one
@@ -154,6 +160,16 @@ def _cased(text: str) -> str:
 
 #: The game's blank in a text column: nothing is written there.
 BLANK = "_"
+
+
+def _paged(source: Source, system: System, key: str, label: str) -> str:
+    """The system's label with the page its row sits on, where the system names its pages."""
+    by_name = {one.__name__: one for one in all_repositories()}
+    held = source.repo(by_name[system.pages_from]).get(key) if system.pages_from in by_name else None
+    page = getattr(held, "page", None)
+    if not isinstance(page, int) or not 0 <= page < len(system.pages):
+        return label
+    return f"{label} ({system.pages[page]})"
 
 
 def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
@@ -379,6 +395,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         system = systems.get(bonus.repository, System(bonus.repository, bonus.repository))
         # A system whose entries differ by row writes them as `{field}` (NamedBonusRepo).
         label, page = _filled(system.system, row, 0), _filled(system.page, row, 0)
+        if system.pages_from:
+            label = _paged(source, system, bonus.key, label)
         if bonus.repository == "ItemRepo":
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))

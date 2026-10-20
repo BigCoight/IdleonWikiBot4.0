@@ -43,10 +43,12 @@ def test_every_source_with_a_top_sums_to_the_most(build: Source) -> None:
     assert held["most"] == 1 + 10 + 5 + 30
 
 
-def test_a_source_the_data_does_not_hold_is_left_out_and_named(build: Source) -> None:
+def test_two_bits_with_one_description_are_both_read(build: Source) -> None:
+    # Snail Genesis (29) and Snail Zenith (40) share their description; a bit is its number.
     held = max_level(build, "GamingStatType.MaxSnailLV")
-    assert held["unread"] == ["GamingStatType('SuperBitType', 40)"]
-    assert held["most"] == 25 + 10 + 5
+    assert [one["name"] for one in held["sources"]] == ["Snail Genesis", "Snail Omega", "Snail Zenith"]
+    assert held["most"] == 25 + 10 + 5 + 10
+    assert held["sources"][2]["system"] == "Gaming Superbits (Duperbits)"
 
 
 def test_a_menagerie_unlock_raises_one_coral_and_the_shiny_level(build: Source) -> None:

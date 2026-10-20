@@ -17,4 +17,6 @@ class GamingSuperbitRepo(Repository[GamingSuperbit]):
             except ValueError as error:
                 self.version.problem(f"GamingUpg row {index}: {error}")
                 continue
-            self.add(str(row.description), row)
+            # Keyed by the bit's number, as the game addresses it (SuperBitType(t)):
+            # two bits share a description (Snail Genesis and Snail Zenith) and two a name.
+            self.add(str(index), row)
