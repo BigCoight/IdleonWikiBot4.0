@@ -1,6 +1,6 @@
 """Send the exported animations whose wiki file differs: plan, and with ``--upload`` send.
 
-    python -m idleonwikibot.core.wiki.animation_files [--version 1.23] [--upload] [--unmapped]
+    python -m idleonwikibot wiki-animations [--version 1.23] [--upload] [--unmapped] [--only NAME ...]
 
 Each wiki file named in ``overrides/wiki/animation_files.toml`` (and each shop's
 in ``shop_cuts.toml``) is compared with the exported file it comes from, by
@@ -125,16 +125,11 @@ def unmapped(version: str, named: dict[str, Path], root: Path = GENERATED_ROOT /
     return sorted(one.name for one in folder.glob("*.gif") if one.resolve() not in used and one.name not in left)
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="animation_files", description=__doc__.splitlines()[0])
-    parser.add_argument("--version", default="1.23")
-    parser.add_argument("--upload", action="store_true", help="Send the new versions and new files.")
-    parser.add_argument("--unmapped", action="store_true", help="List the NPC animations no wiki file names.")
-    parser.add_argument("--only", nargs="+", default=[], help="The wiki files this run looks at, by name; all by default.")
-    args = parser.parse_args(argv)
-    named = manifest(args.version)
-    if args.only:
-        wanted = {one.removeprefix("File:").replace("_", " ") for one in args.only}
+def run(version: str, upload_now: bool = False, list_unmapped: bool = False, only: list[str] | None = None) -> int:
+    """Print the plan for one build and, with ``upload_now``, send it."""
+    named = manifest(version)
+    if only:
+        wanted = {one.removeprefix("File:").replace("_", " ") for one in only}
         unknown = sorted(wanted - set(named))
         if unknown:
             print(f"not in the manifest: {', '.join(unknown)}")
@@ -148,15 +143,29 @@ def main(argv: list[str] | None = None) -> int:
     counts = {action: sum(1 for one in planned if one.action == action)
               for action in ("same", "new version", "new file", "not exported")}
     print(", ".join(f"{count} {action}" for action, count in counts.items()))
-    if args.unmapped:
-        for sheet in unmapped(args.version, named):
+    if list_unmapped:
+        for sheet in unmapped(version, named):
             print(f"  no wiki file: Npc/Sprites/{sheet}")
-    if not args.upload:
+    if not upload_now:
         print("nothing was sent. Pass --upload to send the new versions and new files.")
         return 0
-    for name, result in send(wiki, planned, args.version).items():
+    for name, result in send(wiki, planned, version).items():
         print(f"  {result}: File:{name}")
     return 0
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--version", default="1.23", help="Which build's export, e.g. 1.23.")
+    parser.add_argument("--upload", action="store_true", help="Send the new versions and new files.")
+    parser.add_argument("--unmapped", action="store_true", help="List the NPC animations no wiki file names.")
+    parser.add_argument("--only", nargs="+", default=[], help="The wiki files this run looks at, by name; all by default.")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="animation_files", description=__doc__.splitlines()[0])
+    add_arguments(parser)
+    args = parser.parse_args(argv)
+    return run(args.version, args.upload, args.unmapped, args.only)
 
 
 if __name__ == "__main__":

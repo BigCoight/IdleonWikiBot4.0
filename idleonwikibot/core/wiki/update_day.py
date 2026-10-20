@@ -18,7 +18,9 @@ The parts, in the order a worker acts on them:
 4. **Pages that would change**, each with its rows added, removed and changed; the page
    would be built from a failed fact, refused, or differs although nothing it reads changed.
 5. **Renames**: a row whose id stayed and whose name moved, with the page move it needs.
-6. **Pictures** the changed rows name that the wiki lacks, matched to the build's sprites.
+6. **Pictures** the changed rows name that the wiki lacks, matched to the build's sprites,
+   and the **animations** (NPCs, scenery, coins, shops) whose wiki file is older than the
+   build's export or that no wiki file names yet.
 7. **Notes that match no row** on the new build, with the nearest row of the new one.
 8. **Patch notes** against the build's changelog, line by line.
 """
@@ -119,6 +121,8 @@ class Findings:
     unchanged: int = 0
     renames: list[Rename] = field(default_factory=list)
     pictures: list[Picture] = field(default_factory=list)
+    #: Each animation to send, as the upload command prints it.
+    animations: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)
@@ -418,6 +422,9 @@ def render(found: Findings) -> str:
         ready = [p.name for p in found.pictures if not p.asset.startswith("no ")]
         if ready:
             out.insert(len(out) - 1, "wiki-files --version " + found.label + " --file " + " ".join(f'"{n}"' for n in ready))
+    section("6b. Animations the wiki holds an older copy of, or lacks", [f"- {one}" for one in found.animations])
+    if any(not one.startswith("no wiki file") for one in found.animations):
+        out.insert(len(out) - 1, f"python -m idleonwikibot wiki-animations --version {found.label} --upload")
     section("7. Notes that match no row", [f"- {one}" for one in found.notes])
     section(
         "8. Patch notes against the changelog",

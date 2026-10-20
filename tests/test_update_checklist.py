@@ -134,3 +134,11 @@ def test_the_spelunking_chapters_mark_no_padding_by_hand() -> None:
     from idleonwikibot import paths
 
     assert not any("spelunking_chapters.toml" in one for one in update_day.hand_marked_padding(paths.OVERRIDES_DIR))
+
+
+def test_animations_to_send_carry_the_upload_command() -> None:
+    found = update_day.Findings("1.23", "1.22")
+    found.animations = ["new version: File:Coins.gif <- ItemDrop/Coins.gif", "no wiki file: Npc/Sprites/New One.gif"]
+    text = update_day.render(found)
+    assert "6b. Animations" in text and "New One.gif" in text
+    assert "wiki-animations --version 1.23 --upload" in text

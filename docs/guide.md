@@ -672,6 +672,20 @@ and with `--upload` sends them.
 python -m idleonwikibot wiki-files --red-links-from "Sneaking"
 ```
 
+### `wiki-animations`
+
+Compares every animated picture the export writes (NPCs, scenery, `Coins.gif`,
+the shops and Killroy) with its wiki file by SHA-1, and with `--upload` sends
+the ones that changed and the new ones. Which wiki file each goes to is
+`overrides/wiki/animation_files.toml` and `overrides/wiki/shop_cuts.toml`.
+
+- `--unmapped` -- also list the NPC animations no wiki file names yet.
+- `--only NAME ...` -- look at these wiki files only.
+
+```bash
+python -m idleonwikibot wiki-animations --version 1.23 --unmapped
+```
+
 ### `wiki-sailing-map`
 
 Draws the Sailing map from a build's own pictures, numbered, into the export.

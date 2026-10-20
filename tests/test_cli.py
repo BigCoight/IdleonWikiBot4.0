@@ -42,6 +42,7 @@ COMMANDS = (
     "wiki-edit-once",
     "wiki-item-migrate",
     "wiki-files",
+    "wiki-animations",
     "wiki-sailing-map",
     "wiki-world-maps",
     "wiki-glyphs",
