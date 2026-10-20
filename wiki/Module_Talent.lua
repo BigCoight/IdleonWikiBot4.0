@@ -443,6 +443,62 @@ local function sourceCell(frame, T, t, note)
     return table.concat(lines, '<br>')
 end
 
+-- The talents another talent enhances, in the order its bonus reaches them.
+local function enhancedBy(name)
+    local found = {}
+    for _, one in ipairs(T.rows('Talent', 'talents')) do
+        if one.enhancedAt and one.enhancedAt.by == name then found[#found + 1] = one end
+    end
+    table.sort(found, function(a, b) return a.enhancedAt.bonus < b.enhancedAt.bonus end)
+    return found
+end
+
+-- The caption of the table of the talents one talent enhances, and its anchor.
+local function enhancedCaption(name)
+    return name .. ': Enhanced Talents'
+end
+
+local function enhancedAnchor(name)
+    return 'gt-' .. mw.uri.anchorEncode(enhancedCaption(name))
+end
+
+-- One table for each talent of the tab that enhances others: the bonus each
+-- enhancement turns on at, the talent and what its enhancement does.
+local function enhancements(frame, talents)
+    local out = {}
+    for _, one in ipairs(talents) do
+        local found = enhancedBy(one.talent.name)
+        if #found > 0 then
+            local rows = {}
+            for _, t in ipairs(found) do
+                rows[#rows + 1] = { key = t.name, cells = {
+                    level = amount(t.enhancedAt.bonus),
+                    talent = '{{TalentIcon|' .. t.name .. '||y}}',
+                    enhancement = t.enhancement,
+                } }
+            end
+            out[#out + 1] = T.draw(frame, {
+                name = 'enhanced', form = 'table', class = 'wikitable mw-collapsible',
+                caption = enhancedCaption(one.talent.name),
+                columns = {
+                    { id = 'level', head = 'Level' },
+                    { id = 'talent', head = 'Talent' },
+                    { id = 'enhancement', head = 'Enhancement', role = 'long' },
+                },
+                rows = rows,
+            })
+        end
+    end
+    return table.concat(out, '\n')
+end
+
+-- The line on a card whose talent enhances others, pointing at their table.
+local function enhancesLine(t)
+    local found = enhancedBy(t.name)
+    if #found == 0 then return '' end
+    return 'Enhances ' .. #found .. ' talents: [[#' .. enhancedAnchor(t.name) .. '|the table below]]'
+end
+
 -- The parts that say something, in order.
 local function nonEmpty(parts)
     local out = {}
@@ -520,7 +576,8 @@ local function cards(frame, talents, notes, caption)
                 action = t.actionTime and (amount(t.actionTime) .. ' Seconds') or '',
                 cooldown = t.cooldown and duration(t.cooldown) or '',
                 source = sourceCell(frame, T, t, note),
-                note = table.concat(nonEmpty({ feeds(t), rules(T, t), rendered(frame, note.Note) }), '<br>'),
+                note = table.concat(nonEmpty({ enhancesLine(t), feeds(t), rules(T, t), rendered(frame, note.Note) }),
+                    '<br>'),
             },
         }
     end
@@ -573,6 +630,7 @@ function p.tab(frame)
         return frame:preprocess(table.concat(out, '\n'))
     end
     return frame:preprocess(table.concat(out, '\n')) .. '\n' .. cards(frame, talents, notes, title .. ' Talents')
+        .. '\n' .. enhancements(frame, talents)
 end
 
 return p
