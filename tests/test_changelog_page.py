@@ -161,3 +161,18 @@ def test_a_system_the_build_brings_is_marked_and_leads_its_area() -> None:
 def test_a_field_repeating_the_rows_name_is_dropped() -> None:
     drawn = _system((FieldLine("Name", ABSENT, "Moai Head"), FieldLine("Bonus", ABSENT, "x")), {"name": "Moai Head"})
     assert drawn["new"][0]["fields"] == [{"label": "Bonus", "after": "x"}]  # type: ignore[index]
+
+
+def test_a_name_rule_naming_an_empty_field_gives_way_to_the_next() -> None:
+    # An order position pointing at an upgrade the game does not hold yet.
+    rule = ["{upgrade}", "Upgrade {upgradeIndex}"]
+    assert cp._named(rule, {"upgrade": None, "upgradeIndex": 53}, "50", {}) == "Upgrade 53"
+    assert cp._named(rule, {"upgrade": "MSA Expander I", "upgradeIndex": 12}, "1", {}) == "MSA Expander I"
+
+
+def test_a_row_headed_by_its_key_takes_its_own_name() -> None:
+    line = RowLine(kind="added", title="NjSym3", key="NjSym3", fields=(FieldLine("Kind", ABSENT, "symbol"),))
+    page = Page(kind="data", slug="SneakingItemRepo", title="Sneaking Item", rows=[line])
+    drawn = cp.system(page, RepoDiff(name="SneakingItemRepo", rows={"NjSym3": {"name": "Supra Symbol"}}), set())
+    assert drawn is not None
+    assert drawn["new"][0]["name"] == "Supra Symbol"

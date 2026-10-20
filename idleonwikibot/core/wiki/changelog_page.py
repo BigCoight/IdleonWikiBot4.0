@@ -409,10 +409,20 @@ def _marked(row: Any) -> bool:
     return isinstance(row, dict) and any(isinstance(v, str) and ("{" in v or "}" in v) for v in row.values())
 
 
+#: The fields a row's own name is read from where the game ships no display name.
+NAME_FIELDS = ("name", "displayName")
+
+
 def _named(rule: Any, row: Any, key: str, export: Mapping[str, Any]) -> str:
-    """A row's name from its system's ``name`` rule, or ``""`` where the rule gives none."""
+    """A row's name from its system's ``name`` rule, or ``""`` where the rule gives none.
+
+    A list of rules is tried in order, so a row the first cannot name (an order
+    pointing at an upgrade the game does not hold yet) falls to the next.
+    """
     if not rule or not isinstance(row, dict):
         return ""
+    if isinstance(rule, list):
+        return next((said for one in rule if (said := _named(one, row, key, export))), "")
     if isinstance(rule, dict):
         rows = next((v for k, v in export.items() if k.rpartition("/")[2] == rule["from"]), None)
         joined = rows.get(str(row.get(rule["key"]))) if isinstance(rows, dict) else None
@@ -421,10 +431,19 @@ def _named(rule: Any, row: Any, key: str, export: Mapping[str, Any]) -> str:
 
 
 def _formatted(form: str, row: Mapping[str, Any], key: str) -> str:
+    """``form`` filled from the row, or ``""`` where a field it names is missing or empty."""
+    filled = {name: value for name, value in row.items() if value not in (None, "")}
     try:
-        return form.format_map({**row, "_key": key})
+        return form.format_map({**filled, "_key": key})
     except (KeyError, IndexError, ValueError):
         return ""
+
+
+def _own_name(row: RowLine, whole: Any) -> str:
+    """The row's own name field where its heading is only its key, or ``""``."""
+    if row.title not in ("", row.key) or not isinstance(whole, dict):
+        return ""
+    return next((str(whole[one]) for one in NAME_FIELDS if isinstance(whole.get(one), str) and whole[one]), "")
 
 
 def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Any] | None:
@@ -434,7 +453,11 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
     if row.kind == "removed":
         old, new = new, None
     whole = new if new is not None else old
-    name = _named(rule.get("name"), whole, row.key, cells.export) or changes._display(row, style_for(page.slug).names)
+    name = (
+        _named(rule.get("name"), whole, row.key, cells.export)
+        or _own_name(row, whole)
+        or changes._display(row, style_for(page.slug).names)
+    )
     drawn = cells.picture(row.key, whole, name)
     cells.curve_shown = _marked(whole) and _curve(whole) is not None
     fields: list[dict[str, Any]] = []

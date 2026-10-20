@@ -355,7 +355,9 @@ patterns = ['^Unread column [0-9]+$']
 #   name    What a row is called where its key is an index: a format over the
 #           row's own fields (`{name}`, `{_key}` for the key), or a table naming
 #           another repository's row: { from = "<Repo>", key = "<field>",
-#           format = "<format over that row>" }.
+#           format = "<format over that row>" }. A list is tried in order; a
+#           format naming an empty field gives way to the next. Without one, a
+#           row headed by its key takes its own `name` or `displayName`.
 #   rename  A field's label, as the wiki says it.
 #   hide    Fields of this system only that a reader has no use for.
 [readable.AlchemyBubbleRepo]
@@ -395,7 +397,7 @@ name = "{shrine}"
 name = "{shopName}"
 
 [readable.JadeEmporiumOrderRepo]
-name = "{upgrade}"
+name = ["{upgrade}", "Upgrade {upgradeIndex}"]
 
 [readable.MenagerieJellyPanelRepo]
 hide = ["Position"]
