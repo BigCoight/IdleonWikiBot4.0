@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | W69 — The changelog as one nested page per build, and history on each page |
+| **Task** | W69 — The changelog as one nested page per build |
 | **Brief** | [`.claude/tasks/W69-the-changelog-as-one-nested-page-per-build-and-history-on-each-page.md`](../tasks/W69-the-changelog-as-one-nested-page-per-build-and-history-on-each-page.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
@@ -11,7 +11,7 @@
 
 **Why this model.** Opus: a new display built on the changelog diff code, a data format the module and the subjects share, and guards in the update path.
 
-**Why this effort.** `high`: the page must stay under the wiki's limits and every changed row must read right. L: the module, the history fields across subjects, and three guards.
+**Why this effort.** `high`: the page must stay under the wiki's limits and every changed row must read right. L: the data format, the module and three guards in the update path.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W69 — The changelog as one nested page per build, and history on each page
+TASK: W69 — The changelog as one nested page per build
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W69-the-changelog-as-one-nested-page-per-build-and-history-on-each-page.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

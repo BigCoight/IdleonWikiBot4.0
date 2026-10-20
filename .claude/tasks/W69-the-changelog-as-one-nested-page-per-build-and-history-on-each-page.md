@@ -1,6 +1,6 @@
-# Task W69 — The changelog as one nested page per build, and history on each page
+# Task W69 — The changelog as one nested page per build
 
-**Model:** Opus · **Size:** L · **Touches:** the changelog data (`core/diff`, `wiki-changes`), a new `Module:Changelog` and its data pages, subjects' data pages (a `history` field), the update-day checklist and order, `docs/workflow.md`, the guide
+**Model:** Opus · **Size:** L · **Touches:** the changelog data (`core/diff`, `wiki-changes`), a new `Module:Changelog` and its data pages, the update-day checklist and order, `docs/workflow.md`, the guide
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **Lean**: fewest calls, batched scripts, short reports.
 
@@ -16,11 +16,7 @@ Today `wiki-changes` writes one page per changed repository (`Changelog/1.22/Arc
 - **Readable**: the wiki's names for fields and rows (not `Cost mantissa` or a game text as a row name), the game's `{`/`}` placeholders filled as the subject pages fill them, a field and its quantity merged ("Tier 7: +750% faster", not "bonus" and "bonus qty" apart).
 - **Gameplay only**: each repository is marked once as gameplay or plumbing (with a test that every repository is marked); code facts and server history are never published. On 1.23 that is about 41 systems.
 
-### B. History on each thing's own page
-
-Rows that changed carry a short `history` field in their subject's existing data page (the last few builds); the module that already draws the row adds a folded "History" line ("1.23: Tier 7 added"). No new template and no new call on the page (W67 already keeps the Arcade's history by rotation this way).
-
-### C. Guards, so 1.23 does not repeat
+### B. Guards, so 1.23 does not repeat
 
 - A repository that builds no rows on the new build, or logged a problem, gets no changelog entry: it is listed on the update-day checklist as a break (1.23: Statue Flair, Cooking Meal Level Cost and Minehead Opponent Fight broke; the first two were fixed by W67/W66, Minehead on `main` 8f5062bd).
 - The changelog is the last publish step on update day, after every fix is merged and facts regenerated (`docs/workflow.md`, the guide, `.claude/prompts/standing-update-day.md`).
@@ -29,9 +25,9 @@ Rows that changed carry a short `history` field in their subject's existing data
 ## How it runs
 
 1. **A short round**: the gameplay/plumbing marking (a list on real repositories), the row cap, the area grouping; then the module on the sandbox with 1.23's data, at 375 px and desktop, for the maintainer's go.
-2. **Build and test** the data format, `Module:Changelog`, the history fields, the guards.
+2. **Build and test** the data format, `Module:Changelog`, the guards.
 3. **Publish 1.23**: `Changelog/1.23` and its data page, with the maintainer's go. The old per-repository pages for 1.20 to 1.22 stay as they are unless the maintainer asks otherwise.
 
 ## Acceptance
 
-`Changelog/1.23` renders from one call, nested as above, no error at 375 px or desktop, under the include cap; history lines on the changed rows' pages; the three guards in place and tested. **CHECK, DON'T RECALL.**
+`Changelog/1.23` renders from one call, nested as above, no error at 375 px or desktop, under the include cap; the three guards in place and tested. **CHECK, DON'T RECALL.**
