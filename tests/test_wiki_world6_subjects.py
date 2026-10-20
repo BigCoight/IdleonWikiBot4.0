@@ -36,6 +36,9 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(
     # The Medal Seed grows crops 230 to 329.
     assert farm["seeds"][-1]["crops"] == 100
     assert farm["seeds"][0]["evolve"] == pytest.approx(0.3)
+    # The seed picker checks no level for the Medal Seed: its lore boss alone opens it.
+    assert (farm["seeds"][-1]["level"], farm["seeds"][-1]["lore"]["tunnel"]) == (None, "Blushpit")
+    assert farm["seeds"][-2]["level"] == 120
 
 
 def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:

@@ -42,6 +42,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
 from idleonwikibot.models.types import GameText
+from idleonwikibot.models.world6.medal_seeds import MedalSeeds
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
@@ -108,6 +109,11 @@ def _medal_lore(source: Source) -> dict[str, str | None] | None:
     return {"tunnel": said(tunnel.name), "boss": said(boss.name) if boss is not None else None}
 
 
+def _levelled(picker: MedalSeeds | None, seed: int) -> bool:
+    """Whether the seed picker checks the Farming level for this seed."""
+    return picker is None or picker.levelled is None or seed < picker.levelled
+
+
 #: The rules that raise the market upgrades' and the fifth land rank column's max level.
 MARKET_MAX, COLUMN_MAX = "FarmingStuffs.MarketMaxLV", "FarmingStuffs.LandRank5thColumnMaxLV"
 
@@ -123,6 +129,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     crops = source.repo(FarmingCropRepo).as_list
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
     medal = _medal_lore(source)
+    picker = source.repo(published(MEDAL_SEEDS)).row()
     return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "seeds": [
@@ -130,10 +137,11 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "name": said(one.name),
                 "seed": one.seed_id,
                 "crops": one.crop_id_max - one.crop_id_min + 1,
-                "level": one.level_req,
+                # The seed picker checks the Farming level for the first seeds only; the
+                # Medal seed it opens on a Spelunking lore boss alone (MEDAL_SEEDS).
+                "level": one.level_req if _levelled(picker, one.seed_id) else None,
                 "evolve": first.get(str(one.name), one.next_crop_chance),
-                # Medal seeds also wait on a Spelunking lore boss (FarmingStuffs("MedalSeedsAvailable")).
-                "lore": medal if str(one.name).upper() == "MEDAL" else None,
+                "lore": medal if picker is not None and one.seed_id == picker.medal else None,
             }
             for _key, one in source.repo(FarmingSeedRepo).items()
         ],
