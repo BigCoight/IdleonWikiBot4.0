@@ -1297,3 +1297,10 @@ class TestAnAtTheTimeTreeIsNotPublished:
         wrote = _Wrote()
 
         assert _changes_run(monkeypatch, wrote, changelog_written) == 0
+
+
+def test_a_page_in_a_namespace_has_a_record_a_windows_path_can_hold(tmp_path: Path) -> None:
+    root = tmp_path / "wikitext"
+    upload.record_sent(root, "Module:Changelog/1.23/data.json", "{}")
+    assert upload.last_sent(root, "Module:Changelog/1.23/data.json") == "{}"
+    assert (tmp_path / upload.SENT / "Module_Changelog" / "1.23" / "data.json.txt").is_file()

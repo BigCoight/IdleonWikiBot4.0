@@ -464,6 +464,12 @@ def sent_root(root: Path) -> Path:
     return root.parent / SENT
 
 
+def _record(root: Path, title: str) -> Path:
+    """One page's record file. A namespace's colon, which no Windows path holds, is ``_``:
+    `Module:Changelog/1.23/data.json` is kept as `Module_Changelog/1.23/data.json.txt`."""
+    return sent_root(root) / f"{title.replace(':', '_')}.txt"
+
+
 def last_sent(root: Path, title: str) -> str | None:
     """The exact text last sent for this page, or None if it never was.
 
@@ -475,7 +481,7 @@ def last_sent(root: Path, title: str) -> str | None:
     `Changelog/1.20a/Items` is a subpage of a subpage. The record tree therefore
     has the shape the wiki has, and one record can never shadow another.
     """
-    path = sent_root(root) / f"{title}.txt"
+    path = _record(root, title)
     if not path.is_file():
         return None
     return path.read_text(encoding="utf-8")
@@ -483,7 +489,7 @@ def last_sent(root: Path, title: str) -> str | None:
 
 def record_sent(root: Path, title: str, text: str) -> None:
     """Keep what was just sent, so the next run knows it has not moved."""
-    path = sent_root(root) / f"{title}.txt"
+    path = _record(root, title)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
 
