@@ -73,3 +73,5 @@ LAST REVIEW: the newest file in .claude\context\updates\ before <N>.md -- read i
 LEAN. The maintainer's usage is limited: fewest tool calls, batched scripts, short
 reports. REPORT formally: what was done, not done, measured; no first person.
 ```
+
+- **CODE THAT LASTS**: read the guide's "Code that lasts" first. Use the core library (subjects, GameTable, shapes, `run_rule`, the wiki client and commands) instead of writing your own; read from the game instead of typing; no one-off scripts for lasting work; every change should make the next build's update faster. Your diff is reviewed at merge for exactly this.
