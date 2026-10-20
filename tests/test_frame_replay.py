@@ -64,3 +64,10 @@ def test_build_123_reads_each_rule_from_the_code(build: Source) -> None:
     assert [(one.at, one.to) for one in by_name["CoralBoi"][1:]] == [([12], [0]), ([25], [13])]
     assert (rules.bobs[0].amplitude, rules.bobs[0].step, rules.bobs[0].update_ms) == (3, 11, 10)
     assert (rules.squashes[0].out, rules.squashes[0].every_ms) == ([2.7, 1.8], 4800)
+
+
+def test_build_122_has_no_second_coral_loop(extracted: Callable[[str], Version]) -> None:
+    rules = Source.for_version(extracted("1.22")).repo(published(FRAME_RULES)).row()
+    assert rules is not None
+    assert "CoralBoi" not in {one.animation for one in rules.rules}
+    assert "Bandit_Bob" in {one.animation for one in rules.rules}

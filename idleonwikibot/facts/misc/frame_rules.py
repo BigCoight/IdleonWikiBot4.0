@@ -28,13 +28,15 @@ from idleonwikibot.core.extract.facts import (
     Record,
 )
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.holes import Int, Number
-from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.misc.frame_rules import FrameRules
 
 FRAME = Int(0, 999)
 ODDS = Int(1, 1000)
 CLOCK = Int(1, 600_000)
+#: A clock's handler, bound by a helper whose minified name changes from build to build.
+BIND = Code()
 SET = "this.actor.setCurrentFrame"
 NOW = "this.actor.getCurrentFrame()"
 SCENERY = '"" + this.actor.getAnimation() =='
@@ -93,15 +95,15 @@ CLOCKED = Pieces(
 #: The NPC behaviour's clock.
 NPC_CLOCK = Pieces(
     anchor=Literal("Secretkeeper"),
-    pieces=("engine.runPeriodically($npcEvery, w(this, this._event_EveryNsecs), this.actor)",),
-    holes={"npcEvery": CLOCK},
+    pieces=(Each("engine.runPeriodically($npcEvery, $npcCall, this.actor)"),),
+    holes={"npcEvery": CLOCK, "npcCall": BIND},
 )
 
 #: The scenery behaviour's clock, in the function that starts the Spike Trap.
 SCENERY_CLOCK = Pieces(
     anchor=Literal("SpikeTrap"),
-    pieces=("engine.runPeriodically($sceneryEvery, w(this, this._event_EveryNsecs), this.actor)",),
-    holes={"sceneryEvery": CLOCK},
+    pieces=(Each("engine.runPeriodically($sceneryEvery, $sceneryCall, this.actor)"),),
+    holes={"sceneryEvery": CLOCK, "sceneryCall": BIND},
 )
 
 #: The third scenery behaviour: The Button's tenth-second check and its click,
@@ -109,20 +111,21 @@ SCENERY_CLOCK = Pieces(
 SCENERY3 = Pieces(
     anchor=(Literal("ButtonG"), Literal("CoralBoi"), Literal("JellyCube")),
     pieces=(
-        "engine.runPeriodically($buttonEvery, w(this, this._event_01sec), this.actor)",
+        Each("engine.runPeriodically($buttonEvery, $buttonCall, this.actor)"),
         f'this.actor.getAnimation() == "ButtonG" ? {NOW} != $buttonRest && {NOW} != $buttonEnd'
         f" || {SET}($buttonBack) : $$$",
         f"{NOW} != $buttonHeld && {SET}($buttonPress)",
-        f'this.actor.getAnimation() == "CoralBoi" ? (min(1, OptionsListAccount[$coralFlag]) == 1'
+        # Coral Kid's two loops, which builds before 1.23 do not have.
+        Each(f'this.actor.getAnimation() == "CoralBoi" ? (min(1, OptionsListAccount[$coralFlag]) == 1'
         f" ? $coralSecond > {NOW} && {SET}($coralSecond2) : {NOW} >= $coralSecond3 && {SET}($coralFirst),"
-        f" {NOW} == $coralEnd && {SET}($coralFirst2), {NOW} == $coralEnd2 && {SET}($coralSecond4)) : $$$",
+        f" {NOW} == $coralEnd && {SET}($coralFirst2), {NOW} == $coralEnd2 && {SET}($coralSecond4)) : $$$", least=0),
         'this.actor.getAnimation() == "JellyCube" && (this.actor.setCurrentFrame(floor(Research[7][9] / $jellyPer)),'
         " this.actor.growTo($jellyX, $jellyY, $jellyNow, t.linear), this.actor.growTo($jellyOutX, $jellyOutY,"
         " $jellyOut, t.quadOut), engine.runLater($jellyOutMs, $$$), engine.runPeriodically($jellyEvery, $$$))",
         Same("e.actor.growTo($jellyBackX, $jellyBackY, $jellyBack, t.quadIn)"),
     ),
     holes={
-        "buttonEvery": CLOCK, "buttonRest": FRAME, "buttonEnd": FRAME, "buttonBack": FRAME,
+        "buttonEvery": CLOCK, "buttonCall": BIND, "buttonRest": FRAME, "buttonEnd": FRAME, "buttonBack": FRAME,
         "buttonHeld": FRAME, "buttonPress": FRAME,
         "coralFlag": Int(0, 10_000), "coralSecond": FRAME, "coralSecond2": FRAME, "coralSecond3": FRAME,
         "coralFirst": FRAME, "coralEnd": FRAME, "coralFirst2": FRAME, "coralEnd2": FRAME, "coralSecond4": FRAME,
@@ -155,6 +158,19 @@ def _same(holes: dict[str, Any], *names: str) -> int:
     return int(holes[names[0]])
 
 
+def _clock(every: list[int], calls: list[str], event: str) -> int:
+    """The period of the one clock that runs ``event``."""
+    found = [one for one, call in zip(every, calls, strict=True) if call.endswith(f"(this, this.{event})")]
+    if len(found) != 1:
+        raise FactNotFound(f"{len(found)} clocks run {event}, where the code means one")
+    return found[0]
+
+
+def _each(holes: dict[str, Any], *names: str) -> list[dict[str, Any]]:
+    """An :class:`Each` piece's matches, each as its own holes."""
+    return [dict(zip(names, values, strict=True)) for values in zip(*(holes[name] for name in names), strict=True)]
+
+
 def _check(at: list[int], to: list[int], keeps: bool, every: int | None) -> dict[str, Any]:
     return {"at": at, "to": to, "keeps": keeps, "every": every}
 
@@ -164,9 +180,9 @@ def _record(h: dict[str, Any]) -> Record:
 
     ``every`` is 0 for a check on every draw, None for one on a click.
     """
-    npc, scenery, button = h["npcEvery"], h["sceneryEvery"], h["buttonEvery"]
-    second = _same(h, "coralSecond", "coralSecond2", "coralSecond3", "coralSecond4")
-    first = _same(h, "coralFirst", "coralFirst2")
+    npc = _clock(h["npcEvery"], h["npcCall"], "_event_EveryNsecs")
+    scenery = _clock(h["sceneryEvery"], h["sceneryCall"], "_event_EveryNsecs")
+    button = _clock(h["buttonEvery"], h["buttonCall"], "_event_01sec")
     rules = {
         "Bandit_Bob": [_check([h["bobAt"]], [h["bobTo"], h["bobBack"]], False, 0)],
         "Mr_Pigibank": [_check([h["pigAt"]], [h["pigTo"], h["pigBack"]], False, npc)],
@@ -184,10 +200,14 @@ def _record(h: dict[str, Any]) -> Record:
         "SpikeTrap": [_check([h["spikeAt"]], [h["spikeStay"]], True, scenery)],
         "ButtonG": [_check([h["buttonRest"], h["buttonEnd"]], [h["buttonBack"]], False, button),
                     _check([h["buttonRest"]], [h["buttonPress"]], True, None)],
-        "CoralBoi": [_check(list(range(second)), [second], True, 0),
-                     _check([h["coralEnd"]], [first], False, 0),
-                     _check([h["coralEnd2"]], [second], False, 0)],
     }
+    for coral in _each(h, "coralSecond", "coralSecond2", "coralSecond3", "coralSecond4",
+                       "coralFirst", "coralFirst2", "coralEnd", "coralEnd2"):
+        second = _same(coral, "coralSecond", "coralSecond2", "coralSecond3", "coralSecond4")
+        first = _same(coral, "coralFirst", "coralFirst2")
+        rules["CoralBoi"] = [_check(list(range(second)), [second], True, 0),
+                             _check([coral["coralEnd"]], [first], False, 0),
+                             _check([coral["coralEnd2"]], [second], False, 0)]
     if h["buttonHeld"] == h["buttonRest"]:
         raise FactNotFound("The Button's click is refused on its resting frame, which would leave it never pressed")
     return {
