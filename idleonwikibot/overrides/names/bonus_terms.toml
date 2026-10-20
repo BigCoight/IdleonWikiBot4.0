@@ -1403,6 +1403,14 @@ text = "bonus"
 evidence = "TowerInfo[b] is building b's level for the 27 buildings: Library Checkout Speed adds 5 * TowerInfo[1], the Talent Book Library's +{% Checkout Refresh Speed, its bonusIncrement 5."
 
 [[source]]
+save = "Atoms"
+key = 0
+repository = "AtomColliderRepo"
+match = "#position"
+text = "description"
+evidence = "Atoms[a] is atom a's level: WorkbenchStuff(\"TotalGildedSlots\") adds min(Atoms[6], 1), a trimmed slot once Nitrogen (atom 6) is levelled."
+
+[[source]]
 save = "Breeding"
 dispatch = "2"
 key = 1
