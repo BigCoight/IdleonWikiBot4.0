@@ -149,8 +149,20 @@ prints its plan and sends nothing without `--upload`.
 | What | Write | Send |
 | --- | --- | --- |
 | Entity pages -- one per repository | `wiki --version 1.22` | `wiki-upload --tree repo --upload` |
-| The changelog, one page per repository (every update; `--rebuild` so it is re-derived) | `wiki-changes 1.22 1.23 --rebuild` | `wiki-upload --tree changes --upload` |
+| The changelog: `Module:Changelog/<build>/data.json`, then `Changelog/<build>` (last on every update; `--rebuild` so it is re-derived) | `wiki-changes 1.22 1.23 --rebuild` | `wiki-upload --tree changes --upload` |
 | Data pages (`Module:*/data.json`) | -- | `wiki-update --upload` |
+
+**The changelog is one page per build**, drawn by `Module:Changelog` from the
+build's data page: area, system, the changed and new rows side by side, every
+field. Only repositories marked `gameplay` in
+`overrides/layout/changelog_systems.toml` publish; a new repository is marked
+there before it can (a test refuses an unmarked one). A gameplay repository
+that builds no rows, or reads a fact or value the build lacks, is held back:
+`wiki-changes` prints it as `HELD` and `update-checklist` lists it under 3c.
+A row's name, hidden fields and renames are that file's `[readable.<Repo>]`;
+a chance field `number_templates.toml` does not answer is printed as
+`UNDECIDED` and published as written until it is answered. The changelog goes
+last, after every fix is merged and the facts regenerated.
 
 Pictures go up with `wiki-files`. What the bot may write and what it leaves to
 the wiki's editors is in [publishing-to-the-wiki.md](publishing-to-the-wiki.md).

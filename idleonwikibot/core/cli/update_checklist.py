@@ -40,6 +40,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.update_report import UpdateReport, load_report
 from idleonwikibot.core.wiki import (
     animation_files,
+    changelog_page,
     data_pages,
     files,
     files_client,
@@ -49,6 +50,7 @@ from idleonwikibot.core.wiki import (
     update_plan,
 )
 from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.version import Version
 
 #: Where a build's review and checklist are kept.
@@ -141,6 +143,7 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     sections_of = {name: one for name, one in sections_of.items() if one}
     names = {s for one in sections_of.values() for s in one}
     found.stalled = update_day.stalled(_section_rows(then, names), _section_rows(now, names), sections_of, before, after)
+    found.held = changelog_page.held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
 
 
 def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:

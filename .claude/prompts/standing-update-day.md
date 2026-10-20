@@ -57,9 +57,12 @@ LAST REVIEW: the newest file in .claude\context\updates\ before <N>.md -- read i
       the rest;
    c. page moves for renamed rows, one go each;
    d. articles last, one-off edits built on the live page and revision-guarded.
-   e. the changelog: `wiki-changes <old> <new> --rebuild` (re-derived; the at-the-time
-      comparison is refused for publishing), then `wiki-upload --tree changes` dry, show the
-      page list, ask, then `--upload`: `Changelog/<new>/<repository>`, one per changed repository.
+   e. the changelog, last, after every fix is merged and facts regenerated:
+      `wiki-changes <old> <new> --rebuild` (re-derived; the at-the-time comparison is
+      refused for publishing). Clear every `HELD` repository (checklist 3c) and answer every
+      `UNDECIDED` field first, or say why not. Then `wiki-upload --tree changes` dry, show
+      the diff, ask, then `--upload`: `Module:Changelog/<new>/data.json`, then
+      `Changelog/<new>` (one module call).
    Before each go, give a short change list a person can read: page, what changes,
    how many rows, any FLAG. After a batch, purge what transcludes the change and
    report counts (readers checked, errors found).
