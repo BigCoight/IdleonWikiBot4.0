@@ -67,3 +67,9 @@ map = "zDesertaTown"
 animation = "Skull"
 alone = ["Skulls", "Skull"]
 file = "Killroy.gif"
+
+[[cut]]
+map = "uAquaA7"
+animation = "Skull"
+alone = ["Skull"]
+file = "Billroy.gif"
