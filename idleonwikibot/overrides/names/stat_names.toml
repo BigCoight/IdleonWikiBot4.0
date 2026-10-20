@@ -591,6 +591,34 @@ rule = "Holes.JarRupieValue"
 name = "Rupie Value"
 
 [[stat]]
+rule = "Holes.BellExpPerHR"
+name = "Bell Ring & Ping Rate"
+
+[[stat]]
+rule = "Holes.HarpNoteProduced"
+name = "Harp Note Gain"
+
+[[stat]]
+rule = "Holes.LampWishPerDay"
+name = "Daily Lamp Wishes"
+
+[[stat]]
+rule = "Holes2.GambitPTSmulti"
+name = "Gambit Points"
+
+[[stat]]
+rule = "Holes.MonumentHRbonusPCT"
+name = "Monument AFK Gain"
+
+[[stat]]
+rule = "Holes2.Fount_CurrencyALLmulti"
+name = "Fountain Currency"
+
+[[stat]]
+rule = "Holes2.FountainBar_Speed"
+name = "Fountain Fill Rate"
+
+[[stat]]
 rule = "Gallery.GalleryBonusMulti"
 name = "Gallery Bonus Multi"
 

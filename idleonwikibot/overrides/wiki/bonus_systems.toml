@@ -944,3 +944,10 @@ system = "Island Expeditions"
 page = "Island Expeditions"
 name = "Fractal Island"
 family = "World 2"
+
+[[system]]
+repository = "TomeEpilogueBonusRepo"
+system = "Tome Epilogue"
+page = "The Tome"
+name = "Tome Epilogue {index+1}"
+family = "World 4"
