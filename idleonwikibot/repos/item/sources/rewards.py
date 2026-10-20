@@ -14,11 +14,10 @@ from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
-from idleonwikibot.repos.overrides import load
 
 if TYPE_CHECKING:
-    from idleonwikibot.facts.misc.random_event_loot import RandomEventLootRecord
     from idleonwikibot.facts.misc.away_candy_talent import AwayCandyTalentRecord
+    from idleonwikibot.facts.misc.random_event_loot import RandomEventLootRecord
     from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
     from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
@@ -391,7 +390,7 @@ def star_sign_drops(signs: StarSignRepo, item: Namer, found: Found) -> None:
     claim (its chance moves with the sign's bonus and is left out) and an item
     on a kill, one time in the sign's count."""
     for key, sign in signs.items():
-        drops = [(given, None) for given, _share in sign.candy]
+        drops: list[tuple[str, float | None]] = [(given, None) for given, _share in sign.candy]
         if sign.drop_item and sign.drop_one_in:
             drops.append((sign.drop_item, 1 / int(sign.drop_one_in)))
         for given, chance in drops:

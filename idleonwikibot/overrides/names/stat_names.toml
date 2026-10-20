@@ -43,6 +43,8 @@
 # "Divinity Gain", the heading the wiki's list has always had. Where the wiki's
 # list heading names two stats at once ("Mining Power & Efficiency"), each stat
 # gets its own name and the list calls both.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
 
 [[stat]]
 rule = "SkillStats.MiningEfficiency"

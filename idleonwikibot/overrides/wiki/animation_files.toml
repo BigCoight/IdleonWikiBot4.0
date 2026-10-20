@@ -5,6 +5,8 @@
 # file with the wiki's by SHA-1 and, with --upload, sends the ones that changed.
 # The shops and Killroy are named in shop_cuts.toml instead. A new picture is
 # one new line.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
 
 [files]
 "Anvil.gif" = "Scenery/Sprites/Scenery/Anvil.gif"

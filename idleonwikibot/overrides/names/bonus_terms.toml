@@ -78,6 +78,8 @@
 # the player's own state and needs no entry, unless the slot is the level of an
 # upgrade the game lists: then it is a `save` source (`Gaming[2]`, the Sprout
 # Speed fertilizer upgrade).
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
 
 # --- Calls with no dispatch -------------------------------------------------
 

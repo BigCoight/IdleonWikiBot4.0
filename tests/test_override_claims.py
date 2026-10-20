@@ -10,9 +10,9 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.misc import card_set_repo, map_repo
 from idleonwikibot.repos.misc.card_set_repo import CardSetRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world5 import sailing_island_repo
+from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 

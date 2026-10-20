@@ -44,3 +44,17 @@ FarmRank[1][plot] += (1 + BasketUpgQTY(0, 7) / 100) * (1 + LankRankUpgBonus(2) *
 and `LandRankEXPmulti` returns `1`. So the Exotic Market upgrades 9 to 13, the talent (206) and the Menagerie boost (19) shown in the gain do not reach the EXP a harvest gives; only the basket upgrade is in both.
 
 **The fix.** Have `LandRankEXPmulti` return the `PlotRankGain` terms other than the basket (already applied), or multiply the harvest by `PlotRankGain` and drop its own basket term.
+
+## Tobiko Maki: "{% chance" ribbon tier is a fixed 10%, not its 20% (1.23)
+
+**What the game says.** Sushi 14's unlock bonus (`Research[37][14]`, 20) reads `Whenever_you_get_a_new_ribbon,_theres_a_{%_chance_it's_1_tier_higher`, so the screen shows a 20% chance.
+
+**What it does.** The bonus is read once, in the daily ribbons:
+
+```
+SushiStuff("RoG_BonusQTY", 14, 0) >= 1 && 0.1 > random.randomFloat() && (DummyNumber = round(DummyNumber + 1))
+```
+
+The amount only gates the roll; the chance is the constant 0.1. Owning the sushi gives a 10% chance whatever the shown value.
+
+**The fix.** Roll against the bonus: `SushiStuff("RoG_BonusQTY", 14, 0) / 100 > random.randomFloat()`, or change the text's value to 10.

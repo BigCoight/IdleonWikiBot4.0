@@ -87,6 +87,19 @@ def _pushes(root: Node, source: bytes, wanted: str) -> list[Node]:
     return sorted(found, key=lambda one: one.start_byte)
 
 
+def _field(node: Node, name: str) -> Node:
+    """``node``'s child ``name``, which its kind always has."""
+    found = node.child_by_field_name(name)
+    if found is None:
+        raise FactNotFound(f"random event loot: a {node.type} with no {name}")
+    return found
+
+
+def _and(node: Node, source: bytes) -> bool:
+    """Whether ``node`` is an ``&&``."""
+    return node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "&&"
+
+
 def _branches(root: Node, source: bytes) -> list[Node]:
     """The initializer of each loop that empties ``DROPS`` and pushes to it: the boss-kill branch."""
     found, stack = [], [root]
@@ -95,7 +108,7 @@ def _branches(root: Node, source: bytes) -> list[Node]:
         if node.type == "for_statement":
             start = node.child_by_field_name("initializer")
             code = _flat(text_of(start, source)) if start is not None else ""
-            if f".{DROPS}=" in code and f".{DROPS}.push(" in code:
+            if start is not None and f".{DROPS}=" in code and f".{DROPS}.push(" in code:
                 found.append(start)
         stack.extend(node.children)
     return found
@@ -106,11 +119,11 @@ def _conditions(push: Node, source: bytes) -> tuple[float, int]:
     chance, world, node = 1.0, 1, push
     while node.parent is not None:
         parent = node.parent
-        if parent.type == "binary_expression" and text_of(parent.child_by_field_name("operator"), source) == "&&":
+        if _and(parent, source):
             if parent.child_by_field_name("right") == node:
-                chance, world = _gate(parent.child_by_field_name("left"), source, chance, world)
+                chance, world = _gate(_field(parent, "left"), source, chance, world)
         elif parent.type == "ternary_expression":
-            test = _flat(text_of(parent.child_by_field_name("condition"), source))
+            test = _flat(text_of(_field(parent, "condition"), source))
             taken = parent.child_by_field_name("consequence") == node
             if (roll := ROLL.match(test)) is not None:
                 chance *= float(roll.group(1)) if taken else 1 - float(roll.group(1))
@@ -126,9 +139,9 @@ def _conditions(push: Node, source: bytes) -> tuple[float, int]:
 
 def _gate(left: Node, source: bytes, chance: float, world: int) -> tuple[float, int]:
     """Each ``&&``-joined test left of a push."""
-    if left.type == "binary_expression" and text_of(left.child_by_field_name("operator"), source) == "&&":
-        chance, world = _gate(left.child_by_field_name("left"), source, chance, world)
-        return _gate(left.child_by_field_name("right"), source, chance, world)
+    if _and(left, source):
+        chance, world = _gate(_field(left, "left"), source, chance, world)
+        return _gate(_field(left, "right"), source, chance, world)
     test = _flat(text_of(left, source))
     if (roll := ROLL.match(test)) is not None:
         return chance * float(roll.group(1)), world
@@ -185,8 +198,8 @@ def read_random_event_loot(root: Node, source: bytes) -> Record:
     drops = []
     for (item, world), rolls in chances.items():
         missed = 1.0
-        for one in rolls:
-            missed *= 1 - one
+        for roll in rolls:
+            missed *= 1 - roll
         drops.append({"item": item, "chance": round(1 - missed, 6), "quantity": quantities[(item, world)],
                       "world": world})
     return {"drops": drops, "families": families}
