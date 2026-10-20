@@ -10,8 +10,8 @@ frame. A GIF plays each path the code can take once, and each state in turn:
   draw for a check on every draw (too short for a GIF, so dropped), or the
   check's clock. A frame the check may leave, or holds as a state (it sets the
   frame it is on), keeps its sheet duration.
-- **A bob** moves the frames by the code's sine, sampled every :data:`SAMPLE` ms;
-  a one-frame animation plays a whole number of sine cycles so the loop is seamless.
+- **A bob** moves a one-frame animation by the code's sine, on the sine's own
+  clock, for one cycle.
 - **A stretch** plays each frame for an equal share of one stretch cycle: the
   frames are states of the game (the Jelly cube's follows a research level), so
   each is shown once while the cube stretches and settles.
@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from fractions import Fraction
 
 from PIL import Image
 
@@ -87,22 +86,22 @@ def shown(rule: FrameRule | None, durations: list[int]) -> list[Shown]:
 
 
 def bob_offsets(bob: FrameBob) -> list[tuple[int, int]]:
-    """The bob's ``(y offset, ms)`` over a whole number of sine cycles, equal offsets joined.
+    """The bob's ``(y offset, ms)`` over one sine cycle, equal offsets joined.
 
     The code's sine: ``s = round(100 * sin(t)) / 100``, ``y = round(amplitude * s)``,
-    ``t`` gaining ``step`` degrees every ``update_ms``.
+    ``t`` gaining ``step`` degrees every ``every_ms``. The cycle is the whole
+    number of steps nearest 360 degrees, so the loop's seam is off by less than
+    half a step, which the rounding to whole pixels hides.
     """
-    per_sample = Fraction(bob.step * SAMPLE, bob.update_ms)
-    # The fewest samples that end on a whole cycle: n * per_sample a multiple of 360.
-    samples = (Fraction(360) / per_sample).numerator
+    steps = max(1, round(360 / bob.step))
     offsets: list[tuple[int, int]] = []
-    for index in range(samples):
-        sine = round(100 * math.sin(math.radians(float(index * per_sample)))) / 100
+    for index in range(steps):
+        sine = round(100 * math.sin(math.radians(index * bob.step))) / 100
         y = round(bob.amplitude * sine)
         if offsets and offsets[-1][0] == y:
-            offsets[-1] = (y, offsets[-1][1] + SAMPLE)
+            offsets[-1] = (y, offsets[-1][1] + bob.every_ms)
         else:
-            offsets.append((y, SAMPLE))
+            offsets.append((y, bob.every_ms))
     if len(offsets) > 1 and offsets[0][0] == offsets[-1][0]:
         offsets[0] = (offsets[0][0], offsets[0][1] + offsets.pop()[1])
     return offsets

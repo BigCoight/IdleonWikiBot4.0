@@ -31,13 +31,13 @@ class FrameRule(Model):
 
 class FrameBob(Model):
     """An animation the code moves up and down: ``y = round(base + amplitude * s)``,
-    where ``s = round(100 * sin(t)) / 100`` and ``t`` gains ``step`` degrees on
-    every engine update of ``update_ms`` milliseconds."""
+    where ``s = round(100 * sin(t)) / 100`` and ``t`` gains ``step`` degrees
+    every ``every_ms`` milliseconds."""
 
     animation: str
     amplitude: int
     step: int
-    update_ms: int
+    every_ms: int
 
 
 class FrameSquash(Model):

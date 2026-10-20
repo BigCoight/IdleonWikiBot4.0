@@ -7,8 +7,7 @@ The NPC behaviour checks some NPCs' frames on every draw and others on its clock
 
 the scenery behaviours do the same on theirs (the Anvil, the Auto Arm, the
 Storage Chest, The Button, Coral Kid's town figure), Whattso bobs on the shared
-sine (``_SineTimes``, stepped on every engine update of ``STEP_SIZE``
-milliseconds), and the Jelly cube stretches on a ``growTo`` cycle.
+sine (``_SineTimes``, stepped by its own clock), and the Jelly cube stretches on a ``growTo`` cycle.
 
 A sheet frame the game holds for ten seconds is a frame one of these checks
 replaces; the GIF writer replays them (:mod:`core.store.frame_replay`).
@@ -136,18 +135,16 @@ SCENERY3 = Pieces(
     },
 )
 
-#: The shared sine Whattso reads, stepped on every update.
+#: The shared sine Whattso reads, stepped by its own clock.
 SINE = Pieces(
-    anchor=Name("_SintimeElapsed"),
-    pieces=("this._SintimeElapsed += $sineStep",
+    anchor=Name("_event_SineTimes"),
+    pieces=(Each("engine.runPeriodically($sineEvery, $sineCall, this.actor)"),
+            "this._SintimeElapsed += $sineStep",
             "this._SineTimes[0] = round(sin(this._SintimeElapsed * 0.01745329251994278) * 100) / 100"),
-    holes={"sineStep": Int(1, 360)},
+    holes={"sineEvery": CLOCK, "sineCall": BIND, "sineStep": Int(1, 360)},
 )
 
-#: The engine's update step.
-STEP = Pieces(anchor=Name("STEP_SIZE"), pieces=("a.STEP_SIZE = $step",), holes={"step": Int(1, 1000)})
-
-READERS = (NPC_DRAWN, CLOCKED, NPC_CLOCK, SCENERY_CLOCK, SCENERY3, SINE, STEP)
+READERS = (NPC_DRAWN, CLOCKED, NPC_CLOCK, SCENERY_CLOCK, SCENERY3, SINE)
 
 
 def _same(holes: dict[str, Any], *names: str) -> int:
@@ -212,7 +209,8 @@ def _record(h: dict[str, Any]) -> Record:
         raise FactNotFound("The Button's click is refused on its resting frame, which would leave it never pressed")
     return {
         "rules": [{"animation": name, "checks": checks} for name, checks in rules.items()],
-        "bobs": [{"animation": "Whattso", "amplitude": h["whattsoBob"], "step": h["sineStep"], "updateMs": h["step"]}],
+        "bobs": [{"animation": "Whattso", "amplitude": h["whattsoBob"], "step": h["sineStep"],
+                  "everyMs": _clock(h["sineEvery"], h["sineCall"], "_event_SineTimes")}],
         "squashes": [{
             "animation": "JellyCube", "rest": [h["jellyBackX"], h["jellyBackY"]],
             "out": [h["jellyOutX"], h["jellyOutY"]], "outMs": h["jellyOutMs"],

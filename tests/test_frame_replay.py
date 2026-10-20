@@ -44,9 +44,9 @@ def test_a_clock_slower_than_the_frame_may_miss_it() -> None:
     assert [one.frame for one in shown(rule, [100, 70, 100, 100])] == [0, 1, 2, 3]
 
 
-def test_the_bob_loops_on_whole_sine_cycles() -> None:
-    offsets = bob_offsets(FrameBob(animation="one", amplitude=3, step=11, update_ms=10))
-    assert sum(ms for _, ms in offsets) == 3600
+def test_the_bob_plays_one_sine_cycle_on_its_clock() -> None:
+    offsets = bob_offsets(FrameBob(animation="one", amplitude=3, step=11, every_ms=100))
+    assert sum(ms for _, ms in offsets) == 3300
     assert {y for y, _ in offsets} == {-3, -2, -1, 0, 1, 2, 3}
 
 
@@ -62,7 +62,7 @@ def test_build_123_reads_each_rule_from_the_code(build: Source) -> None:
     assert by_name["Bandit_Bob"][0].model_dump() == {"at": [6], "to": [7, 0], "keeps": False, "every": 0}
     assert by_name["Mr_Pigibank"][0].every == 2000 and by_name["Chest"][0].every == 400
     assert [(one.at, one.to) for one in by_name["CoralBoi"][1:]] == [([12], [0]), ([25], [13])]
-    assert (rules.bobs[0].amplitude, rules.bobs[0].step, rules.bobs[0].update_ms) == (3, 11, 10)
+    assert (rules.bobs[0].amplitude, rules.bobs[0].step, rules.bobs[0].every_ms) == (3, 11, 100)
     assert (rules.squashes[0].out, rules.squashes[0].every_ms) == ([2.7, 1.8], 4800)
 
 
