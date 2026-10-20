@@ -686,6 +686,17 @@ the ones that changed and the new ones. Which wiki file each goes to is
 python -m idleonwikibot wiki-animations --version 1.23 --unmapped
 ```
 
+### `unread-bonuses`
+
+Lists the bonus rows a build shows but whose number no call in its code asks
+for: text that promises an effect nothing applies. Each is a row to check and,
+where the game is wrong, to report. Systems the game reads with a computed
+number are not judged. Writes nothing.
+
+```bash
+python -m idleonwikibot unread-bonuses --version 1.23
+```
+
 ### `wiki-sailing-map`
 
 Draws the Sailing map from a build's own pictures, numbered, into the export.

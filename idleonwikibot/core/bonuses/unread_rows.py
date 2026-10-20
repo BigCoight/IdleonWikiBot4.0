@@ -1,0 +1,146 @@
+"""Bonus rows whose text promises an effect the game's code never asks for.
+
+A system the game reads by a literal number reads each row it applies by that
+number somewhere in its code: ``Thingies("ClamWorkBonus", 2, 0)`` asks for
+Clamworks reward 2. A row of such a system that no call in the whole bundle
+names is shown in the game and applied nowhere: its text is a claim the code
+does not keep.
+
+The systems are the call sources of ``overrides/names/bonus_terms.toml``, and a
+call's number finds its row exactly as a stat's term does. Only a system every
+call reads by a literal is judged: one read with a computed number (a loop over
+the rows) may reach any row, and is left out by name; so is one also read
+through a table, a save list, a prefixed dispatch or a second repository.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from collections.abc import Iterator
+from dataclasses import dataclass
+
+from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
+from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.version import Version
+
+#: A custom block's call in the bundle, up to its opening bracket.
+CALL = re.compile(rb"_customBlock_(\w+)\(")
+NUMBER = re.compile(r"-?(\d+\.?\d*|\.\d+)(e-?\d+)?")
+#: The longest argument list read; a call's arguments run far shorter.
+LONGEST = 4000
+
+
+@dataclass(frozen=True, slots=True)
+class Unread:
+    """One row no call asks for."""
+
+    repository: str
+    key: str
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    """The unread rows of one build, and the systems left out."""
+
+    unread: list[Unread]
+    #: Systems some call reads by a computed number, by repository.
+    computed: list[str]
+    #: Systems no call in the bundle reads at all.
+    unasked: list[str]
+
+
+def _arguments(code: str, start: int) -> tuple[Argument, ...]:
+    """The literal arguments of the call whose bracket opens before ``start``;
+    an argument that is not a literal is None."""
+    depth, at, parts, current = 1, start, [], []
+    quote = ""
+    end = min(len(code), start + LONGEST)
+    while at < end and depth:
+        char = code[at]
+        if quote:
+            current.append(char)
+            if char == quote and code[at - 1] != "\\":
+                quote = ""
+        elif char in "\"'":
+            quote = char
+            current.append(char)
+        elif char in "([{":
+            depth += 1
+            current.append(char)
+        elif char in ")]}":
+            depth -= 1
+            if depth:
+                current.append(char)
+        elif char == "," and depth == 1:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+        at += 1
+    if depth:
+        # Not closed within reach: the arguments read so far, the rest not literal.
+        return (*(_literal(one.strip()) for one in parts), None)
+    parts.append("".join(current))
+    return tuple(_literal(one.strip()) for one in parts if one.strip())
+
+
+def _literal(text: str) -> Argument:
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        return text[1:-1]
+    if NUMBER.fullmatch(text):
+        value = float(text)
+        return int(value) if value.is_integer() else value
+    return None
+
+
+def calls(code: bytes, names: set[str]) -> Iterator[Term]:
+    """Every call in the bundle to one of the custom blocks ``names``, as a term."""
+    text = code.decode("latin-1")
+    for found in CALL.finditer(code):
+        name = found.group(1).decode()
+        if name in names:
+            yield Term("call", name, _arguments(text, found.end()))
+
+
+def unread_rows(code: bytes, version: Version) -> Finding:
+    """The rows of each literal-read system that no call in ``code`` names."""
+    sources, working = bonus_terms()
+    # A repository is judged where calls by number are the only way it is read:
+    # a table, a save list, a prefixed dispatch or a second repository reaches rows no number names.
+    other = {one.repository for one in sources
+             if not one.call or one.prefix or one.via_repository or one.rule}
+    judged = [one for one in sources if one.call and one.repository and one.repository not in other]
+    resolver = Resolver(StatBonusRepo(version)._repositories({one.repository for one in judged}),
+                        sources, working)
+    reached: dict[str, set[str]] = defaultdict(set)
+    computed: set[str] = set()
+    for term in calls(code, {one.call for one in judged}):
+        for source in resolver.sources_of(term):
+            if source not in judged:
+                continue
+            reached[source.repository]  # noqa: B018 -- asked, even where nothing is reached
+            if source.match != "#all" and source.key_of(term) is None:
+                computed.add(source.repository)
+                continue
+            reached[source.repository].update(row.key for row in resolver._rows_of(source, term))
+    unread = []
+    for repository in sorted(set(reached) - computed):
+        rows = resolver.repositories.get(repository, {})
+        mine = [one for one in judged if one.repository == repository]
+        for key, row in rows.items():
+            if key in reached[repository] or not any(one.keeps(row) for one in mine):
+                continue
+            unread.append(Unread(repository, key, _text(row, mine[0])))
+    asked = set(reached)
+    unasked = sorted({one.repository for one in judged} - asked)
+    return Finding(unread, sorted(computed), unasked)
+
+
+def _text(row: object, source: Source) -> str:
+    if isinstance(row, dict):
+        value = row.get(source.text) or row.get("name") or ""
+        return str(value)
+    return ""

@@ -43,6 +43,7 @@ COMMANDS = (
     "wiki-item-migrate",
     "wiki-files",
     "wiki-animations",
+    "unread-bonuses",
     "wiki-sailing-map",
     "wiki-world-maps",
     "wiki-glyphs",
