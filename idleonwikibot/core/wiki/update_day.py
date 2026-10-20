@@ -14,11 +14,15 @@ The parts, in the order a worker acts on them:
    code the extraction found nearest, and the pages that read each.
 3. **Repository row counts**: every repository's rows on the previous build against this
    one; one that falls to zero, errors or loses half is listed. A repository whose section
-   grew while its rows did not is listed as stalled.
+   grew while its rows did not is listed as stalled. **Bonus rows no code asks for**: a row
+   this build shows whose number no call in its code names, new since the previous build
+   (``unread-bonuses``), for a person to check and, where the game is wrong, to report.
 4. **Pages that would change**, each with its rows added, removed and changed; the page
    would be built from a failed fact, refused, or differs although nothing it reads changed.
 5. **Renames**: a row whose id stayed and whose name moved, with the page move it needs.
-6. **Pictures** the changed rows name that the wiki lacks, matched to the build's sprites.
+6. **Pictures** the changed rows name that the wiki lacks, matched to the build's sprites,
+   and the **animations** (NPCs, scenery, coins, shops) whose wiki file is older than the
+   build's export or that no wiki file names yet.
 7. **Notes that match no row** on the new build, with the nearest row of the new one.
 8. **Patch notes** against the build's changelog, line by line.
 """
@@ -119,6 +123,10 @@ class Findings:
     unchanged: int = 0
     renames: list[Rename] = field(default_factory=list)
     pictures: list[Picture] = field(default_factory=list)
+    #: Each animation to send, as the upload command prints it.
+    animations: list[str] = field(default_factory=list)
+    #: Each bonus row no call asks for that the previous build did not show unread.
+    unread: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)
@@ -398,6 +406,7 @@ def render(found: Findings) -> str:
         [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.repositories]
         + [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.stalled],
     )
+    section("3b. Bonus rows no code asks for, new on this build", [f"- {one}" for one in found.unread])
     lines = [f"- REFUSED {title}: {why}" for title, why in found.refused.items()]
     for page in found.pages:
         lines.append(f"- {page.title} ({page.state})")
@@ -418,6 +427,9 @@ def render(found: Findings) -> str:
         ready = [p.name for p in found.pictures if not p.asset.startswith("no ")]
         if ready:
             out.insert(len(out) - 1, "wiki-files --version " + found.label + " --file " + " ".join(f'"{n}"' for n in ready))
+    section("6b. Animations the wiki holds an older copy of, or lacks", [f"- {one}" for one in found.animations])
+    if any(not one.startswith("no wiki file") for one in found.animations):
+        out.insert(len(out) - 1, f"python -m idleonwikibot wiki-animations --version {found.label} --upload")
     section("7. Notes that match no row", [f"- {one}" for one in found.notes])
     section(
         "8. Patch notes against the changelog",

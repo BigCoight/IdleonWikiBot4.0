@@ -23,10 +23,16 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.misc.max_level_rules import MAX_LEVEL_RULES
+from idleonwikibot.models.misc.max_level_rules import VaultMax
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
+from idleonwikibot.subjects.bonuses import grant_entries
 
 
 def said(text: object) -> str:
@@ -48,9 +54,14 @@ def cost_formula(one: VaultUpgrade) -> str | None:
 
 
 def total_cost(one: VaultUpgrade) -> float | None:
-    """Every level's cost summed, before discounts: :func:`cost_formula` from 0 to the most."""
+    """Every level's cost summed, before discounts: :func:`cost_formula` from 0 to its own most."""
     formula = cost_formula(one)
     return total(formula, 0, int(one.max_level)) if formula else None
+
+
+def total_cost_to(formula: str, most: int) -> float:
+    """Every level's cost from 0 to ``most``, before discounts."""
+    return total(formula, 0, most)
 
 
 #: Mining Payday's running total, the bonus times the power of ten of ores mined, as the table says it.
@@ -78,26 +89,79 @@ def _extras(one: VaultUpgrade) -> str | None:
     return ", ".join(parts) or None
 
 
+#: The rule that raises a vault upgrade's max level (``Summoning("VaultUpgMaxLV")``).
+VAULT_MAX = "Summoning.VaultUpgMaxLV"
+
+
+def _vault_rule(source: Source) -> VaultMax | None:
+    rules = source.repo(published(MAX_LEVEL_RULES)).row()
+    return rules.vault if rules is not None else None
+
+
+def _raised_max(source: Source, at: int, own: int) -> int | None:
+    """An upgrade's max level with every source at its most: None for one Glimbo trades for
+    (trades have no most), its own and the bundle's levels where its own reaches the rule's
+    least, else its own."""
+    rule = _vault_rule(source)
+    if rule is None:
+        return own
+    if at in {one.vault_upgrade for one in source.repo(MineheadGlimboTradeRepo).as_list}:
+        return None
+    return own + rule.bundle_adds if own >= rule.least else own
+
+
 class UpgradeVault(Subject):
     """The Upgrade Vault's upgrades, and Glimbo's trades that raise them."""
 
     upgrades = Table("upgrade_rows", key="name", files={"upgrade_file": "Upgrade_Vault_{shown}.png"})
     glimbo = Table("glimbo_rows", key="item")
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises a vault upgrade's max level past its own: the bundle, Glimbo's trades and
+        what multiplies them, and the upgrades none of it reaches."""
+        rule = _vault_rule(self.source)
+        if rule is None:
+            return {}
+        bundle = next((one for one in self.source.repo(CompanionRepo).as_list if one.bundle == rule.bundle), None)
+        sources: list[dict[str, Any]] = [{
+            "name": f"{bundle.display_name} bundle" if bundle else rule.bundle, "system": "Gem Shop", "page": "Gem Shop",
+            "fixed": rule.bundle_adds, "most": rule.bundle_adds,
+        }, {"name": "Glimbo's trades", "system": "Upgrade Vault", "page": "Upgrade Vault",
+            "perLevel": 1, "per": "trade", "most": None}]
+        stat = self.source.repo(StatBonusRepo).get(VAULT_MAX)
+        for term, entry in (grant_entries(self.source, stat) if stat is not None else {}).items():
+            # The grid square is read by its level (Grid_Bonus with 1): one more a boosted trade per level.
+            per = "boosted trade per square level" if term.startswith("ResearchStuff") else "boosted trade"
+            sources.append({key: entry[key] for key in ("name", "system", "page", "text", "picture") if entry.get(key)}
+                           | {"perLevel": 1, "per": per, "most": None})
+        vault = [one for one in self.source.repo(VaultUpgradeRepo).as_list if isinstance(one, VaultUpgrade)]
+        glimbo = {one.vault_upgrade for one in self.source.repo(MineheadGlimboTradeRepo).as_list}
+        return {"vault": {
+            "base": None, "adds": None, "most": None, "sources": sources,
+            "exemptNames": [said(one.name) for at, one in enumerate(vault)
+                            if at not in glimbo and int(one.max_level) < rule.least],
+        }}
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         out = []
-        for one in self.source.repo(VaultUpgradeRepo).as_list:
+        for at, one in enumerate(self.source.repo(VaultUpgradeRepo).as_list):
             if not isinstance(one, VaultUpgrade):
                 continue
             name = said(one.name)
             second = _without_saved(said(one.description_2) if one.description_2 is not None else "")
-            total = total_cost(one)
+            most = _raised_max(self.source, at, int(one.max_level))
+            formula = cost_formula(one)
+            total = None if most is None or not formula else total_cost_to(formula, most)
             out.append({
                 # A name ending in $ has the player's count drawn in its place (- 1M ores mined).
                 "name": name, "shown": name.replace("$", "").strip(),
                 "text": said(one.description).replace(*PAYDAY_TOTAL),
                 "second": second if re.search(r"[A-Za-z0-9]", second) else None,
-                "per_level": one.value, "extras": _extras(one), "max_level": one.max_level,
+                "per_level": one.value, "extras": _extras(one), "max_level": most, "own_max_level": one.max_level,
                 "cost_formula": cost_formula(one), "base_cost": one.base_cost, "cost_scaling": one.cost_scaling,
                 "total_cost": total,
                 "requires": one.unlock_requirement or None, "mastery": one.mastery,

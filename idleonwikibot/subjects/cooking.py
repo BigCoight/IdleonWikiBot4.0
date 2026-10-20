@@ -32,6 +32,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -118,6 +119,10 @@ MASTERY_INPUTS = (
 COMBOS = ("luck", "fire", "earliest")
 
 
+#: The rule that raises every meal's max level past its base.
+MEAL_MAX = "CookingR.CookingMealMaxLVlol"
+
+
 class Cooking(Subject):
     """Cooking's meals, recipes, ribbons, kitchens and meal levels.
 
@@ -125,6 +130,7 @@ class Cooking(Subject):
     """
 
     meals = Table("meal_rows", key="name")
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
     # Every meal a table can unlock and three spice combinations for it, from the
     # game's own rule: the highest chance, the lowest fire, and the earliest
     # spices; a chance is the table's roll before its luck and fire levels.
@@ -152,7 +158,16 @@ class Cooking(Subject):
         return ("plates", args) if function == "levels" else (function, args)
 
     def meal_rows(self) -> list[dict[str, Any]]:
-        return _meals(self.source)
+        """Each meal, with the max level every meal reaches with each source at its most."""
+        most = max_level(self.source, MEAL_MAX)["most"]
+        return [{**one, "max_level": None if most is None else round(most)} for one in _meals(self.source)]
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises every meal's max level past its base (:mod:`core.wiki.max_levels`)."""
+        return {"meal": max_level(self.source, MEAL_MAX)}
 
     def recipe_rows(self) -> list[dict[str, Any]]:
         meals = _meals(self.source)

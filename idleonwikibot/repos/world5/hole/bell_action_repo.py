@@ -2,29 +2,25 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.hole.bell_actions import BELL_ACTIONS
 from idleonwikibot.models.world5.hole.bell import BellAction
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
 
 
 class BellActionRepo(Repository[BellAction]):
-    """The bell's four actions, keyed by name.
+    """The bell's four actions, keyed by title, from the ``bell_actions`` code fact.
 
-    Every value comes from `overrides/tables/hole_tables.toml`: the bundle drives these
-    by index and names none of them. A repository with no section at all rather
-    than one declaring `HolesInfo` and reading nothing from it.
+    The title and text are the bell screen's own. The text's ``{`` is written as
+    the levels a ring gives, as the screen writes it; its ``}``, the clean's
+    chance, moves with the methods unlocked and is left out, its ``%`` kept.
     """
 
-    sections = ()
     category = "Worlds/5/Hole"
 
     def build(self) -> None:
-        for index, entry in enumerate(load("hole_tables").get("bell_action", [])):
-            self.add(
-                str(entry["name"]),
-                BellAction(
-                    index=index,
-                    name=str(entry["name"]),
-                    description=str(entry["description"]),
-                ),
-            )
+        found = self.fact(BELL_ACTIONS)
+        if found is None:
+            return
+        for index, (title, text) in enumerate(zip(found.titles, found.texts, strict=True)):
+            self.add(title, BellAction(index=index, name=title,
+                                       description=text.replace("{", found.ring).replace("}", "")))

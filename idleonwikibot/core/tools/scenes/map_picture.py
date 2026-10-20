@@ -314,6 +314,10 @@ def render(
     growth: dict[int, tuple[float, float]] | None = None,
     portals: dict[tuple[int, int], str] | None = None,
     player: Reader | None = None,
+    plain: bool = False,
+    leave_out: frozenset[str] = frozenset(),
+    frame_of: dict[str, int] | None = None,
+    only: frozenset[str] | None = None,
 ) -> Drawn:
     """Draw one map.
 
@@ -321,20 +325,30 @@ def render(
         found: The decoded map.
         catalogue: The resource table, for each actor type's sprite and grid.
         read: Reads one asset's bytes by its manifest id.
+        plain: The picture alone, without the regions, the actors' names and
+            the banner: a picture to cut from rather than to check.
+        leave_out: Actors not drawn, by name, for a caller that draws them itself.
+        frame_of: ``actor name -> frame`` to draw in place of the one the map
+            starts it on: one frame of an animation, for a caller drawing each.
+        only: The actors drawn, by name, on a clear canvas with no ground, sky,
+            backdrop or created actors; None draws the whole map.
 
     Layers are drawn back to front by their ``order``, which counts down, and
     the actors on a layer in the order the file lists them within it. Both are
     the file's own orderings; nothing here re-sorts by position or by size.
     """
-    canvas = Image.new("RGBA", (found.width, found.height), _colour(found))
+    clear = (0, 0, 0, 0)
+    canvas = Image.new("RGBA", (found.width, found.height), clear if only is not None else _colour(found))
     drawn = Drawn(picture=canvas)
     layers = sorted(found.layers, key=lambda one: -one.order)
     for layer in layers:
-        if layer.resource_id is not None and _paste_background(
+        if only is None and layer.resource_id is not None and _paste_background(
             canvas, layer.resource_id, read
         ):
             drawn.backgrounds += 1
         for actor in _on_layer(found, layer.id):
+            if actor.name in leave_out or (only is not None and actor.name not in only):
+                continue
             _paste_actor(
                 canvas,
                 actor,
@@ -344,13 +358,53 @@ def render(
                 found.platform,
                 found.background,
                 player,
+                (frame_of or {}).get(actor.name),
             )
-    for one in found.created:
+    for one in found.created if only is None else ():
         _paste_created(canvas, one, catalogue, read, drawn, growth, found, portals)
+    if plain:
+        return drawn
     _outline_regions(canvas, found, drawn)
     _label_actors(canvas, found)
     drawn.picture = _bannered(canvas)
     return drawn
+
+
+def actor_frames(
+    actor: Actor, catalogue: Catalogue, read: Source
+) -> tuple[Animation, list[tuple[Image.Image, tuple[int, int]]]] | None:
+    """Every frame of the animation an actor shows, each grown, turned and
+    tinted as :func:`_paste_actor` draws it, with the corner it goes at.
+
+    None where the actor has no sprite, animation or sheet to cut.
+    """
+    sprite = catalogue.sprites.get(actor.sprite_id or -1)
+    if sprite is None:
+        return None
+    animation = _chosen(sprite, actor, Drawn(picture=Image.new("RGBA", (1, 1))))
+    if animation is None:
+        return None
+    sheet = _picture(f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png", read)
+    if sheet is None:
+        return None
+    anchor = _anchor(sprite, read)
+    placed = []
+    for box in Grid(animation.across, animation.down).boxes(sheet.size, animation.frames):
+        frame = sheet.crop(box)
+        width, height = frame.width, frame.height
+        grow_x, grow_y = actor.grown_x, actor.grown_y
+        if abs(grow_x) != 1.0 or abs(grow_y) != 1.0:
+            frame = frame.resize((max(1, round(width * abs(grow_x))), max(1, round(height * abs(grow_y)))))
+        if grow_x < 0:
+            frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if grow_y < 0:
+            frame = frame.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        if actor.angle:
+            frame = frame.rotate(-actor.angle, expand=True)
+        if actor.arrangement is not None and actor.arrangement.hue is not None:
+            frame = _turned(frame, actor.arrangement.hue)
+        placed.append((frame, _corner(actor, animation, anchor, width, height)))
+    return animation, placed
 
 
 def _colour(found: Map) -> tuple[int, int, int, int]:
@@ -595,8 +649,12 @@ def _paste_actor(
     platform: int | None,
     background: int | None = None,
     player: Reader | None = None,
+    shown_frame: int | None = None,
 ) -> None:
-    """Draw one actor: the sky, the ground, what its code names, or a default."""
+    """Draw one actor: the sky, the ground, what its code names, or a default.
+
+    ``shown_frame`` draws that frame of its animation in place of the map's own.
+    """
     if _paste_terrain(canvas, actor, platform, read, drawn, player):
         return
     if _paste_sky(canvas, actor, background, read, drawn):
@@ -631,6 +689,8 @@ def _paste_actor(
     if actor.arrangement is not None and actor.arrangement.frame is not None:
         index = actor.arrangement.frame % len(boxes)
         drawn.on_frame[actor.name] = index
+    if shown_frame is not None:
+        index = shown_frame % len(boxes)
     frame = sheet.crop(boxes[index])
 
     # The size before growth, which is what the growth is measured about.
@@ -1256,21 +1316,39 @@ def draw_maps(
     changelog does. Everything a picture needs comes from the capture, so two
     builds never share a resource table or a bundle between them.
     """
+    loaded = load_maps(archive, entry, wanted, save)
+    return [
+        (found, render(found, loaded.catalogue, loaded.read, loaded.growth, loaded.portals, loaded.player))
+        for found in loaded.maps
+    ]
+
+
+@dataclass
+class Loaded:
+    """Named maps and everything drawing them needs, from one capture."""
+
+    maps: list[Map]
+    catalogue: Catalogue
+    read: Source
+    growth: dict[int, tuple[float, float]]
+    portals: dict[tuple[int, int], str]
+    player: Reader | None
+    #: The capture's bundle, for a caller reading its code too.
+    source: bytes
+
+
+def load_maps(archive: Archive, entry: VersionEntry, wanted: list[str], save: Path | None = None) -> Loaded:
+    """Decode the named maps of one capture, with its resource table and pictures."""
     source = archive.read_bundle(entry.sha256)
     assets = read_manifest(source)
     pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
     tree = parse(source)
     typedefs = read_typedefs(tree)
     catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
-    growth = find_actor_growth(tree)
-    portals = find_portal_pictures(tree)
     player, _ = _reader(save, entry.label, find_event(tree))
     maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
-    read = from_pak(pak, assets)
-    return [
-        (found, render(found, catalogue, read, growth, portals, player))
-        for found in maps
-    ]
+    return Loaded(maps, catalogue, from_pak(pak, assets), find_actor_growth(tree), find_portal_pictures(tree),
+                  player, source)
 
 
 def _entry(archive: Archive, label: str) -> VersionEntry:

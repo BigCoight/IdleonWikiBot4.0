@@ -7,10 +7,16 @@ from idleonwikibot.models.types import Count
 
 
 class MedalSeeds(Model):
-    """``min(cap, DoWeHaveLoreN1(tunnel))``: Medal seeds open with ``tunnel``'s lore boss."""
+    """``min(cap, DoWeHaveLoreN1(tunnel))``: Medal seeds open with ``tunnel``'s lore boss.
+
+    The picker checks the Farming level for the seeds below ``levelled`` only; seed
+    ``medal`` it opens on the lore boss alone.
+    """
 
     cap: Count
     tunnel: Count
+    levelled: Count | None = None
+    medal: Count | None = None
 
     def render(self) -> str:
         return f"tunnel {self.tunnel}"

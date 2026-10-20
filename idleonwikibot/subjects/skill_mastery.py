@@ -16,10 +16,13 @@ from __future__ import annotations
 import functools
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.misc.skill_icons import SKILL_ICONS
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
 )
@@ -100,7 +103,8 @@ class SkillMastery(Subject):
     """``Module:SkillMastery/data.json``'s rows as data-only tables, and its other keys as
     the values of ``values``: ``Module:SkillMastery`` draws them itself."""
 
-    skills = Table("_skills_rows", key="name", notes=False)
+    # A skill's icon is the wiki file holding the game's ClassIcons sprite for it.
+    skills = Table("_skills_rows", key="name", notes=False, files={"icon": "{skill_icon}"})
     construct = Table("_construct_rows", key="level", notes=False)
     sneak = Table("_sneak_rows", key="rank", notes=False)
 
@@ -115,6 +119,14 @@ class SkillMastery(Subject):
 
     def _skills_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["skills"])
+
+    def skill_icon(self, one: dict[str, Any]) -> str:
+        """The wiki file of the skill's icon: ``ClassIcons<offset + experience type>``, the
+        experience type one past the row's skill (combat is 0, Mining 1)."""
+        icons = self.source.repo(published(SKILL_ICONS)).row()
+        if icons is None:
+            return ""
+        return asset_file(f"assets/data/ClassIcons{icons.offset + int(one['skill']) + 1}.png") or ""
 
     def _construct_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["construct"])

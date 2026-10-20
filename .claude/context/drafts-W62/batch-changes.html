@@ -1,0 +1,238 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Batch Changes</title>
+<style>body{font:14px system-ui;max-width:1100px;margin:1em auto;padding:0 16px;background:#fff;color:#111}.del{background:#fdd}.ins{background:#dfd}.del,.ins,div.l{white-space:pre-wrap;font-family:monospace}td,th{border:1px solid #ccc;padding:4px 6px;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>One batch: six pages and one comment</h1><table><tr><th>Page</th><th>What changes</th></tr><tr><td>Module:Bonuses/data.json</td><td>Adds Daily Ribbons, Ribbon Rank Up Chance and Ribbon Bonus Ranks with the 20 bonus rows they name (the Gem Shop&#x27;s Deathbringer Pack, Paradise Pack and 5th Birthday Bundle among them). Adds the Arcane Crystal Bonus to 11 stats: Drop Rate, Class EXP and nine AFK Gains (Drop Rate also gains the Deathbringer Pack). No row changes or goes.</td></tr><tr><td>Module:ItemSource/data.json</td><td>One source added: Blue Hedgehog (star sign) drops EquipmentRings15 one time in 1,000,000 kills. The Time Candy sources of Milkyway Candies, Gum Drop and Gum Drop Major are now named by the game&#x27;s rows. Row numbers after #1545 shift by one.</td></tr><tr><td>Module:Talent/data.json</td><td>Ribbon Winning feeds Daily Ribbons; Unending Loot Search feeds Loot Value; Experience Booster&#x27;s picture is written Just EXP.png (the same file).</td></tr><tr><td>Module:Worlds/data.json</td><td>Pet Park&#x27;s Pet Dog and Blunder Hills&#x27; Doggy show Pet Dog.gif (the game&#x27;s frames) in place of Dog_Idle.gif; the World 7 placeholder picture is dropped from 22 features; Snootie listed; Prehistrium Ore.png written with a space (the same file).</td></tr><tr><td>Module:AtomCollider/data.json</td><td>The atom max level box names the super bit by its page (Superbits, Duperbits or Zuperbits).</td></tr><tr><td>Cooking (article)</td><td>The Ribbon Sources lists become three tables read from the game; the Gem Shop bundles are rows of them now. Diff below.</td></tr><tr><td>GitHub issue #2</td><td>A comment: Tobiko Maki&#x27;s ribbon tier chance is a fixed 10%, while its text shows 20%. Text in issue2-writeups.md.</td></tr></table>
+<h2>Held, not in the batch</h2><table><tr><td>Module:Minehead/data.json</td><td>31 opponents gain hit points and depth charges: main&#x27;s change, not this branch&#x27;s.</td></tr><tr><td>Module:Divinity/data.json</td><td>two offerings&#x27; costs written as whole numbers: not this branch&#x27;s.</td></tr><tr><td>Module:Caverns/data.json</td><td>the live page is still 1.22; the bell&#x27;s titles and texts now come from the game, but sending it brings every 1.23 change of the page.</td></tr></table>
+<h2>Cooking, section "Ribbon Sources"</h2><div class="">  Daily ribbons are given from these sources:</div><div class="ins">+ {{BonusModifiers|title=Daily Ribbons|stat=Daily Ribbons}}</div><div class="del">- * {{ClassIcon|Death Bringer}} Grimoire (+1/day)</div><div class="del">- * [[Legend Talents]] Blue Ribbon Ceritification (+1-4/day)</div><div class="del">- * [[Event Shop]] (+3/day)</div><div class="del">- * &#x27;&#x27;Deathbringer Pack&#x27;&#x27; [[Gem_Shop#Rotating_Packs|Gem Shop]] bundle (+5/day)</div><div class="del">- * {{ClassIcon|Death Bringer}} [[Death_Bringer#Ribbon_Winning|Ribbon Winning]] talent (+% chance for extra ribbons/day){{Tooltip|Rolled individually|*}}</div><div class="del">- * {{Skillicon|Gaming}} Palette Balmy Red (+% chance for extra ribbons/day, capped at 3)){{Tooltip|Rolled individually|*}}</div><div class="del">- </div><div class="del">- Additionally, the World 7 Meritocracy bonus multiplies all daily ribbons gained by a %.</div><div class="">  </div><div class="">  When daily ribbons are gained, they also have a chance to upgrade to a higher rank. Ribbons start at rank 1 and will roll to upgrade to the next rank until they fail, this can happen up to rank 8. &lt;br&gt;</div><div class="">  The chance to upgrade is capped at 65% and is increased by:</div><div class="ins">+ {{BonusModifiers|title=Ribbon Rank Up Chance|stat=Ribbon Rank Up Chance}}</div><div class="">  * Base upgrade chance - 10%</div><div class="del">- * &#x27;&#x27;Deathbring Pack&#x27;&#x27; Gem Shop bundle - 15%</div><div class="del">- * {{ClassIcon|Death Bringer}} Grimoire Ribbon Winning{{Tooltip|Note: this is different than the Death Bringer talent of the same name.|*}} - up to 50%{{Tooltip|If the Deathbring Pack is purchased, this only needs to be upgraded to level 40|*}}</div><div class="">  </div><div class="ins">+ Daily ribbons can then gain more ranks from:</div><div class="ins">+ {{BonusModifiers|title=Ribbon Bonus Ranks|stat=Ribbon Bonus Ranks}}</div><div class="ins">+ </div><h2>Sandbox render of the new section</h2><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p>Daily ribbons are given from these sources:
+<small><i>How these combine: (all <span style="white-space:nowrap;padding:0 4px;border-radius:8px;background-color:rgba(31,159,176,0.35)">%A</span> added up) × (all <span style="white-space:nowrap;padding:0 4px;border-radius:8px;background-color:rgba(230,140,40,0.35)">×B</span> added up) × each&#160;%. Then cap as their tips say.</i></small>
+
+</p>
+<div class="gt-section mw-collapsible gt-section-fit" id="gt-Daily_Ribbons"><div class="gt-section-head mw-collapsible-toggle"><span>Daily Ribbons</span></div><div class="mw-collapsible-content">
+<div class="gt-scroll">
+<table class="wikitable gt-table gtc-container" style="width:100%;table-layout:fixed">
+<tbody><tr>
+<th style="width:28%">Name</th>
+<th style="width:16%">Category</th>
+<th>Description</th>
+<th style="width:10%">Stacks
+</th></tr>
+<tr class="mw-customtoggle-Daily_Ribbons-1-1 mw-customtoggle-Daily_Ribbons-1-2" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/thumb/3/3d/Beginner_Talent_Book.png/24px-Beginner_Talent_Book.png" decoding="async" width="24" height="24" class="mw-file-element" srcset="/images/thumb/3/3d/Beginner_Talent_Book.png/36px-Beginner_Talent_Book.png 1.5x, /images/thumb/3/3d/Beginner_Talent_Book.png/48px-Beginner_Talent_Book.png 2x" data-file-width="72" data-file-height="72" /></span></span> Talents <small style="font-weight:normal">(2) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-1-1" data-gt-level="lvlBlue_Ribbon_Certification" style="vertical-align:top">
+<td class="gt-title"><div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">Blue Ribbon Certification</div><span class="gt-level" style="flex-shrink:0;font-size:0.85em"><span class="gtc-field" id="gtc-field-lvlBlue_Ribbon_Certification" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0" style="width:calc(3ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></div>
+</td>
+<td><a href="/wiki/Legend_Talents" title="Legend Talents">Legend Talents</a>
+</td>
+<td class="gt-long">Get +<span class="gt-per" data-kind="add" data-per="1">{1 per level}</span> more Ribbons every day for your Ribbon Shelf in Cooking
+</td>
+<td><abbr title="Added together with the other ×B bonuses, then multiplies the stat" style="cursor:help;white-space:nowrap;padding:0 4px;border-radius:8px;background-color:rgba(230,140,40,0.35);text-decoration:none">×B</abbr><br /><small>Linear</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-1-2" data-gt-level="lvlRibbon_Winning&#95;_Daily_Ribbons_" style="vertical-align:top">
+<td class="gt-title"><div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">Ribbon Winning</div><span class="gt-level" style="flex-shrink:0;font-size:0.85em"><span class="gtc-field" id="gtc-field-lvlRibbon_Winning&#95;_Daily_Ribbons_" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0" style="width:calc(3ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></div>
+</td>
+<td><a href="/wiki/Talents" class="mw-redirect" title="Talents">Talents</a>
+</td>
+<td class="gt-long">There's a <span class="gt-per" data-kind="decay" data-x1="300" data-x2="300">{300 × level ÷ (300 + level)}</span>% chance to get an extra ribbon every day! Works for all players of course.
+</td>
+<td><abbr title="Added together with the other %A bonuses, then multiplies the stat as one percentage" style="cursor:help;white-space:nowrap;padding:0 4px;border-radius:8px;background-color:rgba(31,159,176,0.35);text-decoration:none">%A</abbr><br /><small>Diminishing</small>
+</td></tr>
+<tr class="mw-customtoggle-Daily_Ribbons-2-1" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/8/88/Quest_Icon_World5.png" decoding="async" width="24" height="22" class="mw-file-element" data-file-width="11" data-file-height="10" /></span></span> World 5 <small style="font-weight:normal">(1) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-2-1" data-gt-level="lvlBalmy_Red" style="vertical-align:top">
+<td class="gt-title"><div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">Balmy Red</div><span class="gt-level" style="flex-shrink:0;font-size:0.85em"><span class="gtc-field" id="gtc-field-lvlBalmy_Red" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0" style="width:calc(3ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></div>
+</td>
+<td><a href="/wiki/Gaming" title="Gaming">Gaming Palette</a>
+</td>
+<td class="gt-long">+<span class="gt-per" data-kind="decay" data-x1="100" data-x2="25">{100 × level ÷ (25 + level)}</span>% chance to get an extra Ribbon each day
+</td>
+<td><abbr title="Caps the stat" style="cursor:help;white-space:nowrap">cap</abbr><br /><small>Diminishing</small>
+</td></tr>
+<tr class="mw-customtoggle-Daily_Ribbons-3-1" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/c/cd/Quest_Icon_World6.png" decoding="async" width="24" height="24" class="mw-file-element" data-file-width="11" data-file-height="11" /></span></span> World 6 <small style="font-weight:normal">(1) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-3-1">
+<td class="gt-title">Meritocracy
+</td>
+<td><a href="/wiki/Meritocracy" class="mw-redirect" title="Meritocracy">Meritocracy</a>
+</td>
+<td class="gt-long">You get 2x more Ribbons added to your Ribbon Shelf every day
+</td>
+<td><abbr title="Multiplies the stat by its own percentage" style="cursor:help;white-space:nowrap">%</abbr>
+</td></tr>
+<tr class="mw-customtoggle-Daily_Ribbons-4-1 mw-customtoggle-Daily_Ribbons-4-2 mw-customtoggle-Daily_Ribbons-4-3" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/thumb/b/bb/Account_Wide_icon.png/24px-Account_Wide_icon.png" decoding="async" width="24" height="25" class="mw-file-element" srcset="/images/b/bb/Account_Wide_icon.png 1.5x" data-file-width="30" data-file-height="31" /></span></span> Account <small style="font-weight:normal">(3) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-4-1">
+<td class="gt-title">Ribbon Connoisseur
+</td>
+<td><a href="/wiki/Event_Shop" class="mw-redirect" title="Event Shop">Event Shop</a>
+</td>
+<td class="gt-long">Get +3 more ribbons every day for your Ribbon Shelf
+</td>
+<td><abbr title="Added together with the other ×B bonuses, then multiplies the stat" style="cursor:help;white-space:nowrap;padding:0 4px;border-radius:8px;background-color:rgba(230,140,40,0.35);text-decoration:none">×B</abbr>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-4-2">
+<td class="gt-title">Deathbringer Pack
+</td>
+<td><a href="/wiki/Gem_Shop" title="Gem Shop">Gem Shop</a>
+</td>
+<td class="gt-long">+5 Ribbons every day
+</td>
+<td><abbr title="Caps the stat" style="cursor:help;white-space:nowrap">cap</abbr>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Daily_Ribbons-4-3">
+<td class="gt-title">Paradise Pack
+</td>
+<td><a href="/wiki/Gem_Shop" title="Gem Shop">Gem Shop</a>
+</td>
+<td class="gt-long">+5 Ribbons every day
+</td>
+<td><abbr title="Caps the stat" style="cursor:help;white-space:nowrap">cap</abbr>
+</td></tr></tbody></table>
+</div>
+</div></div>
+<p>When daily ribbons are gained, they also have a chance to upgrade to a higher rank. Ribbons start at rank 1 and will roll to upgrade to the next rank until they fail, this can happen up to rank 8. <br />
+The chance to upgrade is capped at 65% and is increased by:
+<link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r104709">
+</p>
+<div class="gt-section mw-collapsible gt-section-fit" id="gt-Ribbon_Rank_Up_Chance"><div class="gt-section-head mw-collapsible-toggle"><span>Ribbon Rank Up Chance</span></div><div class="mw-collapsible-content">
+<div class="gt-scroll">
+<table class="wikitable gt-table gtc-container" style="width:100%;table-layout:fixed">
+<tbody><tr>
+<th style="width:28%">Name</th>
+<th style="width:16%">Category</th>
+<th>Description</th>
+<th style="width:10%">Stacks
+</th></tr>
+<tr class="mw-customtoggle-Ribbon_Rank_Up_Chance-1-1" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/c/cd/Quest_Icon_World6.png" decoding="async" width="24" height="24" class="mw-file-element" data-file-width="11" data-file-height="11" /></span></span> World 6 <small style="font-weight:normal">(1) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Rank_Up_Chance-1-1" data-gt-level="lvlRibbon_Winning&#95;_Ribbon_Rank_Up_Chance_" style="vertical-align:top">
+<td class="gt-title"><div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">Ribbon Winning</div><span class="gt-level" style="flex-shrink:0;font-size:0.85em"><span class="gtc-field" id="gtc-field-lvlRibbon_Winning&#95;_Ribbon_Rank_Up_Chance_" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0" style="width:calc(3ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></div>
+</td>
+<td><a href="/wiki/Grimoire" class="mw-redirect" title="Grimoire">Grimoire</a>
+</td>
+<td class="gt-long">Get +1 Daily Ribbon, +<span class="gt-per" data-kind="add" data-per="1">{1 per level}</span>% chance for rare quality
+</td>
+<td><abbr title="Caps the stat" style="cursor:help;white-space:nowrap">cap</abbr><br /><small>Linear</small>
+</td></tr>
+<tr class="mw-customtoggle-Ribbon_Rank_Up_Chance-2-1" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/thumb/b/bb/Account_Wide_icon.png/24px-Account_Wide_icon.png" decoding="async" width="24" height="25" class="mw-file-element" srcset="/images/b/bb/Account_Wide_icon.png 1.5x" data-file-width="30" data-file-height="31" /></span></span> Account <small style="font-weight:normal">(1) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Rank_Up_Chance-2-1">
+<td class="gt-title">Deathbringer Pack
+</td>
+<td><a href="/wiki/Gem_Shop" title="Gem Shop">Gem Shop</a>
+</td>
+<td class="gt-long">+5 Ribbons every day
+</td>
+<td><abbr title="Caps the stat" style="cursor:help;white-space:nowrap">cap</abbr>
+</td></tr></tbody></table>
+</div>
+</div></div>
+<ul><li>Base upgrade chance - 10%</li></ul>
+<p>Daily ribbons can then gain more ranks from:
+<link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r104709">
+</p>
+<div class="gt-section mw-collapsible gt-section-fit" id="gt-Ribbon_Bonus_Ranks"><div class="gt-section-head mw-collapsible-toggle"><span>Ribbon Bonus Ranks</span></div><div class="mw-collapsible-content">
+<div class="gt-scroll">
+<table class="wikitable gt-table gtc-container" style="width:100%;table-layout:fixed">
+<tbody><tr>
+<th style="width:28%">Name</th>
+<th style="width:16%">Category</th>
+<th>Description</th>
+<th style="width:10%">Stacks
+</th></tr>
+<tr class="mw-customtoggle-Ribbon_Bonus_Ranks-1-1" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/c/cb/Quest_Icon_World4.png" decoding="async" width="24" height="27" class="mw-file-element" data-file-width="9" data-file-height="10" /></span></span> World 4 <small style="font-weight:normal">(1) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Bonus_Ranks-1-1">
+<td class="gt-title">Smoky
+</td>
+<td><a class="mw-selflink selflink">Cooking Mastery</a>
+</td>
+<td class="gt-long">When gaining daily ribbons, there's an extra +X% chance they are +1 rank higher than they otherwise would've been.<br />As normal in IdleOn, 150% here would mean you're guaranteed +1 Rank and have a 50% chance at +2 Ranks.
+</td>
+<td><abbr title="Caps the stat" style="cursor:help;white-space:nowrap">cap</abbr> <abbr title="Turns part of the stat on or off" style="cursor:help;white-space:nowrap">gate</abbr>
+</td></tr>
+<tr class="mw-customtoggle-Ribbon_Bonus_Ranks-2-1 mw-customtoggle-Ribbon_Bonus_Ranks-2-2" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/6/68/Quest_Icon_World7.png" decoding="async" width="24" height="20" class="mw-file-element" data-file-width="11" data-file-height="9" /></span></span> World 7 <small style="font-weight:normal">(2) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Bonus_Ranks-2-1">
+<td class="gt-title">Tobiko Maki
+</td>
+<td><a href="/wiki/Sushi_Station" title="Sushi Station">Sushi Station</a>
+</td>
+<td class="gt-long">Whenever you get a new ribbon, theres a 20% chance it's 1 tier higher
+</td>
+<td><abbr title="Turns part of the stat on or off" style="cursor:help;white-space:nowrap">gate</abbr>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Bonus_Ranks-2-2" data-gt-level="lvlRibbonic_Guardian" style="vertical-align:top">
+<td class="gt-title"><div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">Ribbonic Guardian</div><span class="gt-level" style="flex-shrink:0;font-size:0.85em"><span class="gtc-field" id="gtc-field-lvlRibbonic_Guardian" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0" style="width:calc(3ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></div>
+</td>
+<td><a href="/wiki/Royal_Armory" class="mw-redirect" title="Royal Armory">Royal Armory</a>
+</td>
+<td class="gt-long">There's a <span class="gt-per" data-kind="add" data-per="3">{3 per level}</span>% chance for each of the Ribbons you earn each day is +1 Tier higher!
+</td>
+<td><abbr title="Turns part of the stat on or off" style="cursor:help;white-space:nowrap">gate</abbr><br /><small>Linear</small>
+</td></tr>
+<tr class="mw-customtoggle-Ribbon_Bonus_Ranks-3-1 mw-customtoggle-Ribbon_Bonus_Ranks-3-2 mw-customtoggle-Ribbon_Bonus_Ranks-3-3" style="cursor:pointer">
+<td colspan="4" style="background-color:var(--base-1);font-weight:bold;text-align:left;padding:4px 10px"><span typeof="mw:File"><span><img src="/images/thumb/b/bb/Account_Wide_icon.png/24px-Account_Wide_icon.png" decoding="async" width="24" height="25" class="mw-file-element" srcset="/images/b/bb/Account_Wide_icon.png 1.5x" data-file-width="30" data-file-height="31" /></span></span> Account <small style="font-weight:normal">(3) &#9662;</small>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Bonus_Ranks-3-1">
+<td class="gt-title">5th Birthday Bundle
+</td>
+<td><a href="/wiki/Gem_Shop" title="Gem Shop">Gem Shop</a>
+</td>
+<td class="gt-long">All daily ribbons earned are +1 rank higher
+</td>
+<td><abbr title="Turns part of the stat on or off" style="cursor:help;white-space:nowrap">gate</abbr>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Bonus_Ranks-3-2">
+<td class="gt-title">Elegant Ribbons
+</td>
+<td><a href="/wiki/Event_Shop" class="mw-redirect" title="Event Shop">Event Shop</a>
+</td>
+<td class="gt-long">New ribbons have 25% chance to be +1 Tier higher!
+</td>
+<td><abbr title="Turns part of the stat on or off" style="cursor:help;white-space:nowrap">gate</abbr>
+</td></tr>
+<tr class="mw-collapsible mw-collapsed" id="mw-customcollapsible-Ribbon_Bonus_Ranks-3-3">
+<td class="gt-title">Bin Goosey
+</td>
+<td><a href="/wiki/Pets" title="Pets">Pets</a>
+</td>
+<td class="gt-long">All daily ribbons have a 50% chance to be +1 Tier, 40% for +3 Tiers, and 10% for +5 Tiers
+</td>
+<td><abbr title="Turns part of the stat on or off" style="cursor:help;white-space:nowrap">gate</abbr>
+</td></tr></tbody></table>
+</div>
+</div></div>
+<p><br />
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20261020162739
+Cache expiry: 86400
+Reduced expiry: false
+Complications: []
+CPU time usage: 0.388 seconds
+Real time usage: 0.393 seconds
+Preprocessor visited node count: 101/1000000
+Post‐expand include size: 27684/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 3/100
+Expensive parser function count: 1/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 34419/5000000 bytes
+ExtLoops count: 0/100
+Lua time usage: 0.337/7.000 seconds
+Lua memory usage: 7261472/52428800 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  354.718      1 -total
+ 99.93%  354.474      3 Template:BonusModifiers
+-->
+</div>

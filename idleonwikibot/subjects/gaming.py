@@ -52,6 +52,7 @@ from typing import Any
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import curve_text, figure, fitted_curve, per_level
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -346,6 +347,7 @@ class Gaming(Subject):
     acornShop = Table("acorn_rows", key="name")
     kingRat = Table("rat_rows", key="name")
     snails = Table("snail_rows", key="rank", notes=False)
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
     crownOdds = Table("crown_rows", key="evolution", notes=False)
     crownGrid = Table("crown_grid_rows", key="plant", notes=False, files={"plant_file": "Gaming Plant {plant}.gif"})
     crownRules = Table("crown_rule_rows", key="rule", notes=False)
@@ -477,6 +479,13 @@ class Gaming(Subject):
                  **dict(zip(("bonus_formula", "bonus_unit"), at_level(one), strict=True)),
                  "cost_formula": check(one.cost_formula), "unit": SHOP_CURRENCY[shop]}
                 for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == shop]
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises the Immortal Snail's max level past its base (:mod:`core.wiki.max_levels`)."""
+        return {"snail": max_level(self.source, "GamingStatType.MaxSnailLV")}
 
     def snail_rows(self) -> list[dict[str, Any]]:
         snail = {one.index: one.bonus_formula for one in self.source.repo(GamingShopUpgradeRepo).as_list

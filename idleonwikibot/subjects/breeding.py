@@ -29,12 +29,19 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.part import said as said_value
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world4.crucible_rules import CRUCIBLE_RULES
+from idleonwikibot.facts.world7.menagerie_max_levels import (
+    MENAGERIE_MAX_LEVELS,
+    SHINY_RULE,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
 from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
 from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
@@ -111,16 +118,14 @@ def _payload(source: Source) -> dict[str, Any]:
     }
 
 
-#: Each upgrade's picture, by the game's sprite: the wiki's own files, found by
-#: the sprite's SHA-1 (Grand Martial's is an editor's crop of PetUpg11).
-UPGRADE_PICTURES = {
-    "PetUpg0": "Genetic Splicing Icon.png", "PetUpg1": "Egg Capacity Icon.png",
-    "PetUpg2": "Breedability Pulse Icon.png", "PetUpg3": "Fence Extension Icon.png",
-    "PetUpg4": "Rarity of the Egg Icon.png", "PetUpg5": "Blooming Axe Icon.png",
-    "PetUpg6": "Pastpresent Brood Icon.png", "PetUpg7": "Paint Bucket Icon.png",
-    "PetUpg8": "Overwhelmed Golden Egg Icon.png", "PetUpg9": "Failsafe Restitution Cloud Icon.png",
-    "PetUpg10": "Shattershell Iteration Icon.png", "PetUpg11": "Grand Martial of Shinytown Icon.png",
-}
+#: An upgrade's picture the wiki draws with its own art, by the game's sprite: an editor's crop of
+#: PetUpg11, not the sprite's bytes. Every other upgrade's is the wiki file holding its sprite.
+EDITORS_PICTURES = {"PetUpg11": "Grand Martial of Shinytown Icon.png"}
+
+
+def upgrade_picture(sprite: str) -> str | None:
+    """An upgrade's picture: the wiki's own art where it has one, else the file holding its sprite."""
+    return EDITORS_PICTURES.get(sprite) or asset_file(f"assets/data/{sprite}.png") if sprite else None
 
 #: A shiny bonus split as the game's text splits it: the amount (the word
 #: holding the game's mark), then what it is.
@@ -145,6 +150,7 @@ class Breeding(Subject):
     eggs = Table("egg_rows", key="rarity", pictures=("picture",))
     hearts = Table("heart_rows", key="heart", pictures=("picture",))
     shinyLevels = Table("shiny_rows", key="level")
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
     arenaWaves = Table("wave_rows", key="wave")
     # A world's mobs unlock in order, each bred once the one before it is found:
     # `from` is that mob; a world's first is its note's from=.
@@ -176,7 +182,7 @@ class Breeding(Subject):
             unit = re.search(r"}(.*)$", one.get("effectText") or "")
             achievement = one.get("achievement")
             out.append({
-                "name": one["name"], "picture": UPGRADE_PICTURES.get(one.get("sprite") or ""),
+                "name": one["name"], "picture": upgrade_picture(one.get("sprite") or ""),
                 "unlock": one["unlock"], "max": one["max"],
                 "dna": one["dna"], "dna_formula": one.get("dnaCostFormula"),
                 "meal": one.get("meal"), "meal_cost": one.get("mealCost") if one.get("meal") else None,
@@ -233,6 +239,17 @@ class Breeding(Subject):
 
     def heart_rows(self) -> list[dict[str, Any]]:
         return [one | {"picture": f"Breeding_Heart_{one['heart']}.png"} for one in _payload(self.source)["hearts"]]
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises the shiny level's max past its base (:mod:`core.wiki.max_levels`), where a build has it."""
+        unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+        if unlocks is None or SHINY_RULE not in unlocks.rules:
+            # A build before the Menagerie raises nothing: the entry is there, empty.
+            return {"shiny": None}
+        return {"shiny": max_level(self.source, SHINY_RULE)}
 
     def shiny_rows(self) -> list[dict[str, Any]]:
         return list(_payload(self.source)["shinyLevels"])

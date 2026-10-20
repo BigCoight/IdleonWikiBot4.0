@@ -38,6 +38,7 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.export.images import IMAGES_DIR, Progress, Source
+from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.manifest import read_manifest
@@ -49,7 +50,10 @@ from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archive import SPRITES, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
+from idleonwikibot.facts.misc.frame_rules import FRAME_RULES
+from idleonwikibot.models.misc.frame_rules import FrameRules
 
 #: What the resource table calls the actor type every NPC is drawn as. Looked up
 #: by name rather than by its id: the name is the game's own word for what these
@@ -87,6 +91,11 @@ class NpcExport:
     absent: tuple[int, ...] = ()
     #: The sprite the pictures came from, for the report.
     sprite: str = ""
+    #: The animations written in the order the code shows them, not the sheet's.
+    replayed: list[str] = field(default_factory=list)
+    #: Why the frame rules could not be read from this build, where they could not:
+    #: every animation is then its sheet's order.
+    rules_refused: str = ""
 
     def render(self) -> str:
         gaps = ", ".join(str(one) for one in self.absent) or "none"
@@ -98,15 +107,28 @@ class NpcExport:
         )
 
 
+#: The actor types the world's scenery is drawn as (a forge, a chest, a shop, the reef's fish),
+#: each cut like the NPCs into ``Scenery/Sprites/<actor type>/``.
+SCENERY_ACTORS = ("Scenery", "Scenery2", "Scenery3")
+
+#: The folder the scenery animations go in.
+SCENERY_CATEGORY = "Scenery"
+
+
 def npc_sprite(source: bytes, pak: Pak) -> Sprite:
-    """The sprite the resource table says the NPCs are drawn with.
+    """The sprite the resource table says the NPCs are drawn with."""
+    return actor_sprite(source, pak, NPC_ACTOR)
+
+
+def actor_sprite(source: bytes, pak: Pak, actor: str) -> Sprite:
+    """The sprite the resource table says the actor type ``actor`` is drawn with.
 
     Args:
         source: The bundle, for the format's type declarations.
         pak: The packed blob holding ``resources.mbs``.
 
     Raises:
-        NoNpcs: If no actor type is called :data:`NPC_ACTOR`, or its sprite is
+        NoNpcs: If no actor type is called ``actor``, or its sprite is
             not in the table. Raised rather than falling back to a sprite id:
             the name is the whole claim, and a build that renamed the actor type
             should stop this rather than have it export whatever sprite 84 has
@@ -118,15 +140,15 @@ def npc_sprite(source: bytes, pak: Pak) -> Sprite:
             continue
         catalogue = read_catalogue(pak.read(asset), read_typedefs(parse(source)))
         for one in catalogue.actor_types.values():
-            if one.name == NPC_ACTOR:
+            if one.name == actor:
                 sprite = catalogue.sprites.get(one.sprite_id)
                 if sprite is None:
                     raise NoNpcs(
-                        f"Actor type {one.id} is called {NPC_ACTOR} and names "
+                        f"Actor type {one.id} is called {actor} and names "
                         f"sprite {one.sprite_id}, which the table does not hold."
                     )
                 return sprite
-        raise NoNpcs(f"No actor type in the resource table is called {NPC_ACTOR}.")
+        raise NoNpcs(f"No actor type in the resource table is called {actor}.")
     raise NoNpcs("The asset manifest does not list the resource table.")
 
 
@@ -136,7 +158,32 @@ def export_version_npcs(
     destination: Path,
     progress: Progress | None = None,
 ) -> NpcExport:
-    """Write every NPC's animation as a GIF.
+    """Write every NPC's animation as a GIF: :func:`export_version_actor` for the NPCs."""
+    return export_version_actor(pictures, version, destination, NPC_ACTOR, NPC_CATEGORY, progress=progress)
+
+
+def export_version_scenery(
+    pictures: Pictures,
+    version: ArchivedVersion,
+    destination: Path,
+    progress: Progress | None = None,
+) -> list[NpcExport]:
+    """Write every scenery animation as a GIF, each actor type into its own folder."""
+    return [export_version_actor(pictures, version, destination, actor, SCENERY_CATEGORY, actor, progress)
+            for actor in SCENERY_ACTORS]
+
+
+def export_version_actor(
+    pictures: Pictures,
+    version: ArchivedVersion,
+    destination: Path,
+    actor: str,
+    category: str,
+    subfolder: str | None = None,
+    progress: Progress | None = None,
+) -> NpcExport:
+    """Write every animation of the actor type ``actor`` as a GIF, into
+    ``images/<category>/Sprites/[<subfolder>/]``.
 
     Args:
         pictures: Where art can be found on this machine.
@@ -154,22 +201,31 @@ def export_version_npcs(
     pak = pictures.pak or Pak(
         data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label
     )
-    sprite = npc_sprite(source, pak)
+    sprite = actor_sprite(source, pak, actor)
     read = picture_source(pictures, entry, version.read(Artefact.ASSETS)).read
-    root = destination / IMAGES_DIR / NPC_CATEGORY / SPRITES
+    root = destination / IMAGES_DIR / category / SPRITES / (subfolder or "")
     result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
+    rules, result.rules_refused = frame_rules(source)
     root.mkdir(parents=True, exist_ok=True)
 
     total = len(sprite.animations)
     for index, animation in enumerate(sprite.animations, start=1):
         if progress is not None:
             progress(index, total, animation.name)
-        _write_one(sprite, animation, read, result)
+        _write_one(sprite, animation, read, result, rules)
     return result
 
 
+def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
+    """The build's frame rules, or None and why the code refused them."""
+    records, refused = read_facts(parse(source), source, (FRAME_RULES,))
+    if FRAME_RULES.name not in records:
+        return None, refused.get(FRAME_RULES.name, "not read")
+    return FrameRules.model_validate(records[FRAME_RULES.name]), ""
+
+
 def _write_one(
-    sprite: Sprite, animation: Animation, read: Source, result: NpcExport
+    sprite: Sprite, animation: Animation, read: Source, result: NpcExport, rules: FrameRules | None = None
 ) -> None:
     """Cut one animation off its sheet and write it, or say why not."""
     identifier = f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png"
@@ -185,10 +241,24 @@ def _write_one(
         )
         return
     grid = Grid(animation.across, animation.down)
-    frames = upscaled(
-        framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
-    )
-    save_transparent_gif(frames, _durations(animation), result.root / f"{_name(animation)}.gif")
+    cut = [sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)]
+    rule = next((one for one in rules.rules if one.animation == animation.name), None) if rules else None
+    bob = next((one for one in rules.bobs if one.animation == animation.name), None) if rules else None
+    squash = next((one for one in rules.squashes if one.animation == animation.name), None) if rules else None
+    order = shown(rule, _stated(animation))
+    # Trimmed to what the frames draw, one box for them all so nothing jumps.
+    frames = framed([cut[one.frame] for one in order])
+    durations = [min(one.ms, LONGEST_HOLD) for one in order]
+    if squash is not None:
+        images, durations = squashed(frames, squash)
+        frames = framed(images)
+    else:
+        frames = upscaled(frames)
+        if bob is not None and len(frames) == 1:
+            frames, durations = bobbed(frames[0], bob_offsets(bob))
+    save_transparent_gif(frames, durations, result.root / f"{_name(animation)}.gif")
+    if rule is not None or bob is not None or squash is not None:
+        result.replayed.append(animation.name)
     result.written += 1
     result.single += 1 if animation.single else 0
 
@@ -204,12 +274,22 @@ def _name(animation: Animation) -> str:
     return animation.name.replace("_", " ")
 
 
-def _durations(animation: Animation) -> list[int]:
-    """One duration per frame, filled out where the record is short."""
+#: The longest a GIF holds one frame. The game holds some for seconds (Bandit Bob's
+#: 10 s idle wait, the Auto Arm's 4 s pause); on a page such a hold reads as a
+#: frozen picture, so it plays for this long and every other frame keeps its time.
+LONGEST_HOLD = 1000
+
+
+def _stated(animation: Animation) -> list[int]:
+    """One duration per frame as the record states it, filled out where the record is short."""
     stated = list(animation.durations)
-    if len(stated) >= animation.frames:
-        return stated[: animation.frames]
-    return stated + [DEFAULT_DURATION] * (animation.frames - len(stated))
+    return stated[: animation.frames] if len(stated) >= animation.frames else (
+        stated + [DEFAULT_DURATION] * (animation.frames - len(stated)))
+
+
+def _durations(animation: Animation) -> list[int]:
+    """One duration per frame, none past :data:`LONGEST_HOLD`."""
+    return [min(one, LONGEST_HOLD) for one in _stated(animation)]
 
 
 def _absent(sprite: Sprite) -> tuple[int, ...]:

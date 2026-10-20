@@ -79,8 +79,6 @@ FOLDER_OF: dict[str, str] = {
     "colosseums": "tables",
     "companion_groups": "tables",
     "flurbo_keychains": "tables",
-    "random_event_loot": "tables",
-    "ability_drops": "tables",
     "drop_inserts": "tables",
     "dungeon_traits": "tables",
     "enemy_tables": "tables",
@@ -113,6 +111,10 @@ FOLDER_OF: dict[str, str] = {
     # archive/ -- what a build is called.
     "versions": "archive",
     # wiki/ -- how the wiki writes something this project already holds.
+    "animation_files": "wiki",
+    "asset_files": "wiki",
+    "doubled_pictures": "wiki",
+    "shop_cuts": "wiki",
     "bonus_pictures": "wiki",
     "bonus_picture_aliases": "wiki",
     "bonus_systems": "wiki",

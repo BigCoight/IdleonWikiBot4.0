@@ -7,7 +7,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
-from idleonwikibot.repos.overrides import maps_per_world, worlds
+from idleonwikibot.repos.overrides import ignored_enemies, maps_per_world, worlds
 
 #: The game's word for a map with no AFK monster. Towns, and the maps that are
 #: interface rather than place.
@@ -54,6 +54,18 @@ class MapRepo(Repository[Map]):
             portals = self.portals.get(str(index))
             scene = self.scenes.get(str(index)) if self.scenes else None
             world = index // per_world
+            if world >= len(names) and not self.maps.is_placeholder(entry.internal_name, entry):
+                self.version.problem(
+                    f"map {index} ({entry.internal_name}) is in world {world + 1} by "
+                    f"enemy_tables' {per_world} maps a world, which names {len(names)} worlds"
+                )
+            enemy = self._enemy(targets, index)
+            # `ignored_enemies` claims none of its monsters is one a player fights on a map.
+            if enemy in ignored_enemies():
+                self.version.problem(
+                    f"map {index} ({entry.internal_name}) is fought for {enemy}, "
+                    "which enemy_tables' ignored_enemies says no player fights"
+                )
             self.add(
                 entry.internal_name,
                 Map(
@@ -61,7 +73,7 @@ class MapRepo(Repository[Map]):
                     internal_name=entry.internal_name,
                     name=entry.name,
                     world=names[world] if world < len(names) else "",
-                    enemy=self._enemy(targets, index),
+                    enemy=enemy,
                     portal_requirements=(
                         portals.portal_requirements if portals else []
                     ),

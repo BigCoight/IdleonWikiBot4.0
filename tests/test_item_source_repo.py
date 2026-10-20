@@ -14,6 +14,9 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
+from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
+from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.source_kind import SourceKind
@@ -228,8 +231,17 @@ def _repo() -> ItemSourceRepo:
         bands=[SimpleNamespace(items=["ExpBalloon1"], otherwise=None, bands=None)],
         also="Quest26",
     )
-    # The gift is a code fact the repository reads itself.
-    repo.fact = lambda fact: gift if fact is LEVEL_UP_GIFT else None  # type: ignore[method-assign, assignment, return-value]
+    # The code facts the repository reads itself.
+    facts = {
+        LEVEL_UP_GIFT: gift,
+        FLURBO_KEYCHAINS: SimpleNamespace(tiers=[1]),
+        AWAY_CANDY_TALENT: SimpleNamespace(talent=25, hours=29.8, items=["Timecandy1"]),
+        RANDOM_EVENT_LOOT: SimpleNamespace(
+            drops=[SimpleNamespace(item="Pearl4", chance=0.06, quantity=1, world=1)],
+            families=[SimpleNamespace(family="EquipmentStatues", high=18, per_world=6)],
+        ),
+    }
+    repo.fact = facts.get  # type: ignore[method-assign, assignment]
     repo.bubbles = _Rows(  # type: ignore[assignment]
         {
             "Kazam Cauldron:3": SimpleNamespace(
@@ -289,6 +301,9 @@ def _repo() -> ItemSourceRepo:
         {"ResetFrag": SimpleNamespace(item="ResetFrag", chance=0.04, talent=25)}
     )
     repo.talents = _Rows({"25": SimpleNamespace(name="Its Your Birthday!")})  # type: ignore[assignment]
+    repo.signs = _Rows(  # type: ignore[assignment]
+        {"Gum Drop": SimpleNamespace(candy=[("Timecandy1", 80.0)], drop_item="Pearl4", drop_one_in=1000000)}
+    )
     repo.parchments = SimpleNamespace(  # type: ignore[assignment]
         row=lambda: SimpleNamespace(monster="fm_rat", item="RGenh", chance=0.001, other_item="RGenhB",
                                     other_quantity=1)
@@ -362,9 +377,10 @@ ROUTES = (
     ("_obol_combining", "ObolRuleRepo"),
     ("_liquid_shop", "AlchemyShopRewardFacts"),
     ("_obol_stacks", "ObolStackRepo"),
-    ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
+    ("_random_event_loot", "random_event_loot"),
     ("_worship", "WorshipTotemRepo"),
-    ("_ability_drops", "overrides/tables/ability_drops.toml"),
+    ("_away_candy", "away_candy_talent"),
+    ("_star_sign_drops", "StarSignRepo"),
     ("_loot_dice", "DungeonKeychainBonusRepo"),
     ("_event_box_drops", "EventBoxDropRepo"),
     ("_dungeon_kills", "DungeonKillFacts"),
@@ -998,3 +1014,12 @@ def test_the_running_events_box_and_tokens_drop_from_any_monster() -> None:
     repo._event_box_drops(found)
     assert sorted(found) == ["Quest109", "Quest111"]
     assert {one.kind for sources in found.values() for one in sources} == {SourceKind.EventDrop}
+
+
+def test_a_star_sign_gives_its_candy_with_no_chance_and_its_kill_drop_at_one_in_its_count() -> None:
+    found = _DefaultDict()
+    _repo()._star_sign_drops(found)
+    [candy] = found["Timecandy1"]
+    [kill] = found["Pearl4"]
+    assert (candy.kind, candy.name, candy.chance) == (SourceKind.StarSign, "Gum Drop", None)
+    assert kill.chance == 1e-6

@@ -323,6 +323,17 @@ def test_one_named_picture_is_read_the_same_way() -> None:
     assert find_actor_animation_growth(parse(source)) == {672: {"fillerzzz": (2.0, 2.0)}}
 
 
+def test_a_branch_guarded_by_names_grows_those_pictures() -> None:
+    source = bundle(
+        actor_behaviour(
+            "Ye",
+            358,
+            'if("Skulls"==this.actor.getAnimation()||"Skull"==this.actor.getAnimation()){this.actor.growTo(2,2,0,t.linear)}',
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {358: {"Skulls": (2.0, 2.0), "Skull": (2.0, 2.0)}}
+
+
 def test_a_list_that_is_not_asked_about_the_animation_is_not_a_size() -> None:
     # A list of strings the guard never compares to `getAnimation()` is some
     # other list, and reading it would attach a size to names picked at random.

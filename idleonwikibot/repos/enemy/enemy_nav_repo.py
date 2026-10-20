@@ -38,6 +38,12 @@ class EnemyNavRepo(Repository[EnemyNav]):
 
     def build(self) -> None:
         by_crystal = crystals()
+        for category, crystal in by_crystal.items():
+            if self.monsters.get(crystal) is None:
+                self.version.problem(
+                    f"enemy_tables names {crystal} as {category}'s crystal, and the "
+                    f"build has no such monster"
+                )
         for category, cards in self._sets().items():
             for position, card in enumerate(cards):
                 self.add(

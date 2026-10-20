@@ -20,7 +20,12 @@ class CardSetRepo(Repository[CardSet]):
 
     def build(self) -> None:
         names = card_sets()
-        for index, row in enumerate(self.section()):
+        rows = self.section()
+        if len(names) > len(rows):
+            self.version.problem(
+                f"item_tables' card_sets names {len(names)} sets and CardSets holds {len(rows)}"
+            )
+        for index, row in enumerate(rows):
             try:
                 entry = CardSet.from_row(
                     row, name=names[index] if index < len(names) else f"Set {index}"
@@ -29,6 +34,13 @@ class CardSetRepo(Repository[CardSet]):
                 self.version.problem(f"CardSets row {index}: {error}")
                 continue
             if index >= len(names):
+                # The game pads the list with blank sets (no bonus, Blank.png); a set
+                # past the names that carries a bonus is one the names must add.
+                if str(entry.bonus).strip():
+                    self.version.problem(
+                        f"CardSets row {index} carries a bonus ({entry.bonus}) and item_tables' "
+                        f"card_sets names only {len(names)} sets"
+                    )
                 self.append(entry)
                 continue
             self.add(str(entry.name), entry)

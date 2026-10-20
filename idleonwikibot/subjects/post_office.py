@@ -22,6 +22,7 @@ import math
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.source import Source
@@ -133,6 +134,13 @@ def _streak_heads(rows: list[dict[str, Any]]) -> list[str]:
     return [str(one["streak"]) for one in rows[0]["streaks"]] if rows else []
 
 
+def shipment_file(row: dict[str, Any]) -> str | None:
+    """A shipment's picture: the wiki file holding the game's ``UIboxUpg<n>`` sprite for the n-th
+    box from 0 (:mod:`core.wiki.asset_files`); None where the wiki draws the box with its own art
+    (``overrides/wiki/table_pictures.toml`` names that file)."""
+    return asset_file(f"assets/data/UIboxUpg{int(row['number']) - 1}.png")
+
+
 class PostOffice(Subject):
     """The Post Office's streaks, shipments and companies; the calculator's boxes stay drawn by the module."""
 
@@ -145,14 +153,15 @@ class PostOffice(Subject):
                          values={"streak_heads": lambda rows: _streak_heads(rows)})
     # The bonus by boxes spent in a box, counted from the boxes past its threshold
     # (none below it), and its value at the box's cap. A shipment's picture is the
-    # wiki's: a note's picture=.
-    boxes = Table("box_rows", key="name", range="number", files={"image_file": lambda row: ""})
+    # game's sprite (`shipment_file`), or the wiki's own art where it draws the box so.
+    boxes = Table("box_rows", key="name", range="number", files={"image_file": lambda row: shipment_file(row) or ""})
     orders = Table("order_rows", key="item", filters=["company"], notes=False)
     rewards = Table("reward_rows", key="item", filters=["company"], notes=False)
 
     # One {{Boxdata}} calculator a shipment (from= to=, by its place), its
-    # bonuses' curves for the gadget; its picture is the boxes' note picture=.
-    calculator = Table("calculator_rows", key="name", range="number")
+    # bonuses' curves for the gadget; its picture is the boxes'.
+    calculator = Table("calculator_rows", key="name", range="number",
+                       computed={"file_name": lambda row: (shipment_file(row) or "").removesuffix(".png")})
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``streaks|from=<a>|to=<b>`` draws those streaks' columns, the first call

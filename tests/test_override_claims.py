@@ -1,0 +1,74 @@
+"""Hand claims about the game, checked on every build: a contradicted claim is a problem the build reports."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.misc import card_set_repo, map_repo
+from idleonwikibot.repos.misc.card_set_repo import CardSetRepo
+from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world5 import sailing_island_repo
+from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+
+
+def _problems(version: Version, repository: str) -> list[str]:
+    return version.problems_by_repository().get(repository, [])
+
+
+def test_build_123_contradicts_no_claim(extracted: Callable[[str], Version]) -> None:
+    version = extracted("1.23")
+    source = Source.for_version(version)
+    source.repo(CardSetRepo)
+    source.repo(SailingIslandRepo)
+    source.repo(MapRepo)
+    source.repo(HarpNoteRepo)
+    assert _problems(version, "CardSetRepo") == []
+    assert not [one for one in _problems(version, "MapRepo") if "ignored_enemies" in one]
+    assert _problems(version, "HarpNoteRepo") == []
+    assert not [one for one in _problems(version, "SailingIslandRepo") if "sailing_islands" in one]
+
+
+def test_a_set_with_a_bonus_past_the_names_is_reported(
+    extracted: Callable[[str], Version], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    names = card_set_repo.card_sets()
+    monkeypatch.setattr(card_set_repo, "card_sets", lambda: names[:-1])
+    version = extracted("1.23")
+    Source.for_version(version).repo(CardSetRepo)
+    assert any("carries a bonus" in one for one in _problems(version, "CardSetRepo"))
+
+
+def test_an_island_past_the_names_is_reported(
+    extracted: Callable[[str], Version], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    held = sailing_island_repo.load("sailing_islands")
+    monkeypatch.setattr(sailing_island_repo, "load", lambda name: {"names": held["names"][:-2]})
+    version = extracted("1.23")
+    Source.for_version(version).repo(SailingIslandRepo)
+    assert any("sailing_islands names" in one for one in _problems(version, "SailingIslandRepo"))
+
+
+def test_a_map_fought_for_an_ignored_enemy_is_reported(
+    extracted: Callable[[str], Version], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(map_repo, "ignored_enemies", lambda: frozenset({"mushG"}))
+    version = extracted("1.23")
+    Source.for_version(version).repo(MapRepo)
+    assert any("ignored_enemies" in one for one in _problems(version, "MapRepo"))
+
+
+def test_harp_names_past_the_pictures_are_reported(
+    extracted: Callable[[str], Version], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from idleonwikibot.repos.world5.hole import harp_note_repo
+
+    held = harp_note_repo.load("hole_tables")
+    monkeypatch.setattr(harp_note_repo, "load", lambda name: {"harp_notes": [*held["harp_notes"], "Extra Note"]})
+    version = extracted("1.23")
+    Source.for_version(version).repo(HarpNoteRepo)
+    assert any("harp notes" in one for one in _problems(version, "HarpNoteRepo"))

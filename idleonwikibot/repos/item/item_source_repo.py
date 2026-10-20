@@ -30,6 +30,9 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
+from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
+from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
@@ -73,6 +76,7 @@ from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRep
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
+from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.names import NameSource
@@ -201,6 +205,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     parchments: RoyalParchmentDropsFacts | None
     gifts: BirthdayGiftDropFacts | None
     talents: TalentRepo | None
+    signs: StarSignRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -209,7 +214,8 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._item_uses(found)
         self._random_events(found)
         self._random_event_loot(found)
-        self._ability_drops(found)
+        self._away_candy(found)
+        self._star_sign_drops(found)
         self._birthday_gift(found)
         self._card_packs(found)
         self._obol_stacks(found)
@@ -367,7 +373,11 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _shops(self, found: dict[str, list[ItemSource]]) -> None:
         shops.vendors(self.vendors, self._map, found)
         shops.gem_shop(self.gems, found)
-        shops.flurbo_shop(self.flurbo, self.keychains, found)
+        chains = self.fact(FLURBO_KEYCHAINS)
+        if chains is None:
+            self.version.problem("flurbo_keychains was not read: the Flurbo Shop's rows are given no source")
+        else:
+            shops.flurbo_shop(self.flurbo, self.keychains, dict(enumerate(chains.tiers)), found)
         shops.skull_shop(self.skulls, found)
 
     def _weekly_shop(self, found: dict[str, list[ItemSource]]) -> None:
@@ -386,14 +396,26 @@ class ItemSourceRepo(Repository[ItemSources]):
         rewards.random_event_bosses(self.random_events, self._monster, found)
 
     def _random_event_loot(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.random_event_loot(self._item, found)
+        loot = self.fact(RANDOM_EVENT_LOOT)
+        if loot is None:
+            self.version.problem("random_event_loot was not read: a random event boss's loot is given no source")
+            return
+        rewards.random_event_loot(loot, self._item, found)
 
     def _worship(self, found: dict[str, list[ItemSource]]) -> None:
         if self.totems is not None:
             rewards.worship(self.totems, self._map, self._item, found)
 
-    def _ability_drops(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.ability_drops(self.version.problem, self._item, found)
+    def _away_candy(self, found: dict[str, list[ItemSource]]) -> None:
+        candy = self.fact(AWAY_CANDY_TALENT)
+        if candy is None:
+            self.version.problem("away_candy_talent was not read: the talent's Time Candy is given no source")
+        elif self.talents is not None:
+            rewards.away_candy_talent(candy, self.talents, self._item, found)
+
+    def _star_sign_drops(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.signs is not None:
+            rewards.star_sign_drops(self.signs, self._item, found)
 
     def _birthday_gift(self, found: dict[str, list[ItemSource]]) -> None:
         if self.gifts is not None and self.talents is not None:

@@ -402,6 +402,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Lab Rotation/data.json",
+  "revid": 104901,
+  "summary": "Lab Rotation: the chips, the jewels and the weekly roll, drawn from the game",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Lab Rotation/sandbox",
+  "revid": 104902,
+  "summary": "Lab Rotation: draft reading the game's roll",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Laboratory/doc",
   "revid": 103479,
   "summary": "What this module is, and where its help is",
@@ -459,6 +471,12 @@
   "title": "Module:MasterclassDrops/data.json",
   "revid": 103951,
   "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Max Level",
+  "revid": 104919,
+  "summary": "Max Level: what raises a max level past its base, from a subject's data page",
   "how": "created by the bot"
  },
  {
@@ -525,6 +543,12 @@
   "title": "Module:Orion/doc",
   "revid": 103404,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Pacific Time",
+  "revid": 104900,
+  "summary": "Pacific time as the game's day turns, for pages that show dates",
   "how": "created by the bot"
  },
  {
@@ -820,6 +844,12 @@
   "revid": 102935,
   "summary": "Trap box tiers drawn as a sortable table (draft)",
   "how": "named in .claude/scratch/w39_sandbox.py"
+ },
+ {
+  "title": "Module:Update Schedule",
+  "revid": 104903,
+  "summary": "Update Schedule: how often a page's server readings are taken, the newest and the next",
+  "how": "created by the bot"
  },
  {
   "title": "Module:UpgradeVault/doc",
@@ -1320,6 +1350,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Lab Rotation",
+  "revid": 104904,
+  "summary": "Lab Rotation draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Lab Rotation/Changes",
+  "revid": 104905,
+  "summary": "Lab Rotation draft: what changes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Luminous Menagerie",
   "revid": 104700,
   "summary": "Luminous Menagerie: draft",
@@ -1329,6 +1371,12 @@
   "title": "User:BigCoight/sandbox/Masterclass Drops",
   "revid": 103961,
   "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Max Level/Divinity",
+  "revid": 104921,
+  "summary": "Max Level draft",
   "how": "created by the bot"
  },
  {
@@ -1738,6 +1786,12 @@
   "revid": 102939,
   "summary": "Trap Data drawn from the trap box tiers (sandbox)",
   "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Update Schedule",
+  "revid": 104911,
+  "summary": "Update Schedule draft",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/W23/Farming",

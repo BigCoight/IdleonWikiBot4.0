@@ -141,6 +141,32 @@ them, or by hand. The ticks are kept in
 on the first step left. "Facts captured" means every fact's history holds the
 build: run `facts-history` after the update.
 
+### Pictures and animations
+
+`update` does not cut the animated pictures. After it, run:
+
+```bash
+python -m idleonwikibot sprites --version 1.24
+```
+
+It writes the monsters, the NPCs and the scenery, each animation in the order
+its code shows it (the frame rules are read from the build's code), plus
+`Coins.gif` with every coin the build has, and the shops and Killroy cut from
+their maps. `update-checklist` then lists, in part 6b, every animation whose
+wiki file is older than the export, and any NPC no wiki file names yet. Send
+them, after a dry run and a go:
+
+```bash
+python -m idleonwikibot wiki-animations --version 1.24 --upload
+```
+
+Which wiki file each exported animation goes to is
+`overrides/wiki/animation_files.toml`; a new NPC is one line there. A new
+vendor is one `[[cut]]` in `overrides/wiki/shop_cuts.toml` (its map, the
+keeper's animation, its box in map pixels and its wiki file); the cut refuses
+a box its keeper no longer stands in. After uploading, rerun
+`python -m idleonwikibot.core.wiki.asset_files` so the tables find the new files.
+
 ### Publishing from the app
 
 The changelog, the changed subjects' data pages and the images go to the wiki

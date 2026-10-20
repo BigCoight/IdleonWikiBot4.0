@@ -87,3 +87,39 @@ page = "Breeding"
 family = "World 4"
 text = "+25% Lumi gains once the Breeding Arena's Crucible reaches this bonus"
 evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", 14) is 1 once DNSM.CalcTalentMAP.arenaCruc passes 14; LumiGainRate adds 25 times it as a percentage."
+
+[[bonus]]
+key = "bun_v"
+name = "Deathbringer Pack"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "+5 Ribbons every day"
+evidence = "The daily ribbons add min(5, 5 * BundlesReceived.bun_v) and the rank-up chance 15 * BundlesReceived.bun_v / 100 (screen formulas DailyRibbons and RibbonRankChance); the bundle's banner (bun_v.png) names it and reads +5 Ribbons every day."
+
+[[bonus]]
+key = "ban_f"
+name = "Paradise Pack"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "+5 Ribbons every day"
+evidence = "The daily ribbons add min(5, 5 * BundlesReceived.ban_f) (screen formula DailyRibbons); the bundle's banner (ban_f.png) names it and reads +5 Ribbons every day."
+
+[[bonus]]
+key = "ban_a"
+name = "5th Birthday Bundle"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "All daily ribbons earned are +1 rank higher"
+evidence = "Each daily ribbon gains a rank when BundlesReceived.ban_a >= 1 (screen formula RibbonRankBonus); the bundle's banner (ban_a.png) names it and reads the same."
+
+[[bonus]]
+key = "ArcMultBon"
+name = "Arcane Crystal Bonus"
+system = "Arcane Cultist"
+page = "Arcane Cultist"
+family = "Account"
+text = "The current map's Arcane Crystal multiplier, which grows with the kills on that map"
+evidence = "ArcaneType(\"ArcaneMapMulti_bon\", t) is DNSM.ArcMultBon[t]: for each of the map's bonuses (MapBon[map]), min(ArcaneMapMulti_bonMAX, ArcaneMapMulti(kills)); the game calls it the Arcane Crystal bonus (\"The max Arcane Crystal bonus is +$x higher\")."

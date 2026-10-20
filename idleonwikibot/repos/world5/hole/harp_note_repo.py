@@ -2,22 +2,37 @@
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.models.world5.hole.harp import HarpNote
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+
+#: A note's picture, which the harp draws by the note's number.
+NOTE_PICTURE = re.compile(r"assets/data/HoleHarpNote(\d+)\.png")
 
 
 class HarpNoteRepo(Repository[HarpNote]):
     """The ten harp notes, keyed by position.
 
-    Names only, from `overrides/tables/hole_tables.toml`. The game ships the harp's
-    mechanics and never a note's name, so there is nothing here to read from a
-    section, and no section is declared.
+    Names from `overrides/tables/hole_tables.toml`: the game ships the harp's
+    mechanics and a picture per note, never a note's name. The pictures are the
+    check: a build shipping more or fewer notes than the names is reported.
     """
 
-    sections = ()
+    sections = ("_assets",)
     category = "Worlds/5/Hole"
 
     def build(self) -> None:
-        for index, name in enumerate(load("hole_tables").get("harp_notes", [])):
-            self.add(str(index), HarpNote(index=index, name=str(name)))
+        names = [str(name) for name in load("hole_tables").get("harp_notes", [])]
+        for index, name in enumerate(names):
+            self.add(str(index), HarpNote(index=index, name=name))
+        if not self.sections_present():
+            return
+        pictures = {int(found.group(1)) for one in self.section()
+                    if (found := NOTE_PICTURE.fullmatch(str(one.get("id", ""))))}
+        if pictures and pictures != set(range(len(names))):
+            self.version.problem(
+                f"hole_tables.toml names {len(names)} harp notes; the build draws {len(pictures)} "
+                f"(HoleHarpNote{min(pictures)} to {max(pictures)})"
+            )

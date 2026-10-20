@@ -46,6 +46,13 @@ class SailingIslandRepo(Repository[SailingIsland]):
                 f"{len(paths)} route(s); they are joined by position"
             )
 
+        # The game ships one spare row past the last island; more than that is an
+        # island the names do not cover, fewer a name with no island.
+        if not len(names) <= len(rows) <= len(names) + 1:
+            self.version.problem(
+                f"IslandInfo holds {len(rows)} row(s) and sailing_islands names "
+                f"{len(names)} island(s), one spare row aside"
+            )
         for index, row in enumerate(rows):
             box = boxes[index] if index < len(boxes) else []
             route = paths[index] if index < len(paths) else []

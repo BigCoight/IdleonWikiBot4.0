@@ -32,6 +32,7 @@ from functools import cache
 from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, scaling_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
@@ -97,6 +98,12 @@ class System:
     brace: str = ""
     #: Where ``mark``, ``brace`` and ``counter`` hold for some rows only: ``field=value``.
     mark_where: str = ""
+    #: The wiki's names for the pages of a system the game shows over several
+    #: (Superbits, Duperbits, Zuperbits), by page from 0; ``pages_from`` is the
+    #: repository holding each row's ``page`` by the row's place. The row's
+    #: system then reads "System (Page)".
+    pages: tuple[str, ...] = ()
+    pages_from: str = ""
     #: The row's curve for ``$`` where its screen computes one from the level
     #: (``dollar_curve``, from the system's fill repository).
     dollar: str = ""
@@ -119,7 +126,7 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
     raw = load("bonus_systems")
     systems: dict[str, System] = {}
     for entry in raw.get("system", []):
-        one = System(**entry)
+        one = System(**{**entry, "pages": tuple(entry.get("pages", ()))})
         if one.repository in systems:
             raise ValueError(f"bonus_systems: {one.repository} has two entries")
         systems[one.repository] = one
@@ -153,6 +160,18 @@ def _cased(text: str) -> str:
 
 #: The game's blank in a text column: nothing is written there.
 BLANK = "_"
+
+
+def _paged(source: Source, system: System, place: int | None, label: str) -> str:
+    """The system's label with the page its row sits on, where the system names its pages."""
+    by_name = {one.__name__: one for one in all_repositories()}
+    if place is None or system.pages_from not in by_name:
+        return label
+    held = source.repo(by_name[system.pages_from]).get(str(place))
+    page = getattr(held, "page", None)
+    if not isinstance(page, int) or not 0 <= page < len(system.pages):
+        return label
+    return f"{label} ({system.pages[page]})"
 
 
 def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
@@ -378,6 +397,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         system = systems.get(bonus.repository, System(bonus.repository, bonus.repository))
         # A system whose entries differ by row writes them as `{field}` (NamedBonusRepo).
         label, page = _filled(system.system, row, 0), _filled(system.page, row, 0)
+        if system.pages_from:
+            label = _paged(source, system, places.get(bonus.repository, {}).get(bonus.key), label)
         if bonus.repository == "ItemRepo":
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
@@ -459,6 +480,17 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["item"] = base
         out[names[bonus]] = entry
     return out, names
+
+
+def grant_entries(source: Source, stat: StatBonus) -> dict[str, dict[str, Any]]:
+    """Each of one stat's bonuses as :func:`bonus_entries` draws it, by the grant's
+    term, with its ``name``, ``repository`` and ``key``."""
+    entries, names = bonus_entries(source, [stat])
+    return {
+        grant.term: {**entries[names[_identity(grant)]], "name": names[_identity(grant)],
+                     "repository": grant.repository, "key": grant.key}
+        for grant in stat.grants if _identity(grant) in names
+    }
 
 
 def _worn_text(row: dict[str, Any]) -> str:
@@ -784,6 +816,11 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     }
 
 
+#: The game's vial bottle and the overlay drawn over the item in it.
+VIAL_BOTTLE = "assets/data/aVials1.png"
+VIAL_OVERLAY = "assets/data/aVialsOverlay1.png"
+
+
 class Bonuses(Subject):
     """``Module:Bonuses/data.json``'s keys as they stand: Module:Bonuses reads them by
     name, and the page has no tables."""
@@ -791,4 +828,6 @@ class Bonuses(Subject):
     def module_keys(self) -> dict[str, Any]:
         found = _payload(self.source, self.version)
         found.pop("_generated", None)
+        # A vial is drawn as the game draws it: its bottle, the item, the bottle's overlay.
+        found["vial"] = {"bottle": asset_file(VIAL_BOTTLE) or "", "overlay": asset_file(VIAL_OVERLAY) or ""}
         return found

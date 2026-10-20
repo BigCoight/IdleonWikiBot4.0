@@ -37,6 +37,7 @@ from __future__ import annotations
 import functools
 from typing import Any
 
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -166,7 +167,8 @@ def _pictures() -> dict[tuple[str, str], dict[str, Any]]:
     for entry in load("world_feature_pictures").get("picture", []):
         found[(str(entry["area"]), str(entry["feature"]))] = (
             {"noPicture": True} if entry.get("none") else
-            {"file": str(entry["file"]), **({"link": str(entry["link"])} if "link" in entry else {})})
+            {"file": str(entry["file"]) if "file" in entry else asset_file(str(entry["asset"])) or "",
+             **({"link": str(entry["link"])} if "link" in entry else {})})
     return found
 
 

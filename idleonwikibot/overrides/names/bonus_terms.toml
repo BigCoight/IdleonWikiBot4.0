@@ -78,6 +78,8 @@
 # the player's own state and needs no entry, unless the slot is the level of an
 # upgrade the game lists: then it is a `save` source (`Gaming[2]`, the Sprout
 # Speed fertilizer upgrade).
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
 
 # --- Calls with no dispatch -------------------------------------------------
 
@@ -479,6 +481,15 @@ evidence = "Thingies(\"LegendPTS_bonus\", t) reads CustomLists.LegendTalents[t].
 
 [[source]]
 call = "Thingies"
+dispatch = "LoreEpiBon"
+key = 1
+repository = "TomeEpilogueBonusRepo"
+match = "#position"
+text = "bonus"
+evidence = "Thingies(\"LoreEpiBon\", t) returns DNSM.LoreEpiBon[max(0, t)], filled from CustomLists.Spelunky[20] and [21] at position t: the Tome's epilogue bonus t."
+
+[[source]]
+call = "Thingies"
 dispatch = "OrbletMarketBonus"
 key = 1
 repository = "OrbletMarketUpgradeRepo"
@@ -530,6 +541,41 @@ repository = "NamedBonusRepo"
 match = "#key"
 text = "text"
 evidence = "Thingies(\"Have_ban_m\") is whether the Gem Shop bundle ban_m is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "bun_v"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "BundlesReceived.bun_v is whether the Gem Shop bundle bun_v is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "ban_f"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "BundlesReceived.ban_f is whether the Gem Shop bundle ban_f is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "ban_a"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "BundlesReceived.ban_a is whether the Gem Shop bundle ban_a is owned; named in named_bonuses.toml."
+
+[[source]]
+table = "ArcMultBon"
+repository = "NamedBonusRepo"
+match = "#all"
+where = "key=ArcMultBon"
+text = "text"
+evidence = "DNSM.ArcMultBon[t] is the current map's Arcane Crystal multiplier for its bonus t, the slot computed from the stat; named in named_bonuses.toml."
 
 [[source]]
 call = "MenagerieStuff"
@@ -981,6 +1027,15 @@ evidence = "FarmingStuffs(\"StickerBonus\", t): Research[9][t]*CustomLists.Resea
 
 [[source]]
 call = "Summoning2"
+dispatch = "BonusAmountcook"
+key = 1
+repository = "CookingMasteryRepo"
+match = "index"
+text = "text"
+evidence = "Summoning2(\"BonusAmountcook\", t, 99) is Cooking Mastery flavour t's bonus: ExpRateCook multiplies flavours 0, 1, 2, 4 and 5, the daily ribbons add floor(min(3, flavour 3 / 100 + random)) ranks."
+
+[[source]]
+call = "Summoning2"
 dispatch = "MeritocBonusz"
 key = 1
 repository = "MeritocracyBonusRepo"
@@ -1392,6 +1447,14 @@ repository = "ConstructionBuildingRepo"
 match = "#position"
 text = "bonus"
 evidence = "TowerInfo[b] is building b's level for the 27 buildings: Library Checkout Speed adds 5 * TowerInfo[1], the Talent Book Library's +{% Checkout Refresh Speed, its bonusIncrement 5."
+
+[[source]]
+save = "Atoms"
+key = 0
+repository = "AtomColliderRepo"
+match = "#position"
+text = "description"
+evidence = "Atoms[a] is atom a's level: WorkbenchStuff(\"TotalGildedSlots\") adds min(Atoms[6], 1), a trimmed slot once Nitrogen (atom 6) is levelled."
 
 [[source]]
 save = "Breeding"

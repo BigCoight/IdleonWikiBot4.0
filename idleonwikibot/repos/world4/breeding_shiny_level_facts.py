@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.menagerie_max_levels import (
+    MENAGERIE_MAX_LEVELS,
+    SHINY_RULE,
+)
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_shiny_level import BreedingShinyLevel
 from idleonwikibot.repos.base import Repository
 
 RULE, ASKED = "SpecialPassives", "REQ"
 
-#: The levels past 1: the ``"Lv"`` count tests 19 thresholds, so level 20 is
-#: the last.
-LEVELS = range(2, 21)
+#: The last level before the Luminous Menagerie: the ``"Lv"`` count tests 19
+#: thresholds. A build with the Menagerie reads its top from ``menagerie_max_levels``.
+BEFORE_MENAGERIE = 20
 
 
 class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):
@@ -21,12 +25,22 @@ class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):
     "Lv")``, which is bound to the level below the one reached.
     """
     category = "Worlds/4"
+    #: A build before the Menagerie has no ``menagerie_max_levels``.
+    facts_optional = True
+
+    def _top(self) -> int:
+        """The highest shiny level: the rule's base and the Menagerie unlock's levels."""
+        unlocks = self.fact(MENAGERIE_MAX_LEVELS)
+        held = unlocks.rules.get(SHINY_RULE) if unlocks is not None else None
+        if held is None or held.base is None:
+            return BEFORE_MENAGERIE
+        return held.base + sum(one.times for one in held.sources)
 
     def build(self) -> None:
         rules = self.rules(BREEDING_RULES)
         if rules is None:
             return
-        for level in LEVELS:
+        for level in range(2, self._top() + 1):
             bindings = {"Breeding(...)": lambda *_args, below=level - 1: below, "DNSM": {"h": {}}}
             try:
                 days = rules[RULE].run(ASKED, 0, 0, bindings=bindings)

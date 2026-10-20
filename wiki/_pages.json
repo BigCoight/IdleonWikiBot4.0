@@ -1778,5 +1778,25 @@
  {
   "file": "Data_Pack_Mule_Hard_Items.wiki",
   "title": "Data:Pack Mule Hard Items"
+ },
+ {
+  "file": "Module_Lab_Rotation.lua",
+  "title": "Module:Lab Rotation"
+ },
+ {
+  "file": "Template_Lab_Rotation.wiki",
+  "title": "Template:Lab Rotation"
+ },
+ {
+  "file": "Module_Pacific_Time.lua",
+  "title": "Module:Pacific Time"
+ },
+ {
+  "file": "Module_Update_Schedule.lua",
+  "title": "Module:Update Schedule"
+ },
+ {
+  "file": "Module_Max_Level.lua",
+  "title": "Module:Max Level"
  }
 ]

@@ -30,10 +30,10 @@ local p = T.subject('SkillMastery', {})
 -- Words kept in capitals when the game's capitals are drawn in sentence case.
 local CAPITALS = { EXP = true, LV = true, DMG = true, AFK = true, XP = true }
 
--- Where a skill's page and icon are, where they are not "<Name>" and
--- "File:<Name> Skill Icon.png".
+-- Where a skill's page is, where it is not "<Name>". A skill's icon is its row's
+-- `icon`, the wiki file of the game's sprite; "<Name> Skill Icon.png" where the wiki
+-- holds none yet.
 local PAGE = { Chopping = 'Choppin' }
-local ICON = { Smithing = 'Smithing.png', Chopping = 'Choppin Skill Icon.png' }
 
 local ROMAN = { 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X' }
 
@@ -43,7 +43,11 @@ local function amount(value)
 end
 
 local skill_names = {}
-for _, skill in ipairs(T.rows('SkillMastery', 'skills')) do skill_names[skill.name:upper()] = skill.name end
+local skill_icons = {}
+for _, skill in ipairs(T.rows('SkillMastery', 'skills')) do
+    skill_names[skill.name:upper()] = skill.name
+    skill_icons[skill.name] = (skill.icon and skill.icon ~= '') and skill.icon or nil
+end
 
 -- The game's capitals in sentence case: the first word's first letter capital,
 -- the rest lower, except the words in CAPITALS and the skills' names. A letter
@@ -231,7 +235,7 @@ local function sneak_table(frame, caption, collapsed)
 end
 
 local function icon(name, size)
-    local file = ICON[name] or (name .. ' Skill Icon.png')
+    local file = skill_icons[name] or (name .. ' Skill Icon.png')
     return '[[File:' .. file .. '|link=' .. (PAGE[name] or name) .. (size or '') .. ']]'
 end
 

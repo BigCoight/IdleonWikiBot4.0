@@ -26,11 +26,18 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.animation_files import wiki_file_of
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
+from idleonwikibot.facts.world7.menagerie_max_levels import (
+    CORAL_RULE,
+    MENAGERIE_MAX_LEVELS,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
@@ -95,13 +102,18 @@ def _with_cost(row: dict[str, Any]) -> dict[str, Any]:
 
 def _corals(source: Source) -> list[dict[str, Any]]:
     fills = source.repo(CoralReefFillFacts).as_list
+    unlocks = source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+    raised = unlocks.rules.get(CORAL_RULE) if unlocks is not None else None
     out = []
     for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
         text = said(one.desc)
         if PLACEHOLDER.match(text):
             continue
         row: dict[str, Any] = {
-            "index": at, "text": text, "maxLevel": one.max_level,
+            "index": at, "text": text,
+            # The coral a Menagerie unlock raises: its max level with the unlock, its own kept.
+            **({"maxLevel": max_level(source, CORAL_RULE)["most"], "ownMaxLevel": one.max_level}
+               if raised is not None and raised.row == at else {"maxLevel": one.max_level}),
             "costBase": one.cost_base, "costGrowth": one.cost_scaling,
             "costFormula": geometric(float(one.cost_base), float(one.cost_scaling)),
             "perLevel": {fill.mark: fill.per_level for fill in fills if fill.coral == at and fill.per_level},
@@ -168,11 +180,16 @@ def _dancing(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-#: Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
-#: drawn as the reef's picture of it: the wiki's files of both, by i.
-FISH_FILES = {0: "Coral Fishy Yellow.gif", 2: "Coral Fishy Purple.gif", 3: "Coral Fishy Green.gif",
-              4: "Coral Fishy Grey.gif", 1: "Coral Fishy Orange.gif"}
-CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png", 1: "Carnation Coral.png"}
+#: Fish i is drawn by the game as its Fishie<i> animation, as the export writes it.
+FISH_SPIN = "Scenery/Sprites/Scenery3/Fishie{}.gif"
+#: Each coral's name on the wiki, by its place: the game draws corals only as pictures and names none.
+CORAL_NAMES = {0: "Brain Coral", 1: "Carnation Coral", 2: "Anemone Coral", 3: "Pillar Coral", 4: "Paragorgia Coral"}
+
+
+def coral_file(at: int) -> str:
+    """A coral's picture: the wiki file holding the game's ``ReefA<n>`` sprite, else the wiki's own
+    art under the coral's name (Brain, Anemone, Pillar and Paragorgia are drawn so on 1.23)."""
+    return asset_file(f"assets/data/ReefA{at}.png") or (f"{CORAL_NAMES[at]}.png" if at in CORAL_NAMES else "")
 
 
 def _figure(value: float) -> str:
@@ -206,16 +223,31 @@ class CoralReef(Subject):
     # A note's `after` is a line under the game's text.
     kid = Table("kid_rows", key="number")
     dancing = Table("dancing_rows", key="number")
-    corals = Table("coral_list", key="index", notes=False)
+    corals = Table("coral_list", key="index", notes=False, files={"file": "{coral_picture}"})
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """What raises a coral's max level past its own (:mod:`core.wiki.max_levels`), where a build has it."""
+        unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+        if unlocks is None or CORAL_RULE not in unlocks.rules:
+            # A build before the Menagerie raises nothing: the entry is there, empty.
+            return {"coral": None}
+        held = max_level(self.source, CORAL_RULE)
+        named = CORAL_NAMES.get(held["row"], f"Coral {held['row'] + 1}")
+        return {"coral": {**held, "appliesTo": [named]}}
 
     def fish_rows(self) -> list[dict[str, Any]]:
         return _fish(self.source)
 
     def fish_picture(self, one: dict[str, Any]) -> str:
-        return FISH_FILES.get(int(one["index"]), "")
+        """The wiki file the manifest uploads the fish's animation as."""
+        return wiki_file_of(FISH_SPIN.format(int(one["index"]))) or ""
 
     def coral_picture(self, one: dict[str, Any]) -> str:
-        return CORAL_FILES.get(int(one["index"]), "")
+        return coral_file(int(one["index"]))
 
     def kid_rows(self) -> list[dict[str, Any]]:
         out = []

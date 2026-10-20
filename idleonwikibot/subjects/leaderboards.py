@@ -12,6 +12,7 @@ import functools
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.schedule import update_values
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
@@ -68,7 +69,16 @@ class Leaderboards(Subject):
         ],
     )
 
+    updates = Table("_no_rows", key="key", notes=False, values="update_values")
+
     # -- readings -----------------------------------------------------------
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def update_values(self) -> dict[str, Any]:
+        """How often the readings are taken and the newest one (:mod:`core.wiki.schedule`)."""
+        return update_values(one.taken for one in self._rows)
 
     @functools.cached_property
     def _rows(self) -> list[LeaderboardHistory]:

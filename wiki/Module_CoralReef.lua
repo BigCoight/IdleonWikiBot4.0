@@ -140,8 +140,6 @@ local function figure(value)
 end
 
 -- Coral i is drawn as the reef's picture of it: the wiki's file of it, by i.
-local CORAL_FILES = { [0] = 'Brain Coral.png', [2] = 'Anemone Coral.png', [3] = 'Pillar Coral.png',
-    [4] = 'Paragorgia Coral.png' }
 
 -- A coral's levels and what each unlocks, folded into its Bonus cell.
 -- A table inside a coral's bonus: a table at every width, never cards in a card.
@@ -181,7 +179,7 @@ function p.corals(frame)
         local bonus = T.text(one.text, fill)
         if one.levels then bonus = bonus .. '<br/>\n' .. levelList(frame, one) .. '\n' end
         rows[#rows + 1] = { key = key, cells = {
-            coral = (CORAL_FILES[one.index] and ('[[File:' .. CORAL_FILES[one.index] .. '|link=|40px]] ') or '') .. name,
+            coral = ((one.file and one.file ~= '') and ('[[File:' .. one.file .. '|link=|40px]] ') or '') .. name,
             bonus = bonus, max = figure(one.maxLevel), cost = figure(one.costBase),
             growth = figure(one.costGrowth), costs = nextCost(one),
         }, maxLevel = one.maxLevel }
