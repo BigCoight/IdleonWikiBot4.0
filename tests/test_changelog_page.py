@@ -141,3 +141,23 @@ def test_a_row_carries_its_picture_where_the_wiki_holds_one() -> None:
     drawn = cp.system(page, repo, set(), export, Pictures(frozenset({"Moai Head.png"})))
     assert drawn is not None
     assert drawn["new"][0]["picture"] == "Moai Head.png"
+
+
+def test_a_system_the_build_brings_is_marked_and_leads_its_area() -> None:
+    def page(slug: str) -> Page:
+        return Page(kind="data", slug=slug, title=slug, category="Worlds/7",
+                    rows=[RowLine(kind="added", title="a", key="a", fields=(FieldLine("Cost", ABSENT, "2"),))])
+
+    slugs = ["ArmoryUpgradeRepo", "MenagerieRankRepo"]
+    pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
+    diff = ExportDiff("1.22", "1.23", repos=[RepoDiff(name=one, added=["a"], rows={"a": {"cost": 2}}) for one in slugs])
+    built = cp.data_page(pages, diff, {}, arrived=frozenset({"MenagerieRankRepo"}))
+    systems = built.page["areas"][0]["systems"]
+    assert [(one["name"], one.get("arrived", False)) for one in systems] == [
+        ("MenagerieRankRepo", True), ("ArmoryUpgradeRepo", False)
+    ]
+
+
+def test_a_field_repeating_the_rows_name_is_dropped() -> None:
+    drawn = _system((FieldLine("Name", ABSENT, "Moai Head"), FieldLine("Bonus", ABSENT, "x")), {"name": "Moai Head"})
+    assert drawn["new"][0]["fields"] == [{"label": "Bonus", "after": "x"}]  # type: ignore[index]

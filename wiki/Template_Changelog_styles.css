@@ -59,6 +59,21 @@
 	min-width: 0;
 }
 
+.cl-cols.cl-one {
+	grid-template-columns: 1fr;
+}
+
+.cl-one .cl-col {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	column-gap: 24px;
+	align-items: start;
+}
+
+.cl-one .cl-col-head {
+	grid-column: 1 / -1;
+}
+
 .cl-col-head {
 	margin: 10px 0 8px;
 	font-weight: bold;
@@ -99,6 +114,50 @@
 
 .cl-before {
 	color: var(--contrast-3);
+}
+
+/* What the build brings: a system new to the game, and a new row in a system
+   that was already there. */
+.cl-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background-color: var(--note, #1f9fb0);
+	color: var(--base-1);
+	font-size: 75%;
+	font-weight: bold;
+	letter-spacing: 0.05em;
+	vertical-align: middle;
+}
+
+.cl-arrivals {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 8px;
+	margin: 0.5em 0 1.5em;
+}
+
+.cl-arrivals-head {
+	grid-column: 1 / -1;
+	font-size: 115%;
+	font-weight: bold;
+}
+
+.cl-card-arrived {
+	border: 2px solid var(--note, #1f9fb0);
+}
+
+.cl-system.cl-arrived {
+	border: 2px solid var(--note, #1f9fb0);
+}
+
+.cl-col-new {
+	color: var(--note, #1f9fb0);
+}
+
+.cl-row.cl-new {
+	border-left: 3px solid var(--note, #1f9fb0);
 }
 
 @media (max-width: 850px) {

@@ -444,6 +444,8 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
             fields.append({"label": where, "inside": inside})
         else:
             fields += inside
+    # A field saying only the row's own name repeats its heading.
+    fields = [one for one in fields if not (one.get("after") == name and one.get("before", name) == name)]
     if row.kind == "changed" and not fields:
         return None
     if drawn.item:
@@ -497,13 +499,17 @@ def data_page(
     held_back: Mapping[str, str],
     export: Mapping[str, Any] | None = None,
     pictures: Pictures | None = None,
+    arrived: frozenset[str] = frozenset(),
 ) -> Built:
     """The build's data page: areas in registry order, each holding its systems.
+
+    A system the newer build brings is marked ``arrived`` and leads its area.
 
     Args:
         pages: The patch as the changelog's pages (whole values, names resolved).
         diff: The data comparison the pages were built from, for whole rows.
         held_back: The repositories :func:`held` holds back.
+        arrived: The repositories with no rows on the older build.
     """
     repos = {one.name: one for one in diff.repos}
     gameplay = marking().gameplay
@@ -516,8 +522,12 @@ def data_page(
         drawn = system(page, repos[page.slug], undecided, export, pictures)
         if drawn is None:
             continue
+        if page.slug in arrived:
+            drawn["arrived"] = True
         areas.setdefault(area(page.category), []).append(drawn)
         count += 1
+    for systems in areas.values():
+        systems.sort(key=lambda one: not one.get("arrived"))
     return Built(
         page={
             "_generated": {"from": pages.new_version},
@@ -568,13 +578,12 @@ def build(report: Changelog, names: Names, pictures: Pictures | None = None) -> 
     if not isinstance(diff, ExportDiff):
         raise ValueError(f"{report.old.label} -> {report.new.label} has no data comparison: {diff}")
     old, new = problems_of(report.old), problems_of(report.new)
-    held_back = held(
-        [one.name for one in diff.repos if one.touched],
-        old or {},
-        new or {}, row_counts(report.old), row_counts(report.new), report.old.label, report.new.label
-    )
+    touched = [one.name for one in diff.repos if one.touched]
+    old_rows = row_counts(report.old)
+    held_back = held(touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label)
+    arrived = frozenset(name for name in touched if not old_rows.get(name))
     built = data_page(
-        report.pages(value_limit=None, names=names), diff, held_back, report.new.read(Artefact.DATA), pictures
+        report.pages(value_limit=None, names=names), diff, held_back, report.new.read(Artefact.DATA), pictures, arrived
     )
     built.unchecked = [one.label for one, found in ((report.old, old), (report.new, new)) if found is None]
     return built
