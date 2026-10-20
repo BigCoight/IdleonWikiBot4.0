@@ -380,6 +380,13 @@ def test_a_handed_over_page_is_kept_with_its_manifest_entry(tmp_path: Path) -> N
     assert kept.count({"title": "Template:CookingStore", "file": path.name}) == 1
 
 
+def test_a_module_doc_is_wikitext_and_the_manifest_keeps_its_layout(tmp_path: Path) -> None:
+    folder = _folder(tmp_path)
+    assert handover.save_local("Module:Cooking/doc", "x", folder).name == "Module_Cooking_doc.wiki"
+    kept = (folder / "_pages.json").read_text(encoding="utf-8")
+    assert kept == json.dumps(json.loads(kept), indent=1, ensure_ascii=False, sort_keys=True) + "\n"
+
+
 def test_a_stray_file_is_named_by_the_folder_check(tmp_path: Path) -> None:
     folder = _folder(tmp_path)
     (folder / "Cooking-data.json").write_text("{}", encoding="utf-8")
