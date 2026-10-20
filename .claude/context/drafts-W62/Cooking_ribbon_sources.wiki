@@ -1,0 +1,13 @@
+Daily ribbons are given from these sources:
+{{BonusModifiers|title=Daily Ribbons|stat=Daily Ribbons}}
+* ''Deathbringer Pack'' [[Gem_Shop#Rotating_Packs|Gem Shop]] bundle (+5/day)
+
+When daily ribbons are gained, they also have a chance to upgrade to a higher rank. Ribbons start at rank 1 and will roll to upgrade to the next rank until they fail, this can happen up to rank 8. <br>
+The chance to upgrade is capped at 65% and is increased by:
+{{BonusModifiers|title=Ribbon Rank Up Chance|stat=Ribbon Rank Up Chance}}
+* Base upgrade chance - 10%
+* ''Deathbringer Pack'' Gem Shop bundle - 15%
+
+Daily ribbons can then gain more ranks from:
+{{BonusModifiers|title=Ribbon Bonus Ranks|stat=Ribbon Bonus Ranks}}
+

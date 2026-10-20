@@ -1,0 +1,1440 @@
+Red is removed, green added, grey context. The module's draft is [[Module:Lab Rotation/sandbox]]; its output is on [[User:BigCoight/sandbox/Lab Rotation]].
+
+== Weeks that change (of the next 101) ==
+{| class="wikitable"
+! Week !! Chip 1 !! Chip 2 !! Jewel
+|-
+| 2965 || Galvanic Nanochip || <span style="background:#fdd">Galvanic Motherboard/Omega Motherboard</span><br><span style="background:#dfd">Galvanic Motherboard</span> || <span style="background:#fdd">Pyrite Pyramite/Pure Opal Rhombol</span><br><span style="background:#dfd">Pure Opal Rhombol/Pyrite Pyramite</span>
+|-
+| 2967 || Grounded Software || Galvanic Software || <span style="background:#fdd">Emerald Rhombol/North Winds Jewel</span><br><span style="background:#dfd">Emerald Rhombol</span>
+|-
+| 2974 || Galvanic Motherboard || Galvanic Software || <span style="background:#fdd">Pyrite Pyramite/Pure Opal Rhombol</span><br><span style="background:#dfd">Pure Opal Rhombol/Pyrite Pyramite</span>
+|-
+| 2981 || Conductive Motherboard || Grounded Nanochip || <span style="background:#fdd">Pyrite Rhombol/Pure Opal Navette</span><br><span style="background:#dfd">Pure Opal Navette/Pyrite Rhombol</span>
+|-
+| 2984 || Conductive Processor || Grounded Processor || <span style="background:#fdd">Pyrite Navette/Pure Opal Rhinestone</span><br><span style="background:#dfd">Pure Opal Rhinestone/Pyrite Navette</span>
+|-
+| 2992 || Conductive Nanochip || Silkrode Nanochip || <span style="background:#fdd">Emerald Rhombol/North Winds Jewel</span><br><span style="background:#dfd">Emerald Rhombol</span>
+|-
+| 2996 || Conductive Processor || <span style="background:#fdd">Galvanic Nanochip/Omega Nanochip</span><br><span style="background:#dfd">Omega Nanochip/Galvanic Nanochip</span> || Black Diamond Ulthurite
+|-
+| 2997 || Potato Chip || Grounded Processor || <span style="background:#fdd">Pyrite Rhombol/Pure Opal Navette</span><br><span style="background:#dfd">Pure Opal Navette/Pyrite Rhombol</span>
+|-
+| 2998 || Grounded Nanochip || Silkrode Software || <span style="background:#fdd">Emerald Navette/Eternal Energy Jewel</span><br><span style="background:#dfd">Emerald Navette</span>
+|-
+| 3001 || Galvanic Nanochip || Conductive Nanochip || <span style="background:#fdd">Emerald Navette/Eternal Energy Jewel</span><br><span style="background:#dfd">Emerald Navette</span>
+|-
+| 3004 || Conductive Software || Galvanic Motherboard || <span style="background:#fdd">Pyrite Rhombol/Pure Opal Navette</span><br><span style="background:#dfd">Pure Opal Navette/Pyrite Rhombol</span>
+|-
+| 3006 || Galvanic Motherboard || Wood Chip || <span style="background:#fdd">Pyrite Navette/Pure Opal Rhinestone</span><br><span style="background:#dfd">Pure Opal Rhinestone/Pyrite Navette</span>
+|-
+| 3010 || Grounded Nanochip || <span style="background:#fdd">Galvanic Motherboard/Omega Motherboard</span><br><span style="background:#dfd">Galvanic Motherboard</span> || Black Diamond Rhinestone
+|-
+| 3015 || Conductive Motherboard || Galvanic Motherboard || <span style="background:#fdd">Pyrite Rhombol/Pure Opal Navette</span><br><span style="background:#dfd">Pure Opal Navette/Pyrite Rhombol</span>
+|-
+| 3016 || Galvanic Nanochip || Chocolatey Chip || <span style="background:#fdd">Emerald Rhombol/North Winds Jewel</span><br><span style="background:#dfd">Emerald Rhombol</span>
+|-
+| 3025 || Conductive Processor || Conductive Nanochip || <span style="background:#fdd">Pyrite Pyramite/Pure Opal Rhombol</span><br><span style="background:#dfd">Pure Opal Rhombol/Pyrite Pyramite</span>
+|-
+| 3030 || Galvanic Motherboard || Galvanic Motherboard || <span style="background:#fdd">Emerald Rhinestone/Deadly Wrath Jewel</span><br><span style="background:#dfd">Emerald Rhinestone</span>
+|-
+| 3035 || Grounded Software || <span style="background:#fdd">Conductive Processor/Silkrode Processor</span><br><span style="background:#dfd">Silkrode Processor/Conductive Processor</span> || Sapphire Rhinestone
+|-
+| 3044 || Conductive Motherboard || Galvanic Software || <span style="background:#fdd">Emerald Navette/Eternal Energy Jewel</span><br><span style="background:#dfd">Emerald Navette</span>
+|-
+| 3049 || Grounded Processor || Wood Chip || <span style="background:#fdd">Pyrite Rhombol/Pure Opal Navette</span><br><span style="background:#dfd">Pure Opal Navette/Pyrite Rhombol</span>
+|-
+| 3054 || Grounded Processor || Conductive Processor || <span style="background:#fdd">Pyrite Pyramite/Pure Opal Rhombol</span><br><span style="background:#dfd">Pure Opal Rhombol/Pyrite Pyramite</span>
+|-
+| 3060 || Grounded Processor || <span style="background:#fdd">Galvanic Nanochip/Omega Nanochip</span><br><span style="background:#dfd">Omega Nanochip/Galvanic Nanochip</span> || Emerald Pyramite
+|-
+| 3061 || Galvanic Motherboard || <span style="background:#fdd">Conductive Processor/Silkrode Processor</span><br><span style="background:#dfd">Silkrode Processor/Conductive Processor</span> || Amethyst Rhinestone
+|}
+
+== Template:Lab Rotation ==
+{| class="wikitable" style="width:100%"
+|- style="color:#777"
+| <code>Some weeks might have 2 types of chips/jewels in a single slot, to buy the second chip/jewel the [[File:Emporium_Laboratory_Bling.png&#124;link=Sneaking#Laboratory_Bling&#124;32px]][[Sneaking#Laboratory_Bling&#124;Laboratory Bling]] upgrade must be bought from [[Sneaking]].</code>
+|- style="background:#fdd"
+| <code>&lt;includeonly&gt;&#123;&#124; class=&quot;wikitable&quot; width=&quot;100%&quot;</code>
+|- style="background:#fdd"
+| <code>&#124;+ Chip Repository Rotation (&lt;span class=&quot;plainlinks&quot;&gt;[&#123;&#123;fullurl:&#123;&#123;FULLPAGENAME&#125;&#125;&#124;action=purge&#125;&#125; refresh])&lt;/span&gt;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>! Start Date !! Chip 1 !! Chip 2 !! Jewel</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;&#125;&lt;/includeonly&gt;&lt;noinclude&gt;&#123;&#124; class=&quot;wikitable wikitable-sortable&quot; width=&quot;100%&quot; data-sortable-options=&quot;Chocolatey Chip&quot;</code>
+|- style="background:#fdd"
+| <code>&#124;+ Chip Repository Rotation (&lt;span class=&quot;plainlinks&quot;&gt;[&#123;&#123;fullurl:&#123;&#123;FULLPAGENAME&#125;&#125;&#124;action=purge&#125;&#125; refresh])&lt;/span&gt;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>! Start Date !! Chip 1 !! Chip 2 !! Jewel</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=-1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=-1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=-1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=-1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=1&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=1&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=2&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=2&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=2&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=2&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=3&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=3&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=3&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=3&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=4&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=4&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=4&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=4&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=5&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=5&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=5&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=5&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=6&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=6&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=6&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=6&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=7&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=7&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=7&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=7&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=8&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=8&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=8&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=8&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=9&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=9&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=9&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=9&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=10&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=10&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=10&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=10&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=11&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=11&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=11&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=11&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=12&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=12&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=12&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=12&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=13&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=13&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=13&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=13&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=14&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=14&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=14&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=14&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=15&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=15&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=15&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=15&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=16&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=16&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=16&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=16&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=17&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=17&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=17&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=17&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=18&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=18&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=18&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=18&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=19&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=19&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=19&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=19&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=20&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=20&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=20&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=20&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=21&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=21&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=21&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=21&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=22&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=22&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=22&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=22&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=23&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=23&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=23&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=23&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=24&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=24&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=24&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=24&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=25&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=25&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=25&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=25&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=26&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=26&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=26&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=26&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=27&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=27&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=27&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=27&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=28&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=28&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=28&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=28&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=29&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=29&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=29&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=29&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=30&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=30&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=30&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=30&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=31&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=31&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=31&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=31&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=32&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=32&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=32&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=32&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=33&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=33&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=33&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=33&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=34&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=34&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=34&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=34&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=35&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=35&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=35&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=35&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=36&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=36&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=36&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=36&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=37&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=37&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=37&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=37&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=38&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=38&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=38&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=38&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=39&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=39&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=39&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=39&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=40&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=40&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=40&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=40&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=41&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=41&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=41&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=41&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=42&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=42&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=42&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=42&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=43&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=43&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=43&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=43&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=44&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=44&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=44&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=44&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=45&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=45&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=45&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=45&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=46&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=46&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=46&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=46&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=47&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=47&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=47&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=47&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=48&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=48&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=48&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=48&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=49&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=49&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=49&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=49&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=50&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=50&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=50&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=50&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=51&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=51&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=51&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=51&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=52&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=52&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=52&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=52&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=53&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=53&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=53&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=53&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=54&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=54&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=54&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=54&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=55&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=55&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=55&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=55&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=56&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=56&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=56&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=56&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=57&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=57&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=57&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=57&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=58&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=58&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=58&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=58&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=59&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=59&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=59&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=59&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=60&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=60&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=60&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=60&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=61&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=61&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=61&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=61&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=62&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=62&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=62&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=62&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=63&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=63&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=63&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=63&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=64&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=64&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=64&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=64&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=65&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=65&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=65&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=65&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=66&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=66&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=66&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=66&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=67&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=67&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=67&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=67&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=68&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=68&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=68&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=68&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=69&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=69&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=69&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=69&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=70&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=70&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=70&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=70&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=71&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=71&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=71&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=71&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=72&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=72&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=72&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=72&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=73&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=73&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=73&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=73&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=74&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=74&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=74&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=74&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=75&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=75&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=75&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=75&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=76&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=76&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=76&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=76&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=77&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=77&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=77&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=77&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=78&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=78&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=78&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=78&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=79&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=79&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=79&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=79&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=80&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=80&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=80&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=80&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=81&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=81&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=81&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=81&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=82&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=82&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=82&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=82&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=83&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=83&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=83&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=83&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=84&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=84&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=84&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=84&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=85&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=85&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=85&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=85&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=86&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=86&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=86&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=86&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=87&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=87&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=87&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=87&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=88&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=88&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=88&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=88&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=89&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=89&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=89&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=89&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=90&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=90&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=90&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=90&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=91&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=91&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=91&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=91&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=92&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=92&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=92&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=92&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=93&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=93&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=93&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=93&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=94&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=94&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=94&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=94&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=95&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=95&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=95&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=95&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=96&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=96&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=96&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=96&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=97&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=97&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=97&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=97&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=98&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=98&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=98&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=98&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;-</code>
+|- style="background:#fdd"
+| <code>&#124; &#123;&#123;#invoke:Lab Rotation&#124;date&#124;offset=99&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=1&#124;offset=99&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=2&#124;offset=99&#125;&#125; &#124;&#124; &#123;&#123;#invoke:Lab Rotation&#124;what&#124;slot=3&#124;offset=99&#125;&#125;</code>
+|- style="background:#fdd"
+| <code>&#124;&#125;</code>
+|- style="background:#dfd"
+| <code>&lt;includeonly&gt;&#123;&#123;#invoke:Lab Rotation&#124;table&#124;weeks=2&#124;from=0&#125;&#125;&lt;/includeonly&gt;&lt;noinclude&gt;&#123;&#123;#invoke:Lab Rotation&#124;table&#124;weeks=101&#124;from=-1&#125;&#125;</code>
+|- style="color:#777"
+| <code>&lt;/noinclude&gt;</code>
+|-
+| …
+|}
+
+== Module:Lab Rotation ==
+{| class="wikitable" style="width:100%"
+|- style="color:#777"
+| <code>local Random = require(&quot;Module:Random&quot;)</code>
+|- style="background:#fdd"
+| <code>local Data = require(&quot;Module:Lab Rotation/Data&quot;)</code>
+|- style="background:#dfd"
+| <code>local T = require(&quot;Module:GameTable&quot;)</code>
+|- style="background:#dfd"
+| <code>local Pacific = require(&quot;Module:Pacific Time&quot;)</code>
+|- style="color:#777"
+| <code></code>
+|-
+| …
+|- style="color:#777"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- The number of seconds in a week.</code>
+|- style="background:#fdd"
+| <code>local SECONDS_PER_WEEK = 604800</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- The format to display dates in.</code>
+|- style="background:#fdd"
+| <code>local DATE_FORMAT = &quot;%x&quot;</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>local CHIP_PREFIX = &quot;Lab - &quot;</code>
+|- style="background:#fdd"
+| <code>local JEWEL_PREFIX = &quot;Console Jewel &quot;</code>
+|- style="background:#dfd"
+| <code>--- The data page this module reads: the chips, the jewels and the week&#x27;s rule, from the game.</code>
+|- style="background:#dfd"
+| <code>local SUBJECT = &quot;Lab Rotation&quot;</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>local loaded = nil</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- The rule, the chips and the jewels, read once per page.</code>
+|- style="background:#dfd"
+| <code>--- @return &#123; rule: table, chips: table[], jewels: table[] &#125;</code>
+|- style="background:#dfd"
+| <code>local function data()</code>
+|- style="background:#dfd"
+| <code>    if not loaded then</code>
+|- style="background:#dfd"
+| <code>        loaded = &#123;</code>
+|- style="background:#dfd"
+| <code>            rule = T.values(SUBJECT, &quot;roll&quot;),</code>
+|- style="background:#dfd"
+| <code>            chips = T.rows(SUBJECT, &quot;chips&quot;),</code>
+|- style="background:#dfd"
+| <code>            jewels = T.rows(SUBJECT, &quot;jewels&quot;),</code>
+|- style="background:#dfd"
+| <code>        &#125;</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return loaded</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="color:#777"
+| <code></code>
+|-
+| …
+|- style="color:#777"
+| <code>local function getCurrentWeek()</code>
+|- style="background:#fdd"
+| <code>    return math.floor(os.time() / SECONDS_PER_WEEK)</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Checks whether the table contains the item.</code>
+|- style="background:#fdd"
+| <code>--- @generic T</code>
+|- style="background:#fdd"
+| <code>--- @param tbl T[] The table</code>
+|- style="background:#fdd"
+| <code>--- @param item T The item to search for</code>
+|- style="background:#fdd"
+| <code>--- @return boolean</code>
+|- style="background:#fdd"
+| <code>local function contains(tbl, item)</code>
+|- style="background:#dfd"
+| <code>    return math.floor(os.time() / data().rule.weekSeconds)</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- The row named `item`, from the chips or the jewels.</code>
+|- style="background:#dfd"
+| <code>--- @param item string</code>
+|- style="background:#dfd"
+| <code>--- @return table&#124;nil, boolean</code>
+|- style="background:#dfd"
+| <code>local function find(item)</code>
+|- style="color:#777"
+| <code>    item = item:lower()</code>
+|- style="background:#fdd"
+| <code>    for _, e in ipairs(tbl) do</code>
+|- style="background:#fdd"
+| <code>        if item == e:lower() then</code>
+|- style="background:#fdd"
+| <code>            return true</code>
+|- style="background:#fdd"
+| <code>        end</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code>    return false</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Checks whether the item is a chip.</code>
+|- style="background:#fdd"
+| <code>--- @param item string The item to check</code>
+|- style="background:#fdd"
+| <code>--- @return boolean</code>
+|- style="background:#fdd"
+| <code>local function isChip(item)</code>
+|- style="background:#fdd"
+| <code>    return contains(Data.chips, item)</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Checks whether the item is a jewel.</code>
+|- style="background:#fdd"
+| <code>--- @param item string The item to check</code>
+|- style="background:#fdd"
+| <code>--- @return boolean</code>
+|- style="background:#fdd"
+| <code>local function isJewel(item)</code>
+|- style="background:#fdd"
+| <code>    return contains(Data.jewels, item)</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Formats a week into its date string.</code>
+|- style="background:#dfd"
+| <code>    for _, list in ipairs(&#123; &quot;chips&quot;, &quot;jewels&quot; &#125;) do</code>
+|- style="background:#dfd"
+| <code>        for _, row in ipairs(data()[list]) do</code>
+|- style="background:#dfd"
+| <code>            if row.name:lower() == item then</code>
+|- style="background:#dfd"
+| <code>                return row, list == &quot;jewels&quot;</code>
+|- style="background:#dfd"
+| <code>            end</code>
+|- style="background:#dfd"
+| <code>        end</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return nil, false</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- Formats a week into the Pacific time it starts at.</code>
+|- style="color:#777"
+| <code>--- @param week integer</code>
+|-
+| …
+|- style="color:#777"
+| <code>local function formatDate(week)</code>
+|- style="background:#fdd"
+| <code>    local abz = math.abs(week)</code>
+|- style="background:#fdd"
+| <code>    local timestamp = abz * SECONDS_PER_WEEK</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local day = tonumber(os.date(&quot;%d&quot;, week * SECONDS_PER_WEEK))</code>
+|- style="background:#fdd"
+| <code>    local month = os.date(&quot;%B&quot;, week * SECONDS_PER_WEEK)</code>
+|- style="background:#fdd"
+| <code>    local year = os.date(&quot;%Y&quot;, week * SECONDS_PER_WEEK)</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local suffix</code>
+|- style="background:#fdd"
+| <code>    if day == 1 or day == 21 or day == 31 then</code>
+|- style="background:#fdd"
+| <code>        suffix = &quot;st&quot;</code>
+|- style="background:#fdd"
+| <code>    elseif day == 2 or day == 22 then</code>
+|- style="background:#fdd"
+| <code>        suffix = &quot;nd&quot;</code>
+|- style="background:#fdd"
+| <code>    elseif day == 3 or day == 23 then</code>
+|- style="background:#fdd"
+| <code>        suffix = &quot;rd&quot;</code>
+|- style="background:#fdd"
+| <code>    else</code>
+|- style="background:#fdd"
+| <code>        suffix = &quot;th&quot;</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    return string.format(&quot;%d%s %s, %d&quot;, day, suffix, month, year)</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Generates a random number.</code>
+|- style="background:#fdd"
+| <code>--- @param seed integer The seed</code>
+|- style="background:#fdd"
+| <code>--- @param upper_bound integer The upper bound</code>
+|- style="background:#dfd"
+| <code>    return Pacific.format(week * data().rule.weekSeconds)</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- The game&#x27;s roll: `floor(scale * draw) mod pool` for one seed.</code>
+|- style="background:#dfd"
+| <code>local function roll(seed, pool)</code>
+|- style="background:#dfd"
+| <code>    return math.floor(Random:new(seed):rand() * data().rule.rollScale) % pool</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- What a slot rolls in a week, before the swap: the index in its list, from 0.</code>
+|- style="background:#dfd"
+| <code>--- @param week integer</code>
+|- style="background:#dfd"
+| <code>--- @param slot integer 1 and 2 are chips, 3 the jewel</code>
+|- style="color:#777"
+| <code>--- @return integer</code>
+|- style="background:#fdd"
+| <code>local function generateRandomNumber(seed, upper_bound)</code>
+|- style="background:#fdd"
+| <code>    local random = math.floor(Random:new(seed):rand() * 1000)</code>
+|- style="background:#fdd"
+| <code>    return upper_bound and (random % upper_bound) or random</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Gets the item that appears in the specified slot during the specified week.</code>
+|- style="background:#dfd"
+| <code>local function rolled(week, slot)</code>
+|- style="background:#dfd"
+| <code>    local d = data()</code>
+|- style="background:#dfd"
+| <code>    local r = d.rule</code>
+|- style="background:#dfd"
+| <code>    local pool = (slot == 3) and #d.jewels or (slot == 1) and (#d.chips - r.chipOneShort) or #d.chips</code>
+|- style="background:#dfd"
+| <code>    local base = week + r.slotStep * (slot - 1)</code>
+|- style="background:#dfd"
+| <code>    local item = roll(week + r.slotSeeds[slot], pool)</code>
+|- style="background:#dfd"
+| <code>    local before, after = roll(base - 1, pool), roll(base + 1, pool)</code>
+|- style="background:#dfd"
+| <code>    if item == before then</code>
+|- style="background:#dfd"
+| <code>        for n = 1, r.rerollAttempts do</code>
+|- style="background:#dfd"
+| <code>            local again = roll(base + r.rerollStep * n, pool)</code>
+|- style="background:#dfd"
+| <code>            if again ~= before and again ~= after then</code>
+|- style="background:#dfd"
+| <code>                return again</code>
+|- style="background:#dfd"
+| <code>            end</code>
+|- style="background:#dfd"
+| <code>        end</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return item</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- Gets what a slot shows in a week: one entry, or two where Laboratory Bling decides.</code>
+|- style="background:#dfd"
+| <code>--- Each entry is a row (`name`, `file`) with `why`, the reason it shows, where there is one.</code>
+|- style="color:#777"
+| <code>--- @param week integer The week</code>
+|-
+| …
+|- style="color:#777"
+| <code>function p._getItem(week, slot)</code>
+|- style="background:#fdd"
+| <code>    local choices = (slot == 3) and Data.jewels or Data.chips</code>
+|- style="background:#fdd"
+| <code>    local numChoices = (slot == 1) and #choices - 10 or #choices</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local seed = week + ((slot - 1) * 500)</code>
+|- style="background:#fdd"
+| <code>    local item = generateRandomNumber(seed, numChoices)</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local prevItem = generateRandomNumber(seed - 1, numChoices)</code>
+|- style="background:#fdd"
+| <code>    if prevItem == item then</code>
+|- style="background:#fdd"
+| <code>        local nextItem = generateRandomNumber(seed + 1, numChoices)</code>
+|- style="background:#fdd"
+| <code>        while item == prevItem or item == nextItem do</code>
+|- style="background:#fdd"
+| <code>            seed = seed + 765</code>
+|- style="background:#fdd"
+| <code>            item = generateRandomNumber(seed, numChoices)</code>
+|- style="background:#fdd"
+| <code>        end</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    -- Lua indices start at 1</code>
+|- style="background:#fdd"
+| <code>    item = item + 1</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local ret = &#123;&#125;</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    -- Generate alternative items for Jade Emporium-exclusive jewels.</code>
+|- style="background:#fdd"
+| <code>    --</code>
+|- style="background:#fdd"
+| <code>    -- Note: The game currently has a bug which causes chips to be rerolled</code>
+|- style="background:#fdd"
+| <code>    -- as well as jewels if the bonus isn&#x27;t unlocked. Once the bug is fixed,</code>
+|- style="background:#fdd"
+| <code>    -- remove the commented from the line below and delete this note.</code>
+|- style="background:#fdd"
+| <code>    if (item &gt;= 19 and item &lt;= 21) or (item &gt;= 22 and item &lt;= 24) then</code>
+|- style="background:#fdd"
+| <code>        local alt = math.max(1, item - 10)</code>
+|- style="background:#fdd"
+| <code>        if alt &lt;= #choices then</code>
+|- style="background:#fdd"
+| <code>            table.insert(ret, choices[alt])</code>
+|- style="background:#fdd"
+| <code>        end</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    table.insert(ret, choices[item])</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    return ret</code>
+|- style="background:#dfd"
+| <code>    local d = data()</code>
+|- style="background:#dfd"
+| <code>    local list = (slot == 3) and d.jewels or d.chips</code>
+|- style="background:#dfd"
+| <code>    local row = list[rolled(week, slot) + 1]</code>
+|- style="background:#dfd"
+| <code>    if row.swapWhen == &quot;always&quot; then</code>
+|- style="background:#dfd"
+| <code>        local shown = list[row.swap + 1]</code>
+|- style="background:#dfd"
+| <code>        return &#123; &#123; name = shown.name, file = shown.file, why = string.format(</code>
+|- style="background:#dfd"
+| <code>            &quot;The roll is %s, which the Chip Repository never sells; it shows %s, %d places earlier in the list.&quot;,</code>
+|- style="background:#dfd"
+| <code>            row.name, shown.name, row.index - shown.index) &#125; &#125;</code>
+|- style="background:#dfd"
+| <code>    elseif row.swapWhen == &quot;withoutBling&quot; then</code>
+|- style="background:#dfd"
+| <code>        local shown = list[row.swap + 1]</code>
+|- style="background:#dfd"
+| <code>        return &#123;</code>
+|- style="background:#dfd"
+| <code>            &#123; name = row.name, file = row.file, why = string.format(&quot;Shown with %s bought (Jade Emporium).&quot;, d.rule.bling) &#125;,</code>
+|- style="background:#dfd"
+| <code>            &#123; name = shown.name, file = shown.file, why = string.format(&quot;Shown without %s.&quot;, d.rule.bling) &#125;,</code>
+|- style="background:#dfd"
+| <code>        &#125;</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return &#123; &#123; name = row.name, file = row.file &#125; &#125;</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- One slot&#x27;s entries as wikitext, each with its tooltip where it has a reason.</code>
+|- style="background:#dfd"
+| <code>local function entries(frame, items, size)</code>
+|- style="background:#dfd"
+| <code>    local ret = mw.html.create(&quot;div&quot;)</code>
+|- style="background:#dfd"
+| <code>    for i, item in ipairs(items) do</code>
+|- style="background:#dfd"
+| <code>        if i &gt; 1 then</code>
+|- style="background:#dfd"
+| <code>            ret:wikitext(&quot;&lt;br&gt;&quot;)</code>
+|- style="background:#dfd"
+| <code>        end</code>
+|- style="background:#dfd"
+| <code>        local span = ret:tag(&quot;span&quot;):addClass(&quot;lab-rotation-item&quot;)</code>
+|- style="background:#dfd"
+| <code>            :wikitext(string.format(&quot;[[File:%s&#124;%s]] %s&quot;, item.file, size, item.name))</code>
+|- style="background:#dfd"
+| <code>        if item.why then</code>
+|- style="background:#dfd"
+| <code>            span:wikitext(frame:expandTemplate(&#123; title = &quot;Tooltip&quot;, args = &#123; item.why, &quot;*&quot; &#125; &#125;))</code>
+|- style="background:#dfd"
+| <code>        end</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return tostring(ret)</code>
+|- style="color:#777"
+| <code>end</code>
+|-
+| …
+|- style="color:#777"
+| <code>function p.what(frame)</code>
+|- style="background:#fdd"
+| <code>    return p._what(frame.args)</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Module entry point for querying what items are currently in the shop.</code>
+|- style="background:#fdd"
+| <code>--- @param args &#123; slot: integer, week?: integer, offset?: integer &#125;</code>
+|- style="background:#fdd"
+| <code>--- @return string</code>
+|- style="background:#fdd"
+| <code>function p._what(args)</code>
+|- style="background:#dfd"
+| <code>    local args = frame.args</code>
+|- style="color:#777"
+| <code>    local offset = tonumber(args.offset) or 0</code>
+|-
+| …
+|- style="color:#777"
+| <code>    local slot = tonumber(args.slot) or 1</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local prefix = (slot == 3) and JEWEL_PREFIX or CHIP_PREFIX</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    assert(slot ~= nil, &#x27;&quot;slot&quot; is undefined&#x27;)</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local ret = mw.html.create(&quot;div&quot;)</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local items = p._getItem(week + offset, slot)</code>
+|- style="background:#fdd"
+| <code>    for i, item in ipairs(items) do</code>
+|- style="background:#fdd"
+| <code>        local content = &quot;[[File:&quot; .. prefix .. item .. &quot;.png&#124;32px]] &quot; .. item</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>        if i &gt; 1 then</code>
+|- style="background:#fdd"
+| <code>            ret:wikitext(&quot;&lt;br&gt;&quot;)</code>
+|- style="background:#fdd"
+| <code>        end</code>
+|- style="background:#fdd"
+| <code>        ret:tag(&quot;span&quot;):addClass(&quot;lab-rotation-item&quot;):wikitext(content)</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    return tostring(ret)</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code>    return entries(frame, p._getItem(week + offset, slot), &quot;32px&quot;)</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- Module entry point for querying what items are currently in the shop.</code>
+|- style="background:#dfd"
+| <code>--- @param args &#123; slot: integer, week?: integer, offset?: integer &#125;</code>
+|- style="background:#dfd"
+| <code>--- @return string</code>
+|- style="background:#dfd"
+| <code>function p._what(args)</code>
+|- style="background:#dfd"
+| <code>    return p.what(&#123; args = args, expandTemplate = function(_, t) return &quot;&quot; end &#125;)</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- The most weeks `when` looks ahead.</code>
+|- style="background:#dfd"
+| <code>local SEARCH_WEEKS = 520</code>
+|- style="color:#777"
+| <code></code>
+|-
+| …
+|- style="color:#777"
+| <code>--- @param frame table</code>
+|- style="background:#fdd"
+| <code>--- @return string&#124;osdate</code>
+|- style="background:#dfd"
+| <code>--- @return string</code>
+|- style="color:#777"
+| <code>function p.when(frame)</code>
+|-
+| …
+|- style="color:#777"
+| <code>--- @param args &#123; [1]: string &#125;</code>
+|- style="background:#fdd"
+| <code>--- @return string&#124;osdate</code>
+|- style="background:#dfd"
+| <code>--- @return string</code>
+|- style="color:#777"
+| <code>function p._when(args)</code>
+|- style="background:#fdd"
+| <code>    local item = args[1]:lower()</code>
+|- style="background:#fdd"
+| <code>    local slots = isChip(item) and &#123;1, 2&#125; or isJewel(item) and &#123;3&#125; or nil</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    assert(slots ~= nil, &quot;Invalid item name: &quot; .. item)</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local week = getCurrentWeek()</code>
+|- style="background:#fdd"
+| <code>    while true do</code>
+|- style="background:#dfd"
+| <code>    local row, jewel = find(args[1])</code>
+|- style="background:#dfd"
+| <code>    assert(row ~= nil, &quot;Invalid item name: &quot; .. args[1])</code>
+|- style="background:#dfd"
+| <code>    if row.swapWhen == &quot;always&quot; then</code>
+|- style="background:#dfd"
+| <code>        return &quot;Never sold in the Chip Repository&quot;</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    local slots = jewel and &#123; 3 &#125; or row.slots</code>
+|- style="background:#dfd"
+| <code>    local now = getCurrentWeek()</code>
+|- style="background:#dfd"
+| <code>    for week = now, now + SEARCH_WEEKS do</code>
+|- style="color:#777"
+| <code>        for _, slot in ipairs(slots) do</code>
+|- style="background:#fdd"
+| <code>            local items = p._getItem(week, slot)</code>
+|- style="background:#fdd"
+| <code>            if contains(items, item) then</code>
+|- style="background:#fdd"
+| <code>                local ret = mw.html.create(&quot;div&quot;)</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>                ret:tag(&quot;div&quot;):wikitext(formatDate(week))</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>                if week == getCurrentWeek() then</code>
+|- style="background:#fdd"
+| <code>                    ret:tag(&quot;div&quot;):wikitext(&quot;Currently Available&quot;)</code>
+|- style="background:#fdd"
+| <code>                else</code>
+|- style="background:#fdd"
+| <code>                    ret:tag(&quot;span&quot;):tag(&quot;span&quot;):wikitext(&quot;(in &quot;):done():tag(&quot;time&quot;):addClass(&quot;countdown-timer&quot;):attr(</code>
+|- style="background:#fdd"
+| <code>                        &quot;data-timestamp&quot;,</code>
+|- style="background:#fdd"
+| <code>                        week * SECONDS_PER_WEEK</code>
+|- style="background:#fdd"
+| <code>                    ):attr(&quot;data-mode&quot;, &quot;labeled&quot;):attr(&quot;data-min-unit&quot;, &quot;d&quot;):done():tag(&quot;span&quot;):wikitext(&quot;)&quot;)</code>
+|- style="background:#dfd"
+| <code>            for _, item in ipairs(p._getItem(week, slot)) do</code>
+|- style="background:#dfd"
+| <code>                if item.name == row.name then</code>
+|- style="background:#dfd"
+| <code>                    local ret = mw.html.create(&quot;div&quot;)</code>
+|- style="background:#dfd"
+| <code>                    ret:tag(&quot;div&quot;):wikitext(formatDate(week))</code>
+|- style="background:#dfd"
+| <code>                    if week == now then</code>
+|- style="background:#dfd"
+| <code>                        ret:tag(&quot;div&quot;):wikitext(&quot;Currently Available&quot;)</code>
+|- style="background:#dfd"
+| <code>                    else</code>
+|- style="background:#dfd"
+| <code>                        ret:tag(&quot;span&quot;):tag(&quot;span&quot;):wikitext(&quot;(in &quot;):done():tag(&quot;time&quot;):addClass(&quot;countdown-timer&quot;):attr(</code>
+|- style="background:#dfd"
+| <code>                            &quot;data-timestamp&quot;,</code>
+|- style="background:#dfd"
+| <code>                            week * data().rule.weekSeconds</code>
+|- style="background:#dfd"
+| <code>                        ):attr(&quot;data-mode&quot;, &quot;labeled&quot;):attr(&quot;data-min-unit&quot;, &quot;d&quot;):done():tag(&quot;span&quot;):wikitext(&quot;)&quot;)</code>
+|- style="background:#dfd"
+| <code>                    end</code>
+|- style="background:#dfd"
+| <code>                    return tostring(ret)</code>
+|- style="color:#777"
+| <code>                end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>                return tostring(ret)</code>
+|- style="background:#fdd"
+| <code>            -- week is the time!</code>
+|- style="background:#fdd"
+| <code>            -- &lt;div&gt;</code>
+|- style="background:#fdd"
+| <code>            --  &lt;span&gt;formatDate(week)&lt;/span&gt;</code>
+|- style="background:#fdd"
+| <code>            -- &lt;time data-timestamp=&quot;week*&gt;&lt;/time&gt;</code>
+|- style="background:#fdd"
+| <code>            -- &lt;/div&gt;</code>
+|- style="background:#fdd"
+| <code>            -- return formatDate(week)</code>
+|- style="color:#777"
+| <code>            end</code>
+|- style="color:#777"
+| <code>        end</code>
+|- style="background:#fdd"
+| <code>        week = week + 1</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code>end</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Module entry point for querying when an item will be available next.</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return &quot;Not in the next &quot; .. SEARCH_WEEKS .. &quot; weeks&quot;</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- Template entry point for the date a week starts.</code>
+|- style="color:#777"
+| <code>--- @param frame table The template frame</code>
+|- style="background:#fdd"
+| <code>--- @return string&#124;osdate</code>
+|- style="background:#dfd"
+| <code>--- @return string</code>
+|- style="color:#777"
+| <code>function p.date(frame)</code>
+|-
+| …
+|- style="color:#777"
+| <code></code>
+|- style="background:#fdd"
+| <code>--- Template entry point for querying when an item will be available next.</code>
+|- style="background:#dfd"
+| <code>--- Module entry point for the date a week starts.</code>
+|- style="color:#777"
+| <code>--- @param args &#123; week?: integer, offset?: integer &#125;</code>
+|- style="background:#fdd"
+| <code>--- @return string&#124;osdate</code>
+|- style="background:#dfd"
+| <code>--- @return string</code>
+|- style="color:#777"
+| <code>function p._date(args)</code>
+|-
+| …
+|- style="color:#777"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- The rotation as one table: `weeks` rows from `from` weeks away (0 is this week).</code>
+|- style="background:#dfd"
+| <code>--- @param frame table</code>
+|- style="background:#dfd"
+| <code>--- @return string</code>
+|- style="background:#dfd"
+| <code>function p.table(frame)</code>
+|- style="background:#dfd"
+| <code>    local args = frame.args</code>
+|- style="background:#dfd"
+| <code>    local weeks = tonumber(args.weeks) or 100</code>
+|- style="background:#dfd"
+| <code>    local from = tonumber(args.from) or 0</code>
+|- style="background:#dfd"
+| <code>    local now = tonumber(args.week) or getCurrentWeek()</code>
+|- style="background:#dfd"
+| <code>    local out = &#123;</code>
+|- style="background:#dfd"
+| <code>        &#x27;&#123;&#124; class=&quot;wikitable&#x27; .. ((args.sortable == &quot;1&quot;) and &#x27; sortable&#x27; or &#x27;&#x27;) .. &#x27;&quot; width=&quot;100%&quot;&#x27;,</code>
+|- style="background:#dfd"
+| <code>        &#x27;&#124;+ Chip Repository Rotation (&lt;span class=&quot;plainlinks&quot;&gt;[&#x27;</code>
+|- style="background:#dfd"
+| <code>            .. tostring(mw.uri.fullUrl(mw.title.getCurrentTitle().prefixedText, &quot;action=purge&quot;))</code>
+|- style="background:#dfd"
+| <code>            .. &#x27; refresh]&lt;/span&gt;)&#x27;,</code>
+|- style="background:#dfd"
+| <code>        &quot;! Start (Pacific) !! Chip 1 !! Chip 2 !! Jewel&quot;,</code>
+|- style="background:#dfd"
+| <code>    &#125;</code>
+|- style="background:#dfd"
+| <code>    for week = now + from, now + from + weeks - 1 do</code>
+|- style="background:#dfd"
+| <code>        out[#out + 1] = &quot;&#124;-&quot;</code>
+|- style="background:#dfd"
+| <code>        out[#out + 1] = &quot;&#124; &quot; .. formatDate(week)</code>
+|- style="background:#dfd"
+| <code>            .. &quot; &#124;&#124; &quot; .. entries(frame, p._getItem(week, 1), &quot;32px&quot;)</code>
+|- style="background:#dfd"
+| <code>            .. &quot; &#124;&#124; &quot; .. entries(frame, p._getItem(week, 2), &quot;32px&quot;)</code>
+|- style="background:#dfd"
+| <code>            .. &quot; &#124;&#124; &quot; .. entries(frame, p._getItem(week, 3), &quot;32px&quot;)</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    out[#out + 1] = &quot;&#124;&#125;&quot;</code>
+|- style="background:#dfd"
+| <code>    local r = data().rule</code>
+|- style="background:#dfd"
+| <code>    if r.blingNote then</code>
+|- style="background:#dfd"
+| <code>        out[#out + 1] = string.format(&quot;&lt;small&gt;%s&#x27;s text: \&quot;%s\&quot; %s&lt;/small&gt;&quot;, r.bling, r.blingText, r.blingNote)</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return table.concat(out, &quot;\n&quot;)</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="color:#777"
+| <code>function p.display(frame)</code>
+|-
+| …
+|- style="color:#777"
+| <code></code>
+|- style="background:#dfd"
+| <code>--- One slot of the display box.</code>
+|- style="background:#dfd"
+| <code>local function displaySlot(label, items)</code>
+|- style="background:#dfd"
+| <code>    local result = &quot;&lt;div style=&#x27;display: flex; align-items: center; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 3px;&#x27;&gt;&quot;</code>
+|- style="background:#dfd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;min-width: 60px; font-weight: bold;&#x27;&gt;&quot; .. label .. &quot;&lt;/div&gt;&quot;</code>
+|- style="background:#dfd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;display: flex; flex-direction: column; gap: 5px;&#x27;&gt;&quot;</code>
+|- style="background:#dfd"
+| <code>    for _, item in ipairs(items) do</code>
+|- style="background:#dfd"
+| <code>        local note = item.why and (&quot;&#123;&#123;Tooltip&#124;&quot; .. item.why .. &quot;&#124;*&#125;&#125;&quot;) or &quot;&quot;</code>
+|- style="background:#dfd"
+| <code>        result = result .. string.format(</code>
+|- style="background:#dfd"
+| <code>            &quot;&lt;div&gt;[[File:%s&#124;24px&#124;link=]] &lt;span style=&#x27;color: #fff;&#x27;&gt;%s&lt;/span&gt;%s&lt;/div&gt;&quot;, item.file, item.name, note)</code>
+|- style="background:#dfd"
+| <code>    end</code>
+|- style="background:#dfd"
+| <code>    return result .. &quot;&lt;/div&gt;&lt;/div&gt;&quot;</code>
+|- style="background:#dfd"
+| <code>end</code>
+|- style="background:#dfd"
+| <code></code>
+|- style="color:#777"
+| <code>function p._display(args)</code>
+|-
+| …
+|- style="color:#777"
+| <code>    local week = tonumber(args.week) or getCurrentWeek()</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    local slot1Items = p._getItem(week + offset, 1)</code>
+|- style="background:#fdd"
+| <code>    local slot2Items = p._getItem(week + offset, 2)</code>
+|- style="background:#fdd"
+| <code>    local slot3Items = p._getItem(week + offset, 3)</code>
+|- style="color:#777"
+| <code></code>
+|-
+| …
+|- style="color:#777"
+| <code></code>
+|- style="background:#fdd"
+| <code>    result =</code>
+|- style="background:#fdd"
+| <code>        result ..</code>
+|- style="background:#fdd"
+| <code>        &quot;&lt;div style=&#x27;display: flex; align-items: center; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 3px;&#x27;&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;min-width: 60px; font-weight: bold;&#x27;&gt;Slot 1:&lt;/div&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;display: flex; flex-direction: column; gap: 5px;&#x27;&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    for i, item in ipairs(slot1Items) do</code>
+|- style="background:#fdd"
+| <code>        result =</code>
+|- style="background:#fdd"
+| <code>            result ..</code>
+|- style="background:#fdd"
+| <code>            string.format(</code>
+|- style="background:#fdd"
+| <code>                &quot;&lt;div&gt;[[File:%s%s.png&#124;24px&#124;link=]] &lt;span style=&#x27;color: #fff;&#x27;&gt;%s&lt;/span&gt;&lt;/div&gt;&quot;,</code>
+|- style="background:#fdd"
+| <code>                CHIP_PREFIX,</code>
+|- style="background:#fdd"
+| <code>                item,</code>
+|- style="background:#fdd"
+| <code>                item</code>
+|- style="background:#fdd"
+| <code>            )</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;/div&gt;&lt;/div&gt;&quot;</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    result =</code>
+|- style="background:#fdd"
+| <code>        result ..</code>
+|- style="background:#fdd"
+| <code>        &quot;&lt;div style=&#x27;display: flex; align-items: center; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 3px;&#x27;&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;min-width: 60px; font-weight: bold;&#x27;&gt;Slot 2:&lt;/div&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;display: flex; flex-direction: column; gap: 5px;&#x27;&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    for i, item in ipairs(slot2Items) do</code>
+|- style="background:#fdd"
+| <code>        result =</code>
+|- style="background:#fdd"
+| <code>            result ..</code>
+|- style="background:#fdd"
+| <code>            string.format(</code>
+|- style="background:#fdd"
+| <code>                &quot;&lt;div&gt;[[File:%s%s.png&#124;24px&#124;link=]] &lt;span style=&#x27;color: #fff;&#x27;&gt;%s&lt;/span&gt;&lt;/div&gt;&quot;,</code>
+|- style="background:#fdd"
+| <code>                CHIP_PREFIX,</code>
+|- style="background:#fdd"
+| <code>                item,</code>
+|- style="background:#fdd"
+| <code>                item</code>
+|- style="background:#fdd"
+| <code>            )</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;/div&gt;&lt;/div&gt;&quot;</code>
+|- style="background:#fdd"
+| <code></code>
+|- style="background:#fdd"
+| <code>    result =</code>
+|- style="background:#fdd"
+| <code>        result ..</code>
+|- style="background:#fdd"
+| <code>        &quot;&lt;div style=&#x27;display: flex; align-items: center; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 3px;&#x27;&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;min-width: 60px; font-weight: bold;&#x27;&gt;Slot 3:&lt;/div&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;div style=&#x27;display: flex; flex-direction: column; gap: 5px;&#x27;&gt;&quot;</code>
+|- style="background:#fdd"
+| <code>    for i, item in ipairs(slot3Items) do</code>
+|- style="background:#fdd"
+| <code>        result =</code>
+|- style="background:#fdd"
+| <code>            result ..</code>
+|- style="background:#fdd"
+| <code>            string.format(</code>
+|- style="background:#fdd"
+| <code>                &quot;&lt;div&gt;[[File:%s%s.png&#124;24px&#124;link=]] &lt;span style=&#x27;color: #fff;&#x27;&gt;%s&lt;/span&gt;&lt;/div&gt;&quot;,</code>
+|- style="background:#fdd"
+| <code>                JEWEL_PREFIX,</code>
+|- style="background:#fdd"
+| <code>                item,</code>
+|- style="background:#fdd"
+| <code>                item</code>
+|- style="background:#fdd"
+| <code>            )</code>
+|- style="background:#fdd"
+| <code>    end</code>
+|- style="background:#fdd"
+| <code>    result = result .. &quot;&lt;/div&gt;&lt;/div&gt;&quot;</code>
+|- style="background:#dfd"
+| <code>    result = result .. displaySlot(&quot;Slot 1:&quot;, p._getItem(week + offset, 1))</code>
+|- style="background:#dfd"
+| <code>    result = result .. displaySlot(&quot;Slot 2:&quot;, p._getItem(week + offset, 2))</code>
+|- style="background:#dfd"
+| <code>    result = result .. displaySlot(&quot;Slot 3:&quot;, p._getItem(week + offset, 3))</code>
+|- style="color:#777"
+| <code></code>
+|-
+| …
+|}
