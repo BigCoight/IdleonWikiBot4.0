@@ -1079,13 +1079,21 @@ def _guarding_animations(node: Node) -> tuple[str, ...]:
     """The animation names whose presence lets this call run.
 
     Read off the left of the ``&&`` the call hangs from, which is where the
-    minifier puts a guard. Nothing is inferred from position: a name is either
-    written into the list the guard tests or compared to ``getAnimation()``
-    outright.
+    minifier puts a guard, or the condition of the ``if`` whose body holds it
+    (``if ("Skulls" == getAnimation() || ...) { ... growTo(2, 2) }``). Nothing
+    is inferred from position: a name is either written into the list the guard
+    tests or compared to ``getAnimation()`` outright.
     """
     up: Node | None = node
     while up is not None and up.type != "pair":
         parent = up.parent
+        if parent is not None and parent.type == "if_statement":
+            condition = parent.child_by_field_name("condition")
+            body = parent.child_by_field_name("consequence")
+            if condition is not None and body is not None and body.start_byte <= node.start_byte < body.end_byte:
+                names = _animation_names(condition)
+                if names:
+                    return names
         if parent is not None and parent.type == "binary_expression":
             operator = parent.child_by_field_name("operator")
             left = parent.child_by_field_name("left")

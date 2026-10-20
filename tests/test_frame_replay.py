@@ -71,3 +71,13 @@ def test_build_122_has_no_second_coral_loop(extracted: Callable[[str], Version])
     assert rules is not None
     assert "CoralBoi" not in {one.animation for one in rules.rules}
     assert "Bandit_Bob" in {one.animation for one in rules.rules}
+
+
+def test_build_123_reads_the_shopkeepers_and_killroy(build: Source) -> None:
+    rules = build.repo(published(FRAME_RULES)).row()
+    assert rules is not None
+    by_name = {one.animation: one.checks for one in rules.rules}
+    assert (by_name["GrassShopKeep"][0].at, by_name["GrassShopKeep"][0].to) == ([3], [10, 4, 0, 2])
+    assert [(one.to, one.every) for one in by_name["DesShop"][1:]] == [([23], 1010), ([23], 870)]
+    assert by_name["W6shop"][0].every == 100 and by_name["Skull"][0].every == 1000
+    assert by_name["Skull"][-1].to == [1, 21]

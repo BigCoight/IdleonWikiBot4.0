@@ -144,7 +144,61 @@ SINE = Pieces(
     holes={"sineEvery": CLOCK, "sineCall": BIND, "sineStep": Int(1, 360)},
 )
 
-READERS = (NPC_DRAWN, CLOCKED, NPC_CLOCK, SCENERY_CLOCK, SCENERY3, SINE)
+#: The shopkeepers, each checked on every draw by the scenery behaviours.
+KEEPERS = Pieces(
+    anchor=(Literal("GrassShopKeep"), Literal("DesShop"), Literal("Shop4"), Literal("Shoppy7")),
+    pieces=(
+        f"{NOW} == $gkAt && (random.randomInt(1, $gkOdds) == 1 ? {SET}($gkTo)"
+        f" : random.randomInt(1, $gkOdds2) == 1 ? {SET}($gkTo2) : random.randomInt(1, $gkOdds3) == 1 ? {SET}($gkTo3)"
+        f" : {SET}($gkTo4))",
+        f"{NOW} == $gkAt && ($$$), {NOW} == $gkEnd && {SET}($gkBack), {NOW} == $gkEnd2 && {SET}($gkBack2)",
+        f'if ({SCENERY} "Shop4") {{ {NOW} == $s4At && (random.randomInt(1, $s4Odds) == 1 ? {SET}($s4To)'
+        f" : {SET}($s4Back)) }} else {{ $$$ }}",
+        f'if ({SCENERY} "DesShop") {{ {NOW} == $dsAt && (random.randomInt(1, $dsOdds) == 1 ? {SET}($dsTo)'
+        f" : random.randomInt(1, $dsOdds2) == 1 ? ({SET}($dsTo2), engine.runLater($dsWait2, function (e) {{ $dsBack2Who.actor.setCurrentFrame($dsBack2) }}, this.actor))"
+        f" : random.randomInt(1, $dsOdds3) == 1 ? ({SET}($dsTo3), engine.runLater($dsWait3, function (e) {{ $dsBack3Who.actor.setCurrentFrame($dsBack3) }}, this.actor))"
+        f" : {SET}($dsRest)) }} else {{ $$$ }}",
+        f'if ({SCENERY} "Shop") {{ {NOW} == $shopAt && (random.randomInt(1, $shopOdds) == 1 ? {SET}($shopTo)'
+        f" : random.randomInt(1, $shopOdds2) == 1 ? ({SET}($shopTo2), engine.runLater($shopWait2, function (e) {{ $shopBack2Who.actor.setCurrentFrame($shopBack2) }}, this.actor))"
+        f" : random.randomInt(1, $shopOdds3) == 1 ? ({SET}($shopTo3), engine.runLater($shopWait3, function (e) {{ $shopBack3Who.actor.setCurrentFrame($shopBack3) }}, this.actor))"
+        f" : ({SET}($shopTo4), engine.runLater($shopWait4, function (e) {{ $shopBack4Who.actor.setCurrentFrame($shopBack4) }}, this.actor))) }} else {{ $$$ }}",
+        f'this.actor.getAnimation() == "Shoppy7" ? {NOW} == $s7At ? random.randomInt(1, $s7Odds) == 1 ? {SET}($s7To)'
+        f" : random.randomInt(1, $s7Odds2) == 1 ? {SET}($s7To2) : random.randomInt(1, $s7Odds3) == 1 ? {SET}($s7To3)"
+        f" : random.randomInt(1, $s7Odds4) == 1 ? {SET}($s7To4) : {SET}($s7Back)"
+        f" : {NOW} == $s7End ? {SET}($s7Back2) : {NOW} == $s7End2 ? {SET}($s7Back3) : {NOW} == $s7End3 ? {SET}($s7Back4)"
+        f" : {NOW} == $s7Wait && random.randomInt(1, $s7Odds5) == 1 && {SET}($s7Woken) : $$$",
+    ),
+    holes={
+        **dict.fromkeys(("gkAt", "gkTo", "gkTo2", "gkTo3", "gkTo4", "gkEnd", "gkBack", "gkEnd2", "gkBack2", "s4At", "s4To", "s4Back", "dsAt", "dsTo", "dsTo2", "dsTo3", "dsRest", "shopAt", "shopTo", "shopTo2", "shopTo3", "shopTo4", "s7At", "s7To", "s7To2", "s7To3", "s7To4", "s7Back", "s7End", "s7Back2", "s7End2", "s7Back3", "s7End3", "s7Back4", "s7Wait", "s7Woken", "dsBack2", "dsBack3", "shopBack2", "shopBack3", "shopBack4"), FRAME),
+        **dict.fromkeys(("gkOdds", "gkOdds2", "gkOdds3", "s4Odds", "dsOdds", "dsOdds2", "dsOdds3", "shopOdds", "shopOdds2", "shopOdds3", "s7Odds", "s7Odds2", "s7Odds3", "s7Odds4", "s7Odds5"), ODDS),
+        **dict.fromkeys(("dsWait2", "dsWait3", "shopWait2", "shopWait3", "shopWait4"), CLOCK),
+        **dict.fromkeys(("dsBack2Who", "dsBack3Who", "shopBack2Who", "shopBack3Who", "shopBack4Who"), BIND),
+    },
+)
+
+#: The Spirit Village keeper and Killroy's head, on the fourth scenery behaviour's clocks.
+CLOCKED_SCENERY2 = Pieces(
+    anchor=(Literal("W6shop"), Literal("Skull")),
+    pieces=(
+        Each("engine.runPeriodically($s2Every, $s2Call, this.actor)"),
+        f'this.actor.getAnimation() == "W6shop" && ({NOW} == $w6At && random.randomInt(1, $w6Odds) == 1'
+        f" && {SET}($w6To), {NOW} == $w6At2 && random.randomInt(1, $w6Odds2) == 1"
+        f" && (random.randomInt(1, $w6Odds3) == 1 ? {SET}($w6To2) : {SET}($w6To3)))",
+        f"({NOW} == $skullRest || {NOW} == $skullRest2 || {NOW} == $skullRest3 || {NOW} == $skullRest4)"
+        f" ? ({NOW} == $skullLast && {SET}($skullFirst), random.randomInt(1, $skullOdds) == 1"
+        f" && (random.randomInt(1, $skullOdds2) == 1 ? {SET}($skullTo) : random.randomInt(1, $skullOdds3) == 1"
+        f" ? {SET}($skullTo2) : {SET}($skullTo3))) : {NOW} == $skullEnd && {SET}($skullLoop)",
+        # Killroy's own screen sets the head from outside its behaviour.
+        Each('$skullWho.getAnimation() == "Skull" && $skullWho2.setCurrentFrame($skullSet)'),
+    ),
+    holes={
+        "s2Every": CLOCK, "s2Call": BIND, "skullWho": BIND, "skullWho2": BIND,
+        **dict.fromkeys(("w6At", "w6To", "w6At2", "w6To2", "w6To3", "skullRest", "skullRest2", "skullRest3", "skullRest4", "skullLast", "skullFirst", "skullTo", "skullTo2", "skullTo3", "skullEnd", "skullLoop", "skullSet"), FRAME),
+        **dict.fromkeys(("w6Odds", "w6Odds2", "w6Odds3", "skullOdds", "skullOdds2", "skullOdds3"), ODDS),
+    },
+)
+
+READERS = (NPC_DRAWN, CLOCKED, NPC_CLOCK, SCENERY_CLOCK, SCENERY3, SINE, KEEPERS, CLOCKED_SCENERY2)
 
 
 def _same(holes: dict[str, Any], *names: str) -> int:
@@ -197,6 +251,31 @@ def _record(h: dict[str, Any]) -> Record:
         "SpikeTrap": [_check([h["spikeAt"]], [h["spikeStay"]], True, scenery)],
         "ButtonG": [_check([h["buttonRest"], h["buttonEnd"]], [h["buttonBack"]], False, button),
                     _check([h["buttonRest"]], [h["buttonPress"]], True, None)],
+    }
+    tenth = _clock(h["s2Every"], h["s2Call"], "_event_01sec")
+    second_clock = _clock(h["s2Every"], h["s2Call"], "_event_1sec")
+    rules |= {
+        "GrassShopKeep": [_check([h["gkAt"]], [h["gkTo"], h["gkTo2"], h["gkTo3"], h["gkTo4"]], False, 0),
+                          _check([h["gkEnd"]], [h["gkBack"]], False, 0),
+                          _check([h["gkEnd2"]], [h["gkBack2"]], False, 0)],
+        "Shop4": [_check([h["s4At"]], [h["s4To"], h["s4Back"]], False, 0)],
+        "DesShop": [_check([h["dsAt"]], [h["dsTo"], h["dsTo2"], h["dsTo3"], h["dsRest"]], False, 0),
+                    _check([], [h["dsBack2"]], True, h["dsWait2"]),
+                    _check([], [h["dsBack3"]], True, h["dsWait3"])],
+        "Shop": [_check([h["shopAt"]], [h["shopTo"], h["shopTo2"], h["shopTo3"], h["shopTo4"]], False, 0),
+                 *(_check([], [h[f"shopBack{n}"]], True, h[f"shopWait{n}"]) for n in (2, 3, 4))],
+        "Shoppy7": [_check([h["s7At"]], [h["s7To"], h["s7To2"], h["s7To3"], h["s7To4"], h["s7Back"]], False, 0),
+                    _check([h["s7End"]], [h["s7Back2"]], False, 0),
+                    _check([h["s7End2"]], [h["s7Back3"]], False, 0),
+                    _check([h["s7End3"]], [h["s7Back4"]], False, 0),
+                    _check([h["s7Wait"]], [h["s7Woken"]], True, 0)],
+        "W6shop": [_check([h["w6At"]], [h["w6To"]], True, tenth),
+                   _check([h["w6At2"]], [h["w6To2"], h["w6To3"]], True, tenth)],
+        "Skull": [_check([h["skullRest"], h["skullRest2"], h["skullRest3"], h["skullRest4"]],
+                         [h["skullTo"], h["skullTo2"], h["skullTo3"]], True, second_clock),
+                  _check([h["skullLast"]], [h["skullFirst"]], False, second_clock),
+                  _check([h["skullEnd"]], [h["skullLoop"]], False, tenth),
+                  _check([], list(h["skullSet"]), True, None)],
     }
     for coral in _each(h, "coralSecond", "coralSecond2", "coralSecond3", "coralSecond4",
                        "coralFirst", "coralFirst2", "coralEnd", "coralEnd2"):

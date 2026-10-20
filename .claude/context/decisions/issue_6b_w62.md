@@ -109,6 +109,18 @@ its quest step, the Spike Trap's wait and strike).
 **797. A movement the code adds is drawn**: Whattso's sine bob moves its frames,
 the canvas taller by the bob.
 
+*The maintainer, 2026-10-20, on the vendors, Killroy and the reef fish.*
+
+**798. A vendor GIF is its town, cropped around the keeper**: the town drawn
+from its map file, the keeper animated by its replayed frame rules, in one
+fixed box centred on the keeper.
+
+**799. Killroy is his head on his pile**, placed as the code places them, every
+rest pose and sequence in turn (795, 796).
+
+**800. The reef fish keep the wiki's size**: the game's frames and durations at
+5× on a 200×125 box.
+
 ## Rules the survey settled (game facts, not choices)
 
 - The rotation's swap follows the code, not the Bling's text: index 21-23 of
