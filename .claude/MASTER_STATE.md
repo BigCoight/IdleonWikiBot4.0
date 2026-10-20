@@ -95,9 +95,10 @@ open questions before writing code.
 
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| W70 | [Game text against game effect, and the Lava bug write-ups](tasks/W70-game-text-against-game-effect-and-the-lava-bug-write-ups.md) | [dispatch](prompts/W70-game-text-against-game-effect-and-the-lava-bug-write-ups.md) | **Opus** | **high** | M | ✅ **Ready.** Mismatches shown with a generated note and found automatically; issue #2's three bugs traced | bonus flow, checklist, issue #2 |
+| W71 | [Pictures and bonuses left by W62](tasks/W71-pictures-and-bonuses-left-by-w62.md) | [dispatch](prompts/W71-pictures-and-bonuses-left-by-w62.md) | **Sonnet 5.5** | **medium** | M | ✅ **Ready.** Hand picture names and shop cuts read from the game, SCP 4745's image, the 141 unread bonuses, the animation test | pictures, bonuses |
 | W69 | [The changelog as one nested page per build](tasks/W69-the-changelog-as-one-nested-page-per-build-and-history-on-each-page.md) | [dispatch](prompts/W69-the-changelog-as-one-nested-page-per-build-and-history-on-each-page.md) | **Opus** | **high** | L | ✅ **Ready.** The 1.23 changelog: `Changelog/<build>` nested area → system → Changed/New → row → field → sub-field, one module call, gameplay only; guards for broken repositories | `Module:Changelog`, changelog data, subjects' history, update path |
 | W61 | [How pages and tables look: GameTable calculator, item pages, infoboxes, tabber, DPL tables](tasks/W61-item-pages-and-infoboxes-dpl-tables-to-modules-collapsible-sections-and-a-new-infobox-look.md) | [dispatch](prompts/W61-item-pages-and-infoboxes-dpl-tables-to-modules-collapsible-sections-and-a-new-infobox-look.md) | **Sonnet 5.5** | **high** | L | ⏸ **Parked; after W67.** | `Module:GameTable` and styles, item templates, infobox, tabber |
-| W62 | [Read from the game, not by hand: max levels, pictures, update times, Lab Rotation, and bugs for Lava](tasks/W62-max-level-increases-everywhere-update-times-on-auto-pages-and-lab-rotation-in-one-call.md) | [dispatch](prompts/W62-max-level-increases-everywhere-update-times-on-auto-pages-and-lab-rotation-in-one-call.md) | **Opus** | **high** | L | ✅ **Ready, dispatched 2026-10-19.** Runs beside W66 | facts, subjects, pictures, Lab Rotation, issue #2 |
 
 
 Effort: S under an hour, M a session, L more than one session.
