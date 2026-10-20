@@ -122,6 +122,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
 
 COORDINATION. W61 (item pages) runs beside it; W60 publishes Pet Mart and Tournament from its branch, so merge `main` after W60 merges before touching those subjects.
 Find peers with `ListAgents`; the wiki agent is "Wiki agent".
+- **CODE THAT LASTS**: read the guide's "Code that lasts" first. Use the core library (subjects, GameTable, shapes, `run_rule`, the wiki client and commands) instead of writing your own; read from the game instead of typing; no one-off scripts for lasting work; every change should make the next build's update faster. Your diff is reviewed at merge for exactly this.
 - **A new code fact is a shape** (declared, or captured in `/capture`). A
   hand-written reader only where no shape fits, building its record through
   the shared helpers in `core/extract/code_literals.py`. `facts/` is moving

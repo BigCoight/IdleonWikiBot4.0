@@ -4,6 +4,21 @@ Every rule for changing the wiki: what may be written, how an edit is built and
 checked, and how Cargo, Scribunto and MediaWiki behave on this wiki. **Read it
 whole before a wiki task.** A wiki task is numbered in series **W** on the board.
 
+## Code that lasts (the maintainer, 2026-10-21)
+
+The bot is maintained code, not a set of one-off fixes. Every change is judged by one question: **does it make the next build's update faster and less manual?**
+
+- **Use the core library; never re-implement it.** Before writing a helper, look for it:
+  - subjects and tables: `core/wiki/subject.py` (`Subject`, `Table`), `columns.py`, `data_page(s).py`, `Module:GameTable` (`T.draw`, `T.subject`, `T.sections`, `T.atLevel`);
+  - game facts: a shape (`/capture`, `facts/shapes/`), a hand reader only through `core/extract/code_literals.py`; rules through `core/logic/run_rule.py` with bindings, never a regex over code;
+  - wiki I/O: `core/wiki/client.py` (`revisions`, `rendered_with`, `edit`, `upload`, `purge`), `sandbox_write.py` (`wiki-sandbox --write`), `maintenance.py` (`wiki-purge`, `wiki-check`), `ledger.py`, `handover.py`, `files.py` (`wiki-files`), `wiki-update --changed-only`, `update-checklist`;
+  - formulas and numbers: `cost_formula.py`, `curves.py`, `numbers.py`; pictures: the asset index and `wiki-files`, never a hand list.
+  A missing piece of the library is added to the library, with a test, and named in the change note, not copied into one subject.
+- **Read it from the game.** Anything the build holds (a value, a name, a picture, a list, a count) is read, never typed; an override is the last resort, with the check it rests on (the guide's override rule).
+- **No one-off scripts for lasting work.** A scratch script may explore; anything the next update needs is a command, a subject, a fact or a check in the package, tested, documented in `docs/`.
+- **Every change leaves the next update easier**: a new kind of break gets a check on `update-checklist`; a new manual step gets a command; a value that drifted gets read from the game.
+- **Small, reviewable diffs**: the change note says what moved into the library and what the next update no longer has to do by hand. The wiki agent reads the diff at merge and sends back one-off code, duplicated helpers and hand-kept game data.
+
 ## Permission
 
 - **Nothing is written without the maintainer's go, per change.** Show the plan
