@@ -13,6 +13,11 @@ What W62 (merged 2026-10-21) left, found in the merge review and on issue #6:
 3. **Unread bonuses** (issue #6, "continue"): `unread-bonuses --version 1.23` lists 141 rows in 15 systems; read each into the bonus lists with its category and stacking, where the code holds it.
 4. **The animation test** (`tests/test_animation_files.py`) passes only after `sprites --version 1.23` is run in the checkout: make it say so, or skip cleanly when the export is absent.
 
+5. **From issue #8 (2026-10-21), the bonus lists**:
+   - Bug: in `Module:Bonuses/data.json` the Artifacts system's Genie Lamp uses the mob drop's picture; it should be `Genie Lamp (Sailing).png` (a picture named from the system, not a name match across systems).
+   - Daily Coral: `More Coral` (Gem Shop) is listed both under Account and under "Not yet read from the game"; a source the code reads must not also be a hand row. Find why the hand row was not dropped, and drop every such duplicate.
+   - Sneaking Bonuses: a new `Jade` list for Jade Gain sources.
+
 ## Acceptance
 
 The two hand tables shrunk to what the game cannot say; SCP 4745 matched; the unread rows read or listed with why; the test clear. **CHECK, DON'T RECALL.**
