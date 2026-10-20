@@ -176,3 +176,41 @@ def test_a_row_headed_by_its_key_takes_its_own_name() -> None:
     drawn = cp.system(page, RepoDiff(name="SneakingItemRepo", rows={"NjSym3": {"name": "Supra Symbol"}}), set())
     assert drawn is not None
     assert drawn["new"][0]["name"] == "Supra Symbol"
+
+
+def test_a_placeholder_old_value_is_not_shown_as_a_value() -> None:
+    drawn = _system((FieldLine("Bonus", "+{% who knows", "+{% Lumi Gains"), FieldLine("Map", "fillername", "Molten Edge")), {})
+    assert drawn["new"][0]["fields"] == [  # type: ignore[index]
+        {"label": "Bonus", "after": "+{% Lumi Gains"},
+        {"label": "Map", "after": "Molten Edge"},
+    ]
+
+
+def test_game_text_has_its_breaks_drawn_and_readouts_cut() -> None:
+    drawn = _system((FieldLine("Description", ABSENT, "Get a }x multi! @ Total Bonus:$x"),), {})
+    assert drawn["new"][0]["fields"] == [{"label": "Description", "after": "Get a }x multi!"}]  # type: ignore[index]
+    drawn = _system((FieldLine("Description", ABSENT, "Each_Gold_Vial @@ gives more"),), {})
+    assert drawn["new"][0]["fields"] == [{"label": "Description", "after": "Each Gold Vial<br>gives more"}]  # type: ignore[index]
+
+
+def test_a_bonus_a_level_fills_the_mark_where_the_row_has_no_curve() -> None:
+    assert cp.filled("}x pearl value", {"bonusPerLevel": 50}) == "{1 + 0.5 per level}x pearl value"
+
+
+def test_an_item_named_by_its_id_is_drawn_as_the_item() -> None:
+    class Named:
+        def item_name(self, internal: str) -> str:
+            return {"GemQ20": "Insta Operation"}.get(internal, internal)
+
+    line = RowLine(kind="added", title="x", key="0", fields=(FieldLine("Item", ABSENT, "GemQ20"),))
+    page = Page(kind="data", slug="GemShopItemRepo", title="Gem Shop Item", rows=[line])
+    drawn = cp.system(page, RepoDiff(name="GemShopItemRepo", rows={"0": {}}), set(), names=Named())  # type: ignore[arg-type]
+    assert drawn is not None
+    assert drawn["new"][0]["fields"] == [{"label": "Item", "after": "{{ItemDisplay|Insta Operation}}"}]
+
+
+def test_a_fill_rule_says_what_a_names_mark_stands_for() -> None:
+    rule = {"fill": "{base} (+{step} each time)"}
+    row = {"base": 4000, "step": 2000}
+    assert cp._marked_by(rule, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of 4000 (+2000 each time)"
+    assert cp._marked_by({}, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of {"

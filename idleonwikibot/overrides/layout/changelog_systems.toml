@@ -351,6 +351,13 @@ labels = [
 ]
 patterns = ['^Unread column [0-9]+$']
 
+# Texts the game ships where a value is still to come. An old value that is one
+# of `texts`, holds one of `phrases`, is a name in placeholders.toml or says
+# "filler" is not a value: the field reads as new. Matched without case.
+[placeholders]
+texts = ["fillername", "desc", "name"]
+phrases = ["who knows", "not officially in the game"]
+
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
 #           row's own fields (`{name}`, `{_key}` for the key), or a table naming
@@ -358,6 +365,8 @@ patterns = ['^Unread column [0-9]+$']
 #           format = "<format over that row>" }. A list is tried in order; a
 #           format naming an empty field gives way to the next. Without one, a
 #           row headed by its key takes its own `name` or `displayName`.
+#   fill    What a `{` in the row's name stands for where no curve fills it: a
+#           format over the row's fields.
 #   rename  A field's label, as the wiki says it.
 #   hide    Fields of this system only that a reader has no use for.
 [readable.AlchemyBubbleRepo]
@@ -401,6 +410,9 @@ name = ["{upgrade}", "Upgrade {upgradeIndex}"]
 
 [readable.MenagerieJellyPanelRepo]
 hide = ["Position"]
+
+[readable.MenagerieMissionRepo]
+fill = "{base} (+{step} each time)"
 
 [readable.MenagerieRankRepo]
 name = "Rank {rank}"

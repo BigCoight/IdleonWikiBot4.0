@@ -23,9 +23,8 @@ does and what MediaWiki stores.
 
 from __future__ import annotations
 
-import re
-
 from idleonwikibot.core.wiki import template
+from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.prose import Prose, for_npc
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.common.component import Component
@@ -39,9 +38,6 @@ from idleonwikibot.models.npc.dialogue import (
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 
-#: What the game puts where the wiki wants a line break.
-BREAK = "@"
-
 #: What separates an NPC's spoken line from the quest summary inside it.
 QUEST_MARKER = "QUEST:"
 
@@ -53,13 +49,9 @@ FILLER = (
     "you and I very dry."
 )
 
-#: A run of the game's breaks, and the spaces padding it: one line break.
-BREAKS = re.compile(r"\s*" + re.escape(BREAK) + r"[\s" + re.escape(BREAK) + r"]*")
-
-
 def _said(text: str) -> str:
     """The game's text with its line breaks drawn, a run of them as one."""
-    return BREAKS.sub("<br>", text).strip().removeprefix("<br>").removesuffix("<br>")
+    return with_breaks(text)
 
 
 def spoken(npc: Npc) -> list[tuple[int, DialogueLine]]:

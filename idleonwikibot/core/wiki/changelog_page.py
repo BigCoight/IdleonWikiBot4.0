@@ -30,8 +30,9 @@ template. On top of that:
 - a mark left in a text (``+{% Critters``, ``}x Souls``) is filled from the row's
   one bonus curve in the per-level notation every generated table uses
   (``+{2 per level}% Critters``); a row with no curve, or two, keeps the mark;
-- ``[readable.<Repo>]`` renames or hides a field and names the field a row is
-  called by where its key is an index;
+- ``[readable.<Repo>]`` renames or hides a field, names the field a row is
+  called by where its key is an index, and says what a name's ``{`` stands for
+  where no curve does (``fill``, a mission's requirement);
 - a row carries its picture where the wiki holds one (:mod:`wiki.row_pictures`).
 
 An unlisted bare number is an amount and goes through ``{{Numdisplay}}``; a field
@@ -60,15 +61,18 @@ from idleonwikibot.core.diff.changelog import (
 )
 from idleonwikibot.core.diff.data import ExportDiff, RepoDiff
 from idleonwikibot.core.diff.presentation import style_for, words
-from idleonwikibot.core.diff.subjects import Names
+from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
+from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.row_pictures import Pictures, RowPicture
 from idleonwikibot.repos import overrides
+from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.subjects.shared import without_phrases
 
 MODULE = changes.MODULE
 
@@ -81,6 +85,12 @@ CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
 
 #: A world's registry category, ``Worlds/5``.
 _WORLD = re.compile(r"^Worlds/(\d+)$")
+
+#: A game id: letters then a number (``GemQ20``, ``EquipmentNametag13``).
+_ID = re.compile(r"^[A-Za-z]+\d+[A-Za-z]?$")
+
+#: Phrases a screen fills from a save, cut from a text with the rest of their line.
+READOUTS = ("Total Bonus",)
 
 #: A bare number as the differ writes it, in full or in its own notation.
 _NUMBER = re.compile(r"^-?\d+(?:\.\d+)?(?:x10\^-?\d+)?$")
@@ -115,6 +125,20 @@ class Marking:
     readable: dict[str, dict[str, Any]]
     hidden: frozenset[str] = frozenset()
     hidden_patterns: tuple[re.Pattern[str], ...] = ()
+    #: Texts the game ships where a value is still to come: whole (``desc``), or a
+    #: phrase within one (``who knows``).
+    sentinels: frozenset[str] = frozenset()
+    sentinel_phrases: tuple[str, ...] = ()
+
+    def sentinel(self, value: str) -> bool:
+        """Whether a side is the game's placeholder rather than a value."""
+        said = value.strip().lower()
+        return (
+            said in placeholder_names()
+            or "filler" in said
+            or said in self.sentinels
+            or any(one in said for one in self.sentinel_phrases)
+        )
 
     def hides(self, repository: str, label: str) -> bool:
         """Whether a field is left off every row of a system."""
@@ -136,6 +160,8 @@ def marking() -> Marking:
         readable={str(k): dict(v) for k, v in raw.get("readable", {}).items()},
         hidden=frozenset(raw.get("hide", {}).get("labels", [])),
         hidden_patterns=tuple(re.compile(one) for one in raw.get("hide", {}).get("patterns", [])),
+        sentinels=frozenset(str(one).lower() for one in raw.get("placeholders", {}).get("texts", [])),
+        sentinel_phrases=tuple(str(one).lower() for one in raw.get("placeholders", {}).get("phrases", [])),
     )
 
 
@@ -232,8 +258,15 @@ def _number(text: str) -> float | None:
     return float(mantissa) * 10.0 ** int(exponent or 0)
 
 
+#: Fields a row holds its bonus a level in, where it holds no curve.
+PER_LEVEL = ("bonusPerLevel", "perLevel")
+
+
 def _curve(row: Any) -> dict[str, Any] | None:
-    """The row's one bonus curve, or ``None`` where it has none or several."""
+    """The row's one bonus curve, or ``None`` where it has none or several.
+
+    A row with no curve but a bonus a level (``bonusPerLevel``) has the curve that adds it.
+    """
     if not isinstance(row, dict):
         return None
     found = [
@@ -248,6 +281,9 @@ def _curve(row: Any) -> dict[str, Any] | None:
         for inner in value.values()
         if isinstance(inner, dict) and inner.get("kind") in curves.CURVES and inner not in found
     ]
+    if not found:
+        per = next((row[one] for one in PER_LEVEL if isinstance(row.get(one), (int, float))), None)
+        return None if per is None or isinstance(per, bool) else curves.curve("add", per=per)
     return found[0] if len(found) == 1 else None
 
 
@@ -328,6 +364,8 @@ class Cells:
     export: Mapping[str, Any] = field(default_factory=dict)
     #: The files the wiki holds; ``None`` draws no pictures.
     pictures: Pictures | None = None
+    #: The newer build's names, for an item a value names by its id.
+    names: Names = UNRESOLVED
     #: True while drawing a row whose text carries its curve's fill, so the
     #: curve's own fields would only repeat it.
     curve_shown: bool = False
@@ -349,6 +387,11 @@ class Cells:
         if value == ABSENT or value == "":
             return ""
         value = filled(value, row)
+        if _number(value) is None:
+            item = self.names.item_name(value) if _ID.match(value) else value
+            if item != value:
+                return f"{{{{ItemDisplay|{item}}}}}"
+            value = with_breaks(without_phrases(str(said(value)), READOUTS))
         shown = changes._shown(value, line.subject[which], self.repository, line.label)
         if shown != value or _number(value) is None:
             return shown
@@ -375,7 +418,8 @@ def _field(line: FieldLine, cells: Cells, rule: Mapping[str, Any], old: Any, new
         inside = _fields(list(line.inside), cells, rule, old, new)
         return {"label": label, "inside": inside} if inside else None
     out: dict[str, Any] = {"label": label}
-    before, after = cells.side(line.before, line, 0, old), cells.side(line.after, line, 1, new)
+    old_value = "" if marking().sentinel(line.before) else line.before
+    before, after = cells.side(old_value, line, 0, old), cells.side(line.after, line, 1, new)
     if before:
         out["before"] = before
     if after:
@@ -402,6 +446,15 @@ def _old_row(repo: RepoDiff, key: str) -> Any:
         if "." not in one.field and "[" not in one.field:
             old[one.field] = one.before
     return old
+
+
+def _marked_by(rule: Mapping[str, Any], text: str, row: Any, key: str) -> str:
+    """A text with its ``{`` filled by its system's ``fill`` rule, where it has one."""
+    form = rule.get("fill")
+    if not form or "{" not in text or not isinstance(row, dict):
+        return text
+    said = _formatted(str(form), row, key)
+    return text.replace("{", said) if said else text
 
 
 def _marked(row: Any) -> bool:
@@ -458,6 +511,8 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
         or _own_name(row, whole)
         or changes._display(row, style_for(page.slug).names)
     )
+    if "{{" not in name:
+        name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
     drawn = cells.picture(row.key, whole, name)
     cells.curve_shown = _marked(whole) and _curve(whole) is not None
     fields: list[dict[str, Any]] = []
@@ -484,6 +539,7 @@ def system(
     undecided: set[str],
     export: Mapping[str, Any] | None = None,
     pictures: Pictures | None = None,
+    names: Names = UNRESOLVED,
 ) -> dict[str, Any] | None:
     """One repository's changes as the data page holds them, or ``None`` with none to show.
 
@@ -492,7 +548,7 @@ def system(
             repository's row and for a row's place.
         pictures: The files the wiki holds, for each row's picture; ``None`` draws none.
     """
-    cells = Cells(page.slug, export=export or {}, pictures=pictures)
+    cells = Cells(page.slug, export=export or {}, pictures=pictures, names=names)
     out: dict[str, Any] = {"name": page.title}
     for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed")):
         rows = [drawn for one in page.rows if one.kind == kind and (drawn := _row(one, page, repo, cells))]
@@ -523,6 +579,7 @@ def data_page(
     export: Mapping[str, Any] | None = None,
     pictures: Pictures | None = None,
     arrived: frozenset[str] = frozenset(),
+    names: Names = UNRESOLVED,
 ) -> Built:
     """The build's data page: areas in registry order, each holding its systems.
 
@@ -542,7 +599,7 @@ def data_page(
     for page in pages.data:
         if page.slug not in gameplay or page.slug in held_back or page.slug not in repos:
             continue
-        drawn = system(page, repos[page.slug], undecided, export, pictures)
+        drawn = system(page, repos[page.slug], undecided, export, pictures, names)
         if drawn is None:
             continue
         if page.slug in arrived:
@@ -606,7 +663,13 @@ def build(report: Changelog, names: Names, pictures: Pictures | None = None) -> 
     held_back = held(touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label)
     arrived = frozenset(name for name in touched if not old_rows.get(name))
     built = data_page(
-        report.pages(value_limit=None, names=names), diff, held_back, report.new.read(Artefact.DATA), pictures, arrived
+        report.pages(value_limit=None, names=names),
+        diff,
+        held_back,
+        report.new.read(Artefact.DATA),
+        pictures,
+        arrived,
+        names,
     )
     built.unchecked = [one.label for one, found in ((report.old, old), (report.new, new)) if found is None]
     return built

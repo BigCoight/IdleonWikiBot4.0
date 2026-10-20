@@ -45,6 +45,16 @@ class Field:
     name: str
 
 
+#: The game's line break, and a run of them with the spaces padding it.
+BREAK = "@"
+BREAKS = re.compile(r"\s*" + re.escape(BREAK) + r"[\s" + re.escape(BREAK) + r"]*")
+
+
+def with_breaks(text: str) -> str:
+    """The game's text with its ``@`` breaks drawn as ``<br>``: a run as one, none at either end."""
+    return BREAKS.sub("<br>", text).strip().removeprefix("<br>").removesuffix("<br>")
+
+
 def said(value: Any) -> Any:
     """A value as a page shows it: the game's underscores made spaces, numbers plain.
 
