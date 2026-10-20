@@ -96,6 +96,19 @@ whose frame count and cell fit the wiki's file (the same animation cropped
 smaller counts). One the wiki assembled from several animations, or with
 motion the game's code adds, keeps the wiki's GIF.
 
+*The maintainer, 2026-10-20, on the animations the code drives.*
+
+**795. A frame the code picks by chance plays each path once**: the idle loop
+once, then each branch once, then the loop again.
+
+**796. A frame the game's state picks plays every state in sequence** in one
+GIF: the resting loop, then each triggered part (the Chest opening, The
+Button pressed, each Jelly frame, Coral Kid's second loop, Picnic Stowaway past
+its quest step, the Spike Trap's wait and strike).
+
+**797. A movement the code adds is drawn**: Whattso's sine bob moves its frames,
+the canvas taller by the bob.
+
 ## Rules the survey settled (game facts, not choices)
 
 - The rotation's swap follows the code, not the Bling's text: index 21-23 of

@@ -1,0 +1,220 @@
+"""Frames the game's code picks for an NPC or scenery animation, in place of its sheet's order.
+
+The NPC behaviour checks some NPCs' frames on every draw and others on its clock::
+
+    "Bandit_Bob" == this._NPCname && 6 == getCurrentFrame() && (1 == randomInt(1, 8) ? setCurrentFrame(7) : setCurrentFrame(0))
+    runPeriodically(2e3, _event_EveryNsecs)   ... "Mr_Pigibank" == this._NPCname && 4 == getCurrentFrame() && ...
+
+the scenery behaviours do the same on theirs (the Anvil, the Auto Arm, the
+Storage Chest, The Button, Coral Kid's town figure), Whattso bobs on the shared
+sine (``_SineTimes``, stepped on every engine update of ``STEP_SIZE``
+milliseconds), and the Jelly cube stretches on a ``growTo`` cycle.
+
+A sheet frame the game holds for ten seconds is a frame one of these checks
+replaces; the GIF writer replays them (:mod:`core.store.frame_replay`).
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.models.misc.frame_rules import FrameRules
+
+FRAME = Int(0, 999)
+ODDS = Int(1, 1000)
+CLOCK = Int(1, 600_000)
+SET = "this.actor.setCurrentFrame"
+NOW = "this.actor.getCurrentFrame()"
+SCENERY = '"" + this.actor.getAnimation() =='
+
+#: The NPC behaviour's checks made on every draw.
+NPC_DRAWN = Pieces(
+    anchor=Name("_event_draw"),
+    pieces=(
+        f'this._NPCname == "Bandit_Bob" && {NOW} == $bobAt'
+        f" && (random.randomInt(1, $bobOdds) == 1 ? {SET}($bobTo) : {SET}($bobBack))",
+        'this._NPCname == "Whattso" && this.actor.setY(round(PixelHelperActor[0].behaviors'
+        '.getBehavior("ActorEvents_29")._SineTimes[this._SineTypee] * $whattsoBob + $whattsoY))',
+    ),
+    holes={"bobAt": FRAME, "bobOdds": ODDS, "bobTo": FRAME, "bobBack": FRAME,
+           "whattsoBob": Int(1, 100), "whattsoY": Int(0, 10_000)},
+)
+
+#: The checks the NPC and scenery behaviours make on their clocks.
+CLOCKED = Pieces(
+    anchor=Name("_event_EveryNsecs"),
+    pieces=(
+        f'this._NPCname == "Mr_Pigibank" && {NOW} == $pigAt'
+        f" && (random.randomInt(1, $pigOdds) == 1 ? {SET}($pigTo) : {SET}($pigBack))",
+        f'this._NPCname == "Goldric" && {NOW} == $goldAt && random.randomInt(1, $goldKeep) != 1'
+        f" && (random.randomInt(1, $goldOdds) == 2 ? {SET}($goldTo) : {SET}($goldBack))",
+        f'this._NPCname == "Promotheus" && {NOW} == $proAt && ({SET}($proTo), engine.runLater($proWait, $$$))',
+        "random.randomInt(1, $proOdds) == 1 ? t.actor.setCurrentFrame($proBranch) : t.actor.setCurrentFrame($proBack)",
+        f'this._NPCname == "Postboy_Pablob" && ({NOW} == $postAt ? random.randomInt(1, $postOdds) == 1'
+        f" ? {SET}($postTo) : random.randomInt(1, $postOdds2) == 1 ? {SET}($postOther) : {SET}($postStay)"
+        f" : {NOW} == $postEnd && {SET}($postBack))",
+        f'this._NPCname == "Picnic_Stowaway" && $picStep > NPCdialogue.h[this._NPCname] && {SET}($picRest)',
+        f'this._NPCname != "Picnic_Stowaway" || {NOW} != $picAt && {NOW} != $picAt2'
+        f" || (random.randomInt(1, $picOdds) == 1 ? {SET}($picTo) : {SET}($picBack))",
+        f'{SCENERY} "Anvil" && {NOW} == $anvilAt && random.randomInt(1, $anvilOdds) != 1 && {SET}($anvilBack)',
+        f'{SCENERY} "AutoArm" ? {NOW} != $armAt && {NOW} != $armAt2 || (random.randomInt(1, $armOdds) == 1'
+        f" ? {SET}($armTo) : random.randomInt(1, $armOdds2) == 1 && {SET}($armOther)) : $$$",
+        f'{SCENERY} "Chest" ? {NOW} == $chestAt ? MenuType == 1 && MenuType2 == 6 ? {SET}($chestStay) : {SET}($chestOn)'
+        f" : {NOW} == $chestEnd && MenuType == 1 && MenuType2 == 6 && {SET}($chestBack) : $$$",
+        f'CurrentMap == $spikeMap && {SCENERY} "SpikeTrap" && {NOW} == $spikeAt && {SET}($spikeStay)',
+    ),
+    holes={
+        "pigAt": FRAME, "pigOdds": ODDS, "pigTo": FRAME, "pigBack": FRAME,
+        "goldAt": FRAME, "goldKeep": ODDS, "goldOdds": ODDS, "goldTo": FRAME, "goldBack": FRAME,
+        "proAt": FRAME, "proTo": FRAME, "proWait": CLOCK, "proOdds": ODDS, "proBranch": FRAME, "proBack": FRAME,
+        "postAt": FRAME, "postOdds": ODDS, "postTo": FRAME, "postOdds2": ODDS, "postOther": FRAME,
+        "postStay": FRAME, "postEnd": FRAME, "postBack": FRAME,
+        "picStep": Int(0, 100), "picRest": FRAME, "picAt": FRAME, "picAt2": FRAME, "picOdds": ODDS,
+        "picTo": FRAME, "picBack": FRAME,
+        "anvilAt": FRAME, "anvilOdds": ODDS, "anvilBack": FRAME,
+        "armAt": FRAME, "armAt2": FRAME, "armOdds": ODDS, "armTo": FRAME, "armOdds2": ODDS, "armOther": FRAME,
+        "chestAt": FRAME, "chestStay": FRAME, "chestOn": FRAME, "chestEnd": FRAME, "chestBack": FRAME,
+        "spikeMap": Int(0, 10_000), "spikeAt": FRAME, "spikeStay": FRAME,
+    },
+)
+
+#: The NPC behaviour's clock.
+NPC_CLOCK = Pieces(
+    anchor=Literal("Secretkeeper"),
+    pieces=("engine.runPeriodically($npcEvery, w(this, this._event_EveryNsecs), this.actor)",),
+    holes={"npcEvery": CLOCK},
+)
+
+#: The scenery behaviour's clock, in the function that starts the Spike Trap.
+SCENERY_CLOCK = Pieces(
+    anchor=Literal("SpikeTrap"),
+    pieces=("engine.runPeriodically($sceneryEvery, w(this, this._event_EveryNsecs), this.actor)",),
+    holes={"sceneryEvery": CLOCK},
+)
+
+#: The third scenery behaviour: The Button's tenth-second check and its click,
+#: Coral Kid's town figure on every draw, the Jelly cube's stretch.
+SCENERY3 = Pieces(
+    anchor=(Literal("ButtonG"), Literal("CoralBoi"), Literal("JellyCube")),
+    pieces=(
+        "engine.runPeriodically($buttonEvery, w(this, this._event_01sec), this.actor)",
+        f'this.actor.getAnimation() == "ButtonG" ? {NOW} != $buttonRest && {NOW} != $buttonEnd'
+        f" || {SET}($buttonBack) : $$$",
+        f"{NOW} != $buttonHeld && {SET}($buttonPress)",
+        f'this.actor.getAnimation() == "CoralBoi" ? (min(1, OptionsListAccount[$coralFlag]) == 1'
+        f" ? $coralSecond > {NOW} && {SET}($coralSecond2) : {NOW} >= $coralSecond3 && {SET}($coralFirst),"
+        f" {NOW} == $coralEnd && {SET}($coralFirst2), {NOW} == $coralEnd2 && {SET}($coralSecond4)) : $$$",
+        'this.actor.getAnimation() == "JellyCube" && (this.actor.setCurrentFrame(floor(Research[7][9] / $jellyPer)),'
+        " this.actor.growTo($jellyX, $jellyY, $jellyNow, t.linear), this.actor.growTo($jellyOutX, $jellyOutY,"
+        " $jellyOut, t.quadOut), engine.runLater($jellyOutMs, $$$), engine.runPeriodically($jellyEvery, $$$))",
+        Same("e.actor.growTo($jellyBackX, $jellyBackY, $jellyBack, t.quadIn)"),
+    ),
+    holes={
+        "buttonEvery": CLOCK, "buttonRest": FRAME, "buttonEnd": FRAME, "buttonBack": FRAME,
+        "buttonHeld": FRAME, "buttonPress": FRAME,
+        "coralFlag": Int(0, 10_000), "coralSecond": FRAME, "coralSecond2": FRAME, "coralSecond3": FRAME,
+        "coralFirst": FRAME, "coralEnd": FRAME, "coralFirst2": FRAME, "coralEnd2": FRAME, "coralSecond4": FRAME,
+        "jellyPer": Int(1, 1000), "jellyX": Number(0, 100), "jellyY": Number(0, 100), "jellyNow": Number(0, 100),
+        "jellyOutX": Number(0, 100), "jellyOutY": Number(0, 100), "jellyOut": Number(0, 100),
+        "jellyOutMs": CLOCK, "jellyEvery": CLOCK,
+        "jellyBackX": Number(0, 100), "jellyBackY": Number(0, 100), "jellyBack": Number(0, 100),
+    },
+)
+
+#: The shared sine Whattso reads, stepped on every update.
+SINE = Pieces(
+    anchor=Name("_SintimeElapsed"),
+    pieces=("this._SintimeElapsed += $sineStep",
+            "this._SineTimes[0] = round(sin(this._SintimeElapsed * 0.01745329251994278) * 100) / 100"),
+    holes={"sineStep": Int(1, 360)},
+)
+
+#: The engine's update step.
+STEP = Pieces(anchor=Name("STEP_SIZE"), pieces=("a.STEP_SIZE = $step",), holes={"step": Int(1, 1000)})
+
+READERS = (NPC_DRAWN, CLOCKED, NPC_CLOCK, SCENERY_CLOCK, SCENERY3, SINE, STEP)
+
+
+def _same(holes: dict[str, Any], *names: str) -> int:
+    """One frame the code writes in several places."""
+    values = {holes[name] for name in names}
+    if len(values) != 1:
+        raise FactNotFound(f"{', '.join(names)} read {sorted(values)}, where the code means one frame")
+    return int(holes[names[0]])
+
+
+def _check(at: list[int], to: list[int], keeps: bool, every: int | None) -> dict[str, Any]:
+    return {"at": at, "to": to, "keeps": keeps, "every": every}
+
+
+def _record(h: dict[str, Any]) -> Record:
+    """The holes as one rule per animation, each check as the code makes it.
+
+    ``every`` is 0 for a check on every draw, None for one on a click.
+    """
+    npc, scenery, button = h["npcEvery"], h["sceneryEvery"], h["buttonEvery"]
+    second = _same(h, "coralSecond", "coralSecond2", "coralSecond3", "coralSecond4")
+    first = _same(h, "coralFirst", "coralFirst2")
+    rules = {
+        "Bandit_Bob": [_check([h["bobAt"]], [h["bobTo"], h["bobBack"]], False, 0)],
+        "Mr_Pigibank": [_check([h["pigAt"]], [h["pigTo"], h["pigBack"]], False, npc)],
+        "Goldric": [_check([h["goldAt"]], [h["goldTo"], h["goldBack"]], True, npc)],
+        "Promotheus": [_check([h["proAt"]], [h["proTo"]], False, npc),
+                       _check([], [h["proBranch"], h["proBack"]], True, h["proWait"])],
+        "Postboy_Pablob": [_check([h["postAt"]], [h["postTo"], h["postOther"], h["postStay"]], False, npc),
+                           _check([h["postEnd"]], [h["postBack"]], False, npc)],
+        "Picnic_Stowaway": [_check([h["picRest"]], [h["picRest"]], True, npc),
+                            _check([h["picAt"], h["picAt2"]], [h["picTo"], h["picBack"]], False, npc)],
+        "Anvil": [_check([h["anvilAt"]], [h["anvilBack"]], True, scenery)],
+        "AutoArm": [_check([h["armAt"], h["armAt2"]], [h["armTo"], h["armOther"]], True, scenery)],
+        "Chest": [_check([h["chestAt"]], [h["chestStay"], h["chestOn"]], False, scenery),
+                  _check([h["chestEnd"]], [h["chestBack"]], True, scenery)],
+        "SpikeTrap": [_check([h["spikeAt"]], [h["spikeStay"]], True, scenery)],
+        "ButtonG": [_check([h["buttonRest"], h["buttonEnd"]], [h["buttonBack"]], False, button),
+                    _check([h["buttonRest"]], [h["buttonPress"]], True, None)],
+        "CoralBoi": [_check(list(range(second)), [second], True, 0),
+                     _check([h["coralEnd"]], [first], False, 0),
+                     _check([h["coralEnd2"]], [second], False, 0)],
+    }
+    if h["buttonHeld"] == h["buttonRest"]:
+        raise FactNotFound("The Button's click is refused on its resting frame, which would leave it never pressed")
+    return {
+        "rules": [{"animation": name, "checks": checks} for name, checks in rules.items()],
+        "bobs": [{"animation": "Whattso", "amplitude": h["whattsoBob"], "step": h["sineStep"], "updateMs": h["step"]}],
+        "squashes": [{
+            "animation": "JellyCube", "rest": [h["jellyBackX"], h["jellyBackY"]],
+            "out": [h["jellyOutX"], h["jellyOutY"]], "outMs": h["jellyOutMs"],
+            "back": [h["jellyBackX"], h["jellyBackY"]], "backMs": round(1000 * h["jellyBack"]),
+            "everyMs": h["jellyEvery"],
+        }],
+    }
+
+
+def _read(node: Node, source: bytes) -> Record:
+    """Every reader's holes, each read in its own anchor's scopes, as one record."""
+    holes: dict[str, Any] = {}
+    for reader in READERS:
+        holes.update(reader(node, source))
+    return _record(holes)
+
+
+FRAME_RULES = Fact(
+    name="frame_rules",
+    at=WHOLE_FILE,
+    about="the frames the code picks for NPC and scenery animations",
+    read=_read,
+    gives=FrameRules,
+    publish=OneRow("frame_rules", category="Misc"),
+)

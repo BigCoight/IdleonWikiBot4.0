@@ -38,6 +38,7 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.export.images import IMAGES_DIR, Progress, Source
+from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.manifest import read_manifest
@@ -49,7 +50,10 @@ from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archive import SPRITES, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
+from idleonwikibot.facts.misc.frame_rules import FRAME_RULES
+from idleonwikibot.models.misc.frame_rules import FrameRules
 
 #: What the resource table calls the actor type every NPC is drawn as. Looked up
 #: by name rather than by its id: the name is the game's own word for what these
@@ -87,6 +91,11 @@ class NpcExport:
     absent: tuple[int, ...] = ()
     #: The sprite the pictures came from, for the report.
     sprite: str = ""
+    #: The animations written in the order the code shows them, not the sheet's.
+    replayed: list[str] = field(default_factory=list)
+    #: Why the frame rules could not be read from this build, where they could not:
+    #: every animation is then its sheet's order.
+    rules_refused: str = ""
 
     def render(self) -> str:
         gaps = ", ".join(str(one) for one in self.absent) or "none"
@@ -196,18 +205,27 @@ def export_version_actor(
     read = picture_source(pictures, entry, version.read(Artefact.ASSETS)).read
     root = destination / IMAGES_DIR / category / SPRITES / (subfolder or "")
     result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
+    rules, result.rules_refused = frame_rules(source)
     root.mkdir(parents=True, exist_ok=True)
 
     total = len(sprite.animations)
     for index, animation in enumerate(sprite.animations, start=1):
         if progress is not None:
             progress(index, total, animation.name)
-        _write_one(sprite, animation, read, result)
+        _write_one(sprite, animation, read, result, rules)
     return result
 
 
+def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
+    """The build's frame rules, or None and why the code refused them."""
+    records, refused = read_facts(parse(source), source, (FRAME_RULES,))
+    if FRAME_RULES.name not in records:
+        return None, refused.get(FRAME_RULES.name, "not read")
+    return FrameRules.model_validate(records[FRAME_RULES.name]), ""
+
+
 def _write_one(
-    sprite: Sprite, animation: Animation, read: Source, result: NpcExport
+    sprite: Sprite, animation: Animation, read: Source, result: NpcExport, rules: FrameRules | None = None
 ) -> None:
     """Cut one animation off its sheet and write it, or say why not."""
     identifier = f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png"
@@ -223,9 +241,24 @@ def _write_one(
         )
         return
     grid = Grid(animation.across, animation.down)
+    cut = [sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)]
+    rule = next((one for one in rules.rules if one.animation == animation.name), None) if rules else None
+    bob = next((one for one in rules.bobs if one.animation == animation.name), None) if rules else None
+    squash = next((one for one in rules.squashes if one.animation == animation.name), None) if rules else None
+    order = shown(rule, _stated(animation))
     # Trimmed to what the frames draw, one box for them all so nothing jumps.
-    frames = upscaled(framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)]))
-    save_transparent_gif(frames, _durations(animation), result.root / f"{_name(animation)}.gif")
+    frames = framed([cut[one.frame] for one in order])
+    durations = [min(one.ms, LONGEST_HOLD) for one in order]
+    if squash is not None:
+        images, durations = squashed(frames, squash)
+        frames = framed(images)
+    else:
+        frames = upscaled(frames)
+        if bob is not None and len(frames) == 1:
+            frames, durations = bobbed(frames[0], bob_offsets(bob))
+    save_transparent_gif(frames, durations, result.root / f"{_name(animation)}.gif")
+    if rule is not None or bob is not None or squash is not None:
+        result.replayed.append(animation.name)
     result.written += 1
     result.single += 1 if animation.single else 0
 
@@ -247,12 +280,16 @@ def _name(animation: Animation) -> str:
 LONGEST_HOLD = 1000
 
 
-def _durations(animation: Animation) -> list[int]:
-    """One duration per frame, filled out where the record is short, none past :data:`LONGEST_HOLD`."""
+def _stated(animation: Animation) -> list[int]:
+    """One duration per frame as the record states it, filled out where the record is short."""
     stated = list(animation.durations)
-    held = stated[: animation.frames] if len(stated) >= animation.frames else (
+    return stated[: animation.frames] if len(stated) >= animation.frames else (
         stated + [DEFAULT_DURATION] * (animation.frames - len(stated)))
-    return [min(one, LONGEST_HOLD) for one in held]
+
+
+def _durations(animation: Animation) -> list[int]:
+    """One duration per frame, none past :data:`LONGEST_HOLD`."""
+    return [min(one, LONGEST_HOLD) for one in _stated(animation)]
 
 
 def _absent(sprite: Sprite) -> tuple[int, ...]:
