@@ -105,3 +105,14 @@ motion the game's code adds, keeps the wiki's GIF.
   text-against-effect note.
 - The server's `ChipRepo` replaces a slot when it is not -1 (all -1 in the
   three snapshots of 2026-09-28 to 2026-10-16).
+- An animation whose frames the code picks (`setCurrentFrame` keyed on the
+  animation or NPC name) is not its plain cut: Bandit Bob, Goldric, Picnic
+  Stowaway, Mr Pigibank, Postboy Pablob, Promotheus, the Auto Arm, the Anvil,
+  the Storage Chest, the Spike Trap, ButtonG, JellyCube and CoralBoi (Coral
+  Kid's town figure, Scenery3, 26 frames in two loops by
+  `OptionsListAccount[622]`). Whattso moves by `setY` on a sine. A
+  `growTo(2,2,0)` or `growTo(2,2,.01)` is the fixed 2× scale, not motion.
+- Poigu and Town Marble are one frame in every build from 1.00 to 1.23, and no
+  code moves them.
+- The game has no coin spin: coins are the still pictures `Coins1`–`Coins30`.
+  The wiki's `Coins.gif` flip is its own drawing over those pictures.
