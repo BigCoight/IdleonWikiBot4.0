@@ -30,6 +30,7 @@ from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
+from idleonwikibot.core.store.coins import export_version_coins
 from idleonwikibot.core.store.images import NoPictures, Pictures
 from idleonwikibot.core.store.npcs import (
     NoNpcs,
@@ -37,6 +38,7 @@ from idleonwikibot.core.store.npcs import (
     export_version_scenery,
 )
 from idleonwikibot.core.store.sprites import export_version_sprites, write_report
+from idleonwikibot.core.tools.scenes.animated_crop import export_version_cuts
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -140,5 +142,14 @@ def run(args: argparse.Namespace) -> int:
         return fail(error)
     for one in scenery:
         print(one.render().replace("NPC animations", "scenery animations"))
+    try:
+        coins = export_version_coins(
+            Pictures(archive, ImageCache(), pak, manifest), version, args.exported_root / args.version
+        )
+    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+        return fail(error)
+    print(f"coins -> {coins}")
+    cuts = export_version_cuts(archive, version.entry, args.exported_root / args.version)
+    print(cuts.render())
     return 0
 

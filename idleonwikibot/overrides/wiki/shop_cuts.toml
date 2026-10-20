@@ -1,0 +1,69 @@
+# The shops and Killroy, each cut from the map it stands in.
+#
+# A shop is the map's painted ground and its keeper, without the sky or the map's
+# other actors, cut to its box (left, top, right, bottom, in map pixels). The
+# keeper moves by its frame rules, read from the game's code. A new vendor is
+# one new [[cut]]; the cut refuses a box its keeper no longer stands in.
+# Killroy is his two actors alone (`alone`), cut to what they draw.
+#
+# `file` is the wiki file the GIF is uploaded as.
+
+[[cut]]
+map = "GrasslandaTown"
+animation = "GrassShopKeep"
+box = [376, 228, 626, 421]
+file = "Blunder Hills Vend.gif"
+
+[[cut]]
+map = "ForestB"
+animation = "ShopTiki"
+box = [136, 231, 295, 388]
+file = "Encroaching Forest Villas Vendor.gif"
+
+[[cut]]
+map = "zFishingB"
+animation = "FishShoppe"
+box = [280, 270, 408, 376]
+file = "Faraway Piers Vendor.gif"
+
+[[cut]]
+map = "ySnowaTown"
+animation = "Shop"
+box = [390, 528, 648, 673]
+file = "Frostbite Towndra Vendor.gif"
+
+[[cut]]
+map = "wLavaaTown"
+animation = "Moleoo"
+box = [608, 767, 734, 862]
+file = "Magma Rivertown Vendor.gif"
+
+[[cut]]
+map = "xSpaceaaTown"
+animation = "Shop4"
+box = [1428, 222, 1650, 434]
+file = "Outer World Town Vendor.gif"
+
+[[cut]]
+map = "uAquaaTown"
+animation = "Shoppy7"
+box = [1439, 673, 1659, 873]
+file = "Shimmerfin Grove Vendor.gif"
+
+[[cut]]
+map = "vSpiritaTown"
+animation = "W6shop"
+box = [700, 645, 954, 859]
+file = "Spirit Village Vendor.gif"
+
+[[cut]]
+map = "zDesertaTown"
+animation = "DesShop"
+box = [709, 246, 972, 421]
+file = "Yum Yum Grotto Vendor.gif"
+
+[[cut]]
+map = "zDesertaTown"
+animation = "Skull"
+alone = ["Skulls", "Skull"]
+file = "Killroy.gif"

@@ -111,15 +111,26 @@ the canvas taller by the bob.
 
 *The maintainer, 2026-10-20, on the vendors, Killroy and the reef fish.*
 
-**798. A vendor GIF is its town, cropped around the keeper**: the town drawn
-from its map file, the keeper animated by its replayed frame rules, in one
-fixed box centred on the keeper.
+**798. A vendor GIF is its shop alone**: the town's painted ground and the
+keeper, animated by its replayed frame rules, without the sky or the town's
+other actors, cut to the shop's box. *(Revised the same day: a box centred on
+the keeper, with the whole town drawn, was refused.)*
+
+**801. Each shop's box is one line of data**: the map, the keeper's animation,
+the box in map coordinates and the wiki file, seeded from the framing of the
+wiki's own files; a new vendor is one new line. The cut refuses a box its
+keeper no longer stands in.
+
+**802. All picture work runs on every update**: the NPC and scenery export
+(the reef fish among it), the coins, the shops and Killroy, and one manifest naming the
+wiki file each exported picture goes to, which the upload command reads.
 
 **799. Killroy is his head on his pile**, placed as the code places them, every
 rest pose and sequence in turn (795, 796).
 
-**800. The reef fish keep the wiki's size**: the game's frames and durations at
-5× on a 200×125 box.
+**800. The reef fish are the scenery export's own**: the game's frames and
+durations at 2×, each trimmed to itself. *(Revised the same day from 5× on
+200×125, then from one shared box.)*
 
 ## Rules the survey settled (game facts, not choices)
 
