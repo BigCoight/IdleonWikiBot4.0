@@ -26,6 +26,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.animation_files import wiki_file_of
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
@@ -179,10 +180,8 @@ def _dancing(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-#: Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
-#: drawn as the reef's picture of it: the wiki's files of both, by i.
-FISH_FILES = {0: "Coral Fishy Yellow.gif", 2: "Coral Fishy Purple.gif", 3: "Coral Fishy Green.gif",
-              4: "Coral Fishy Grey.gif", 1: "Coral Fishy Orange.gif"}
+#: Fish i is drawn by the game as its Fishie<i> animation, as the export writes it.
+FISH_SPIN = "Scenery/Sprites/Scenery3/Fishie{}.gif"
 #: Each coral's name on the wiki, by its place: the game draws corals only as pictures and names none.
 CORAL_NAMES = {0: "Brain Coral", 1: "Carnation Coral", 2: "Anemone Coral", 3: "Pillar Coral", 4: "Paragorgia Coral"}
 
@@ -224,7 +223,7 @@ class CoralReef(Subject):
     # A note's `after` is a line under the game's text.
     kid = Table("kid_rows", key="number")
     dancing = Table("dancing_rows", key="number")
-    corals = Table("coral_list", key="index", notes=False)
+    corals = Table("coral_list", key="index", notes=False, files={"file": "{coral_picture}"})
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
 
     def _no_rows(self) -> list[dict[str, Any]]:
@@ -244,7 +243,8 @@ class CoralReef(Subject):
         return _fish(self.source)
 
     def fish_picture(self, one: dict[str, Any]) -> str:
-        return FISH_FILES.get(int(one["index"]), "")
+        """The wiki file the manifest uploads the fish's animation as."""
+        return wiki_file_of(FISH_SPIN.format(int(one["index"]))) or ""
 
     def coral_picture(self, one: dict[str, Any]) -> str:
         return coral_file(int(one["index"]))

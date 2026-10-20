@@ -51,6 +51,15 @@ def manifest(version: str, root: Path = GENERATED_ROOT / "exported") -> dict[str
     return named
 
 
+def wiki_file_of(path: str) -> str | None:
+    """The wiki file the manifest uploads the exported picture ``path`` as (a path under
+    ``exported/<build>/images/``), or None where no line names it."""
+    for wiki, exported in load(NAME).get("files", {}).items():
+        if exported == path:
+            return str(wiki)
+    return None
+
+
 def plan(wiki: Wiki, named: dict[str, Path]) -> list[Planned]:
     """What a run does to each wiki file, by comparing SHA-1s."""
     held: dict[str, str] = {}

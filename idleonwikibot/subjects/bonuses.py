@@ -32,6 +32,7 @@ from functools import cache
 from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, scaling_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
@@ -795,6 +796,11 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     }
 
 
+#: The game's vial bottle and the overlay drawn over the item in it.
+VIAL_BOTTLE = "assets/data/aVials1.png"
+VIAL_OVERLAY = "assets/data/aVialsOverlay1.png"
+
+
 class Bonuses(Subject):
     """``Module:Bonuses/data.json``'s keys as they stand: Module:Bonuses reads them by
     name, and the page has no tables."""
@@ -802,4 +808,6 @@ class Bonuses(Subject):
     def module_keys(self) -> dict[str, Any]:
         found = _payload(self.source, self.version)
         found.pop("_generated", None)
+        # A vial is drawn as the game draws it: its bottle, the item, the bottle's overlay.
+        found["vial"] = {"bottle": asset_file(VIAL_BOTTLE) or "", "overlay": asset_file(VIAL_OVERLAY) or ""}
         return found

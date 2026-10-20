@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Module Pictures</title><style>body{font-family:sans-serif;margin:16px;background:#f4f4f4;color:#222}pre{background:#fff;padding:8px;border:1px solid #ccc;white-space:pre-wrap}.r{background:#fdd}.g{background:#dfd}td,th{border:1px solid #ccc;padding:6px;background:#fff;vertical-align:top}table{border-collapse:collapse}</style>
+<h1>Picture names out of the modules</h1><p>Sent in order, each step only if the one before succeeds: the four data pages (only additions), then the four modules. Old modules ignore the new fields, so nothing changes on a page until its module is sent.</p>
+<h2>Data pages: only these keys are added</h2><table><tr><th>Page</th><th>Added</th></tr>
+<tr><td>Module:CoralReef/data.json</td><td>each coral row: <code>file</code> (Brain, Carnation, Anemone, Pillar, Paragorgia Coral.png); the fish rows' files now come from the picture manifest (unchanged)</td></tr>
+<tr><td>Module:SkillMastery/data.json</td><td>each skill row: <code>icon</code>, the wiki file of the game's ClassIcons sprite (ClassIcons + 41 + experience type, read from the code). Catching is empty: the wiki's Catching Skill Icon.png is an older picture than the game's, so it falls back to that name until the picture is uploaded.</td></tr>
+<tr><td>Module:Bonuses/data.json</td><td><code>vial</code>: bottle Vial Bottle 1.png, overlay Vial Overlay 1.png (the game's aVials1 and aVialsOverlay1)</td></tr>
+<tr><td>Module:Enemy/data.json</td><td><code>pictures</code>: coin Coins.gif (the coin spin the export writes), talentBook Special Talent Book.png (the game's TalentBook1)</td></tr></table>
+<h2>Modules</h2>
+<h3>Module:CoralReef</h3><pre><span class="">@@ -142,4 +142,2 @@</span>
+<span class=""> -- Coral i is drawn as the reef&#x27;s picture of it: the wiki&#x27;s file of it, by i.</span>
+<span class="r">-local CORAL_FILES = { [0] = &#x27;Brain Coral.png&#x27;, [2] = &#x27;Anemone Coral.png&#x27;, [3] = &#x27;Pillar Coral.png&#x27;,</span>
+<span class="r">-    [4] = &#x27;Paragorgia Coral.png&#x27;, [1] = &#x27;Carnation Coral.png&#x27; }</span>
+<span class=""> </span>
+<span class="">@@ -183,3 +181,3 @@</span>
+<span class="">         rows[#rows + 1] = { key = key, cells = {</span>
+<span class="r">-            coral = (CORAL_FILES[one.index] and (&#x27;[[File:&#x27; .. CORAL_FILES[one.index] .. &#x27;|link=|40px]] &#x27;) or &#x27;&#x27;) .. name,</span>
+<span class="g">+            coral = ((one.file and one.file ~= &#x27;&#x27;) and (&#x27;[[File:&#x27; .. one.file .. &#x27;|link=|40px]] &#x27;) or &#x27;&#x27;) .. name,</span>
+<span class="">             bonus = bonus, max = figure(one.maxLevel), cost = figure(one.costBase),</span></pre>
+<h3>Module:SkillMastery</h3><pre><span class="">@@ -32,6 +32,6 @@</span>
+<span class=""> </span>
+<span class="r">--- Where a skill&#x27;s page and icon are, where they are not &quot;&lt;Name&gt;&quot; and</span>
+<span class="r">--- &quot;File:&lt;Name&gt; Skill Icon.png&quot;.</span>
+<span class="g">+-- Where a skill&#x27;s page is, where it is not &quot;&lt;Name&gt;&quot;. A skill&#x27;s icon is its row&#x27;s</span>
+<span class="g">+-- `icon`, the wiki file of the game&#x27;s sprite; &quot;&lt;Name&gt; Skill Icon.png&quot; where the wiki</span>
+<span class="g">+-- holds none yet.</span>
+<span class=""> local PAGE = { Chopping = &#x27;Choppin&#x27; }</span>
+<span class="r">-local ICON = { Smithing = &#x27;Smithing.png&#x27;, Chopping = &#x27;Choppin Skill Icon.png&#x27; }</span>
+<span class=""> </span>
+<span class="">@@ -45,3 +45,7 @@</span>
+<span class=""> local skill_names = {}</span>
+<span class="r">-for _, skill in ipairs(T.rows(&#x27;SkillMastery&#x27;, &#x27;skills&#x27;)) do skill_names[skill.name:upper()] = skill.name end</span>
+<span class="g">+local skill_icons = {}</span>
+<span class="g">+for _, skill in ipairs(T.rows(&#x27;SkillMastery&#x27;, &#x27;skills&#x27;)) do</span>
+<span class="g">+    skill_names[skill.name:upper()] = skill.name</span>
+<span class="g">+    skill_icons[skill.name] = (skill.icon and skill.icon ~= &#x27;&#x27;) and skill.icon or nil</span>
+<span class="g">+end</span>
+<span class=""> </span>
+<span class="">@@ -233,3 +237,3 @@</span>
+<span class=""> local function icon(name, size)</span>
+<span class="r">-    local file = ICON[name] or (name .. &#x27; Skill Icon.png&#x27;)</span>
+<span class="g">+    local file = skill_icons[name] or (name .. &#x27; Skill Icon.png&#x27;)</span>
+<span class="">     return &#x27;[[File:&#x27; .. file .. &#x27;|link=&#x27; .. (PAGE[name] or name) .. (size or &#x27;&#x27;) .. &#x27;]]&#x27;</span></pre>
+<h3>Module:Bonuses</h3><pre><span class="">@@ -150,4 +150,3 @@</span>
+<span class=""> -- scaled to a list&#x27;s 32px picture.</span>
+<span class="r">-local VIAL = { bottle = &#x27;Vial Bottle 1.png&#x27;, overlay = &#x27;Vial Overlay 1.png&#x27;, width = 32, height = 37,</span>
+<span class="r">-    item = 22, drop = 7, inset = 3 }</span>
+<span class="g">+local VIAL = { width = 32, height = 37, item = 22, drop = 7, inset = 3 }</span>
+<span class=""> </span>
+<span class="">@@ -157,5 +156,5 @@</span>
+<span class="">         &#x27;vertical-align:middle&quot;&gt;&#x27;, VIAL.width, VIAL.height) ..</span>
+<span class="r">-        string.format(layer, 0, 0, VIAL.bottle, VIAL.width) ..</span>
+<span class="g">+        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.bottle, VIAL.width) ..</span>
+<span class="">         string.format(layer, VIAL.inset, VIAL.drop, item .. &#x27;.png&#x27;, VIAL.item) ..</span>
+<span class="r">-        string.format(layer, 0, 0, VIAL.overlay, VIAL.width) .. &#x27;&lt;/span&gt;&#x27;</span>
+<span class="g">+        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.overlay, VIAL.width) .. &#x27;&lt;/span&gt;&#x27;</span>
+<span class=""> end</span></pre>
+<h3>Module:Enemy</h3><pre><span class="">@@ -444,3 +444,3 @@</span>
+<span class="">     if drop.Kind == &#x27;Coin&#x27; then</span>
+<span class="r">-        return icon(&#x27;Coins.gif&#x27;, &#x27;Coins&#x27;), &#x27;Coin&#x27;, amount(drop.Quantity)</span>
+<span class="g">+        return icon(mw.loadJsonData(&#x27;Module:Enemy/data.json&#x27;).pictures.coin, &#x27;Coins&#x27;), &#x27;Coin&#x27;, amount(drop.Quantity)</span>
+<span class="">     elseif drop.Kind == &#x27;Card&#x27; then</span>
+<span class="">@@ -448,3 +448,3 @@</span>
+<span class="">     elseif drop.Kind == &#x27;Talent&#x27; then</span>
+<span class="r">-        return icon(&#x27;Special Talent Book.png&#x27;, &#x27;Special Talents&#x27;),</span>
+<span class="g">+        return icon(mw.loadJsonData(&#x27;Module:Enemy/data.json&#x27;).pictures.talentBook, &#x27;Special Talents&#x27;),</span>
+<span class="">             string.format(&#x27;[[Special Talents#%s|%s (Special Talent Book)]]&#x27;, drop.Name, drop.Name), &#x27;1&#x27;</span></pre>
+<h2>Kept in the modules, with why</h2><ul>
+<li>Bestiary's eleven section headers (BH_header.png ...): the wiki's own art, part of the page's layout.</li>
+<li>GameTable's Sailing Treasure 0.png and Atoms.png: the library's own value-kind icons.</li>
+<li>Names built from a row's own name (Enemy and Bosses <code>&lt;name&gt;_icon.png</code>, cards, recipes by tier, Area's <code>&lt;page&gt; Idle.gif</code>, NPC, Worlds' skill nodes and totems) and the notes' <code>{}</code> formats (Breeding, Colosseum, Dungeon, Post Office, Random Events, Worship): a rule, not a list, so a new row needs no edit.</li></ul>

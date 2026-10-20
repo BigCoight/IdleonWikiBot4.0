@@ -60,6 +60,8 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki import drops as drop_rows
+from idleonwikibot.core.wiki.animation_files import wiki_file_of
+from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import CHEST, Source
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
@@ -541,6 +543,13 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
     return rows, tables
 
 
+#: The dropped coin's spin, as the export writes it.
+COIN_SPIN = "Scenery/Sprites/ItemDrop/Coins.gif"
+
+#: The Special Talent Book's picture in the game.
+TALENT_BOOK = "assets/data/TalentBook1.png"
+
+
 def enemy_data(source: Source, version: str) -> DataPage:
     """The monsters and the shared drop tables."""
     rows, tables = enemy_rows(source)
@@ -555,6 +564,12 @@ def enemy_data(source: Source, version: str) -> DataPage:
         },
         "enemies": rows,
         "tables": tables,
+        # The pictures a drop row draws that are not the drop's own: the dropped
+        # coin's spin and the Special Talent Book, each the wiki file of the game's.
+        "pictures": {
+            "coin": wiki_file_of(COIN_SPIN) or "",
+            "talentBook": asset_file(TALENT_BOOK) or "",
+        },
     }
     text = json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False)
     return DataPage(
