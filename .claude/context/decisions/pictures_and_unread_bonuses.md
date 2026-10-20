@@ -32,12 +32,17 @@ The maintainer's answers of 2026-10-21, taken in the question round. Measurement
      (Class EXP, Cooking Speed, Lumi Gains, Research EXP, Spelunking POW).
    - A person judges the other rows once, in `overrides/names/unread_bonuses.toml`, by kind (placeholder, unlock,
      not applied) with a reason; a verdict rests on the row's text and is reported stale when a call starts to read
-     the row or the text changes. 126 rows: 85 placeholder... see the command's count; the update checklist lists
-     only unjudged rows.
-   - Rows the code does not keep (listed by `unread-bonuses`): Clamworks promotion 2 (`KrukBubblesDaily` has no
-     Clamworks term), companion `w6a2` (the Summoning EXP formula reads `Companions(121)`, a placeholder row), the
-     Burger arcade bonus (Burger is only list text), ballot 0, card set bonus 8, Crucible bonus 9, and the rest.
+     the row or the text changes. On 1.23: 126 rows, 94 placeholder, 21 unlock, 11 not applied; 0 unjudged. The update
+     checklist lists only unjudged rows and stale verdicts.
+   - The 11 the code does not keep: Clamworks promotion 2 (`KrukBubblesDaily` has no Clamworks term), companion
+     `w6a2` (the Summoning EXP formula reads `Companions(121)`, a placeholder row), the Burger arcade bonus (Burger is
+     only list text), ballot 0, card set bonus 8, event shop 6 Star Cardifiers, fractal island 0, two guild bonuses,
+     Sneaking Mastery Loot and Crucible bonus 9.
 6. **A system names its own files, and tries several in order.** The Artifacts system's picture is
    `{name} (Sailing).png|{name}.png`: the first file the wiki holds is drawn, so an artifact named like a drop
    (Genie Lamp) keeps its own picture. The Sailing page reads the same entry; its hand-kept one-name table is gone.
    *Reason*: a picture found by a name match across systems draws the other system's file.
+7. **A hand row for a bonus the data draws is found by a check.** `More coral` (Data:Coral Reef Notes) was kept
+   beside `More Coral` (Gem Shop) because `Module:Bonuses` adds a note's row when its name is not exactly a bonus the
+   list has, and the earlier sweeps compared names exactly. `wiki-check bonus-notes` compares them without case or
+   punctuation and is part of the update checklist; on the live wiki it finds that one row.
