@@ -31,7 +31,8 @@ template. On top of that:
   one bonus curve in the per-level notation every generated table uses
   (``+{2 per level}% Critters``); a row with no curve, or two, keeps the mark;
 - ``[readable.<Repo>]`` renames or hides a field and names the field a row is
-  called by where its key is an index.
+  called by where its key is an index;
+- a row carries its picture where the wiki holds one (:mod:`wiki.row_pictures`).
 
 An unlisted bare number is an amount and goes through ``{{Numdisplay}}``; a field
 whose name says it is a chance or a rate and that ``number_templates.toml`` does
@@ -65,6 +66,7 @@ from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
+from idleonwikibot.core.wiki.row_pictures import Pictures, RowPicture
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.registry import all_repositories
 
@@ -321,9 +323,26 @@ class Cells:
 
     repository: str
     undecided: set[str] = field(default_factory=set)
+    #: The newer build's data artefact, for a name rule naming another
+    #: repository's row and for a row's place in its repository.
+    export: Mapping[str, Any] = field(default_factory=dict)
+    #: The files the wiki holds; ``None`` draws no pictures.
+    pictures: Pictures | None = None
     #: True while drawing a row whose text carries its curve's fill, so the
     #: curve's own fields would only repeat it.
     curve_shown: bool = False
+
+    def place(self, key: str) -> int:
+        """A row's position in its repository on the newer build, from 0; -1 where it has none."""
+        rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == self.repository), None)
+        keys = list(rows) if isinstance(rows, dict) else []
+        return keys.index(key) if key in keys else -1
+
+    def picture(self, key: str, row: Any, name: str) -> RowPicture:
+        """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""
+        if self.pictures is None or "{{" in name:
+            return RowPicture()
+        return self.pictures.of(self.repository, row, self.place(key), name)
 
     def side(self, value: str, line: FieldLine, which: int, row: Any) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
@@ -408,14 +427,15 @@ def _formatted(form: str, row: Mapping[str, Any], key: str) -> str:
         return ""
 
 
-def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells, export: Mapping[str, Any]) -> dict[str, Any] | None:
+def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Any] | None:
     rule = marking().readable.get(page.slug, {})
     new = repo.rows.get(row.key)
     old = _old_row(repo, row.key) if row.kind == "changed" else new
     if row.kind == "removed":
         old, new = new, None
     whole = new if new is not None else old
-    name = _named(rule.get("name"), whole, row.key, export) or changes._display(row, style_for(page.slug).names)
+    name = _named(rule.get("name"), whole, row.key, cells.export) or changes._display(row, style_for(page.slug).names)
+    drawn = cells.picture(row.key, whole, name)
     cells.curve_shown = _marked(whole) and _curve(whole) is not None
     fields: list[dict[str, Any]] = []
     for where, lines in row.groups:
@@ -426,22 +446,31 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells, export: Mapping
             fields += inside
     if row.kind == "changed" and not fields:
         return None
+    if drawn.item:
+        return {"name": f"{{{{ItemDisplay|{drawn.item}}}}}", "fields": fields}
+    if drawn.file:
+        return {"name": name, "picture": drawn.file, "fields": fields}
     return {"name": name, "fields": fields}
 
 
 def system(
-    page: Page, repo: RepoDiff, undecided: set[str], export: Mapping[str, Any] | None = None
+    page: Page,
+    repo: RepoDiff,
+    undecided: set[str],
+    export: Mapping[str, Any] | None = None,
+    pictures: Pictures | None = None,
 ) -> dict[str, Any] | None:
     """One repository's changes as the data page holds them, or ``None`` with none to show.
 
     Args:
         export: The newer build's data artefact, for a ``name`` rule naming another
-            repository's row.
+            repository's row and for a row's place.
+        pictures: The files the wiki holds, for each row's picture; ``None`` draws none.
     """
-    cells = Cells(page.slug)
+    cells = Cells(page.slug, export=export or {}, pictures=pictures)
     out: dict[str, Any] = {"name": page.title}
     for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed")):
-        rows = [drawn for one in page.rows if one.kind == kind and (drawn := _row(one, page, repo, cells, export or {}))]
+        rows = [drawn for one in page.rows if one.kind == kind and (drawn := _row(one, page, repo, cells))]
         if rows:
             out[key] = rows
     undecided |= cells.undecided
@@ -463,7 +492,11 @@ class Built:
 
 
 def data_page(
-    pages: PatchPages, diff: ExportDiff, held_back: Mapping[str, str], export: Mapping[str, Any] | None = None
+    pages: PatchPages,
+    diff: ExportDiff,
+    held_back: Mapping[str, str],
+    export: Mapping[str, Any] | None = None,
+    pictures: Pictures | None = None,
 ) -> Built:
     """The build's data page: areas in registry order, each holding its systems.
 
@@ -480,7 +513,7 @@ def data_page(
     for page in pages.data:
         if page.slug not in gameplay or page.slug in held_back or page.slug not in repos:
             continue
-        drawn = system(page, repos[page.slug], undecided, export)
+        drawn = system(page, repos[page.slug], undecided, export, pictures)
         if drawn is None:
             continue
         areas.setdefault(area(page.category), []).append(drawn)
@@ -522,8 +555,11 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
     }
 
 
-def build(report: Changelog, names: Names) -> Built:
+def build(report: Changelog, names: Names, pictures: Pictures | None = None) -> Built:
     """The build's data page from a comparison of two captures.
+
+    Args:
+        pictures: The files the wiki holds, for each row's picture; ``None`` draws none.
 
     Raises:
         ValueError: If the comparison holds no data comparison to draw from.
@@ -537,7 +573,9 @@ def build(report: Changelog, names: Names) -> Built:
         old or {},
         new or {}, row_counts(report.old), row_counts(report.new), report.old.label, report.new.label
     )
-    built = data_page(report.pages(value_limit=None, names=names), diff, held_back, report.new.read(Artefact.DATA))
+    built = data_page(
+        report.pages(value_limit=None, names=names), diff, held_back, report.new.read(Artefact.DATA), pictures
+    )
     built.unchecked = [one.label for one, found in ((report.old, old), (report.new, new)) if found is None]
     return built
 

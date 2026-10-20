@@ -129,3 +129,15 @@ def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() ->
         "changed": [{"name": "a", "fields": [{"label": "Cost", "before": "{{Numdisplay|1}}", "after": "{{Numdisplay|2}}"}]}],
     }]}]
     assert built.held == {"GamingSuperbitRepo": "builds no rows on 1.23"}
+
+
+def test_a_row_carries_its_picture_where_the_wiki_holds_one() -> None:
+    from idleonwikibot.core.wiki.row_pictures import Pictures
+
+    line = RowLine(kind="added", title="Moai Head", key="0", fields=(FieldLine("Bonus", ABSENT, "x"),))
+    page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
+    repo = RepoDiff(name="SailingArtifactRepo", rows={"0": {"name": "Moai Head"}})
+    export = {"Worlds/5/SailingArtifactRepo": {"0": {"name": "Moai Head"}}}
+    drawn = cp.system(page, repo, set(), export, Pictures(frozenset({"Moai Head.png"})))
+    assert drawn is not None
+    assert drawn["new"][0]["picture"] == "Moai Head.png"

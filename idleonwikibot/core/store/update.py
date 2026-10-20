@@ -57,6 +57,7 @@ from idleonwikibot.core.store.update_report import (
     write_report,
 )
 from idleonwikibot.core.wiki import changelog_page, changes
+from idleonwikibot.core.wiki.row_pictures import Pictures
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.version import Version
@@ -360,7 +361,7 @@ def _wiki_pages(
     changes.empty(root)
     changes.write_pair(root, report.old.label, report.new.label, report.mode)
     try:
-        built = changelog_page.build(report, names)
+        built = changelog_page.build(report, names, Pictures.recorded())
     except ValueError:
         return root, []
     return root, [changelog_page.write(root, built)]

@@ -12,6 +12,9 @@ local p = {}
 
 local STYLES = 'Template:Changelog/styles.css'
 
+-- A row's picture, where the data page names a file the wiki holds.
+local PICTURE = '[[File:%s|32px|link=]]'
+
 -- mw.loadJsonData returns a read-only proxy whose # is 0.
 local function count(list)
 	local n = 0
@@ -75,6 +78,9 @@ local function rows(parent, list, side, heading)
 	for _, row in ipairs(list) do
 		local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
 		local name = box:tag('div'):addClass('cl-name')
+		if row.picture then
+			name:tag('span'):addClass('cl-picture'):wikitext(string.format(PICTURE, row.picture))
+		end
 		if side == 'removed' then
 			name:tag('s'):wikitext(row.name)
 		else
