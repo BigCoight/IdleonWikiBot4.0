@@ -1,0 +1,15 @@
+# Game pictures the wiki shows at twice their size, each a family by its asset's pattern.
+#
+# `sprites` writes every asset matching `asset` ({n} is its number) at twice its size,
+# nearest-neighbour, to exported/<build>/images/Doubled/<asset name>.png, and
+# `wiki-animations` uploads it as `file` ({n} the asset's number, {number} one past it).
+# A family's `limit` names how many members the game uses, read from the build
+# (`LIMITS` in core/store/doubled.py). A new member (a new lore boss) needs no edit.
+#
+# WRITTEN BY CODE: no.
+
+[[family]]
+asset = "assets/data/CaveBoss{n}.png"
+file = "Spelunking Lore Boss {number}.png"
+# One lore boss per tunnel; past the last tunnel the game ships placeholder art.
+limit = "spelunking_lore_bosses"

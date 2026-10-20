@@ -29,3 +29,12 @@ def test_no_wiki_file_is_named_twice() -> None:
 def test_every_wiki_file_names_a_picture_the_export_wrote() -> None:
     missing = sorted(wiki for wiki, path in manifest("1.23").items() if not path.is_file())
     assert missing == []
+
+
+@pytest.mark.skipif(not EXPORT.is_dir(), reason="the 1.23 images export is not on this disk")
+def test_lore_bosses_stop_at_the_last_tunnel_with_a_boss() -> None:
+    from idleonwikibot.core.store.doubled import members
+
+    files = [one.file for one in members(EXPORT, "1.23")]
+    assert files[0] == "Spelunking Lore Boss 1.png" and len(files) == 10
+    assert "Spelunking Lore Boss 11.png" not in files

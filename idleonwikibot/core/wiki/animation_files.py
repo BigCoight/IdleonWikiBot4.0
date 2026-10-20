@@ -2,8 +2,8 @@
 
     python -m idleonwikibot wiki-animations [--version 1.23] [--upload] [--unmapped] [--only NAME ...]
 
-Each wiki file named in ``overrides/wiki/animation_files.toml`` (and each shop's
-in ``shop_cuts.toml``) is compared with the exported file it comes from, by
+Each wiki file named in ``overrides/wiki/animation_files.toml`` (each shop's in
+``shop_cuts.toml``, and each doubled picture's in ``doubled_pictures.toml``) is compared with the exported file it comes from, by
 SHA-1. Equal is left alone; different is a new version of the wiki's file;
 absent from the wiki is a new file. Nothing is sent without ``--upload``, and
 the run's printed plan is what a go is given on.
@@ -17,10 +17,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
+import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
+from PIL import Image
+
 from idleonwikibot.core.export.images import IMAGES_DIR
+from idleonwikibot.core.store import doubled
 from idleonwikibot.core.tools.scenes.animated_crop import FOLDER as CUT_FOLDER
 from idleonwikibot.core.tools.scenes.animated_crop import cuts
 from idleonwikibot.core.wiki import files, upload
@@ -48,6 +53,9 @@ def manifest(version: str, root: Path = GENERATED_ROOT / "exported") -> dict[str
     for one in cuts():
         if one.file:
             named[one.file] = root / version / CUT_FOLDER / one.name
+    if (images / "_index.json").is_file():
+        for member in doubled.members(images, version):
+            named[member.file] = images / member.path
     return named
 
 
@@ -61,13 +69,19 @@ def wiki_file_of(path: str) -> str | None:
 
 
 def plan(wiki: Wiki, named: dict[str, Path]) -> list[Planned]:
-    """What a run does to each wiki file, by comparing SHA-1s."""
+    """What a run does to each wiki file, by comparing SHA-1s.
+
+    A still picture whose bytes differ and whose pixels do not, its clear border
+    aside, is the same: an encoder writes one picture in more than one way, and
+    re-sending it changes nothing.
+    """
     held: dict[str, str] = {}
+    urls: dict[str, str] = {}
     names = sorted(named)
     for at in range(0, len(names), 50):
         batch = names[at : at + 50]
         answer = wiki._call({"action": "query", "titles": "|".join(f"File:{one}" for one in batch),
-                             "prop": "imageinfo", "iiprop": "sha1"}, post=True)
+                             "prop": "imageinfo", "iiprop": "sha1|url"}, post=True)
         query = answer.get("query", {})
         renamed = {one["to"]: one["from"] for one in query.get("normalized", [])}
         for page in query.get("pages", {}).values():
@@ -75,6 +89,7 @@ def plan(wiki: Wiki, named: dict[str, Path]) -> list[Planned]:
             info = page.get("imageinfo")
             if info:
                 held[title] = info[0]["sha1"]
+                urls[title] = info[0].get("url", "")
     planned = []
     for one in names:
         local = named[one]
@@ -83,8 +98,30 @@ def plan(wiki: Wiki, named: dict[str, Path]) -> list[Planned]:
             continue
         sha = hashlib.sha1(local.read_bytes()).hexdigest()
         action = "new file" if one not in held else "same" if held[one] == sha else "new version"
+        if action == "new version" and local.suffix.lower() == ".png" and _same_pixels(local, urls.get(one, "")):
+            action = "same"
         planned.append(Planned(one, local, action))
     return planned
+
+
+def _same_pixels(local: Path, url: str) -> bool:
+    """Whether the wiki's copy at ``url`` draws exactly the local picture."""
+    if not url:
+        return False
+    request = urllib.request.Request(url, headers={"User-Agent": "IdleonWikiBot"})
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        theirs = Image.open(io.BytesIO(answer.read())).convert("RGBA")
+    ours = Image.open(local).convert("RGBA")
+    if ours.size == theirs.size and ours.tobytes() == theirs.tobytes():
+        return True
+    # The same drawing with its clear border trimmed off.
+    ours, theirs = _trimmed(ours), _trimmed(theirs)
+    return ours.size == theirs.size and ours.tobytes() == theirs.tobytes()
+
+
+def _trimmed(picture: Image.Image) -> Image.Image:
+    box = picture.getchannel("A").getbbox()
+    return picture.crop(box) if box else picture
 
 
 def send(wiki: Wiki, planned: list[Planned], version: str) -> dict[str, str]:

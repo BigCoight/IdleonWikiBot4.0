@@ -115,6 +115,7 @@ FOLDER_OF: dict[str, str] = {
     # wiki/ -- how the wiki writes something this project already holds.
     "animation_files": "wiki",
     "asset_files": "wiki",
+    "doubled_pictures": "wiki",
     "shop_cuts": "wiki",
     "bonus_pictures": "wiki",
     "bonus_picture_aliases": "wiki",

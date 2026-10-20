@@ -31,6 +31,7 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.coins import export_version_coins
+from idleonwikibot.core.store.doubled import export_doubled
 from idleonwikibot.core.store.images import NoPictures, Pictures
 from idleonwikibot.core.store.npcs import (
     NoNpcs,
@@ -151,5 +152,7 @@ def run(args: argparse.Namespace) -> int:
     print(f"coins -> {coins}")
     cuts = export_version_cuts(archive, version.entry, args.exported_root / args.version)
     print(cuts.render())
+    doubled = export_doubled(args.exported_root / args.version, args.version)
+    print(f"{len(doubled)} pictures written at twice their size")
     return 0
 
