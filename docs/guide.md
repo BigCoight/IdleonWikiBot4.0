@@ -781,7 +781,10 @@ python -m idleonwikibot wiki-purge --embedding "Template:ItemInfobox" --namespac
 
 Read-only checks of the live wiki: `cards` renders the pages drawn through
 `Module:GameTable` and reports leaked markup, empty fields and untitled tables;
-`help` compares the `Help:Bot Data` pages in `wiki/` with the live templates.
+`help` compares the `Help:Bot Data` pages in `wiki/` with the live templates;
+`bonus-notes` reports a note row on a bonus list's notes page that draws a bonus
+the list already draws from the game (spelled with another case or punctuation),
+and exits 1 when there is one.
 
 ```bash
 python -m idleonwikibot wiki-check cards --page Pets

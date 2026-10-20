@@ -40,6 +40,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.update_report import UpdateReport, load_report
 from idleonwikibot.core.wiki import (
     animation_files,
+    bonus_notes_check,
     data_pages,
     files,
     files_client,
@@ -188,6 +189,7 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
         if subject is not None and run.source is not None and old_text:
             found.notes += _notes(subject(run.source, run.label), wiki, old_text)
     _animations(args, found, wiki)
+    found.bonus_notes = [one.render() for one in bonus_notes_check.check(wiki)[1]]
 
 
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:

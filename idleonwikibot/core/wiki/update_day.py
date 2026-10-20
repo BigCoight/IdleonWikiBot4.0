@@ -22,8 +22,10 @@ The parts, in the order a worker acts on them:
 5. **Renames**: a row whose id stayed and whose name moved, with the page move it needs.
 6. **Pictures** the changed rows name that the wiki lacks, matched to the build's sprites,
    and the **animations** (NPCs, scenery, coins, shops) whose wiki file is older than the
-   build's export or that no wiki file names yet.
-7. **Notes that match no row** on the new build, with the nearest row of the new one.
+   build's export or that the wiki has no file for (an NPC the game added).
+7. **Notes that match no row** on the new build, with the nearest row of the new one, and
+   the **bonus-list notes** that draw a bonus the game's data already draws
+   (``wiki-check bonus-notes``).
 8. **Patch notes** against the build's changelog, line by line.
 """
 
@@ -128,6 +130,8 @@ class Findings:
     #: Each bonus row no call asks for that the previous build did not show unread.
     unread: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    #: Each note row on a bonus list's notes page that repeats a bonus the game's data draws.
+    bonus_notes: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)
 
@@ -428,9 +432,10 @@ def render(found: Findings) -> str:
         if ready:
             out.insert(len(out) - 1, "wiki-files --version " + found.label + " --file " + " ".join(f'"{n}"' for n in ready))
     section("6b. Animations the wiki holds an older copy of, or lacks", [f"- {one}" for one in found.animations])
-    if any(not one.startswith("no wiki file") for one in found.animations):
+    if found.animations:
         out.insert(len(out) - 1, f"python -m idleonwikibot wiki-animations --version {found.label} --upload")
     section("7. Notes that match no row", [f"- {one}" for one in found.notes])
+    section("7b. Bonus-list notes that repeat a bonus the game's data draws", [f"- {one}" for one in found.bonus_notes])
     section(
         "8. Patch notes against the changelog",
         [
