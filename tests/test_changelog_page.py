@@ -1,0 +1,131 @@
+"""One build's changelog page: which repositories publish, which are held back,
+and how a row reads."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.diff.changelog import ABSENT, FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.wiki import changelog_page as cp
+
+CURVE = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+
+
+def test_every_repository_is_marked_once() -> None:
+    assert cp.unmarked() == []
+
+
+def test_areas_follow_the_registry_category() -> None:
+    assert cp.area("Worlds/5") == "World 5"
+    assert cp.area("Item/Sources") == "Items"
+    assert cp.area("Misc") == "General"
+    assert cp.area("Arcade") == "Arcade"
+
+
+def _held(old_rows: int, old: list[str], new: list[str], new_rows: int = 3) -> dict[str, str]:
+    name = sorted(cp.marking().gameplay)[0]
+    return cp.held([name, "AnUntouchedRepo"], {name: old}, {name: new}, {name: old_rows}, {name: new_rows}, "1.22", "1.23")
+
+
+def test_a_repository_with_no_rows_on_the_new_build_is_held() -> None:
+    assert list(_held(3, [], [], new_rows=0).values()) == ["builds no rows on 1.23"]
+
+
+def test_a_fact_the_new_build_lacks_holds_the_repository() -> None:
+    assert _held(3, [], ["x: coral_rules is not in _customblocks; the extract stage could not read it"])
+
+
+def test_an_unbound_value_holds_the_repository() -> None:
+    assert _held(3, ["rules: `MenagerieStuff(\"UnlockOwned\",17,0)` is not bound"], [])
+
+
+def test_a_data_warning_does_not() -> None:
+    assert _held(3, ["x: duplicate key 'A'"], ["x: duplicate key 'A'"]) == {}
+
+
+def test_the_older_build_counts_only_where_it_had_rows() -> None:
+    # A system the newer build brings reads code the older one lacks.
+    assert _held(0, ["x: menagerie_rules is not in _customblocks"], []) == {}
+
+
+def test_a_mark_is_filled_from_the_rows_one_curve() -> None:
+    row = {"bonusCurve": CURVE, "effect": "+{% Critters"}
+    assert cp.filled("+{% Critters", row) == "+{2 per level}% Critters"
+    assert cp.filled("}x Souls", row) == "{1 + 0.02 per level}x Souls"
+
+
+def test_a_row_with_no_curve_or_two_keeps_its_mark() -> None:
+    assert cp.filled("+{% Critters", {"effect": "+{% Critters"}) == "+{% Critters"
+    assert cp.filled("+{% Critters", {"a": CURVE, "b": {**CURVE, "per": 3}}) == "+{% Critters"
+
+
+def _system(fields: tuple[FieldLine, ...], row: dict[str, object], slug: str = "SailingArtifactRepo") -> dict[str, object]:
+    line = RowLine(kind="added", title="Moai Head", key="0", fields=fields)
+    page = Page(kind="data", slug=slug, title="Sailing Artifact", rows=[line])
+    repo = RepoDiff(name=slug, added=["0"], rows={"0": row})
+    drawn = cp.system(page, repo, set())
+    assert drawn is not None
+    return drawn
+
+
+def test_a_quantity_fills_its_bonus_and_is_not_shown_apart() -> None:
+    drawn = _system(
+        (FieldLine("Tier bonus", ABSENT, "Level up +{% faster"), FieldLine("Tier bonus qty", ABSENT, "750")),
+        {"tierBonus": "Level up +{% faster", "tierBonusQty": 750},
+    )
+    assert drawn["new"] == [{"name": "Moai Head", "fields": [{"label": "Tier bonus", "after": "Level up +750% faster"}]}]
+
+
+def test_a_mantissa_and_its_exponent_are_one_number() -> None:
+    drawn = _system(
+        (FieldLine("Cost mantissa", ABSENT, "5"), FieldLine("Cost exponent", ABSENT, "108")),
+        {"costMantissa": 5, "costExponent": 108},
+    )
+    (field,) = drawn["new"][0]["fields"]  # type: ignore[index]
+    assert field["label"] == "Cost"
+    assert field["after"].startswith("{{Numdisplay|5000")
+
+
+def test_screen_positions_and_a_repeated_curve_are_not_shown() -> None:
+    curve = FieldLine("Bonus curve", ABSENT, "", inside=(FieldLine("Per", ABSENT, "2"),))
+    drawn = _system(
+        (curve, FieldLine("Icon x", ABSENT, "195"), FieldLine("Bonus", ABSENT, "+{% Lumi")),
+        {"bonusCurve": CURVE, "iconX": 195, "bonus": "+{% Lumi"},
+    )
+    assert drawn["new"][0]["fields"] == [{"label": "Bonus", "after": "+{2 per level}% Lumi"}]  # type: ignore[index]
+
+
+def test_an_unanswered_chance_is_published_as_written_and_reported() -> None:
+    undecided: set[str] = set()
+    line = RowLine(kind="added", title="x", key="0", fields=(FieldLine("Drop chance", ABSENT, "0.25"),))
+    page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
+    drawn = cp.system(page, RepoDiff(name="SailingArtifactRepo", rows={"0": {}}), undecided)
+    assert drawn is not None
+    assert drawn["new"][0]["fields"] == [{"label": "Drop chance", "after": "0.25"}]
+    assert undecided == {"SailingArtifactRepo.Drop chance"}
+
+
+def test_a_row_is_named_by_its_rule_or_another_repositorys_row() -> None:
+    assert cp._named("{name}, purchase {purchase}", {"name": "OBOLS", "purchase": 2}, "0:2", {}) == "OBOLS, purchase 2"
+    rule = {"from": "StatueRepo", "key": "statue", "format": "{name} Statue"}
+    export = {"Item/StatueRepo": {"0": {"name": "Power"}}}
+    assert cp._named(rule, {"statue": 0}, "0", export) == "Power Statue"
+    assert cp._named("{missing}", {"name": "x"}, "0", {}) == ""
+
+
+def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() -> None:
+    def page(slug: str) -> Page:
+        return Page(kind="data", slug=slug, title=slug, category="Worlds/5",
+                    rows=[RowLine(kind="changed", title="a", key="a", fields=(FieldLine("Cost", "1", "2"),))])
+
+    def repo(slug: str) -> RepoDiff:
+        return RepoDiff(name=slug, changed=[RowChange("a", (FieldChange("cost", 1, 2),))], rows={"a": {"cost": 2}})
+
+    slugs = ["SailingArtifactRepo", "GamingBoxRepo", "GamingSuperbitRepo"]
+    pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
+    diff = ExportDiff("1.22", "1.23", repos=[repo(one) for one in slugs])
+    built = cp.data_page(pages, diff, {"GamingSuperbitRepo": "builds no rows on 1.23"})
+    assert built.page["areas"] == [{"name": "World 5", "systems": [{
+        "name": "SailingArtifactRepo",
+        "changed": [{"name": "a", "fields": [{"label": "Cost", "before": "{{Numdisplay|1}}", "after": "{{Numdisplay|2}}"}]}],
+    }]}]
+    assert built.held == {"GamingSuperbitRepo": "builds no rows on 1.23"}

@@ -1,0 +1,422 @@
+# Which repositories the changelog publishes, how its areas are named, and how
+# a system's rows are made readable. `Changelog/<build>` is drawn from this.
+#
+# EVERY REPOSITORY IS MARKED. A repository is in `gameplay` (its changes are
+# published) or `plumbing` (they are not), unless it is never published anyway:
+# a code fact (`*Facts`), a server repository (`repos/server/`), a history
+# (`*History*`), or a name in `changelog_pages.toml`'s `excluded`. A test fails
+# on a repository in neither list, in both, or marked and excluded, so a
+# repository a new build adds is published only once someone has decided it.
+#
+# PLUMBING is what a player does not do: where a thing is drawn or placed, the
+# order a list is shown in, the fill tables a rule reads its numbers from, the
+# glyphs of a font, and this project's own indexes. A fill or order table whose
+# numbers are a price a player pays is gameplay (`JadeEmporiumOrderRepo`).
+#
+# WRITTEN BY CODE: no.
+
+gameplay = [
+  "AchievementRepo",
+  "AlchemyBubbleRepo",
+  "AlchemyLiquidShopCostRepo",
+  "AlchemySigilRepo",
+  "AlchemyVialLevelRepo",
+  "AnvilProductionRepo",
+  "AnvilRecipeRepo",
+  "AnvilRecipeSourceRepo",
+  "ArcadeBonusCostRepo",
+  "ArcadeBonusRepo",
+  "ArcadeOddsRepo",
+  "ArcadeRewardRepo",
+  "ArmoryUpgradeRepo",
+  "AtomColliderRepo",
+  "BallotBonusRepo",
+  "BasicCogTierRepo",
+  "BeanstalkFoodRepo",
+  "BellActionRepo",
+  "BellBonusRepo",
+  "BellMethodRepo",
+  "BigFishBonusRepo",
+  "BirthdayCardRepo",
+  "BogLogGuessRepo",
+  "BolaiaStudyRepo",
+  "BoostCogTierRepo",
+  "BraveryEnemyRepo",
+  "BraveryLineRepo",
+  "BreedingArenaBonusRepo",
+  "BreedingGeneRepo",
+  "BreedingInfiniteTerritoryRepo",
+  "BreedingPetRepo",
+  "BreedingPetStatRepo",
+  "BreedingTerritoryFightRepo",
+  "BreedingUpgradeRepo",
+  "BribeRepo",
+  "BubbaBonusRepo",
+  "BubbaCharismaRepo",
+  "BubbaGiftRepo",
+  "BubbaMegafleshRepo",
+  "BubbaUpgradeRepo",
+  "ButtonPressRepo",
+  "ButtonTaskRepo",
+  "CardBonusRepo",
+  "CardPackCardRepo",
+  "CardRepo",
+  "CardSetBonusRepo",
+  "CardSetRepo",
+  "CarryCapacityRepo",
+  "CharacterSlotRepo",
+  "ClamworksPromotionRepo",
+  "ClamworksScurgeUpgradeRepo",
+  "ClamworksUpgradeRepo",
+  "ColosseumChestRepo",
+  "ColosseumRepo",
+  "CompanionBundleRepo",
+  "CompanionRepo",
+  "CompassRulesRepo",
+  "CompassTitanRepo",
+  "CompassUpgradeRepo",
+  "ConstructionBuildingRepo",
+  "ConstructionCogBoostAreaRepo",
+  "ConstructionFlagRequirementRepo",
+  "ConstructionFlagSlotRepo",
+  "ConstructionRulesRepo",
+  "ConstructionShrineRepo",
+  "CookingMasteryRepo",
+  "CookingMealLevelCostRepo",
+  "CookingMealRepo",
+  "CookingRecipeRepo",
+  "CookingRibbonRepo",
+  "CookingRulesRepo",
+  "CookingSpiceRepo",
+  "CoralKidUpgradeRepo",
+  "CoralReefUpgradeRepo",
+  "CosmoUpgradeRepo",
+  "CoveUpgradeRepo",
+  "DancingCoralUpgradeRepo",
+  "DeathNoteMonsterRepo",
+  "DenAmplifierRepo",
+  "DialogueLineRepo",
+  "DivinityGodRepo",
+  "DivinityOfferingCostRepo",
+  "DivinityStyleRepo",
+  "DropTableRepo",
+  "DungeonEnemyRepo",
+  "DungeonEnhancementRepo",
+  "DungeonFlurboShopRepo",
+  "DungeonItemRepo",
+  "DungeonJobRepo",
+  "DungeonKeychainBonusRepo",
+  "DungeonPassiveRepo",
+  "DungeonRoomRepo",
+  "DungeonRulesRepo",
+  "DungeonTraitRepo",
+  "EmperorBonusRepo",
+  "EnemyRepo",
+  "EquinoxChallengeRepo",
+  "EquinoxUpgradeRepo",
+  "EquipmentSetRepo",
+  "EventBoxDropRepo",
+  "EventBoxTableRepo",
+  "EventShopLineupRepo",
+  "EventShopUpgradeRepo",
+  "ExoticMarketUpgradeRepo",
+  "FamilyBonusBreakpointRepo",
+  "FarmingCropRepo",
+  "FarmingCropScientistRepo",
+  "FarmingEventStickerRepo",
+  "FarmingLandRankUpgradeRepo",
+  "FarmingMarketUpgradeRepo",
+  "FarmingSeedRepo",
+  "FarmingStickerRepo",
+  "FishingToolkitRepo",
+  "ForgeCardDropRepo",
+  "ForgeOilRepo",
+  "ForgeOreRepo",
+  "ForgeUpgradeRepo",
+  "FountainUpgradeRepo",
+  "GambitBonusRepo",
+  "GameClassRepo",
+  "GamingFertilizerRepo",
+  "GamingImportRepo",
+  "GamingMutationRepo",
+  "GamingPaletteRepo",
+  "GamingShopUpgradeRepo",
+  "GamingSuperbitRepo",
+  "GamingUpgradeRepo",
+  "GemShopEvolvingBundleRepo",
+  "GemShopItemRepo",
+  "GiantMonsterChanceRepo",
+  "GrimoireUpgradeRepo",
+  "GuildBonusRepo",
+  "GuildTaskRepo",
+  "HarpNoteRepo",
+  "HarpStringRepo",
+  "HintRepo",
+  "HoleBuildingRepo",
+  "HoleMeasurementRepo",
+  "HoleRulesRepo",
+  "ItemCouponRepo",
+  "ItemEquipNoteRepo",
+  "ItemRepo",
+  "ItemUseOutcomeRepo",
+  "JadeEmporiumOrderRepo",
+  "JadeEmporiumRulesRepo",
+  "JadeEmporiumUpgradeRepo",
+  "JarCollectibleRepo",
+  "JarTypeRepo",
+  "JellyCellRepo",
+  "JellyObstructionRepo",
+  "JellyUpgradeRepo",
+  "JusticeCaseRepo",
+  "KillroySkullShopRepo",
+  "LabBonusRepo",
+  "LabChipRepo",
+  "LabJewelRepo",
+  "LampWishRepo",
+  "LegendTalentRepo",
+  "MainQuestRepo",
+  "MenagerieBoostRepo",
+  "MenagerieJellyPanelRepo",
+  "MenagerieJellyRepo",
+  "MenagerieMissionRepo",
+  "MenagerieRankRepo",
+  "MenagerieUnlockRepo",
+  "MeritocracyBonusRepo",
+  "MineheadGlimboTradeRepo",
+  "MineheadOpponentFightRepo",
+  "MineheadOpponentRepo",
+  "MineheadRulesRepo",
+  "MineheadUpgradeRepo",
+  "MonumentRepo",
+  "MonumentRewardRepo",
+  "MonumentUnlockRepo",
+  "NpcRepo",
+  "ObolRarityRepo",
+  "ObolRuleRepo",
+  "ObolShapeRepo",
+  "ObolSlotRepo",
+  "ObolStackRepo",
+  "OccurrenceRepo",
+  "OrbletGlorificationRepo",
+  "OrbletMarketPriceRepo",
+  "OrbletMarketUpgradeRepo",
+  "OrionBonusRepo",
+  "OrionFeatherRepo",
+  "OrionUpgradeRepo",
+  "PenPalsBonusRepo",
+  "PoppyBonusRepo",
+  "PoppyUpgradeRepo",
+  "PostOfficeBoxCapRepo",
+  "PostOfficeBoxUpgradeRepo",
+  "PostOfficeRewardRepo",
+  "QuestNameRepo",
+  "RandomEventRewardRepo",
+  "RandomEventRulesRepo",
+  "RefineryCostRepo",
+  "RefineryRulesRepo",
+  "RefinerySaltRankRepo",
+  "ResearchGridBonusRepo",
+  "ResearchMagnifierRepo",
+  "ResearchPostyNoteRepo",
+  "ResearchShapeRepo",
+  "RiftBonusDetailRepo",
+  "RiftBonusRepo",
+  "RiftLevelRepo",
+  "RiftMonsterRepo",
+  "RiftTaskRepo",
+  "RoyalOutpostRepo",
+  "RoyalResourceRepo",
+  "RoyalStatueRepo",
+  "SailingArtifactRepo",
+  "SailingCaptainBonusRepo",
+  "SailingIslandRepo",
+  "SaltLickRepo",
+  "SkillingNodeRepo",
+  "SlabRulesRepo",
+  "SneakingFloorRepo",
+  "SneakingItemRepo",
+  "SneakingMasteryLootRepo",
+  "SneakingMasteryRepo",
+  "SneakingTwinRepo",
+  "SneakingUpgradeRepo",
+  "SpelunkingAmberRepo",
+  "SpelunkingAutoModeRepo",
+  "SpelunkingChapterRepo",
+  "SpelunkingDiscoveryRepo",
+  "SpelunkingElixirRepo",
+  "SpelunkingHaulRepo",
+  "SpelunkingRulesRepo",
+  "SpelunkingToolRepo",
+  "SpelunkingTunnelRepo",
+  "SpelunkingUpgradeRepo",
+  "StampDescriptionRepo",
+  "StarChartConstellationRepo",
+  "StarSignRepo",
+  "StatueFlairRepo",
+  "SteamAchievementRewardRepo",
+  "SummoningBattleRepo",
+  "SummoningEndlessRoundRepo",
+  "SummoningStoneRepo",
+  "SummoningUnitRepo",
+  "SummoningUpgradeRepo",
+  "SummoningWinBonusRepo",
+  "SushiKnowledgeBonusRepo",
+  "SushiRepo",
+  "SushiStationUpgradeRepo",
+  "TalentBookRepo",
+  "TalentEnhancementRepo",
+  "TalentLibraryVipRepo",
+  "TalentTreeRepo",
+  "TaskRepo",
+  "TaskShopUpgradeRepo",
+  "TaskUnlockRepo",
+  "TesseractRulesRepo",
+  "TesseractUpgradeRepo",
+  "TomeBonusRepo",
+  "TomeEpilogueBonusRepo",
+  "TomeLineRepo",
+  "TournamentDivisionRepo",
+  "TrappingCritterRepo",
+  "VaultUpgradeRepo",
+  "VendorRepo",
+  "WeeklyBossActionRepo",
+  "WeeklyBossRepo",
+  "WeeklyBossShopRepo",
+  "WeeklyTaskRepo",
+  "WellSedimentRepo",
+  "WorshipEnemyRepo",
+  "WorshipPrayerRepo",
+  "WorshipRulesRepo",
+  "WorshipTotemRepo",
+  "WorshipTowerTraitRepo",
+  "WorshipTrialRepo",
+  "WorshipWaveRepo",
+  "ZenithMarketUpgradeRepo",
+]
+
+plumbing = [
+  "BubbaFillsRepo",
+  "ClamworksFillRepo",
+  "CompassUpgradeFillRepo",
+  "CoralReefFishRepo",
+  "DropTableSourceRepo",
+  "FishingPoolRepo",
+  "FontGlyphRepo",
+  "FountainUpgradeFillRepo",
+  "GamingBoxRepo",
+  "GamingPalettePlaceRepo",
+  "GamingPaletteTipRepo",
+  "GamingSuperbitPlaceRepo",
+  "GuildBonusScreenRepo",
+  "GuildIconRepo",
+  "JarCollectiblePageRepo",
+  "JellyUpgradeFillRepo",
+  "LabBoardSpotRepo",
+  "LegendTalentFillRepo",
+  "MapExitRepo",
+  "MineheadUpgradeFillRepo",
+  "MonsterMapRepo",
+  "NamedBonusRepo",
+  "PostOfficeOrderRepo",
+  "RandoListo2Repo",
+  "ResearchLensFillRepo",
+  "SceneMonsterRepo",
+  "ScenePictureRepo",
+  "SkillRepo",
+  "StampBonusIndexRepo",
+  "StatBonusRepo",
+  "StorageOrderRepo",
+  "SushiUpgradeFillsRepo",
+  "TextMarkReadoutRepo",
+  "TimelySourceRepo",
+]
+
+# The area a system sits under, by its repository's registry category. A
+# category not listed here and not `Worlds/N` (`World N`) keeps its own name.
+[areas]
+"Item" = "Items"
+"Item/Sources" = "Items"
+"Misc" = "General"
+"Misc/Equinox" = "Equinox"
+"Misc/WeeklyBoss" = "Weekly Boss"
+
+# Fields no system shows: where a thing is drawn on its screen, and columns the
+# bot does not read yet. Matched on the field's own label, at any depth.
+[hide]
+labels = [
+  "Icon x", "Icon y", "Screen x", "Screen y", "Background x", "Background y",
+  "Level x", "Level y", "Level offset x", "Level offset y", "Description x",
+  "Description y", "Description width", "Particle hue", "Image id", "Filler",
+  "Sprite offset x", "Sprite offset y",
+]
+patterns = ['^Unread column [0-9]+$']
+
+# How one system's rows read. Every key is optional.
+#   name    What a row is called where its key is an index: a format over the
+#           row's own fields (`{name}`, `{_key}` for the key), or a table naming
+#           another repository's row: { from = "<Repo>", key = "<field>",
+#           format = "<format over that row>" }.
+#   rename  A field's label, as the wiki says it.
+#   hide    Fields of this system only that a reader has no use for.
+[readable.AlchemyBubbleRepo]
+hide = ["Index", "Bonus key"]
+
+[readable.AlchemyLiquidShopCostRepo]
+name = "{name}, purchase {purchase}"
+
+[readable.ArcadeBonusCostRepo]
+name = "Bonus {index}"
+
+[readable.BreedingArenaBonusRepo]
+name = "Rank {rank}"
+
+[readable.BreedingInfiniteTerritoryRepo]
+name = "Territory {_key}"
+
+[readable.CardRepo]
+hide = ["Order"]
+
+[readable.ClamworksPromotionRepo]
+name = "Promotion {index}"
+
+[readable.ClamworksScurgeUpgradeRepo]
+name = "{name}"
+
+[readable.CompanionRepo]
+rename = { "Desc" = "Description", "Desc2" = "Second description", "Bonus2" = "Second bonus" }
+
+[readable.CookingMealLevelCostRepo]
+name = "Level {level}"
+
+[readable.DancingCoralUpgradeRepo]
+name = "{shrine}"
+
+[readable.GemShopItemRepo]
+name = "{shopName}"
+
+[readable.JadeEmporiumOrderRepo]
+name = "{upgrade}"
+
+[readable.MenagerieJellyPanelRepo]
+hide = ["Position"]
+
+[readable.MenagerieRankRepo]
+name = "Rank {rank}"
+
+[readable.SneakingUpgradeRepo]
+hide = ["Width", "Height", "Position"]
+
+[readable.SpelunkingChapterRepo]
+hide = ["Index"]
+
+[readable.StatueFlairRepo]
+name = { from = "StatueRepo", key = "statue", format = "{name} Statue" }
+
+[readable.TalentBookRepo]
+name = "{name}"
+
+[readable.CoralReefUpgradeRepo]
+name = "Upgrade {_key}"
+
+[readable.GamingSuperbitRepo]
+name = "{name}"

@@ -309,3 +309,33 @@ name = "Next index"
 repository = "NpcRepo"
 template = "plain"
 from = "a position in the NPC's own dialogue, 1 to 9,999, with 99999 where the conversation never ends. A position, not a quantity"
+
+[[field]]
+name = "Chance"
+repository = "AlchemyBubbleRepo"
+template = "numdisplay"
+from = "87 values on 1.23, whole numbers 1 to 99: percentage points, not a fraction"
+
+[[field]]
+name = "Odds"
+repository = "MenagerieUnlockRepo"
+template = "numdisplay"
+from = "one value on 1.23, 5000: the N of a 1 in N, not a fraction"
+
+[[field]]
+name = "First chance"
+repository = "SkillingNodeRepo"
+template = "numdisplay"
+from = "53 values on 1.23, 3 to 25,000,000,000: the N of a 1 in N, not a fraction"
+
+[[field]]
+name = "Chance multiplier"
+repository = "SneakingItemRepo"
+template = "numdisplay"
+from = "4 values on 1.23, 1 to 50: a multiplier"
+
+[[field]]
+name = "Try chance"
+repository = "SpelunkingChapterRepo"
+template = "chancedisplay"
+from = "values on 1.23 are 0.375 and 0.125: a probability from 0 to 1"

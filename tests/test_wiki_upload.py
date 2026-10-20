@@ -20,7 +20,15 @@ from idleonwikibot.core.diff import changelog, presentation
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
-from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
+from idleonwikibot.core.wiki import (
+    changelog_page,
+    changes,
+    client,
+    handover,
+    omit,
+    trees,
+    upload,
+)
 
 VERSION = "1.20d"
 
@@ -269,10 +277,10 @@ class _Wrote:
 def changelog_written(tmp_path: Path) -> Path:
     """A written changelog tree, as `wiki-changes` leaves one."""
     root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
-    (root / "Enemies").mkdir(parents=True)
-    (root / "Enemies" / "MonsterRepo.txt").write_text("m", encoding="utf-8")
-    (root / "Item").mkdir(parents=True)
-    (root / "Item" / "SpecificItemRepo.txt").write_text("i", encoding="utf-8")
+    root.mkdir(parents=True)
+    (root / changelog_page.DATA_FILE).write_text(
+        json.dumps({"old": "1.20b", "new": VERSION, "areas": []}), encoding="utf-8"
+    )
     changes.write_pair(root, "1.20b", VERSION, "at the time")
     return tmp_path
 
@@ -300,42 +308,24 @@ def _changes_run(
 
 
 class TestUploadingTheChangelog:
-    """`--tree changes`: the pages `wiki-changes` writes, and their hub."""
+    """`--tree changes`: the build's data page, then the page drawing it."""
 
-    def test_the_hub_goes_first_so_a_limited_run_still_creates_it(
+    def test_the_data_page_goes_before_the_page_drawing_it(
         self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         never = _NeverAsked()
         assert _changes_run(monkeypatch, never, changelog_written) == 0
         assert never.read_titles == [
+            f"Module:Changelog/{VERSION}/data.json",
             f"Changelog/{VERSION}",
-            f"Changelog/{VERSION}/Monster",
-            f"Changelog/{VERSION}/Items",
         ]
 
-    def test_only_takes_the_page_the_wiki_shows(
-        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        # `Items` is the page. The file is `SpecificItemRepo.txt` and the
-        # directory is `Item`, and neither is what a reader would ask for.
-        never = _NeverAsked()
-        assert _changes_run(monkeypatch, never, changelog_written, "--only", "Items") == 0
-        assert never.read_titles == [
-            f"Changelog/{VERSION}",
-            f"Changelog/{VERSION}/Items",
-        ]
-
-    def test_only_also_takes_the_category(
+    def test_only_takes_a_part_of_the_title(
         self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         never = _NeverAsked()
-        assert (
-            _changes_run(monkeypatch, never, changelog_written, "--only", "Enemies") == 0
-        )
-        assert never.read_titles == [
-            f"Changelog/{VERSION}",
-            f"Changelog/{VERSION}/Monster",
-        ]
+        assert _changes_run(monkeypatch, never, changelog_written, "--only", "data.json") == 0
+        assert never.read_titles == [f"Module:Changelog/{VERSION}/data.json"]
 
     def test_a_tree_nothing_wrote_says_which_command_writes_it(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: Any
@@ -469,12 +459,12 @@ class TestWhichWikiARunTalksTo:
 class TestTheHubPage:
     """`Changelog/<version>` -- the page a version's changelog hangs under."""
 
-    def test_it_is_one_template_call(self) -> None:
-        # The live `Changelog/1.19` is exactly this. The template asks
-        # `Special:PrefixIndex` for the version's subpages itself, so nothing
-        # here enumerates them and a page written later needs no edit.
-        assert changes.hub_text("1.19") == "{{Patchnote/display|1.19}}\n"
-        assert changes.hub_title("1.19") == "Changelog/1.19"
+    def test_it_is_one_module_call(self) -> None:
+        # Everything it draws is in the build's data page, so the page itself
+        # never needs an edit.
+        assert changes.hub_text("1.23") == "{{#invoke:Changelog|build|1.23}}\n"
+        assert changes.hub_title("1.23") == "Changelog/1.23"
+        assert changelog_page.data_title("1.23") == "Module:Changelog/1.23/data.json"
 
     def test_it_is_written_once_and_never_edited(self) -> None:
         # A hub that exists says what this one would say. Editing it could only
@@ -1245,6 +1235,25 @@ class TestAClearedTree:
 
     def test_a_tree_that_is_not_there_is_not_an_error(self, tmp_path: Path) -> None:
         assert changes.empty(tmp_path / "nothing here") == []
+
+
+class TestADataPage:
+    """A ``data.json`` page carries no marker and is compared by its value."""
+
+    def test_it_is_sent_unmarked(self) -> None:
+        plan = upload.plan_page("Module:X/data.json", '{"a": 1}', None, "1.23", ownership=upload.Ownership.DATA)
+        assert plan.action is upload.Action.CREATE
+        assert plan.text == '{"a": 1}'
+
+    def test_the_same_value_laid_out_again_is_not_an_edit(self) -> None:
+        # The wiki re-lays out JSON on save: tabs, and no space after a colon.
+        relaid = '{' + chr(10) + chr(9) + '"a":[1,2]' + chr(10) + '}'
+        plan = upload.plan_page("Module:X/data.json", '{"a": [1, 2]}', relaid, "1.23", ownership=upload.Ownership.DATA)
+        assert plan.action is upload.Action.SKIP
+
+    def test_a_new_value_is_an_edit_without_a_marker(self) -> None:
+        plan = upload.plan_page("Module:X/data.json", '{"a": 2}', '{"a": 1}', "1.23", ownership=upload.Ownership.DATA)
+        assert plan.action is upload.Action.EDIT
 
 
 class TestAnAtTheTimeTreeIsNotPublished:

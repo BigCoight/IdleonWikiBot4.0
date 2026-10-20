@@ -68,9 +68,8 @@ _CAMEL = re.compile(r"([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))")
 #: for a thing that already has one.
 TITLE_OVERRIDES = {"SpecificItemRepo": "Items"}
 
-#: The wiki's own index of one version's changelog pages. It takes the version
-#: and finds the subpages itself, so this project never enumerates them.
-HUB = "Patchnote/display"
+#: The module drawing one build's changelog page from its data page.
+MODULE = "Changelog"
 
 #: Where a written changelog tree records which pair of builds it is of. Named
 #: with a leading underscore like the export's other records, so it sorts above
@@ -127,15 +126,14 @@ def hub_title(version: str) -> str:
 
 
 def hub_text(version: str) -> str:
-    """That page, whole.
+    """That page, whole: one call of ``Module:Changelog``.
 
-    It is one template call, and the live `Changelog/1.19` is exactly this.
-    Nothing here lists the pages: `Template:Patchnote/display` asks
-    ``Special:PrefixIndex`` for the version's own subpages, so a page written
-    later appears in the index without this one being edited -- which is why
-    the hub can be written once and left alone.
+    The module draws everything from ``Module:Changelog/<version>/data.json``,
+    so the page is written once and left alone. The pages of 1.22 and earlier
+    are `Template:Patchnote/display` calls over per-repository subpages, and
+    stay as they are.
     """
-    return template.inline(HUB, version) + "\n"
+    return f"{{{{#invoke:{MODULE}|build|{version}}}}}\n"
 
 
 def write_pair(root: Path, old: str, new: str, mode: str) -> Path:

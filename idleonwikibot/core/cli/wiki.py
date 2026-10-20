@@ -49,7 +49,7 @@ from idleonwikibot.core.store.rederive import (
     rederive_pair,
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
-from idleonwikibot.core.wiki import changes, settle, upload
+from idleonwikibot.core.wiki import changelog_page, changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.compare import Difference, Kind, Report, compare_tree
 from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
@@ -301,22 +301,22 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     cleared = changes.empty(root)
     changes.write_pair(root, old.label, new.label, mode)
     names = _names_for(new.label, args.sections_root)
-    written = []
-    for where, text in changes.pages(report.pages(value_limit=None, names=names)):
-        path = root / f"{where}.txt"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
-        written.append(where)
-    print(f"{old.label} -> {new.label}: {len(written)} pages -> {root}")
+    try:
+        built = changelog_page.build(report, names)
+    except ValueError as error:
+        return fail(error)
+    path = changelog_page.write(root, built)
+    print(f"{old.label} -> {new.label}: {built.systems} systems -> {path}")
     print(f"  compared using {mode}")
-    gone = sorted(set(cleared) - set(written))
-    if gone:
-        print(
-            f"  cleared {len(gone)} page(s) an earlier comparison left and this "
-            f"one does not produce: {', '.join(gone)}"
-        )
-    for where in written:
-        print(f"  {where}.txt -> {changes.page_title(new.label, where.rpartition('/')[2])}")
+    if cleared:
+        print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
+    print(f"  {changelog_page.data_title(new.label)} and {changelog_page.page_title(new.label)}")
+    for name, why in built.held.items():
+        print(f"  HELD {name}: {why}")
+    for label in built.unchecked:
+        print(f"  NOT CHECKED {label} recorded no problems, so no repository could be held for it")
+    for one in built.undecided:
+        print(f"  UNDECIDED {one}: a chance or a rate number_templates.toml does not answer; published as written")
     return 0
 
 
@@ -430,6 +430,12 @@ def _written_pages(
             under a name the wiki never shows, is a refusal about this
             project's own filing convention.
     """
+    if tree is Tree.CHANGES:
+        return [
+            (title, text)
+            for title, text in changelog_page.written(root / tree.value, version)
+            if not only or only in title
+        ]
     found: list[tuple[str, str]] = []
     for folder in sorted((root / tree.value).iterdir()):
         if not folder.is_dir():
@@ -559,14 +565,12 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
             f"    python -m idleonwikibot wiki-changes <old> {resolved.label}"
         )
 
+    # A changelog sends its data page, then the page drawing it: written once,
+    # one module call. Module:Changelog itself is a presentation page, created
+    # with `wiki-pages` before the first build's page is sent.
     pages = _written_pages(root, tree, resolved.label, args.only)
     hub = changes.hub_title(resolved.label) if tree is Tree.CHANGES else ""
-    if hub:
-        # First, so a `--limit` run still creates the index its pages are
-        # reached through. It is written once and never edited: the page is one
-        # template call taking the version, and the template finds the version's
-        # subpages itself.
-        pages.insert(0, (hub, changes.hub_text(resolved.label)))
+    data = changelog_page.data_title(resolved.label) if tree is Tree.CHANGES else ""
     if args.limit:
         pages = pages[: args.limit]
     if not pages:
@@ -576,6 +580,14 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     wiki = Wiki(api_for(args.api))
     run = upload.Run()
     omitted = upload.omitted_pages(root)
+    ownership = {
+        title: upload.Ownership.CREATED
+        if title == hub
+        else upload.Ownership.DATA
+        if title == data
+        else upload.Ownership.OWNED
+        for title, _text in pages
+    }
     try:
         for title, text in pages:
             why = omitted.get(title, "")
@@ -585,7 +597,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
             # text has not moved since it was last sent, are both settled here.
             current = (
                 None
-                if why or (sent is not None and sent == upload.wrap(text, resolved.label))
+                if why or (sent is not None and sent == upload.sent_text(text, resolved.label, ownership[title]))
                 else wiki.read(title)
             )
             run.plans.append(
@@ -597,11 +609,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
                     sent=sent,
                     omitted=why,
                     adopt=args.adopt,
-                    ownership=(
-                        upload.Ownership.CREATED
-                        if title == hub
-                        else upload.Ownership.OWNED
-                    ),
+                    ownership=ownership[title],
                 )
             )
     except WikiError as error:

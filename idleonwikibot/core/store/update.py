@@ -56,7 +56,7 @@ from idleonwikibot.core.store.update_report import (
     build_report,
     write_report,
 )
-from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki import changelog_page, changes
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.version import Version
@@ -335,7 +335,7 @@ def _compare(
     result.page = write_markdown(result.changelog, exported_root)
     write_new(result.changelog, exported_root)
 
-    progress("writing the wiki's changelog pages")
+    progress("writing the wiki's changelog data page")
     result.wiki_root, result.wiki_pages = _wiki_pages(
         result.changelog, label, sections_root, exported_root
     )
@@ -344,30 +344,23 @@ def _compare(
 def _wiki_pages(
     report: Changelog, label: str, sections_root: Path, exported_root: Path
 ) -> tuple[Path, list[Path]]:
-    """The two-column page per repository, written beside the rest of the build.
+    """The build's changelog data page, written beside the rest of the build.
 
-    Written here rather than left to `wiki-changes`, so a patch's pages exist as
-    soon as the patch is captured. A page somebody has to remember to generate
-    is a page that goes missing on the patch nobody was watching, and the run
-    that made the capture is the one run that is certain to have happened.
-
-    Full values, never cut: an elision on a page a person publishes is a value
-    that looks like a value and is not one. Names come from this build's own
-    repositories, which `run_update` has just extracted, so a drop says
-    `Verminous Card` rather than `CardsZ27`.
+    Written here rather than left to `wiki-changes`, so a patch's page exists as
+    soon as the patch is captured. Full values, never cut, and names from this
+    build's own repositories, which `run_update` has just extracted. Publishing
+    it is still the last step of an update, after every fix is merged.
 
     Returns:
-        The directory written into, and the pages written. The root is returned
-        rather than left for a caller to work out, because the only thing a
-        caller has is the pages and a page does not carry it.
+        The tree written into, and the data page written (none where the
+        comparison holds no data comparison).
     """
     names = Source.for_version(Version(label, sections_root))
     root = folder_of(exported_root / label, Tree.CHANGES)
+    changes.empty(root)
     changes.write_pair(root, report.old.label, report.new.label, report.mode)
-    written: list[Path] = []
-    for where, text in changes.pages(report.pages(value_limit=None, names=names)):
-        path = root / f"{where}.txt"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
-        written.append(path)
-    return root, written
+    try:
+        built = changelog_page.build(report, names)
+    except ValueError:
+        return root, []
+    return root, [changelog_page.write(root, built)]
