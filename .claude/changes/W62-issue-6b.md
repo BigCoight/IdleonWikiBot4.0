@@ -1,0 +1,13 @@
+---
+task: W62-issue-6b
+bump: minor
+format: true
+renderer: false
+---
+- **Max levels are read from the game.** Atoms, meals, the snail, a coral, shiny levels, the vault, the towers, Farming's market and land rank, and Divinity's blessings publish their max level with each source that raises it; `Module:Max Level` names what a cap reaches and counts a data page's lists by walking them. A repeated Gaming super bit description is keyed `"<description> (<name>)"`, so Snail Zenith's +10 snail levels is read, and a bonus system can name the page each row sits on (Superbits, Duperbits, Zuperbits).
+- **Lab Rotation is read from the game** and published in one call; pages updated on every build state the build they read.
+- **Every picture the wiki takes from the game is built by the export and sent by a command.** `sprites` also writes `Coins.gif` (the ItemDrop spin sheets), the shop and Killroy cuts (`overrides/wiki/shop_cuts.toml`) and the doubled pictures (`overrides/wiki/doubled_pictures.toml`, the Spelunking lore bosses up to the last tunnel with a boss). NPC and scenery animations replay the frame rules read from the game's code (`frame_rules`: clocks, chance branches, states in sequence, bobbing and squashing), and a growth guard is read through an enclosing `if`. New `wiki-animations [--upload] [--unmapped] [--only NAME ...]` compares each wiki file named in `overrides/wiki/animation_files.toml` with its export by SHA-1, a pixel-identical PNG counting as the same, and the update checklist lists what it would send.
+- **Picture names move into the data.** Coral pictures, skill icons (read from the code), the vial, the coin and the talent book are named by `Module:CoralReef`, `Module:SkillMastery`, `Module:Bonuses` and `Module:Enemy` data, not by the modules. The Medal Seed is opened by the Spelunking lore boss the code reads; its unread level is dropped.
+- **Stats the game computes inline gain:** the seven Caverns Hole bonuses, Trimmed Slots and Trimmed Slot Speed (Nitrogen read from the `Atoms` save), the Tome's epilogue bonuses, Daily Ribbons, Ribbon Rank Up Chance and Ribbon Bonus Ranks. A screen site may read its whole comma sequence. Cooking Mastery flavours resolve as `Summoning2("BonusAmountcook", t)`.
+- **Override claims are checked against each build:** card set and island names, the maps of each world, boss attack names and crystal monsters refuse a build that contradicts them.
+- New `unread-bonuses --version N`: the bonus rows a build shows whose number no call in its code asks for, with their text; systems read with a computed number are named and not judged. On 1.23: 141 rows in 15 systems, placeholder rows included.
