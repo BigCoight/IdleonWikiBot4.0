@@ -153,18 +153,20 @@ It writes the monsters, the NPCs and the scenery, each animation in the order
 its code shows it (the frame rules are read from the build's code), plus
 `Coins.gif` with every coin the build has, and the shops and Killroy cut from
 their maps. `update-checklist` then lists, in part 6b, every animation whose
-wiki file is older than the export, and any NPC no wiki file names yet. Send
+wiki file is older than the export, and any NPC sheet the wiki has no file for. Send
 them, after a dry run and a go:
 
 ```bash
 python -m idleonwikibot wiki-animations --version 1.24 --upload
 ```
 
-Which wiki file each exported animation goes to is
-`overrides/wiki/animation_files.toml`; a new NPC is one line there. A new
-vendor is one `[[cut]]` in `overrides/wiki/shop_cuts.toml` (its map, the
-keeper's animation, its box in map pixels and its wiki file); the cut refuses
-a box its keeper no longer stands in. After uploading, rerun
+A new NPC needs no line: its sheet goes to its NPC's wiki name
+(`overrides/wiki/animation_files.toml` holds the scenery pictures the wiki
+names by its own words, and the sheets set aside). A new vendor is one
+`[[cut]]` in `overrides/wiki/shop_cuts.toml` (its map, the keeper's animation
+and its box in map pixels; the wiki file is the map's name and `Vendor.gif`
+unless the cut names one); the cut refuses a box its keeper no longer stands
+in. After uploading, rerun
 `python -m idleonwikibot.core.wiki.asset_files` so the tables find the new files.
 
 ### Publishing from the app

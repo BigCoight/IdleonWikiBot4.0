@@ -207,7 +207,7 @@ def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
 
 
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:
-    """Part 6b: the exported animations the wiki holds an older copy of, or has no file for."""
+    """Part 6b: the exported animations the wiki holds an older copy of, or has no file for (an NPC the game has added shows as a new file)."""
     if not (args.exported_root / found.label / "images" / "Npc" / "Sprites").is_dir():
         found.skipped["6b. animations"] = f"no NPC and scenery export for this build: run sprites --version {found.label}"
         return
@@ -215,7 +215,6 @@ def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki
     for one in animation_files.plan(wiki, named):
         if one.action != "same":
             found.animations.append(f"{one.action}: File:{one.wiki} <- {one.local.parent.name}/{one.local.name}")
-    found.animations += [f"no wiki file: Npc/Sprites/{one}" for one in animation_files.unmapped(found.label, named, args.exported_root)]
 
 
 def _table_keys(text: str) -> dict[str, list[str]]:

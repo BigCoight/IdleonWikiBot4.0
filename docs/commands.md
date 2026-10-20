@@ -707,7 +707,6 @@ python -m idleonwikibot wiki-animations
 | --- | --- | --- |
 | `--version` | no | Which build's export, e.g. 1.23. Default `1.23`. |
 | `--upload` | no | Send the new versions and new files. |
-| `--unmapped` | no | List the NPC animations no wiki file names. |
 | `--only` | no | The wiki files this run looks at, by name; all by default. Default `[]`. |
 
 ### `wiki-sailing-map`

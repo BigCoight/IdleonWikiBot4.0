@@ -677,13 +677,14 @@ python -m idleonwikibot wiki-files --red-links-from "Sneaking"
 Compares every animated picture the export writes (NPCs, scenery, `Coins.gif`,
 the shops and Killroy) with its wiki file by SHA-1, and with `--upload` sends
 the ones that changed and the new ones. Which wiki file each goes to is
-`overrides/wiki/animation_files.toml` and `overrides/wiki/shop_cuts.toml`.
+`overrides/wiki/animation_files.toml` and `overrides/wiki/shop_cuts.toml`. Every
+NPC sheet goes to its NPC's wiki name without a line (the sheets under `[left]`
+excepted), so an NPC the game adds shows as a new file in the plan.
 
-- `--unmapped` -- also list the NPC animations no wiki file names yet.
 - `--only NAME ...` -- look at these wiki files only.
 
 ```bash
-python -m idleonwikibot wiki-animations --version 1.23 --unmapped
+python -m idleonwikibot wiki-animations --version 1.23
 ```
 
 ### `unread-bonuses`
