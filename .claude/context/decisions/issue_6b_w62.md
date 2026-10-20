@@ -114,5 +114,7 @@ motion the game's code adds, keeps the wiki's GIF.
   `growTo(2,2,0)` or `growTo(2,2,.01)` is the fixed 2× scale, not motion.
 - Poigu and Town Marble are one frame in every build from 1.00 to 1.23, and no
   code moves them.
-- The game has no coin spin: coins are the still pictures `Coins1`–`Coins30`.
-  The wiki's `Coins.gif` flip is its own drawing over those pictures.
+- Each coin's spin is an animation of actor type `ItemDrop` (sprite 45),
+  named by the coin's number, 6 frames at 100 ms: full face, turning, edge
+  (frame 3), turning back. `Coins.gif` plays coins 1 to 30, each through
+  frames 3, 4, 5, 0, 1, 2, so the coin changes at its edge.
