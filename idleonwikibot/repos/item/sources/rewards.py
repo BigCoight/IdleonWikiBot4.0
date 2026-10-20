@@ -6,7 +6,6 @@ describes it.
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.facts.misc.event_boxes import INVENTORY
@@ -18,6 +17,8 @@ from idleonwikibot.models.item.item_source import ItemSource
 from idleonwikibot.repos.overrides import load
 
 if TYPE_CHECKING:
+    from idleonwikibot.facts.misc.random_event_loot import RandomEventLootRecord
+    from idleonwikibot.facts.misc.away_candy_talent import AwayCandyTalentRecord
     from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
     from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
@@ -25,6 +26,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
+    from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
     from idleonwikibot.repos.npc.npc_repo import NpcRepo
     from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
     from idleonwikibot.repos.talent.talent_repo import TalentRepo
@@ -278,27 +280,15 @@ def level_up_gift(
         )
 
 
-#: Where a random event boss's loot besides its unique drops is written down.
-RANDOM_EVENT_LOOT = "overrides/tables/random_event_loot.toml"
-
-
-def random_event_loot(item: Namer, found: Found) -> None:
-    """What a random event's boss drops besides its unique items, per kill.
-
-    Read from `RANDOM_EVENT_LOOT`, the boss-kill branch's pushes written down
-    with their chances. A drop that starts in a later world says so in its
-    ``condition``; a statue's chance depends on how many statues the map allows
-    and is left out. An id that names no item is left out.
-    """
-    held = load("random_event_loot")
-    rows = [
-        (str(one["item"]), one.get("chance"), one.get("quantity"), one.get("world"))
-        for one in held.get("drop", [])
-    ]
-    for family in held.get("family", []):
-        for at in range(int(family["low"]), int(family["high"]) + 1):
-            world = (at - 1) // int(family["per_world"]) + 1
-            rows.append((f"{family['family']}{at}", None, None, world))
+def random_event_loot(loot: RandomEventLootRecord, item: Namer, found: Found) -> None:
+    """What a random event's boss drops besides its unique items, per kill, from
+    the ``random_event_loot`` code fact. A drop that starts in a later world says
+    so in its ``condition``; a statue's chance depends on how many statues the
+    map allows and is left out. An id that names no item is left out."""
+    rows = [(one.item, one.chance, one.quantity, one.world) for one in loot.drops]
+    for family in loot.families:
+        for at in range(1, family.high + 1):
+            rows.append((f"{family.family}{at}", None, None, (at - 1) // family.per_world + 1))
     for given, chance, quantity, world in rows:
         if not item(given)[0]:
             continue
@@ -306,10 +296,10 @@ def random_event_loot(item: Namer, found: Found) -> None:
             ItemSource(
                 kind=SourceKind.RandomEvent,
                 named_by=SourceNamedBy.Kind,
-                origin=RANDOM_EVENT_LOOT,
-                chance=float(chance) if chance is not None else None,
+                origin="random_event_loot",
+                chance=chance,
                 quantity=float(quantity) if quantity is not None else None,
-                condition=f"World {world}+" if world and world > 1 else "",
+                condition=f"World {world}+" if world > 1 else "",
             )
         )
 
@@ -361,10 +351,6 @@ def worship(totems: WorshipTotemRepo, map_name: Namer, item: Namer, found: Found
         )
 
 
-#: Where what a talent or a star sign drops is written down.
-ABILITY_DROPS = "overrides/tables/ability_drops.toml"
-
-
 def birthday_gift(gifts: BirthdayGiftDropFacts, talents: TalentRepo, item: Namer, found: Found) -> None:
     """What the It's Your Birthday! talent drops, named by the talent, at its band's chance."""
     for gift in gifts.as_list:
@@ -382,29 +368,40 @@ def birthday_gift(gifts: BirthdayGiftDropFacts, talents: TalentRepo, item: Namer
         )
 
 
-def ability_drops(problem: Callable[[str], None], item: Namer, found: Found) -> None:
-    """What a talent or a star sign drops, named by the talent or sign.
-
-    Read from `ABILITY_DROPS`, the code's rolls written down with their
-    chances; a chance that moves with a level or the hours away is left out.
-    An entry naming no `SourceKind` is reported and left out.
-    """
-    for entry in load("ability_drops").get("drop", []):
-        given = str(entry["item"])
-        try:
-            kind = SourceKind(str(entry["kind"]))
-        except ValueError:
-            problem(f"{ABILITY_DROPS}: {entry['by']!r} names no source kind {entry['kind']!r}")
-            continue
-        if not item(given)[0]:
-            continue
-        chance = entry.get("chance")
-        found[given].append(
-            ItemSource(
-                kind=kind,
-                name=str(entry["by"]),
-                named_by=SourceNamedBy.Written,
-                origin=ABILITY_DROPS,
-                chance=float(chance) if chance is not None else None,
+def away_candy_talent(candy: AwayCandyTalentRecord, talents: TalentRepo, item: Namer, found: Found) -> None:
+    """The Time Candy a talent drops on an AFK claim, named by the talent. The
+    chances move with the hours away and are left out."""
+    talent = talents.get(str(candy.talent))
+    if talent is None:
+        return
+    for given in candy.items:
+        if item(given)[0]:
+            found[given].append(
+                ItemSource(
+                    kind=SourceKind.Talent,
+                    name=str(talent.name),
+                    named_by=SourceNamedBy.Row,
+                    origin="away_candy_talent",
+                )
             )
-        )
+
+
+def star_sign_drops(signs: StarSignRepo, item: Namer, found: Found) -> None:
+    """What a star sign's bonus rolls for, named by the sign: a candy on an AFK
+    claim (its chance moves with the sign's bonus and is left out) and an item
+    on a kill, one time in the sign's count."""
+    for key, sign in signs.items():
+        drops = [(given, None) for given, _share in sign.candy]
+        if sign.drop_item and sign.drop_one_in:
+            drops.append((sign.drop_item, 1 / int(sign.drop_one_in)))
+        for given, chance in drops:
+            if item(given)[0]:
+                found[given].append(
+                    ItemSource(
+                        kind=SourceKind.StarSign,
+                        name=key,
+                        named_by=SourceNamedBy.Row,
+                        origin="StarSignRepo",
+                        chance=chance,
+                    )
+                )

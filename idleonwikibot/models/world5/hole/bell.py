@@ -8,12 +8,8 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
 class BellAction(Model):
-    """One thing the bell can be told to do.
-
-    Nothing about these is in the bundle -- it drives the four actions by index
-    and never names them -- so both fields come from
-    `overrides/tables/hole_tables.toml`.
-    """
+    """One thing the bell can be told to do: the bell screen's title and text
+    for it, from the ``bell_actions`` code fact."""
 
     index: Count
     name: str

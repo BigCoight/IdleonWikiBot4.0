@@ -96,17 +96,17 @@ def gem_shop(gems: GemShopItemRepo, found: Found) -> None:
 def flurbo_shop(
     flurbo: DungeonFlurboShopRepo | None,
     keychains: DungeonKeychainBonusRepo | None,
+    tiers: dict[int, int],
     found: Found,
 ) -> None:
     """Everything the dungeons' Flurbo Shop sells. None on a build without it.
 
-    **A keychain row is not an item.** The rows `overrides/tables/
-    flurbo_keychains.toml` lists (``Key0`` to ``Key3``) give a keychain drawn
-    from a tier, every keychain of the tier equally likely; their ids happen to
-    spell dungeon keys (``Key1`` is the Forest Villa Key), which the shop never
-    sells. Every other row gives the item its id names.
+    **A keychain row is not an item.** The rows ``tiers`` names (the
+    ``flurbo_keychains`` code fact: ``Key0`` to ``Key3``, row to tier) give a
+    keychain drawn from a tier, every keychain of the tier equally likely; their
+    ids happen to spell dungeon keys (``Key1`` is the Forest Villa Key), which
+    the shop never sells. Every other row gives the item its id names.
     """
-    tiers = {int(one["index"]): int(one["tier"]) for one in load("flurbo_keychains")["entry"]}
     members: dict[int, list[str]] = {}
     for keychain in keychains.as_list if keychains else []:
         if keychain.tier is not None:
