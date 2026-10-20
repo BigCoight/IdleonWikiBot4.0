@@ -148,16 +148,15 @@ end
 -- A vial as the game draws one: the bottle, the vial's item 22 of the bottle's
 -- 120 pixels lower and centred in its round body, and the glass over both,
 -- scaled to a list's 32px picture.
-local VIAL = { bottle = 'Vial Bottle 1.png', overlay = 'Vial Overlay 1.png', width = 32, height = 37,
-    item = 22, drop = 7, inset = 3 }
+local VIAL = { width = 32, height = 37, item = 22, drop = 7, inset = 3 }
 
 local function vialPicture(item)
     local layer = '<span style="position:absolute;left:%dpx;top:%dpx">[[File:%s|%dpx|link=]]</span>'
     return string.format('<span style="position:relative;display:inline-block;width:%dpx;height:%dpx;' ..
         'vertical-align:middle">', VIAL.width, VIAL.height) ..
-        string.format(layer, 0, 0, VIAL.bottle, VIAL.width) ..
+        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.bottle, VIAL.width) ..
         string.format(layer, VIAL.inset, VIAL.drop, item .. '.png', VIAL.item) ..
-        string.format(layer, 0, 0, VIAL.overlay, VIAL.width) .. '</span>'
+        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.overlay, VIAL.width) .. '</span>'
 end
 
 -- The name cell: the wiki's own picture template where the system has one.

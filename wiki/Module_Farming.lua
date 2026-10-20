@@ -37,11 +37,12 @@ function p.seeds(frame)
         rows[#rows + 1] = { key = name, cells = {
             name = '[[File:Farm_Seed_' .. T.name(one.name) .. '.gif|link=]]<br>' .. name,
             evolve = T.chance(one.evolve), crops = T.amount(one.crops),
-            -- The Farming level the seed needs, the game's own (a skill starts at
-            -- level 1, so 1 is met from the start); notes add to it.
-            note = ((one.level or 0) > 1 and ('Requires Farming Lv. ' .. T.amount(one.level)) or 'Initially unlocked')
-                -- The Spelunking lore boss a seed also waits on (Medal seeds).
-                .. (one.lore and (' or defeating ' .. (one.lore.boss and (one.lore.boss .. ', ') or '') .. 'the ' .. one.lore.tunnel .. ' Lore Boss in [[Spelunking#Lore Bosses|Spelunking]]') or ''),
+            -- What the seed picker checks, the game's own: a Spelunking lore boss for a
+            -- seed it opens on one (Medal seeds), else the Farming level (a skill starts
+            -- at level 1, so 1 is met from the start); notes add to it.
+            note = one.lore and ('Requires defeating ' .. (one.lore.boss and (one.lore.boss .. ', ') or '')
+                    .. 'the ' .. one.lore.tunnel .. ' Lore Boss in [[Spelunking#Lore Bosses|Spelunking]]')
+                or ((one.level or 0) > 1 and ('Requires Farming Lv. ' .. T.amount(one.level)) or 'Initially unlocked'),
         } }
     end
     return T.draw(frame, { name = 'seeds', notes = reader(), caption = frame.args.caption,

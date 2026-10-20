@@ -442,11 +442,11 @@ local function cells(drop)
         return string.format('[[File:%s|%s|link=%s]]', file, ICON, link)
     end
     if drop.Kind == 'Coin' then
-        return icon('Coins.gif', 'Coins'), 'Coin', amount(drop.Quantity)
+        return icon(mw.loadJsonData('Module:Enemy/data.json').pictures.coin, 'Coins'), 'Coin', amount(drop.Quantity)
     elseif drop.Kind == 'Card' then
         return icon(drop.Name .. '.png', 'Cards'), '[[' .. drop.Name .. ']]', '1'
     elseif drop.Kind == 'Talent' then
-        return icon('Special Talent Book.png', 'Special Talents'),
+        return icon(mw.loadJsonData('Module:Enemy/data.json').pictures.talentBook, 'Special Talents'),
             string.format('[[Special Talents#%s|%s (Special Talent Book)]]', drop.Name, drop.Name), '1'
     elseif drop.Kind == 'Recipe' then
         local tier = RECIPE_TIER[tonumber(drop.Tab)] or 'Unknown'
