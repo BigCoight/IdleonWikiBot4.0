@@ -100,8 +100,8 @@ class System:
     mark_where: str = ""
     #: The wiki's names for the pages of a system the game shows over several
     #: (Superbits, Duperbits, Zuperbits), by page from 0; ``pages_from`` is the
-    #: repository holding each row's ``page`` by the row's key. The row's system
-    #: then reads "System (Page)".
+    #: repository holding each row's ``page`` by the row's place. The row's
+    #: system then reads "System (Page)".
     pages: tuple[str, ...] = ()
     pages_from: str = ""
     #: The row's curve for ``$`` where its screen computes one from the level
@@ -162,10 +162,12 @@ def _cased(text: str) -> str:
 BLANK = "_"
 
 
-def _paged(source: Source, system: System, key: str, label: str) -> str:
+def _paged(source: Source, system: System, place: int | None, label: str) -> str:
     """The system's label with the page its row sits on, where the system names its pages."""
     by_name = {one.__name__: one for one in all_repositories()}
-    held = source.repo(by_name[system.pages_from]).get(key) if system.pages_from in by_name else None
+    if place is None or system.pages_from not in by_name:
+        return label
+    held = source.repo(by_name[system.pages_from]).get(str(place))
     page = getattr(held, "page", None)
     if not isinstance(page, int) or not 0 <= page < len(system.pages):
         return label
@@ -396,7 +398,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         # A system whose entries differ by row writes them as `{field}` (NamedBonusRepo).
         label, page = _filled(system.system, row, 0), _filled(system.page, row, 0)
         if system.pages_from:
-            label = _paged(source, system, bonus.key, label)
+            label = _paged(source, system, places.get(bonus.repository, {}).get(bonus.key), label)
         if bonus.repository == "ItemRepo":
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
