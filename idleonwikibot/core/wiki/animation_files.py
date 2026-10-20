@@ -130,8 +130,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", default="1.23")
     parser.add_argument("--upload", action="store_true", help="Send the new versions and new files.")
     parser.add_argument("--unmapped", action="store_true", help="List the NPC animations no wiki file names.")
+    parser.add_argument("--only", nargs="+", default=[], help="The wiki files this run looks at, by name; all by default.")
     args = parser.parse_args(argv)
     named = manifest(args.version)
+    if args.only:
+        wanted = {one.removeprefix("File:").replace("_", " ") for one in args.only}
+        unknown = sorted(wanted - set(named))
+        if unknown:
+            print(f"not in the manifest: {', '.join(unknown)}")
+            return 1
+        named = {wiki: path for wiki, path in named.items() if wiki in wanted}
     wiki = Wiki(DEFAULT_API)
     planned = plan(wiki, named)
     for one in planned:
