@@ -186,6 +186,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Changelog",
+  "revid": 105136,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.23/data.json",
+  "revid": 105139,
+  "summary": "Generated from 1.23",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/doc",
+  "revid": 105137,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Clamworks/doc",
   "revid": 103362,
   "summary": "What this module is, and where its help is",
@@ -1002,6 +1020,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Changelog/styles.css",
+  "revid": 105138,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:GameTable/sandbox/styles.css",
   "revid": 103913,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
@@ -1233,6 +1257,12 @@
   "title": "User:BigCoight/sandbox/Caverns Notes",
   "revid": 103639,
   "summary": "Draft: Data:Caverns Notes without the merged-outcome notes on Justice cases 44 and 70",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changelog 1.23",
+  "revid": 105140,
+  "summary": "Changelog 1.23 drawn by Module:Changelog, for review",
   "how": "created by the bot"
  },
  {
