@@ -479,6 +479,15 @@ evidence = "Thingies(\"LegendPTS_bonus\", t) reads CustomLists.LegendTalents[t].
 
 [[source]]
 call = "Thingies"
+dispatch = "LoreEpiBon"
+key = 1
+repository = "TomeEpilogueBonusRepo"
+match = "#position"
+text = "bonus"
+evidence = "Thingies(\"LoreEpiBon\", t) returns DNSM.LoreEpiBon[max(0, t)], filled from CustomLists.Spelunky[20] and [21] at position t: the Tome's epilogue bonus t."
+
+[[source]]
+call = "Thingies"
 dispatch = "OrbletMarketBonus"
 key = 1
 repository = "OrbletMarketUpgradeRepo"
