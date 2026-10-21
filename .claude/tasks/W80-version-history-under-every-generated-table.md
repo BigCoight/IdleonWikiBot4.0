@@ -17,6 +17,16 @@ The maintainer, 2026-10-21, with two references: Genshin Impact's "Change Histor
 
 **This task designs; it does not build wide or backfill.** Its deliverables are the agreed sandbox mock-ups and a written spec in `.claude/context/decisions/history-design.md`: the History section's look and compacting rule, the per-system slice's data shape (fields, keys, introducing build, split rule), how entities gather rows across systems, and how the drawing loads the slices. Prototype code that draws the mock-ups may be committed as the start of the module. **W84 builds it**: the slices in the changelog writer, the drawing on every page, and the history backfill with the changelog backfill.
 
+**Two layers, so an update or a restructure never re-compares old builds** (the maintainer, 2026-10-22):
+- **Stored changes**: each build pair's comparison is saved once, by repository and stable row key, as the raw change (field, before, after, row added or removed). Comparing two builds is the only expensive step and happens once per pair.
+- **Drawn history**: the changelog pages and the per-system History files are built from the stored changes by regrouping (places, sibling tables joined by key, labels, compare-whole sentences, player-facing fields). Rebuilding them takes seconds.
+- **A new build** adds one comparison and one entry to the systems it changed; nothing older is touched.
+- **A restructure** (Arcade Bonus and Arcade Bonus Cost joined into one system, a system moved to another area, a field hidden or renamed, a row renamed) changes only the drawn layer: rebuild it from the stored changes and send the pages that differ (`--changed-only`).
+- **A change to what is compared** (a bug in the comparison, a repository that now reads more from old builds) re-compares only the repositories it touches, over the pairs that hold them, and keeps every other stored change.
+- A test holds the line: drawing the history twice from the same stored changes gives identical pages, and regrouping never calls the comparison.
+
+The spec in `history-design.md` states this split and the stored change's format.
+
 ## The work
 
 1. **Design first, agreed before building wide** (as W79 did): on 1.23's real data, sandbox mock-ups of an item page, a talent page, Arcade and Spelunking (the largest), at 375 px and desktop, with the compacting rule (e.g. newest versions open, older folded; a cap per version with "…and N more"; a table folded per system). The maintainer may redesign; change until agreed.
