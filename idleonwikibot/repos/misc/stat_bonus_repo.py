@@ -132,8 +132,8 @@ class _Direct:
     grants: list[StatBonusGrant]
     #: The rules it reads, each with whether it reads it inside a percentage,
     #: the place it reads it in ("" wherever the stat counts), and the monsters
-    #: it counts against ("" any).
-    includes: list[tuple[str, bool, str, str]]
+    #: it counts against ("" any), and the argument it is read with (``via_argument``).
+    includes: list[tuple[str, bool, str, str, str]]
     unresolved: list[StatBonusTerm]
     places: RulePlaces
     #: The grants whose value the rule only stores, each with where.
@@ -266,13 +266,13 @@ class StatBonusRepo(Repository[StatBonus]):
         includes: list[str] = []
         held: dict[str, list[str]] = {}
         aimed: dict[str, list[str]] = {}
-        seen = {(rule, "", "")}
+        seen = {(rule, "", "", "")}
         queue = list(mine.includes)
         while queue:
-            target, inside, where, against = queue.pop(0)
-            if (target, where, against) in seen:
+            target, inside, where, against, argument = queue.pop(0)
+            if (target, where, against, argument) in seen:
                 continue
-            seen.add((target, where, against))
+            seen.add((target, where, against, argument))
             if target in names:
                 if against:
                     kept = aimed.setdefault(against, [])
@@ -284,13 +284,15 @@ class StatBonusRepo(Repository[StatBonus]):
                     kept.append(target)
                 continue
             theirs = own(target)
-            grants.extend(one.model_copy(update={"via": target, "percent": one.percent or inside,
+            grants.extend(one.model_copy(update={"via": target, "via_argument": argument,
+                                                 "percent": one.percent or inside,
                                                  "where": where or one.where,
                                                  "target": against or one.target})
                           for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
-            queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against)
-                         for deeper, deeper_inside, deeper_where, deeper_against in theirs.includes)
+            queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against,
+                          deeper_argument)
+                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument in theirs.includes)
         return grants, includes, unresolved, held, aimed
 
     @staticmethod
@@ -332,7 +334,7 @@ class StatBonusRepo(Repository[StatBonus]):
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
         """
         grants: list[StatBonusGrant] = []
-        includes: list[tuple[str, bool, str, str]] = []
+        includes: list[tuple[str, bool, str, str, str]] = []
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
@@ -351,9 +353,11 @@ class StatBonusRepo(Repository[StatBonus]):
             if target is not None and (source is None or source.descends):
                 if target != rule:
                     against = found.targets.get(term, "")
+                    argument = _block_argument(term, target)
                     for where in wheres(term):
-                        if (target, where, against) not in {(one, at, on) for one, _, at, on in includes}:
-                            includes.append((target, term in percent, where, against))
+                        if (target, where, against, argument) not in {
+                                (one, at, on, said) for one, _, at, on, said in includes}:
+                            includes.append((target, term in percent, where, against, argument))
                 if source is None:
                     continue
             if (term.kind == "save" and resolver.source_of(term, rule) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
@@ -430,6 +434,19 @@ class StatBonusRepo(Repository[StatBonus]):
                 "cannot build, whose terms resolve to no row: " + ", ".join(missing)
             )
         return found
+
+
+def _block_argument(term: Term, target: str) -> str:
+    """The arguments a whole-block rule is read with (``TalentEnh(79)`` gives ``79``), "" for a keyed rule.
+
+    A keyed rule's argument is its name (``SkillStats.AllSkillxpz``); a block with no
+    dispatch (``TalentEnh.TalentEnh``) branches on its argument inside, and the
+    argument is otherwise lost.
+    """
+    if target != f"{term.name}.{term.name}" or not term.args:
+        return ""
+    return ", ".join("" if one is None else f"{one:g}" if isinstance(one, int | float) else str(one)
+                     for one in term.args)
 
 
 def _stacks(ways: set[Stacking], rule: str) -> dict[str, Any]:

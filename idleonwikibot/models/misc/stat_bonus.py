@@ -37,6 +37,10 @@ class StatBonusGrant(Model):
     #: The unnamed rule of the stat's formula the row was read in
     #: (``Holes2.Cglunko_DR`` inside Drop Rate); "" where the stat reads it itself.
     via: str = ""
+    #: The argument the stat's formula reads ``via`` with, where that rule is a
+    #: whole block branching on it inside (``TalentEnh(79)`` gives ``79``); ""
+    #: otherwise.
+    via_argument: str = ""
     #: Where the term counts, a :class:`StatBonusPlace` id of its stat; ""
     #: wherever the stat does. A term the formula reads in two places is two
     #: grants.
