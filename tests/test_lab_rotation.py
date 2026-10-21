@@ -21,8 +21,8 @@ RULE = Rule(
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Source:
-    return Source.for_version(extracted("1.23"))
+def build(cut: Callable[..., Version]) -> Source:
+    return Source.for_version(cut())
 
 
 def test_the_roll_is_read_from_the_lab_screen(build: Source) -> None:
@@ -39,7 +39,7 @@ def test_the_first_range_always_swaps_and_the_second_only_without_bling() -> Non
 
 
 def test_chip_one_draws_all_but_the_last_ten_and_only_chip_two_reaches_the_swaps(build: Source) -> None:
-    chips = LabRotation(build, "1.23").chip_rows()
+    chips = LabRotation(build, build.version.version).chip_rows()
     assert len(chips) == 22
     assert [one["index"] for one in chips if one["slots"] == [1, 2]] == list(range(12))
     swaps = {one["name"]: (one["swap"], one["swapWhen"]) for one in chips if "swap" in one}
@@ -48,7 +48,7 @@ def test_chip_one_draws_all_but_the_last_ten_and_only_chip_two_reaches_the_swaps
 
 
 def test_the_tesseract_jewels_are_never_sold_and_the_bling_text_names_jewels_only(build: Source) -> None:
-    subject = LabRotation(build, "1.23")
+    subject = LabRotation(build, build.version.version)
     jewels = {one["name"]: one.get("swapWhen") for one in subject.jewel_rows()}
     assert [name for name, when in jewels.items() if when == "always"] == [
         "Deadly Wrath Jewel", "North Winds Jewel", "Eternal Energy Jewel"]

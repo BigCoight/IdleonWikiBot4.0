@@ -5,11 +5,19 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
 from idleonwikibot.models.world7.research_shape import ResearchShape
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the shapes, in step. The game's own
 #: logic annotates `BONUSES` `Grid_Bonus`.
-VERTICES, SIZES, NAMES, DESCRIPTIONS, BONUSES = 0, 1, 3, 4, 5
+VERTICES, SIZES, NAMES, DESCRIPTIONS, BONUSES = section_indexes(
+    "Research",
+    "ResearchShapeVertices",
+    "ResearchShapeSizes",
+    "ResearchShapeNames",
+    "ResearchShapeDescriptions",
+    "Grid_Bonus",
+)
 ENTRIES = (VERTICES, SIZES, NAMES, DESCRIPTIONS, BONUSES)
 
 
@@ -56,8 +64,12 @@ class ResearchShapeRepo(Repository[ResearchShape]):
                     bonus=section[BONUSES][index],
                     vertices=section[VERTICES][index],
                     size=section[SIZES][index],
-                    screen_text=None if text is None else (
-                        text.head + multiplier_info(1 + float(section[BONUSES][index]) / text.per) + text.tail
+                    screen_text=None
+                    if text is None
+                    else (
+                        text.head
+                        + multiplier_info(1 + float(section[BONUSES][index]) / text.per)
+                        + text.tail
                     ),
                 )
             except ValueError as error:

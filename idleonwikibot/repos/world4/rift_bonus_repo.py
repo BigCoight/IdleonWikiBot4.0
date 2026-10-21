@@ -6,11 +6,12 @@ from typing import Any
 
 from idleonwikibot.models.world4.rift_bonus import RiftBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: Which of the section's seven lists holds the bonuses, and how many values
 #: each one takes. The game itself divides the list's length by this.
-BONUSES = 1
+BONUSES = section_index("RiftStuff", "RiftBonusBonuses")
 STRIDE = 5
 
 
@@ -31,8 +32,7 @@ class RiftBonusRepo(Repository[RiftBonus]):
         lists: Any = self.section()
         if len(lists) <= BONUSES:
             self.version.problem(
-                f"RiftStuff holds {len(lists)} list(s); the bonuses are list "
-                f"{BONUSES}"
+                f"RiftStuff holds {len(lists)} list(s); the bonuses are list {BONUSES}"
             )
             return
         flat = lists[BONUSES]
@@ -44,9 +44,7 @@ class RiftBonusRepo(Repository[RiftBonus]):
         for index in range(len(flat) // STRIDE):
             start = index * STRIDE
             try:
-                bonus = RiftBonus.from_row(
-                    flat[start : start + STRIDE], index=index
-                )
+                bonus = RiftBonus.from_row(flat[start : start + STRIDE], index=index)
             except ValueError as error:
                 self.version.problem(f"RiftStuff[{BONUSES}] bonus {index}: {error}")
                 continue

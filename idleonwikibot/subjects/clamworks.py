@@ -41,7 +41,11 @@ from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromoti
 from idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo import (
     ClamworksScurgeUpgradeRepo,
 )
-from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
+from idleonwikibot.repos.world7.clamworks_upgrade_repo import (
+    GROWTH,
+    PER_LEVEL,
+    ClamworksUpgradeRepo,
+)
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 
 
@@ -66,7 +70,7 @@ def cost_formula(rules: dict[str, GameRule], position: int, growth: float) -> st
     asked = level_formula(request.expression, {PROMOTION: "promotion"}, request.inputs, (position, 0))
     terms: dict[str, str | float] = {
         f"OptionsListAccount[{LEVELS + position}]": "L", PROMOTION: "promotion",
-        f"CustomLists.h.Spelunky[29][{position}]": growth, 'Thingies("Clam_PearlUpgReq",t,0)': f"({asked})",
+        f"CustomLists.h.Spelunky[{GROWTH}][{position}]": growth, 'Thingies("Clam_PearlUpgReq",t,0)': f"({asked})",
     }
     return check(folded(level_formula(cost.expression, terms, cost.inputs, (position, 0), others=0)))
 
@@ -76,7 +80,7 @@ def multikill_text(rules: dict[str, GameRule], position: int, amount: float) -> 
     bonus = rules["ClamBonuses"]
     terms: dict[str, str | float] = {
         f"OptionsListAccount[{LEVELS + position}]": "level", MULTIKILL: "Multikill",
-        f"CustomLists.h.Spelunky[28][{position}]": amount,
+        f"CustomLists.h.Spelunky[{PER_LEVEL}][{position}]": amount,
     }
     formula = folded(level_formula(bonus.expression, terms, bonus.inputs, (position, 0), others=0))
     if "Multikill" not in formula:

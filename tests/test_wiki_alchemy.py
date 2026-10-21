@@ -14,8 +14,8 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(alchemy.Alchemy) == 1
 
 
-def test_build_122_draws_each_cauldron(extracted: Callable[[str], Version]) -> None:
-    page = alchemy._payload(Source.for_version(extracted("1.22")), "1.22")
+def test_draws_each_cauldron(cut: Callable[..., Version]) -> None:
+    page = alchemy._payload(Source.for_version(build := cut()), build.version)
     assert list(page["cauldrons"]) == list(alchemy.CAULDRONS)
     power = page["cauldrons"]["Power Cauldron"]
     assert power[0]["number"] == 1
@@ -24,8 +24,8 @@ def test_build_122_draws_each_cauldron(extracted: Callable[[str], Version]) -> N
     assert {"Item", "Liquid", "Crop", "Spice"} <= kinds
 
 
-def test_build_122_draws_the_shop_vials_sigils_and_gift(extracted: Callable[[str], Version]) -> None:
-    page = alchemy._payload(Source.for_version(extracted("1.22")), "1.22")
+def test_draws_the_shop_vials_sigils_and_gift(cut: Callable[..., Version]) -> None:
+    page = alchemy._payload(Source.for_version(build := cut()), build.version)
     # The fifth bubble needs 20 (the game's own), the sixth the formula's 88.06.
     assert page["charge"][:5] == [0.01, 0.15, 0.75, 5.0, 20.0]
     assert round(page["charge"][5], 2) == 88.06
@@ -47,10 +47,10 @@ def test_build_122_draws_the_shop_vials_sigils_and_gift(extracted: Callable[[str
     assert any(band["when"].get("skill") == "Fishing" for band in gift["bands"])
 
 
-def test_build_122_gives_each_bubble_its_curve_and_settles_its_dollar(
-    extracted: Callable[[str], Version],
+def test_gives_each_bubble_its_curve_and_settles_its_dollar(
+    cut: Callable[..., Version],
 ) -> None:
-    page = alchemy._payload(Source.for_version(extracted("1.22")), "1.22")
+    page = alchemy._payload(Source.for_version(build := cut()), build.version)
     bubbles = {one["name"]: one for cauldron in page["cauldrons"].values() for one in cauldron}
     # Every bubble's scaling has a notation: decay, decayMulti, addDECAY and bigBase.
     assert all("curve" in one for one in bubbles.values())

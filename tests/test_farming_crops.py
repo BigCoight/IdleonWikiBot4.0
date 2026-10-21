@@ -19,8 +19,8 @@ from idleonwikibot.subjects.farming import _payload
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 @pytest.fixture(scope="module")
@@ -68,7 +68,7 @@ def test_the_depot_shows_two_event_stickers(v122: Version) -> None:
 
 
 def test_the_data_page_carries_crops_and_event_stickers(v122: Version) -> None:
-    page = _payload(Source.for_version(v122), "1.22")
+    page = _payload(Source.for_version(v122), v122.version)
     assert len(page["crops"]) == 330
     assert [one["name"] for one in page["eventStickers"]] == ["Rift Guy Sticker", "Doggie Sticker"]
     assert page["stickers"][0]["image"] == "Mega Mongo Sticker.png"

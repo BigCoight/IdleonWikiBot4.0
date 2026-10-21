@@ -99,8 +99,8 @@ class TestOnTheLatestBuild:
     """Pinned to 1.22."""
 
     @pytest.fixture
-    def source(self, extracted: Callable[[str], Version]) -> Source:
-        return Source.for_version(extracted("1.22"))
+    def source(self, cut: Callable[..., Version]) -> Source:
+        return Source.for_version(cut())
 
     def test_a_sushis_bonus_per_level_grows_with_its_tier(self, source: Source) -> None:
         bonus = {int(one.index): one for one in source.repo(SushiKnowledgeBonusRepo).as_list}
@@ -145,10 +145,10 @@ class TestTheBubbleScreensDollar:
             "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
 
 
-def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[str], Version]) -> None:
+def test_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 
-    fills = {one.index: one for one in Source.for_version(extracted("1.22")).repo(CompassUpgradeFillRepo).as_list}
+    fills = {one.index: one for one in Source.for_version(cut()).repo(CompassUpgradeFillRepo).as_list}
     assert len(fills) == 173 and all(one.bonus is not None for one in fills.values())
     # Moon of Sneak doubles every 50 levels; Knockoff Compass's $ is its bonus
     # as the game's discount; a drop chance's $ reads the player.
@@ -157,12 +157,12 @@ def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[st
     assert fills[4].dollar is None and fills[4].dollar_reads_save
 
 
-def test_build_122_reads_each_minehead_dollar(extracted: Callable[[str], Version]) -> None:
+def test_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import (
         MineheadUpgradeFillRepo,
     )
 
-    fills = {one.row: one for one in Source.for_version(extracted("1.22")).repo(MineheadUpgradeFillRepo).as_list}
+    fills = {one.row: one for one in Source.for_version(cut()).repo(MineheadUpgradeFillRepo).as_list}
     # A list picked by level is read as the list; a multiplier keeps the x the
     # screen writes after it; the discount is the game's.
     assert fills[12].words is not None and fills[12].words[:3] == ["1.0", "1.2", "1.4"] and fills[12].unit == "x"
@@ -186,12 +186,12 @@ def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
     assert level_list('"0 10 20".split(" ")[0|m._customBlock_Minehead("UpgradeQTY",17,0)]+"%"') == (["0", "10", "20"], "%", 17)
 
 
-def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Version]) -> None:
+def test_fits_the_fountains_own_share(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
         FountainUpgradeFillRepo,
     )
 
-    fills = {(one.water, one.index): one.curve for one in Source.for_version(extracted("1.22")).repo(FountainUpgradeFillRepo).as_list}
+    fills = {(one.water, one.index): one.curve for one in Source.for_version(cut()).repo(FountainUpgradeFillRepo).as_list}
     # Currency kept at capacity: 10 + 50 x bonus / (100 + bonus), a decay over a base.
     assert fills[(0, 8)] is not None and fills[(0, 8)].kind == "decay" and fills[(0, 8)].base == 10
     # 1 + min(4, 4 x bonus) + bonus / 100 jumps when the first level is bought.
@@ -229,13 +229,13 @@ def test_the_justice_endings_are_the_judges_two_lines() -> None:
         "none": "So_uh..._next_time...", "chests": "Well_that_was_stressful!"}
 
 
-def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[str], Version]) -> None:
+def test_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world3.basic_cog_repo import (
         BasicCogBodyFacts,
         BasicCogTierRepo,
     )
 
-    source = Source.for_version(extracted("1.22"))
+    source = Source.for_version(cut())
     tiers = source.repo(BasicCogTierRepo).as_list
     # Nooby from the start; Decent at 15, Superb at 40, Ulti at 70; one more body each.
     assert [(one.name, one.from_level, one.most) for one in tiers] == [
@@ -309,14 +309,14 @@ def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> 
     }
 
 
-def test_build_122_caverns_data_carries_the_wishes_waves_and_foes(extracted: Callable[[str], Version]) -> None:
+def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.caverns.buff_caverns import lamp_rows
     from idleonwikibot.subjects.caverns.monuments import (
         bravery_lines,
         monument_rows,
     )
 
-    source = Source.for_version(extracted("1.22"))
+    source = Source.for_version(cut())
     wishes = {one["name"]: one for one in lamp_rows(source)}
     assert wishes["More Wishes"]["costCurve"] == {"base": 1, "per": 2, "power": 2, "below": 11}
     assert wishes["World 4 Stuff"]["costFill"] == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
@@ -350,19 +350,19 @@ def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
     assert AMP_DEBUFFS.read(branch, code) == {"0": "(5000 + 800 * L) * pow(1.25, L)", "1": "5 * L", "2": "L / 10"}
 
 
-def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Version]) -> None:
+def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.caverns.monuments import amplifier_rows
 
-    rows = amplifier_rows(Source.for_version(extracted("1.22")))
+    rows = amplifier_rows(Source.for_version(cut()))
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
     assert rows[2]["curve"] == {"kind": "add", "per": 5} and rows[7]["curve"] == {"kind": "add", "per": 0.1}
     assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
 
 
-def test_build_122_jewels_a_tesseract_upgrade_unlocks_name_it(extracted: Callable[[str], Version]) -> None:
+def test_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.laboratory import _jewels
 
-    jewels = {one["name"]: one for one in _jewels(Source.for_version(extracted("1.22")))}
+    jewels = {one["name"]: one for one in _jewels(Source.for_version(cut()))}
     assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"
     assert jewels["Deadly Wrath Jewel"]["unlockedBy"] == "Jewel of Deadly Wrath"
     assert "unlockedBy" not in jewels["Pure Opal Rhombol"]

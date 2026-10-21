@@ -67,6 +67,10 @@ class Version:
         mode = "strict" if self.strict else "lenient"
         return f"Version({self.version!r}, {mode})"
 
+    def sibling(self, version: str) -> Version:
+        """Another build of the same store, opened the way this one was."""
+        return type(self)(version, self.sections_root, self.strict)
+
     def section(self, name: str) -> Any:
         """Load one extracted section.
 
@@ -101,6 +105,7 @@ class Version:
                 not write one. Every extraction run writes it, so its absence
                 means the directory is not an extraction.
         """
+        note_section("_manifest")
         path = self.directory / "_manifest.json"
         if not path.is_file():
             raise FileNotFoundError(f"No manifest at {path}")
@@ -129,6 +134,28 @@ class Version:
         loader = getattr(self, "_loader", None)
         building: list[str] = getattr(loader, "building", [])
         self._problems.setdefault(building[-1] if building else "", []).append(message)
+
+    def adopt(self, repository: str, problems: list[str], outside: list[str]) -> None:
+        """Take in the problems another process, or an earlier run, found for a repository.
+
+        Args:
+            repository: The repository they are credited to; what was recorded
+                under it here is replaced.
+            problems: Those recorded while it built.
+            outside: Those recorded outside any build (the reference check's).
+        """
+        # Replaces what this process recorded under the name: the same build may
+        # have run here as another repository's dependency, and the stored or
+        # remote account of it is the one that counts.
+        for message in self._problems.get(repository, []):
+            if message in self._warnings:
+                self._warnings.remove(message)
+        self._problems.pop(repository, None)
+        if problems:
+            self._problems[repository] = list(problems)
+        if outside:
+            self._problems.setdefault("", []).extend(outside)
+        self._warnings.extend([*problems, *outside])
 
     @property
     def warnings(self) -> list[str]:

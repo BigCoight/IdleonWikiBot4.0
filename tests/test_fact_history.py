@@ -9,7 +9,9 @@ from idleonwikibot.core.app.facts_view import runs
 from idleonwikibot.core.extract.fact_history import (
     BuildRead,
     History,
+    _imported_files,
     _merged,
+    canonical,
     declaration_hash,
     digest,
     save,
@@ -63,3 +65,40 @@ def test_the_page_shows_builds_that_read_one_value_as_one_run() -> None:
         BuildRead("1.20", "a", "v1"), BuildRead("1.21", "b", "v1"), BuildRead("1.22", "c", "v2"),
     ])
     assert [(one.first, one.last, one.value) for one in runs(history)] == [("1.20", "1.21", "v1"), ("1.22", "1.22", "v2")]
+
+
+def test_a_module_importing_the_package_itself_is_hashed(tmp_path: Path) -> None:
+    module = tmp_path / "facts_module.py"
+    module.write_text("import idleonwikibot\nfrom idleonwikibot.paths import REPO_ROOT\n", encoding="utf-8")
+    found = _imported_files(module)
+    assert any(one.name == "__init__.py" and one.parent.name == "idleonwikibot" for one in found)
+    assert any(one.name == "paths.py" for one in found)
+
+
+def test_renamed_locals_and_a_moved_offset_are_not_a_change() -> None:
+    before = {"rule": 't.h.Bon=i,a.engine.x("DNSM")[0|e]', "draw": {"random": "rand", "at": 7712582}}
+    after = {"rule": 'n.h.Bon=r,o.engine.x("DNSM")[0|t]', "draw": {"random": "rand", "at": 7712538}}
+    values = {digest(before): before, digest(after): after}
+    history = History("x", "d", [BuildRead("1.00", "a", digest(before)), BuildRead("1.00a", "b", digest(after))], values)
+    assert history.changes() == []
+
+
+def test_canonical_keeps_what_the_code_means() -> None:
+    # Two locals swapped, a property renamed and quoted text changed are each a change.
+    assert canonical("a-b") != canonical("a-a")
+    assert canonical("a.hp") != canonical("a.mp")
+    assert canonical('x("Ab")') != canonical('x("Cd")')
+    assert canonical("Hats,_and_FREE_chocolate") != canonical("Hats,_and_FREE_sushi")
+
+
+def test_a_facts_declaration_counts_only_the_code_that_decides_its_value() -> None:
+    from idleonwikibot.core.extract.fact_history import (
+        VALUE_PARTS,
+        _closure,
+        declaring_module,
+    )
+    from idleonwikibot.paths import PACKAGE_ROOT
+
+    closure = _closure(Path(declaring_module(TINY_COG_ROLL).__file__ or ""))
+    parts = {one.relative_to(PACKAGE_ROOT).as_posix() for one in closure}
+    assert parts and all(one == "__init__.py" or one.startswith(VALUE_PARTS) for one in parts)

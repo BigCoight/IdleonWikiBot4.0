@@ -36,8 +36,8 @@ def test_a_count_without_the_completed_test_is_refused() -> None:
         read(LOOP.replace('-1==a.engine.getGameAttribute("AchieveReg")[t]&&', ""))
 
 
-def test_each_world_s_achievement_task_counts_its_world(extracted: Callable[[str], Version]) -> None:
-    rows = Tasks(Source.for_version(extracted("1.22")), "1.22").task_rows()
+def test_each_world_s_achievement_task_counts_its_world(cut: Callable[..., Version]) -> None:
+    rows = Tasks(Source.for_version(build := cut()), build.version).task_rows()
     counts = {row["world_name"]: row["achievements"] for row in rows if "achievements" in row}
     assert counts["Blunder Hills"] == 63
     assert counts["Frostbite Tundra"] == 50

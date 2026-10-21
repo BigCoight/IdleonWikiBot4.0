@@ -15,8 +15,8 @@ def test_the_portal_requirements_page_is_listed_once() -> None:
     assert data_pages.declared().count(portal_requirements.PortalRequirements) == 1
 
 
-def test_blunder_hills_in_walking_order(extracted: Callable[[str], Version]) -> None:
-    walked = portal_requirements._walked(portal_requirements._areas(Source.for_version(extracted("1.22"))))
+def test_blunder_hills_in_walking_order(cut: Callable[..., Version]) -> None:
+    walked = portal_requirements._walked(portal_requirements._areas(Source.for_version(cut(0))))
     areas = {one["name"]: one for one in walked}
     fighting = [one["name"] for one in walked if one["world"] == "Blunder Hills" and one["kind"] == "FIGHTING"]
     # A side branch before the way on: Birch Enclave before Jungle Perimeter, The Roots before Hollowed Trunk.
@@ -30,8 +30,8 @@ def test_blunder_hills_in_walking_order(extracted: Callable[[str], Version]) -> 
     assert areas["Freefall Caverns"]["targets"] == ["Iron", "Gold"]
 
 
-def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(extracted: Callable[[str], Version]) -> None:
-    world = json.loads(portal_requirements.PortalRequirements(Source.for_version(extracted("1.22")), "1.22")
+def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(cut: Callable[..., Version]) -> None:
+    world = json.loads(portal_requirements.PortalRequirements(Source.for_version(build := cut(0)), build.version)
                        .page().text)["_tables"]["world"]
     # Module:PortalRequirements draws a section per kind, each row a {{PortalRequirementsTable/row}}.
     assert "kind" in world["fields"]
@@ -42,12 +42,12 @@ def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(extracted: C
     assert (mine["skillname"], mine["mob_amount"]) == ("Mining", None)
 
 
-def test_every_character_lock_is_on_its_areas_row(extracted: Callable[[str], Version]) -> None:
+def test_every_character_lock_is_on_its_areas_row(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
 
-    source = Source.for_version(extracted("1.23"))
+    source = Source.for_version(cut(1))
     locks = {int(key): one.characters for key, one in source.repo(MapCharacterLockRepo).items()}
-    rows = {row["map"]: row for row in portal_requirements.PortalRequirements(source, "1.23").area_rows()}
+    rows = {row["map"]: row for row in portal_requirements.PortalRequirements(source, source.version.version).area_rows()}
     assert locks and all(rows[at]["characters"] == count for at, count in locks.items())
     assert all(row["characters"] is None for at, row in rows.items() if at not in locks)
     # A locked area with more than one way on names the one its lock holds.

@@ -5,10 +5,11 @@ from __future__ import annotations
 from idleonwikibot.models.world6.summoning_win_bonus import SummoningWinBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entries of `SummonEnemies` read in step.
-DESCRIPTION = 6
+DESCRIPTION = section_index("SummonEnemies", "SummoningWinBonusDescription")
 
 
 class SummoningWinBonusRepo(Repository[SummoningWinBonus]):

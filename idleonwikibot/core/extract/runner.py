@@ -22,6 +22,7 @@ appeared, vanished, or started failing.
 from __future__ import annotations
 
 import json
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -86,6 +87,7 @@ def extract_bundle(
     indent: int = 1,
     pak: Pak | None = None,
     server_root: Path = SERVER_ARCHIVE_ROOT,
+    workers: int = 1,
 ) -> ExtractionReport:
     """Extract every data section from ``bundle`` into ``output_root/<version>``.
 
@@ -104,6 +106,11 @@ def extract_bundle(
             the table that names them lives inside it.
         server_root: The server archive, whose newest snapshot taken against
             this bundle is written as sections of its own.
+        workers: ``1`` runs every pass here, in order. Anything else runs the
+            resource, map and behaviour pass in a second process beside the
+            others: it reads only the bundle and the pak, writes sections of
+            its own, and takes about a third of the run. The files written are
+            the same.
 
     Returns:
         A report naming every section found and what happened to it.
@@ -116,15 +123,26 @@ def extract_bundle(
     destination = output_root / version
     destination.mkdir(parents=True, exist_ok=True)
 
-    results = section_pass(extractor, destination, indent)
-    results += asset_pass(bundle.data, destination, indent, pak)
-    results += font_pass(bundle.data, destination, indent, pak)
-    results += scene_pass(bundle.data, destination, indent, pak)
-    results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
-    results += save_key_pass(extractor.tree, destination, indent)
-    results += facts_pass(extractor.tree, bundle.data, destination, indent)
-    results += grant_pass(extractor.tree, destination, indent)
-    results += server_pass(bundle.sha256, destination, indent, server_root)
+    with ProcessPoolExecutor(max_workers=1) as pool:
+        beside = (
+            pool.submit(_mbs_alone, bundle.data, destination, indent, pak)
+            if workers != 1
+            else None
+        )
+        results = section_pass(extractor, destination, indent)
+        results += asset_pass(bundle.data, destination, indent, pak)
+        results += font_pass(bundle.data, destination, indent, pak)
+        results += scene_pass(bundle.data, destination, indent, pak)
+        at = len(results)
+        if beside is None:
+            results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
+        results += save_key_pass(extractor.tree, destination, indent)
+        results += facts_pass(extractor.tree, bundle.data, destination, indent)
+        results += grant_pass(extractor.tree, destination, indent)
+        results += server_pass(bundle.sha256, destination, indent, server_root)
+        if beside is not None:
+            # Where the pass runs in the order, so the manifest lists the same either way.
+            results[at:at] = beside.result()
 
     report = ExtractionReport(
         extracted_as=version,
@@ -142,6 +160,13 @@ def extract_bundle(
         json.dumps(report.to_json(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return report
+
+
+def _mbs_alone(
+    data: bytes, destination: Path, indent: int, pak: Pak | None
+) -> list[SectionResult]:
+    """The resource, map and behaviour pass, in a process that parses the bundle for itself."""
+    return mbs_pass(data, parse(data), destination, indent, pak)
 
 
 def load_section(name: str, version: str, output_root: Path) -> Any:

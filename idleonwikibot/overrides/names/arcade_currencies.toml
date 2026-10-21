@@ -1,5 +1,7 @@
 # The Arcade Shop's currencies past its gold balls, by `OptionsListAccount` counter.
 #
+# WRITTEN BY CODE: no.
+#
 # WHAT THIS IS FOR. The shop takes a bonus's levels past its gold balls from
 # other counters (the `arcade_level_currencies` code fact reads which counter
 # pays for which level). A counter holds no name of its own.

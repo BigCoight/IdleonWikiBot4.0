@@ -5,10 +5,13 @@ from __future__ import annotations
 from idleonwikibot.models.world7.research_magnifier import ResearchMagnifier
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` read in step.
-NAME, DESCRIPTION = 7, 8
+NAME, DESCRIPTION = section_indexes(
+    "Research", "ResearchMagnifierName", "MineheadUpgradeFillLevel"
+)
 
 
 class ResearchMagnifierRepo(Repository[ResearchMagnifier]):

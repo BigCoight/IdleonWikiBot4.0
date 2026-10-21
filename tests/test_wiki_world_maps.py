@@ -2,22 +2,22 @@
 
 from __future__ import annotations
 
-import gzip
 import io
 import json
-import re
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
-from idleonwikibot.core.extract.manifest import read_manifest
-from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.wiki import world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.repos.version import Version
 
 RED, GREEN, BLUE = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
+#: The small font fixture's rectangles for the area and town glyphs.
+BOXES = {world_maps.AREA.character: (3, 94, 23, 18), world_maps.TOWN.character: (185, 4, 29, 24)}
 
 
 @pytest.fixture
@@ -62,13 +62,13 @@ def test_the_same_build_gives_the_same_bytes(images: ImageIndex) -> None:
     assert [one.png for one in world_maps.worlds(images)] == [
         one.png for one in world_maps.worlds(images)
     ]
-    assert [one.png for one in world_maps.glyphs(images)] == [
-        one.png for one in world_maps.glyphs(images)
+    assert [one.png for one in world_maps.glyphs(images, BOXES)] == [
+        one.png for one in world_maps.glyphs(images, BOXES)
     ]
 
 
 def test_the_glyphs_are_cut_from_their_rectangles(images: ImageIndex) -> None:
-    area, town = world_maps.glyphs(images)
+    area, town = world_maps.glyphs(images, BOXES)
     assert (area.name, Image.open(io.BytesIO(area.png)).size) == ("World Map Area Node.png", (23, 18))
     assert set(Image.open(io.BytesIO(area.png)).get_flattened_data()) == {GREEN}
     assert (town.name, Image.open(io.BytesIO(town.png)).size) == ("World Map Town Node.png", (29, 24))
@@ -86,7 +86,7 @@ def test_a_node_is_placed_as_the_screen_writes_its_glyph() -> None:
 
 def test_the_manifests_name_each_file(images: ImageIndex, tmp_path: Path) -> None:
     folder = tmp_path / "out"
-    manifests = world_maps.write(world_maps.glyphs(images), folder, "1.22")
+    manifests = world_maps.write(world_maps.glyphs(images, BOXES), folder, "1.22")
     entry = json.loads(manifests[0].read_text(encoding="utf-8"))
     assert entry["name"] == entry["file"] == "World Map Area Node.png"
     assert (folder / entry["file"]).is_file()
@@ -122,20 +122,8 @@ def test_the_placements_are_the_ones_the_game_draws_at() -> None:
     assert "0==this._DummyRepeatIndex%50?e.drawString(\"₹\"" in code
 
 
-def test_the_glyphs_are_the_fonts_own_rectangles() -> None:
-    try:
-        bundle = load_bundle(None, None)
-        pak = load_pak()
-    except (GameNotFound, PakError):
-        pytest.skip("the game is not installed")
-    fnt = next(one for one in read_manifest(bundle.data) if one.id == "assets/graphics/1x/font-106.fnt")
-    # The pak holds the font's metrics gzipped, as it holds its tables.
-    text = gzip.decompress(pak.read(fnt)).decode("utf-8")
-    for glyph in (world_maps.AREA, world_maps.TOWN):
-        found = re.search(
-            rf'<char character="{re.escape(glyph.character)}" id="\d+" x="(\d+)" y="(\d+)" '
-            rf'width="(\d+)" height="(\d+)"',
-            text,
-        )
-        assert found is not None, glyph.character
-        assert tuple(int(v) for v in found.groups()) == glyph.box
+def test_every_build_ships_both_node_glyphs(extracted: Callable[[str], Version]) -> None:
+    for label in ("1.22", "1.23"):
+        found = world_maps.boxes(extracted(label))
+        assert set(found) == {world_maps.AREA.character, world_maps.TOWN.character}
+        assert all(width > 0 and height > 0 for _x, _y, width, height in found.values())

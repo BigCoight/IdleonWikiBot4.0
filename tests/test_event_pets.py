@@ -41,8 +41,8 @@ def test_a_build_without_either_screen_reads_none() -> None:
     assert read(b"function f(){x=1}") == {"wish": None, "pet": None}
 
 
-def test_each_edition_s_gamble_is_the_game_s(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(EventPets(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_each_edition_s_gamble_is_the_game_s(cut: Callable[..., Version]) -> None:
+    page = json.loads(EventPets(Source.for_version(build := cut()), build.version).page().text)
     rows = {one["edition"]: one for one in page["_tables"]["gambles"]["rows"]}
     assert list(rows) == ["Giftmas 2025", "Goldrush 2026", "Anniversary 2026", "Summer Break 2026", "Cropfall 2026"]
     giftmas = rows["Giftmas 2025"]

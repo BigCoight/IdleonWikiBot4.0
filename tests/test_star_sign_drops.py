@@ -45,8 +45,8 @@ def test_a_roll_with_no_claim_length_is_refused() -> None:
         read(CANDY.replace("7.9<=e._AwayTime/3600&&", ""))
 
 
-def test_gum_drop_s_candies_share_the_roll(extracted: Callable[[str], Version]) -> None:
-    signs = {str(one.name).replace("_", " "): one for one in StarSignRepo.load(extracted("1.22")).as_list}
+def test_gum_drop_s_candies_share_the_roll(cut: Callable[..., Version]) -> None:
+    signs = {str(one.name).replace("_", " "): one for one in StarSignRepo.load(cut()).as_list}
     assert signs["Gum Drop"].candy_hours == 7.9
     assert [chance for _, chance in signs["Gum Drop"].candy] == [0.5, 2.5, 17.0, 80.0]
     assert (signs["Blue Hedgehog"].drop_item, signs["Blue Hedgehog"].drop_one_in) == ("EquipmentRings15", 1000000)

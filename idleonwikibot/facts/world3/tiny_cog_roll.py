@@ -19,8 +19,9 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Chance, Int, Named
+from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Named
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos.places import Place
 
@@ -31,33 +32,44 @@ def _record(holes: dict[str, Any]) -> Record:
     return {**kept, "kinds": holes["lastKind"] + 1, "tierCap": holes["tierCap"]}
 
 
+START = (
+    "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
+    " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))"
+)
+CHOICE = "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))"
+#: The holes before and after the loop's own, in the record's order.
+BEFORE: dict[str, HoleType] = {"startCap": Int(1, 9), "gridBonus": Int(0, 999), "jellyBonus": Int(0, 999), "climbs": Int(1, 20)}
+AFTER: dict[str, HoleType] = {"climbChance": Chance(), "lastKind": Int(0, 25), "tierCap": Int(1, 20)}
+
+#: The climbing loop, newest form first, with the holes only it reads.
+LOOPS: tuple[tuple[str, dict[str, HoleType]], ...] = (
+    # The limit is a local: one climb more with a Menagerie unlock (1.23 on).
+    (
+        "for ($_, $_, $limit = round($climbs + MenagerieStuff(\"UnlockOwned\", $climbUnlock, 0));"
+        " $limit > $_ && $climbChance > random.randomFloat(); $_)"
+        " DummyNumber2 = round(DummyNumber2 + 1)",
+        {"climbUnlock": Int(0, 99), "limit": Named()},
+    ),
+    (
+        "for ($_; $climbs > $_ && $climbChance > random.randomFloat(); $_)"
+        " DummyNumber2 = round(DummyNumber2 + 1)",
+        {},
+    ),
+)
+
 TINY_COG_ROLL = Fact(
     name="tiny_cog_roll",
     at=WHOLE_FILE,
     about="how a new Tiny Cog's tier and kind are rolled",
-    read=Pieces(
-        anchor=Literal("CogSm"),
-        pieces=(
-            "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
-            " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))",
-            "for ($_, $_, $limit = round($climbs + MenagerieStuff(\"UnlockOwned\", $climbUnlock, 0));"
-            " $limit > $_ && $climbChance > random.randomFloat(); $_)"
-            " DummyNumber2 = round(DummyNumber2 + 1)",
-            "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))",
-        ),
-        holes={
-            "startCap": Int(1, 9),
-            "gridBonus": Int(0, 999),
-            "jellyBonus": Int(0, 999),
-            "climbs": Int(1, 20),
-            "climbUnlock": Int(0, 99),
-            "limit": Named(),
-            "climbChance": Chance(),
-            "lastKind": Int(0, 25),
-            "tierCap": Int(1, 20),
-        },
-        record=_record,
-    ),
+    read=Variants(tuple(
+        Pieces(
+            anchor=Literal("CogSm"),
+            pieces=(START, climb, CHOICE),
+            holes={**BEFORE, **extra, **AFTER},
+            record=_record,
+        )
+        for climb, extra in LOOPS
+    )),
     gives=TinyCogRoll,
     publish=OneRow("tiny_cogs", place=Place("Construction")),
 )

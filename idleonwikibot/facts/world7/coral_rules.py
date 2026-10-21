@@ -36,6 +36,7 @@ from idleonwikibot.facts.shapes.branches import PerBranch
 from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms, Text
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.places import Place
 
@@ -46,7 +47,7 @@ NUMBER = Number(0, 1e12)
 #: ``CoralKidUpgCost``: the first upgrades grow the cost by their own factor per level; the ones the
 #: Menagerie adds cost ``(2 * (t - first) + c) ** (t - first)``, grown per level by a factor of their own.
 LV_NEW = "OptionsListAccount[round($_ - $first + 616)]"
-COST = InBranch("Thingies", "CoralKidUpgCost", Pieces(
+COST = InBranch("Thingies", "CoralKidUpgCost", Variants((Pieces(
     (f"$_ == $special ? $base * pow($position, $_) * pow($special_growth, {LV})"
      f" : $_ < $first ? $base * pow($position, $_) * pow($growth, {LV})"
      f" : ($_ == $late || $_ == $later) ? pow(($_ - $first) * 2 + $step_late, $_ - $first) * pow($growth_late, {LV_NEW})"
@@ -54,7 +55,12 @@ COST = InBranch("Thingies", "CoralKidUpgCost", Pieces(
     holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER,
            "first": Int(1, 99), "late": Int(0, 99), "later": Int(0, 99), "step_late": Int(0, 99), "step": Int(0, 99),
            "growth_late": NUMBER, "growth_new": NUMBER},
-))
+), Pieces(
+    # Six upgrades, each growing by its own factor per level.
+    (f"$_ == $special ? $base * pow($position, $_) * pow($special_growth, {LV})"
+     f" : $base * pow($position, $_) * pow($growth, {LV})",),
+    holes={"special": Int(0, 99), "base": NUMBER, "position": NUMBER, "special_growth": NUMBER, "growth": NUMBER},
+))))
 
 #: ``CoralKidUpgBonus``: each upgrade's bonus, linear in its level or a curve.
 BONUS = OneOf((
@@ -86,10 +92,13 @@ FROM = InBranch("Thingies", "DancingCoralBonus", Pieces(
     ('$_ == 999 ? $_ : Thingies("DancingCoralBonus", $_, 999) * max(0, TowerInfo[round($_ + 18)] - $from)',),
     holes={"from": NUMBER},
 ))
-DANCES = Pieces(
-    (Same('$$$, this._DT1 = $currencies, this._DT1 = "BUY_DANCE_FOR_" + $$$, $$$'),),
-    holes={"currencies": Text()}, anchor=Literal("BUY_DANCE_FOR_"),
-)
+DANCES = Variants(tuple(
+    Pieces(
+        (Same(f'$$$, this._DT1 = $currencies, this._DT1 = "{label}" + $$$, $$$'),),
+        holes={"currencies": Text()}, anchor=Literal(label),
+    )
+    for label in ("BUY_DANCE_FOR_", "BUY_THIS_DANCE_FOR_")
+))
 
 
 def _bonus(arm: dict[str, Any]) -> dict[str, object]:
@@ -100,14 +109,14 @@ def _bonus(arm: dict[str, Any]) -> dict[str, object]:
 
 def _growth(cost: dict[str, Any], at: int) -> float:
     """The factor upgrade ``at``'s cost grows by per level."""
-    if at < cost["first"]:
+    if at < cost.get("first", at + 1):
         return float(cost["special_growth"] if at == cost["special"] else cost["growth"])
     return float(cost["growth_late"] if at in (cost["late"], cost["later"]) else cost["growth_new"])
 
 
 def _base(cost: dict[str, Any], at: int) -> float:
     """Upgrade ``at``'s cost at level 0."""
-    if at < cost["first"]:
+    if at < cost.get("first", at + 1):
         return float(cost["base"] * cost["position"] ** at)
     step = cost["step_late"] if at in (cost["late"], cost["later"]) else cost["step"]
     return float(((at - cost["first"]) * 2 + step) ** (at - cost["first"]))
@@ -136,7 +145,7 @@ def _record(parts: dict[str, Any]) -> Record:
         "kid_unlock_levels": [float(one) for one in parts["unlocks"]["unlocks"].split(",")],
         "kid_first_cost": parts["first"]["cost"],
         "kid_first_chance": parts["first"]["chance"],
-        "kid_singularity_from": cost["first"],
+        "kid_singularity_from": cost.get("first"),
         "shrine_levels": parts["shrine"]["sum"]["base"],
         "bonus_from": parts["from"]["from"],
     }

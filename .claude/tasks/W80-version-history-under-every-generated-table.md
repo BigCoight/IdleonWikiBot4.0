@@ -1,4 +1,4 @@
-# Task W80 — A History section on every entity and system page
+# Task W80 — The History section's design (design only)
 
 **Model:** Opus · **Size:** L
 
@@ -13,6 +13,10 @@ The maintainer, 2026-10-21, with two references: Genshin Impact's "Change Histor
 - **Introduced**: the first archived build holding the row, as "Introduced"; rows already in the earliest archived build show "Introduced: before 1.00".
 - The full changelog (`Changelog/<build>`) is linked for more.
 
+## Scope (the maintainer, 2026-10-22)
+
+**This task designs; it does not build wide or backfill.** Its deliverables are the agreed sandbox mock-ups and a written spec in `.claude/context/decisions/history-design.md`: the History section's look and compacting rule, the per-system slice's data shape (fields, keys, introducing build, split rule), how entities gather rows across systems, and how the drawing loads the slices. Prototype code that draws the mock-ups may be committed as the start of the module. **W84 builds it**: the slices in the changelog writer, the drawing on every page, and the history backfill with the changelog backfill.
+
 ## The work
 
 1. **Design first, agreed before building wide** (as W79 did): on 1.23's real data, sandbox mock-ups of an item page, a talent page, Arcade and Spelunking (the largest), at 375 px and desktop, with the compacting rule (e.g. newest versions open, older folded; a cap per version with "…and N more"; a table folded per system). The maintainer may redesign; change until agreed.
@@ -23,6 +27,6 @@ The maintainer, 2026-10-21, with two references: Genshin Impact's "Change Histor
 
 Runs before or beside W84: W84's backfill fills the same slices for older builds; agree the slice's shape here first so W84 writes it.
 
-## Acceptance
+## Acceptance (superseded by the scope above: design agreed and spec written)
 
 Agreed design live on the sandbox, then every entity and system page carries its History from the slices, every changed field listed, compacted to fit the include cap on the largest pages, introduced lines from the archive. **CHECK, DON'T RECALL.**

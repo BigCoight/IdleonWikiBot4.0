@@ -192,17 +192,17 @@ def test_a_ribbon_on_the_shelf_is_the_1_04_form() -> None:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut(1)
 
 
-def test_the_box_drop_on_122_is_the_named_box(v122: Version) -> None:
+def test_the_box_drop_is_the_named_box(v122: Version) -> None:
     [box] = EventBoxDropRepo.load(v122).as_list
     assert (box.item_from, box.item, box.level_above) == ("Event_BoxDrop", "Quest109", 12)
     assert [one.item for one in box.tokens] == ["Quest111", "Quest114", "Quest119"]
 
 
-def test_the_uses_on_122_sum_to_one(v122: Version) -> None:
+def test_the_uses_sum_to_one(v122: Version) -> None:
     uses = ItemUseOutcomeRepo.load(v122).as_list
     for item in ("Quest71", "Quest120"):
         assert sum(one.chance or 0 for one in uses if one.used == item) == pytest.approx(1)
@@ -210,20 +210,20 @@ def test_the_uses_on_122_sum_to_one(v122: Version) -> None:
     assert [one.account_slot for one in key] == [383, 324, 75]
 
 
-def test_the_crossover_on_122_has_ten_tiers(v122: Version) -> None:
+def test_the_crossover_has_ten_tiers(v122: Version) -> None:
     tiers = CrossoverRewardFacts.load(v122).as_list
     assert [one.tier for one in tiers] == list(range(10))
     assert [(one.item, one.quantity, one.times) for one in tiers[5].drops] == [("PremiumGem", 50, 11)]
 
 
-def test_the_dig_on_122_has_five_kinds(v122: Version) -> None:
+def test_the_dig_has_five_kinds(v122: Version) -> None:
     kinds = DailyDigFacts.load(v122).as_list
     assert [one.kind for one in kinds] == [0, 1, 2, 3, 4]
     assert kinds[2].raises == {"383": "EventFun[5]"}
 
 
-def test_the_1_04c_ticket_carries_its_odds_and_ribbons(extracted: Callable[..., Version]) -> None:
-    prizes = [one for one in EventMinigamePrizeFacts.load(extracted("1.04c")).as_list if one.live]
+def test_the_1_04c_ticket_carries_its_odds_and_ribbons(cut: Callable[..., Version]) -> None:
+    prizes = [one for one in EventMinigamePrizeFacts.load(cut(0)).as_list if one.live]
     assert [one.chance_shown for one in prizes] == ["2.50%", "2.65%", "5.85%", "14.30%", "34.50%", "40.20%"]
     assert [one.ribbons for one in prizes[:2]] == [[15], [13]]
     assert prizes[0].items[0].item == "EquipmentNametag31"

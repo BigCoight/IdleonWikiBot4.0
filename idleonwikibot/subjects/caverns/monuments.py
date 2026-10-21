@@ -19,6 +19,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.world5.hole.monument import Monument
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.hole.amp_debuff_facts import AmpDebuffFacts
@@ -32,6 +33,7 @@ from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
 from idleonwikibot.repos.world5.hole.justice_ending_facts import JusticeEndingFacts
 from idleonwikibot.repos.world5.hole.justice_rule_facts import ONLY as RULES
 from idleonwikibot.repos.world5.hole.justice_rule_facts import JusticeRuleFacts
+from idleonwikibot.repos.world5.hole.monument_repo import MonumentRepo
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_reward_wave_facts import (
     MonumentRewardWaveFacts,
@@ -39,8 +41,17 @@ from idleonwikibot.repos.world5.hole.monument_reward_wave_facts import (
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 from idleonwikibot.subjects.caverns.values import game, number, said
 
-#: The monuments with pages, in the game's order (``HolesInfo[41]``).
-MONUMENTS = ("Bravery", "Justice", "Wisdom")
+#: What the game writes in every slot of a monument it has not made yet.
+UNMADE = re.compile(r"Monument \d+")
+
+
+def made(source: Source) -> list[Monument]:
+    """The monuments the build has made, in the game's order: those whose rewards are not all
+    the placeholder text of an empty slot. Names are ``HolesInfo[41]``."""
+    return [
+        one for one in source.repo(MonumentRepo).as_list
+        if any(not UNMADE.fullmatch(reward.description) for reward in one.rewards)
+    ]
 #: A reward value at or above this decays toward it rather than adding per level,
 #: as its repository row holds it.
 DECAYS_FROM = MonumentReward.DECAYS_FROM
@@ -84,7 +95,7 @@ def buff_types(source: Source) -> dict[str, str]:
     out = {key: "; ".join(f"{word} ({where})" if where else word for word, where in sorted(ways))
            for key, ways in found.items() if ways}
     for reward, words in own.items():
-        for monument in range(len(MONUMENTS)):
+        for monument in (one.index for one in made(source)):
             out.setdefault(f"{monument}:{reward}", " / ".join(sorted(words)) + " (its sum multiplies the other rewards)")
     return out
 
@@ -100,7 +111,8 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
     waves = source.repo(MonumentRewardWaveFacts)
     stacking = buff_types(source)
     monuments = []
-    for at, name in enumerate(MONUMENTS):
+    for built in made(source):
+        at, name = built.index, built.name
         mine = [one for one in rewards if one.monument == at]
         monuments.append({
             "monument": at,

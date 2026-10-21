@@ -18,7 +18,7 @@ from idleonwikibot.repos.version import Version
 
 
 @pytest.fixture(scope="module")
-def assets(extracted: Callable[..., Version]) -> AssetRepo:
+def assets(cut: Callable[..., Version]) -> AssetRepo:
     """The newest capture's assets, or a skip where its table predates the shape.
 
     Skipped rather than failed. A capture is brought current one command at a
@@ -28,7 +28,7 @@ def assets(extracted: Callable[..., Version]) -> AssetRepo:
     old.
     """
     try:
-        repo = AssetRepo.load(extracted("1.20d"))
+        repo = AssetRepo.load(cut())
     except StaleSection as stale:
         pytest.skip(str(stale))
     assert isinstance(repo, AssetRepo)
@@ -37,10 +37,10 @@ def assets(extracted: Callable[..., Version]) -> AssetRepo:
 
 @pytest.fixture(scope="module")
 def resources(
-    assets: AssetRepo, extracted: Callable[..., Version]
+    assets: AssetRepo, cut: Callable[..., Version]
 ) -> list[dict[str, Any]]:
     """The same capture's resource table, once `assets` has shown it can answer."""
-    section: list[dict[str, Any]] = extracted("1.20d").section("_resources")
+    section: list[dict[str, Any]] = cut().section("_resources")
     return section
 
 

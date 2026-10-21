@@ -13,6 +13,7 @@ from idleonwikibot.facts.world7.table_rules import MINEHEAD_SCREEN_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.screen_fill import (
     FORMATTING,
@@ -29,7 +30,7 @@ SECTION = "MineheadUPG"
 LISTS = "Research"
 
 #: The row of the save that holds each upgrade's level: ``Research[8][row]``.
-LEVEL = 8
+LEVEL = section_index("Research", "MineheadUpgradeFillLevel")
 
 
 class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
@@ -69,7 +70,9 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
             number = int(row)
             listed = level_list(expression)
             if listed is not None and listed[2] == number:
-                self.add(row, MineheadUpgradeFill(row=number, words=listed[0], unit=listed[1]))
+                self.add(
+                    row, MineheadUpgradeFill(row=number, words=listed[0], unit=listed[1])
+                )
                 continue
             value, unit = number_and_unit(expression)
             refusal: RuleRefused | None = None
@@ -100,7 +103,9 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
                 doubled_by=doubled_by(tuple(filled), doublers or {}) if found else None,
             ))
 
-    def _sentence(self, expression: str, row: int, upgrades: Any) -> MineheadUpgradeFill | None:
+    def _sentence(
+        self, expression: str, row: int, upgrades: Any
+    ) -> MineheadUpgradeFill | None:
         """The game's text a fill joins, up to the first piece that reads the player; None if it joins none."""
         text, words = "", None
         for piece in pieces(expression):
@@ -111,7 +116,9 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
             if entry is None and BONUS.search(piece) and "*" not in piece:
                 text += "{"
             elif entry is not None and entry["row"] == row and words is None:
-                listed = [str(one) for one in self.section(entry["section"])[entry["index"]]]
+                listed = [
+                    str(one) for one in self.section(entry["section"])[entry["index"]]
+                ]
                 if entry["replace"]:
                     listed = [one.replace(*entry["replace"]) for one in listed]
                 # The entry at a level is what that level gives: the next level's
@@ -142,7 +149,10 @@ def _by_level(expression: str, rules: Any, upgrades: Any, row: int) -> list[str]
         return None
     shift = 1 if f'"UpgradeQTY",{row},0)+1' in expression else 0
     try:
-        values = [_run(expression, rules, upgrades, row, level - shift) for level in range(most + 1)]
+        values = [
+            _run(expression, rules, upgrades, row, level - shift)
+            for level in range(most + 1)
+        ]
     except (RuleRefused, ArithmeticError):
         # Probe: a fill with no curve may still list a value a level; the curve's refusal is reported.
         return None

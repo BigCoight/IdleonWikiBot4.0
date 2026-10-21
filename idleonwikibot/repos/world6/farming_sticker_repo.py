@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.farming_sticker import FarmingSticker
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
 
 #: The `Research` entries holding the stickers, one field each, by position.
-NAMES, DESCRIPTIONS, VALUES = 23, 24, 25
+NAMES, DESCRIPTIONS, VALUES = section_indexes(
+    "Research", "FarmingStickerNames", "FarmingStickerDescriptions", "StickerBonus"
+)
 
 #: The name the game gives the joke rows past the real stickers. They share it,
 #: so they stay in the ordered view, where the game indexes by position, and out

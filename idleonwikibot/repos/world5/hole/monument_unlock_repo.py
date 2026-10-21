@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.monument_unlock import MonumentUnlock
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import (
     MONUMENT_NAMES,
@@ -13,9 +14,9 @@ from idleonwikibot.repos.world5.hole.holes_info import (
 )
 
 #: The hours at which each of a monument's bonuses unlocks, shared by all.
-HOURS = 30
+HOURS = section_index("HolesInfo", "MonumentUnlockHours")
 #: The bonuses, eight per monument.
-BONUSES = 31
+BONUSES = section_index("HolesInfo", "MonumentUnlockBonuses")
 EACH = 8
 
 

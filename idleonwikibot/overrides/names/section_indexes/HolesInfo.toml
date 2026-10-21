@@ -11,102 +11,312 @@
 
 [[entry]]
 section = "HolesInfo"
+index = 20
+name = "VillagerDescriptions"
+evidence = "content"
+first = "Explorer_@___@_Each_LV_of_this_villager_unlocks_a_new_cavern!_@___@_Invest_opals_to_increase_their_XP/hr_using_that_blue_button!"
+note = "read by hole_rules_repo"
+
+[[entry]]
+section = "HolesInfo"
 index = 21
 name = "SedimentMax"
 evidence = "rule"
+first = "0"
+note = "read by well_sediment_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 24
+name = "CavernTitles"
+evidence = "content"
+first = "THE_MOTHERLODE"
+note = "read by hole_rules_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 25
+name = "MotherlodeEfficiencies"
+evidence = "content"
+first = "Mining_Efficency_needed:"
+note = "read by hole_rules_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 26
+name = "MotherlodeDrops"
+evidence = "content"
+first = "Motherlode"
+note = "read by hole_rules_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 27
+name = "MotherlodeLayers"
+evidence = "content"
+first = "LAYER_"
+note = "read by hole_rules_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 28
+name = "DenAmplifiers"
+evidence = "content"
+first = "BIGGER_BITE"
+note = "read by den_amplifier_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 30
+name = "MonumentUnlockHours"
+evidence = "content"
+first = "1"
+note = "read by monument_unlock_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 31
+name = "MonumentUnlockBonuses"
+evidence = "content"
+first = "Swords_deal_{~}_damage"
+note = "read by monument_unlock_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 32
+name = "MonumentRewards"
+evidence = "content"
+first = "+{%|Mining|Efficiency"
+note = "read by monument_reward_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 33
 name = "Bravery_EnemyName"
 evidence = "rule"
+first = "DIRTY_NAPKIN"
+note = "read by bravery_enemy_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 34
+name = "BraveryEnemyLines"
+evidence = "content"
+first = "Eww_gross_who_knows_where_that_thing_has_been"
+note = "read by bravery_enemy_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 35
+name = "BraveryDefeatLines"
+evidence = "content"
+first = "So_you_as_well_have_an_undying_lust_for_battle,_I_wish_you_could've_fought_with_me_in_my_final_hour..."
+note = "read by bravery_line_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 36
+name = "BraveryFledLines"
+evidence = "content"
+first = "Maybe_when_I_was_younger,_before_I_came_to_understand_the_virtue_of_bravery..."
+note = "read by bravery_line_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 37
 name = "MonumentROGbonuses"
 evidence = "rule"
+first = "2"
+note = "read by monument_reward_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 40
 name = "BuildCost"
 evidence = "rule"
+first = "0"
+note = "read by hole_building_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 41
+name = "MonumentNames"
+evidence = "content"
+first = "Bravery"
+note = "read by holes_info"
 
 [[entry]]
 section = "HolesInfo"
 index = 42
 name = "BellCosts"
 evidence = "rule"
+first = "15000000000"
+note = "read by bell_method_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 45
+name = "HarpStringTexts"
+evidence = "content"
+first = "Creates_{_of_the_note_you're_tuned_to!_@_LV_bonus:_+}%_Harp_Note_Gain"
+note = "read by harp_string_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 47
 name = "HarpStringLVbonus"
 evidence = "rule"
+first = "10"
+note = "read by harp_string_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 50
 name = "CanWeAffordMeasurement"
 evidence = "rule"
+first = "3"
+note = "read by hole_measurement_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 52
 name = "MeasurementBonusTOTAL"
 evidence = "rule"
+first = "3"
+note = "read by hole_measurement_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 53
+name = "MeasurementStatNames"
+evidence = "content"
+first = "GLOOMIE_KILLS"
+note = "read by hole_measurement_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 54
+name = "MeasurementBonuses"
+evidence = "content"
+first = "+{%_VILLAGER|EXP_GAIN"
+note = "read by hole_measurement_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 55
 name = "MeasurementBaseBonus"
 evidence = "rule"
+first = "45TOT"
+note = "read by hole_measurement_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 56
+name = "EnhanceMaxLV"
+evidence = "content"
+first = "3"
+note = "read by cosmo_upgrade_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 59
 name = "BellBonuss"
 evidence = "rule"
+first = "+{%_BUCKET|FILL_RATE"
+note = "read by bell_bonus_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 60
+name = "BellMethodTexts"
+evidence = "content"
+first = "+{%_Bell_Ring/hr"
+note = "read by bell_method_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 61
 name = "BellMethodsQTY"
 evidence = "rule"
+first = "5"
+note = "read by bell_method_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 62
-name = "Justice_EnemyName"
+name = "JusticeCases"
 evidence = "rule"
+first = "0|Can_I_has_{_coins_pwease?|c-1.h2|h-1|ch|coincheck"
+note = "read by justice_case_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 63
 name = "Justice_EnemyName"
 evidence = "rule"
+first = "Little_Timmy"
+note = "read by justice_case_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 65
+name = "JarDescriptions"
+evidence = "content"
+first = "Contains_a_random_basic_rupie"
+note = "read by jar_type_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 66
+name = "JarBarImages"
+evidence = "content"
+first = "7"
+note = "read by jar_type_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 67
 name = "JarCollectibleBonus"
 evidence = "rule"
+first = "ABNORMAL_RUPIE|20|Filler|Rupies_found_are_worth_+{%_more._@_Current_Rupie_Value:$"
+note = "read by jar_collectible_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 68
+name = "BolaiaCaverns"
+evidence = "content"
+first = "THE_WELL"
+note = "read by bolaia_study_repo"
+
+[[entry]]
+section = "HolesInfo"
+index = 69
+name = "BolaiaStudyTexts"
+evidence = "content"
+first = "You_only_lose_25%_sediment_when_bar_expanding_instead_of_50%_Also,_+{%_Bucket_Fill_Rate_per_Bar_Expansion"
+note = "read by bolaia_study_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 70
 name = "StudyBolaiaBonuses"
 evidence = "rule"
+first = "10"
+note = "read by bolaia_study_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 71
 name = "GambitBonuses"
 evidence = "rule"
+first = "1|1|Press_the_star_button_in_a_summoning_upgrade_to_DOUBLE_it!_Get_more_Gambit_Points_to_get_more_doublers!_You_have_$_left,_and_can_reset_them_at_The_Lamp|{_Summoning_Doublers_\u68a6(TAP_ME)"
+note = "read by gambit_bonus_repo"
 
 [[entry]]
 section = "HolesInfo"
 index = 76
 name = "Holes2"
 evidence = "function"
+first = "0_8"
+note = "read by fountain_upgrade_repo"

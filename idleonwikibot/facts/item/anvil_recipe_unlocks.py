@@ -169,12 +169,13 @@ def _giver(root: Node, source: bytes, at: int) -> dict[str, object]:
 
 
 def _named_test(node: Node | None, source: bytes, name: str) -> str | None:
-    """``s`` of ``"s" == name``."""
+    """``s`` of ``"s" == name``; a ``name`` starting with ``.`` is any member of that name."""
     if node is None or _operator(node) != "==":
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     said = str(literal(left, source)) if left is not None and left.type == "string" else ""
-    return said if _word(said) and _said(right, source) == name else None
+    tested = _said(right, source)
+    return said if _word(said) and (tested.endswith(name) if name.startswith(".") else tested == name) else None
 
 
 def _quest(node: Node, source: bytes) -> dict[str, object] | None:
@@ -188,8 +189,9 @@ def _quest(node: Node, source: bytes) -> dict[str, object] | None:
 
 
 def _monster(node: Node, source: bytes) -> str | None:
-    """``"<monster>" == n.__cast(e.behaviors.getBehavior("ActorEvents_1"), B)._MonsterType``."""
-    return _named_test(node, source, 'n.__cast(e.behaviors.getBehavior("ActorEvents_1"),B)._MonsterType')
+    """``"<monster>" == n.__cast(e.behaviors.getBehavior("ActorEvents_1"), B)._MonsterType``: the
+    receiver and the cast's class are the minifier's names, so only the member is tested."""
+    return _named_test(node, source, "._MonsterType")
 
 
 def _item(node: Node, source: bytes) -> tuple[int, dict[str, object]] | None:

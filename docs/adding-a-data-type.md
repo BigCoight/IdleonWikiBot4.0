@@ -381,12 +381,41 @@ def test_reads_an_upgrade(tmp_path: Path) -> None:
     assert upgrades.require("Quick Ref Access").cost == 500
 ```
 
-Then run the gate:
+**No test reads a build by its number** (`tests/test_no_build_named.py` fails
+on one). A test of a real build checks one of two things:
+
+- **What holds on every build**, against the newest build extracted, unnamed:
+  the `newest` fixture (`newest()`), `newest_export` for what `export` wrote,
+  and `real_decipherer` for the newest build's own bundle. It reads, it is not
+  empty, costs rise with level, chances lie in 0 to 1, every id names a row,
+  two sources agree. Never one build's count or price.
+- **Exact values**, against a **cut**: the sections a module read of one
+  build, gzipped under `tests/fixtures/builds/<build>/` with every code fact
+  as this checkout's fact histories read it. The module asks with the `cut`
+  fixture (`cut()`, or `cut(0)` and `cut(-1)` where it reads two builds). A
+  cut is written by running the module against a real build:
+
+  ```bash
+  .venv/Scripts/python -m pytest tests/test_x.py -n0 --cut-fixtures
+  ```
+
+  Cutting again is deliberate, and the module's values are checked against
+  what the cut now holds; editing expected values to follow a patch is not a
+  fix.
+
+Every fact is checked over every archived build by `tests/test_fact_invariants.py`,
+from what `facts-history` stored: a fact that read a build reads every later
+one, the newest is read unless the game retired the rule, every value fits its
+model. A changed fact is brought up to date with `facts-history --only <name>`.
+**A merge needs no extraction or facts run for the tests**: they read cuts,
+histories and whichever build is newest.
+
+Then run the gate on the files the change touches:
 
 ```bash
-.venv/Scripts/python -m pytest
-.venv/Scripts/python -m ruff check .
-.venv/Scripts/python -m mypy
+.venv/Scripts/python -m pytest tests/test_x.py
+.venv/Scripts/python -m ruff check <files>
+.venv/Scripts/python -m mypy <files>
 ```
 
 ---
@@ -599,7 +628,35 @@ a temporary costs nothing.
 
 `python -m idleonwikibot facts-history --only <name>` runs a declaration over
 every archived build and lists builds it refuses after reading and builds whose
-value changed; `/facts` in the app shows it.
+value changed; `/facts` in the app shows it. Two builds are compared on the
+record with its byte offsets dropped and the minifier's locals renamed in
+order, so a rename is not a change. A history goes stale only when code that
+decides the value changes (`facts/`, `models/`, `core/extract/`, `core/logic/`).
+
+### When the game rewrites the code a fact reads
+
+**Keep every build the fact read.** Over 54 builds the breaks were: a literal
+that became an expression, an index that gained a term, a list that gained an
+arm, a local the minifier renamed, a rule the game removed. Each has its answer
+in the library:
+
+- **`Variants((newest, older, ...))`** (`facts/shapes/variants.py`): the shape
+  for the new code goes in front of the one that read the old builds, never in
+  its place. Each shape gives a record the model accepts; a field only the newer
+  code holds is optional. `tiny_cog_roll`, `coral_rules`, `research_grid_fills`,
+  `clamworks_names` and `marble_drops` read this way.
+- **A pattern's one- or two-letter lower-case name is a local** (`i`, `t`):
+  it matches whatever the build named it, the same local at every place. Never
+  write a minified class or receiver into a hand reader's text test either:
+  test the member (`._MonsterType`).
+- **`Each(pattern, arms="<hole>")`** refuses unless the arms' indexes are every
+  whole number from 0 to the highest; **`count="<hole>"`** takes the number of
+  arms from a hole an earlier piece read. A piece that matched three of four
+  arms refuses, naming the arm, instead of reading short.
+- **`Fact(retired_in="1.23")`** for a rule the game removed: from that build on
+  the refusal is recorded as retired, `update-checklist` lists it apart from
+  the breaks, and a repository reading it answers `None` without a problem.
+
 
 ### The rules for a fact
 

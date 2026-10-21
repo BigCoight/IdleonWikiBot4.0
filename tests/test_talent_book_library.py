@@ -55,8 +55,8 @@ def test_another_shape_is_refused() -> None:
         read(MOST.replace("SaltLick(4)", "SaltLick(4)*2"))
 
 
-def test_the_figures_are_the_game_s(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(TalentBookLibrary(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_the_figures_are_the_game_s(cut: Callable[..., Version]) -> None:
+    page = json.loads(TalentBookLibrary(Source.for_version(build := cut()), build.version).page().text)
     values = page["_tables"]["levels"]["values"]
     least, most = values["least"], values["most"]
     assert least["sources"]["bribe"] == {"name": "Library Double Agent", "each": 4, "times": 1}

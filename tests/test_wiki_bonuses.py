@@ -84,17 +84,17 @@ def test_every_family_is_one_the_module_groups_by() -> None:
 
 
 @pytest.fixture(scope="module")
-def page(extracted: Callable[..., Version]) -> dict[str, Any]:
-    version = extracted("1.22")
+def page(cut: Callable[..., Version]) -> dict[str, Any]:
+    version = cut()
     try:
         PictureIndex.for_version(version)
-        loaded: dict[str, Any] = _payload(Source.for_version(version), "1.22")
+        loaded: dict[str, Any] = _payload(Source.for_version(version), version.version)
     except MissingIndex:
         # The picture index is built from the wiki (`wiki-pictures`); without one the
         # lists are drawn bare, and every other test here still reads them.
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr(PictureIndex, "for_version", classmethod(lambda cls, version: cls({})))
-            loaded = _payload(Source.for_version(version), "1.22")
+            loaded = _payload(Source.for_version(version), version.version)
     return loaded
 
 
@@ -113,9 +113,9 @@ def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(pa
     assert bonuses["Autumn Squirrel (Upgrade 1)"]["text"] == "x{ Bits"
 
 
-def test_a_bonus_is_drawn_with_its_systems_picture(page: dict[str, Any], extracted: Callable[..., Version]) -> None:
+def test_a_bonus_is_drawn_with_its_systems_picture(page: dict[str, Any], cut: Callable[..., Version]) -> None:
     try:
-        PictureIndex.for_version(extracted("1.22"))
+        PictureIndex.for_version(cut())
     except MissingIndex as error:
         pytest.skip(str(error))
     bonuses = page["bonuses"]
@@ -126,8 +126,9 @@ def test_a_bonus_is_drawn_with_its_systems_picture(page: dict[str, Any], extract
 
 def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
     mining = page["stats"]["Mining Efficiency"]
-    assert {"Iron Ore Card", "Golden Peanut", "Bonus Ballot (Mining Efficiency)"} <= set(
-        mining["bonuses"])
+    assert {"Iron Ore Card", "Golden Peanut"} <= set(mining["bonuses"])
+    # The ballot the formula reads is listed; its name is shared with Mining EXP, which reads the same ballot.
+    assert any(name.startswith("Bonus Ballot (") for name in mining["bonuses"])
     assert all(name in page["bonuses"] for one in page["stats"].values() for name in one["bonuses"])
     assert "Mining Power" in mining["includes"]
 

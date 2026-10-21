@@ -11,33 +11,83 @@
 
 [[entry]]
 section = "NinjaInfo"
+index = 1
+name = "SneakingFloorBossYOffset"
+evidence = "content"
+first = "0"
+note = "read by sneaking_floor_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 2
+name = "SneakingFloorDoorXOffset"
+evidence = "content"
+first = "0"
+note = "read by sneaking_floor_repo"
+
+[[entry]]
+section = "NinjaInfo"
 index = 3
 name = "DoorMaxHP"
 evidence = "rule"
+first = "1"
+note = "read by sneaking_floor_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 6
+name = "SneakingTwinUntieBarXOffset"
+evidence = "content"
+first = "0"
+note = "read by sneaking_twin_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 7
+name = "SneakingTwinStartFloor"
+evidence = "content"
+first = "0"
+note = "read by sneaking_twin_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 8
 name = "ActionDisp"
 evidence = "rule"
+first = "0"
+note = "read by sneaking_twin_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 9
 name = "DetectionDEC"
 evidence = "rule"
+first = "0.01"
+note = "read by sneaking_floor_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 10
 name = "coin"
 evidence = "rule"
+first = "0"
+note = "read by sneaking_floor_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 11
 name = "xp"
 evidence = "rule"
+first = "25"
+note = "read by sneaking_floor_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 12
+name = "SneakingFloorFirstLoot"
+evidence = "content"
+first = "NjItem2"
+note = "read by sneaking_floor_repo"
 
 [[entry]]
 section = "NinjaInfo"
@@ -89,30 +139,102 @@ evidence = "function"
 
 [[entry]]
 section = "NinjaInfo"
+index = 24
+name = "JadeEmporiumOrderOrder"
+evidence = "content"
+first = "0"
+note = "read by jade_emporium_order_repo"
+
+[[entry]]
+section = "NinjaInfo"
 index = 30
 name = "OverkillQTY"
 evidence = "rule"
 
 [[entry]]
 section = "NinjaInfo"
+index = 31
+name = "FarmingCropScientistDescription"
+evidence = "content"
+first = "+{%_DMG"
+note = "read by farming_crop_scientist_repo"
+
+[[entry]]
+section = "NinjaInfo"
 index = 32
 name = "isTomeUnlocked"
 evidence = "rule"
+first = "5"
+note = "read by tome_line_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 33
+name = "TomeBonusLabels"
+evidence = "content"
+first = "+{%_DMG"
+note = "read by tome_bonus_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 34
+name = "FarmingLandRankUpgradeNames"
+evidence = "content"
+first = "Evolution_Boost"
+note = "read by farming_land_rank_upgrade_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 35
+name = "FarmingLandRankUpgradeDescriptions"
+evidence = "content"
+first = "Increases_next_crop_chance_by_+{%_per_rank_of_the_land_plot"
+note = "read by farming_land_rank_upgrade_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 36
 name = "LankRankUpgBonus"
 evidence = "rule"
+first = "250"
+note = "read by farming_land_rank_upgrade_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 37
+name = "FarmingLandRankUpgradeRanksRequired"
+evidence = "content"
+first = "1"
+note = "read by farming_land_rank_upgrade_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 38
 name = "VotingBonusz"
 evidence = "rule"
+first = "All_your_characters_deal_}x_more_damage_to_enemies"
+note = "read by ballot_bonus_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 39
+name = "EventShopUpgradeUpgrades"
+evidence = "content"
+first = "Golden_Tome_@_Adds_a_new_DMG_Multi_bonus_type_to_the_Tome_in_World_4"
+note = "read by event_shop_upgrade_repo"
+
+[[entry]]
+section = "NinjaInfo"
+index = 40
+name = "TesseractRulesNoEnergy"
+evidence = "content"
+first = "ForestBOSS"
+note = "read by tesseract_rules_repo"
 
 [[entry]]
 section = "NinjaInfo"
 index = 41
 name = "MeritocBonusz"
 evidence = "rule"
+first = "Multiplies_everything_in_the_game_by_1.00x"
+note = "read by meritocracy_bonus_repo"

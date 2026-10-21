@@ -1,3 +1,5 @@
+# CHECKED BY: `TextMarkReadoutRepo`: each row, mark and column reading is checked against the section on every build.
+#
 # What a mark in a description stands for, one row at a time.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a regeneration

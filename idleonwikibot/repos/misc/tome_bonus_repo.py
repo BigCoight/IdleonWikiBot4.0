@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.tome_bonus import TomeBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `NinjaInfo` holding the labels. The Tome screen draws it.
-LABELS = 33
+LABELS = section_index("NinjaInfo", "TomeBonusLabels")
 
 
 class TomeBonusRepo(Repository[TomeBonus]):

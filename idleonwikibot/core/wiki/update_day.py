@@ -125,6 +125,8 @@ class Findings:
     widths: list[WidthChange] = field(default_factory=list)
     padding: list[str] = field(default_factory=list)
     facts: list[FactBreak] = field(default_factory=list)
+    #: Facts whose rule the game removed, and why: listed, never a break.
+    retired: dict[str, str] = field(default_factory=dict)
     repositories: list[RepoCount] = field(default_factory=list)
     stalled: list[RepoCount] = field(default_factory=list)
     refused: dict[str, str] = field(default_factory=dict)
@@ -144,11 +146,15 @@ class Findings:
     notes: list[str] = field(default_factory=list)
     #: Each note row on a bonus list's notes page that repeats a bonus the game's data draws.
     bonus_notes: list[str] = field(default_factory=list)
+    #: Each stat of Module:Bonuses/data.json that holds bonuses, or is included by one that does, which no page draws.
+    undrawn_stats: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
     #: Each page priced from a cost rule that does not build, with why.
     cost_pages: list[str] = field(default_factory=list)
     #: Each cost rule new on this build that no page reads.
     cost_rules: list[str] = field(default_factory=list)
+    #: Each claim about the game (an entry's place in its list, a recorded count) this build contradicts.
+    claims: list[str] = field(default_factory=list)
     #: Gameplay repositories the changelog holds back, each with its reason.
     held: dict[str, str] = field(default_factory=dict)
     #: Each rule refused for a row, as its repository reported it.
@@ -231,7 +237,11 @@ def hand_marked_padding(overrides: Path) -> list[str]:
 
 
 def fact_breaks(
-    refused: Mapping[str, str], before: Iterable[str], after: Iterable[str], readers: Mapping[str, tuple[str, ...]]
+    refused: Mapping[str, str],
+    before: Iterable[str],
+    after: Iterable[str],
+    readers: Mapping[str, tuple[str, ...]],
+    retired: Iterable[str] = (),
 ) -> list[FactBreak]:
     """The facts the extraction refused, and those the previous build held that this one lacks.
 
@@ -239,8 +249,9 @@ def fact_breaks(
         refused: The update report's refused facts with the reason each gave.
         before, after: The names of the facts each build holds a record of.
         readers: A fact's name to the pages that read it.
+        retired: Facts whose rule the game removed: neither refused nor lost.
     """
-    lost = sorted(set(before) - set(after) - set(refused))
+    lost = sorted(set(before) - set(after) - set(refused) - set(retired))
     out = [FactBreak(name, why, readers.get(name, ())) for name, why in sorted(refused.items())]
     return out + [FactBreak(name, "the build holds no record of it", readers.get(name, ())) for name in lost]
 
@@ -428,12 +439,17 @@ def render(found: Findings) -> str:
         [f"- {f.name}: {f.why}; read by {', '.join(f.pages) or 'no page recorded'}" for f in found.facts],
     )
     section(
+        "2a. Facts whose rule the game removed (retired, not broken)",
+        [f"- {name}: {why}" for name, why in sorted(found.retired.items())],
+    )
+    section(
         "3. Repositories short of rows",
         [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.repositories]
         + [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.stalled],
     )
     section("2b. Pages priced from a cost rule that do not build", [f"- {one}" for one in found.cost_pages])
     section("2c. Cost rules new on this build that no page reads", [f"- {one}" for one in found.cost_rules])
+    section("2d. Claims about the game this build contradicts", [f"- {one}" for one in found.claims])
     section("3b. Bonus rows no code asks for, new on this build", [f"- {one}" for one in found.unread])
     section(
         "3c. Repositories the changelog holds back: fix each before publishing it",
@@ -473,6 +489,7 @@ def render(found: Findings) -> str:
         out.insert(len(out) - 1, f"python -m idleonwikibot wiki-files --version {found.label} --pictures")
     section("7. Notes that match no row", [f"- {one}" for one in found.notes])
     section("7b. Bonus-list notes that repeat a bonus the game's data draws", [f"- {one}" for one in found.bonus_notes])
+    section("7c. Stats with bonuses that no page draws", [f"- {one}" for one in found.undrawn_stats])
     section(
         "8. Patch notes against the changelog",
         [

@@ -28,12 +28,10 @@ from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 
-BUILD = "1.22"
-
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted(BUILD, strict=True)
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 class TestGamingMutations:

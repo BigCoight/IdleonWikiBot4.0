@@ -41,7 +41,7 @@ def test_no_unlock_is_refused() -> None:
         read("g()")
 
 
-def test_a_boss_merit_unlocks_its_set_in_purchase_order(extracted: Callable[[str], Version]) -> None:
-    rows = TaskShopUpgradeRepo.load(extracted("1.22"))
+def test_a_boss_merit_unlocks_its_set_in_purchase_order(cut: Callable[..., Version]) -> None:
+    rows = TaskShopUpgradeRepo.load(cut())
     assert rows.require("0:5").recipes == ["EquipmentShoes20", "EquipmentPants17", "EquipmentShirts18",
                                            "EquipmentHats22", "EquipmentPendant17"]

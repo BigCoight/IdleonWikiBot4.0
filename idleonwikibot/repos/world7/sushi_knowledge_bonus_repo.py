@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.world7.sushi_knowledge_bonus import SushiKnowledgeBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.sushi_repo import CATEGORY, SushiRepo
 
@@ -17,7 +18,7 @@ SECTION = "Research"
 #: The rows of the save the rule reads: whether a sushi is perfected
 #: (``Sushi[5]``: -1 not found, 0 found, 1 perfected) and its knowledge level
 #: (``Sushi[7]``).
-PERFECTED, KNOWLEDGE = 5, 7
+PERFECTED, KNOWLEDGE = section_indexes("Research", "Grid_Bonus", "ResearchMagnifierName")
 
 
 class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
@@ -50,8 +51,12 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
             except RuleRefused as error:
                 self.refused(f"{SUSHI_RULES.name} sushi {index}", error)
                 continue
-            self.add(str(index), SushiKnowledgeBonus(
-                index=index, per_level=found, perfected_per_level=perfected))
+            self.add(
+                str(index),
+                SushiKnowledgeBonus(
+                    index=index, per_level=found, perfected_per_level=perfected
+                ),
+            )
 
 
 def _padded(research: Any, sushi: int) -> list[Any]:

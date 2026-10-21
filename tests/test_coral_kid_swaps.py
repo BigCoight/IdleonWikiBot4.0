@@ -25,7 +25,7 @@ def test_a_swap_for_a_companion_s_owner() -> None:
     assert record == {"swaps": [{"upgrade": 0, "companion": 0, "phrase": "a_b", "replacement": "c_d"}]}
 
 
-def test_the_first_kid_upgrade_reads_otherwise_for_king_doot_s_owner(extracted: Callable[[str], Version]) -> None:
-    first = _kid(Source.for_version(extracted("1.22")))[0]
+def test_the_first_kid_upgrade_reads_otherwise_for_king_doot_s_owner(cut: Callable[..., Version]) -> None:
+    first = _kid(Source.for_version(cut()))[0]
     assert first["withCompanion"] == "King Doot"
     assert "unlocking Ballthezar who increases Gold Ball gain by 50%!" in first["textWithCompanion"]

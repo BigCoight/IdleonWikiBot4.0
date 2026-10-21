@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.hole_rules import HoleRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The one row.
@@ -26,17 +27,18 @@ class HoleRulesRepo(Repository[HoleRules]):
         self.add(
             ONLY,
             HoleRules(
-                villager_descriptions=list(self._entry("HolesInfo", 20)),
-                cavern_titles=list(self._entry("HolesInfo", 24)),
-                motherlode_efficiencies=list(self._entry("HolesInfo", 25)),
-                motherlode_drops=[str(one) for one in self._entry("HolesInfo", 26)],
-                motherlode_layers=list(self._entry("HolesInfo", 27)),
+                villager_descriptions=list(self._entry("HolesInfo", "VillagerDescriptions")),
+                cavern_titles=list(self._entry("HolesInfo", "CavernTitles")),
+                motherlode_efficiencies=list(self._entry("HolesInfo", "MotherlodeEfficiencies")),
+                motherlode_drops=[str(one) for one in self._entry("HolesInfo", "MotherlodeDrops")],
+                motherlode_layers=list(self._entry("HolesInfo", "MotherlodeLayers")),
             ),
         )
 
-    def _entry(self, section: str, index: int) -> list[Any]:
-        """Entry ``index`` of ``section``, or empty with a problem recorded."""
+    def _entry(self, section: str, name: str) -> list[Any]:
+        """The entry of ``section`` named ``name``, or empty with a problem recorded."""
         found: list[Any] = self.section(section)
+        index = section_index(section, name)
         if index >= len(found):
             self.version.problem(f"{section} has no entry {index}")
             return []

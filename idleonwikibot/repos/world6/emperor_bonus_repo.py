@@ -6,10 +6,13 @@ from typing import Any
 
 from idleonwikibot.models.world6.emperor_bonus import EmperorBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The three parallel lists the section holds, in order.
-TEXT, VALUE, ORDER = range(3)
+TEXT, VALUE, ORDER = section_indexes(
+    "EmperorBon", "EmperorBonusTexts", "EmperorBonusValues", "EmperorBonusOrder"
+)
 
 
 class EmperorBonusRepo(Repository[EmperorBonus]):

@@ -9,13 +9,13 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.pack_mule import PackMule
 
 
-def built(extracted: Callable[[str], Version]) -> PackMule:
-    return PackMule(Source.for_version(extracted("1.22")), "1.22")
+def built(cut: Callable[..., Version]) -> PackMule:
+    return PackMule(Source.for_version(build := cut()), build.version)
 
 
-def test_build_122_each_list_ends_at_the_last_threshold(extracted: Callable[[str], Version]) -> None:
+def test_each_list_ends_at_the_last_threshold(cut: Callable[..., Version]) -> None:
     PackMule.hard_names = frozenset()
-    subject = built(extracted)
+    subject = built(cut)
     levels = subject.level_rows()
     assert [one["items"] for one in levels] == [3, 8, 14, 24, 34, 45, 55, 70, 90, 110]
     rows = subject.craft_rows()
@@ -33,10 +33,10 @@ def test_build_122_each_list_ends_at_the_last_threshold(extracted: Callable[[str
                     assert position[material["item"]] < one["order"] or material["item"] == one["item"]
 
 
-def test_build_122_the_materials_are_summed_over_the_crafts(extracted: Callable[[str], Version]) -> None:
+def test_the_materials_are_summed_over_the_crafts(cut: Callable[..., Version]) -> None:
     totals: dict[str, list[int]] = {}
     PackMule.hard_names = frozenset()
-    rows = built(extracted).material_rows()
+    rows = built(cut).material_rows()
     PackMule.hard_names = None
     for one in rows:
         if one["list"] not in ("Fewest Materials", "Lowest Level First"):
@@ -74,12 +74,12 @@ def test_the_hard_items_page_lists_a_name_to_a_line() -> None:
     assert parse(text) == {"Birthday Hat", "Bellows Token", "Cue Tape"}
 
 
-def test_build_122_the_tab_lists_take_no_hard_item(extracted: Callable[[str], Version]) -> None:
+def test_the_tab_lists_take_no_hard_item(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.pack_mule_hard import LOCAL, parse
 
     PackMule.hard_names = parse(LOCAL.read_text(encoding="utf8"))
     try:
-        subject = built(extracted)
+        subject = built(cut)
         rows = subject.craft_rows()
         mats = subject.material_rows()
     finally:

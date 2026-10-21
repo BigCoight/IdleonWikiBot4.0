@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.base import Model
 
 
@@ -38,11 +39,21 @@ CLAMWORKS_NAMES = Fact(
     name="clamworks_names",
     at=WHOLE_FILE,
     about="the Clamworks upgrades' names, as the Clamworks screen draws them",
-    read=Pieces(
-        anchor=Literal("Clam_Cost"),
-        pieces=('"" + $names.split($by)[round(this._DRI + 9 * this._GenINFO[$page])]',),
-        holes={"names": Text(), "by": Text(), "page": Int(0, 999)},
-        record=_record,
-    ),
+    read=Variants((
+        # Nine upgrades a page, the page in ``_GenINFO[179]`` (1.23 on).
+        Pieces(
+            anchor=Literal("Clam_Cost"),
+            pieces=('"" + $names.split($by)[round(this._DRI + 9 * this._GenINFO[$page])]',),
+            holes={"names": Text(), "by": Text(), "page": Int(0, 999)},
+            record=_record,
+        ),
+        # One page of upgrades.
+        Pieces(
+            anchor=Literal("Clam_Cost"),
+            pieces=('"" + $names.split($by)[this._DRI]',),
+            holes={"names": Text(), "by": Text()},
+            record=_record,
+        ),
+    )),
     gives=ClamworksNamesRecord,
 )

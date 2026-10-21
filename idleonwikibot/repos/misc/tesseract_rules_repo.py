@@ -6,13 +6,14 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.models.misc.tesseract_rules import TesseractRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The one row: the screen has one set of rules.
 ONLY = "tesseract"
 
 #: The `NinjaInfo` entry listing the scenes that give no arcane energy.
-NO_ENERGY = 40
+NO_ENERGY = section_index("NinjaInfo", "TesseractRulesNoEnergy")
 
 
 class TesseractRulesRepo(Repository[TesseractRules]):
@@ -42,4 +43,6 @@ class TesseractRulesRepo(Repository[TesseractRules]):
         maps = [str(one) for one in barred[NO_ENERGY]] if len(barred) > NO_ENERGY else []
         if not maps:
             self.version.problem(f"NinjaInfo has no entry {NO_ENERGY}; no map is barred")
-        self.add(ONLY, TesseractRules(**as_record(found), maps_without_arcane_energy=maps))
+        self.add(
+            ONLY, TesseractRules(**as_record(found), maps_without_arcane_energy=maps)
+        )

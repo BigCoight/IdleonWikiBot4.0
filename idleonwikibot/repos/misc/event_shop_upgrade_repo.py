@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.event_shop_upgrade import EventShopUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `NinjaInfo` holding the upgrades, two values to an upgrade.
-UPGRADES = 39
+UPGRADES = section_index("NinjaInfo", "EventShopUpgradeUpgrades")
 WIDTH = 2
 
 #: What the game writes between an upgrade's name and its description.

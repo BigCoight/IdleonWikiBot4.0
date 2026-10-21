@@ -22,7 +22,7 @@ def test_each_kind_of_condition() -> None:
         "Woodsman": {"first_level": 11}, "Nebulyte": {"classes": [3, 4]}, "Obol_Altar": {"highest_level": 30}}}
 
 
-def test_the_npcs_on_1_22(extracted: Callable[[str], Version]) -> None:
-    rows = {row["name"]: row for row in npc_rows(Source.for_version(extracted("1.22")))}
+def test_the_npcs(cut: Callable[..., Version]) -> None:
+    rows = {row["name"]: row for row in npc_rows(Source.for_version(cut()))}
     assert rows["Woodsman"]["appears"] == {"firstCharacterLevel": 11}
     assert rows["Nebulyte"]["appears"] == {"classes": ["Maestro", "Voidwalker", "Infinilyte"], "talkLevel": 150}

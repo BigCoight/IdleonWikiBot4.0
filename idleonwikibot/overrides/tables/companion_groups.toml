@@ -1,3 +1,5 @@
+# CHECKED BY: `CompanionPoolRepo`: the width of the pools against the section. The glyph pictures cannot be read at run time.
+#
 # What the companion screen calls its groups.
 #
 # `CompanionSetsInfo` holds five groups and names none of them. The screen draws

@@ -147,6 +147,7 @@ def _constellations(version: Version) -> dict[int, list[star_charts.Constellatio
     """Each world's constellations, at the centres of their maps' nodes."""
     per_world = maps_per_world()
     places = MapPortalRepo.load(version)
+    box_of = world_maps.boxes(version)
     out: dict[int, list[star_charts.Constellation]] = {}
     for row, one in enumerate(StarChartConstellationRepo.load(version).as_list):
         if one.name.startswith("Filler"):
@@ -160,6 +161,6 @@ def _constellations(version: Version) -> dict[int, list[star_charts.Constellatio
         letters = one.name.rstrip("0123456789")
         label = f"{letters}-{one.name[len(letters):]}"
         out.setdefault(index // per_world + 1, []).append(
-            star_charts.Constellation(row, label, x + glyph.box[2] // 2, y + glyph.box[3] // 2)
+            star_charts.Constellation(row, label, x + box_of[glyph.character][2] // 2, y + box_of[glyph.character][3] // 2)
         )
     return out

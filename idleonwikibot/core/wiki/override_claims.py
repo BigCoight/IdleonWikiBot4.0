@@ -1,0 +1,109 @@
+"""Claims the bot holds about the game, checked against a build on every update.
+
+A repository reads a ragged section's entry by name (``section_index``); the entry's
+``first`` in ``overrides/names/section_indexes/`` says what its first element is.
+A build that moves the entry contradicts it here, before a table publishes another
+list's values.
+"""
+
+from __future__ import annotations
+
+import importlib
+from string import capwords
+from typing import Any
+
+from idleonwikibot.core.tools.checks.constants_scan import declared
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.overrides import load, section_index_names
+from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.version import Version
+
+
+def index_claims(version: Version) -> list[str]:
+    """Each entry a repository reads by name that this build no longer holds as recorded."""
+    out: list[str] = []
+    for one in section_index_names():
+        if one.first is None or not version.has_section(one.section):
+            continue
+        section = version.section(one.section)
+        where = f"{one.section}[{one.index}] ({one.name})"
+        if len(section) <= one.index:
+            out.append(f"{where}: the section has {len(section)} entries")
+            continue
+        entry = section[one.index]
+        held = entry[0] if isinstance(entry, list) and entry else None
+        if held != one.first:
+            out.append(f"{where}: starts with {held!r}, recorded as {one.first!r}")
+    return out
+
+
+def _load(path: str) -> Any:
+    module, _, name = path.partition(":")
+    return getattr(importlib.import_module(module), name)
+
+
+def sentinel_claims(version: Version) -> list[str]:
+    """Each repository field that holds a value at or beyond a typed threshold that is not one of
+    the sentinels recorded for it (``repo``, ``field`` and ``sentinels`` in ``constants.toml``).
+
+    The threshold is the constant itself: a "no limit" max level is any value from it up, and the
+    claim is that the build writes only the recorded sentinels there. A real value that crosses
+    the threshold in a later build is reported instead of being drawn as "no limit".
+    """
+    out: list[str] = []
+    source = Source.for_version(version)
+    for key, entry in declared().items():
+        if "sentinels" not in entry:
+            continue
+        threshold: Any = _load(key)
+        allowed = {float(one) for one in entry["sentinels"]}
+        repo: Any = _load(str(entry["repo"]))
+        for row in source.repo(repo).as_list:
+            value = getattr(row, str(entry["field"]), None)
+            if value is None:
+                continue
+            if float(value) >= float(threshold) and float(value) not in allowed:
+                out.append(f"{key}: {entry['repo']}.{entry['field']} holds {value}, "
+                           f"not one of the recorded sentinels {sorted(allowed)}")
+                break
+    return out
+
+
+def table_claims(version: Version) -> list[str]:
+    """Hand tables that name things of the build, with each name that the build no longer holds."""
+    source = Source.for_version(version)
+    out: list[str] = []
+    items, monsters = source.repo(ItemRepo), source.repo(MonsterRepo)
+    for one in load("drop_inserts").get("insert", []):
+        if items.get(str(one["item"])) is None:
+            out.append(f"drop_inserts: {one['item']} (into {one['table']}) is not an item of the build")
+    for one in load("flurbo_keychains").get("dice", []):
+        if items.get(str(one["item"])) is None:
+            out.append(f"flurbo_keychains: {one['item']} is not an item of the build")
+    for world, crystal in load("enemy_tables").get("crystals", {}).items():
+        if monsters.get(str(crystal)) is None:
+            out.append(f"enemy_tables: {world}'s crystal {crystal} is not a monster of the build")
+    kinds = {str(one.afk_type) for one in monsters.as_list}
+    for one in load("skill_drops").get("skill", []):
+        if str(one["afk_type"]) not in kinds:
+            out.append(f"skill_drops: no monster of the build has afk type {one['afk_type']}")
+    spelled = {capwords(str(one.name).replace("_", " ")) for one in source.repo(TalentRepo).as_list}
+    for one in load("talent_names").get("talent", []):
+        if str(one["ours"]) not in spelled:
+            out.append(f"talent_names: no talent of the build is spelled {one['ours']} by the bot")
+    if version.has_section("MTXinfo"):
+        groups = version.section("MTXinfo")
+        shop = load("gem_shop").get("section", [])
+        if len(shop) != len(groups):
+            out.append(f"gem_shop: {len(shop)} groups named; MTXinfo has {len(groups)}")
+        for named, held in zip(shop, groups, strict=False):
+            if len(named["names"]) != len(held):
+                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(held)}")
+    return out
+
+
+def claims(version: Version) -> list[str]:
+    """Every claim a build contradicts, each with where it is recorded."""
+    return index_claims(version) + sentinel_claims(version) + table_claims(version)

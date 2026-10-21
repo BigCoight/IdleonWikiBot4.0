@@ -148,3 +148,26 @@ class TestSectionDiff:
         text = diff_versions("1.00", "1.01", root).render()
         assert "NEW sections" in text
         assert "BrandNewSection" in text
+
+
+class TestWorkers:
+    def test_the_resource_pass_in_a_second_process_writes_the_same_sections(
+        self, tmp_path: Path
+    ) -> None:
+        bundle = tmp_path / "game.js"
+        bundle.write_bytes(BUNDLE)
+        one, beside = tmp_path / "one", tmp_path / "beside"
+        extract_bundle(bundle, "1.00", one, workers=1)
+        extract_bundle(bundle, "1.00", beside, workers=0)
+
+        def read(root: Path) -> dict[str, object]:
+            found: dict[str, object] = {}
+            for path in sorted((root / "1.00").iterdir()):
+                text = json.loads(path.read_text(encoding="utf-8"))
+                if path.name == "_manifest.json":
+                    for section in text["sections"]:
+                        section.pop("fact_seconds", None)
+                found[path.name] = text
+            return found
+
+        assert read(one) == read(beside)

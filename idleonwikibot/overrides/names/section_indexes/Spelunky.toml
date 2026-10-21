@@ -17,9 +17,34 @@ evidence = "rule"
 
 [[entry]]
 section = "Spelunky"
+index = 3
+name = "SpelunkingHaulNumbers"
+evidence = "content"
+first = "2"
+note = "read by spelunking_haul_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 4
+name = "SpelunkingHaulColours"
+evidence = "content"
+first = "255,206,70"
+note = "read by spelunking_haul_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 5
+name = "SpelunkingHaulNames"
+evidence = "content"
+first = "Amber"
+note = "read by spelunking_haul_repo"
+
+[[entry]]
+section = "Spelunky"
 index = 6
 name = "TunnelNames"
 evidence = "content"
+first = "Pebble_Cove"
 note = "15 place names -- Pebble_Cove, Sedimeadow, Blushpit, Chucklemire -- read where the game lists tunnels. No logic rule reads it."
 
 [[entry]]
@@ -27,90 +52,259 @@ section = "Spelunky"
 index = 7
 name = "TunnelBossDepth"
 evidence = "content"
+first = "6"
 note = "15 ascending numbers beside the tunnel names, 6 to 129. Read as the depth at which each tunnel's boss appears."
+
+[[entry]]
+section = "Spelunky"
+index = 10
+name = "SpelunkingToolReach"
+evidence = "content"
+first = "23"
+note = "read by spelunking_tool_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 11
+name = "SpelunkingToolStrength"
+evidence = "content"
+first = "1"
+note = "read by spelunking_tool_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 12
+name = "SpelunkingToolStamina"
+evidence = "content"
+first = "1"
+note = "read by spelunking_tool_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 13
+name = "SpelunkingToolName"
+evidence = "content"
+first = "Hammer"
+note = "read by spelunking_tool_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 14
 name = "TunnelLoreBonus"
 evidence = "content"
+first = "World's_End_island_&_Omnipotent_Artifact_tier_unlocked_in_Sailing!"
 note = "15 sentences describing an unlock, one per tunnel. No logic rule reads it."
+
+[[entry]]
+section = "Spelunky"
+index = 15
+name = "GamingPaletteTipMessages"
+evidence = "content"
+first = "YOU_HAVE_NO_COLOURS_ON_YOUR_PALETTE!!!|Double_click_a_colour_to_start_growing_colourful_plants!"
+note = "read by gaming_palette_tip_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 16
+name = "SpelunkingElixirDescriptions"
+evidence = "content"
+first = "For_the_current_player,_{%_of_all_stamina_used_is_given_right_back!_@_(Effect_wears_off_when_player_runs_out_of_Stamina)"
+note = "read by spelunking_elixir_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 17
 name = "ElixirEffectQTY"
 evidence = "rule"
+first = "25"
+note = "read by spelunking_elixir_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 18
 name = "BigFishCost"
 evidence = "rule"
+first = "Advice_on_Life_and_Death,Well_uhh_dying_is_bad._@_+{%_faster_W7_mob_respawn_rate,10,26,filler"
+note = "read by big_fish_bonus_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 19
+name = "CoralReefFishSpelunkyRow"
+evidence = "content"
+first = "241,614,301,5,3,4,0"
+note = "read by coral_reef_fish_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 20
-name = "LoreEpiBon"
+name = "TomeEpilogueBonusTexts"
 evidence = "rule"
+first = "}x_Bones"
+note = "the game's rule names several entries LoreEpiBon; this one is read by tome_epilogue_bonus_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 21
-name = "LoreEpiBon"
+name = "TomeEpilogueBonusNumbers"
 evidence = "rule"
+first = "420|7000"
+note = "the game's rule names several entries LoreEpiBon; this one is read by tome_epilogue_bonus_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 22
 name = "DancingCoralCOST"
 evidence = "rule"
+first = "20"
+note = "read by dancing_coral_upgrade_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 23
+name = "DancingCoralUpgradeBonuses"
+evidence = "content"
+first = "+{%_Daily_Reef_Coral"
+note = "read by dancing_coral_upgrade_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 24
 name = "DancingCoralBonus"
 evidence = "rule"
+first = "2"
+note = "read by dancing_coral_upgrade_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 25
+name = "CoralKidUpgradeSpelunkyRow"
+evidence = "content"
+note = "read by coral_kid_upgrade_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 26
 name = "LegendTalentOrder"
 evidence = "developer"
+first = "39"
 note = "The developer's own notes: `/26 - Legend talent ordering/`. 50 entries, a permutation of 0 to 49, and `LegendTalents` ships exactly 50 rows."
+
+[[entry]]
+section = "Spelunky"
+index = 27
+name = "ClamworksUpgradeDescriptions"
+evidence = "content"
+first = "Pearls_you_find_are_worth_$_instead_of_just_1"
+note = "read by clamworks_upgrade_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 28
 name = "ClamBonuses"
 evidence = "rule"
+first = "1"
+note = "read by clamworks_upgrade_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 29
 name = "Clam_Cost"
 evidence = "rule"
+first = "1.20"
+note = "read by clamworks_upgrade_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 30
+name = "ClamworksPromotionSpelunkyRow"
+evidence = "content"
+first = "+1_Grade_for_2_Gallery_Slots"
+note = "read by clamworks_promotion_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 32
+name = "BubbaBonusTexts"
+evidence = "content"
+first = "{/minute"
+note = "read by bubba_bonus_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 33
 name = "Bubbastuff"
 evidence = "function"
+first = "1"
+note = "read by bubba_bonus_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 34
 name = "SmokeMeat_Multi"
 evidence = "rule"
+first = "2"
+note = "read by bubba_fills_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 35
+name = "BubbaCharismaDescription"
+evidence = "content"
+first = "}x____"
+note = "read by bubba_charisma_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 36
+name = "BubbaCharismaName"
+evidence = "content"
+first = "Hustle"
+note = "read by bubba_charisma_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 37
 name = "CharismaBonus"
 evidence = "rule"
+first = "10"
+note = "read by bubba_charisma_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 38
+name = "BubbaMegafleshDescription"
+evidence = "content"
+first = "+1%_Meat_Slices_produced_per_total_upgrade_level._@_Current_Bonus:$x"
+note = "read by bubba_megaflesh_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 39
+name = "BubbaGiftNames"
+evidence = "content"
+first = "Beeg_Slice"
+note = "read by bubba_gift_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 40
+name = "BubbaGiftDescriptions"
+evidence = "content"
+first = "}x_extra_Meat_Slice_production_@_\u8cb4\u8caf_@_Generates_20_minutes_of_Meat_Slices_when_triggered."
+note = "read by bubba_gift_repo"
 
 [[entry]]
 section = "Spelunky"
 index = 41
 name = "GiftPassiveBonus"
 evidence = "rule"
+first = "100"
+note = "read by bubba_gift_repo"
+
+[[entry]]
+section = "Spelunky"
+index = 42
+name = "BubbaMegafleshName"
+evidence = "content"
+note = "read by bubba_megaflesh_repo"

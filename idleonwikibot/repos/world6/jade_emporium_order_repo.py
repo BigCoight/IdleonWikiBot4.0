@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.models.world6.jade_emporium_slot import JadeEmporiumSlot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 
 #: The entry of `NinjaInfo` holding the order, one `JadeUpg` row number a place.
-ORDER = 24
+ORDER = section_index("NinjaInfo", "JadeEmporiumOrderOrder")
 
 
 class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):

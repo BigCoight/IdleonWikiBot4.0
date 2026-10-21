@@ -8,12 +8,15 @@ from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROW
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.menagerie import MenagerieBoost
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import BOOSTS, INPUTS, expression, open_at
 
 #: The entries of `Research` holding the boosts' texts and their bonus a level.
-TEXTS, PER_LEVEL = 57, 58
+TEXTS, PER_LEVEL = section_indexes(
+    "Research", "MenagerieBoostTexts", "MenagerieBoostPerLevel"
+)
 #: The terms of ``MenagerieStuff("Cost", 2, i)``: the boost's level, and its growth a level.
 LEVEL = "Menagerie[3][{}]"
 GROWTH = 'MenagerieStuff("CostExponent",0,i)'
@@ -40,7 +43,9 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
             return
         texts, amounts = section[TEXTS], section[PER_LEVEL]
         if len(texts) != len(amounts):
-            self.version.problem(f"Research[{TEXTS}] holds {len(texts)} boosts and [{PER_LEVEL}] {len(amounts)}")
+            self.version.problem(
+                f"Research[{TEXTS}] holds {len(texts)} boosts and [{PER_LEVEL}] {len(amounts)}"
+            )
         cost = expression(rules, "Cost")
         for position in range(min(len(texts), len(amounts))):
             growth = growths.growth(position)
@@ -48,11 +53,21 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
                 rank = open_at(rules, BOOSTS, position)
                 if rank is None:
                     raise ValueError("no rank opens it")
-                terms: dict[str, str | float] = {GROWTH: growth, LEVEL.format(position): "L"}
-                formula = f"jsround({level_formula(cost, terms, INPUTS, (BOOSTS, position))})"
+                terms: dict[str, str | float] = {
+                    GROWTH: growth,
+                    LEVEL.format(position): "L",
+                }
+                formula = (
+                    f"jsround({level_formula(cost, terms, INPUTS, (BOOSTS, position))})"
+                )
                 one = MenagerieBoost(
-                    position=position, text=texts[position], per_level=amounts[position], rank=rank,
-                    growth=growth, cost_formula=formula, first_cost=round(at(formula, 0)),
+                    position=position,
+                    text=texts[position],
+                    per_level=amounts[position],
+                    rank=rank,
+                    growth=growth,
+                    cost_formula=formula,
+                    first_cost=round(at(formula, 0)),
                 )
             except (ValueError, RuleRefused) as error:
                 self.refused(f"Menagerie boost {position}", error)
