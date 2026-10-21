@@ -84,9 +84,9 @@ def test_an_item_a_reason_and_an_owner_are_recorded_as_such() -> None:
 
 
 def test_a_row_the_rule_names_takes_its_own_sprite_or_shares_a_rows_picture() -> None:
-    rules = {"R": Rule("R", picture="{name}.png", rows={"x": "MenaIconY0", "y": "R|z", "w": "Gone"})}
+    rules = {"R": Rule("R", picture="{name}.png", rows={"x": "PachiShopICON0", "y": "R|z", "w": "Gone"})}
     out = built({"R": {"x": {"name": "X"}, "y": {}, "z": {"name": "Power Statue"}}}, rules)
-    assert out.rows["R"]["x"] == {"file": "Menagerie Mission 1.png", "by": "sprite"}
+    assert out.rows["R"]["x"] == {"file": "Gold Ball Shop 1.png", "by": "sprite"}
     assert out.rows["R"]["y"] == {"file": "Power Statue.png", "by": "owner"}
     assert out.problems == ["R w: row_pictures.toml names a row this build does not hold"]
 
