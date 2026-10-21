@@ -108,12 +108,12 @@ class History:
     #: Title -> the ``[repository, key]`` rows that are the entity's own.
     own: dict[str, list[tuple[str, str]]]
 
-    def index(self, introduced: Mapping[str, Mapping[str, str]] | None = None) -> dict[str, Any]:
+    def index(self, introduced: Introduced | None = None) -> dict[str, Any]:
         """The index page; ``introduced`` (:func:`introduced`) adds each entity's first build."""
         pages: dict[str, Any] = {}
         for title in sorted(self.pages):
             entry: dict[str, Any] = {"slices": self.pages[title]}
-            first = _first(self.own.get(title, []), introduced or {}, self.builds)
+            first = introduced.first(self.own.get(title, [])) if introduced else ""
             if first:
                 entry["introduced"] = first
             pages[title] = entry
@@ -124,16 +124,20 @@ class History:
         return {repo for rows in self.own.values() for repo, _key in rows}
 
 
-def _first(rows: Sequence[tuple[str, str]], introduced: Mapping[str, Mapping[str, str]], order: Sequence[str]) -> str:
-    """The oldest introducing build among an entity's own rows."""
-    found = [introduced[repo][key] for repo, key in rows if key in introduced.get(repo, {})]
-    if not found:
-        return ""
-    if BEFORE_FIRST in found:
-        return BEFORE_FIRST
-    # ``order`` is newest first: the oldest is the one furthest down it.
-    at = {build: index for index, build in enumerate(order)}
-    return max(found, key=lambda build: at.get(build, -1))
+@dataclass
+class Introduced:
+    """Each row's first archived build, by repository and key, and the builds oldest first."""
+
+    rows: dict[str, dict[str, str]]
+    order: list[str]
+
+    def first(self, rows: Sequence[tuple[str, str]]) -> str:
+        """The oldest introducing build among an entity's own rows, or ``""`` where none is known."""
+        found = [self.rows[repo][key] for repo, key in rows if key in self.rows.get(repo, {})]
+        if not found:
+            return ""
+        at = {build: index for index, build in enumerate(self.order)}
+        return min(found, key=lambda build: -1 if build == BEFORE_FIRST else at.get(build, len(at)))
 
 
 def build(pages: Sequence[Mapping[str, Any]]) -> History:
@@ -190,7 +194,7 @@ def _keys(job: tuple[Path, str, frozenset[str]]) -> tuple[str, dict[str, list[st
 def introduced(
     archive: Archive, repositories: Iterable[str], workers: int = WORKERS,
     progress: Callable[[str], None] | None = None,
-) -> dict[str, dict[str, str]]:
+) -> Introduced:
     """Each row's first archived build, by repository and key.
 
     Every archived build's data is read, oldest first, in worker processes. A
@@ -208,10 +212,10 @@ def introduced(
             seen = found.setdefault(repo, {})
             for key in keys:
                 seen.setdefault(key, BEFORE_FIRST if at == 0 else label)
-    return found
+    return Introduced(found, labels)
 
 
-def write(root: Path, history: History, introduced: Mapping[str, Mapping[str, str]] | None = None) -> list[Path]:
+def write(root: Path, history: History, introduced: Introduced | None = None) -> list[Path]:
     """Every slice and the index, under ``root``, as ``<area>/<system>/data.json`` and ``data.json``."""
     newest = history.builds[0] if history.builds else ""
     written = []

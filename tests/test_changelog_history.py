@@ -61,11 +61,14 @@ def test_an_entity_page_draws_its_own_rows_and_not_the_rows_naming_it() -> None:
 
 def test_introduced_is_the_oldest_build_holding_an_entitys_own_row() -> None:
     history = H.build(PAGES)
-    index = history.index({"EnemyRepo": {"w7b10": "1.05"}})
+    order = ["1.00", "1.05", "1.21", "1.22", "1.23"]
+    # Two own rows of one entity: the older build, by the archive's order, wins.
+    history.own["Pufferfin"].append(("CompanionRepo", "w7b10"))
+    index = history.index(H.Introduced({"EnemyRepo": {"w7b10": "1.21"}, "CompanionRepo": {"w7b10": "1.05"}}, order))
     assert index["pages"]["Pufferfin"]["introduced"] == "1.05"
     assert index["builds"] == ["1.23", "1.22"]
     assert "introduced" not in index["pages"]["Arcade"]
-    first = H.build(PAGES).index({"EnemyRepo": {"w7b10": H.BEFORE_FIRST}})
+    first = history.index(H.Introduced({"EnemyRepo": {"w7b10": H.BEFORE_FIRST}}, order))
     assert first["pages"]["Pufferfin"]["introduced"] == H.BEFORE_FIRST
 
 
