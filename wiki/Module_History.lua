@@ -3,8 +3,8 @@
 -- before -> after. Module:History/data.json names, for each page title,
 -- the system slices it reads (Module:History/<area>/<system>/data.json)
 -- and the rows it draws from each: every row on a system page, on an entity page
--- its own rows and the rows naming it. New rows and new tables are one line each,
--- linked to the build's changelog. Called by Template:History; |page= draws
+-- its own rows and the rows naming it. A table the build brings is one line
+-- linked to the build's changelog; in a table, new rows come first. Called by Template:History; |page= draws
 -- another page's history. Rows and fields are drawn by Module:Changelog's own
 -- functions, so a row reads the same on both.
 
@@ -16,14 +16,41 @@ local count, counted, rows, badge, anchor, STYLES = C.count, C.counted, C.rows, 
 local PATH = ' › '
 
 local HISTORY = 'Module:History'
+local OWN_STYLES = 'Template:History/styles.css'
 
--- Lists the names of rows in one line, linked to the build's changelog.
-local function names_of(list)
-	local out = {}
-	for _, row in ipairs(list or {}) do
-		table.insert(out, row.name)
+-- A row is drawn on the grid's whole width where its longest line, as read,
+-- passes WIDE characters; narrower rows sit several to a line.
+local WIDE = 60
+
+local function plain(text)
+	text = tostring(text or '')
+	text = text:gsub('%[%[File:[^%]]*%]%]', '')
+	text = text:gsub('{{%w+[Dd]isplay|([^|}]*)[^}]*}}', '%1')
+	text = text:gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1')
+	text = text:gsub('%[%[([^%]]*)%]%]', '%1')
+	text = text:gsub('<[^>]+>', '')
+	return text
+end
+
+local function widest(fields, depth)
+	local most = 0
+	for _, one in ipairs(fields or {}) do
+		local n
+		if one.inside then
+			n = widest(one.inside, depth + 1)
+		else
+			n = 3 * depth + mw.ustring.len(plain(one.label)) + mw.ustring.len(plain(one.before))
+				+ mw.ustring.len(plain(one.after)) + 3
+		end
+		if n > most then
+			most = n
+		end
 	end
-	return table.concat(out, ', ')
+	return most
+end
+
+local function wide(row)
+	return widest(row.fields, 0) > WIDE
 end
 
 -- A table's rows the page draws: all of them, or those ``keep`` names. A row
@@ -60,27 +87,33 @@ local function table_title(one, system, whole)
 	return table.concat(parts, PATH)
 end
 
-local function history_table(parent, found, build)
+-- A table the build brings, on a system page: one line linking to the build's
+-- changelog, never its rows.
+local function arrived_table(parent, found, build)
 	local one = found.table
-	local link = '[[Changelog/' .. build .. '#' .. anchor(one.table) .. '|'
-	local box = parent:tag('div'):addClass('cl-history-table')
-	local head = box:tag('div'):addClass('cl-col-head')
+	local new = count(one.new)
+	local line = parent:tag('div'):addClass('cl-col-head cl-history-arrived')
+	line:wikitext(table_title(one, found.system, found.whole) .. ' ')
+	badge(line, 'NEW TABLE')
+	line:tag('span'):addClass('cl-count'):wikitext('[[Changelog/' .. build .. '#' .. anchor(one.table) .. '|'
+		.. new .. (new == 1 and ' row' or ' rows') .. ' in the changelog]]')
+end
+
+-- A table's rows as a fold: new first, then changed, then removed.
+local function history_table(parent, found, folded)
+	local one = found.table
+	local box = parent:tag('div'):addClass('cl-fold cl-table mw-collapsible')
+	if folded then
+		box:addClass('mw-collapsed')
+	end
+	local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 	head:wikitext(table_title(one, found.system, found.whole) .. ' ')
-	local new, changed, removed = count(one.new), count(one.changed), count(one.removed)
-	if one.arrived and found.whole then
-		badge(head, 'NEW TABLE')
-		box:tag('div'):addClass('cl-field'):wikitext(link .. new .. (new == 1 and ' row' or ' rows') .. ' added]]')
-		return
-	end
-	head:tag('span'):addClass('cl-count'):wikitext(counted(new, changed, removed))
-	rows(box, one.changed, 'changed', 'Changed')
-	if removed > 0 then
-		box:tag('div'):addClass('cl-field cl-removed-line'):wikitext('Removed: <s>' .. names_of(one.removed) .. '</s>')
-	end
-	if new > 0 then
-		local said = found.whole and (new .. (new == 1 and ' row' or ' rows') .. ' added') or ('Added: ' .. names_of(one.new))
-		box:tag('div'):addClass('cl-field cl-new-line'):wikitext(found.whole and (link .. said .. ']]') or said)
-	end
+	head:tag('span'):addClass('cl-count'):wikitext(counted(count(one.new), count(one.changed), count(one.removed)))
+	local col = box:tag('div'):addClass('mw-collapsible-content')
+		:tag('div'):addClass('cl-cols cl-one'):tag('div'):addClass('cl-col')
+	rows(col, one.new, 'new', 'New', not one.arrived, wide)
+	rows(col, one.changed, 'changed', 'Changed', false, wide)
+	rows(col, one.removed, 'removed', 'Removed', false, wide)
 end
 
 function p.history(frame)
@@ -123,17 +156,25 @@ function p.history(frame)
 			for _, one in ipairs(found) do
 				new, changed, removed = new + count(one.table.new), changed + count(one.table.changed), removed + count(one.table.removed)
 			end
+			local newest = first
+			first = false
 			local box = root:tag('div'):addClass('cl-fold cl-system mw-collapsible')
-			if not first then
+			if not newest then
 				box:addClass('mw-collapsed')
 			end
-			first = false
 			local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 			head:wikitext(build .. ' ')
 			head:tag('span'):addClass('cl-count'):wikitext(counted(new, changed, removed))
 			local content = box:tag('div'):addClass('mw-collapsible-content')
 			for _, one in ipairs(found) do
-				history_table(content, one, build)
+				if one.table.arrived and one.whole then
+					arrived_table(content, one, build)
+				end
+			end
+			for _, one in ipairs(found) do
+				if not (one.table.arrived and one.whole) then
+					history_table(content, one, not newest)
+				end
 			end
 			content:tag('div'):addClass('cl-history-link'):wikitext('[[Changelog/' .. build .. '|Every change in ' .. build .. ']]')
 		end
@@ -146,6 +187,7 @@ function p.history(frame)
 		root:tag('div'):addClass('cl-introduced'):wikitext("'''Introduced:''' " .. said)
 	end
 	local styles = frame:extensionTag('templatestyles', '', { src = STYLES })
+		.. frame:extensionTag('templatestyles', '', { src = OWN_STYLES })
 	return '\n== History ==\n' .. styles .. frame:preprocess(tostring(root))
 end
 

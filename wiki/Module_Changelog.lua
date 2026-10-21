@@ -84,6 +84,7 @@ local function field(parent, one, side)
 		return
 	end
 	if one.inside then
+		line:addClass('cl-group')
 		local inside = line:tag('div'):addClass('cl-inside')
 		for _, nested in ipairs(one.inside) do
 			field(inside, nested, side)
@@ -109,7 +110,8 @@ end
 
 -- A row's tag says it is new only inside a table that was already there: in a
 -- table the build brings, every row is new and the table's badge says so.
-local function rows(parent, list, side, heading, tagged)
+-- ``wide``, where given, says which rows take a grid's whole width.
+local function rows(parent, list, side, heading, tagged, wide)
 	local n = count(list)
 	if n == 0 then
 		return
@@ -118,6 +120,9 @@ local function rows(parent, list, side, heading, tagged)
 	head:wikitext(heading .. ' '):tag('span'):addClass('cl-count'):wikitext(n)
 	for _, row in ipairs(list) do
 		local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
+		if wide and wide(row) then
+			box:css('grid-column', '1 / -1')
+		end
 		local name = box:tag('div'):addClass('cl-name')
 		if row.picture then
 			name:tag('span'):addClass('cl-picture'):wikitext(string.format(PICTURE, row.picture))

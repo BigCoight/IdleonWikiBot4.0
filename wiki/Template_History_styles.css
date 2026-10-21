@@ -1,0 +1,36 @@
+/* The History footer, drawn by Module:History over Template:Changelog/styles.css:
+   a row's narrow fields flow several to a line, a group of fields keeps a line
+   of its own, and narrow rows sit several to a line in the table's grid. */
+
+.cl-history .cl-row {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 18px;
+	align-items: baseline;
+}
+
+.cl-history .cl-row > .cl-name,
+.cl-history .cl-group {
+	flex-basis: 100%;
+}
+
+.cl-history .cl-inside {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 18px;
+	margin-left: 14px;
+}
+
+.cl-history .cl-field,
+.cl-history .cl-inside .cl-field {
+	margin-left: 0;
+}
+
+.cl-history-arrived {
+	margin: 10px 12px;
+}
+
+.cl-history-link,
+.cl-introduced {
+	margin: 8px 12px;
+}
