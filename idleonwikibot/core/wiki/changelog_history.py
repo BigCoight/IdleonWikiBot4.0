@@ -1,14 +1,14 @@
 """The History footer's data: every build's changes, sliced by system, and the page index.
 
 ``Module:Changelog/<build>/data.json`` holds one build's changes. The History
-footer (``{{History}}``, drawn by ``Module:Changelog``'s ``history``) draws, at
+footer (``{{History}}``, drawn by ``Module:History``) draws, at
 the foot of an entity's or a system's page, every build that changed it, newest
 build open and older builds folded, every changed field before -> after. It reads:
 
-- ``Module:Changelog/history/<area>/<system>/data.json`` (:func:`slice_title`):
+- ``Module:History/<area>/<system>/data.json`` (:func:`slice_title`):
   every build that changed the system, newest first, each holding that build's
   tables as its build page holds them;
-- ``Module:Changelog/history/data.json`` (:data:`INDEX_TITLE`): the builds
+- ``Module:History/data.json`` (:data:`INDEX_TITLE`): the builds
   newest first, and for each page title the slices it reads, the rows it draws
   from each, and an entity's introducing build.
 
@@ -42,7 +42,7 @@ from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changes
 
 #: Where the History footer's pages live.
-HISTORY = f"Module:{changes.MODULE}/history"
+HISTORY = "Module:History"
 #: The page index the footer reads first.
 INDEX_TITLE = f"{HISTORY}/data.json"
 #: What a row already in the earliest archived build is said to be introduced in.
@@ -61,7 +61,7 @@ WORKERS = 4
 
 
 def slice_title(area: str, system: str) -> str:
-    """One system's slice: ``Module:Changelog/history/World 2/Arcade/data.json``."""
+    """One system's slice: ``Module:History/World 2/Arcade/data.json``."""
     return f"{HISTORY}/{area}/{system}/data.json"
 
 
