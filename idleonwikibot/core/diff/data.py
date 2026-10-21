@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
-from difflib import SequenceMatcher
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -269,7 +269,7 @@ def aligned(old: Mapping[str, Any], new: Mapping[str, Any], positions: frozenset
     pairs: dict[str, str] = {}
     for kind, i1, i2, j1, j2 in SequenceMatcher(None, said, says, autojunk=False).get_opcodes():
         if kind == "equal" or (kind == "replace" and i2 - i1 == j2 - j1):
-            pairs.update((news[j][0], olds[i][0]) for i, j in zip(range(i1, i2), range(j1, j2)))
+            pairs.update((news[j][0], olds[i][0]) for i, j in zip(range(i1, i2), range(j1, j2), strict=True))
         elif kind == "replace":
             at = j1
             for i in range(i1, i2):
