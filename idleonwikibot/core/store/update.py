@@ -79,7 +79,7 @@ STAGES = (
     "rendering the handlers that read the game's tables",
     "archiving",
     "comparing",
-    "writing the wiki's changelog pages",
+    "writing the wiki's changelog data page",
     "listing what this build holds that nothing reads",
     "refreshing latest",
 )
