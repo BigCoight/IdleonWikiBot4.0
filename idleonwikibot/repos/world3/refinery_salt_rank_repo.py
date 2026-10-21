@@ -52,7 +52,7 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
                     power_cap=rules[CAP].run(rank, bindings=plain),
                 )
             except RuleRefused as error:
-                self.version.problem(f"{REFINERY_RULES.name}: {error}")
+                self.refused(f"{REFINERY_RULES.name}", error)
                 return
             self.add(str(rank), row)
 

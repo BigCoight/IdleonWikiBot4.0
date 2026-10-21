@@ -129,7 +129,7 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
             cost_formula = level_formula(cost, terms, inputs, arguments, others) if cost else ""
             curve = _exact(fit_level_curve(lambda level: value_at(bonus_formula, level)), bonus_formula)
         except RuleRefused as error:
-            self.version.problem(f"{GAMING_SHOP_RULES.name} {shop} {index}: {error}")
+            self.refused(f"{GAMING_SHOP_RULES.name} {shop} {index}", error)
             return
         self.add(name, GamingShopUpgrade(shop=shop, index=index, name=name, text=text,
                                          bonus_formula=bonus_formula, cost_formula=cost_formula,

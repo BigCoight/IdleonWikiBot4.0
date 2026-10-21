@@ -31,6 +31,6 @@ class EquinoxBarFacts(Repository[EquinoxBarStep]):
             try:
                 fill = rules[RULE].run(0, bindings={"DNSM": {"h": {"DreamDN1": total}}})
             except RuleRefused as error:
-                self.version.problem(f"{EQUINOX_BAR.name}: {error}")
+                self.refused(f"{EQUINOX_BAR.name}", error)
                 return
             self.add(str(total), EquinoxBarStep(upgrade_levels=total, fill_required=fill))

@@ -54,6 +54,6 @@ class MineheadOpponentFightRepo(Repository[MineheadOpponentFight]):
                     depth_charges=round(rules[DEPTH_CHARGES].run(at, 0, bindings=NEW_ACCOUNT)),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{MINEHEAD_OPPONENT_RULES.name} {at}: {error}")
+                self.refused(f"{MINEHEAD_OPPONENT_RULES.name} {at}", error)
                 continue
             self.add(str(at), row)

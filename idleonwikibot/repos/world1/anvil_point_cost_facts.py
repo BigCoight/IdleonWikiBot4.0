@@ -50,7 +50,7 @@ class AnvilPointCostFacts(Repository[AnvilPointCost]):
                     }
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{ANVIL_POINT_COSTS.name} step {index}: {error}")
+                self.refused(f"{ANVIL_POINT_COSTS.name} step {index}", error)
                 continue
             self.add(str(index), cost)
             if cost.bought_below is not None:

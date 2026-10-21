@@ -63,9 +63,9 @@ class RuleRefused(ValueError):
 REFUSED = "refused a read"
 
 
-def refused_problem(repository: str, row: object, error: Exception) -> str:
-    """The problem line for a rule refused while ``repository`` built ``row``."""
-    return f"{repository}: row {row} {REFUSED}: {error}"
+def refused_problem(repository: str, what: str, error: Exception) -> str:
+    """The problem line for a rule refused while ``repository`` built ``what`` (``row 6``, ``statue 3``)."""
+    return f"{repository}: {what} {REFUSED}: {error}"
 
 
 class ReadsSave(RuleRefused):
@@ -74,7 +74,44 @@ class ReadsSave(RuleRefused):
     A screen's number that reads a station's fuel, or a fill that is text, has
     nothing a page can show; the row says so and no problem is reported. Every
     other :class:`RuleRefused` a repository catches is reported, naming the row.
+
+    Args:
+        message: Why the rule stops.
+        shows: What the screen shows there instead, where the repository says
+            (``the station's own count``); a page writes it in the row's note.
     """
+
+    def __init__(self, message: str, shows: str | None = None) -> None:
+        super().__init__(message)
+        self.shows = shows
+
+
+class PlayerState:
+    """A term bound as the player's own state: reading or calling it raises :class:`ReadsSave`.
+
+    A repository binds each save read its rows knowingly do not have (a
+    readout of the player's stats, a count the station holds) to one, saying
+    what it is; any other unbound read is reported.
+    """
+
+    def __init__(self, what: str) -> None:
+        self.what = what
+
+    def refuse(self, name: str) -> ReadsSave:
+        return ReadsSave(f"`{name}` is {self.what}", shows=self.what)
+
+    def __call__(self, *_: Any) -> Any:
+        raise self.refuse("the call")
+
+
+def player_state(what: str, *terms: str) -> dict[str, PlayerState]:
+    """``terms`` bound as the player's own ``what``: a row reading one answers that it reads the save."""
+    return dict.fromkeys(terms, PlayerState(what))
+
+
+def player_states(whats: Mapping[str, str]) -> dict[str, PlayerState]:
+    """Each term or block branch bound as the player's own state it names: ``{"FuelCap": "the station's fuel cap"}``."""
+    return {term: PlayerState(what) for term, what in whats.items()}
 
 
 def _round(value: float) -> float:
@@ -257,7 +294,10 @@ class RuleRunner(Evaluator):
     def _bound(self, node: Node) -> tuple[bool, Any]:
         name = term_name(node)
         if name is not None and name in self.bindings:
-            return True, self.bindings[name]
+            found = self.bindings[name]
+            if isinstance(found, PlayerState):
+                raise found.refuse(name)
+            return True, found
         return False, None
 
     def _new_account(self, name: str) -> Any:
@@ -309,7 +349,10 @@ class RuleRunner(Evaluator):
         """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""
         if "this" not in self.bindings:
             raise RuleRefused("`this` is not bound")
-        return self.bindings["this"]
+        found = self.bindings["this"]
+        if isinstance(found, PlayerState):
+            raise found.refuse("this")
+        return found
 
     def _eval_identifier(self, node: Node) -> Any:
         found, value = self._bound(node)
@@ -377,6 +420,8 @@ class RuleRunner(Evaluator):
             family = self.bindings.get(name)
             if not callable(family) and new_account.value(name)[0]:
                 family = self._new_account(name)
+            if isinstance(family, PlayerState):
+                raise family.refuse(term_name(node) or name)
             if callable(family):
                 return family(*arguments)
             raise RuleRefused(f"`{term_name(node)}` is not bound")

@@ -5,13 +5,19 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.run_rule import (
+    ReadsSave,
+    RuleRefused,
+    player_state,
+    player_states,
+    run_rule,
+)
 from idleonwikibot.facts.misc.compass_fills import COMPASS_FILLS
 from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
-from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import Place
+from idleonwikibot.repos.screen_fill import fitted
 
 RULE = "CompassBonus"
 SECTION = "CompassUpg"
@@ -22,6 +28,14 @@ LEVEL = 0
 #: Number formatting the screen wraps a fill in; it does not change the value.
 FORMATTING = ("CommaNotation(...)", "NotateNumber(...)")
 
+
+#: The ``Windwalker`` branches a fill reads that are the player's own state, each with what the screen shows.
+STATE = player_states({
+    "TempestWepDropChance": "the player's chance to find a Tempest weapon",
+    "TempestStoneDropChance": "the player's chance to find a Tempest stone",
+    "TempestMedallionDropChance": "the player's chance to find a Tempest medallion",
+    "TempestRingDropChance": "the player's chance to find a Tempest ring",
+})
 
 class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
     """One row per compass upgrade, keyed by its row in ``CompassUpg``.
@@ -44,21 +58,20 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
         dollars = found.dollar if found is not None else {}
         upgrades = self.section(SECTION)
         for index in range(len(upgrades)):
-            bonus = _fit(f'm._customBlock_Windwalker("{RULE}",{index},0)', rules, upgrades, index)
+            bonus = self._fit(f'm._customBlock_Windwalker("{RULE}",{index},0)', rules, upgrades, index)
             row = CompassUpgradeFill(index=index, bonus=bonus)
             expression = dollars.get(str(index))
             if expression is not None:
-                dollar = _fit(expression.removeprefix('""+'), rules, upgrades, index)
-                row = CompassUpgradeFill(index=index, bonus=bonus, dollar=dollar, dollar_reads_save=dollar is None)
+                dollar = fitted(self, f"upgrade {index}", partial(_run, expression.removeprefix('""+'), rules, upgrades, index))
+                row = CompassUpgradeFill(
+                    index=index, bonus=bonus, dollar=dollar.curve, dollar_reads_save=dollar.curve is None,
+                    shows=dollar.shows,
+                )
             self.add(str(index), row)
 
-
-def _fit(expression: str, rules: Any, upgrades: Any, index: int) -> Any:
-    """The curve ``expression`` lies on as upgrade ``index`` levels, or None."""
-    try:
-        return fit_level_curve(partial(_run, expression, rules, upgrades, index))
-    except RuleRefused:
-        return None
+    def _fit(self, expression: str, rules: Any, upgrades: Any, index: int) -> Any:
+        """The curve ``expression`` lies on as upgrade ``index`` levels, or None; a broken read is reported."""
+        return fitted(self, f"upgrade {index}", partial(_run, expression, rules, upgrades, index)).curve
 
 
 def _run(expression: str, rules: Any, upgrades: Any, index: int, level: int) -> float:
@@ -73,9 +86,12 @@ def _run(expression: str, rules: Any, upgrades: Any, index: int, level: int) -> 
         "CustomLists": {"h": {SECTION: upgrades}},
         "Compass": {LEVEL: levels},
         **dict.fromkeys(FORMATTING, lambda value, *_: value),
+        **player_state("the player's own stats and counters", "TotalStats(...)", "DNSM", "OptionsListAccount"),
     }
 
     def windwalker(name: Any, t: Any = 0, i: Any = 0, *_: Any) -> Any:
+        if name in STATE:
+            raise STATE[name].refuse(f"Windwalker({name!r})")
         if name not in rules:
             raise RuleRefused(f"Windwalker({name!r}) reads the player")
         return rules[name].run(t, i, bindings=bindings)
@@ -83,5 +99,5 @@ def _run(expression: str, rules: Any, upgrades: Any, index: int, level: int) -> 
     bindings["Windwalker(...)"] = windwalker
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)

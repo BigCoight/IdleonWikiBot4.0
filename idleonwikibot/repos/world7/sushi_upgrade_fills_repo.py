@@ -5,18 +5,30 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic.run_rule import (
+    ReadsSave,
+    RuleRefused,
+    player_state,
+    player_states,
+    run_rule,
+)
 from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
-from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import Place
+from idleonwikibot.repos.screen_fill import fitted
+from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
+from idleonwikibot.repos.world7.menagerie_doublers import doubled_by, doubler_names
 
 SECTION = "SushiUPG"
 
 #: The row of the save that holds each upgrade's level: ``Sushi[2][row]``.
 LEVEL = 2
+
+#: The row of the save that holds the station's counts, which "You have" readouts show.
+COUNTS = 4
 
 #: The ``SushiStuff`` branches a fill may call whose value reads the station's
 #: own progress -- the knowledge every sushi has built, the sparks its
@@ -24,6 +36,13 @@ LEVEL = 2
 #: table leaves out the multipliers a save supplies.
 HELD_AT_NONE = frozenset({"KnowledgeBonusTOT", "FireplaceSparkMulti"})
 
+
+#: The ``SushiStuff`` branches a fill reads that are the player's own state, each with what the screen shows.
+STATE = player_states({
+    "FuelCap": "the station's fuel cap",
+    "FuelGen": "the station's fuel made an hour",
+    "UniqueSushi": "how many sushi the station has found",
+})
 
 class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     """One row per upgrade the screen fills ``$`` for, keyed by its row.
@@ -39,21 +58,24 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     sections = (SECTION,)
     place = Place("Sushi Station", plumbing=True)
 
+    boosts: MenagerieBoostRepo
+
     def build(self) -> None:
         fills = self.fact(SUSHI_UPGRADE_FILLS)
         rules = self.rules(SUSHI_RULES)
         if fills is None or rules is None:
             return
         upgrades = self.section(SECTION)
+        found = {}
         for row, expression in fills.dollar.items():
-            number = int(row)
             # The screen writes the number as text (`"" + ...`); the value is the right side.
             plain = expression.removeprefix('""+')
-            try:
-                found = fit_level_curve(partial(_run, plain, rules, upgrades, number))
-            except RuleRefused:
-                found = None
-            self.add(row, SushiUpgradeFill(row=number, curve=found))
+            found[row] = fitted(self, f"row {row}", partial(_run, plain, rules, upgrades, int(row)))
+        doublers = doubler_names(self, self.boosts) if any(one.filled for one in found.values()) else {}
+        for row, one in found.items():
+            self.add(row, SushiUpgradeFill(
+                row=int(row), curve=one.curve, shows=one.shows, doubled_by=doubled_by(one.filled, doublers) if one.curve else None,
+            ))
 
 
 def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> float:
@@ -62,14 +84,19 @@ def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> fl
     Raises:
         RuleRefused: The expression reads the station's state, or returns no number.
     """
+    save = new_account.bindings("Sushi")["Sushi"]
+    save[LEVEL][row] = level
     bindings: dict[str, Any] = {
         "CustomLists": {"h": {SECTION: upgrades}},
-        "Sushi": {LEVEL: {row: level}},
+        "Sushi": save,
+        **player_state("the station's own count", f"Sushi[{COUNTS}]"),
     }
 
     def sushi(name: Any, t: Any = 0, i: Any = 0, *_: Any) -> Any:
         if name in HELD_AT_NONE:
             return 0
+        if name in STATE:
+            raise STATE[name].refuse(f"SushiStuff({name!r})")
         if name not in rules:
             raise RuleRefused(f"SushiStuff({name!r}) reads the station's state")
         return rules[name].run(t, i, bindings=bindings)
@@ -77,5 +104,5 @@ def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> fl
     bindings["SushiStuff(...)"] = sushi
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)

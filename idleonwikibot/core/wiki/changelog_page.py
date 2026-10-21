@@ -65,6 +65,7 @@ from idleonwikibot.core.diff.data import ExportDiff, RepoDiff
 from idleonwikibot.core.diff.presentation import style_for, words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
+from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
@@ -79,8 +80,9 @@ from idleonwikibot.subjects.shared import without_phrases
 MODULE = changes.MODULE
 
 #: A problem that means the repository's rows are not the game's: a code fact
-#: the extract stage could not read, or a rule reading a value nothing binds.
-BROKEN = re.compile(r"is not in _customblocks|is not bound")
+#: the extract stage could not read, a rule reading a value nothing binds, or
+#: any refused read a repository reported for a row.
+BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}")
 
 #: A field name that says its value may be a probability.
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)

@@ -38,7 +38,7 @@ class GamingSeashellRankFacts(Repository[GamingSeashellRank]):
             try:
                 value = rules[RULE].run(rank, 0)
             except RuleRefused as error:
-                self.version.problem(f"{GAMING_RULES.name}: {error}")
+                self.refused(f"{GAMING_RULES.name}", error)
                 return
             picture = None
             if drawn is not None:

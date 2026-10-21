@@ -30,6 +30,6 @@ class ButtonBonusFacts(Repository[ButtonBonus]):
                 amount = rules[PER_PRESS].run(index, 0)
                 row = ButtonBonus(index=index, per_press=amount, label=label)
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{BUTTON_BONUSES.name} {index}: {error}")
+                self.refused(f"{BUTTON_BONUSES.name} {index}", error)
                 continue
             self.add(str(index), row)

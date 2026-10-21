@@ -107,7 +107,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
                 if not run_rule(test, bindings=bindings):
                     return False
             except RuleRefused as error:
-                self.version.problem(f"card pack {pack} {one.index}: `{test}` refused: {error}")
+                self.refused(f"card pack {pack} {one.index} `{test}`", error)
                 return False
         return True
 
@@ -128,6 +128,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
                             run_rule(test, bindings={**NEW_ACCOUNT, **dict.fromkeys(PASS_COUNTERS, at)})
                         )
                     except RuleRefused:
+                        # Probe: the pass test is reported where the outcome's path is run (`_holds`).
                         break
                 if len(set(values.values())) < 2:
                     continue

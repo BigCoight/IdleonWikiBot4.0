@@ -292,6 +292,7 @@ def _settled(test: Node | None, terms: Mapping[str, str | float], bound: Mapping
         try:
             known = _holds(side, bound, terms)
         except RuleRefused:
+            # Probe: a side that cannot be settled stays in the test.
             continue
         if known == (joined == "&&"):
             return _settled(other, terms, bound)
@@ -335,6 +336,7 @@ def _specialised(node: Node, bound: Mapping[str, Any]) -> str | None:
     try:
         value = run_rule(_raw(index), tuple(bound), tuple(bound.values()))
     except RuleRefused:
+        # Probe: an index that cannot be run leaves the term unspecialised.
         return None
     return f"{owner}[{_full(value)}]"
 

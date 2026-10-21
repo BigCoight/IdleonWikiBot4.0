@@ -68,3 +68,20 @@ def kill_time_notes(fact: KillTime, texts: Mapping[int, str]) -> dict[int, str]:
             f" {said}. Only {listed(callers[one] for one in fact.callers)} counts, not AFK kills."
         )
     return notes
+
+
+def readout_note(shows: str) -> str:
+    """The note for a screen's ``$`` that is the player's own figure, not a curve of the level."""
+    return f"The game shows {shows} here."
+
+
+def doubled_note(doubler: str) -> str:
+    """The note for an upgrade whose bonus the game doubles while a Menagerie doubler is on it."""
+    return f"The game doubles this upgrade's bonus while one of the Menagerie's {doubler} is on it."
+
+
+def fill_note(shows: str | None, doubled_by: str | None = None) -> str | None:
+    """A screen fill's generated note: the doubling, or what the screen shows in place of a number."""
+    if doubled_by:
+        return doubled_note(doubled_by)
+    return readout_note(shows) if shows else None

@@ -46,7 +46,7 @@ class KillroyPrimeFacts(Repository[KillroyPrimeStep]):
                 )
                 self.add(str(percent), row)
         except RuleRefused as error:
-            self.version.problem(f"{KILLROY_RULE.name}: {error}")
+            self.refused(f"{KILLROY_RULE.name}", error)
 
     @staticmethod
     def _percent(rule: GameRule, kills: int) -> float:

@@ -68,4 +68,4 @@ class SpelunkingPageReadFacts(Repository[PageReadLevels]):
                 self.add(str(count), PageReadLevels(levels=count, can_from=can, always_from=always,
                                                     past_cap=can > cap))
         except RuleRefused as error:
-            self.version.problem(f"{LORE_PAGE_READ.name}: {error}")
+            self.refused(f"{LORE_PAGE_READ.name}", error)

@@ -52,7 +52,7 @@ class DartsWindFacts(Repository[DartsWind]):
                     direction_high=high,
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{type(self).__name__}: {hits} hits: {error}")
+                self.refused(f"{hits} hits", error)
                 return
             self.add(str(hits), row)
 

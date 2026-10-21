@@ -41,6 +41,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.logic.new_account import NEW_ACCOUNT_READ
+from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.wiki import reads_map, update_checks
 
 #: A repository that loses at least this share of its rows is listed.
@@ -143,6 +145,10 @@ class Findings:
     cost_rules: list[str] = field(default_factory=list)
     #: Gameplay repositories the changelog holds back, each with its reason.
     held: dict[str, str] = field(default_factory=dict)
+    #: Each rule refused for a row, as its repository reported it.
+    refused_reads: list[str] = field(default_factory=list)
+    #: Each save read taken at a new account's value, by repository.
+    new_account_reads: list[str] = field(default_factory=list)
     skipped: dict[str, str] = field(default_factory=dict)
 
 
@@ -428,6 +434,11 @@ def render(found: Findings) -> str:
         [f"- {name}: {why}" for name, why in found.held.items()],
     )
     section("3d. Bonus text against effect: judge each in text_effect.toml", [f"- {one}" for one in found.text_effect])
+    section("3e. Reads refused, by row: bind the term or declare it the player's state", [f"- {one}" for one in found.refused_reads])
+    section(
+        "3f. Save reads taken at a new account's value: confirm each in core/logic/new_account.py",
+        [f"- {one}" for one in found.new_account_reads],
+    )
     lines = [f"- REFUSED {title}: {why}" for title, why in found.refused.items()]
     for page in found.pages:
         lines.append(f"- {page.title} ({page.state})")
@@ -476,3 +487,15 @@ def as_json(found: Findings) -> str:
     from dataclasses import asdict
 
     return json.dumps(asdict(found), indent=1, ensure_ascii=False) + "\n"
+
+
+def refused_reads(problems: Mapping[str, Iterable[str]] | None) -> tuple[list[str], list[str]]:
+    """The reported refusals and the new-account reads among a build's problems, each list sorted."""
+    refused, filled = [], []
+    for found in (problems or {}).values():
+        for one in found:
+            if REFUSED in one:
+                refused.append(one)
+            elif one.endswith(NEW_ACCOUNT_READ):
+                filled.append(one)
+    return sorted(refused), sorted(filled)

@@ -53,7 +53,7 @@ class BreedingHeartFacts(Repository[BreedingHeart]):
 
                 needed = None if multi is None else least_real(gives, 0.0, MOST_BREEDABILITY, 4)
             except RuleRefused as error:
-                self.version.problem(f"{BREEDING_RULES.name}: {error}")
+                self.refused(f"{BREEDING_RULES.name}", error)
                 return
             if multi is None or needed is None:
                 self.version.problem(f"{BREEDING_RULES.name}: heart {heart} is not reached")

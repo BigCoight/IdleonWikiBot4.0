@@ -37,7 +37,7 @@ from idleonwikibot.core.cli.wiki_data import (
 )
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.update_report import UpdateReport, load_report
+from idleonwikibot.core.store.update_report import UpdateReport, load_report, problems_at
 from idleonwikibot.core.wiki import (
     animation_files,
     bonus_notes_check,
@@ -145,6 +145,7 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     names = {s for one in sections_of.values() for s in one}
     found.stalled = update_day.stalled(_section_rows(then, names), _section_rows(now, names), sections_of, before, after)
     found.held = changelog_page.held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
+    found.refused_reads, found.new_account_reads = update_day.refused_reads(problems_at(args.exported_root / found.label))
 
 
 def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:

@@ -36,7 +36,7 @@ class SailingSlotCostFacts(Repository[SailingSlotCost]):
                 captain = rules[RULE].run(CAPTAIN, slot - 1)
                 ship = rules[RULE].run(SHIP, slot - 1)
             except RuleRefused as error:
-                self.version.problem(f"{SAILING_RULES.name}: {error}")
+                self.refused(f"{SAILING_RULES.name}", error)
                 return
             row = SailingSlotCost(
                 slot=slot, captain_cost=math.ceil(captain), ship_cost=math.ceil(ship)

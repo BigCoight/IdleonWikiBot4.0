@@ -112,7 +112,7 @@ class SkillingNodeRepo(Repository[SkillingNode]):
                     areas=list(dict.fromkeys(areas.get(node, []))),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{HARVEST_RULES.name} {node}: {error}")
+                self.refused(f"{HARVEST_RULES.name} {node}", error)
                 continue
             if row.skill == CATCHING:
                 row = row.model_copy(update={"nest": self._nest(node, row.areas)})

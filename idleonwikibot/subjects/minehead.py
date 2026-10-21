@@ -19,6 +19,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -98,9 +99,11 @@ def _dollar(fill: MineheadUpgradeFill | None) -> dict[str, Any]:
     if fill.words is not None:
         return {"dollarWords": fill.words, "dollarUnit": fill.unit}
     drawn = fitted_curve(fill.curve)
+    note = fill_note(fill.shows, fill.doubled_by)
+    noted = {"dollarNote": note} if note else {}
     if drawn is not None:
-        return {"dollarCurve": drawn, **({"dollarUnit": fill.unit} if fill.unit else {})}
-    return {"dollarUnread": True}
+        return {"dollarCurve": drawn, **({"dollarUnit": fill.unit} if fill.unit else {}), **noted}
+    return {"dollarUnread": True, **noted}
 
 
 #: The server variable the later upgrades' prices grow by, and its least value.

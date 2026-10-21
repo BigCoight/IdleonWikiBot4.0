@@ -39,7 +39,9 @@ def _grid() -> list[list[int]]:
 #: A fresh account's value for each save read, by term name.
 NEW_ACCOUNT: dict[str, Any] = {
     "Spelunk": _grid(),
+    "Sushi": _grid(),
     # The upgrades a player has put a Menagerie doubler on: none yet.
+    "Spelunk[51]": [],
     "Spelunk[52]": [],
     "Spelunk[53]": [],
     "OptionsListAccount": [0] * 1000,
@@ -101,6 +103,10 @@ def note_filled(term: str) -> None:
             return
 
 
+#: How every new-account read's problem line ends, which the checklist lists by.
+NEW_ACCOUNT_READ = "as a new account's value"
+
+
 def filled_problem(repository: str, term: str) -> str:
     """The problem line a repository reports for a term filled from the table."""
-    return f"{repository}: read {term} as a new account's value"
+    return f"{repository}: read {term} {NEW_ACCOUNT_READ}"
