@@ -8,7 +8,8 @@ history answers two questions the facts pass cannot, because it sees one build:
   refuses 1.10, where the old reader worked, has lost something;
 - **when did a value change?** A changed value is listed for review: a patch
   that moves a constant changes the fact, and so does a reader that started
-  matching the wrong code.
+  matching the wrong code. Two builds are compared on :func:`canonical` records,
+  so a minifier's renamed locals and a moved byte offset are not changes.
 
 **The history is incremental.** Each entry is keyed by the build's bundle and by
 the declaration's hash -- its module's source and the source of every module of
@@ -23,6 +24,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 import sys
 from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
@@ -37,6 +39,15 @@ from idleonwikibot.paths import GENERATED_ROOT, PACKAGE_ROOT
 
 #: Where each fact's history is written, one file per fact.
 HISTORY_ROOT = GENERATED_ROOT / "facts" / "history"
+
+#: Record fields holding a byte offset into the bundle (a roll's ``Draw.at``):
+#: where the code sits, which every edit elsewhere in the bundle moves.
+POSITION_FIELDS = frozenset({"at"})
+
+#: The minifier's local names: one or two characters, renamed on every build.
+#: A property (after ``.``) and the text of a quoted string keep their names.
+_TOKEN = re.compile(r""""(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\.?[A-Za-z_$][\w$]*""")
+_KEYWORDS = frozenset({"do", "if", "in"})
 
 
 @dataclass
@@ -64,14 +75,18 @@ class History:
         """``(earlier build, build)`` for every build whose value differs from the
         last build that read."""
         found: list[tuple[str, str]] = []
-        last: BuildRead | None = None
+        last: tuple[str, str] | None = None
         for one in self.builds:
             if one.value is None:
                 continue
-            if last is not None and last.value != one.value:
-                found.append((last.label, one.label))
-            last = one
+            now = self._canonical(one.value)
+            if last is not None and last[1] != now:
+                found.append((last[0], one.label))
+            last = (one.label, now)
         return found
+
+    def _canonical(self, key: str) -> str:
+        return digest(canonical(self.values[key])) if key in self.values else key
 
     def lost(self) -> list[str]:
         """Builds that refused after an earlier build read."""
@@ -97,6 +112,30 @@ def digest(record: Any) -> str:
     """A record's identity, as written: keys sorted, JSON's own spelling."""
     text = json.dumps(record, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def canonical(record: Any) -> Any:
+    """``record`` as two builds are compared: byte offsets dropped, and in each
+    string the minifier's local names renamed in order of first use."""
+    if isinstance(record, dict):
+        return {key: canonical(value) for key, value in record.items() if key not in POSITION_FIELDS}
+    if isinstance(record, list):
+        return [canonical(one) for one in record]
+    if isinstance(record, str):
+        return _renamed(record)
+    return record
+
+
+def _renamed(text: str) -> str:
+    names: dict[str, str] = {}
+
+    def local(match: re.Match[str]) -> str:
+        token = match.group()
+        if token[0] in "\"'." or len(token) > 2 or token in _KEYWORDS:
+            return token
+        return names.setdefault(token, f"${len(names)}")
+
+    return _TOKEN.sub(local, text)
 
 
 def declaration_hash(fact: Fact[Any]) -> str:

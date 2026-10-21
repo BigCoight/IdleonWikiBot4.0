@@ -11,6 +11,7 @@ from idleonwikibot.core.extract.fact_history import (
     History,
     _imported_files,
     _merged,
+    canonical,
     declaration_hash,
     digest,
     save,
@@ -72,3 +73,19 @@ def test_a_module_importing_the_package_itself_is_hashed(tmp_path: Path) -> None
     found = _imported_files(module)
     assert any(one.name == "__init__.py" and one.parent.name == "idleonwikibot" for one in found)
     assert any(one.name == "paths.py" for one in found)
+
+
+def test_renamed_locals_and_a_moved_offset_are_not_a_change() -> None:
+    before = {"rule": 't.h.Bon=i,a.engine.x("DNSM")[0|e]', "draw": {"random": "rand", "at": 7712582}}
+    after = {"rule": 'n.h.Bon=r,o.engine.x("DNSM")[0|t]', "draw": {"random": "rand", "at": 7712538}}
+    values = {digest(before): before, digest(after): after}
+    history = History("x", "d", [BuildRead("1.00", "a", digest(before)), BuildRead("1.00a", "b", digest(after))], values)
+    assert history.changes() == []
+
+
+def test_canonical_keeps_what_the_code_means() -> None:
+    # Two locals swapped, a property renamed and quoted text changed are each a change.
+    assert canonical("a-b") != canonical("a-a")
+    assert canonical("a.hp") != canonical("a.mp")
+    assert canonical('x("Ab")') != canonical('x("Cd")')
+    assert canonical("Hats,_and_FREE_chocolate") != canonical("Hats,_and_FREE_sushi")
