@@ -7,20 +7,37 @@
 	margin: 0.5em 0 1.5em;
 }
 
+/* A line per area: its name in a narrow column, its systems as chips sized to
+   their text, wrapping. On a narrow screen the name sits above its chips. */
 .cl-group {
-	margin: 0 0 12px;
+	display: grid;
+	grid-template-columns: 7em 1fr;
+	gap: 6px 10px;
+	align-items: baseline;
+	margin: 0 0 8px;
 }
 
 .cl-group-head {
-	margin: 0 0 6px;
-	font-size: 110%;
 	font-weight: bold;
 }
 
 .cl-cards {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-	gap: 8px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.cl-cards .cl-card {
+	padding: 2px 10px;
+	white-space: nowrap;
+}
+
+.cl-cards .cl-count {
+	margin-left: 6px;
+}
+
+.cl-cards .cl-badge {
+	margin-left: 6px;
 }
 
 .cl-card {
@@ -198,5 +215,13 @@
 @media (max-width: 850px) {
 	.cl-cols {
 		grid-template-columns: 1fr;
+	}
+
+	.cl-group {
+		grid-template-columns: 1fr;
+	}
+
+	.cl-cards .cl-card {
+		white-space: normal;
 	}
 }

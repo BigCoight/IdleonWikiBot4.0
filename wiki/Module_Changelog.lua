@@ -2,7 +2,7 @@
 -- by the bot. The data nests area -> system -> subsystem -> table (one table of
 -- the game's data) -> row. The page draws, in order:
 --   * what the build brings: a card per new system and per new table;
---   * a card per system, under its area, with its counts;
+--   * a line per area, holding a chip per system with its counts;
 --   * each area holding its systems, each system its tables and subsystems, and
 --     in each table the changed rows beside the new ones, with the removed rows
 --     struck through under the changed.
@@ -287,7 +287,7 @@ function p.build(frame)
 			if system.arrived then
 				badge(card, 'NEW')
 			end
-			card:tag('div'):addClass('cl-count'):wikitext(tables_said(t) .. ' · ' .. counted(a, c, r))
+			card:tag('span'):addClass('cl-count'):wikitext(counted(a, c, r))
 		end
 		head:wikitext(area.name .. ' ')
 		local systems = count(area.systems)
