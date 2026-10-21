@@ -66,12 +66,13 @@ def test_a_problem_is_filed_under_the_repository_building(tmp_path: Path) -> Non
     assert version.warnings == ["row 3 has no name"]
 
 
-def test_on_1_22_the_sailing_islands_read_three_columns_of_their_box(
-    extracted: Callable[..., Version],
+def test_the_sailing_islands_read_three_columns_of_their_box(
+    newest: Callable[[], Version],
 ) -> None:
     # The game reads `IslandInfobox[*][0]`, `[1]`, `[5]` and `[6]` as well; the
     # repository reads the artifact columns only.
-    reads = record_reads("1.22", extracted("1.22").sections_root)
+    version = newest()
+    reads = record_reads(version.version, version.sections_root)
     assert reads.failed == {}
     level = reads.read["IslandInfobox"][1]
     assert set(level) == {"2", "3", "4"}

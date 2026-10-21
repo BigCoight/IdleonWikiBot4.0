@@ -232,8 +232,8 @@ def test_a_kill_s_splices_are_its_crystal_first_and_its_reachable_merit_rows_las
     assert gem.quest_link == "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
 
 
-def test_build_122_reads_the_boss_rules(extracted: Callable[[str], Version]) -> None:
-    rules = published(BOSS_RULES).load(extracted("1.22")).row()
+def test_build_122_reads_the_boss_rules(cut: Callable[..., Version]) -> None:
+    rules = published(BOSS_RULES).load(cut()).row()
     assert rules is not None
     assert [one.damage_row for one in rules.fights] == [0, 1, 2, 2, 2, 2]
     assert rules.fight(4) is not None and rules.fight(4).health.times == [100, 2500, 1e6]

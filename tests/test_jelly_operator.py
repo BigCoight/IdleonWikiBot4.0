@@ -162,8 +162,8 @@ def test_a_cell_past_the_owned_cap_is_kept_and_marked(build: BuildVersion) -> No
 
 
 @pytest.fixture(scope="module")
-def page(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    source = Source.for_version(extracted("1.22"))
+def page(cut: Callable[..., Version]) -> dict[str, Any]:
+    source = Source.for_version(cut())
     rules = source.repo(published(JELLY_RULES)).row()
     if rules is None:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")
@@ -229,8 +229,8 @@ def test_build_122_cells_and_levels(page: dict[str, Any]) -> None:
     assert levels[10]["damageBonus"] == 10
 
 
-def test_build_122_declares_each_upgrade_s_levels_under_its_heading(extracted: Callable[[str], Version]) -> None:
-    built = json.loads(jelly_operator.JellyOperator(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_build_122_declares_each_upgrade_s_levels_under_its_heading(cut: Callable[..., Version]) -> None:
+    built = json.loads(jelly_operator.JellyOperator(Source.for_version(build := cut()), build.version).page().text)
     if not built["_tables"]["upgrades"]["rows"]:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")
     # Each level names its upgrade, which Module:JellyOperator heads each section with.

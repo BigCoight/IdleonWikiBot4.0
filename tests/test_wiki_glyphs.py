@@ -92,7 +92,7 @@ def test_a_rule_whose_glyph_the_build_lacks_is_left_off_the_page(tmp_path: Path)
     assert "识" not in page["fonts"]["109"]
 
 
-def test_build_122_holds_every_glyph_a_rule_names(extracted: Callable[[str], Version]) -> None:
-    repo = FontGlyphRepo(extracted("1.22"))
+def test_build_122_holds_every_glyph_a_rule_names(cut: Callable[..., Version]) -> None:
+    repo = FontGlyphRepo(cut())
     repo.build()
     assert glyphs.missing(repo) == []

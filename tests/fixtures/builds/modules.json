@@ -21,6 +21,9 @@
  "test_bonuses": [
   "1.22"
  ],
+ "test_boss_rules": [
+  "1.22"
+ ],
  "test_breeding_gaming_dungeons": [
   "1.22"
  ],
@@ -28,6 +31,10 @@
   "1.22"
  ],
  "test_build_1_23_rules": [
+  "1.23"
+ ],
+ "test_caverns_tables": [
+  "1.22",
   "1.23"
  ],
  "test_clamworks_class_exp": [
@@ -51,6 +58,9 @@
   "1.22"
  ],
  "test_coral_kid_swaps": [
+  "1.22"
+ ],
+ "test_cost_formula": [
   "1.22"
  ],
  "test_darts_rules": [
@@ -90,6 +100,9 @@
  "test_flurbo_shop_locks": [
   "1.22"
  ],
+ "test_font_glyphs": [
+  "1.22"
+ ],
  "test_forge_card_drop": [
   "1.22"
  ],
@@ -109,11 +122,17 @@
  "test_glimbo_uses": [
   "1.22"
  ],
+ "test_harness": [
+  "1.20d"
+ ],
  "test_item_bonus_text": [
   "1.22"
  ],
  "test_item_source_repo": [
   "1.20d"
+ ],
+ "test_jelly_operator": [
+  "1.22"
  ],
  "test_justice_rules": [
   "1.22"
@@ -157,6 +176,13 @@
  "test_npc_appearance": [
   "1.22"
  ],
+ "test_npc_group": [
+  "1.20a",
+  "1.22"
+ ],
+ "test_npc_placement": [
+  "1.20d"
+ ],
  "test_orion_poppy_facts": [
   "1.22"
  ],
@@ -183,6 +209,9 @@
  ],
  "test_sailing_frame_heads": [
   "1.23"
+ ],
+ "test_save_state": [
+  "1.20d"
  ],
  "test_screen_fills": [
   "1.22"
@@ -266,6 +295,9 @@
  "test_wiki_area": [
   "1.22"
  ],
+ "test_wiki_armory_and_sushi": [
+  "1.22"
+ ],
  "test_wiki_beanstalk": [
   "1.22",
   "1.23"
@@ -309,6 +341,9 @@
   "1.19b",
   "1.22"
  ],
+ "test_wiki_glyphs": [
+  "1.22"
+ ],
  "test_wiki_limited_specials": [
   "1.22"
  ],
@@ -338,6 +373,9 @@
   "1.22"
  ],
  "test_wiki_stamps": [
+  "1.22"
+ ],
+ "test_wiki_star_charts": [
   "1.22"
  ],
  "test_wiki_system_tables": [

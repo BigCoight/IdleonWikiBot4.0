@@ -264,7 +264,7 @@ class TestWithProposalsAndMarkdown:
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
         capsys: pytest.CaptureFixture[str],
-        extracted: Callable[..., Version],
+        cut: Callable[..., Version],
     ) -> None:
         from conftest import fake_overrides
 
