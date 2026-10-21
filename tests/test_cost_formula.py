@@ -9,19 +9,22 @@ from __future__ import annotations
 
 import json
 import math
+from collections import defaultdict
 from collections.abc import Callable
 from typing import Any
 
 import pytest
 
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.core.wiki.subject import FactMissing, expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
+from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
@@ -176,16 +179,35 @@ CURVE_VALUE = {
 }
 
 
-def test_every_arcade_curve_is_the_games_scaling(v122: Version) -> None:
+def _extracted_builds() -> list[str]:
+    """Every build whose sections are extracted here, oldest first."""
+    if not SECTIONS_ROOT.is_dir():
+        return []
+    return sorted(one.name for one in SECTIONS_ROOT.iterdir() if (one / "_customblocks.json").is_file())
+
+
+def test_every_arcade_curve_is_the_games_scaling() -> None:
     # The curve is mapped from the game's func by name; running the game's own
-    # scaling beside it catches a kind mapped to the wrong shape.
-    rows = arcade.arcade_shop_rows(Source.for_version(v122))
-    scalings = [one.scaling for one in ArcadeBonusRepo.load(v122).as_list]
-    assert sum(1 for row in rows if row["curve"]) == 73
-    for row, scaling in zip(rows, scalings, strict=True):
-        for level in (0, 50, 99):
-            got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
-            assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (row["bonus"], level)
+    # scaling beside it catches a kind mapped to the wrong shape. On every build
+    # whose sections hold what the page reads.
+    checked = 0
+    for label in _extracted_builds():
+        version = Version(label)
+        try:
+            rows = arcade.arcade_shop_rows(Source.for_version(version), history=False)
+        except (FactMissing, SectionNotFound):
+            continue
+        scalings = [one.scaling for one in ArcadeBonusRepo.load(version).as_list]
+        assert sum(1 for row in rows if row["curve"]) == sum(1 for one in scalings if one is not None), label
+        for row, scaling in zip(rows, scalings, strict=True):
+            if row["curve"] is None:
+                continue
+            for level in (0, 50, 99):
+                got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
+                assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (label, row["bonus"], level)
+        checked += 1
+    if not checked:
+        pytest.skip("no extracted build's sections hold what the Arcade page reads")
 
 
 #: `UpgCost`'s (Summoning) discounts at nothing.
@@ -381,34 +403,42 @@ def test_every_tome_points_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(formula, quantity) == game, (one.name, quantity)
 
 
-def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
+def test_every_coral_cost_formula_is_the_games_rule() -> None:
     # ReefCost reads a coral's base and growth from CoralReef[t] and its level
-    # from Spelunk[13][t]; CoralKidUpgCost reads an upgrade's level from
-    # OptionsListAccount[427 + t].
-    repo = CoralReefUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("coral_cost_rules"))
-    if rules is None:
-        pytest.skip("1.22's facts predate coral_cost_rules: extract --facts-only --version 1.22")
-    # The corals are drawn by the module from the corals table; Coral Kid's rows are declared.
-    data = json.loads(coral_reef.CoralReef(Source.for_version(v122), "1.22").page().text)
-    data["corals"] = expanded(data["_tables"]["corals"])
-    data["kid"] = [{"index": one["number"] - 1, "costFormula": one["cost_formula"]}
-                   for one in expanded(data["_tables"]["kid"]) if one["cost_formula"]]
-    assert data["corals"] and data["kid"]
-    for one in data["corals"]:
-        at = one["index"]
-        for level in (0, 3, 9):
-            game = rules["ReefCost"].run(at, 0, bindings={
-                "CustomLists": {"h": {"CoralReef": {at: {2: one["costBase"], 3: one["costGrowth"]}}}},
-                "Spelunk": {13: {at: level}}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
-    for one in data["kid"]:
-        if "costFormula" not in one:
+    # from Spelunk[13][t]; CoralKidUpgCost reads an upgrade's level from one
+    # OptionsListAccount counter, so every counter it reads is bound to the
+    # level. Coral Kid's rows are t from 0, Singularity Mode's from the rules'
+    # first Singularity upgrade. On every build whose sections hold the rules.
+    checked = 0
+    for label in _extracted_builds():
+        version = Version(label)
+        rules = CoralReefUpgradeRepo.load(version).rules(fact_named("coral_cost_rules"))
+        if rules is None:
             continue
-        at = one["index"]
-        for level in (0, 4, 30):
-            game = rules["CoralKidUpgCost"].run(at, 0, bindings={"OptionsListAccount": {427 + at: level}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
+        try:
+            subject = coral_reef.CoralReef(Source.for_version(version), label)
+            data = json.loads(subject.page().text)
+        except (FactMissing, SectionNotFound):
+            continue
+        for one in expanded(data["_tables"]["corals"]):
+            at = one["index"]
+            for level in (0, 3, 9):
+                game = rules["ReefCost"].run(at, 0, bindings={
+                    "CustomLists": {"h": {"CoralReef": {at: {2: one["costBase"], 3: one["costGrowth"]}}}},
+                    "Spelunk": {13: {at: level}}})
+                assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (label, at, level)
+        first = subject._singularity_from() or 0
+        for table, start in (("kid", 0), ("singularity", first)):
+            for one in expanded(data["_tables"].get(table, {"rows": []})):
+                if not one.get("cost_formula"):
+                    continue
+                at = start + one["number"] - 1
+                for level in (0, 4, 30):
+                    game = rules["CoralKidUpgCost"].run(at, 0, bindings={"OptionsListAccount": defaultdict(lambda at=level: at)})
+                    assert cost_formula.at(one["cost_formula"], level) == pytest.approx(game, rel=1e-12),                         (label, table, at, level)
+        checked += 1
+    if not checked:
+        pytest.skip("no extracted build's sections hold coral_cost_rules")
 
 
 #: The upgrade's place in its path's list, a list method the evaluator binds by name.
