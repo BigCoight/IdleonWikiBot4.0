@@ -1,4 +1,4 @@
-# Task W84 — Every archived build on the nested changelog, the old pages replaced
+# Task W84 — Every archived build on the nested changelog and in every page's History, the old pages replaced
 
 **Model:** Opus · **Size:** L
 
@@ -7,6 +7,10 @@
 ## Source
 
 The maintainer, 2026-10-21: the changelog all the way back (depending on page sizes), replacing the old per-repository pages (`Changelog/<build>/<repository>`, 970 pages over about 60 builds). W79 built and agreed the page's design on 1.23 (nested by place, values compared whole, position-keyed rows aligned by content, older-build facts held only where their anchor is in that build's code); this task runs it over every build. One `--rebuild` takes 15–20 minutes: run W82's caching first if it has merged. Rows that need a picture read the picture index (`wiki-pictures --version N` per build).
+
+**Starts after W83** (the facts pass with one parse and dispatched slices): about 55 build pairs at today's 15–20 minutes each is too slow; W83 is what makes the backfill run in reasonable time (the maintainer, 2026-10-22).
+
+**And the History backfill** (the maintainer, 2026-10-22): W80 designs the History section and writes its spec (`.claude/context/decisions/history-design.md`); this task builds it from that spec: the per-system slices written beside each changelog data page, the History drawing on entity and system pages through the infobox and `Module:GameTable`, and the slices for every build in the same backfill run as the changelog pages.
 
 ## The work
 
@@ -18,5 +22,7 @@ The maintainer, 2026-10-21: the changelog all the way back (depending on page si
 5. Sends in batches of builds, each with a dry run and the maintainer's go.
 
 ## Acceptance
+
+Every build's slices written with its changelog page; every entity and system page shows its History as W80's spec draws it.
 
 Every build the archive holds has a nested page grouped by place, within the size rule; the 1.23 page live (`Changelog/1.23` created with a go); old pages listed for deletion with their links moved. **CHECK, DON'T RECALL.**

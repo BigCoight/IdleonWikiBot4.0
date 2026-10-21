@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W84 — Every archived build on the nested changelog, the old pages replaced |
+| **Task** | W84 — Every archived build on the nested changelog and in every page's History, the old pages replaced |
 | **Brief** | [`.claude/tasks/W84-every-archived-build-on-the-nested-changelog.md`](../tasks/W84-every-archived-build-on-the-nested-changelog.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** Start it in a fresh session. |
+| **Status** | **After W83.** Start it once W83 has merged. |
 
 **Why this model.** Opus: about 55 build pairs through code shaped on one pair, each old build breaking in its own way, a size rule to design from measurements, and old builds mapped to the wiki's labels.
 
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W84 — Every archived build on the nested changelog, the old pages replaced
+TASK: W84 — Every archived build on the nested changelog and in every page's History, the old pages replaced
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W84-every-archived-build-on-the-nested-changelog.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
