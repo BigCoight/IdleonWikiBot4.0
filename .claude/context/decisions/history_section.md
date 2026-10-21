@@ -79,3 +79,9 @@ Each build in a slice carries its rendered size (data bytes × 5, measured on th
 
 - Measured 2026-10-22: 38 of 40 system articles (Enemies and Merit Shops have none) in 101 s; tightest Spelunking 13,305 bytes of room (it renders 1,960,959 without a History), then Cards 347,850 and Gem Shop 368,334.
 - **Why** (the maintainer): everything changed is drawn where it fits; a page never stops expanding its own tables.
+
+## 17. A page whose History does not fit gets a History subpage
+
+Superseding the per-build links of decision 16: where a system's whole History does not fit its article's room, the index marks it (`subpage`), the article's footer draws its newest build and "Full history: <title>/History", and the subpage (`Spelunking/History`, holding `{{History|page=Spelunking}}`) draws every build with the whole include budget to itself. `wiki-changes` lists the pages that need one (`History SUBPAGE`); each is created with the maintainer's go. Measured 2026-10-22: Spelunking only.
+
+- **Why** (the maintainer): "for big pages, history is its own subpage".

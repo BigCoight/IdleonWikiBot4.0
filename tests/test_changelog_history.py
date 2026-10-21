@@ -57,10 +57,17 @@ def test_each_build_carries_its_rendered_size_estimate() -> None:
             assert drawn["size"] == H.RENDERED_PER_BYTE * data > 0
 
 
-def test_a_system_pages_room_is_on_the_index() -> None:
+def test_a_system_whose_history_passes_its_room_gets_a_subpage() -> None:
     history = H.build(PAGES)
-    history.room = {"Arcade": 1234}
-    assert history.index()["system"]["Arcade"]["room"] == 1234
+    size = sum(one["size"] for one in history.slices["World 2/Arcade"].builds)
+    history.room = {"Arcade": size - 1}
+    assert history.subpages() == {("system", "Arcade")}
+    assert history.index()["system"]["Arcade"]["subpage"] is True
+    history.room = {"Arcade": size}
+    assert history.subpages() == set()
+    assert "subpage" not in history.index()["system"]["Arcade"]
+    assert H.subpage_title("Arcade") == "Arcade/History"
+    assert H.subpage_text("Arcade") == "{{History|page=Arcade}}\n"
 
 
 def test_the_call_is_taken_out_to_measure_the_page_without_it() -> None:

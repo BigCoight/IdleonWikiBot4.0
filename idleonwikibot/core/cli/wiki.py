@@ -332,6 +332,9 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         except WikiError as error:
             return fail(f"measuring the system pages' room: {error} (--offline writes without it)")
         print(f"  History: room measured on {len(history.room)} of {len(systems)} system page(s)")
+        for _kind, title in sorted(history.subpages()):
+            print(f"  History SUBPAGE {changelog_history.subpage_title(title)}: the whole History does not fit "
+                  f"{title}'s room of {history.room[title]:,} bytes")
     changelog_history.write(root / changelog_history.FOLDER, history, first)
     print(f"  History: {len(history.builds)} build page(s), {len(history.slices)} system(s), "
           f"{len(history.pages)} page(s) -> {root / changelog_history.FOLDER}")

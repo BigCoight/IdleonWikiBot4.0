@@ -143,8 +143,8 @@ class History:
             first = introduced.first(self.own.get((kind, title), [])) if introduced else ""
             if first:
                 entry["introduced"] = first
-            if kind == SYSTEM and title in self.room:
-                entry["room"] = self.room[title]
+            if kind == SYSTEM and (kind, title) in self.subpages():
+                entry["subpage"] = True
             out[kind][title] = entry
         return out
 
@@ -156,6 +156,23 @@ class History:
             mine.extend(one for one in rows if one not in mine)
             self.pages.setdefault(page, {})
         return self
+
+    def subpages(self) -> set[tuple[str, str]]:
+        """The system pages whose whole History does not fit their article's room.
+
+        Such an article's footer draws its newest build and links its History
+        subpage (``Spelunking/History``, :func:`subpage_title`), which draws every
+        build with the whole include budget to itself.
+        """
+        found = set()
+        for (kind, title), reached in self.pages.items():
+            room = self.room.get(title)
+            if kind != SYSTEM or room is None:
+                continue
+            size = sum(one["size"] for where in reached for one in self.slices[where].builds)
+            if size > room:
+                found.add((kind, title))
+        return found
 
     def repositories(self) -> set[str]:
         """Every repository whose rows an entity page draws as its own."""
@@ -329,13 +346,24 @@ def from_archive(archive: Archive, exported_root: Path, newest: ArchivedVersion,
     return history, introduced(archive, history.repositories())
 
 
+def subpage_title(title: str) -> str:
+    """A system's History subpage: ``Spelunking/History``."""
+    return f"{title}/History"
+
+
+def subpage_text(title: str) -> str:
+    """What a History subpage holds: the footer's call for its article."""
+    return f"{{{{History|page={title}}}}}\n"
+
+
 def rooms(wiki: Wiki, titles: Iterable[str]) -> dict[str, int]:
     """Each system article's room for its History: the include cap, less what the
     article renders to without its History call, less :data:`MARGIN`.
 
-    The footer draws builds newest first while their sizes fit the room, and the
-    rest as one linked line each, so a page already near the cap (Spelunking
-    renders 1,960,959 of 2,097,152 bytes without one) never stops expanding.
+    A system whose whole History does not fit draws its newest build and links
+    its History subpage (:meth:`History.subpages`), so a page already near the
+    cap (Spelunking renders 1,960,959 of 2,097,152 bytes without one) never
+    stops expanding.
     An article that does not exist is left out, and its footer draws everything.
     """
     found = {}
