@@ -75,14 +75,19 @@
 .ib-new .portable-infobox .pi-group > .pi-header + .pi-data {
 	border-top: 0 !important;
 }
+/* A label is as wide as its words and never breaks inside one ("Dropchance"). */
 .ib-new .portable-infobox .pi-data-label {
-	flex-basis: 40% !important;
-	padding: 0 8px 0 0 !important;
+	flex: 0 0 auto !important;
+	min-width: 30%;
+	white-space: nowrap;
+	padding: 0 10px 0 0 !important;
 	font-size: 0.85em;
 	font-weight: normal;
 	opacity: 0.85;
 }
 .ib-new .portable-infobox .pi-data-value {
+	flex: 1 1 0;
+	min-width: 0;
 	padding: 0 !important;
 	font-weight: bold;
 }
