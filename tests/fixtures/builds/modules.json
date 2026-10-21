@@ -291,6 +291,9 @@
   "1.20d",
   "1.21"
  ],
+ "test_ts_export": [
+  "1.20d"
+ ],
  "test_unread_sections": [
   "1.20a"
  ],
@@ -329,6 +332,9 @@
   "1.22"
  ],
  "test_wiki_card_pack": [
+  "1.22"
+ ],
+ "test_wiki_caverns": [
   "1.22"
  ],
  "test_wiki_class_and_stat_tables": [

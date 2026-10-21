@@ -2,8 +2,7 @@
 
 A label as made-up data (a temporary archive's "1.22") is allowed; a read of
 the extracted or exported build, the installed bundle's annotations or a
-``Version`` by number is not. The files that still do are listed in
-``build_readers.txt``, and the list only shrinks.
+``Version`` by number is not.
 """
 
 from __future__ import annotations
@@ -19,12 +18,8 @@ READ = re.compile(
     r"""|Version\(\s*["']1\.\d\d[a-z]?["']\s*(\)|,\s*(strict|SECTIONS_ROOT|SECTIONS\b))"""
     r"""|(SECTIONS_ROOT|EXPORTED_ROOT)\s*/\s*["']1\.\d\d|Decipherer\(\s*["']1\.\d\d|load_version\(\s*["']1\.\d\d"""
     # The live-build fixtures, however the build is named (a module's label constant).
-    r"""|\b(extracted|exported): Callable|[(,]\s*extracted\)|real_decipherer"""
+    r"""|\b(extracted|exported): Callable|[(,]\s*extracted\)"""
 )
-LISTED = {
-    line for line in (TESTS / "build_readers.txt").read_text(encoding="utf-8").splitlines()
-    if line and not line.startswith("#")
-}
 
 
 def _reading() -> set[str]:
@@ -34,9 +29,5 @@ def _reading() -> set[str]:
     }
 
 
-def test_no_new_test_reads_a_build_by_number() -> None:
-    assert sorted(_reading() - LISTED) == []
-
-
-def test_a_file_that_stopped_reading_a_build_by_number_leaves_the_list() -> None:
-    assert sorted(LISTED - _reading()) == []
+def test_no_test_reads_a_build_by_number() -> None:
+    assert sorted(_reading()) == []

@@ -29,10 +29,11 @@ from idleonwikibot.repos.version import Version
 
 
 def _built(root: Path) -> Path:
-    """``root`` where this checkout holds anything under it; otherwise the main
-    checkout's. A worktree has no `generated/`, and its tests read the builds the
-    main checkout extracted, which no test writes."""
-    if root.is_dir() and any(root.iterdir()):
+    """``root`` where this checkout holds a build under it (a folder named like
+    ``1.22``); otherwise the main checkout's. A worktree has no builds of its
+    own, and its tests read the builds the main checkout extracted, which no
+    test writes."""
+    if root.is_dir() and any(one.is_dir() and one.name[:1].isdigit() for one in root.iterdir()):
         return root
     return main_checkout(REPO_ROOT) / root.relative_to(REPO_ROOT)
 
@@ -67,10 +68,17 @@ HALF_EXTRACTED = "{label} is half-extracted in this checkout, missing {what}"
 #: was missing -- and the run then reported ninety skips with nothing to act on.
 NO_BUNDLE = "the installed game could not be read"
 
-#: The build the real-corpus checks annotate against. Named here rather than in
-#: the fixture because :func:`pytest_terminal_summary` has to recognise its skip
-#: in order to say the corpus went unchecked.
-REAL_CORPUS = "1.20d"
+def _newest_label() -> str | None:
+    """The newest build extracted here, in the archive's order."""
+    held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
+    return held[-1] if held else None
+
+
+#: The build the real-corpus checks read: the newest extracted, its own bundle
+#: annotated against its own sections. Named here rather than in the fixture
+#: because :func:`pytest_terminal_summary` has to recognise its skip in order
+#: to say the corpus went unchecked.
+REAL_CORPUS = _newest_label() or "no build"
 
 #: How many missing section names a skip lists before it stops. A half-extracted
 #: build is usually missing hundreds, and a reason that prints all of them
@@ -159,10 +167,23 @@ def newest(extracted: Callable[..., Version]) -> Callable[[], Version]:
     invariant test reads, since what it checks holds on every build."""
 
     def look_up() -> Version:
-        held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
-        if not held:
+        label = _newest_label()
+        if label is None:
             pytest.skip(NOT_EXTRACTED.format(label="no build"))
-        return extracted(held[-1])
+        return extracted(label)
+
+    return look_up
+
+
+@pytest.fixture(scope="session")
+def newest_export(exported: Callable[[str], Path]) -> Callable[[], Path]:
+    """What `export` wrote for the newest extracted build, unnamed."""
+
+    def look_up() -> Path:
+        label = _newest_label()
+        if label is None:
+            pytest.skip(NOT_EXPORTED.format(label="no build"))
+        return exported(label)
 
     return look_up
 
@@ -305,14 +326,16 @@ def real_decipherer() -> Decipherer:
     broken import -- as "game not installed" and skip every test that depends on
     this fixture, silently, for the whole session.
     """
-    if not (SECTIONS_ROOT / REAL_CORPUS / MANIFEST).is_file():
+    if not (SECTIONS / REAL_CORPUS / MANIFEST).is_file():
         # Which of the two is missing, decided before the parse rather than out
         # of whatever the constructor raised. A fresh worktree lacks the
         # sections and a machine without the game lacks the bundle; one command
         # fixes each, and they are not the same command.
         pytest.skip(NOT_EXTRACTED.format(label=REAL_CORPUS))
     try:
-        return Decipherer(REAL_CORPUS)
+        archive = Archive()
+        bundle = archive.read_bundle(next(one.sha256 for one in archive.in_build_order() if one.label == REAL_CORPUS))
+        return Decipherer(REAL_CORPUS, bundle=bundle, sections_root=SECTIONS)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip(NO_BUNDLE)
 
