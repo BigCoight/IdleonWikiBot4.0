@@ -1,8 +1,14 @@
 -- Draws one build's changelog from Module:Changelog/<build>/data.json, written
--- by the bot: a card per area with its counts, then each area holding its
--- systems, and in each system the changed rows beside the new ones, with the
--- removed rows struck through under the changed. Every row the data page holds
--- is drawn; a system starts folded.
+-- by the bot. The data nests area -> system -> subsystem -> table (one table of
+-- the game's data) -> row. The page draws, in order:
+--   * what the build brings: a card per new system and per new table;
+--   * a card per system, under its area, with its counts;
+--   * each area holding its systems, each system its tables and subsystems, and
+--     in each table the changed rows beside the new ones, with the removed rows
+--     struck through under the changed.
+-- A level holding one thing only is one fold named by its path
+-- (Sailing › Artifacts); a table alone in its place takes the place's name.
+-- Every row the data page holds is drawn; a system starts folded.
 --
 -- Called from Changelog/<build> as {{#invoke:Changelog|build|<build>}}.
 -- A cell is wikitext (a drawn item, a number through Numdisplay), so the whole
@@ -14,6 +20,8 @@ local STYLES = 'Template:Changelog/styles.css'
 
 -- A row's picture, where the data page names a file the wiki holds.
 local PICTURE = '[[File:%s|32px|link=]]'
+
+local PATH = ' › '
 
 -- mw.loadJsonData returns a read-only proxy whose # is 0.
 local function count(list)
@@ -34,8 +42,34 @@ local function counted(new, changed, removed)
 	return table.concat(parts, ' · ')
 end
 
-local function tally(system)
-	return count(system.new), count(system.changed), count(system.removed)
+local function tables_said(n)
+	return n == 1 and '1 table' or n .. ' tables'
+end
+
+-- What a system or subsystem holds, in order: its own tables, then its subsystems.
+local function children(node)
+	local out = {}
+	for _, one in ipairs(node.tables or {}) do
+		table.insert(out, { table = one })
+	end
+	for _, one in ipairs(node.subsystems or {}) do
+		table.insert(out, { node = one })
+	end
+	return out
+end
+
+-- New, changed and removed rows, and the tables, under a table or a node.
+local function tally(item)
+	if item.table then
+		local one = item.table
+		return count(one.new), count(one.changed), count(one.removed), 1
+	end
+	local new, changed, removed, tables = 0, 0, 0, 0
+	for _, kid in ipairs(children(item.node)) do
+		local a, c, r, t = tally(kid)
+		new, changed, removed, tables = new + a, changed + c, removed + r, tables + t
+	end
+	return new, changed, removed, tables
 end
 
 local function cell(text)
@@ -73,8 +107,8 @@ local function badge(parent, text)
 	parent:tag('span'):addClass('cl-badge'):wikitext(text)
 end
 
--- A row's tag says it is new only inside a system that was already there: in a
--- system the build brings, every row is new and the system's badge says so.
+-- A row's tag says it is new only inside a table that was already there: in a
+-- table the build brings, every row is new and the table's badge says so.
 local function rows(parent, list, side, heading, tagged)
 	local n = count(list)
 	if n == 0 then
@@ -102,24 +136,43 @@ local function rows(parent, list, side, heading, tagged)
 	end
 end
 
-local function anchor(area, one)
-	return 'cl-' .. mw.uri.anchorEncode(area.name .. ' ' .. one.name)
+local function anchor(text)
+	return 'cl-' .. mw.uri.anchorEncode(text)
 end
 
-local function system(parent, area, one)
-	local new, changed, removed = tally(one)
-	local box = parent:tag('div'):addClass('cl-system mw-collapsible mw-collapsed'):attr('id', anchor(area, one))
-	if one.arrived then
+-- Where a fold is linked to: a table by its full name, a system or subsystem by
+-- its area and name, so a system and a table of one name do not share an id.
+local function id_of(area, item)
+	if item.table then
+		return anchor(item.table.table)
+	end
+	return anchor(area .. ' ' .. item.node.name)
+end
+
+-- A fold's head: its name, the badge for what the build brings, its counts.
+-- ``ids`` are the anchors of the levels it stands for; the first is its own.
+local function fold(parent, ids, title, said, counts, level)
+	local box = parent:tag('div'):addClass('cl-fold cl-' .. level .. ' mw-collapsible mw-collapsed'):attr('id', ids[1])
+	if said then
 		box:addClass('cl-arrived')
 	end
-	local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
-	head:wikitext(one.name .. ' ')
-	if one.arrived then
-		badge(head, 'NEW SYSTEM')
+	for at = 2, #ids do
+		box:tag('span'):attr('id', ids[at])
 	end
-	head:tag('span'):addClass('cl-count'):wikitext(counted(new, changed, removed))
-	-- A system with rows on one side only gives that side the whole width.
-	local cols = box:tag('div'):addClass('mw-collapsible-content cl-cols')
+	local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
+	head:wikitext(title .. ' ')
+	if said then
+		badge(head, said)
+	end
+	head:tag('span'):addClass('cl-count'):wikitext(counts)
+	return box:tag('div'):addClass('mw-collapsible-content')
+end
+
+-- A table's rows: changed and removed on the left, new on the right.
+local function columns(parent, one)
+	local new, changed, removed = count(one.new), count(one.changed), count(one.removed)
+	local cols = parent:tag('div'):addClass('cl-cols')
+	-- A table with rows on one side only gives that side the whole width.
 	if new == 0 or changed + removed == 0 then
 		cols:addClass('cl-one')
 	end
@@ -131,11 +184,69 @@ local function system(parent, area, one)
 	if new > 0 then
 		rows(cols:tag('div'):addClass('cl-col'), one.new, 'new', 'New', not one.arrived)
 	end
-	return new, changed, removed
 end
 
-local function systems_said(n)
-	return n == 1 and '1 new system' or n .. ' new systems'
+local function level_of(item, top)
+	if item.table then
+		return 'table'
+	end
+	return top and 'system' or 'subsystem'
+end
+
+-- What the build brings, said once: on the highest level it is true of.
+local function brought(item, parent_arrived, level)
+	local arrived = item.table and item.table.arrived or item.node and item.node.arrived
+	if not arrived or parent_arrived then
+		return nil
+	end
+	if level == 'table' then
+		return 'NEW TABLE'
+	end
+	return level == 'system' and 'NEW SYSTEM' or 'NEW'
+end
+
+-- A system, a subsystem or a table under its title. A level holding one thing
+-- only hands its title, badge and anchor down instead of drawing a fold.
+local function draw(parent, area, item, title, parent_arrived, level, said, ids)
+	said = said or brought(item, parent_arrived, level)
+	ids = ids or {}
+	table.insert(ids, id_of(area, item))
+	local arrived = parent_arrived or said ~= nil
+	if item.node then
+		local kids = children(item.node)
+		if #kids == 1 then
+			local kid = kids[1]
+			local deeper = kid.node and (title .. PATH .. kid.node.name) or title
+			local below = level_of(kid, false)
+			return draw(parent, area, kid, deeper, arrived, below, said or brought(kid, arrived, below), ids)
+		end
+	end
+	local new, changed, removed, tables = tally(item)
+	local counts = counted(new, changed, removed)
+	if item.table then
+		columns(fold(parent, ids, title, said, counts, level), item.table)
+		return
+	end
+	local content = fold(parent, ids, title, said, tables_said(tables) .. ' · ' .. counts, level)
+	for _, kid in ipairs(children(item.node)) do
+		draw(content, area, kid, kid.table and kid.table.name or kid.node.name, arrived, level_of(kid, false))
+	end
+end
+
+-- Every new system and every new table or subsystem in a system that was
+-- there, for the cards at the top.
+local function arrivals(area, item, parent_arrived, found, level)
+	local said = brought(item, parent_arrived, level)
+	if said then
+		local name = item.table and item.table.table or item.node.name
+		table.insert(found, { area = area, id = id_of(area, item), name = name, item = item, said = said })
+		return
+	end
+	if item.node then
+		for _, kid in ipairs(children(item.node)) do
+			arrivals(area, kid, parent_arrived, found, level_of(kid, false))
+		end
+	end
 end
 
 function p.build(frame)
@@ -143,41 +254,54 @@ function p.build(frame)
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
 	local root = mw.html.create('div'):addClass('cl-page')
 	root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
-	local arrivals = root:tag('div'):addClass('cl-arrivals')
+	local news = root:tag('div'):addClass('cl-arrivals')
 	local picker = root:tag('div'):addClass('cl-picker')
-	local arrived = 0
+	local found = {}
 	for _, area in ipairs(data.areas) do
-		local id = 'cl-' .. mw.uri.anchorEncode(area.name)
+		local id = anchor(area.name)
 		local box = root:tag('div'):addClass('cl-area mw-collapsible'):attr('id', id)
 		local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 		local content = box:tag('div'):addClass('mw-collapsible-content')
-		local new, changed, removed, here = 0, 0, 0, 0
-		for _, one in ipairs(area.systems) do
-			local a, c, r = system(content, area, one)
-			new, changed, removed = new + a, changed + c, removed + r
-			if one.arrived then
-				here = here + 1
-				if arrived == 0 then
-					arrivals:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')
+		local group = picker:tag('div'):addClass('cl-group')
+		group:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. id .. '|' .. area.name .. ']]')
+		local cards = group:tag('div'):addClass('cl-cards')
+		local new, changed, removed, tables = 0, 0, 0, 0
+		for _, system in ipairs(area.systems) do
+			local item = { node = system }
+			if system.name == area.name then
+				-- A system named as its area (Items, Cards) is the area itself.
+				for _, kid in ipairs(children(system)) do
+					draw(content, area.name, kid, kid.table and kid.table.name or kid.node.name, false, level_of(kid, true))
 				end
-				arrived = arrived + 1
-				local card = arrivals:tag('div'):addClass('cl-card cl-card-arrived')
-				card:wikitext('[[#' .. anchor(area, one) .. '|' .. one.name .. ']]')
-				card:tag('div'):addClass('cl-count'):wikitext(area.name .. ' · ' .. counted(tally(one)))
+			else
+				draw(content, area.name, item, system.name, false, 'system')
 			end
+			arrivals(area.name, item, false, found, 'system')
+			local a, c, r, t = tally(item)
+			new, changed, removed, tables = new + a, changed + c, removed + r, tables + t
+			local card = cards:tag('div'):addClass('cl-card')
+			if system.arrived then
+				card:addClass('cl-card-arrived')
+			end
+			card:wikitext('[[#' .. id_of(area.name, item) .. '|' .. system.name .. ']]')
+			if system.arrived then
+				badge(card, 'NEW')
+			end
+			card:tag('div'):addClass('cl-count'):wikitext(tables_said(t) .. ' · ' .. counted(a, c, r))
 		end
-		local said = counted(new, changed, removed)
 		head:wikitext(area.name .. ' ')
-		if here > 0 then
-			badge(head, systems_said(here))
+		local systems = count(area.systems)
+		local said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. tables_said(tables)
+		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(new, changed, removed))
+	end
+	if #found > 0 then
+		news:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')
+		for _, one in ipairs(found) do
+			local card = news:tag('div'):addClass('cl-card cl-card-arrived')
+			card:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+			badge(card, one.said)
+			card:tag('div'):addClass('cl-count'):wikitext(one.area .. ' · ' .. counted(tally(one.item)))
 		end
-		head:tag('span'):addClass('cl-count'):wikitext(said)
-		local card = picker:tag('div'):addClass('cl-card')
-		card:wikitext('[[#' .. id .. '|' .. area.name .. ']]')
-		if here > 0 then
-			badge(card, systems_said(here))
-		end
-		card:tag('div'):addClass('cl-count'):wikitext(said)
 	end
 	local styles = frame:extensionTag('templatestyles', '', { src = STYLES })
 	return styles .. frame:preprocess(tostring(root))
