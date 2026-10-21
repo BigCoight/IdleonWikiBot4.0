@@ -28,3 +28,11 @@ def test_beanstalk_foods_and_stacks(extracted: Callable[[str], Version]) -> None
     assert (bonuses[0]["unit"], bonuses[1]["unit"]) == ("%", "")
     cheese = next(one for one in foods if one["food"] == "Golden Cheese")
     assert cheese["effect"] == "Claiming AFK gains levels up shrines [% faster."
+
+
+def test_the_golden_food_multiplier_is_a_named_stat_with_its_sources(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    stat = Source.for_version(extracted("1.23")).repo(StatBonusRepo).get("GoldFoodBonuses.GfoodBonusMULTI")
+    assert stat is not None and stat.name == "Golden Food Bonus"
+    assert len({one.term for one in stat.grants}) > 10

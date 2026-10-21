@@ -76,3 +76,20 @@ def test_the_vault_rule_and_each_tower_base_are_read(build: Source) -> None:
         169, 40, "bon_u", 10, 2)
     assert {one.base: [source.get("adds") for source in one.sources if "mastery" in source] for one in rules.towers} == {
         50: [30], 101: [100], 15: [35], 100: [100]}
+
+
+def test_the_exotic_limit_is_its_base_and_every_named_source(build: Source) -> None:
+    held = max_level(build, "FarmingStuffs.ExoticPurchasesAllowed")
+    assert held["base"] > 0 and held["sources"] and "unread" not in held
+    assert all(one["name"] and one["most"] is not None for one in held["sources"])
+    assert held["most"] == held["base"] + sum(one["most"] for one in held["sources"])
+    # A source the code multiplies adds that many times what it gives.
+    assert any(one["times"] > 1 and one["most"] == one["times"] for one in held["sources"])
+
+
+def test_a_gambit_bonus_that_grows_with_points_has_no_top(build: Source) -> None:
+    held = max_level(build, "Holes2.Gambit_SummoningDoublersLeft")
+    grows = [one for one in held["sources"] if one.get("grows")]
+    assert grows and all(one["most"] is None for one in grows)
+    assert held["most"] is None
+    assert any(one["system"] == "Event Shop" and one["most"] == one["times"] for one in held["sources"])

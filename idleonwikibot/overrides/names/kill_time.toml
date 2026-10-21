@@ -1,0 +1,37 @@
+# The wiki's words for the places the `kill_time` code fact reads.
+#
+# WRITTEN BY CODE: no. A person names each place from the game's code.
+#
+# A kill clause hands seconds to a screen's elapsed counter (`AFKcode`), and the
+# screen adds that counter to each `spend` below. The code names these places by
+# where it writes them, so the wiki's name is kept here. `word` is the word the
+# talent's own text uses for the place, where it names one: a note says which
+# places the text leaves out. A `caller` is where a kill reaches `MonsterKill`.
+#
+# Checked on every build: a place the fact reads with no entry here, or an entry
+# naming a place the fact no longer reads, refuses the talent page.
+
+[[spend]]
+afk = "Pets"
+code = "Territory[i][0]"
+name = "Spice Territories"
+
+[[spend]]
+afk = "Pets"
+code = "OptionsListAccount[87]"
+name = "the egg incubator"
+word = "incubator"
+
+[[spend]]
+afk = "Pets"
+code = "Breeding[round(this._DN2 + 13)][this._DN3]"
+name = "Fenceyard breedability"
+
+[[spend]]
+afk = "Pets"
+code = "Breeding[round(this._DN2 + 22)][this._DN3]"
+name = "shiny progress"
+
+[[caller]]
+code = "ActorEvents_1._event_KILL"
+name = "a monster killed on the map"

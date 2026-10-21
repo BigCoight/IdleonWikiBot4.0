@@ -1,0 +1,70 @@
+"""The generated notes a page shows where the game's text and the game's effect disagree.
+
+A page shows the effect the code applies, keeps the game's words, and carries
+one of these notes: what the text says, what the code does, and the rule. Each
+is written from data, never by hand, so it follows the game from build to build.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from typing import Any
+
+from idleonwikibot.core.bonuses.text_effect import ALL_STATS, MULTIPLIER, Mismatch
+from idleonwikibot.models.world4.kill_time import KillTime
+from idleonwikibot.repos.overrides import load
+
+
+def listed(names: Iterable[str]) -> str:
+    """``a``, ``a and b``, ``a, b and c``."""
+    items = list(names)
+    if len(items) < 2:  # noqa: PLR2004 -- one name stands alone
+        return "".join(items)
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def mismatch_note(found: Mismatch) -> str:
+    """The note for a row :mod:`core.bonuses.text_effect` reports."""
+    if found.kind == MULTIPLIER:
+        return ("The game shows this value as a multiplier, but its code applies it as a percentage: "
+                "×(1 + value/100).")
+    if found.kind == ALL_STATS:
+        reached = listed(found.reaches) or "none of them"
+        return f"The game's text says All Stats; its code adds it to {reached} of STR, AGI, WIS and LUK."
+    raise ValueError(f"no note for a {found.kind!r} mismatch")
+
+
+def _names(kind: str) -> list[dict[str, Any]]:
+    return list(load("kill_time").get(kind, []))
+
+
+def kill_time_notes(fact: KillTime, texts: Mapping[int, str]) -> dict[int, str]:
+    """Each talent of ``fact`` whose text names fewer places than its time reaches, with its note.
+
+    ``texts`` is each talent's enhancement text by id. The places are named in
+    ``overrides/names/kill_time.toml``.
+
+    Raises:
+        ValueError: If the fact reads a place or caller the overrides do not name, or the
+            overrides name one the fact no longer reads.
+    """
+    spends = {(str(one["afk"]), str(one["code"])): one for one in _names("spend")}
+    callers = {str(one["code"]): str(one["name"]) for one in _names("caller")}
+    read = {(afk, code) for afk, codes in fact.spends.items() for code in codes}
+    unnamed = sorted(read - set(spends)) + sorted(set(fact.callers) - set(callers))
+    stale = sorted(set(spends) - read) + sorted(set(callers) - set(fact.callers))
+    if unnamed or stale:
+        raise ValueError(f"kill_time.toml: name {unnamed} and drop {stale}")
+    notes: dict[int, str] = {}
+    for skip in fact.skips:
+        text = texts.get(skip.talent, "").lower()
+        places = [spends[(skip.afk, code)] for code in fact.spends[skip.afk]]
+        named = [str(one["name"]) for one in places if one.get("word") and str(one["word"]) in text]
+        if len(named) == len(places):
+            continue
+        said = f"the text names only {listed(named)}" if named else "the text names none of them"
+        notes[skip.talent] = (
+            f"In the game's code these {skip.seconds:g} sec advance {listed(str(one['name']) for one in places)};"
+            f" {said}. Only {listed(callers[one] for one in fact.callers)} counts, not AFK kills."
+        )
+    return notes

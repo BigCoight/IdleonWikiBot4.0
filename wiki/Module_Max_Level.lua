@@ -6,6 +6,7 @@
 --   {{#invoke:Max Level|most|subject=Divinity|name=blessing}}   -> the max with every source at its most, or "no cap"
 --   {{#invoke:Max Level|applies|subject=CoralReef|name=coral}}   -> what the cap reaches, where only some: "Pillar Coral"
 --   {{#invoke:Max Level|table|...|applies=Coral Type}}   -> the table names what the cap reaches in a column of that head
+--   {{#invoke:Max Level|table|...|total=Total}}   -> the last row's name, for a sum that is no max level
 --
 -- The subject publishes `max_levels` values, one entry per max level (`name`): its base, its
 -- most (empty where a source has no cap) and each source with its system, its page, the
@@ -42,6 +43,8 @@ local function adds(one, short)
         return text
     elseif one.approaches then
         return "approaching +" .. number(one.approaches)
+    elseif one.grows then
+        return "grows with " .. one.grows
     end
     return ""
 end
@@ -116,7 +119,8 @@ function p.table(frame)
         most = held.adds and ("own + " .. number(held.adds)) or "no cap"
     end
     rows[#rows + 1] = { key = "max", cells = {
-        source = BOLD .. "Max level" .. BOLD, applies = applies, system = "", adds = base, most = BOLD .. most .. BOLD } }
+        source = BOLD .. ((frame.args.total and frame.args.total ~= "") and frame.args.total or "Max level") .. BOLD,
+        applies = applies, system = "", adds = base, most = BOLD .. most .. BOLD } }
     -- The rows a rule reaches where it reaches only some, or the ones it leaves out.
     for _, part in ipairs({ { "appliesTo", "Applies to" }, { "exemptNames", "Not raised" } }) do
         local listed = list(held[part[1]])

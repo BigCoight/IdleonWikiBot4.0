@@ -3,7 +3,13 @@
 - **Fish** (`CoralReefFishRepo`, `MapNameRepo`): each reef fish, the POW it
   needs (a mantissa and a power of ten in the game) and the map its cage is on.
 - **Coral Kid** (`CoralKidUpgradeRepo`, `CoralRulesFacts`): each upgrade's text,
-  and from the game's code its cost, cost growth, bonus curve and unlock.
+  and from the game's code its cost, cost growth, bonus curve and unlock; the
+  Singularity Mode upgrades (from ``kid_singularity_from``, paid in Singularity
+  Spirals) in ``singularity``, numbered from 1 as its screen shows them.
+- **Transmute** (``singularity`` values, ``singularity_rules``): the Singularity
+  Spirals a Transmute gives, as a calculator formula of the page's Divinity PTS,
+  active kills, hours of Time Elapsed and the level of the upgrade that raises
+  its base (the bonus flow's ``MenagerieStuff.CK_BaseValue``).
 - **Dancing Coral** (`DancingCoralUpgradeRepo`, `CoralRulesFacts`): each coral's cost,
   bonus text, amount per level, the shrine it raises and by how many levels,
   and the shrine level its bonus counts from.
@@ -28,21 +34,25 @@ from typing import Any
 
 from idleonwikibot.core.wiki.animation_files import wiki_file_of
 from idleonwikibot.core.wiki.asset_files import asset_file
-from idleonwikibot.core.wiki.cost_formula import geometric
+from idleonwikibot.core.wiki.cost_formula import check, folded, geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.facts.misc.game_math import GAME_MATH
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.facts.world7.menagerie_max_levels import (
     CORAL_RULE,
     MENAGERIE_MAX_LEVELS,
 )
+from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_swap_facts import CoralKidSwapFacts
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
@@ -183,6 +193,16 @@ def _dancing(source: Source) -> list[dict[str, Any]]:
 #: Fish i is drawn by the game as its Fishie<i> animation, as the export writes it.
 FISH_SPIN = "Scenery/Sprites/Scenery3/Fishie{}.gif"
 #: Each coral's name on the wiki, by its place: the game draws corals only as pictures and names none.
+#: What the Transmute reads, as the page's calculator fields: Divinity PTS, the active kills and the
+#: hours of Time Elapsed it counts; and the field for the level of the upgrade raising its base.
+TRANSMUTE_READS = {"Divinity[24]": "divinityPts", "OptionsListAccount[623]": "activeKills",
+                   "OptionsListAccount[624]": "timeElapsed"}
+TRANSMUTE_LEVEL = "transmuteLevel"
+#: The bonus flow's rule for the Transmute's base, which names the upgrade raising it.
+TRANSMUTE_BASE = "MenagerieStuff.CK_BaseValue"
+#: The item a Singularity Mode upgrade is paid in (``CoralKidUpgCost`` from ``kid_singularity_from`` on).
+SPIRAL = "CKsing"
+
 CORAL_NAMES = {0: "Brain Coral", 1: "Carnation Coral", 2: "Anemone Coral", 3: "Pillar Coral", 4: "Paragorgia Coral"}
 
 
@@ -222,6 +242,7 @@ class CoralReef(Subject):
     fish = Table("fish_rows", key="index", files={"image_file": "{fish_picture}", "coral_file": "{coral_picture}"})
     # A note's `after` is a line under the game's text.
     kid = Table("kid_rows", key="number")
+    singularity = Table("singularity_rows", key="number", values="transmute_values")
     dancing = Table("dancing_rows", key="number")
     corals = Table("coral_list", key="index", notes=False, files={"file": "{coral_picture}"})
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
@@ -249,7 +270,49 @@ class CoralReef(Subject):
     def coral_picture(self, one: dict[str, Any]) -> str:
         return coral_file(int(one["index"]))
 
+    def _singularity_from(self) -> int | None:
+        rules = self.source.repo(published(CORAL_RULES)).row()
+        return None if rules is None else rules.kid_singularity_from
+
     def kid_rows(self) -> list[dict[str, Any]]:
+        """The Divinity upgrades: every upgrade before Singularity Mode's."""
+        first = self._singularity_from()
+        return [one for one in self._kid_rows() if first is None or one["number"] <= first]
+
+    def singularity_rows(self) -> list[dict[str, Any]]:
+        """The Singularity Mode upgrades, numbered from 1, their cost in Singularity Spirals."""
+        first = self._singularity_from()
+        if first is None:
+            return []
+        spiral = self.source.item_name(SPIRAL)
+        return [{**one, "number": one["number"] - first, "cost_unit": spiral}
+                for one in self._kid_rows() if one["number"] > first]
+
+    def transmute_values(self) -> dict[str, Any]:
+        """The Transmute's Singularity Spirals as a formula of the page's fields (``formula``,
+        floored as a Transmute gives them), and the Singularity upgrade whose level is the fourth
+        (``raisedBy``); None before Singularity Mode."""
+        kid = self.source.repo(CoralKidUpgradeRepo)
+        rules, first = kid.rules(SINGULARITY_RULES), self._singularity_from()
+        if rules is None or first is None:
+            return {"transmute": None}
+        helpers = needs(kid.rules(GAME_MATH), "the game_math_rules code fact")
+        stat = needs(self.source.repo(StatBonusRepo).get(TRANSMUTE_BASE), "the Transmute's base in the bonus flow")
+        grant = stat.grants[0]
+        coral = needs(self.source.repo(published(CORAL_RULES)).row(), "the coral_rules code fact")
+        per = needs(coral.kid_bonuses[int(grant.key)].per, "the Transmute base upgrade's amount a level")
+        raised = grant.term.replace("'", '"').replace(", ", ",")
+
+        def written(key: str, terms: dict[str, str | float]) -> str:
+            rule = rules[key]
+            return level_formula(rule.expression, terms, rule.inputs, (0, 0), helpers=helpers)
+
+        parts = {name: f"({written(name, {**TRANSMUTE_READS, raised: f'({per} * {TRANSMUTE_LEVEL})'})})"
+                 for name in ("CK_BaseValue", "CK_KillMulti", "CK_TimeMulti")}
+        total = written("CK_TotalValue", {f'MenagerieStuff("{name}",0,0)': part for name, part in parts.items()})
+        return {"transmute": {"formula": check(folded(f"floor({total})")), "raisedBy": int(grant.key) - first + 1}}
+
+    def _kid_rows(self) -> list[dict[str, Any]]:
         out = []
         for one in _kid(self.source):
             unlock = "cost" if one.get("unlockCost") else "level" if one.get("unlockLevel") else None

@@ -13,7 +13,10 @@ Per world, the areas in the game's order, each with:
   to an area whose own exit into this one asks for kills is the way the player
   came, and an exit to a map that is no area (a town) is too, unless it asks for
   kills. An exit whose destination no map has is kept only where it asks for
-  kills, without a destination.
+  kills, without a destination. **An exit a character lock guards is kept**
+  wherever it leads;
+- **its character lock** (`MapCharacterLockRepo`): how many characters must each
+  clear the area before its first portal opens, and where that portal leads.
 
 An area is a map with a target; towns and the character screen are not.
 **Areas are listed in walking order**: per world, from its first area in the
@@ -34,10 +37,14 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS
+
+#: The portal a character lock holds shut: the map's first.
+LOCKED_PORTAL = 0
 
 #: What a target that is no target is written as.
 NONE = ("", "_", "Blank")
@@ -59,6 +66,7 @@ def _areas(source: Source) -> list[dict[str, Any]]:
     for leaving in source.repo(MapExitRepo).as_list:
         exits[leaving.map].append(leaving)
     gated_into = {(way.map, way.to_map) for group in exits.values() for way in group if way.requirement is not None}
+    locks = {int(key): int(one.characters) for key, one in source.repo(MapCharacterLockRepo).items()}
 
     # A map the game names a placeholder (``fillername``) is not one a player reaches.
     areas = {int(one.id) for one in maps if str(one.enemy) not in NONE and monsters.get(str(one.enemy)) is not None
@@ -78,13 +86,15 @@ def _areas(source: Source) -> list[dict[str, Any]]:
                 targets.append(_said(side.name))
         leads = []
         for way in sorted(exits.get(int(one.id), []), key=lambda way: way.exit):
-            if way.to_map is not None and (way.to_map, int(one.id)) in gated_into:
+            locked = locks.get(int(one.id)) if way.portal_id == LOCKED_PORTAL else None
+            if locked is None and way.to_map is not None and (way.to_map, int(one.id)) in gated_into:
                 continue
-            if way.requirement is None and (way.to_map is None or way.to_map not in areas):
+            if locked is None and way.requirement is None and (way.to_map is None or way.to_map not in areas):
                 continue
             leads.append({
                 "to": _said(maps[way.to_map].name) if way.to_map is not None else None,
                 "kills": way.requirement or 0,
+                **({"characters": locked} if locked else {}),
             })
         out.append({
             "map": int(one.id), "name": _said(one.name), "world": _said(one.world), "kind": kind,
@@ -108,7 +118,8 @@ def _walked(areas: list[dict[str, Any]]) -> list[dict[str, Any]]:
             seen.add(one["map"])
             out.append(one)
             onward = [by_name[way["to"]] for way in sorted(one["exits"], key=lambda way: way["kills"])
-                      if way["to"] in by_name and by_name[way["to"]]["world"] == one["world"]]
+                      if way["to"] in by_name and by_name[way["to"]]["world"] == one["world"]
+                      and by_name[way["to"]]["map"] != one["map"]]
             stack.extend(onward)
 
     for world in dict.fromkeys(one["world"] for one in areas):
@@ -156,5 +167,8 @@ class PortalRequirements(Subject):
                     "mob_amount": _figure(one["amount"]) if skill is None and one["amount"] is not None else None,
                     "reqs": [_figure(way["kills"]) for way in one["exits"]],
                     "leads": [way["to"] or "NULL" for way in one["exits"]],
+                    "characters": next((way["characters"] for way in one["exits"] if "characters" in way), None),
+                    "characters_to": next((way["to"] for way in one["exits"] if "characters" in way), None)
+                    if len(one["exits"]) > 1 else None,
                 })
         return out

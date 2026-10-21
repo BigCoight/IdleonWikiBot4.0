@@ -11,6 +11,7 @@ from collections.abc import Iterator
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
@@ -95,9 +96,22 @@ def test_every_enhancement_grant_names_a_talent_the_threshold_fact_holds(builds:
         assert all(grant.via_argument.isdigit() and int(grant.via_argument) in held for grant in grants)
 
 
-def test_every_tier_names_an_enhanced_talent_and_no_text_holds_a_mark(builds: list[Source]) -> None:
+def _talent_rows(builds: list[Source]) -> list[list[dict]]:
+    """The talent rows of each build that holds every fact the talent page reads; a build extracted before
+    a fact existed is left out, as its page would be."""
+    found = []
     for source in builds:
-        rows = talent_rows(source)
+        try:
+            found.append(talent_rows(source))
+        except FactMissing:
+            continue
+    if not found:
+        pytest.skip("no extracted build holds every fact the talent page reads")
+    return found
+
+
+def test_every_tier_names_an_enhanced_talent_and_no_text_holds_a_mark(builds: list[Source]) -> None:
+    for rows in _talent_rows(builds):
         enhanced = {row["name"] for row in rows if "enhancedAt" in row}
         tiers = [feed["tier"] for row in rows for feed in row.get("feeds", []) if "tier" in feed]
         assert tiers
@@ -106,7 +120,7 @@ def test_every_tier_names_an_enhanced_talent_and_no_text_holds_a_mark(builds: li
 
 
 def test_a_stat_both_bonuses_add_to_lists_bonus_1_first(builds: list[Source]) -> None:
-    for source in builds:
-        for row in talent_rows(source):
+    for rows in _talent_rows(builds):
+        for row in rows:
             plain = [(feed["stat"], feed["bonus"]) for feed in row.get("feeds", []) if "tier" not in feed and "bonus" in feed]
             assert plain == sorted(plain)

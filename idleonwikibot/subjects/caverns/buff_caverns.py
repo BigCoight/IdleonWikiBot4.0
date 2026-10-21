@@ -7,14 +7,20 @@ repositories.
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, folded
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import needs
+from idleonwikibot.facts.misc.game_math import GAME_MATH
 from idleonwikibot.facts.world5.hole.bell_method_odds import BELL_METHOD_ODDS
+from idleonwikibot.facts.world5.hole.gambit_rules import GAMBIT_RULES
 from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world5.hole.bell_action_repo import BellActionRepo
 from idleonwikibot.repos.world5.hole.bell_bonus_repo import BellBonusRepo
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
@@ -175,20 +181,39 @@ RUPIES = [
 ]
 
 
+#: The terms the Gambit's rules read: the player's Gambit Points, the tutorial's scene, and bonus
+#: ``t``'s value and whether it grows (its ``HolesInfo[71]`` fields 0 and 1).
+GAMBIT_POINTS, TUTORIAL = 'Holes("GambitPts",777,0)', 'engine.getCurrentSceneName().indexOf("Tutorial")'
+GAMBIT_FIELD = 'CustomLists.h.HolesInfo[71][{at}].split("|")[{field}]'
+
+
 def gambit_rows(source: Source) -> list[dict[str, Any]]:
-    """The Gambit's bonuses and the points each needs (``GambitPtsREQ``:
-    ``2000 + 1000 * (t + 1) * (1 + t / 5) * 1.26 ** t``)."""
-    return [
-        {
+    """The Gambit's bonuses, the points each needs (``GambitPtsREQ``) and the bonus at the page's
+    ``gambitPoints`` (``atPoints``, ``GambitBonuses`` outside the tutorial, in the calculator's language)."""
+    bonuses = source.repo(GambitBonusRepo)
+    rules = needs(bonuses.rules(GAMBIT_RULES), "the gambit_rules code fact")
+    helpers = needs(bonuses.rules(GAME_MATH), "the game_math_rules code fact")
+    out = []
+    for one in bonuses.as_list:
+        need = rules["GambitPtsREQ"].run(one.index, 0)
+        terms: dict[str, str | float] = {
+            GAMBIT_POINTS: "gambitPoints", 'Holes("GambitPtsREQ",t,0)': need, TUTORIAL: -1,
+            GAMBIT_FIELD.format(at=one.index, field=0): float(one.value),
+            GAMBIT_FIELD.format(at=one.index, field=1): float(one.grows_with_points),
+        }
+        bonus = rules["GambitBonuses"]
+        out.append({
             "bonus": one.index,
-            "points": round(2000 + 1000 * (one.index + 1) * (1 + one.index / 5) * 1.26**one.index),
+            # The game compares the points with the need itself: the least whole points reaching it.
+            "points": math.ceil(need),
             "value": number(one.value),
             "grows": one.grows_with_points,
             "text": said(game(one.description)),
             "note": "" if one.note is None else said(game(one.note)),
-        }
-        for one in source.repo(GambitBonusRepo).as_list
-    ]
+            "atPoints": check(folded(level_formula(bonus.expression, terms, bonus.inputs, (one.index, 0),
+                                                   helpers=helpers))),
+        })
+    return out
 
 
 def bell_action_rows(source: Source) -> list[dict[str, Any]]:

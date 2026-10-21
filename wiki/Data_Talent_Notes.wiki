@@ -98,7 +98,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Void Trial Rerun|note=<table class='wikitable mw-collapsible mw-collapsed'>
 <tr><th style='width:90%;'>Warning</th></tr>
 <tr><td>Using this skill will set all kills on your VoidWalker to 2 million, but only for mob portals you opened on your '''other''' characters, this means you will gain access to all maps your other characters can access.</br>Kills on portals whose requirement are above 2 million kills will be set to that number instead of 2 million.<tr><td>'''For example:''' The kills on the Green Mushrooms portal will be set to 2 million, but the kills on the Crawlers portal(whose kill requirement is 3M) will be set to 3M.</table>}}
-{{TalentNote|Whale Wallop|enhancement=Only active kills count, and the 50% chance time reduction applies to Fenceyard (shinies, breedability) and Spice Territories in addition to Eggs.}}
 {{TalentNote|Whirl|note=Can be upgraded with buying {{Icons|Upgrade Vault Massive Whirl|text='''Massive Whirl Upgrade'''}} from [[Upgrade Vault]]}}
 {{TalentNote|Worming Undercover|note='''This is an active, it must be equipped to your attack bar.'''}}
 {{TalentNote|Yea I Already Know|note='''Archer Specialized Skills: [[Smithing]], [[Catching]], and [[Trapping]].'''}}

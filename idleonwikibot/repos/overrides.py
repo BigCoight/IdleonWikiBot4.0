@@ -59,6 +59,8 @@ FOLDER_OF: dict[str, str] = {
     "bonus_fields": "names",
     "bonus_terms": "names",
     "unread_bonuses": "names",
+    "kill_time": "names",
+    "text_effect": "names",
     "code_grants": "names",
     "export_differences": "names",
     "item_routes": "names",

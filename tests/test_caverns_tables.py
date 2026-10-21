@@ -220,3 +220,18 @@ class TestRules:
         rewards = MonumentRewardRepo.load(version)
         assert raw(rewards.require("1:0").description) == "r10"
         assert rewards.require("1:0").monument_name == "Justice"
+
+
+def test_each_gambit_bonus_is_its_rule_at_the_pages_points(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.cost_formula import at
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.caverns.buff_caverns import gambit_rows
+
+    rows = gambit_rows(Source.for_version(extracted("1.23")))
+    needs = [one["points"] for one in rows]
+    assert needs == sorted(needs) and len(set(needs)) == len(needs)
+    for one in rows:
+        below, reached, far = (at(one["atPoints"], 0, {"gambitPoints": points})
+                               for points in (one["points"] - 1, one["points"], one["points"] * 100))
+        assert below == 0 and reached > 0
+        assert (far > reached) if one["grows"] or one["bonus"] == 0 else (far == reached)

@@ -45,6 +45,8 @@ class CoralRules(Model):
     kid_unlock_levels: list[float]
     kid_first_cost: Numeric
     kid_first_chance: Numeric
+    #: The first Singularity Mode upgrade: it and those after it cost Singularity Spirals.
+    kid_singularity_from: int | None = None
     shrine_levels: Numeric
     bonus_from: Numeric
     dancing_currencies: list[str]

@@ -157,3 +157,10 @@ def test_the_repositories_the_changelog_holds_back_are_listed() -> None:
     text = update_day.render(found)
     assert "## 3c. Repositories the changelog holds back: fix each before publishing it (1)" in text
     assert "- StatueFlairRepo: 1.23: `MenagerieStuff(...)` is not bound" in text
+
+
+def test_bonus_text_against_effect_rows_are_listed_as_part_3d() -> None:
+    found = update_day.Findings("1.23", "1.22")
+    found.text_effect = ["OneRepo 16 (multiplier read as a percentage): 'by {x', read in Drops"]
+    text = update_day.render(found)
+    assert "## 3d. Bonus text against effect: judge each in text_effect.toml (1)" in text and "'by {x'" in text

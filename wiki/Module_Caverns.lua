@@ -841,14 +841,20 @@ function p.collectibles(frame)
             { id = 'name', head = heads[1] }, { id = 'bonus', head = heads[2] }, { id = 'page', head = heads[3] } } })
 end
 
+-- The Gambit's bonuses, each with what it gives at the Total Gambit Points typed above the
+-- table (the data page's atPoints, the game's rule): "locked" below the points it needs.
 function p.gambitBonuses(frame)
     local rows = {}
-    for _, one in ipairs(T.rows('Caverns', 'gambit')) do
+    for k, one in ipairs(T.rows('Caverns', 'gambit')) do
         local text = T.glyphs(one.grows and said(one.text, nil, true) or said(one.text, one.value),
             'Caverns Gambit')
-        rows[#rows + 1] = { figure(one.points), text, said(one.note) }
+        local at = one.atPoints and T.formulaField({ id = 'gambit' .. k, nan = 'locked', shown = 'locked',
+            formula = 'ifless(gambitPoints, ' .. string.format('%.15g', one.points) .. ', NaN, ' .. one.atPoints .. ')' })
+        rows[#rows + 1] = { figure(one.points), text, said(one.note), at or '' }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Points', 'Bonus', 'Note' }, rows, 'gambitBonuses')
+    return T.pageInput({ name = 'gambitPoints', label = 'Total Gambit Points', min = 0 }) ..
+        drawn(frame, classOf(frame), frame.args.caption, { 'Points', 'Bonus', 'Note', 'At your points' }, rows,
+            'gambitBonuses')
 end
 
 function p.bellMethods(frame)

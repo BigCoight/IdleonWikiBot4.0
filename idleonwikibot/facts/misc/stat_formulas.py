@@ -78,6 +78,17 @@ SHARED_TOTALS: dict[str, tuple[str, str, str]] = {
         'a.engine.getGameAttribute("DNSM").h.AFKgainzzALL*a.engine.getGameAttribute("DNSM").h.AFKgainzzALLmulti'),
 }
 
+#: The totals a block keeps in a ``DNSM`` attribute, worked out in a local ahead of its
+#: branches, each kept as a rule of its own: block -> (the rule's key, the attribute).
+#: ``GoldFoodBonuses`` multiplies every golden food by ``GfoodBonusMULTI``, which no branch
+#: returns.
+KEPT_TOTALS: dict[str, tuple[str, str]] = {"GoldFoodBonuses": ("GfoodBonusMULTI", "GfoodBonusMULTI")}
+
+#: ``x.h.<attribute> = <local>``, and a local's declaration with its value.
+_KEPT = ("((assignment_expression left: (member_expression property: (property_identifier) @attribute)"
+         " right: (identifier) @local))")
+_DECLARED = "((variable_declarator name: (identifier) @name value: (_) @value))"
+
 #: Every ``_customBlock_<name> = function (...) {...}`` in the bundle, in one query.
 _FUNCTIONS = (
     "((assignment_expression left: (member_expression property: (property_identifier) @name)"
@@ -191,6 +202,18 @@ def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
     return found
 
 
+def kept_total(body: Node, source: bytes, attribute: str) -> str | None:
+    """The value of the local a block stores in ``attribute``, as the bundle writes it: the
+    declaration of that local nearest before the store. None where the block stores none."""
+    stores = [one for one in matches(body, _KEPT) if text_of(one["attribute"], source) == attribute]
+    if len(stores) != 1:
+        return None
+    local, at = text_of(stores[0]["local"], source), stores[0]["local"].start_byte
+    declared = [one["value"] for one in matches(body, _DECLARED)
+                if text_of(one["name"], source) == local and one["value"].end_byte <= at]
+    return text_of(max(declared, key=lambda one: one.start_byte), source) if declared else None
+
+
 def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object], dict[str, str]]:
     """Every readable branch of one block, and the reason each other one is not.
 
@@ -230,6 +253,13 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
         if before and isinstance(rule, dict):
             rule = {**rule, "statements": [*before, *rule.get("statements", [])]}
         rules[branch.key] = rule
+    if block in KEPT_TOTALS:
+        key, attribute = KEPT_TOTALS[block]
+        kept = kept_total(body, source, attribute)
+        if kept is None or key in rules:
+            refused[f"{block}.{key}"] = f"no one local stored in {attribute}, or {key} is a branch"
+        else:
+            rules[key] = {"inputs": [param], "statements": [], "expression": kept}
     if block in SHARED_TOTALS:
         key, donor, total = SHARED_TOTALS[block]
         if totals.get(donor) and key not in rules:
