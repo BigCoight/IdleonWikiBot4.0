@@ -245,3 +245,20 @@ def test_a_fill_rule_says_what_a_names_mark_stands_for() -> None:
     row = {"base": 4000, "step": 2000}
     assert cp._marked_by(rule, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of 4000 (+2000 each time)"
     assert cp._marked_by({}, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of {"
+
+
+def test_a_fact_the_older_code_lacks_is_new_code_and_does_not_hold() -> None:
+    problem = {"LegendTalentRepo": ["LegendTalentRepo: legend_talent_names is not in _customblocks; ..."]}
+    rows = {"LegendTalentRepo": 40}
+    lacking = cp.held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: True)
+    present = cp.held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    assert lacking == {}
+    assert present["LegendTalentRepo"].startswith("1.22: ")
+
+
+def test_a_fact_is_absent_from_code_holding_none_of_its_anchors() -> None:
+    from idleonwikibot.facts.registry import absent_from
+
+    assert absent_from("legend_talent_names", b"var a = 1;")
+    assert not absent_from("legend_talent_names", b'x = "Minehead_My_Beloved";')
+    assert not absent_from("no_such_fact", b"")

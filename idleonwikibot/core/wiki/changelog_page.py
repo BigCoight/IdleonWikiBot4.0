@@ -47,7 +47,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
@@ -72,6 +72,7 @@ from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.row_pictures import Pictures, RowPicture
+from idleonwikibot.facts.registry import absent_from
 from idleonwikibot.repos import overrides, places
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
@@ -83,6 +84,9 @@ MODULE = changes.MODULE
 #: the extract stage could not read, a rule reading a value nothing binds, or
 #: any refused read a repository reported for a row.
 BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}")
+
+#: A code fact a build could not read, named in a repository's problem.
+UNREAD_FACT = re.compile(r"(\w+) is not in _customblocks")
 
 #: A field name that says its value may be a probability.
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
@@ -297,6 +301,7 @@ def held(
     new_rows: Mapping[str, int],
     old_label: str,
     new_label: str,
+    old_lacks: Callable[[str], bool] = lambda fact: False,
 ) -> dict[str, str]:
     """Gameplay repositories whose changes are not the game's, each with its reason.
 
@@ -305,12 +310,19 @@ def held(
     fail there by nature, and every row it has is news (the Luminous Menagerie
     on 1.23, whose rules 1.22 does not hold).
 
+    **A code fact the older build's code does not hold is new code, not a
+    failure** (``old_lacks``: none of the fact's anchors is in that build): the
+    repository is compared as each build reads it, and the fields the fact gives
+    show as new. A fact whose anchor is there and that still did not read is a
+    read failure and holds the repository.
+
     Args:
         names: The repositories the comparison touched; only gameplay ones are asked about.
         old_problems: Each repository's problems on the older build.
         new_problems: The same on the newer.
         old_rows: Each repository's row count on the older build.
         new_rows: The same on the newer.
+        old_lacks: Whether the older build's code holds none of a fact's anchors, by fact name.
     """
     found: dict[str, str] = {}
     for name in sorted(set(names) & gameplay()):
@@ -321,7 +333,11 @@ def held(
         if old_rows.get(name):
             sides.insert(0, (old_label, old_problems))
         for label, problems in sides:
-            broken = [one for one in problems.get(name, ()) if BROKEN.search(one)]
+            broken = [
+                one for one in problems.get(name, ())
+                if BROKEN.search(one)
+                and not (label == old_label and (fact := UNREAD_FACT.search(one)) and old_lacks(fact.group(1)))
+            ]
             if broken:
                 found[name] = f"{label}: {broken[0]}"
                 break
@@ -744,7 +760,11 @@ def build(report: Changelog, names: Names, pictures: Pictures | None = None) -> 
     old, new = problems_of(report.old), problems_of(report.new)
     touched = [one.name for one in diff.repos if one.touched]
     old_rows = row_counts(report.old)
-    held_back = held(touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label)
+    source = report.old.archive.read_bundle(report.old.entry.sha256) if report.old.has_bundle and report.old.archive else b""
+    held_back = held(
+        touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label,
+        old_lacks=lambda fact: bool(source) and absent_from(fact, source),
+    )
     arrived = frozenset(name for name in touched if not old_rows.get(name))
     built = data_page(
         report.pages(value_limit=None, names=names),

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from difflib import SequenceMatcher
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -218,11 +219,96 @@ def _bodies(
     return {key: new[key] if key in new else old[key] for key in keys if key in old or key in new}
 
 
+#: A removed row of a table keyed by position keeps its old position under this prefix,
+#: so it is never taken for the new row now at that position.
+OLD_POSITION = "old "
+
+
+def _positional(*sides: Mapping[str, Any]) -> bool:
+    """Whether every key on both sides is a position (``"0"``, ``"1"``, ...)."""
+    return all(key.isdigit() for side in sides for key in side) and any(sides)
+
+
+def _position_fields(*sides: Mapping[str, Any]) -> frozenset[str]:
+    """The fields that hold their row's position on every row of both sides (``index``)."""
+    rows = [(key, row) for side in sides for key, row in side.items()]
+    if not rows or not all(isinstance(row, dict) for _, row in rows):
+        return frozenset()
+    names = set.intersection(*(set(row) for _, row in rows))
+    return frozenset(name for name in names if all(str(row[name]) == key for key, row in rows))
+
+
+def _content(row: Any, positions: frozenset[str]) -> Any:
+    """A row without the fields that only repeat its position."""
+    if not isinstance(row, dict) or not positions:
+        return row
+    return {name: value for name, value in row.items() if name not in positions}
+
+
+def _alike(old: Any, new: Any) -> float:
+    """The share of fields two rows hold equal, from 0 to 1."""
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return 1.0 if old == new else 0.0
+    names = set(old) | set(new)
+    return sum(old.get(one, MISSING) == new.get(one, MISSING) for one in names) / len(names) if names else 1.0
+
+
+def aligned(old: Mapping[str, Any], new: Mapping[str, Any], positions: frozenset[str] = frozenset()) -> dict[str, str]:
+    """Which old row each new row is, for a table keyed by position: new key -> old key.
+
+    Rows are paired by their content, not their position, so a row the game
+    inserts mid-list is one new row and the rows after it are unchanged. A run
+    of differing rows as long on both sides is paired by position (renamed in
+    place); in a run that grew or shrank, a row pairs with the next one holding
+    at least half its fields equal, and the rest are new or removed.
+    """
+    olds = [(key, _content(old[key], positions)) for key in old]
+    news = [(key, _content(new[key], positions)) for key in new]
+    said = [json.dumps(row, sort_keys=True, default=str) for _, row in olds]
+    says = [json.dumps(row, sort_keys=True, default=str) for _, row in news]
+    pairs: dict[str, str] = {}
+    for kind, i1, i2, j1, j2 in SequenceMatcher(None, said, says, autojunk=False).get_opcodes():
+        if kind == "equal" or (kind == "replace" and i2 - i1 == j2 - j1):
+            pairs.update((news[j][0], olds[i][0]) for i, j in zip(range(i1, i2), range(j1, j2)))
+        elif kind == "replace":
+            at = j1
+            for i in range(i1, i2):
+                best = max(range(at, j2), key=lambda j: _alike(olds[i][1], news[j][1]), default=None)
+                if best is not None and _alike(olds[i][1], news[best][1]) >= 0.5:
+                    pairs[news[best][0]] = olds[i][0]
+                    at = best + 1
+    return pairs
+
+
+def _realigned(
+    old: Mapping[str, Any], new: Mapping[str, Any]
+) -> tuple[dict[str, Any], frozenset[str]]:
+    """``old`` under the keys of the new rows they are, and the table's position fields.
+
+    A table keyed by anything but position is returned as it is.
+    """
+    if not _positional(old, new):
+        return dict(old), frozenset()
+    positions = _position_fields(old, new)
+    pairs = aligned(old, new, positions)
+    paired = set(pairs.values())
+    out = {new_key: old[old_key] for new_key, old_key in pairs.items()}
+    out.update((OLD_POSITION + key, row) for key, row in old.items() if key not in paired)
+    return out, positions
+
+
 def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
-    """Compare one repository's keyed rows."""
+    """Compare one repository's keyed rows.
+
+    **A table keyed by position is aligned by content first** (:func:`aligned`):
+    the game inserts and drops rows mid-list, and comparing by position would
+    report every row after one as changed. A field that only repeats the row's
+    position is not a change when the row moved.
+    """
     result = RepoDiff(name=name, category=category)
     if not isinstance(old, dict) or not isinstance(new, dict):
         return result
+    old, positions = _realigned(old, new)
 
     result.added = sorted(set(new) - set(old))
     result.removed = sorted(set(old) - set(new))
@@ -230,7 +316,7 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
 
     for key in sorted(set(old) & set(new)):
         before, after = old[key], new[key]
-        if before == after:
+        if before == after or (positions and _content(before, positions) == _content(after, positions)):
             result.unchanged += 1
             continue
         changes: list[FieldChange] = []
@@ -238,6 +324,8 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
             for name_ in sorted(set(before) | set(after)):
                 was = before.get(name_, MISSING)
                 now = after.get(name_, MISSING)
+                if name_ in positions:
+                    continue
                 if was != now or was is MISSING or now is MISSING:
                     changes.append(FieldChange(name_, was, now))
         else:
