@@ -32,6 +32,12 @@ Survey measured on the live wiki, 2026-10-21. Answers are the maintainer's.
    scrolls to the tab); a name repeated on a page takes its section's name
    first (`#Recipe-Totals`). Each tab strip has a switch that stacks its tabs
    as sections. Item pages first; the other tabber pages are a later task.
+   Every panel stays in the page, so the stacked form needs no reload and is
+   what a reader without scripts sees. A hidden tab carries
+   `hidden="until-found"`, set by the gadget on load (MediaWiki's sanitizer
+   may strip the value from wikitext): the browser's find reaches its text and `beforematch`
+   opens the tab. Safari lacks `until-found` and finds only the open tab or
+   the stacked form.
 6. **`Template:Skillingbonus`'s list is drawn by one module call from bot
    data**, icons and links without per-row hover cards. Data gaps go to the
    Architect.
