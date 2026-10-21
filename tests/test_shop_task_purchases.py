@@ -35,8 +35,9 @@ def test_no_counted_purchase_is_refused() -> None:
 
 
 def test_each_tier_of_a_buying_task_costs_its_count_at_the_shop_s_price(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    rows = [row for row in Tasks(Source.for_version(extracted("1.22")), "1.22").task_rows() if "tier_cost" in row]
+    build = cut()
+    rows = [row for row in Tasks(Source.for_version(build), build.version).task_rows() if "tier_cost" in row]
     assert [(row["world"], row["position"]) for row in rows[:1]] == [(1, 2)]
     assert (rows[0]["tier_cost"], rows[1]["total_cost"]) == (70000.0, 350000.0)

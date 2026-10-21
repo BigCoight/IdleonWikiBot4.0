@@ -97,8 +97,8 @@ def test_the_rule_rescales_in_place_so_later_floors_see_the_rescaled_base() -> N
     assert rule.rescaled([1.0, 2.0, 3.0], 1) == [2.0, 4.0, 12.0]
 
 
-def test_build_122_mastery_loot_and_scaling(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_build_122_mastery_loot_and_scaling(cut: Callable[..., Version]) -> None:
+    version = cut()
     loot = SneakingMasteryLootRepo.load(version)
     assert len(loot.as_list) == 13
     emerald = loot.get("NjGem6")
@@ -146,9 +146,9 @@ def test_a_price_reading_the_save_is_refused() -> None:
 
 
 def test_build_122_prices_each_emporium_place(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    slots = JadeEmporiumOrderRepo.load(extracted("1.22")).as_list
+    slots = JadeEmporiumOrderRepo.load(cut()).as_list
     assert [slot.price for slot in slots[:3]] == pytest.approx([300, 2018.52, 8306.3232])
     # 47 places are priced; the three placeholders past them are not.
     assert [slot.position for slot in slots if slot.price is None] == [47, 48, 49]
@@ -199,9 +199,9 @@ def test_screen_tests_that_disagree_on_the_open_row_are_refused() -> None:
 
 
 def test_build_122_upgrades_carry_their_prerequisite_and_gate(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    upgrades = SneakingUpgradeRepo.load(extracted("1.22"))
+    upgrades = SneakingUpgradeRepo.load(cut())
     by_name = {str(key): one for key, one in upgrades.items()}
     # The game's unfinished row 9 is left out, and the rows after it keep their place.
     assert (by_name["Glove Ingenuity"].position, by_name["Strange Symbols"].position) == (10, 17)

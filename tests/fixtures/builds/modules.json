@@ -163,7 +163,80 @@
  "test_override_claims": [
   "1.23"
  ],
+ "test_pack_mule": [
+  "1.22"
+ ],
+ "test_pet_mart": [
+  "1.22"
+ ],
+ "test_posty_notes": [
+  "1.22"
+ ],
+ "test_research_grid": [
+  "1.22"
+ ],
+ "test_research_shape_text": [
+  "1.22"
+ ],
  "test_royal_guardian": [
+  "1.22"
+ ],
+ "test_sailing_frame_heads": [
+  "1.23"
+ ],
+ "test_screen_fills": [
+  "1.22"
+ ],
+ "test_screen_formulas": [
+  "1.22"
+ ],
+ "test_shop_task_purchases": [
+  "1.22"
+ ],
+ "test_skeleton_key": [
+  "1.22"
+ ],
+ "test_sneaking_facts": [
+  "1.22"
+ ],
+ "test_spelunking_auto_mode": [
+  "1.22"
+ ],
+ "test_spelunking_tables": [
+  "1.22",
+  "1.23"
+ ],
+ "test_star_sign_drops": [
+  "1.22"
+ ],
+ "test_starting_star_signs": [
+  "1.22"
+ ],
+ "test_summoning_stones": [
+  "1.22"
+ ],
+ "test_table_pictures": [
+  "1.22"
+ ],
+ "test_talent_book_conditions": [
+  "1.22"
+ ],
+ "test_talent_book_library": [
+  "1.22"
+ ],
+ "test_talent_cap_boosters": [
+  "1.22"
+ ],
+ "test_talent_cap_bubble": [
+  "1.22"
+ ],
+ "test_talent_max_routes": [
+  "1.22"
+ ],
+ "test_tesseract_rules": [
+  "1.22"
+ ],
+ "test_tome_nametag_reset": [
   "1.22"
  ]
 }

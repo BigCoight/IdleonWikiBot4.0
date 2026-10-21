@@ -19,9 +19,9 @@ def test_one_appearance_has_no_gap() -> None:
     assert recorded_gaps([238], [238]) == []
 
 
-def test_build_122_bundles_follow_the_servers_order(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
-    rows = PetMart(Source.for_version(version), "1.22").bundle_rows()
+def test_build_122_bundles_follow_the_servers_order(cut: Callable[..., Version]) -> None:
+    version = cut()
+    rows = PetMart(Source.for_version(version), version.version).bundle_rows()
     # The server's order names 14 of the game's 18 bundles. Of the other four, Glowing Pack's pet is
     # released and is listed without an order; the other three pets are "Not officially in the game".
     assert [one["offered"] for one in rows] == [*range(1, 15), None]

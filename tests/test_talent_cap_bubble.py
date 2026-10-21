@@ -36,16 +36,16 @@ def test_the_book_climbs_after_a_dream() -> None:
                       "top_chance": 25, "top_low": 151, "top_high": 204}
 
 
-def test_the_talent_rows_on_1_22(extracted: Callable[[str], Version]) -> None:
-    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+def test_the_talent_rows_on_1_22(cut: Callable[..., Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(cut()))}
     assert rows[625]["capFrom"] == {"least": 1, "bubble": "STAMP TRAMP", "meal": "Buncha Banana"}
     shop = [(one["low"], one["high"], one.get("chance"), one.get("dream")) for one in rows[621]["books"]]
     assert shop == [(4, 104, None, None), (101, 150, 0.1875, 9), (151, 204, 0.0625, 9)]
     assert rows[621]["maxLevel"] == 204
 
 
-def test_bounds_buffs_and_casts_on_1_22(extracted: Callable[[str], Version]) -> None:
-    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+def test_bounds_buffs_and_casts_on_1_22(cut: Callable[..., Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(cut()))}
     assert rows[483]["bounds"] == [{"bonus": 2, "most": 4}]
     assert rows[59]["bounds"] == [{"bonus": 1, "most": 1.2}]
     assert rows[318]["buff"] == {"seconds": 360}
@@ -68,16 +68,16 @@ def test_a_bound_on_a_bonus_read_bare_elsewhere_is_not_kept() -> None:
     assert record["casts"] == {"499": [{"talent": 451, "chance": 0.45}, {"talent": 467, "chance": 0.55}]}
 
 
-def test_the_screen_totals_on_1_22(extracted: Callable[[str], Version]) -> None:
-    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+def test_the_screen_totals_on_1_22(cut: Callable[..., Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(cut()))}
     assert rows[86]["screenTotal"] == {"scale": "log10"}
     assert rows[101]["screenTotal"] == {"scale": "log10"}
     assert rows[530]["screenTotal"] == {"scale": "steps", "per": 10}
     assert sum("screenTotal" in row for row in rows.values()) >= 54
 
 
-def test_crystal_countdown_and_polytheism_on_1_22(extracted: Callable[[str], Version]) -> None:
-    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+def test_crystal_countdown_and_polytheism_on_1_22(cut: Callable[..., Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(cut()))}
     assert rows[41]["skills"] == ["Mining", "Smithing", "Chopping", "Fishing", "Alchemy", "Catching", "Trapping",
                                   "Construction", "Worship"]
     assert rows[505]["godByLevelModulo"] == 10
