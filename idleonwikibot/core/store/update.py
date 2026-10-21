@@ -57,7 +57,7 @@ from idleonwikibot.core.store.update_report import (
     write_report,
 )
 from idleonwikibot.core.wiki import changelog_page, changes
-from idleonwikibot.core.wiki.row_pictures import Pictures
+from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.version import Version
@@ -360,8 +360,15 @@ def _wiki_pages(
     root = folder_of(exported_root / label, Tree.CHANGES)
     changes.empty(root)
     changes.write_pair(root, report.old.label, report.new.label, report.mode)
+    # A build captured moments ago has no picture index yet (`wiki-pictures` reads the
+    # images export and the wiki): its first page draws no pictures, and
+    # `wiki-changes --rebuild` draws them once the index is written.
     try:
-        built = changelog_page.build(report, names, Pictures.recorded())
+        pictures: PictureIndex | None = PictureIndex.load(label, exported_root)
+    except MissingIndex:
+        pictures = None
+    try:
+        built = changelog_page.build(report, names, pictures)
     except ValueError:
         return root, []
     return root, [changelog_page.write(root, built)]

@@ -24,7 +24,9 @@ The parts, in the order a worker acts on them:
 5. **Renames**: a row whose id stayed and whose name moved, with the page move it needs.
 6. **Pictures** the changed rows name that the wiki lacks, matched to the build's sprites,
    and the **animations** (NPCs, scenery, coins, shops) whose wiki file is older than the
-   build's export or that the wiki has no file for (an NPC the game added).
+   build's export or that the wiki has no file for (an NPC the game added), and the
+   **rows with no picture** and no recorded reason in the build's picture index
+   (``wiki-pictures``), for every repository with a picture rule or a bonus system.
 7. **Notes that match no row** on the new build, with the nearest row of the new one, and
    the **bonus-list notes** that draw a bonus the game's data already draws
    (``wiki-check bonus-notes``).
@@ -44,6 +46,7 @@ from typing import Any
 from idleonwikibot.core.logic.new_account import NEW_ACCOUNT_READ
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.wiki import reads_map, update_checks
+from idleonwikibot.core.wiki.picture_index import PictureIndex
 
 #: A repository that loses at least this share of its rows is listed.
 LOSS_SHARE = 0.5
@@ -129,6 +132,9 @@ class Findings:
     unchanged: int = 0
     renames: list[Rename] = field(default_factory=list)
     pictures: list[Picture] = field(default_factory=list)
+    #: Each published repository's rows with no picture and no recorded reason, and
+    #: what the picture index found the build contradicting.
+    unpictured: list[str] = field(default_factory=list)
     #: Each animation to send, as the upload command prints it.
     animations: list[str] = field(default_factory=list)
     #: Each bonus row no call asks for that the previous build did not show unread.
@@ -462,6 +468,9 @@ def render(found: Findings) -> str:
     section("6b. Animations the wiki holds an older copy of, or lacks", [f"- {one}" for one in found.animations])
     if found.animations:
         out.insert(len(out) - 1, f"python -m idleonwikibot wiki-animations --version {found.label} --upload")
+    section("6c. Rows with no picture and no recorded reason", [f"- {one}" for one in found.unpictured])
+    if found.unpictured:
+        out.insert(len(out) - 1, f"python -m idleonwikibot wiki-files --version {found.label} --pictures")
     section("7. Notes that match no row", [f"- {one}" for one in found.notes])
     section("7b. Bonus-list notes that repeat a bonus the game's data draws", [f"- {one}" for one in found.bonus_notes])
     section(
@@ -473,6 +482,21 @@ def render(found: Findings) -> str:
         "no patch notes were given (--patch-notes FILE)",
     )
     return "\n".join(out).rstrip() + "\n"
+
+
+def unpictured(index: PictureIndex, published: set[str], shown: int = 5) -> list[str]:
+    """Each published repository's rows with no picture and no recorded reason, a line a
+    repository, then each problem the index recorded: a row's sprite the build lacks, an
+    owner that is no row, a rule for a repository the build does not hold."""
+    lines = []
+    for repository, keys in sorted(index.unpictured().items()):
+        if repository not in published:
+            continue
+        sprites = sum(1 for key in keys if "sprite" in index.rows[repository][key])
+        known = f"; {sprites} with a sprite the wiki lacks" if sprites else ""
+        more = ", ..." if len(keys) > shown else ""
+        lines.append(f"{repository}: {len(keys)} row(s){known} ({', '.join(keys[:shown])}{more})")
+    return lines + [f"PROBLEM {one}" for one in index.problems if "not built" not in one]
 
 
 def last_review(updates: Path, label: str) -> str:

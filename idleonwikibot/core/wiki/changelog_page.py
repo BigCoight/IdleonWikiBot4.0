@@ -35,7 +35,7 @@ template. On top of that:
 - ``[readable.<Repo>]`` renames or hides a field, names the field a row is
   called by where its key is an index, and says what a name's ``{`` stands for
   where no curve does (``fill``, a mission's requirement);
-- a row carries its picture where the wiki holds one (:mod:`wiki.row_pictures`).
+- a row carries its picture where the wiki holds one (:mod:`wiki.picture_index`).
 
 An unlisted bare number is an amount and goes through ``{{Numdisplay}}``; a field
 whose name says it is a chance or a rate and that ``number_templates.toml`` does
@@ -71,7 +71,7 @@ from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.part import said, with_breaks
-from idleonwikibot.core.wiki.row_pictures import Pictures, RowPicture
+from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
 from idleonwikibot.repos import overrides, places
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
@@ -361,25 +361,19 @@ class Cells:
     #: The newer build's data artefact, for a name rule naming another
     #: repository's row and for a row's place in its repository.
     export: Mapping[str, Any] = field(default_factory=dict)
-    #: The files the wiki holds; ``None`` draws no pictures.
-    pictures: Pictures | None = None
+    #: The build's picture index; ``None`` draws no pictures.
+    pictures: PictureIndex | None = None
     #: The newer build's names, for an item a value names by its id.
     names: Names = UNRESOLVED
     #: True while drawing a row whose text carries its curve's fill, so the
     #: curve's own fields would only repeat it.
     curve_shown: bool = False
 
-    def place(self, key: str) -> int:
-        """A row's position in its repository on the newer build, from 0; -1 where it has none."""
-        rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == self.repository), None)
-        keys = list(rows) if isinstance(rows, dict) else []
-        return keys.index(key) if key in keys else -1
-
     def picture(self, key: str, row: Any, name: str) -> RowPicture:
         """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""
         if self.pictures is None or "{{" in name:
             return RowPicture()
-        return self.pictures.of(self.repository, row, self.place(key), name)
+        return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
     def side(self, value: str, line: FieldLine, which: int, row: Any) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
@@ -537,7 +531,7 @@ def system(
     repo: RepoDiff,
     undecided: set[str],
     export: Mapping[str, Any] | None = None,
-    pictures: Pictures | None = None,
+    pictures: PictureIndex | None = None,
     names: Names = UNRESOLVED,
 ) -> dict[str, Any] | None:
     """One repository's changes as the data page holds them, or ``None`` with none to show.
@@ -545,7 +539,7 @@ def system(
     Args:
         export: The newer build's data artefact, for a ``name`` rule naming another
             repository's row and for a row's place.
-        pictures: The files the wiki holds, for each row's picture; ``None`` draws none.
+        pictures: The build's picture index, for each row's picture; ``None`` draws none.
     """
     cells = Cells(page.slug, export=export or {}, pictures=pictures, names=names)
     out: dict[str, Any] = {"name": page.title}
@@ -576,7 +570,7 @@ def data_page(
     diff: ExportDiff,
     held_back: Mapping[str, str],
     export: Mapping[str, Any] | None = None,
-    pictures: Pictures | None = None,
+    pictures: PictureIndex | None = None,
     arrived: frozenset[str] = frozenset(),
     names: Names = UNRESOLVED,
 ) -> Built:
@@ -646,11 +640,11 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
     }
 
 
-def build(report: Changelog, names: Names, pictures: Pictures | None = None) -> Built:
+def build(report: Changelog, names: Names, pictures: PictureIndex | None = None) -> Built:
     """The build's data page from a comparison of two captures.
 
     Args:
-        pictures: The files the wiki holds, for each row's picture; ``None`` draws none.
+        pictures: The build's picture index, for each row's picture; ``None`` draws none.
 
     Raises:
         ValueError: If the comparison holds no data comparison to draw from.
