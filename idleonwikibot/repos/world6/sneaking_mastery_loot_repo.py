@@ -6,6 +6,7 @@ from idleonwikibot.facts.world6.sneaking_mastery_loot import SNEAKING_MASTERY_LO
 from idleonwikibot.models.world6.sneaking_mastery_loot import SneakingMasteryLoot
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.sneaking_floor_repo import FIRST_LOOT
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
@@ -18,7 +19,7 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
     `GameClassRepo`; an id or a class either does not hold is reported and kept,
     unnamed.
     """
-    category = "Worlds/6"
+    place = Place("Sneaking")
 
     gear: SneakingItemRepo
     classes: GameClassRepo

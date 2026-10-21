@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.item.stamp_bonus_index import StampBonusIndex
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import stamp_books
+from idleonwikibot.repos.places import Place
 
 
 class StampBonusIndexRepo(Repository[StampBonusIndex]):
@@ -24,7 +25,7 @@ class StampBonusIndexRepo(Repository[StampBonusIndex]):
     """
 
     sections = ("StampBonusIndex",)
-    category = "Item"
+    place = Place("Stamps", plumbing=True)
 
     def build(self) -> None:
         books = stamp_books()

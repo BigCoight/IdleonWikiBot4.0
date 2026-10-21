@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world6.jade_emporium_rules import JadeEmporiumRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "jade_emporium"
@@ -19,7 +20,7 @@ class JadeEmporiumRulesRepo(Repository[JadeEmporiumRules]):
     """
 
     sections = ("NinjaInfo",)
-    category = "Worlds/6"
+    place = Place("Sneaking", "Jade Emporium")
 
     def build(self) -> None:
         self.add(

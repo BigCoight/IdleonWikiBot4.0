@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.snail_ranks import SNAIL_RANKS
 from idleonwikibot.models.world5.gaming_snail_rank import GamingSnailRank
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class GamingSnailRankFacts(Repository[GamingSnailRank]):
@@ -14,7 +15,7 @@ class GamingSnailRankFacts(Repository[GamingSnailRank]):
     :mod:`facts.world5.snail_ranks`), indexed by ``GamingSprout[32][1]``, the
     snail's level; every level the list names is a row.
     """
-    category = "Worlds/5"
+    place = Place("Gaming")
 
     def build(self) -> None:
         found = self.fact(SNAIL_RANKS)

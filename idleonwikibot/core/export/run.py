@@ -23,6 +23,7 @@ from idleonwikibot.core.export.json_export import export_repository
 from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import export_typescript
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories, by_name
 from idleonwikibot.repos.version import Version
 
@@ -172,7 +173,7 @@ def _write_sources(root: Path, classes: list[type[Repository[Any]]], merge: bool
         json.loads(path.read_text(encoding="utf-8")) if merge and path.is_file() else {}
     )
     for one in classes:
-        held[one.__name__] = {"source": one.data_source(), "category": one.category}
+        held[one.__name__] = {"source": one.data_source(), "folder": folder_of(one)}
     root.mkdir(parents=True, exist_ok=True)
     text = json.dumps(dict(sorted(held.items())), indent=1)
     path.write_text(f"{text}\n", encoding="utf-8")

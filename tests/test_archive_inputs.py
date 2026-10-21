@@ -46,6 +46,7 @@ from idleonwikibot.core.store.release import (
     release,
 )
 from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.repos.places import key_of
 
 #: A real 1x1 PNG. Every check in here decodes rather than sniffing eight bytes,
 #: because sniffing eight bytes is what let 16,232 unopenable files through.
@@ -1293,7 +1294,7 @@ def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> No
     (directory / Artefact.DATA.filename).write_text(
         json.dumps(
             {
-                "Misc/AssetRepo": {
+                key_of("AssetRepo"): {
                     "assets/data/EquipmentHats1.png": {
                         "name": "EquipmentHats1",
                         "namedBy": "Item",
@@ -1303,7 +1304,7 @@ def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> No
                         "namedBy": "Item",
                     },
                 },
-                "Item/ItemDetailRepo": {"EquipmentHats1": {"Type": "Helmet"}},
+                key_of("ItemDetailRepo"): {"EquipmentHats1": {"Type": "Helmet"}},
             }
         ),
         encoding="utf-8",
@@ -1315,10 +1316,10 @@ def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> No
         label="1.20a",
     )
     categories = ArchivedVersion(entry=entry, directory=directory).asset_categories()
-    assert categories["assets/data/EquipmentHats1.png"] == Category("Item", "Helmet")
+    assert categories["assets/data/EquipmentHats1.png"] == Category("Items", "Helmet")
     # An item the table has no type for keeps `Item/` itself. Inventing a folder
     # would be a claim the data does not make.
-    assert categories["assets/data/Nameless.png"] == Category("Item", "")
+    assert categories["assets/data/Nameless.png"] == Category("Items", "")
 
 
 def test_the_renderer_counter_moves_only_when_a_fragment_says_so(

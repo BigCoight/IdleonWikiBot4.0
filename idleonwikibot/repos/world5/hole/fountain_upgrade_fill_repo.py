@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.table_rules import FOUNTAIN_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world5.hole.fountain_upgrade_fill import FountainUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 
@@ -26,7 +27,7 @@ class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
     fitted (:func:`models.common.level_curve.fit_level_curve`); one that reads
     anything else, or lies on no curve, holds none.
     """
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Fountain", plumbing=True)
 
     upgrades: FountainUpgradeRepo
 

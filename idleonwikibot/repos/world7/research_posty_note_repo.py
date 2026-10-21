@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.posty_notes import POSTY_NOTES
 from idleonwikibot.models.world7.research_posty_note import ResearchPostyNote
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding each note's positions, one string per note
 #: split on `DELIMITER`, and the entry holding its text.
@@ -20,7 +21,7 @@ class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Research")
     facts_optional = True
     row_path = (POSITIONS, DELIMITER)
 

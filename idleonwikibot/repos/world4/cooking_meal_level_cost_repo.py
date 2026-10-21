@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import COOKING_RULES
 from idleonwikibot.models.world4.cooking_meal_level_cost import CookingMealLevelCost
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
 RULE, MOST = "CookingMenuMealCosts", "CookingMealMaxLVlol"
@@ -49,7 +50,7 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
     """
 
     sections = ("ArtifactInfo",)
-    category = "Worlds/4"
+    place = Place("Cooking")
 
     artifacts: SailingArtifactRepo
 

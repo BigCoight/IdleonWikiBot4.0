@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CompanionOddsFacts(Repository[CompanionOdds]):
@@ -21,7 +22,7 @@ class CompanionOddsFacts(Repository[CompanionOdds]):
     and a zero would not be.
     """
 
-    category = "Misc"
+    place = Place("Pets")
 
     def build(self) -> None:
         found = self.fact(COMPANION_ODDS)

@@ -7,6 +7,7 @@ from idleonwikibot.facts.world6.sneaking_upgrade_gates import SNEAKING_UPGRADE_G
 from idleonwikibot.facts.world6.sneaking_upgrade_open import SNEAKING_UPGRADE_OPEN
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The column of ``NinjaUpg`` naming the row whose first level opens this one.
 NEEDS_COLUMN = 9
@@ -31,7 +32,7 @@ class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
     """
 
     sections = ("NinjaUpg",)
-    category = "Worlds/6"
+    place = Place("Sneaking")
     facts_optional = True
 
     def build(self) -> None:

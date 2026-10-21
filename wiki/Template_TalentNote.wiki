@@ -26,6 +26,8 @@ table shown on [[Data:Talent Notes]]. Entries belong on that page.
 |-
 | <code>source</code> || no || Where the talent is obtained.
 |-
+| <code>enhancement</code> || no || A note on the talent's enhancement, shown under it on the talent's card and in the enhancing talent's table.
+|-
 | <code>page</code> || no || Restricts the entry to one page. Omitted, it is stored against <code>*</code> and used everywhere; a row naming a page wins on that page.
 |}
 
@@ -52,6 +54,7 @@ a template may arrive either way. Do not write it by hand.
  |Note=Wikitext
  |Max=Integer
  |Source=Wikitext
+ |Enhancement=Wikitext
 }}</noinclude><includeonly>{{#cargo_store:_table=TalentNotes
  |TalentName={{{1|{{{name|}}}}}}
  |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
@@ -59,10 +62,12 @@ a template may arrive either way. Do not write it by hand.
  |Note={{{note|}}}
  |Max={{{max|}}}
  |Source={{{source|}}}
+ |Enhancement={{{enhancement|}}}
 }}
 |-
 | '''{{{1|{{{name|}}}}}}'''
 | {{#if:{{{page|}}}|{{{page}}}|<span style="opacity:0.5">all</span>}}
 | {{{note|}}}
 | {{{max|}}}
-| {{{source|}}}</includeonly>
+| {{{source|}}}
+| {{{enhancement|}}}</includeonly>

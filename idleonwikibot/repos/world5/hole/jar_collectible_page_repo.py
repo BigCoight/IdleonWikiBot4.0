@@ -5,12 +5,13 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.jar_collectible_pages import JAR_COLLECTIBLE_PAGES
 from idleonwikibot.models.world5.hole.jar_collectible_page import JarCollectiblePage
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 
 
 class JarCollectiblePageRepo(Repository[JarCollectiblePage]):
     """One row per collectible of `JarCollectibleRepo`, keyed by its place in the list."""
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Jar Collectibles", plumbing=True)
 
     collectibles: JarCollectibleRepo
 

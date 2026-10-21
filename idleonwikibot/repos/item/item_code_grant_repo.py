@@ -29,6 +29,7 @@ from idleonwikibot.models.item.item_code_grant import ItemCodeGrant, ItemCodeGra
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: A family member: the prefix followed by nothing but digits. A suffix carrying
 #: anything else belongs to a different family -- every `EquipmentNametag` also
@@ -51,7 +52,7 @@ class ItemCodeGrantRepo(Repository[ItemCodeGrants]):
     """
 
     sections = ("_grants",)
-    category = "Item"
+    place = Place("Items")
     ts_keyed = True
     names_from = NameSource.ITEM
 

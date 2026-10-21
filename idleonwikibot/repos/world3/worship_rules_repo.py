@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world3.worship_rules import WorshipRules
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "worship"
@@ -20,7 +21,7 @@ class WorshipRulesRepo(Repository[WorshipRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Worlds/3"
+    place = Place("Worship")
 
     def build(self) -> None:
         self.add(

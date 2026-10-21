@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world2.bubble_caps import BUBBLE_CAPS
 from idleonwikibot.models.world2.bubble_cap import BubbleCap
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BubbleCapFacts(Repository[BubbleCap]):
@@ -15,7 +16,7 @@ class BubbleCapFacts(Repository[BubbleCap]):
     holds nothing here.
     """
 
-    category = "Worlds/2"
+    place = Place("Alchemy", "Alchemy Bubbles")
 
     def build(self) -> None:
         found = self.fact(BUBBLE_CAPS)

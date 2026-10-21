@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world3.atom_collider import AtomCollider
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AtomColliderRepo(Repository[AtomCollider]):
     sections = ("AtomInfo",)
-    category = "Worlds/3"
+    place = Place("Atom Collider")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

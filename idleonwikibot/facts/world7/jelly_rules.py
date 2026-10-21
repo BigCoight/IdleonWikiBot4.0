@@ -37,6 +37,7 @@ from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, OneRow, 
 from idleonwikibot.facts.shapes.holes import Calls, Code, Int, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world7.jelly_rules import JellyRules
+from idleonwikibot.repos.places import Place
 
 #: An upgrade's level, the number of the upgrade asked about, and the
 #: operation's input (an upgrade, a level, a cell).
@@ -136,5 +137,5 @@ JELLY_RULES = Fact(
         record=_record,
     ),
     gives=JellyRules,
-    publish=OneRow("jelly", category="Worlds/7"),
+    publish=OneRow("jelly", place=Place("Jelly Operation")),
 )

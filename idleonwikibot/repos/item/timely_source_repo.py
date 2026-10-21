@@ -20,6 +20,7 @@ from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: How a Limited Special that sells one of a family at random begins its name:
 #: `RANDOM WING EQUIP` names one wing, and the purchase can give any.
@@ -61,7 +62,7 @@ class TimelySourceRepo(Repository[TimelySource]):
     """
 
     sections = ()
-    category = "Item/Sources"
+    place = Place("Items", plumbing=True)
 
     tables: EventBoxTableRepo
     prizes: EventMinigamePrizeFacts

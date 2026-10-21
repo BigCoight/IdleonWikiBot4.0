@@ -79,6 +79,7 @@ from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
@@ -109,7 +110,7 @@ class TalentBookRepo(Repository[TalentBooks]):
     """Every talent the game hands a book out for, with each book, keyed by talent id."""
 
     sections = ("TalentOrder",)
-    category = "Talents"
+    place = Place("Talent Book Library")
     facts_optional = True
 
     talents: TalentRepo

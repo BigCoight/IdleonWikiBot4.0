@@ -9,6 +9,7 @@ from idleonwikibot.models.misc.game_class import GameClass
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
+from idleonwikibot.repos.places import Place
 
 #: The curve whose whole points are listed. The others either reach no limit a
 #: table could end at, or are text.
@@ -28,7 +29,7 @@ class FamilyBonusBreakpointRepo(Repository[FamilyBonusBreakpoint]):
     """
 
     sections = ()
-    category = "Misc"
+    place = Place("Family Bonuses")
 
     classes: GameClassRepo
 

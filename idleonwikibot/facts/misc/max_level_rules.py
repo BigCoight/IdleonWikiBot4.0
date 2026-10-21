@@ -52,6 +52,7 @@ from idleonwikibot.facts.shapes.holes import Called, Code, Int, Terms
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.misc.max_level_rules import MaxLevelRules
+from idleonwikibot.repos.places import Place
 
 #: A source: a block called with a key and a number, multiplied or not, or rounded up.
 SUM = Terms(kinds=(
@@ -216,5 +217,5 @@ MAX_LEVEL_RULES = Fact(
         "market": MARKET, "column": COLUMN, "vault": VAULT, "doublers": DOUBLERS, "towers": TOWERS, "mastery": MASTERY,
     }, record=_record),
     gives=MaxLevelRules,
-    publish=OneRow("max_level_rules", category="Misc"),
+    publish=OneRow("max_level_rules", place=Place("Rules")),
 )

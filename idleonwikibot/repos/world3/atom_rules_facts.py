@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world3.atom_rules import ATOM_RULES
 from idleonwikibot.models.world3.atom_rules import AtomRules, AtomRuleSource
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "atoms"
@@ -12,7 +13,7 @@ ONLY = "atoms"
 
 class AtomRulesFacts(Repository[AtomRules]):
     """One row, ``atoms``, from the ``atom_rules`` code fact."""
-    category = "Worlds/3"
+    place = Place("Atom Collider")
 
     def build(self) -> None:
         fact = self.fact(ATOM_RULES)

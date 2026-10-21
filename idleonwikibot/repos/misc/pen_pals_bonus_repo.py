@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.pen_pals_bonus import PenPalsBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry holding the rewards, by its name in
 #: `overrides/tables/randolist.toml`.
@@ -19,7 +20,7 @@ class PenPalsBonusRepo(Repository[PenPalsBonus]):
     """`RANDOlist[59]`, keyed by the reward's position."""
 
     sections = ()
-    category = "Worlds/3"
+    place = Place("Pen Pals")
 
     randolist: RandoListRepo
 

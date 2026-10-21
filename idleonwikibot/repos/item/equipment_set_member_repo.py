@@ -8,6 +8,7 @@ from typing import Any
 from idleonwikibot.models.item.item_set import ItemSet
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: The section lists a set's members in three groups, in this order, and writes
 #: ``none`` where a set has none of that kind. Amarok is four pieces of armour
@@ -47,7 +48,7 @@ class EquipmentSetMemberRepo(Repository[ItemSet]):
     """
 
     sections = ("EquipmentSets",)
-    category = "Item"
+    place = Place("Equipment Sets")
     #: The keys are pairs rather than item ids, so `names_from` has nothing to
     #: resolve; `ItemSet.display_name` is filled from the item where a caller
     #: wants it.

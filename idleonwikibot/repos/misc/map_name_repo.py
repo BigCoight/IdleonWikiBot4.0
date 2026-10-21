@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.map_name import MapName
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The internal name the game pads unused map slots with. It is not in
 #: `overrides/layout/placeholders.toml`: a single letter is too easy a match to put in
@@ -23,7 +24,7 @@ class MapNameRepo(Repository[MapName]):
     """
 
     sections = ("MapName", "MapDispName")
-    category = "Misc"
+    place = Place("Maps")
     ts_keyed = True
 
     def is_placeholder(self, key: str, value: MapName) -> bool:

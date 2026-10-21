@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.monument import Monument
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
@@ -21,7 +22,7 @@ class MonumentRepo(Repository[Monument]):
     #: Read through the two children; declared so that a build without the
     #: Caverns is skipped rather than failing inside a dependency.
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     unlocks: MonumentUnlockRepo
     rewards: MonumentRewardRepo

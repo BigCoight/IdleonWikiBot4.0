@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.models.world7.coral_kid_upgrade import CoralKidUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which entry of `Spelunky` holds the upgrades' text.
 SPELUNKY_ROW = 25
@@ -16,7 +17,7 @@ class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
 
     sections = ("Spelunky",)
     columns_from = "Spelunky"
-    category = "Worlds/7"
+    place = Place("Coral Reef", "Coral Kid")
 
     def build(self) -> None:
         rules = self.fact(CORAL_RULES)

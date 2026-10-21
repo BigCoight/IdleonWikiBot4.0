@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.tunnel import SpelunkingTunnel
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
     SpelunkingDiscoveryRepo,
 )
@@ -27,7 +28,7 @@ class SpelunkingTunnelRepo(Repository[SpelunkingTunnel]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     discoveries: SpelunkingDiscoveryRepo
 

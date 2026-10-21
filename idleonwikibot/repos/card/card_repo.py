@@ -6,6 +6,7 @@ from idleonwikibot.models.card.card import Card
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import card_sets, is_placeholder
+from idleonwikibot.repos.places import Place
 
 
 class CardRepo(Repository[Card]):
@@ -27,7 +28,7 @@ class CardRepo(Repository[Card]):
     """
 
     sections = ("CardStuff",)
-    category = "Cards"
+    place = Place("Cards")
     #: Keyed by the card's own id. The resolver reads `CardStuff` itself rather
     #: than reading this repository, which is what lets the naming go this way
     #: round: a card of a resource type is named after an *item*, so a resolver

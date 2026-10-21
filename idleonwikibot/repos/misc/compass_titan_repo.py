@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.compass_titan import CompassTitan
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CompassTitanRepo(Repository[CompassTitan]):
     sections = ("Titans",)
-    category = "Enemies"
+    place = Place("Compass")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

@@ -6,6 +6,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.royal_guardian_rules import ORBLET_MARKET_RULES
 from idleonwikibot.models.world7.orblet_market_price import OrbletMarketPrice
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.orblet_market_upgrade_repo import OrbletMarketUpgradeRepo
 
 #: Where the shop's levels are kept, as the rule reads it.
@@ -23,7 +24,7 @@ class OrbletMarketPriceRepo(Repository[OrbletMarketPrice]):
     """
 
     sections = ("OrbletMarket",)
-    category = "Worlds/7"
+    place = Place("Orblet Market")
 
     upgrades: OrbletMarketUpgradeRepo
 

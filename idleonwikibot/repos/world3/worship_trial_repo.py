@@ -8,6 +8,7 @@ from idleonwikibot.models.world3.worship_trial import WorshipTrial
 from idleonwikibot.models.world3.worship_wave import WorshipWave
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
 
@@ -29,7 +30,7 @@ class WorshipTrialRepo(Repository[WorshipTrial]):
     """
 
     sections = ("WorshipNODESnETC",)
-    category = "Worlds/3"
+    place = Place("Worship")
 
     totems: WorshipTotemRepo
     waves: WorshipWaveRepo

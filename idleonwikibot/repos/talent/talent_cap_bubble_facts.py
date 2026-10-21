@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.talent_cap_bubble import TALENT_CAP_BUBBLE
 from idleonwikibot.models.talent.talent_cap_bubble import TalentCapBubble
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 
@@ -17,7 +18,7 @@ class TalentCapBubbleFacts(Repository[TalentCapBubble]):
     extracted before the fact existed holds nothing here.
     """
 
-    category = "Talents"
+    place = Place("Talents")
     facts_optional = True
 
     bubbles: AlchemyBubbleRepo

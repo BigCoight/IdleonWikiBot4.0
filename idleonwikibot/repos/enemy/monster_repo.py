@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.enemy.monster import Monster
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry naming the monsters drawn with a boss health bar.
 BOSS_BARS = "monsters_boss_hp_bar"
@@ -46,7 +47,7 @@ class MonsterRepo(Repository[Monster]):
     """
 
     sections = ("scripts.MonsterDefinitions",)
-    category = "Enemies"
+    place = Place("Enemies")
 
     def build(self) -> None:
         found = listed(self, BOSS_BARS)

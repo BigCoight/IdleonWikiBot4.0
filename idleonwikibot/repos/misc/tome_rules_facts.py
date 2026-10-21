@@ -11,6 +11,7 @@ from idleonwikibot.models.misc.tome_rules import (
     TomeRules,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "tome"
@@ -19,7 +20,7 @@ ONLY = "tome"
 class TomeRulesFacts(Repository[TomeRules]):
     """One row, ``tome``, from the ``tome_rules`` and ``tome_nametag_reset``
     code facts."""
-    category = "Misc"
+    place = Place("Tome")
 
     def build(self) -> None:
         fact = self.fact(TOME_RULES)

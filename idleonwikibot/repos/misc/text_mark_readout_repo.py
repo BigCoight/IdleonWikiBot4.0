@@ -13,6 +13,7 @@ from idleonwikibot.models.misc.text_mark_readout import (
 from idleonwikibot.models.types import despace
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: The TOML key for each verdict. Four keys rather than one ``verdict = "..."``,
 #: because the file is edited by hand and ``unsayable = "why"`` reads as the
@@ -114,7 +115,7 @@ class TextMarkReadoutRepo(Repository[TextMarkReadout]):
         "Spelunky",
         "EmperorBon",
     )
-    category = "Misc"
+    place = Place("Text")
 
     #: Sections stored the other way up, filled as the file is read. On the
     #: instance because it is a fact about the override file rather than about

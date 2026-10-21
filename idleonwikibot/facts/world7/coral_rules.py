@@ -37,6 +37,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number, OneOf, Terms, Text
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world7.coral_rules import CoralRules
+from idleonwikibot.repos.places import Place
 
 #: An upgrade's level, as the rules read it.
 LV = "OptionsListAccount[round($_ + 427)]"
@@ -151,5 +152,5 @@ CORAL_RULES = Fact(
         record=_record,
     ),
     gives=CoralRules,
-    publish=OneRow("coral", category="Worlds/7"),
+    publish=OneRow("coral", place=Place("Coral Reef")),
 )

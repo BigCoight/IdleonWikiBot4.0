@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.dungeons.dungeon_enhancement import DungeonEnhancement
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class DungeonEnhancementRepo(Repository[DungeonEnhancement]):
@@ -14,7 +15,7 @@ class DungeonEnhancementRepo(Repository[DungeonEnhancement]):
     """
 
     sections = ("DungEnhanceINFO",)
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         for tier, group in enumerate(self.section()):

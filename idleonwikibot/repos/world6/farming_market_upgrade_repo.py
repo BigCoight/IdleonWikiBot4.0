@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.farming_market_upgrade import FarmingMarketUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class FarmingMarketUpgradeRepo(Repository[FarmingMarketUpgrade]):
     sections = ("MarketInfo",)
-    category = "Worlds/6"
+    place = Place("Farming", "Farming Market")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

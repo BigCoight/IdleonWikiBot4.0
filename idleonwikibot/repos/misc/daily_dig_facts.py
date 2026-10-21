@@ -6,11 +6,12 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.misc.daily_dig import DAILY_DIG
 from idleonwikibot.models.misc.daily_dig_kind import DailyDigKind
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class DailyDigFacts(Repository[DailyDigKind]):
     """`_customblocks.daily_dig`, one row per kind, keyed by kind."""
-    category = "Events"
+    place = Place("Events")
 
     def build(self) -> None:
         found = self.fact(DAILY_DIG)

@@ -8,6 +8,7 @@ from typing import Any
 from idleonwikibot.models.misc.task import Task
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The five columns before the run of thresholds.
 NAME, DESCRIPTION, LEVEL_TEXT, POINTS_BASE, SECOND_LINE = range(5)
@@ -35,7 +36,7 @@ class TaskRepo(Repository[Task]):
     """
 
     sections = ("TaskDescriptions",)
-    category = "Misc"
+    place = Place("Tasks")
 
     def build(self) -> None:
         for group, rows in enumerate(self.section()):

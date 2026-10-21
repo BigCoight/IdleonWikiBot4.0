@@ -50,6 +50,7 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, Int, Number, Within
 from idleonwikibot.facts.shapes.links import keyed_links, kind_rule, merged, read_on
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.misc.tempest_drops import TempestDrops
+from idleonwikibot.repos.places import Place
 
 #: The dispatch function every rule here is a branch of.
 BLOCK = "Windwalker"
@@ -169,5 +170,5 @@ TEMPEST_DROPS = Fact(
     about="what a monster drops in Tempest Form: dust, weapon and ring by its coins, and each drop's chance",
     read=read_tempest_drops,
     gives=TempestDrops,
-    publish=OneRow("tempest", category="Misc"),
+    publish=OneRow("tempest", place=Place("Enemies")),
 )

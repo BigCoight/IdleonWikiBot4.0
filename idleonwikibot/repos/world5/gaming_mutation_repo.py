@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world5.gaming_mutation import GamingMutation
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.places import Place
 
 #: The `RandoListo2` entry holding the descriptions, by the name
 #: `overrides/tables/randolisto2.toml` gives it and verifies on every load.
@@ -30,7 +31,7 @@ class GamingMutationRepo(Repository[GamingMutation]):
     """
 
     sections = ()
-    category = "Worlds/5"
+    place = Place("Gaming")
 
     rando: RandoListo2Repo
 

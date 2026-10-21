@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.farming_sticker import FarmingSticker
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
 
 #: The `Research` entries holding the stickers, one field each, by position.
@@ -23,7 +24,7 @@ class FarmingStickerRepo(Repository[FarmingSticker]):
     """
 
     sections = ("Research",)
-    category = "Worlds/6"
+    place = Place("Farming", "Stickers")
 
     seeds: FarmingSeedRepo
 

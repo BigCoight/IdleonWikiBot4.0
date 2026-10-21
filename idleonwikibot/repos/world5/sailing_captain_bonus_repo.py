@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.sailing_captain_bonus import SailingCaptainBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class SailingCaptainBonusRepo(Repository[SailingCaptainBonus]):
     sections = ("CaptainBonuses",)
-    category = "Worlds/5"
+    place = Place("Sailing", "Captains")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

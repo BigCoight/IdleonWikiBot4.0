@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.exotic_market import ExoticMarketUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ExoticMarketUpgradeRepo(Repository[ExoticMarketUpgrade]):
@@ -14,7 +15,7 @@ class ExoticMarketUpgradeRepo(Repository[ExoticMarketUpgrade]):
     """
 
     sections = ("MarketExoticInfo",)
-    category = "Worlds/6"
+    place = Place("Farming", "Exotic Market")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

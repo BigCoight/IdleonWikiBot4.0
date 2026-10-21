@@ -9,6 +9,7 @@ from idleonwikibot.models.arcade.arcade_odds import ArcadeOdds
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 def frames(timer: float, tick: float) -> int:
@@ -98,7 +99,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
     lands, solved as one linear system over the buckets. A portal is a ball,
     so it has no row of its own.
     """
-    category = "Arcade"
+    place = Place("Arcade")
 
     rewards: ArcadeRewardRepo
     grants: ArcadeGrantFacts

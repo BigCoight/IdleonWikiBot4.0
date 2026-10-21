@@ -14,6 +14,7 @@ from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.
@@ -57,7 +58,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
     """
 
     sections = ()
-    category = "Cards"
+    place = Place("Card Packs")
 
     packs: CardPackFacts
     boxes: EventBoxFacts

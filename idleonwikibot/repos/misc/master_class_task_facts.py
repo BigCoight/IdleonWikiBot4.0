@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.master_class_tasks import MASTER_CLASS_TASKS
 from idleonwikibot.models.misc.master_class_task import MasterClassTask
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The key of the line for every class the chain does not name.
 OTHER = "other"
@@ -15,7 +16,7 @@ class MasterClassTaskFacts(Repository[MasterClassTask]):
 
     The class's name is `GameClassRepo`'s at ``class_id``.
     """
-    category = "Misc"
+    place = Place("Classes")
 
     def build(self) -> None:
         found = self.fact(MASTER_CLASS_TASKS)

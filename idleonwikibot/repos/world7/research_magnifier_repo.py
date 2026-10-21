@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.research_magnifier import ResearchMagnifier
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` read in step.
 NAME, DESCRIPTION = 7, 8
@@ -18,7 +19,7 @@ class ResearchMagnifierRepo(Repository[ResearchMagnifier]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Research")
 
     def build(self) -> None:
         found = in_step(self, "Research", NAME, DESCRIPTION)

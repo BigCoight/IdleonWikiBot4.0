@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.gem_shop_evolving_bundle import GemShopEvolvingBundle
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class GemShopEvolvingBundleRepo(Repository[GemShopEvolvingBundle]):
     sections = ("EvolvingBundles",)
-    category = "Misc"
+    place = Place("Gem Shop")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

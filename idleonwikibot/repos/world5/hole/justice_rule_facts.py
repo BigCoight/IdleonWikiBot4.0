@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.justice_rules import JUSTICE_RULES
 from idleonwikibot.models.world5.hole.justice_rule import JusticeRule
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "rules"
@@ -16,7 +17,7 @@ class JusticeRuleFacts(Repository[JusticeRule]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = self.fact(JUSTICE_RULES)

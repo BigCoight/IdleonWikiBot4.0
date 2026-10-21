@@ -9,6 +9,7 @@ from idleonwikibot.facts.world4.recipe_rules import RECIPE_RULES, RecipeRulesRec
 from idleonwikibot.models.world4.cooking_recipe import CookingRecipe, CookingRecipeCombo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 
 #: The most spices a table holds.
@@ -58,7 +59,7 @@ class CookingRecipeRepo(Repository[CookingRecipe]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/4"
+    place = Place("Cooking")
 
     rando: RandoListRepo
     meals: CookingMealRepo

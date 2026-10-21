@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 SECTION = "SushiUPG"
 
@@ -36,7 +37,7 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/7"
+    place = Place("Sushi Station", plumbing=True)
 
     def build(self) -> None:
         fills = self.fact(SUSHI_UPGRADE_FILLS)

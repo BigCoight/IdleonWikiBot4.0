@@ -46,6 +46,7 @@ from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.core.store.rederive import CannotRederive, rederive
 from idleonwikibot.repos.overrides import sprite_grids, unfilled_grids
+from idleonwikibot.repos.places import key_of
 
 #: ``sprite-2-158`` -- a sprite id and the sheet's place among that sprite's
 #: files. The same shape `repos.misc.asset_repo` names by; here it is only used
@@ -228,10 +229,10 @@ def find_sheets(
             instead; the archived ``data.json`` is never rewritten.
     """
     data = _sheet_data(version, archive)
-    assets = data.get("Misc/AssetRepo", {})
-    monsters = data.get("Enemies/MonsterRepo", {})
+    assets = data.get(key_of("AssetRepo"), {})
+    monsters = data.get(key_of("MonsterRepo"), {})
     worlds = _worlds(data)
-    companions = set(data.get("Misc/CompanionRepo", {}))
+    companions = set(data.get(key_of("CompanionRepo"), {}))
     found: list[Sheet] = []
     refused: dict[str, str] = {}
     for path, row in assets.items():
@@ -274,7 +275,7 @@ def _sheet_data(version: ArchivedVersion, archive: Archive | None) -> dict[str, 
     key is exactly that.
     """
     data: dict[str, Any] = version.read(Artefact.DATA)
-    rows = data.get("Misc/AssetRepo", {})
+    rows = data.get(key_of("AssetRepo"), {})
     if archive is None or any(
         isinstance(row, dict) and "monster" in row for row in rows.values()
     ):
@@ -449,7 +450,7 @@ def _shipped(version: ArchivedVersion, found: list[Sheet]) -> int:
     the sheets belonging to the actors that can be named at all, how many are
     named", and every other sprite would only pad the denominator.
     """
-    rows = version.read(Artefact.DATA).get("Misc/AssetRepo", {})
+    rows = version.read(Artefact.DATA).get(key_of("AssetRepo"), {})
     cut = {sheet.path for sheet in found}
     sprites = {
         match.group(1)
@@ -548,7 +549,7 @@ def _monsters_named(monsters: dict[str, Any], display: str) -> list[str]:
 
 
 def _worlds(data: dict[str, Any]) -> dict[str, str]:
-    rows = data.get("Enemies/MonsterMapRepo", {})
+    rows = data.get(key_of("MonsterMapRepo"), {})
     if not isinstance(rows, dict):
         return {}
     return {

@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.weeklyboss.weekly_trophies import WeeklyTrophies
+from idleonwikibot.repos.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -56,5 +57,5 @@ WEEKLY_TROPHIES = Fact(
         record=_record,
     ),
     gives=WeeklyTrophies,
-    publish=OneRow("trophies", category="Misc/WeeklyBoss"),
+    publish=OneRow("trophies", place=Place("Weekly Battles")),
 )

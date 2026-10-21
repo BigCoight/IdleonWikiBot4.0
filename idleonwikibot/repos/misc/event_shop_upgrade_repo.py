@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.event_shop_upgrade import EventShopUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of `NinjaInfo` holding the upgrades, two values to an upgrade.
 UPGRADES = 39
@@ -22,7 +23,7 @@ class EventShopUpgradeRepo(Repository[EventShopUpgrade]):
     """
 
     sections = ("NinjaInfo",)
-    category = "Misc"
+    place = Place("Event Shop")
 
     def build(self) -> None:
         entries = self.section()

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.models.world7.clamworks_upgrade import ClamworksUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the upgrades, in step. The game's own
 #: logic annotates the second `ClamBonuses` and the third `Clam_Cost`.
@@ -18,7 +19,7 @@ class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("The Clamworks")
 
     def build(self) -> None:
         section = self.section("Spelunky")

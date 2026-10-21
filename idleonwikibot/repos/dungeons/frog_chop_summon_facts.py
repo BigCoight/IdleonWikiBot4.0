@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.dungeons.frog_chop_summon import FrogChopSummon
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The key of the arm for every stage the chain does not name.
 OTHER = "other"
@@ -16,7 +17,7 @@ class FrogChopSummonFacts(Repository[FrogChopSummon]):
     The chain tests the stages from the last; its fallback arm, ``other``,
     answers the first stage and every stage past the last it names.
     """
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         found = self.fact(FROG_CAULDRON)

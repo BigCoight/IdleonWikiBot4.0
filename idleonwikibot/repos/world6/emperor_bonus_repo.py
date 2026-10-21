@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world6.emperor_bonus import EmperorBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The three parallel lists the section holds, in order.
 TEXT, VALUE, ORDER = range(3)
@@ -27,7 +28,7 @@ class EmperorBonusRepo(Repository[EmperorBonus]):
     """
 
     sections = ("EmperorBon",)
-    category = "Worlds/6"
+    place = Place("Emperor")
 
     def build(self) -> None:
         lists: Any = self.section()

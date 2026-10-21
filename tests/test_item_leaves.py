@@ -22,6 +22,7 @@ from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
 from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
+from idleonwikibot.repos.places import world_names
 from idleonwikibot.repos.version import Version
 
 
@@ -261,7 +262,7 @@ class TestCards:
         )
         repo = CardRepo.load(version)
         assert repo.require("A0").category == "Blunder Hills"
-        assert repo.require("B0").category == "Yum Yum Desert"
+        assert repo.require("B0").category == world_names()[1]
         assert repo.require("B0").order == 1
 
     def test_a_resource_node_card_is_named_after_what_it_yields(

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.card_set import CardSet
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import card_sets
+from idleonwikibot.repos.places import Place
 
 
 class CardSetRepo(Repository[CardSet]):
@@ -16,7 +17,7 @@ class CardSetRepo(Repository[CardSet]):
     """
 
     sections = ("CardSets",)
-    category = "Cards"
+    place = Place("Card Sets")
 
     def build(self) -> None:
         names = card_sets()

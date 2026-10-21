@@ -10,6 +10,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.misc.obol_rule import ObolRule
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.places import Place
 
 #: The obols' ``typeGen`` share this prefix.
 OBOL = "aObol"
@@ -24,7 +25,7 @@ class ObolRuleRepo(Repository[ObolRule]):
     A combine's draws are ``1 == randomInt(low, high)``: the chance is one over
     the draw's span where 1 is in it, and 0 where ``low`` is past it.
     """
-    category = "Misc"
+    place = Place("Obols")
 
     details: ItemDetailRepo
 

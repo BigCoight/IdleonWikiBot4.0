@@ -7,6 +7,7 @@ import re
 from idleonwikibot.models.world5.hole.harp import HarpNote
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: A note's picture, which the harp draws by the note's number.
 NOTE_PICTURE = re.compile(r"assets/data/HoleHarpNote(\d+)\.png")
@@ -21,7 +22,7 @@ class HarpNoteRepo(Repository[HarpNote]):
     """
 
     sections = ("_assets",)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Harp")
 
     def build(self) -> None:
         names = [str(name) for name in load("hole_tables").get("harp_notes", [])]

@@ -10,6 +10,7 @@ from idleonwikibot.models.talent.talent_bonus_rule import (
     TalentCast,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class TalentBonusRuleFacts(Repository[TalentBonusRule]):
@@ -19,7 +20,7 @@ class TalentBonusRuleFacts(Repository[TalentBonusRule]):
     before the fact existed holds nothing here.
     """
 
-    category = "Talents"
+    place = Place("Talents")
     facts_optional = True
 
     def build(self) -> None:

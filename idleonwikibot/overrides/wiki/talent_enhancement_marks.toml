@@ -1,0 +1,26 @@
+# What the talent screen shows in place of a mark in a talent's enhancement text.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+#
+# The talent screen fills these marks from the player's own values (the
+# character's LUK, the account's Super Chow count, the player's own talent
+# level), which no page can draw. The card drops the clause holding the mark and
+# shows the note instead. Checked on every build: an entry whose talent's
+# enhancement no longer holds its mark refuses the page, and so does a mark with
+# no entry.
+
+[[mark]]
+talent = "Lucky Charms"
+mark = "}"
+note = "The game shows this amount for the character, from its LUK."
+
+[[mark]]
+talent = "Apocalypse Chow"
+mark = "{"
+note = "The game shows how many Super Chows you have and their total bonus (1.1x each, multiplied)."
+
+[[mark]]
+talent = "Enhancement Eclipse"
+mark = ">"
+note = "The game lists the talents your level enhances: one every 25 levels, in the order of the table below."

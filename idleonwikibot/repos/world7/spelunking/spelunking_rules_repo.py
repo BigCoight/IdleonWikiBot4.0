@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world7.spelunking.spelunking_rules import SpelunkingRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "spelunking"
@@ -19,7 +20,7 @@ class SpelunkingRulesRepo(Repository[SpelunkingRules]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     def build(self) -> None:
         self.add(

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.minehead_glimbo_trade import MineheadGlimboTrade
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` read in step.
 ITEM, COST_GROWTH, VAULT_UPGRADE, VAULT_RAISE_BOOSTED = 27, 28, 26, 29
@@ -21,7 +22,7 @@ class MineheadGlimboTradeRepo(Repository[MineheadGlimboTrade]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Minehead")
 
     def build(self) -> None:
         found = in_step(self, "Research", ITEM, COST_GROWTH, VAULT_UPGRADE, VAULT_RAISE_BOOSTED)

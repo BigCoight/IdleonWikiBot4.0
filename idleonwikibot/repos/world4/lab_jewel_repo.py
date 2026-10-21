@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.common.component import component_for
 from idleonwikibot.models.world4.lab_jewel import LabJewel
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Where the three item-then-quantity cost pairs start, and how many there are.
 FIRST_COST, COST_PAIRS = 5, 3
@@ -19,7 +20,7 @@ class LabJewelRepo(Repository[LabJewel]):
     """
 
     sections = ("JewelDesc",)
-    category = "Worlds/4"
+    place = Place("Laboratory", "Lab Jewels")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

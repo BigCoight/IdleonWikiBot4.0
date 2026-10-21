@@ -32,6 +32,7 @@ holding ``RANDOlist``.
 
 from __future__ import annotations
 
+import re
 import tomllib
 from dataclasses import dataclass
 from enum import StrEnum
@@ -98,7 +99,6 @@ FOLDER_OF: dict[str, str] = {
     "spelunking_amber": "tables",
     "spelunking_chapters": "tables",
     "talent_names": "tables",
-    "worlds": "tables",
     "written_questions": "tables",
     # sprites/ -- which sheet is which monster, and how it is cut.
     "sprite_grids": "sprites",
@@ -108,6 +108,7 @@ FOLDER_OF: dict[str, str] = {
     "asset_groups": "layout",
     "changelog_pages": "layout",
     "changelog_systems": "layout",
+    "places": "layout",
     "placeholders": "layout",
     "scale_families": "layout",
     # archive/ -- what a build is called.
@@ -123,6 +124,7 @@ FOLDER_OF: dict[str, str] = {
     "embargoes": "wiki",
     "event_editions": "wiki",
     "arcade_rotations": "wiki",
+    "talent_enhancement_marks": "wiki",
     "talent_pictures": "wiki",
     "table_pictures": "wiki",
     "world_feature_pictures": "wiki",
@@ -1152,10 +1154,18 @@ def stamp_books() -> tuple[str, ...]:
     return tuple(str(name) for name in load("item_tables")["stamps"])
 
 
+def world_named(name: str) -> str:
+    """``World N`` as that world's name (``places.toml``'s title); any other name as it is."""
+    from idleonwikibot.repos.places import world_names
+
+    found = re.fullmatch(r"World (\d+)", name)
+    return world_names()[int(found.group(1)) - 1] if found else name
+
+
 @lru_cache(maxsize=1)
 def card_sets() -> tuple[str, ...]:
-    """The card sets, in the order ``CardStuff`` lists them."""
-    return tuple(str(name) for name in load("item_tables")["card_sets"])
+    """The card sets, in the order ``CardStuff`` lists them; a world's set is its world's name."""
+    return tuple(world_named(str(name)) for name in load("item_tables")["card_sets"])
 
 
 @lru_cache(maxsize=1)
@@ -1182,8 +1192,10 @@ def wiki_names() -> dict[str, str]:
 
 @lru_cache(maxsize=1)
 def worlds() -> tuple[str, ...]:
-    """The worlds, in the order the map tables lay them out."""
-    return tuple(str(name) for name in load("enemy_tables")["worlds"])
+    """The worlds, in the order the map tables lay them out (``places.toml``'s)."""
+    from idleonwikibot.repos.places import world_names
+
+    return world_names()
 
 
 @lru_cache(maxsize=1)
@@ -1204,13 +1216,13 @@ def nav_categories() -> frozenset[str]:
     A set rather than a list: the only question asked of it is whether a card's
     category is one of these.
     """
-    return frozenset(str(name) for name in load("enemy_tables")["nav_categories"])
+    return frozenset(world_named(str(name)) for name in load("enemy_tables")["nav_categories"])
 
 
 @lru_cache(maxsize=1)
 def crystals() -> dict[str, str]:
     """Card set -> the crystal monster of the world that set stands for."""
-    return {str(k): str(v) for k, v in load("enemy_tables")["crystals"].items()}
+    return {world_named(str(k)): str(v) for k, v in load("enemy_tables")["crystals"].items()}
 
 
 @lru_cache(maxsize=1)

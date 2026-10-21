@@ -12,6 +12,7 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_source_repo import rolled_chance
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import ignored_enemies
+from idleonwikibot.repos.places import Place
 
 
 class DetDropsRepo(Repository[DetDrops]):
@@ -31,7 +32,7 @@ class DetDropsRepo(Repository[DetDrops]):
     it is built entirely from other repositories.
     """
 
-    category = "Item"
+    place = Place("Items")
     ts_keyed = True
     names_from = NameSource.ITEM
 

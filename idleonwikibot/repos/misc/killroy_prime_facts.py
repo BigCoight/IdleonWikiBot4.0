@@ -7,6 +7,7 @@ from idleonwikibot.facts.world7.table_rules import KILLROY_RULE
 from idleonwikibot.models.misc.killroy_prime_step import KillroyPrimeStep
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 
 RULE, DAMAGE = "KillroyDMG", "damage"
 
@@ -20,7 +21,7 @@ class KillroyPrimeFacts(Repository[KillroyPrimeStep]):
     The rule sums every Killroy kill (``KRbest``, over the monsters of
     ``DeathNoteMobs``) and turns the sum into a percent; the sum is bound.
     """
-    category = "Misc"
+    place = Place("Killroy")
 
     def build(self) -> None:
         rules = self.rules(KILLROY_RULE)

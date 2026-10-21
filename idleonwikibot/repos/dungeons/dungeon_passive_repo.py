@@ -8,6 +8,7 @@ from idleonwikibot.models.dungeons.dungeon_passive import (
     DungeonPassiveSet,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The two sections, and what each one's passives are offered by. The order is
 #: the order `sections` declares, and the names are the game's two sources.
@@ -33,7 +34,7 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
     """
 
     sections = PASSIVE_SECTIONS
-    category = "Dungeon"
+    place = Place("Dungeons", "Passive Stats")
 
     def build(self) -> None:
         if len(SOURCES) != len(PASSIVE_SECTIONS):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.guild_icon import GuildIcon
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: ``["Time_Candy", "0", "5", "Blue", "Red", ...]`` -- shape, then the first and
 #: last icon number it covers, then one colour name per icon in that range.
@@ -14,7 +15,7 @@ class GuildIconRepo(Repository[GuildIcon]):
     """Guild emblems, one row per picture rather than one per shape."""
 
     sections = ("GuildIcons",)
-    category = "Misc"
+    place = Place("Guild Bonuses", plumbing=True)
 
     def build(self) -> None:
         for group, row in enumerate(self.section()):

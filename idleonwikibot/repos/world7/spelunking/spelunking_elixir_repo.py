@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.elixir import SpelunkingElixir
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which entries of the ragged `Spelunky` array describe the elixirs. The
 #: sentences and the numbers that fill them in, in step.
@@ -31,7 +32,7 @@ class SpelunkingElixirRepo(Repository[SpelunkingElixir]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Spelunking", "Elixirs")
 
     def build(self) -> None:
         section = self.section()

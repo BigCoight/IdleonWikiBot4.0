@@ -549,7 +549,7 @@ def test_pages_group_under_the_category_the_repository_declares() -> None:
     pages = changelog.build(diff, None, "1.19", "1.20")
     assert [
         (where, [one.title for one in group]) for where, group in pages.by_category
-    ] == [("Cards", ["Card"]), ("Item", ["Item"])]
+    ] == [("Cards", ["Card"]), ("Items", ["Item"])]
 
 
 def test_the_terminal_rendering_does_not_print_what_is_inside_an_element() -> None:

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.models.world4.lab_board import LabBoardSpot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 
@@ -16,7 +17,7 @@ class LabBoardSpotRepo(Repository[LabBoardSpot]):
     background's corner; ranges from the ``lab_board`` code fact.
     """
 
-    category = "Worlds/4"
+    place = Place("Laboratory", plumbing=True)
 
     nodes: LabBonusRepo
     jewels: LabJewelRepo

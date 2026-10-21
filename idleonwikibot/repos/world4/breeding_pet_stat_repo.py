@@ -6,6 +6,7 @@ from idleonwikibot.models.world4.breeding_pet_stat import BreedingPetStat
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry `BaseBreedChance` reads at a pet's unlock order.
 DIVISORS = "base_chance_breeding_id"
@@ -25,7 +26,7 @@ class BreedingPetStatRepo(Repository[BreedingPetStat]):
     """
 
     sections = ("PetStats",)
-    category = "Worlds/4"
+    place = Place("Breeding")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:

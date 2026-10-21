@@ -12,6 +12,7 @@ from idleonwikibot.models.misc.event_pet_era import EventPetEra
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.history_runs import runs, stored
+from idleonwikibot.repos.places import Place
 
 #: The two screens, as the record names them.
 KINDS = ("wish", "pet")
@@ -27,7 +28,7 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
     """
 
     sections = (FACTS_SECTION,)
-    category = "Events"
+    place = Place("Events")
 
     #: Where the history files are. The project's; a test points it elsewhere.
     history_root: ClassVar[Path | None] = None

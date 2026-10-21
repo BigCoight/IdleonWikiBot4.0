@@ -6,6 +6,7 @@ import re
 
 from idleonwikibot.models.npc.quest_name import QuestName
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 TITLE, NPC, DIFFICULTY, DIALOGUE_INDEX = range(4)
 
@@ -32,7 +33,7 @@ class QuestNameRepo(Repository[QuestName]):
 
     sections = ("SceneNPCquestInfo", "SceneNPCquestOrder", "QuestsToRECLAIM")
     columns_from = "SceneNPCquestInfo"
-    category = "Npc"
+    place = Place("Quests")
 
     def build(self) -> None:
         order = self.section("SceneNPCquestOrder")

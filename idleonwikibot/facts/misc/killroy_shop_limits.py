@@ -13,6 +13,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.places import Place
 
 
 class KillroyShopLimitRecord(Model):
@@ -34,5 +35,5 @@ KILLROY_SHOP_LIMITS = Fact(
         holes={"offer": Int(0, 99), "limit": Int(1, 9999), "slot": Int(0, 9999)},
     ),
     gives=KillroyShopLimitRecord,
-    publish=OneRow("limits", category="Misc"),
+    publish=OneRow("limits", place=Place("Killroy")),
 )

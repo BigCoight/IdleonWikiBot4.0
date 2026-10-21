@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.summoning_unit import SummoningUnit
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class SummoningUnitRepo(Repository[SummoningUnit]):
     sections = ("SummonUnits",)
-    category = "Worlds/6"
+    place = Place("Summoning")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

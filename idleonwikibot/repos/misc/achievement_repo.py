@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.achievement import Achievement
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place, world_names
 
 #: Achievements come in fixed blocks, one per world, in world order.
 PER_WORLD = 70
@@ -23,10 +23,10 @@ class AchievementRepo(Repository[Achievement]):
 
     sections = ("RegAchieves", "AchSteam2Reg", "AchBallzBonuses", "AchieveOrderingz")
     columns_from = "RegAchieves"
-    category = "Misc"
+    place = Place("Achievements")
 
     def build(self) -> None:
-        worlds = [str(name) for name in load("worlds").get("names", [])]
+        worlds = list(world_names())
         rows = self.section("RegAchieves")
         steam = self._steam()
         balls = self._balls()
@@ -37,7 +37,7 @@ class AchievementRepo(Repository[Achievement]):
             self.version.problem(
                 f"RegAchieves has {len(rows)} rows, more than the "
                 f"{len(worlds)} known worlds account for ({expected}). A world "
-                f"may need adding to overrides/tables/worlds.toml."
+                f"may need adding to overrides/layout/places.toml."
             )
 
         for index, row in enumerate(rows):

@@ -6,6 +6,7 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world2.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AlchemyShopRewardFacts(Repository[AlchemyShopReward]):
@@ -19,7 +20,7 @@ class AlchemyShopRewardFacts(Repository[AlchemyShopReward]):
     item has no row.
     """
 
-    category = "Worlds/2"
+    place = Place("Alchemy")
 
     def build(self) -> None:
         found = self.fact(ALCHEMY_SHOP_REWARDS)

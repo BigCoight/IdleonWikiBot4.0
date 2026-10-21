@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.table_rules import JELLY_OPERATION_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
 SECTION = "JellyUPG"
@@ -31,7 +32,7 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/7"
+    place = Place("Jelly Operation", plumbing=True)
 
     def build(self) -> None:
         fills = self.fact(JELLY_UPGRADE_FILLS)

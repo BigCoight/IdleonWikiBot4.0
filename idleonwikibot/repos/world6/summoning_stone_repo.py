@@ -7,6 +7,7 @@ import re
 from idleonwikibot.facts.world6.summoning_stones import SUMMONING_STONES
 from idleonwikibot.models.world6.summoning_stone import SummoningStone
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.summoning_battle_repo import NAME, NO_OPPONENT
 
 #: `SummonEnemies`: the opponent ids, and each boss's base damage and HP.
@@ -30,7 +31,7 @@ class SummoningStoneRepo(Repository[SummoningStone]):
     """
 
     sections = ("SummonEnemies", "DeathNoteMobs")
-    category = "Worlds/6"
+    place = Place("Summoning")
     facts_optional = True
 
     #: The `SummonEnemies` positions that hold an opponent.

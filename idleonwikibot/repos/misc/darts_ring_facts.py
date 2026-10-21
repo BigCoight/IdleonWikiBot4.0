@@ -6,6 +6,7 @@ from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.misc.darts_rules import DARTS_RULES
 from idleonwikibot.models.misc.darts_ring import DartsRing
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class DartsRingFacts(Repository[DartsRing]):
@@ -15,7 +16,7 @@ class DartsRingFacts(Repository[DartsRing]):
     after the hits that raise the lowest scoring ring past it**: the game sets
     that ring when the hit lands, so the next dart in the ring is a miss.
     """
-    category = "Misc"
+    place = Place("Minigames")
 
     def build(self) -> None:
         found = self.fact(DARTS_RULES)

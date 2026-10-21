@@ -9,6 +9,7 @@ from idleonwikibot.facts.misc.star_sign_keys import STAR_SIGN_KEYS
 from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.models.misc.star_sign import StarSign
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: `SSignInfoUI` columns: the sign's index, then where the interface draws it.
 UI_INDEX, UI_X, UI_Y, UI_PREVIOUS, UI_COST = range(5)
@@ -25,7 +26,7 @@ class StarSignRepo(Repository[StarSign]):
     """
 
     sections = ("StarSigns", "SSignInfoUI")
-    category = "Misc"
+    place = Place("Star Signs")
     facts_optional = True
 
     def build(self) -> None:

@@ -6,6 +6,7 @@ from idleonwikibot.facts.misc.card_packs import CARD_PACKS
 from idleonwikibot.facts.roll_leaf import outcome_fields
 from idleonwikibot.models.misc.card_pack_outcome import CardPackOutcome
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CardPackFacts(Repository[CardPackOutcome]):
@@ -14,7 +15,7 @@ class CardPackFacts(Repository[CardPackOutcome]):
     A pack the inventory opens through an event-box function is in
     `EventBoxFacts` under its own item id.
     """
-    category = "Cards"
+    place = Place("Card Packs")
 
     def build(self) -> None:
         found = self.fact(CARD_PACKS)

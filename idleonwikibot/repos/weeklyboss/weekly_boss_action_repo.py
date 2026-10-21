@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.weeklyboss.weekly_boss_action import WeeklyBossAction
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class WeeklyBossActionRepo(Repository[WeeklyBossAction]):
     sections = ("WeeklyACTION",)
-    category = "Misc/WeeklyBoss"
+    place = Place("Weekly Battles")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

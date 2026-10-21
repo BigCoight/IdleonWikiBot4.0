@@ -6,6 +6,7 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.models.misc.tesseract_rules import TesseractRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row: the screen has one set of rules.
 ONLY = "tesseract"
@@ -31,7 +32,7 @@ class TesseractRulesRepo(Repository[TesseractRules]):
 
     sections = ("NinjaInfo",)
     columns_from = "_customblocks"
-    category = "Misc"
+    place = Place("Tesseract")
 
     def build(self) -> None:
         found = self.fact(TESSERACT_RULES)

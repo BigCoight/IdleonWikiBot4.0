@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world4.rift_monster import RiftMonster
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: Which of the section's seven lists hold the ladder. The game indexes both
 #: with the same number.
@@ -28,7 +29,7 @@ class RiftMonsterRepo(Repository[RiftMonster]):
     """
 
     sections = ("RiftStuff",)
-    category = "Worlds/4"
+    place = Place("Rift")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:

@@ -10,6 +10,7 @@ from idleonwikibot.facts.world7.table_rules import LOG_RULES
 from idleonwikibot.models.world6.beanstalk_food import BeanstalkFood
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.places import Place
 
 RULE = "Beanstalk"
 LOG10 = "getLOG"
@@ -28,7 +29,7 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
     """
 
     sections = ("NinjaInfo",)
-    category = "Worlds/6"
+    place = Place("Sneaking")
 
     item_list: ItemRepo
 

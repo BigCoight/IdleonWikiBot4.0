@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.models.world6.jade_emporium_slot import JadeEmporiumSlot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 
 #: The entry of `NinjaInfo` holding the order, one `JadeUpg` row number a place.
@@ -22,7 +23,7 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     # The prices are read with `code_fact`, not declared: a build extracted
     # before the facts pass still has the order, and its prices are None.
     sections = ("NinjaInfo",)
-    category = "Worlds/6"
+    place = Place("Sneaking", "Jade Emporium")
     facts_optional = True
 
     upgrades: JadeEmporiumUpgradeRepo

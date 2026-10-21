@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.royal_guardian_screens import ORBLET_GLORIFICATION
 from idleonwikibot.models.world7.orblet_glorification import OrbletGlorification
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 
 
@@ -15,7 +16,7 @@ class OrbletGlorificationRepo(Repository[OrbletGlorification]):
     purchase sets the level before paying: the shop's price at that level
     (`OrbletMarketPriceRepo`), not the one it shows before the first purchase.
     """
-    category = "Worlds/7"
+    place = Place("Orblet Market")
 
     prices: OrbletMarketPriceRepo
 

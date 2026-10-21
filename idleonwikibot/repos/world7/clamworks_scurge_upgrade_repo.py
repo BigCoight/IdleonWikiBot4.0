@@ -8,6 +8,7 @@ from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.clamworks_scurge_upgrade import ClamworksScurgeUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import DESCRIPTIONS, PER_LEVEL
 
 #: The Pearl page's upgrades come first in the lists; the Scurgeworks page's follow them.
@@ -26,7 +27,7 @@ class ClamworksScurgeUpgradeRepo(Repository[ClamworksScurgeUpgrade]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("The Clamworks")
 
     def build(self) -> None:
         section = self.section("Spelunky")

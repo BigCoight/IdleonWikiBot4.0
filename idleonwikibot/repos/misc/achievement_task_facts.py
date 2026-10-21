@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.achievement_tasks import ACHIEVEMENT_TASKS
 from idleonwikibot.models.misc.achievement_task import AchievementTask
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "count"
@@ -16,7 +17,7 @@ class AchievementTaskFacts(Repository[AchievementTask]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Misc"
+    place = Place("Achievements")
 
     def build(self) -> None:
         fact = self.fact(ACHIEVEMENT_TASKS)

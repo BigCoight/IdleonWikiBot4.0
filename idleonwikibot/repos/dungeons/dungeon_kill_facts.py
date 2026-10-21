@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.dungeons.dungeon_kills import DUNGEON_KILLS
 from idleonwikibot.models.dungeons.dungeon_kill import DungeonKill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class DungeonKillFacts(Repository[DungeonKill]):
@@ -13,7 +14,7 @@ class DungeonKillFacts(Repository[DungeonKill]):
     A dungeon is what its branch of `_customBlock_dungeonKill` tests and drops;
     a drop the function makes in every dungeon belongs to none of them here.
     """
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         found = self.fact(DUNGEON_KILLS)

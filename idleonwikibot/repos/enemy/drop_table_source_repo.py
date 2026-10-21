@@ -10,6 +10,7 @@ from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.places import Place
 
 #: A mega-rare table. The only thing separating one from an ordinary rare table
 #: is this prefix on its name, which is also what the wiki labels them by.
@@ -34,7 +35,7 @@ class DropTableSourceRepo(Repository[DropTableSource]):
     should not need this repository edited to be seen.
     """
 
-    category = "Enemies"
+    place = Place("Enemies", plumbing=True)
 
     tables: DropTableRepo
     enemies: MonsterDropRepo

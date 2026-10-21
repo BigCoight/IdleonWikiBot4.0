@@ -6,6 +6,7 @@ from idleonwikibot.models.common.component import component_for
 from idleonwikibot.models.world3.construction_building import ConstructionBuilding
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entries read at the building's position.
 REQUIREMENT_BASES, UNBUILT = "tower_building_part", "unbuilt_tower_desc"
@@ -26,7 +27,7 @@ BONUS_MARKER = "@_Current_Bonuses:_@"
 
 class ConstructionBuildingRepo(Repository[ConstructionBuilding]):
     sections = ("TowerInfo",)
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         bases = self._listing(REQUIREMENT_BASES)

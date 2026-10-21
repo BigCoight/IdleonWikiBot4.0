@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world3.construction_shrine import ConstructionShrine
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ConstructionShrineRepo(Repository[ConstructionShrine]):
     sections = ("ShrineInfo",)
-    category = "Worlds/3"
+    place = Place("Construction", "Shrines")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.talent.talent_tree import TalentTree
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 
 #: How many talents a class tab shows, and how many a special tab shows. Both
@@ -35,7 +36,7 @@ class TalentTreeRepo(Repository[TalentTree]):
 
     sections = ("TalentOrder", "ClassNames")
     columns_from = "TalentOrder"
-    category = "Talents"
+    place = Place("Talents")
 
     talents: TalentRepo
 

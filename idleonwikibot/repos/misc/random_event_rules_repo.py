@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.misc.random_event_rules import RandomEventRules
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "random_events"
@@ -20,7 +21,7 @@ class RandomEventRulesRepo(Repository[RandomEventRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Misc"
+    place = Place("Random Events")
 
     def build(self) -> None:
         self.add(

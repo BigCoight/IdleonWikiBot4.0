@@ -40,8 +40,10 @@ from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import place_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
@@ -53,7 +55,8 @@ class System:
     """How one repository's rows read on the wiki."""
 
     repository: str
-    system: str
+    #: The category cell's words; the repository's place names it where left out.
+    system: str = ""
     page: str = ""
     name: str = "{name}"
     case: str = ""
@@ -65,7 +68,8 @@ class System:
     offset: int = 0
     #: A fixed amount the game writes as ``[`` (a golden food's bonus).
     amount: str = ""
-    #: The heading a grouped list puts the system under (Equipment, World 2).
+    #: The heading a grouped list puts the system under: the family of the
+    #: place's area (World 2, Equipment) where left out.
     family: str = ""
     #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
     #: row, ``{field+1}`` its number plus one, ``{#i}`` its place from 0,
@@ -124,9 +128,16 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
             the file does not define.
     """
     raw = load("bonus_systems")
+    by_name = {one.__name__: one for one in all_repositories()}
     systems: dict[str, System] = {}
     for entry in raw.get("system", []):
-        one = System(**{**entry, "pages": tuple(entry.get("pages", ()))})
+        placed = place_of(by_name[entry["repository"]])
+        one = System(**{
+            "system": placed.name,
+            "family": placed.area.family,
+            **entry,
+            "pages": tuple(entry.get("pages", ())),
+        })
         if one.repository in systems:
             raise ValueError(f"bonus_systems: {one.repository} has two entries")
         systems[one.repository] = one
@@ -392,7 +403,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     """Every bonus once, by the name it is called by, and each bonus's name."""
     systems, types = bonus_systems()
     families = {one.system: one.family for one in systems.values() if one.family}
-    families.update({label: "Equipment" for label, _ in types.values()})
+    items = place_of(ItemRepo).area.family
+    families.update({label: items for label, _ in types.values()})
     feeds: dict[_Bonus, list[str]] = defaultdict(list)
     for stat in stats:
         for grant in stat.grants:

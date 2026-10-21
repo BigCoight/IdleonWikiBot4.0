@@ -28,8 +28,6 @@ class NamedListRepo(Repository[NamedIndex]):
     than being left implicit in the ordering.
     """
 
-    category = "Misc"
-
     def build(self) -> None:
         rows: Any = self.section()
         if not isinstance(rows, list):

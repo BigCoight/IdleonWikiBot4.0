@@ -12,6 +12,7 @@ from idleonwikibot.facts.world7.table_rules import MINEHEAD_SCREEN_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.screen_fill import (
     FORMATTING,
     level_list,
@@ -50,7 +51,7 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
     """
 
     sections = (SECTION, LISTS)
-    category = "Worlds/7"
+    place = Place("Minehead", plumbing=True)
 
     def build(self) -> None:
         fills = self.fact(MINEHEAD_UPGRADE_FILLS)

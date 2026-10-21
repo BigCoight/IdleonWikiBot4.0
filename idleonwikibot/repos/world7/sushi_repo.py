@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import Sushi
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The six rows of `Research` that describe the sushi between them. Named in
 #: `overrides/names/section_indexes/`; two of the six on content alone.
@@ -21,7 +22,7 @@ class SushiRepo(Repository[Sushi]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Sushi Station")
 
     def build(self) -> None:
         rows = self.section()

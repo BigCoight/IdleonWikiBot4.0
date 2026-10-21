@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world4.skill_mastery import SKILL_MASTERY
 from idleonwikibot.models.world4.rift_construct_mastery import RiftConstructMastery
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class RiftConstructMasteryFacts(Repository[RiftConstructMastery]):
     """`_customblocks.skill_mastery`'s Construct lines, keyed by line."""
-    category = "Worlds/4"
+    place = Place("Rift")
 
     def build(self) -> None:
         found = self.fact(SKILL_MASTERY)

@@ -6,11 +6,12 @@ from idleonwikibot.facts.roll_leaf import outcome_fields
 from idleonwikibot.facts.world3.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class GuildGiftboxFacts(Repository[RollOutcome]):
     """`_customblocks.guild_giftbox`, one row per outcome, keyed by its place in the code."""
-    category = "Worlds/3"
+    place = Place("Guild Bonuses")
 
     def build(self) -> None:
         found = self.fact(GUILD_GIFTBOX)

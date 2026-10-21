@@ -20,13 +20,14 @@ from typing import Any
 
 from idleonwikibot import repos
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import PlaceError, folder_of
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 
 
 @cache
 def all_repositories() -> tuple[type[Repository[Any]], ...]:
-    """Every concrete repository, sorted by category then name.
+    """Every concrete repository, sorted by its export folder then name.
 
     Raises:
         ImportError: If a module under ``repos/`` cannot be imported. A repository
@@ -61,8 +62,16 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
         found[made.__name__] = made
 
     return tuple(
-        sorted(found.values(), key=lambda r: (r.category, r.__name__))
+        sorted(found.values(), key=lambda r: (_folder(r), r.__name__))
     )
+
+
+def _folder(repository: type[Repository[Any]]) -> str:
+    """Its export folder, or ``""`` for one with no place (the places test names it)."""
+    try:
+        return folder_of(repository)
+    except PlaceError:
+        return ""
 
 
 def by_name(name: str) -> type[Repository[Any]]:

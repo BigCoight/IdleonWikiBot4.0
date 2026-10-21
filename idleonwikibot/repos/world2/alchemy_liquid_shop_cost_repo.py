@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import CAULDRON_COSTS
 from idleonwikibot.models.world2.alchemy_liquid_shop_cost import AlchemyLiquidShopCost
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "CauldronCosts"
 
@@ -34,7 +35,7 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/2"
+    place = Place("Alchemy")
 
     def build(self) -> None:
         rules = self.rules(CAULDRON_COSTS)

@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ArcadeRewardRepo(Repository[ArcadeReward]):
@@ -18,7 +19,7 @@ class ArcadeRewardRepo(Repository[ArcadeReward]):
     """
 
     sections = ("ArcadeRewardPossibilities",)
-    category = "Arcade"
+    place = Place("Arcade")
 
     def build(self) -> None:
         tiers: Any = self.section()

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ResearchGridBonusRepo(Repository[ResearchGridBonus]):
     sections = ("ResGridSquares",)
-    category = "Worlds/7"
+    place = Place("Research")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):
