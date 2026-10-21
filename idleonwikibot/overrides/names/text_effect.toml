@@ -1,0 +1,38 @@
+# Rows `core.bonuses.text_effect` reports whose text and effect a person has judged.
+#
+# WRITTEN BY CODE: no. A person judges each entry from the game's code.
+#
+# The detector reads the bonus flow, not the screen: it cannot see what a screen
+# writes in place of a row's mark. A row judged here is left off the update
+# checklist's list. An entry rests on the row's text: when a build changes the
+# text, or the row stops disagreeing, the entry is stale and is reported until
+# it is removed or rewritten.
+#
+# kind = "agrees"   the screen fills the mark with what the code applies
+# kind = "shown"    the two disagree and `page` shows the applied value with a
+#                   generated note
+#
+# `why` cites the code the judgement rests on.
+
+[[row]]
+repository = "HoleBuildingRepo"
+key = "Final Ballad of the Snail"
+text = "Gives you a 1.04x higher success chance when leveling up Snail for every Power of 10 Trebel Notes you have. @ Total Bonus: {x Snail success chance"
+kind = "agrees"
+why = "the building screen fills its { with NotateNumber(1 + Holes(\"B_UPG\", 53) / 100), what SnailStuff multiplies by"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "16"
+text = "Permanently boosts the drops of Masterclasses by {x"
+kind = "shown"
+page = "Killroy's Slaughterhouse"
+why = "the shop shows v; Summoning(\"AllMasterclassDropz\") multiplies by 1 + v/100"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "17"
+text = "Permanently boosts EXP gain for all World 7 skills by {x"
+kind = "shown"
+page = "Killroy's Slaughterhouse"
+why = "the shop shows v; ResearchStuff(\"ResearchEXPmulti\") multiplies by 1 + v/100"

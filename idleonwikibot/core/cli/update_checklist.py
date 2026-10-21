@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from idleonwikibot import paths
-from idleonwikibot.core.bonuses import unread_rows
+from idleonwikibot.core.bonuses import text_effect, unread_rows
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -213,6 +213,18 @@ def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
     found.unread += [f"stale verdict: {one.repository} {one.key or one.text!r}" for one in now.stale]
 
 
+def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """Part 3d: the bonus rows whose text and effect disagree that no one has judged, and the verdicts that
+    no longer fit."""
+    from idleonwikibot.repos.base import Loader
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    stats = Loader.for_version(Version(found.label, args.sections_root)).get(StatBonusRepo).as_list
+    found_now = text_effect.review(stats)
+    found.text_effect = [one.render() for one in found_now.open]
+    found.text_effect += [f"stale verdict: {one.repository} {one.key}" for one in found_now.stale]
+
+
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:
     """Part 6b: the exported animations the wiki holds an older copy of, or has no file for (an NPC the game has added shows as a new file)."""
     if not (args.exported_root / found.label / "images" / "Npc" / "Sprites").is_dir():
@@ -256,7 +268,8 @@ def run(args: argparse.Namespace) -> int:
     args.version = report.label
     args.changed_only = False
     steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
-                                       ("3b. unread bonus rows", lambda: _unread(args, found))]
+                                       ("3b. unread bonus rows", lambda: _unread(args, found)),
+                                       ("3d. bonus text against effect", lambda: _text_effect(args, found))]
     if not args.offline:
         steps.append(("4-7. wiki parts", lambda: _wiki_parts(args, found)))
     for name, step in steps:

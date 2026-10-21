@@ -46,3 +46,18 @@ and, with a go, a write-up on issue #2 with the values at 1 to 5 powers.
   `_event_AFKTime` spends that elapsed time on the incubator
   (`OptionsListAccount[87]`), Spice Territories (`Territory[i][0]`), Fenceyard
   breedability (`Breeding[13+]`) and shiny progress (`Breeding[22+]`).
+
+## Revised by measurement (2026-10-21, after the build)
+
+- **803, narrowed.** A written multiplier (`*1.05x Jade Gain`) is not judged:
+  read as `1 + 5/100` it agrees, and 48 such rows on 1.23 would all be
+  reported. Only the `{x` mark is. The flow cannot see what a screen writes in
+  place of a mark, so each reported row is judged once in
+  `overrides/names/text_effect.toml` (`agrees`, or `shown` with its page), and
+  the checklist lists unjudged rows and stale verdicts. 1.22 and 1.23: three
+  rows reported, three judged.
+- **805, withdrawn.** Final Ballad of the Snail agrees on screen: the
+  building screen fills its `{` with `NotateNumber(1 + Holes("B_UPG", 53) /
+  100)`, the factor `SnailStuff` applies (x1.20 at five powers, shown 1.20x).
+  Only the description's "1.04x … for every Power of 10" reads as compounding.
+  It is judged `agrees`; no note and no write-up.

@@ -9,14 +9,17 @@ from typing import Any
 
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.effect_notes import kill_time_notes
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.talent_enhancement_thresholds import BLOCK
+from idleonwikibot.facts.world4.kill_time import KILL_TIME
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
@@ -226,6 +229,21 @@ def _enhancement(name: str, text: str, marks: dict[str, dict[str, str]]) -> dict
     return {"enhancement": kept, "enhancementNote": entry["note"]}
 
 
+def _with_note(enhancement: dict[str, str], note: str | None) -> dict[str, str]:
+    """``enhancement`` with ``note`` after any note it holds."""
+    if note is None:
+        return enhancement
+    held = enhancement.get("enhancementNote")
+    return {**enhancement, "enhancementNote": f"{held} {note}" if held else note}
+
+
+def _effect_notes(source: Source) -> dict[int, str]:
+    """Each talent whose enhancement's effect reaches more than its text names, with the generated note."""
+    fact = needs(source.repo(published(KILL_TIME)).row(), "the kill_time code fact")
+    texts = {one.id: _talent_said(one.enhancement) for _key, one in source.repo(TalentRepo).items()}
+    return kill_time_notes(fact, texts)
+
+
 def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     """Each talent whose highest level other talents raise: the level they raise it from and their names,
     each once (`TalentCapBoosterFacts`)."""
@@ -298,6 +316,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     feeds = _feeds(source)
     enhanced = _enhanced_at(source)
     marks = _enhancement_marks()
+    effects = _effect_notes(source)
     item_name = _item_names(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
@@ -319,7 +338,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "cooldown": active.cooldown if active else None,
                 "actionTime": active.cast_time if active else None,
                 "manaCost": active.mana_cost if active else None,
-                **_enhancement(str(one.name), _talent_said(one.enhancement), marks),
+                **_with_note(_enhancement(str(one.name), _talent_said(one.enhancement), marks), effects.get(one.id)),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id)), item_name),
                 **raised.get(one.id, {}),
