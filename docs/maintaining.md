@@ -141,6 +141,23 @@ them, or by hand. The ticks are kept in
 on the first step left. "Facts captured" means every fact's history holds the
 build: run `facts-history` after the update.
 
+### Numbers and lists the bot holds about the game
+
+No repository or subject types a number the game holds. `tests/test_constants_guard.py` fails on a
+module-level number, `range` or number list in `subjects/` or `repos/` that is not read from the
+game or declared in `overrides/tables/constants.toml` as a `game-claim` (with the callable that
+refuses a build contradicting it), a `wiki-choice`, or a `bot-parameter` (a bound of the bot's own
+search). `python -m idleonwikibot.core.tools.checks.constants_scan` drops declarations whose
+constant is gone and lists new numbers as `pending`; a pending entry only shrinks.
+
+A repository finds a ragged section's entry by name, `section_index("HolesInfo", "BellBonuss")`,
+never by its number: the index lives in `overrides/names/section_indexes/` alone. An entry the code
+reads carries `first`, the value of its own first element, and `update-checklist` part 2d lists every
+entry a build moves. Part 2d also lists a "no limit" sentinel a build writes differently, and the
+names a hand table holds that the build lacks; part 2e lists the ported rules
+(`overrides/tables/ported_rules.toml`) whose text in the build no longer holds what the port copies.
+Part 7c lists the stats of `Module:Bonuses/data.json` that hold bonuses and that no page draws.
+
 ### Pictures and animations
 
 `update` does not cut the animated pictures. After it, run:
