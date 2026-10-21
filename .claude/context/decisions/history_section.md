@@ -53,3 +53,9 @@ Magni Pufferfin's 1.23 row, which names Magmaspike in its drops, is drawn on Mag
 ## 11. The footer is its own module
 
 `Module:History` draws it, reading `Module:History/data.json` and `Module:History/<area>/<system>/data.json`; `Module:Changelog` keeps the build pages and exports its row drawing (`count`, `counted`, `rows`, `badge`, `anchor`, `STYLES`) so a row reads the same on both.
+
+## 12. Tables fold, new first, narrow things share a line
+
+Within a build, each table is its own fold (open in the newest build, folded in older ones), holding its new rows first, then changed, then removed, each row drawn with its fields. A table the build brings is one line linked to its place on the build's changelog, never its rows. Rows sit in a grid, several to a line where narrow; a row whose longest line passes 60 characters takes the whole width. Inside a row, narrow fields flow several to a line and a group of fields keeps its own (`Template:History/styles.css`).
+
+- **Why** (the maintainer, on the sandbox): new rows belong in the history, a new table's rows do not; inner sections collapse like the changelog page; condense narrow changes.

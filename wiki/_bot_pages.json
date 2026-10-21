@@ -1038,6 +1038,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:History/styles.css",
+  "revid": 105277,
+  "summary": "History footer: styles",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
