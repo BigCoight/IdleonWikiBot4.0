@@ -86,9 +86,10 @@ local function atRotation(row, rotation)
     return shown
 end
 
--- The bonus at the shop's top level (`topLevel`, past the gold balls) in its
--- unit: an amount, a percentage, or a multiplier (the game's `}x`, one plus the
--- value in hundredths). Data from before the top was published gives the bonus
+-- The most a bonus reaches (`topBonus`): its value at the last gold ball level
+-- times the multipliers the levels past it give and the Spirit Reindeer's, in
+-- its unit: an amount, a percentage, or a multiplier (the game's `}x`, one plus
+-- the value in hundredths). Data from before it was published gives the bonus
 -- at the last gold ball level.
 local function mostBonus(row)
     local value = tonumber(row.topBonus or row.maxBonus) or 0
