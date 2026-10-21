@@ -23,6 +23,9 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.join import InBlock
 from idleonwikibot.models.base import Model
 
+#: The game's block holding the tests, and the rule a stat reads an enhancement through.
+BLOCK = "TalentEnh"
+
 #: One talent's test: the enhancing talent's first bonus against a threshold.
 TEST = "getbonus2(1, $by, -1) >= $at && $$$"
 
@@ -68,7 +71,7 @@ TALENT_ENHANCEMENT_THRESHOLDS = Fact(
     name="talent_enhancement_thresholds",
     at=WHOLE_FILE,
     about="the bonus of the enhancing talent at which each talent's enhancement turns on",
-    read=InBlock("TalentEnh", Collect(
+    read=InBlock(BLOCK, Collect(
         TEST, holes={"by": Int(0, 9999), "at": Int(0, 99999)}, whole=("talent", Enhanced()), record=_record,
     )),
     gives=TalentEnhancementThresholdsRecord,

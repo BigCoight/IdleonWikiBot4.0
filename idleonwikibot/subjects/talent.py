@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import functools
+import math
 from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.facts.misc.talent_enhancement_thresholds import BLOCK
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
@@ -122,18 +124,105 @@ def _enhanced_at(source: Source) -> dict[int, dict[str, Any]]:
             for one in source.repo(TalentEnhancementThresholdFacts).as_list}
 
 
+#: The rule a stat reads an enhancement through, with the enhanced talent as its argument.
+ENHANCEMENT_RULE = f"{BLOCK}.{BLOCK}"
+
+
+def _enhancer_level(source: Source, enhancer: int, bonus: int) -> int:
+    """The enhancer's level at which its first bonus reaches ``bonus``: its scaling inverted.
+
+    Only ``add`` with no second figure (``x1`` a level) is inverted; any other
+    scaling refuses the page rather than print a wrong level.
+    """
+    talent = needs(next((one for _key, one in source.repo(TalentRepo).items() if one.id == enhancer), None),
+                   f"talent {enhancer}, which enhances others,")
+    first = scaling(talent.detail.first)
+    if first["form"] != "add" or first["x2"] or not first["x1"]:
+        raise ValueError(f"talent {enhancer}'s first bonus is {first}; only `add` with x2 0 gives a level")
+    return math.ceil(bonus / float(first["x1"]))
+
+
 def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
     """The stats each talent's bonuses add to, by the formulas that read them (`StatBonusRepo`): each
-    named stat once per bonus (1 or 2), in name order."""
-    found: dict[int, set[tuple[str, int]]] = {}
+    named stat once per bonus (1 or 2), in name order.
+
+    **A stat read through an enhancement** (``TalentEnh(t)``, the grant's
+    ``via_argument`` naming talent ``t``) lists under the enhancer by tier --
+    the enhancer's level that turns it on, and talent ``t`` -- and under ``t``
+    as reached by its enhancement (``"enhancement": true``). The rule tests
+    every enhancement, so its other talents' terms are not this stat's and are
+    dropped.
+    """
+    thresholds = {one.talent: one for one in source.repo(TalentEnhancementThresholdFacts).as_list}
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    # (stat, bonus 1 or 2, the enhanced talent it lists under by tier or -1); bonus 0 is "by its enhancement".
+    found: dict[int, set[tuple[str, int, int]]] = {}
     for stat in source.repo(StatBonusRepo).as_list:
         if not stat.name:
             continue
         for grant in stat.grants:
-            if grant.repository == TALENTS and grant.key.isdigit():
-                found.setdefault(int(grant.key), set()).add((stat.name, (grant.slot or 0) + 1))
-    return {talent: [{"stat": name, "bonus": bonus} for name, bonus in sorted(pairs)]
-            for talent, pairs in found.items()}
+            if grant.repository != TALENTS or not grant.key.isdigit():
+                continue
+            key, slot = int(grant.key), (grant.slot or 0) + 1
+            through = int(grant.via_argument) \
+                if grant.via == ENHANCEMENT_RULE and grant.via_argument.isdigit() else None
+            if through is None:
+                found.setdefault(key, set()).add((stat.name, slot, -1))
+            elif through in thresholds:
+                found.setdefault(through, set()).add((stat.name, 0, -1))
+                if key == thresholds[through].by:
+                    found.setdefault(key, set()).add((stat.name, slot, through))
+    out: dict[int, list[dict[str, Any]]] = {}
+    for talent, entries in found.items():
+        rows: list[tuple[int, str, dict[str, Any]]] = []
+        for name, slot, through in entries:
+            if slot == 0:
+                rows.append((0, name, {"stat": name, "enhancement": True}))
+            elif through < 0:
+                rows.append((0, name, {"stat": name, "bonus": slot}))
+            else:
+                level = _enhancer_level(source, talent, thresholds[through].bonus)
+                rows.append((level, name, {"stat": name, "bonus": slot,
+                                           "tier": {"talent": names.get(through, str(through)), "level": level}}))
+        out[talent] = [row for _level, _name, row in sorted(rows, key=lambda one: (one[0], one[1]))]
+    return out
+
+
+#: The marks the talent screen fills in an enhancement's text.
+ENHANCEMENT_MARKS = "{}>"
+
+
+def _enhancement_marks() -> dict[str, dict[str, str]]:
+    """Each talent whose enhancement holds a mark the screen fills from the player's own values, by name
+    (`overrides/wiki/talent_enhancement_marks.toml`)."""
+    return {str(one["talent"]): {"mark": str(one["mark"]), "note": str(one["note"])}
+            for one in load("talent_enhancement_marks").get("mark", [])}
+
+
+def _enhancement(name: str, text: str, marks: dict[str, dict[str, str]]) -> dict[str, str]:
+    """A talent's enhancement text without the clause holding a mark, and the note said in its place.
+
+    The clause is the text after the last ``, `` or ``. `` before the mark, and
+    the mark ends the text. Refuses a mark the overrides do not name, and an
+    entry whose talent's text no longer holds its mark.
+    """
+    held = [one for one in ENHANCEMENT_MARKS if one in text]
+    entry = marks.get(name)
+    if not held:
+        if entry is not None and text:
+            raise ValueError(f"{name}'s enhancement no longer holds {entry['mark']!r}: drop its marks entry")
+        return {"enhancement": text}
+    if entry is None or held != [entry["mark"]]:
+        raise ValueError(f"{name}'s enhancement holds {held}: name it in talent_enhancement_marks.toml")
+    at = text.index(entry["mark"])
+    if any(one.isalpha() for one in text[at:]):
+        raise ValueError(f"{name}'s enhancement goes on after its mark: {text!r}")
+    head = text[:at]
+    cut = max(head.rfind(", "), head.rfind(". ") + 1 if ". " in head else -1)
+    kept = head[:cut].rstrip(" ,") if cut > 0 else ""
+    if kept and not kept.endswith("."):
+        kept += "."
+    return {"enhancement": kept, "enhancementNote": entry["note"]}
 
 
 def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
@@ -207,6 +296,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     rules = _rules(source)
     feeds = _feeds(source)
     enhanced = _enhanced_at(source)
+    marks = _enhancement_marks()
     item_name = _item_names(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
@@ -228,7 +318,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "cooldown": active.cooldown if active else None,
                 "actionTime": active.cast_time if active else None,
                 "manaCost": active.mana_cost if active else None,
-                "enhancement": _talent_said(one.enhancement),
+                **_enhancement(str(one.name), _talent_said(one.enhancement), marks),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id)), item_name),
                 **raised.get(one.id, {}),
