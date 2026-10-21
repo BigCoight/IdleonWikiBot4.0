@@ -19,6 +19,7 @@ from idleonwikibot.models.common.level_curve import (
 )
 from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
@@ -26,7 +27,7 @@ from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 SECTION = "Spelunky"
 
 #: ``Spelunky[28]`` holds each upgrade's bonus per level, the Scurgeworks' following the Pearl page's.
-PER_LEVEL = 28
+PER_LEVEL = section_index("Spelunky", "ClamBonuses")
 #: The Pearl page's upgrades come first in ``Spelunky``'s lists; the Scurgeworks' follow them.
 PAGE_LENGTH = 9
 #: Where each page keeps an upgrade's level: ``OptionsListAccount[455 + place]``, ``Menagerie[5][place]``.
@@ -38,7 +39,9 @@ FIT_TO = 100
 SAVE_LENGTH = 700
 
 #: A fill that is one number from ``Thingies`` rounded down: its rule is written out when no curve fits.
-ROUNDED = re.compile(r'^Math\.floor\(\w+\._customBlock_Thingies\("(?P<key>\w+)",(?P<t>\d+),(?P<i>\d+)\)\)$')
+ROUNDED = re.compile(
+    r'^Math\.floor\(\w+\._customBlock_Thingies\("(?P<key>\w+)",(?P<t>\d+),(?P<i>\d+)\)\)$'
+)
 
 
 class ClamworksFillRepo(Repository[ClamworksFill]):
@@ -56,7 +59,11 @@ class ClamworksFillRepo(Repository[ClamworksFill]):
     place = Place("The Clamworks", plumbing=True)
 
     def build(self) -> None:
-        fills, things, menagerie = self.fact(CLAMWORKS_FILLS), self.rules(CLAM_VALUE_RULES), self.rules(MENAGERIE_RULES) or {}
+        fills, things, menagerie = (
+            self.fact(CLAMWORKS_FILLS),
+            self.rules(CLAM_VALUE_RULES),
+            self.rules(MENAGERIE_RULES) or {},
+        )
         if fills is None or things is None:
             return
         lists = self.section(SECTION)
@@ -78,10 +85,17 @@ class ClamworksFillRepo(Repository[ClamworksFill]):
                     formula = _formula(number, things, place)
                 except RuleRefused:
                     formula = None
-            self.add(key, ClamworksFill(key=key, place=place, page=page, curve=found, formula=formula))
+            self.add(
+                key,
+                ClamworksFill(
+                    key=key, place=place, page=page, curve=found, formula=formula
+                ),
+            )
 
 
-def _roundest(found: LevelCurve | None, value_at: Callable[[int], float]) -> LevelCurve | None:
+def _roundest(
+    found: LevelCurve | None, value_at: Callable[[int], float]
+) -> LevelCurve | None:
     """``found`` with its constants rounded as far as it still lies on the fill's values.
 
     The screen rounds the fill to a hundredth, which moves a fitted discount or decay by a few
@@ -91,9 +105,16 @@ def _roundest(found: LevelCurve | None, value_at: Callable[[int], float]) -> Lev
         return found
     values = {level: value_at(level) for level in levels_for(FIT_TO)}
     for digits in range(4):
-        rounded = found.model_copy(update={
-            "per": round(found.per, digits), "x1": round(found.x1, digits), "x2": round(found.x2, digits)})
-        if all(abs(rounded.at(level) - value) <= TOLERANCE for level, value in values.items()):
+        rounded = found.model_copy(
+            update={
+                "per": round(found.per, digits),
+                "x1": round(found.x1, digits),
+                "x2": round(found.x2, digits),
+            }
+        )
+        if all(
+            abs(rounded.at(level) - value) <= TOLERANCE for level, value in values.items()
+        ):
             return rounded
     return found
 
@@ -110,7 +131,15 @@ def _bindings(lists: Any, place: int, page: int, level: int) -> dict[str, Any]:
     }
 
 
-def _run(expression: str, things: Any, menagerie: Any, lists: Any, place: int, page: int, level: int) -> float:
+def _run(
+    expression: str,
+    things: Any,
+    menagerie: Any,
+    lists: Any,
+    place: int,
+    page: int,
+    level: int,
+) -> float:
     """``expression`` with the upgrade at ``level``.
 
     Raises:
@@ -131,7 +160,9 @@ def _run(expression: str, things: Any, menagerie: Any, lists: Any, place: int, p
     bindings["Thingies(...)"] = thingies
     bindings["MenagerieStuff(...)"] = rule
     # The player's Multikill is none: the number is the upgrade's own.
-    bindings["WorkbenchStuff(...)"] = lambda name, *_: 0.0 if name == "MultiKillTOTAL" else _refuse(name)
+    bindings["WorkbenchStuff(...)"] = lambda name, *_: (
+        0.0 if name == "MultiKillTOTAL" else _refuse(name)
+    )
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
         raise RuleRefused(f"the fill is {value!r}, not a number")
@@ -152,6 +183,10 @@ def _formula(expression: str, things: Any, place: int) -> str:
     if found is None:
         raise RuleRefused("the fill is not one rule")
     rule = things[found.group("key")]
-    inner = level_formula(rule.expression, {f"OptionsListAccount[{FIRST_LEVEL + place}]": "L"}, rule.inputs,
-                          (int(found.group("t")), int(found.group("i"))))
+    inner = level_formula(
+        rule.expression,
+        {f"OptionsListAccount[{FIRST_LEVEL + place}]": "L"},
+        rule.inputs,
+        (int(found.group("t")), int(found.group("i"))),
+    )
     return f"floor({inner})"

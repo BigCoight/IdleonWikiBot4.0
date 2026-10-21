@@ -7,11 +7,12 @@ from typing import Any
 from idleonwikibot.models.world4.rift_monster import RiftMonster
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: Which of the section's seven lists hold the ladder. The game indexes both
 #: with the same number.
-MONSTERS, HUES = 2, 3
+MONSTERS, HUES = section_indexes("RiftStuff", "WormholeMob", "RiftMonsterHues")
 
 
 class RiftMonsterRepo(Repository[RiftMonster]):

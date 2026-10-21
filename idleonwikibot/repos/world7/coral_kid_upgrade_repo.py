@@ -5,10 +5,11 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.models.world7.coral_kid_upgrade import CoralKidUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: Which entry of `Spelunky` holds the upgrades' text.
-SPELUNKY_ROW = 25
+SPELUNKY_ROW = section_index("Spelunky", "CoralKidUpgradeSpelunkyRow")
 
 
 class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):

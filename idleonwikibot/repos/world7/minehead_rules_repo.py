@@ -6,13 +6,14 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world7.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.models.world7.minehead_rules import MineheadRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "minehead"
 
 #: The `Research` entry holding each floor's board size.
-BOARDS = 9
+BOARDS = section_index("Research", "TotalTiles")
 
 
 class MineheadRulesRepo(Repository[MineheadRules]):

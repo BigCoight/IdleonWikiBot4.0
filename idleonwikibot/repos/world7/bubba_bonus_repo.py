@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.bubba_bonus import BubbaBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the bonuses, in step. The game's own logic
 #: annotates the second `Bubbastuff`.
-TEXTS, PER_LEVEL = 32, 33
+TEXTS, PER_LEVEL = section_indexes("Spelunky", "BubbaBonusTexts", "Bubbastuff")
 
 #: The first position that is a bonus. Position 0 is the meat-slice rate the
 #: same panel shows.

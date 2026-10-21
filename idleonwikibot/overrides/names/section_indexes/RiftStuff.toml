@@ -11,18 +11,48 @@
 
 [[entry]]
 section = "RiftStuff"
+index = 0
+name = "RiftLevelTexts"
+evidence = "content"
+first = "DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR..."
+note = "read by rift_level_repo"
+
+[[entry]]
+section = "RiftStuff"
+index = 1
+name = "RiftBonusBonuses"
+evidence = "content"
+first = "336"
+note = "read by rift_bonus_repo"
+
+[[entry]]
+section = "RiftStuff"
 index = 2
 name = "WormholeMob"
 evidence = "rule"
+first = "slimeG"
+note = "read by rift_monster_repo"
+
+[[entry]]
+section = "RiftStuff"
+index = 3
+name = "RiftMonsterHues"
+evidence = "content"
+first = "80"
+note = "read by rift_monster_repo"
 
 [[entry]]
 section = "RiftStuff"
 index = 4
 name = "Task"
 evidence = "rule"
+first = "0"
+note = "read by rift_task_repo"
 
 [[entry]]
 section = "RiftStuff"
 index = 5
 name = "RiftCompleted"
 evidence = "rule"
+first = "500"
+note = "read by rift_task_repo"

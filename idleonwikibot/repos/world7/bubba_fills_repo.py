@@ -6,13 +6,14 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world7.bubba_fills import BUBBA_FILLS
 from idleonwikibot.models.world7.bubba_fills import BubbaFills
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "bubba"
 
 #: The `Spelunky` entry holding the smoke-meat multipliers.
-SMOKE_MEAT = 34
+SMOKE_MEAT = section_index("Spelunky", "SmokeMeat_Multi")
 
 
 class BubbaFillsRepo(Repository[BubbaFills]):
@@ -39,8 +40,13 @@ class BubbaFillsRepo(Repository[BubbaFills]):
         spelunky = self.section("Spelunky")
         multipliers = spelunky[SMOKE_MEAT] if len(spelunky) > SMOKE_MEAT else []
         if not multipliers:
-            self.version.problem(f"Spelunky has no entry {SMOKE_MEAT}; no smoke-meat multipliers")
+            self.version.problem(
+                f"Spelunky has no entry {SMOKE_MEAT}; no smoke-meat multipliers"
+            )
         self.add(
             ONLY,
-            BubbaFills(**as_record(found), smoke_meat_multipliers=[float(one) for one in multipliers]),
+            BubbaFills(
+                **as_record(found),
+                smoke_meat_multipliers=[float(one) for one in multipliers],
+            ),
         )

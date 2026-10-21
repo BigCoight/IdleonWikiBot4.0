@@ -5,10 +5,13 @@ from __future__ import annotations
 from idleonwikibot.models.world7.bubba_megaflesh import BubbaMegaflesh
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` read in step.
-NAME, DESCRIPTION = 42, 38
+NAME, DESCRIPTION = section_indexes(
+    "Spelunky", "BubbaMegafleshName", "BubbaMegafleshDescription"
+)
 
 
 class BubbaMegafleshRepo(Repository[BubbaMegaflesh]):

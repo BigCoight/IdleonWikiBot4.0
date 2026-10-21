@@ -11,12 +11,24 @@
 
 [[entry]]
 section = "EmperorBon"
+index = 0
+name = "EmperorBonusTexts"
+evidence = "content"
+first = "}x_Ninja_Stealth"
+note = "read by emperor_bonus_repo"
+
+[[entry]]
+section = "EmperorBon"
 index = 1
-name = "EmperorBon"
+name = "EmperorBonusValues"
 evidence = "rule"
+first = "30"
+note = "read by emperor_bonus_repo"
 
 [[entry]]
 section = "EmperorBon"
 index = 2
-name = "EmperorBon"
+name = "EmperorBonusOrder"
 evidence = "rule"
+first = "0"
+note = "read by emperor_bonus_repo"

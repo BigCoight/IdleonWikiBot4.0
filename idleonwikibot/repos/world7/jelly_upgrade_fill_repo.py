@@ -11,13 +11,14 @@ from idleonwikibot.facts.world7.table_rules import JELLY_OPERATION_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
 SECTION = "JellyUPG"
 
 #: The row of the save that holds each upgrade's level: ``Research[17][row]``.
-LEVEL = 17
+LEVEL = section_index("Research", "JellyUpgradeFillLevel")
 
 
 class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
@@ -45,7 +46,9 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
             if number >= len(upgrades):
                 continue
             try:
-                found = fit_level_curve(partial(_run, number_part(expression), rules, upgrades, number))
+                found = fit_level_curve(
+                    partial(_run, number_part(expression), rules, upgrades, number)
+                )
             except RuleRefused:
                 found = None
             self.add(row, JellyUpgradeFill(row=number, curve=found))

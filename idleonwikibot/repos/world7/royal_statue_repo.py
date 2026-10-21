@@ -11,12 +11,17 @@ from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
 from idleonwikibot.models.world7.royal_statue import RoyalStatue
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import readable
 
 #: The entries of `Research` read in step.
-DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL = 40, 41, 42
+DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL = section_indexes(
+    "Research",
+    "RoyalStatueDescription",
+    "RoyalStatueBaseBonus",
+    "RoyalStatueBonusPerLevel",
+)
 
 
 #: Where the statues' levels are kept, as the rules read it.
@@ -46,18 +51,28 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
         screen = self.fact(ROYAL_STATUES)
         if found is None or rules is None or screen is None:
             return
-        names = {str(one["glyph"]): str(one["name"]) for one in load("royal_statue_names").get("statue", [])}
+        names = {
+            str(one["glyph"]): str(one["name"])
+            for one in load("royal_statue_names").get("statue", [])
+        }
         glyphs = [str(one) for one in screen.glyphs]
         try:
             per_try = int(rules["Statue_Cost"].run(0, 0))
-            rule = readable(_enchant_arm(rules["StatueUpgOdds"].expression), {"t": "n", f"{LEVELS}[0][t]": "L"})
+            rule = readable(
+                _enchant_arm(rules["StatueUpgOdds"].expression),
+                {"t": "n", f"{LEVELS}[0][t]": "L"},
+            )
         except RuleRefused as error:
             self.version.problem(f"{type(self).__name__}: {error}")
             return
-        for index, (description, base_bonus, bonus_per_level) in enumerate(zip(*found, strict=True)):
+        for index, (description, base_bonus, bonus_per_level) in enumerate(
+            zip(*found, strict=True)
+        ):
             glyph = glyphs[index] if index < len(glyphs) else None
             if glyph is not None and glyph.strip() and glyph not in names:
-                self.version.problem(f"{type(self).__name__}: statue {index}'s name picture {glyph!r} is not read")
+                self.version.problem(
+                    f"{type(self).__name__}: statue {index}'s name picture {glyph!r} is not read"
+                )
             try:
                 row = RoyalStatue(
                     index=index,
@@ -89,7 +104,11 @@ def _enchant_arm(expression: str) -> str:
     node = tree.root_node.named_children[0].named_children[0]
     while node.type == "parenthesized_expression" and node.named_children:
         node = node.named_children[0]
-    arm = node.child_by_field_name("alternative") if node.type == "ternary_expression" else None
+    arm = (
+        node.child_by_field_name("alternative")
+        if node.type == "ternary_expression"
+        else None
+    )
     if arm is None or arm.text is None:
         raise RuleRefused("the statue odds are not a restore arm and an enchant arm")
     return arm.text.decode("utf-8")

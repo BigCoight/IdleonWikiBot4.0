@@ -5,12 +5,13 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.posty_notes import POSTY_NOTES
 from idleonwikibot.models.world7.research_posty_note import ResearchPostyNote
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding each note's positions, one string per note
 #: split on `DELIMITER`, and the entry holding its text.
 POSITIONS, DELIMITER = 2, ","
-TEXTS = 6
+TEXTS = section_index("Research", "ResearchPostyNoteTexts")
 
 
 class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):

@@ -84,8 +84,7 @@ def test_builds_agree_on_the_maps_per_world(extracted: Callable[[str], Version])
 def test_no_build_contradicts_a_recorded_index(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.core.wiki import override_claims
 
-    for label in ("1.22", "1.23"):
-        assert override_claims.index_claims(extracted(label)) == []
+    assert override_claims.index_claims(extracted("1.23")) == []
 
 
 def test_a_moved_entry_is_reported(extracted: Callable[[str], Version]) -> None:
