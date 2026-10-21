@@ -129,6 +129,10 @@ class Fact[M: BaseModel]:
     gives: type[M]
     #: Set to publish the fact as a repository of its own.
     publish: OneRow | None = field(default=None)
+    #: The first build whose code no longer holds the rule, where the game
+    #: removed it. A refusal there is the removal, recorded as retired, not a
+    #: break; the builds before it still read.
+    retired_in: str | None = field(default=None)
 
     def validate(self, record: Record) -> M:
         """The record as its model.
@@ -239,10 +243,19 @@ def read_facts(
                 fact.validate(json.loads(json.dumps(record, ensure_ascii=False)))
                 records[fact.name] = record
             except FactNotFound as error:
-                refused[fact.name] = str(error)
+                refused[fact.name] = retired(fact, str(error))
             if seconds is not None:
                 seconds[fact.name] = time.monotonic() - started
     return records, refused
+
+
+#: How a retired fact's refusal opens, so a report tells a removal from a break.
+RETIRED = "retired in "
+
+
+def retired(fact: Fact[Any], why: str) -> str:
+    """``why`` as recorded: a retired fact's refusal says so first."""
+    return why if fact.retired_in is None else f"{RETIRED}{fact.retired_in}: the game removed this rule ({why})"
 
 
 def pointed(

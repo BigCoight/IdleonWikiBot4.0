@@ -125,6 +125,8 @@ class Findings:
     widths: list[WidthChange] = field(default_factory=list)
     padding: list[str] = field(default_factory=list)
     facts: list[FactBreak] = field(default_factory=list)
+    #: Facts whose rule the game removed, and why: listed, never a break.
+    retired: dict[str, str] = field(default_factory=dict)
     repositories: list[RepoCount] = field(default_factory=list)
     stalled: list[RepoCount] = field(default_factory=list)
     refused: dict[str, str] = field(default_factory=dict)
@@ -231,7 +233,11 @@ def hand_marked_padding(overrides: Path) -> list[str]:
 
 
 def fact_breaks(
-    refused: Mapping[str, str], before: Iterable[str], after: Iterable[str], readers: Mapping[str, tuple[str, ...]]
+    refused: Mapping[str, str],
+    before: Iterable[str],
+    after: Iterable[str],
+    readers: Mapping[str, tuple[str, ...]],
+    retired: Iterable[str] = (),
 ) -> list[FactBreak]:
     """The facts the extraction refused, and those the previous build held that this one lacks.
 
@@ -239,8 +245,9 @@ def fact_breaks(
         refused: The update report's refused facts with the reason each gave.
         before, after: The names of the facts each build holds a record of.
         readers: A fact's name to the pages that read it.
+        retired: Facts whose rule the game removed: neither refused nor lost.
     """
-    lost = sorted(set(before) - set(after) - set(refused))
+    lost = sorted(set(before) - set(after) - set(refused) - set(retired))
     out = [FactBreak(name, why, readers.get(name, ())) for name, why in sorted(refused.items())]
     return out + [FactBreak(name, "the build holds no record of it", readers.get(name, ())) for name in lost]
 
@@ -426,6 +433,10 @@ def render(found: Findings) -> str:
     section(
         "2. Facts that read before and fail now",
         [f"- {f.name}: {f.why}; read by {', '.join(f.pages) or 'no page recorded'}" for f in found.facts],
+    )
+    section(
+        "2a. Facts whose rule the game removed (retired, not broken)",
+        [f"- {name}: {why}" for name, why in sorted(found.retired.items())],
     )
     section(
         "3. Repositories short of rows",

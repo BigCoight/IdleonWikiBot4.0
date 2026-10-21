@@ -22,8 +22,8 @@ from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
 
 
 @pytest.fixture(scope="module")
-def source(extracted: Callable[..., Version]) -> Source:
-    return Source.for_version(extracted("1.22"))
+def source(cut: Callable[..., Version]) -> Source:
+    return Source.for_version(cut())
 
 
 def test_a_worlds_mobs_unlock_one_after_another(source: Source) -> None:
@@ -54,7 +54,7 @@ def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
 
 
 def test_the_mobs_carry_their_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
-    tables = json.loads(Breeding(source, "1.22").page().text)["_tables"]
+    tables = json.loads(Breeding(source, source.version.version).page().text)["_tables"]
     # Module:Breeding draws a tab per world; the data holds no layout.
     assert "tabs" not in tables["mobs"] and "columns" not in tables["mobs"]
     squirrel = expanded(tables["mobs"])[1]
@@ -97,7 +97,7 @@ def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
 
 
 def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
-    rows = expanded(json.loads(Dungeons(source, "1.22").page().text)["_tables"]["ranks"])
+    rows = expanded(json.loads(Dungeons(source, source.version.version).page().text)["_tables"]["ranks"])
     icons = [one["icon"] for row in rows for one in row["icons"]]
     # Ten to a row from rank 0, which has none; ranks 72 to 79 share rank 71's picture.
     assert (icons[0], icons[1], icons[90], icons[75]) == (None, "Dung Rank1", "Dung Rank90", "Dung Rank71")
@@ -107,7 +107,7 @@ def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
 def test_dungeon_passives_reach_their_most_level(source: Source) -> None:
     # The game buys a Dungeon passive level under 100 and a Flurbo one under 50
     # (`dungeon_passive_caps`); at the most level the values are the screen's.
-    rows = expanded(json.loads(Dungeons(source, "1.22").page().text)["_tables"]["passives"])
+    rows = expanded(json.loads(Dungeons(source, source.version.version).page().text)["_tables"]["passives"])
     dungeon = [one for one in rows if one["source"] == "Dungeon"]
     flurbo = [one for one in rows if one["source"] == "Flurbo"]
     assert (dungeon[0]["max_level"], flurbo[0]["max_level"]) == (100, 50)

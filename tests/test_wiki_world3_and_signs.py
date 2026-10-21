@@ -17,8 +17,8 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(Worship) == 1
 
 
-def test_star_signs_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = star_signs._payload(Source.for_version(extracted("1.22")))
+def test_star_signs(cut: Callable[..., Version]) -> None:
+    page: dict[str, Any] = star_signs._payload(Source.for_version(cut()))
     signs = page["signs"]
     # 94 in the game, less its 13 Fillerz placeholders.
     assert len(signs) == 81
@@ -29,8 +29,8 @@ def test_star_signs_on_build_122(extracted: Callable[[str], Version]) -> None:
     )
 
 
-def test_worship_on_build_122(extracted: Callable[[str], Version]) -> None:
-    prayers = _prayers(Source.for_version(extracted("1.22")))
+def test_worship(cut: Callable[..., Version]) -> None:
+    prayers = _prayers(Source.for_version(cut()))
     # 25 in the game, less its 6 placeholders.
     assert len(prayers) == 19
     assert (prayers[0]["name"], prayers[0]["soul"], prayers[0]["wave"]) == (

@@ -72,10 +72,10 @@ def test_a_last_branch_not_reading_the_deathnote_is_refused() -> None:
         read_summoning_stones(parse(source).root_node, source)
 
 
-def test_build_122_stones_field_the_wikis_battles(
-    extracted: Callable[[str], Version],
+def test_stones_field_the_wikis_battles(
+    cut: Callable[..., Version],
 ) -> None:
-    version = extracted("1.22")
+    version = cut()
     stones = SummoningStoneRepo.load(version).as_list
     # Stone 7 fields 18 fights of its list's 24, and fights 16 and 17 (w7b11,
     # w7b12) have no opponent in SummonEnemies; stone 8 has no Deathnote list yet.

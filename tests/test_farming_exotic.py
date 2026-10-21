@@ -18,8 +18,8 @@ from idleonwikibot.subjects.farming import _payload
 
 
 @pytest.fixture(scope="module")
-def exotic(extracted: Callable[..., Version]) -> list[dict[str, Any]]:
-    page = _payload(Source.for_version(extracted("1.22")), "1.22")
+def exotic(cut: Callable[..., Version]) -> list[dict[str, Any]]:
+    page = _payload(Source.for_version(build := cut()), build.version)
     rows: list[dict[str, Any]] = page["exotic"]
     return rows
 

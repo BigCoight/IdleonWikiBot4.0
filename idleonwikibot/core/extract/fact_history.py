@@ -8,7 +8,8 @@ history answers two questions the facts pass cannot, because it sees one build:
   refuses 1.10, where the old reader worked, has lost something;
 - **when did a value change?** A changed value is listed for review: a patch
   that moves a constant changes the fact, and so does a reader that started
-  matching the wrong code.
+  matching the wrong code. Two builds are compared on :func:`canonical` records,
+  so a minifier's renamed locals and a moved byte offset are not changes.
 
 **The history is incremental.** Each entry is keyed by the build's bundle and by
 the declaration's hash -- its module's source and the source of every module of
@@ -23,6 +24,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 import sys
 from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
@@ -37,6 +39,15 @@ from idleonwikibot.paths import GENERATED_ROOT, PACKAGE_ROOT
 
 #: Where each fact's history is written, one file per fact.
 HISTORY_ROOT = GENERATED_ROOT / "facts" / "history"
+
+#: Record fields holding a byte offset into the bundle (a roll's ``Draw.at``):
+#: where the code sits, which every edit elsewhere in the bundle moves.
+POSITION_FIELDS = frozenset({"at"})
+
+#: The minifier's local names: one or two characters, renamed on every build.
+#: A property (after ``.``) and the text of a quoted string keep their names.
+_TOKEN = re.compile(r""""(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\.?[A-Za-z_$][\w$]*""")
+_KEYWORDS = frozenset({"do", "if", "in"})
 
 
 @dataclass
@@ -59,25 +70,34 @@ class History:
     declaration: str
     builds: list[BuildRead] = field(default_factory=list)
     values: dict[str, Any] = field(default_factory=dict)
+    #: The build the game removed the rule in (the fact's ``retired_in``).
+    retired_in: str | None = None
 
     def changes(self) -> list[tuple[str, str]]:
         """``(earlier build, build)`` for every build whose value differs from the
         last build that read."""
         found: list[tuple[str, str]] = []
-        last: BuildRead | None = None
+        last: tuple[str, str] | None = None
         for one in self.builds:
             if one.value is None:
                 continue
-            if last is not None and last.value != one.value:
-                found.append((last.label, one.label))
-            last = one
+            now = self._canonical(one.value)
+            if last is not None and last[1] != now:
+                found.append((last[0], one.label))
+            last = (one.label, now)
         return found
 
+    def _canonical(self, key: str) -> str:
+        return digest(canonical(self.values[key])) if key in self.values else key
+
     def lost(self) -> list[str]:
-        """Builds that refused after an earlier build read."""
+        """Builds that refused after an earlier build read, up to the build
+        the game removed the rule in."""
         seen = False
         lost: list[str] = []
         for one in self.builds:
+            if one.label == self.retired_in:
+                break
             if one.value is not None:
                 seen = True
             elif seen:
@@ -90,7 +110,9 @@ class History:
     @classmethod
     def from_json(cls, payload: dict[str, Any]) -> History:
         builds = [BuildRead(**one) for one in payload.get("builds", [])]
-        return cls(payload["name"], payload["declaration"], builds, dict(payload.get("values", {})))
+        return cls(
+            payload["name"], payload["declaration"], builds, dict(payload.get("values", {})), payload.get("retired_in")
+        )
 
 
 def digest(record: Any) -> str:
@@ -99,12 +121,37 @@ def digest(record: Any) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
+def canonical(record: Any) -> Any:
+    """``record`` as two builds are compared: byte offsets dropped, and in each
+    string the minifier's local names renamed in order of first use."""
+    if isinstance(record, dict):
+        return {key: canonical(value) for key, value in record.items() if key not in POSITION_FIELDS}
+    if isinstance(record, list):
+        return [canonical(one) for one in record]
+    if isinstance(record, str):
+        return _renamed(record)
+    return record
+
+
+def _renamed(text: str) -> str:
+    names: dict[str, str] = {}
+
+    def local(match: re.Match[str]) -> str:
+        token = match.group()
+        if token[0] in "\"'." or len(token) > 2 or token in _KEYWORDS:
+            return token
+        return names.setdefault(token, f"${len(names)}")
+
+    return _TOKEN.sub(local, text)
+
+
 def declaration_hash(fact: Fact[Any]) -> str:
     """The source the fact's value depends on: its module and every module of
     this package it imports, however deep.
 
     A change to the shape library or the canonical tree therefore reads every
     shaped fact again, and a change to one fact's module reads that fact alone.
+    Only the parts that decide a value count (:data:`VALUE_PARTS`).
     """
     hashed = hashlib.sha256()
     for path in sorted(_closure(Path(declaring_module(fact).__file__ or ""))):
@@ -131,14 +178,29 @@ def _closure(path: Path) -> frozenset[Path]:
     return frozenset(seen)
 
 
+#: The parts of the package a fact's value can depend on: its reader, the
+#: shapes and the code machinery it runs, and the model it is validated
+#: against. A repository, a subject or a command reads facts and never changes
+#: one, so editing them does not read every build again.
+VALUE_PARTS = ("facts", "models", "core/extract", "core/logic", "paths.py")
+
+
+def _decides_value(path: Path) -> bool:
+    relative = path.relative_to(PACKAGE_ROOT).as_posix()
+    return relative == "__init__.py" or relative.startswith(VALUE_PARTS)
+
+
 @cache
 def _imported_files(path: Path) -> tuple[Path, ...]:
     found = []
     for name in sorted(_imported(path.read_text(encoding="utf-8"))):
         relative = Path(*name.split(".")[1:])
-        for candidate in (PACKAGE_ROOT / relative.with_suffix(".py"), PACKAGE_ROOT / relative / "__init__.py"):
+        # ``import idleonwikibot`` names the package itself: no module file.
+        candidates = (PACKAGE_ROOT / relative.with_suffix(".py"),) if relative.parts else ()
+        for candidate in (*candidates, PACKAGE_ROOT / relative / "__init__.py"):
             if candidate.is_file():
-                found.append(candidate)
+                if _decides_value(candidate):
+                    found.append(candidate)
                 break
     return tuple(found)
 
@@ -256,7 +318,7 @@ def _merged(
     held = None if again else load(fact.name, root)
     kept = {one.label: one for one in held.builds} if held is not None and held.declaration == declaration else {}
     values = dict(held.values) if held is not None and kept else {}
-    history = History(fact.name, declaration)
+    history = History(fact.name, declaration, retired_in=fact.retired_in)
     for label, sha in builds:
         if label in results and (fact.name in results[label][1] or fact.name in results[label][2]):
             _sha, records, refused = results[label]

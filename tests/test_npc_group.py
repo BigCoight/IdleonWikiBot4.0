@@ -246,7 +246,7 @@ class TestNpcHeads:
 
 
 def test_the_quest_order_names_the_same_quests_the_dialogue_does(
-    extracted: Callable[..., Version],
+    cut: Callable[..., Version],
 ) -> None:
     # `SceneNPCquestOrder` is 349 long, the same as the quest-info table, and its
     # nth entry is the internal name of the quest the nth row describes. That is
@@ -256,7 +256,7 @@ def test_the_quest_order_names_the_same_quests_the_dialogue_does(
     # The two extras are the two dialogue lines that carry a quest title without
     # being quests: Scripticus's `Git Gud` and Desert Davey's task-board
     # introduction. A title does not make a line a quest.
-    built = extracted("1.20a")
+    built = cut(0)
     titled = {q.internal_name for q in QuestNameRepo.load(built).as_list}
     asked = {q.internal_name for n in NpcRepo.load(built).as_list for q in n.quests}
 
@@ -264,9 +264,9 @@ def test_the_quest_order_names_the_same_quests_the_dialogue_does(
     assert titled - asked == {"Scripticus1", "Desert_Davey1"}
 
 
-def test_a_quest_carries_the_level_its_npc_asks_for(extracted: Callable[[str], Version]) -> None:
+def test_a_quest_carries_the_level_its_npc_asks_for(cut: Callable[..., Version]) -> None:
     # The gate leads to the quest directly (Omar) or through a line that asks nothing (Hamish).
-    npcs = {str(one.name): one for one in NpcRepo.load(extracted("1.22")).as_list}
+    npcs = {str(one.name): one for one in NpcRepo.load(cut(1)).as_list}
     omar = [(quest.level_requirement, quest.level_type) for quest in npcs["Omar Da Ogar"].quests]
     assert omar[:3] == [(None, None), (35, 4), (40, 4)]
     hamish = [(quest.level_requirement, quest.level_type) for quest in npcs["Hamish"].quests]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from typing import Any
 
@@ -18,13 +19,13 @@ from idleonwikibot.subjects.dungeons import Dungeons
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = builder(Source.for_version(version), "1.22")
+    result: dict[str, Any] = builder(Source.for_version(version), version.version)
     return result
 
 
-def test_gaming_lists(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
-    subject = gaming.Gaming(source, "1.22")
+def test_gaming_lists(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut())
+    subject = gaming.Gaming(source, source.version.version)
     assert len(subject.mutation_rows()) == 9
     ranks = list(source.repo(GamingSeashellRankFacts).as_list)
     assert (ranks[2].rank, ranks[2].evolutions_required, ranks[2].picture) == (2, 55, 2)
@@ -40,8 +41,8 @@ def test_gaming_lists(extracted: Callable[[str], Version]) -> None:
     assert [one["title"] for one in subject.snail_rows()[:2]] == ["Buckie Dumbo Snail", "Newbie Snail"]
 
 
-def test_gaming_fertilizer_and_rank_formula(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
+def test_gaming_fertilizer_and_rank_formula(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut())
     upgrades, server = gaming.fertilizer(source)
     # The subject refuses a formula that disagrees with the game's rule at any held
     # level, so reaching here means all three agree at every level; these pin the
@@ -51,8 +52,9 @@ def test_gaming_fertilizer_and_rank_formula(extracted: Callable[[str], Version])
     assert upgrades[0]["text"].startswith("Sprouts give { when collected.")
     assert upgrades[1]["firstEffect"] == 5000
     assert server is not None and (server["name"], server["value"]) == ("GamingFertCostExpA", 132)
-    note = gaming.Gaming(source, "1.22").fertilizer_rows()[0]["server_note"]
-    assert "read 28 September 2026" in note
+    note = gaming.Gaming(source, source.version.version).fertilizer_rows()[0]["server_note"]
+    # The date the server value was read, whichever capture holds it.
+    assert re.search(r"read \d{1,2} [A-Z][a-z]+ \d{4}", note)
     # Screen rank 46, the first past the table, and 101.
     formula = gaming.shell_rank_formula(source)
     assert formula is not None
@@ -62,8 +64,8 @@ def test_gaming_fertilizer_and_rank_formula(extracted: Callable[[str], Version])
     assert [cost_formula.at(formula, rank) for rank in (1, 2)] == [0, 11]
 
 
-def test_the_dungeons_page(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Dungeons(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_the_dungeons_page(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Dungeons(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     assert tables["party"]["rows"][1]["size"] == 2
     beginner = tables["traits"]["rows"][0]
     assert (beginner["set"], beginner["rank"], [one["text"] for one in beginner["traits"]]) == (
@@ -76,23 +78,23 @@ def test_the_dungeons_page(extracted: Callable[[str], Version]) -> None:
     assert (first["tier"], first["effect_name"], first["low"], first["high"]) == ("0", "CRIT CHANCE", 6, 18)
 
 
-def test_frog_parts_grandfroggers_and_keychains(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_frog_parts_grandfroggers_and_keychains(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Dungeon(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     first = tables["frogParts"]["rows"][0]
     assert (first["item"], first["summons"], first["chance"]) == ("Poisoned Leg", "Poisonic Frog", 0.4)
     assert tables["grandfroggers"]["rows"][0]["ingredients"][0] == {"item": "Poisoned Leg", "count": 15}
     assert {one["tier"] for one in tables["keychains"]["rows"]} == {1, 2, 3}
 
 
-def test_farming_markets(extracted: Callable[[str], Version]) -> None:
-    markets = _page(farming._payload, extracted("1.22"))["markets"]
+def test_farming_markets(cut: Callable[..., Version]) -> None:
+    markets = _page(farming._payload, cut())["markets"]
     assert len(markets) == 16
     assert (markets[0]["name"], markets[0]["maxLevel"], markets[0]["cropsFound"]) == ("LAND PLOTS", 20, 0)
     assert markets[8]["name"] == "OVERGROWTH"
 
 
-def test_gaming_mutate_chance_and_cost(extracted: Callable[[str], Version]) -> None:
-    row = gaming.Gaming(Source.for_version(extracted("1.22")), "1.22").mutate_rows()[0]
+def test_gaming_mutate_chance_and_cost(cut: Callable[..., Version]) -> None:
+    row = gaming.Gaming(Source.for_version(build := cut()), build.version).mutate_rows()[0]
     # 0.13 + 0.11 L / (150 + L), floored to 0.01% as the screen draws it; bits (25 + 10(L+1) + (L+1)^2) * 1.3^L.
     chances = [cost_formula.at(row["effect_formula"], level) for level in (0, 1, 10)]
     costs = [cost_formula.at(row["cost_formula"], level) for level in (0, 1, 10)]
@@ -100,8 +102,8 @@ def test_gaming_mutate_chance_and_cost(extracted: Callable[[str], Version]) -> N
     assert costs == pytest.approx([36, 63.7, 256 * 1.3 ** 10])
 
 
-def test_medal_seeds_wait_on_a_lore_boss(extracted: Callable[[str], Version]) -> None:
-    seeds = _page(farming._payload, extracted("1.22"))["seeds"]
+def test_medal_seeds_wait_on_a_lore_boss(cut: Callable[..., Version]) -> None:
+    seeds = _page(farming._payload, cut())["seeds"]
     # min(50, DoWeHaveLoreN1(3)): tunnel 3's lore boss, its discovery at the boss depth.
     assert [(one["name"], one["lore"]) for one in seeds if one["lore"]] == [
         ("MEDAL", {"tunnel": "Blushpit", "boss": "Greg"})]

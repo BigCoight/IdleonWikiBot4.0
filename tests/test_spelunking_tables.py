@@ -9,8 +9,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.spelunking.tables import spelunking_page_read_rows
 
 
-def test_a_read_gives_one_more_level_each_breakpoint(extracted: Callable[[str], Version]) -> None:
-    reads = spelunking_page_read_rows(Source.for_version(extracted("1.22")))
+def test_a_read_gives_one_more_level_each_breakpoint(cut: Callable[..., Version]) -> None:
+    reads = spelunking_page_read_rows(Source.for_version(cut(0)))
     assert reads is not None
     rows = reads["rows"]
     # 100 pages, the least a read accepts, always give 1; 144 always give 2.
@@ -27,26 +27,27 @@ def test_a_read_gives_one_more_level_each_breakpoint(extracted: Callable[[str], 
     assert reads["boostedBy"] == "{% extra Chapter LVs from Pages"
 
 
-def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(extracted: Callable[[str], Version]) -> None:
+def test_a_chapter_is_padding_only_while_its_bonuses_are_filler(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
         SpelunkingChapterRepo,
     )
 
     # 1.22's seventh chapter holds three `Filler` bonuses and is left out; 1.23 fills them, and it is published.
-    before = SpelunkingChapterRepo.load(extracted("1.22"))
-    after = SpelunkingChapterRepo.load(extracted("1.23"))
+    before = SpelunkingChapterRepo.load(cut(0))
+    after = SpelunkingChapterRepo.load(cut(1))
     assert len(before.as_list) == len(after.as_list) == 7
     assert "Burning Crusade" not in before.by_key and "Burning Crusade" in after.by_key
     assert [len(one.bonuses) for one in after.by_key.values()] == [3, 4, 3, 4, 3, 3, 3]
 
 
-def test_every_chapter_name_is_the_one_the_games_pages_carry(extracted: Callable[[str], Version]) -> None:
+def test_every_chapter_name_is_the_one_the_games_pages_carry(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
         SpelunkingChapterRepo,
     )
 
-    for build in ("1.22", "1.23"):
-        version = extracted(build)
+    for nth in (0, -1):
+        version = cut(nth)
+        build = version.version
         SpelunkingChapterRepo.load(version)
         mine = version.problems_by_repository().get("SpelunkingChapterRepo", [])
         assert [one for one in mine if "chapter" in one and "name" in one] == [], build

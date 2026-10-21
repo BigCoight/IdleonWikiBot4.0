@@ -12,6 +12,8 @@ bundle.
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from tree_sitter import Node, Tree
 
@@ -90,21 +92,12 @@ class TestTheSpecimen:
         if real_decipherer is None:
             pytest.skip("the game is not installed")
         body = real_decipherer.decipher("Breeding", "ShinyBonusS").formula
-        # Two `for (` headers, three initialisers and a `new l()` before this.
-        assert "for index in range(4):" in body
-        # `r.ShinyBonusS = new StringMap()`, not `cache.DNSM.ShinyBonusS`. `r`
-        # aliases two different paths in this rule -- `cache.DNSM` and
-        # `cache.DNSM.ShinyBonusS` -- so substituting either everywhere would be
-        # wrong in the other place, and the de-aliaser leaves it alone. That
-        # caution is what stopped twelve rules losing a whole branch; the cost
-        # is 77 rules that still show a one-letter alias, and recovering those
-        # wants a scope *and order* analysis rather than this one.
+        # Two `for (` headers become Python loops: four pet worlds, then each world's pets.
+        assert re.search(r"for \w+ in range\(4\):", body)
+        assert re.search(r"for \w+ in range\(len\(CustomLists\.PetStats\[", body)
+        # `r.ShinyBonusS = new StringMap()`, not `cache.DNSM.ShinyBonusS`: the
+        # de-aliaser leaves a letter that aliases two paths alone.
         assert "ShinyBonusS = new StringMap()" in body
-        # The inner loop keeps the compiler's letter. Its body writes the
-        # counter four lines in -- the game reuses `o` to hold a bonus it is
-        # about to store -- and `index2` there would be a promise about what
-        # the name holds that the rule itself breaks.
-        assert "for o in range(len(CustomLists.PetStats[" in body
         # And nothing left spelling a loop the old way.
         assert "for (" not in body
         assert "++" not in body

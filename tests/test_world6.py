@@ -25,8 +25,8 @@ from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRe
 
 
 @pytest.fixture
-def version(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.20d")
+def version(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 class TestRowCounts:

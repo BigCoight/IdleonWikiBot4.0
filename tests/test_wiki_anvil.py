@@ -16,8 +16,8 @@ def _recipe(tabs: list[dict[str, Any]], item: str) -> dict[str, Any]:
     return next(one for tab in tabs for one in tab["recipes"] if one["item"] == item)
 
 
-def test_anvil_tabs_and_recipe_sources(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(anvil.Anvil(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_anvil_tabs_and_recipe_sources(cut: Callable[..., Version]) -> None:
+    page = json.loads(anvil.Anvil(Source.for_version(build := cut()), build.version).page().text)
     tabs = expanded(page["_tables"]["tabs"])
     assert [(one["tab"], one["tier"], len(one["recipes"])) for one in tabs] == [
         (1, "Beginner", 84), (2, "Novice", 80), (3, "Apprentice", 72), (4, "Journeyman", 64),

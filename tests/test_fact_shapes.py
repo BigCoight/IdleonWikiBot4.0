@@ -146,7 +146,7 @@ def test_a_step_no_literal_names_is_refused() -> None:
 
 
 @pytest.mark.archive
-def test_the_migrated_facts_read_1_22_as_their_old_readers_did() -> None:
+def test_the_migrated_facts_read_their_builds_as_their_old_readers_did() -> None:
     # The values the matched chain gave on 1.22; the shape must give them byte
     # for byte. The Tiny Cog roll reads 1.23's code (its loop limit changed), so
     # only the 1.23 snippet above holds it.

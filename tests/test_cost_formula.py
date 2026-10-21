@@ -72,8 +72,8 @@ VAULT_RULE = "VaultUpgCost"
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_a_number_is_written_in_full_for_the_gadget() -> None:
@@ -126,7 +126,7 @@ def test_a_sum_the_gadget_refuses_is_refused() -> None:
 
 
 def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
-    payload = boss._payload(Source.for_version(v122), "1.22")
+    payload = boss._payload(Source.for_version(v122), v122.version)
     showdowns = payload["showdowns"]
     rows = expanded(showdowns)
     for row in (rows[0], rows[47], rows[95]):

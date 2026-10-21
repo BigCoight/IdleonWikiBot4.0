@@ -10,8 +10,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import obols
 
 
-def test_reroll_chances_by_shape(extracted: Callable[[str], Version]) -> None:
-    reroll = obols.obol_reroll(Source.for_version(extracted("1.22")))
+def test_reroll_chances_by_shape(cut: Callable[..., Version]) -> None:
+    reroll = obols.obol_reroll(Source.for_version(cut()))
     assert reroll["rolls"] == 2 and reroll["shapes"] == ["Circle", "Square", "Hexagon", "Sparkle"]
     rows = {row["stat"]: row for row in reroll["rows"]}
     # Circle and Square skip Weapon Power, so Str is its draw alone: 1 in 5.

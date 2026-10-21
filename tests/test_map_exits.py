@@ -11,8 +11,8 @@ from idleonwikibot.repos.version import Version
 
 
 @pytest.fixture
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_froggy_fields_exits_and_its_one_gated_portal(v122: Version) -> None:

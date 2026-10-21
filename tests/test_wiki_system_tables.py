@@ -18,7 +18,7 @@ from idleonwikibot.subjects.sailing import SailingShips
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
     return result
 
 
@@ -28,18 +28,18 @@ def test_the_new_pages_are_listed_once() -> None:
 
 
 def _tables(subject: Any, version: Version) -> dict[str, Any]:
-    tables: dict[str, Any] = json.loads(subject(Source.for_version(version), "1.22").page().text)["_tables"]
+    tables: dict[str, Any] = json.loads(subject(Source.for_version(version), version.version).page().text)["_tables"]
     return tables
 
 
-def test_the_equinox_bar(extracted: Callable[[str], Version]) -> None:
-    bar = _tables(Equinox, extracted("1.22"))["bar"]["rows"]
+def test_the_equinox_bar(cut: Callable[..., Version]) -> None:
+    bar = _tables(Equinox, cut())["bar"]["rows"]
     assert [one["upgrade_levels"] for one in bar] == list(range(1, 11))
     assert round(bar[0]["fill_required"], 6) == 163.2
 
 
-def test_islands_and_shimmer(extracted: Callable[[str], Version]) -> None:
-    tables = _tables(Islands, extracted("1.22"))
+def test_islands_and_shimmer(cut: Callable[..., Version]) -> None:
+    tables = _tables(Islands, cut())
     first = expanded(tables["costs"])[0]
     assert (first["island"], first["costs"]) == ("Trash Island", [10, 25, 55, 110, 210, 510])
     assert tables["costs"]["values"]["c_heads"] == ["Base", "1", "2", "3", "4", "5"]
@@ -50,14 +50,14 @@ def test_islands_and_shimmer(extracted: Callable[[str], Version]) -> None:
     assert (values["threshold_head"], values["most_head"]) == ("Required For 10 Shimmers", "For Max. 40 Shimmers")
 
 
-def test_gallery(extracted: Callable[[str], Version]) -> None:
-    tables = _tables(Gallery, extracted("1.22"))
+def test_gallery(cut: Callable[..., Version]) -> None:
+    tables = _tables(Gallery, cut())
     assert [one["multiplier"] for one in expanded(tables["grades"])] == [0.3, 1, 1.5, 2, 2.5]
     assert [one["multiplier"] for one in expanded(tables["nametags"])] == [1, 1.6, 2, 2.3, 2.5]
 
 
-def test_kitchens(extracted: Callable[[str], Version]) -> None:
-    kitchens = cooking.Cooking(Source.for_version(extracted("1.22")), "1.22").kitchen_rows()
+def test_kitchens(cut: Callable[..., Version]) -> None:
+    kitchens = cooking.Cooking(Source.for_version(build := cut()), build.version).kitchen_rows()
     first = kitchens[0]
     assert (first["order"], first["coin_cost"], first["speed_fallback"], first["luck_fallback"]) == (
         1, None, "Spice 1", "Spice 3")
@@ -65,8 +65,8 @@ def test_kitchens(extracted: Callable[[str], Version]) -> None:
     assert len(kitchens) == 10
 
 
-def test_sailing_slots_frames_and_chests(extracted: Callable[[str], Version]) -> None:
-    tables = _tables(SailingShips, extracted("1.22"))
+def test_sailing_slots_frames_and_chests(cut: Callable[..., Version]) -> None:
+    tables = _tables(SailingShips, cut())
     captain, ship = expanded(tables["slots"])
     assert (captain["slots"][0], ship["slots"][0], tables["slots"]["values"]["s_heads"][0]) == (
         {"value": 69}, {"value": 117}, "2")

@@ -1,0 +1,456 @@
+{
+ "test_achievement_tasks": [
+  "1.22"
+ ],
+ "test_arcade_rotations": [
+  "1.22",
+  "1.23"
+ ],
+ "test_armory_fills": [
+  "1.22"
+ ],
+ "test_asset_repo": [
+  "1.20d"
+ ],
+ "test_birthday_gift": [
+  "1.22"
+ ],
+ "test_bonus_stacking": [
+  "1.22"
+ ],
+ "test_bonuses": [
+  "1.22"
+ ],
+ "test_boss_rules": [
+  "1.22"
+ ],
+ "test_breeding_gaming_dungeons": [
+  "1.22"
+ ],
+ "test_bubble_caps": [
+  "1.22"
+ ],
+ "test_build_1_23_rules": [
+  "1.23"
+ ],
+ "test_caverns_tables": [
+  "1.22",
+  "1.23"
+ ],
+ "test_clamworks_class_exp": [
+  "1.22"
+ ],
+ "test_clamworks_scurgeworks": [
+  "1.22",
+  "1.23"
+ ],
+ "test_code_fact_tables": [
+  "1.22"
+ ],
+ "test_code_literal_tables": [
+  "1.22"
+ ],
+ "test_companions": [
+  "1.22",
+  "1.23"
+ ],
+ "test_cooking_recipes": [
+  "1.22"
+ ],
+ "test_coral_kid_swaps": [
+  "1.22"
+ ],
+ "test_cost_formula": [
+  "1.22"
+ ],
+ "test_darts_rules": [
+  "1.22"
+ ],
+ "test_declared_subjects": [
+  "1.22",
+  "1.23"
+ ],
+ "test_emporium_unlocks": [
+  "1.22"
+ ],
+ "test_enemy_rules": [
+  "1.22"
+ ],
+ "test_equinox_upgrade_max": [
+  "1.22"
+ ],
+ "test_event_boxes": [
+  "1.02",
+  "1.04c",
+  "1.07",
+  "1.09a",
+  "1.14a",
+  "1.19b",
+  "1.22"
+ ],
+ "test_event_gap_readers": [
+  "1.04c",
+  "1.22"
+ ],
+ "test_event_pets": [
+  "1.22"
+ ],
+ "test_event_readers": [
+  "1.22"
+ ],
+ "test_event_shop_history": [
+  "1.22"
+ ],
+ "test_farming_crops": [
+  "1.22"
+ ],
+ "test_farming_exotic": [
+  "1.22"
+ ],
+ "test_flurbo_shop_locks": [
+  "1.22"
+ ],
+ "test_font_glyphs": [
+  "1.22"
+ ],
+ "test_forge_card_drop": [
+  "1.22"
+ ],
+ "test_formula_tables": [
+  "1.22"
+ ],
+ "test_frame_replay": [
+  "1.22",
+  "1.23"
+ ],
+ "test_friend_bonuses": [
+  "1.22"
+ ],
+ "test_gaming_shop_upgrades": [
+  "1.22"
+ ],
+ "test_glimbo_uses": [
+  "1.22"
+ ],
+ "test_harness": [
+  "1.23"
+ ],
+ "test_item_bonus_text": [
+  "1.22"
+ ],
+ "test_item_source_repo": [
+  "1.20d"
+ ],
+ "test_jelly_operator": [
+  "1.22"
+ ],
+ "test_justice_rules": [
+  "1.22"
+ ],
+ "test_killroy_and_lore_rules": [
+  "1.22"
+ ],
+ "test_lab_rotation": [
+  "1.23"
+ ],
+ "test_library_book_max": [
+  "1.22"
+ ],
+ "test_limited_specials_history": [
+  "1.22"
+ ],
+ "test_map_exits": [
+  "1.22"
+ ],
+ "test_masterclass_drops": [
+  "1.22"
+ ],
+ "test_max_levels": [
+  "1.23"
+ ],
+ "test_measurement_rules": [
+  "1.22"
+ ],
+ "test_menagerie": [
+  "1.23"
+ ],
+ "test_merit_recipe_unlocks": [
+  "1.22"
+ ],
+ "test_named_bonuses": [
+  "1.23"
+ ],
+ "test_new_subject_and_preview": [
+  "1.22"
+ ],
+ "test_npc_appearance": [
+  "1.22"
+ ],
+ "test_npc_group": [
+  "1.20a",
+  "1.22"
+ ],
+ "test_npc_placement": [
+  "1.20d"
+ ],
+ "test_orion_poppy_facts": [
+  "1.22"
+ ],
+ "test_override_claims": [
+  "1.23"
+ ],
+ "test_pack_mule": [
+  "1.22"
+ ],
+ "test_parent_repositories": [
+  "1.22"
+ ],
+ "test_pet_mart": [
+  "1.22"
+ ],
+ "test_posty_notes": [
+  "1.22"
+ ],
+ "test_refused_reads_reported": [
+  "1.22",
+  "1.23"
+ ],
+ "test_research_grid": [
+  "1.22"
+ ],
+ "test_research_shape_text": [
+  "1.22"
+ ],
+ "test_royal_guardian": [
+  "1.22"
+ ],
+ "test_sailing_frame_heads": [
+  "1.23"
+ ],
+ "test_save_state": [
+  "1.20d"
+ ],
+ "test_screen_fills": [
+  "1.22"
+ ],
+ "test_screen_formulas": [
+  "1.22"
+ ],
+ "test_shop_task_purchases": [
+  "1.22"
+ ],
+ "test_skeleton_key": [
+  "1.22"
+ ],
+ "test_sneaking_facts": [
+  "1.22"
+ ],
+ "test_spelunking_auto_mode": [
+  "1.22"
+ ],
+ "test_spelunking_tables": [
+  "1.22",
+  "1.23"
+ ],
+ "test_star_sign_drops": [
+  "1.22"
+ ],
+ "test_starting_star_signs": [
+  "1.22"
+ ],
+ "test_summoning_stones": [
+  "1.22"
+ ],
+ "test_table_pictures": [
+  "1.22"
+ ],
+ "test_talent_book_conditions": [
+  "1.22"
+ ],
+ "test_talent_book_library": [
+  "1.22"
+ ],
+ "test_talent_cap_boosters": [
+  "1.22"
+ ],
+ "test_talent_cap_bubble": [
+  "1.22"
+ ],
+ "test_talent_max_routes": [
+  "1.22"
+ ],
+ "test_tesseract_rules": [
+  "1.22"
+ ],
+ "test_tome_nametag_reset": [
+  "1.22"
+ ],
+ "test_totem_and_nest_names": [
+  "1.22"
+ ],
+ "test_transposed_sections": [
+  "1.20d",
+  "1.21"
+ ],
+ "test_ts_export": [
+  "1.20d"
+ ],
+ "test_unread_sections": [
+  "1.23"
+ ],
+ "test_upgrade_vault_rules": [
+  "1.22"
+ ],
+ "test_vendors": [
+  "1.22"
+ ],
+ "test_wiki_account_subjects": [
+  "1.22"
+ ],
+ "test_wiki_account_upgrades": [
+  "1.22"
+ ],
+ "test_wiki_alchemy": [
+  "1.22"
+ ],
+ "test_wiki_anvil": [
+  "1.22"
+ ],
+ "test_wiki_area": [
+  "1.22"
+ ],
+ "test_wiki_armory_and_sushi": [
+  "1.22"
+ ],
+ "test_wiki_beanstalk": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_bonuses": [
+  "1.22"
+ ],
+ "test_wiki_boss": [
+  "1.22"
+ ],
+ "test_wiki_card_pack": [
+  "1.22"
+ ],
+ "test_wiki_caverns": [
+  "1.22"
+ ],
+ "test_wiki_class_and_stat_tables": [
+  "1.22"
+ ],
+ "test_wiki_colosseum": [
+  "1.22"
+ ],
+ "test_wiki_dungeon_and_gaming_tables": [
+  "1.22"
+ ],
+ "test_wiki_dungeon_data": [
+  "1.22"
+ ],
+ "test_wiki_dungeon_subjects": [
+  "1.22"
+ ],
+ "test_wiki_enemy": [
+  "1.22"
+ ],
+ "test_wiki_event_shop": [
+  "1.22"
+ ],
+ "test_wiki_events": [
+  "1.02",
+  "1.04c",
+  "1.07",
+  "1.09a",
+  "1.14a",
+  "1.19b",
+  "1.22"
+ ],
+ "test_wiki_glyphs": [
+  "1.22"
+ ],
+ "test_wiki_limited_specials": [
+  "1.22"
+ ],
+ "test_wiki_npc": [
+  "1.22"
+ ],
+ "test_wiki_obol_reroll": [
+  "1.22"
+ ],
+ "test_wiki_obols": [
+  "1.22"
+ ],
+ "test_wiki_portal_requirements": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_post_office": [
+  "1.22"
+ ],
+ "test_wiki_random_events": [
+  "1.22"
+ ],
+ "test_wiki_skill_mastery": [
+  "1.22"
+ ],
+ "test_wiki_skilling": [
+  "1.22"
+ ],
+ "test_wiki_stamps": [
+  "1.22"
+ ],
+ "test_wiki_star_charts": [
+  "1.22"
+ ],
+ "test_wiki_system_tables": [
+  "1.22"
+ ],
+ "test_wiki_tasks": [
+  "1.22"
+ ],
+ "test_wiki_third_batch_tables": [
+  "1.22"
+ ],
+ "test_wiki_world3_and_signs": [
+  "1.22"
+ ],
+ "test_wiki_world3_tables": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_world4_subjects": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_world6_subjects": [
+  "1.22"
+ ],
+ "test_wiki_world7_subjects": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_worlds": [
+  "1.22"
+ ],
+ "test_windwalker_rules": [
+  "1.22"
+ ],
+ "test_world3_account_and_dungeon_tables": [
+  "1.22"
+ ],
+ "test_world5_and_world6_tables": [
+  "1.22"
+ ],
+ "test_world6": [
+  "1.20d"
+ ],
+ "test_world7_tables": [
+  "1.22"
+ ],
+ "test_zenith_market_cost": [
+  "1.22"
+ ]
+}

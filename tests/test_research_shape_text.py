@@ -50,11 +50,11 @@ def test_multiplier_info_writes_two_decimals(value: float, written: str) -> None
     assert multiplier_info(value) == written
 
 
-def test_build_122_screen_lines(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_screen_lines(cut: Callable[..., Version]) -> None:
+    version = cut()
     lines = [str(one.screen_text) for one in ResearchShapeRepo.load(version).as_list]
     assert len(lines) == 10
     assert lines[0] == "Multiplies Grid Bonuses by 1.25x"
     assert lines[2] == "Multiplies Grid Bonuses by 1.50x"
-    rows = json.loads(Research(Source.for_version(version), "1.22").page().text)["_tables"]["shapes"]["rows"]
+    rows = json.loads(Research(Source.for_version(version), version.version).page().text)["_tables"]["shapes"]["rows"]
     assert rows[0]["screen_text"] == "Multiplies Grid Bonuses by 1.25x"

@@ -559,3 +559,24 @@ verdict = "Source"
 fields = "item"
 sample = 9
 reason = "the It's Your Birthday! talent's Gift callback drops the item of the band its draw is under (1.22)"
+
+[[route]]
+repository = "away_candy_talent"
+verdict = "Source"
+fields = "items"
+sample = 5
+reason = "the talent's AFK claim gives one of these Time Candies once the hours away pass its least (1.23)"
+
+[[route]]
+repository = "random_event_loot"
+verdict = "Source"
+fields = "drops.item"
+sample = 10
+reason = "a random event boss drops each item at its chance, in its world (1.23)"
+
+[[route]]
+repository = "StarSignRepo"
+verdict = "Source"
+fields = "candy, drop_item"
+sample = 5
+reason = "a star sign's bonus rolls a candy on an AFK claim, or an item at one in drop_one_in (1.23)"

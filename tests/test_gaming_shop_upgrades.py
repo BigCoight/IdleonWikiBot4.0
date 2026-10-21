@@ -44,8 +44,8 @@ def test_a_formula_is_worked_as_a_calculator_works_it() -> None:
         value_at("__import__('os')", 1)
 
 
-def test_build_122_upgrades_are_the_games_formulas(extracted: Callable[[str], Version]) -> None:
-    rows = Loader(extracted("1.22")).get(GamingShopUpgradeRepo).by_key
+def test_upgrades_are_the_games_formulas(cut: Callable[..., Version]) -> None:
+    rows = Loader(cut()).get(GamingShopUpgradeRepo).by_key
     assert rows["Autumn Squirrel (Upgrade 1)"].bonus_formula == "1 + 8 * L / (250 + L)"
     assert rows["Autumn Squirrel (Upgrade 2)"].text == "+{% faster"
     assert rows["King Rat of Olde (Upgrade 1)"].text == "+{% extra King Tokens/hr"
@@ -56,8 +56,8 @@ def test_build_122_upgrades_are_the_games_formulas(extracted: Callable[[str], Ve
     assert rows["Bog Log (Highest Round)"].bonus_formula == "max(1, pow(1.2, L - 1))"
 
 
-def test_build_122_gaming_stats_read_their_upgrades(extracted: Callable[[str], Version]) -> None:
-    stats = Loader(extracted("1.22")).get(StatBonusRepo).by_key
+def test_gaming_stats_read_their_upgrades(cut: Callable[..., Version]) -> None:
+    stats = Loader(cut()).get(StatBonusRepo).by_key
     speed = {one.name for one in stats["GamingStatType.SproutGrowthTime"].grants}
     assert {"Sprout Speed", "Chartreuse", "Minty Blue", "Purrmep", "Kitsune Roxie",
             "Autumn Squirrel (Upgrade 2)"} <= speed
@@ -67,11 +67,11 @@ def test_build_122_gaming_stats_read_their_upgrades(extracted: Callable[[str], V
     assert "Dreadnaught Captain" in {one.name for one in stats["Minehead.Glimbo_Cost"].grants}
 
 
-def test_build_122_imports_and_shops_are_tables_of_the_gaming_page(extracted: Callable[[str], Version]) -> None:
+def test_imports_and_shops_are_tables_of_the_gaming_page(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.gaming import Gaming
 
-    tables = Gaming(Source.for_version(extracted("1.22")), "1.22").payload()["_tables"]
+    tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
     imports = {one["name"]: one for one in tables["imports"]["rows"]}
     assert len(imports) == 9
     assert imports["Kitsune Roxie"]["cost_formula"] == "15 * pow(10, 14) / 4 * pow(1.4, L)"
@@ -91,11 +91,11 @@ def test_a_test_of_the_level_is_written_as_the_calculators_choice() -> None:
         "ifless(24, L, 1, pow(2, 0))"
 
 
-def test_build_122_snail_and_crowns(extracted: Callable[[str], Version]) -> None:
+def test_snail_and_crowns(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.gaming import Gaming
 
-    tables = Gaming(Source.for_version(extracted("1.22")), "1.22").payload()["_tables"]
+    tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
     snails = {one["level"]: one for one in tables["snails"]["rows"]}
     assert (snails[1]["success"], snails[1]["multi"]) == (0.9, 2)
     assert snails[25]["success"] == 0.4
@@ -106,12 +106,12 @@ def test_build_122_snail_and_crowns(extracted: Callable[[str], Version]) -> None
     assert "34.8%" in tables["crownRules"]["rows"][1]["text"]
 
 
-def test_build_122_calculator_lines_read_as_the_words_do(extracted: Callable[[str], Version]) -> None:
+def test_calculator_lines_read_as_the_words_do(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki import cost_formula
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.gaming import Gaming
 
-    tables = Gaming(Source.for_version(extracted("1.22")), "1.22").payload()["_tables"]
+    tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
     rat = {one["number"]: one for one in tables["kingRat"]["rows"]}
     assert cost_formula.at(rat[2]["bonus_formula"], 100) == 4 and rat[2]["bonus_unit"] == "x"
     assert round(cost_formula.at(rat[3]["bonus_formula"], 77), 2) == 2.54

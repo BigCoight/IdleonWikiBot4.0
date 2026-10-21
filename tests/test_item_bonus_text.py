@@ -23,11 +23,11 @@ JOINED = ("misc1", "misc2")
 
 
 def test_no_value_is_glued_to_its_words(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
     # 22 values on 1.22 began with `_` (_BASE_DAMAGE, _FRAMES, ...). Every one
     # must read "250 Base Damage"; a `%` text reads "5% Money" and is not glued.
-    page = item_data(Source.for_version(extracted("1.22")), "1.22")
+    page = item_data(Source.for_version(build := cut()), build.version)
     rows = json.loads(page.text)["items"]
     glued = [
         (row["internalName"], field, row[field])

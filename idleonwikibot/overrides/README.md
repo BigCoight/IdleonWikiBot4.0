@@ -25,8 +25,7 @@ rather than what the bundle says -- which is why it is not in `tables/`.
 file whose entries could be contradicted by the bundle is `tables/`; one that
 could only be contradicted by the wiki is `wiki/`. `wiki_pages.toml` holds page
 titles and equipment sets the wiki chose, `wiki_prose.toml` is what the wiki's
-own pages say, `wiki_bonus_tabs.toml` is which tab a bonus is shown under, and
-`number_templates.toml` is which template a published number goes through. The
+own pages say, and `number_templates.toml` is which template a published number goes through. The
 game contradicts none of them.
 
 The split that carries information is `names/` against `layout/`. A family

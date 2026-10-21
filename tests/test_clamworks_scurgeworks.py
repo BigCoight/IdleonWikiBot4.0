@@ -20,8 +20,8 @@ from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.subjects.clamworks import Clamworks
 
 
-def test_the_scurgeworks_has_nine_upgrades_with_the_games_costs_and_levels(extracted: Callable[[str], Version]) -> None:
-    upgrades = Source.for_version(extracted("1.23")).repo(ClamworksScurgeUpgradeRepo).as_list
+def test_the_scurgeworks_has_nine_upgrades_with_the_games_costs_and_levels(cut: Callable[..., Version]) -> None:
+    upgrades = Source.for_version(cut(1)).repo(ClamworksScurgeUpgradeRepo).as_list
     assert [str(one.name) for one in upgrades][:3] == ["RECKONING", "PEARL INFECTION", "SELF AFFLICTION"]
     # One Scurge point a level for each, and the levels the screen lists (the tenth, 9999, is no upgrade's).
     assert [one.cost for one in upgrades] == [1] * 9
@@ -29,12 +29,12 @@ def test_the_scurgeworks_has_nine_upgrades_with_the_games_costs_and_levels(extra
     assert [one.bonus_per_level for one in upgrades] == [1, 50, 200, 25, 150, 10, 1, 10, 10]
 
 
-def test_a_build_before_the_scurgeworks_has_none(extracted: Callable[[str], Version]) -> None:
-    assert len(Source.for_version(extracted("1.22")).repo(ClamworksScurgeUpgradeRepo).as_list) == 0
+def test_a_build_before_the_scurgeworks_has_none(cut: Callable[..., Version]) -> None:
+    assert len(Source.for_version(cut(0)).repo(ClamworksScurgeUpgradeRepo).as_list) == 0
 
 
-def test_the_scurgeworks_page_publishes_its_rows_and_rules(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Clamworks(Source.for_version(extracted("1.23")), "1.23").page().text)["_tables"]["scurge"]
+def test_the_scurgeworks_page_publishes_its_rows_and_rules(cut: Callable[..., Version]) -> None:
+    page = json.loads(Clamworks(Source.for_version(build := cut(1)), build.version).page().text)["_tables"]["scurge"]
     assert len(page["rows"]) == 9
     values = page["values"]
     # Scurge EXP for the next level: (50 + 15 L) * 1.08^L.
@@ -42,8 +42,8 @@ def test_the_scurgeworks_page_publishes_its_rows_and_rules(extracted: Callable[[
     assert values["unlock_text"] == "New Musselini Upgrades at The Clamworks" and values["monster"] == "Noble Clam"
 
 
-def test_the_fills_are_read_from_both_pages_of_the_screen(extracted: Callable[[str], Version]) -> None:
-    fills = Source.for_version(extracted("1.23")).repo(ClamworksFillRepo).by_key
+def test_the_fills_are_read_from_both_pages_of_the_screen(cut: Callable[..., Version]) -> None:
+    fills = Source.for_version(cut(1)).repo(ClamworksFillRepo).by_key
     # Page 0 is the Pearl upgrades, page 1 the Scurgeworks, which the screen writes as the else of the first.
     assert {"0:0", "1:0", "2:0", "4:0", "5:0", "2:1", "3:1", "6:1"} <= set(fills)
     assert fills["2:1"].curve is not None and fills["2:1"].curve.kind == "power" and fills["2:1"].curve.per == 100
@@ -55,8 +55,8 @@ def test_the_fills_are_read_from_both_pages_of_the_screen(extracted: Callable[[s
     assert fills["7:1"].curve is None and fills["7:1"].formula is None
 
 
-def test_gravestarts_fill_is_the_games_starting_exp(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.23")
+def test_gravestarts_fill_is_the_games_starting_exp(cut: Callable[..., Version]) -> None:
+    version = cut(1)
     source = Source.for_version(version)
     rules = source.repo(MenagerieUnlockRepo).fact(MENAGERIE_RULES)
     assert rules is not None
