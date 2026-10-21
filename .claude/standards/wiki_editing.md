@@ -18,6 +18,9 @@ The bot is maintained code, not a set of one-off fixes. Every change is judged b
 - **No one-off scripts for lasting work.** A scratch script may explore; anything the next update needs is a command, a subject, a fact or a check in the package, tested, documented in `docs/`.
 - **Every change leaves the next update easier**: a new kind of break gets a check on `update-checklist`; a new manual step gets a command; a value that drifted gets read from the game.
 - **Tests check what holds on every build, never one build's values.** A test asserts invariants (it reads, it is not empty, costs rise with level, ids exist, two sources agree) on every archived build, or exact values in a small fixture kept with the test. No test names a build number; editing expected values to follow a patch is not a fix.
+- **A code rewrite is a new shape in front of the old (`Variants`), never a replacement**, so a fact keeps reading every archived build.
+- **Value tests read a cut, invariants read `newest`.** Exact values live in small cuts kept with the tests (`tests/fixtures/builds`, `tests/fixtures/exported`; re-cut with `pytest <module> -n0 --cut-fixtures`); an invariant reads the newest extracted build. No test reads a build folder by number.
+- **A merge needs no extract or facts run for the tests.** A change to `facts/`, `models/`, `core/extract` or `core/logic` needs `facts-history` (about an hour) before `test_fact_invariants` passes.
 - **Small, reviewable diffs**: the change note says what moved into the library and what the next update no longer has to do by hand. The wiki agent reads the diff at merge and sends back one-off code, duplicated helpers and hand-kept game data.
 
 ## Permission

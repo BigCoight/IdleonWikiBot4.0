@@ -49,15 +49,15 @@ def test_a_double_drop_of_another_shape_is_refused() -> None:
         read(code(double=f"{SET}DummyNumber=c.randomInt(1,3)"))
 
 
-def test_the_gift_is_nine_items_whose_chances_fill_the_draw(extracted: Callable[[str], Version]) -> None:
-    gifts = BirthdayGiftDropFacts.load(extracted("1.22")).as_list
+def test_the_gift_is_nine_items_whose_chances_fill_the_draw(cut: Callable[..., Version]) -> None:
+    gifts = BirthdayGiftDropFacts.load(cut()).as_list
     assert [(one.item, one.chance) for one in gifts] == [
         ("ResetFrag", 0.04), ("Timecandy1", 0.06), ("Timecandy2", 0.03), ("Timecandy3", 0.015),
         ("Timecandy4", 0.005), ("FoodPotYe2", 0.15), ("ExpBalloon1", 0.1), ("ExpBalloon2", 0.06),
         ("PremiumGem", 0.54),
     ]
     assert sum(one.chance for one in gifts) == pytest.approx(1)
-    page = json.loads(BirthdayCard(Source.for_version(extracted("1.22")), "1.22").page().text)
+    page = json.loads(BirthdayCard(Source.for_version(build := cut()), build.version).page().text)
     talent = page["_tables"]["talent"]
     assert talent["values"] == {"double_chance": 0.2, "double_times": 2}
     assert talent["rows"][0] == {"item": "Talent Point Reset Fragment", "chance": 0.04}

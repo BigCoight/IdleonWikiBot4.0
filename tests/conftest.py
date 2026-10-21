@@ -16,14 +16,31 @@ from collections.abc import Callable, Iterable, Mapping
 from functools import cache
 from pathlib import Path
 
+import cuts
 import pytest
 
 from idleonwikibot.core.extract.runner import MANIFEST
 from idleonwikibot.core.extract.sections import safe_filename
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
 from idleonwikibot.repos.version import Version
+
+
+def _built(root: Path) -> Path:
+    """``root`` where this checkout holds a build under it (a folder named like
+    ``1.22``); otherwise the main checkout's. A worktree has no builds of its
+    own, and its tests read the builds the main checkout extracted, which no
+    test writes."""
+    if root.is_dir() and any(one.is_dir() and one.name[:1].isdigit() for one in root.iterdir()):
+        return root
+    return main_checkout(REPO_ROOT) / root.relative_to(REPO_ROOT)
+
+
+#: The extracted and exported builds the tests read.
+SECTIONS = _built(SECTIONS_ROOT)
+EXPORTED = _built(EXPORTED_ROOT)
 
 #: What a skip says when the build a test names is not extracted here, and the
 #: string :func:`pytest_terminal_summary` finds it again by. The message and its
@@ -51,10 +68,17 @@ HALF_EXTRACTED = "{label} is half-extracted in this checkout, missing {what}"
 #: was missing -- and the run then reported ninety skips with nothing to act on.
 NO_BUNDLE = "the installed game could not be read"
 
-#: The build the real-corpus checks annotate against. Named here rather than in
-#: the fixture because :func:`pytest_terminal_summary` has to recognise its skip
-#: in order to say the corpus went unchecked.
-REAL_CORPUS = "1.20d"
+def _newest_label() -> str | None:
+    """The newest build extracted here, in the archive's order."""
+    held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
+    return held[-1] if held else None
+
+
+#: The build the real-corpus checks read: the newest extracted, its own bundle
+#: annotated against its own sections. Named here rather than in the fixture
+#: because :func:`pytest_terminal_summary` has to recognise its skip in order
+#: to say the corpus went unchecked.
+REAL_CORPUS = _newest_label() or "no build"
 
 #: How many missing section names a skip lists before it stops. A half-extracted
 #: build is usually missing hundreds, and a reason that prints all of them
@@ -94,21 +118,17 @@ def _missing_sections(directory: Path) -> tuple[str, ...]:
 
 @pytest.fixture(scope="session")
 def extracted() -> Callable[[str], Version]:
-    """Look up one **named** build's sections, skipping where they are not here.
+    """Look up one named build's sections, skipping where they are not here.
 
-    **A test names the build it is about.** Asking the archive for whatever is
-    newest instead makes every assertion a statement about an unknown corpus:
-    the same line means one thing today and another after the next capture, and
-    the failure that follows reads as a bug in the reader rather than as the
-    build having moved. Moving a file forward is a deliberate edit of that file,
-    with its assertions re-checked against the build it now names.
+    **For cutting and for the newest build only.** A test does not read a build
+    by number: its exact values come from a cut (``cut``, `tests/cuts.py`) and
+    what holds on every build from ``newest``. With ``--cut-fixtures`` the build
+    returned records what the module reads, which is how a cut is made;
+    `build_readers.txt` lists the files not yet moved, and only shrinks.
 
-    **Skip, never fail.** That is what makes naming a build safe. `generated/`
-    is regenerable and routinely incomplete -- a fresh worktree holds none of
-    it, and a capture is brought current one command at a time -- so a checkout
-    that has not extracted a build has nothing to say about it, which is not the
-    same as the code being wrong. Thirteen tests failing for it instead is what
-    made two readings of this suite misleading.
+    **Skip, never fail.** `generated/` is regenerable and routinely incomplete,
+    so a checkout that has not extracted a build has nothing to say about it. A
+    worktree reads the main checkout's builds.
 
     Session-scoped so a module-scoped fixture can take it.
 
@@ -117,7 +137,7 @@ def extracted() -> Callable[[str], Version]:
     """
 
     def look_up(label: str, strict: bool = False) -> Version:
-        directory = SECTIONS_ROOT / label
+        directory = SECTIONS / label
         if not (directory / MANIFEST).is_file():
             # Not `directory.is_dir()`: a directory that exists and is half
             # written passes that, and the tests then run against data that is
@@ -134,9 +154,80 @@ def extracted() -> Callable[[str], Version]:
                     what=f"{named} and {more} more" if more > 0 else named,
                 )
             )
-        return Version(label, strict=strict)
+        if cuts.RECORDER is not None:
+            return cuts.RecordingVersion(label, SECTIONS, strict=strict)
+        return Version(label, SECTIONS, strict=strict)
 
     return look_up
+
+
+@pytest.fixture(scope="session")
+def newest(extracted: Callable[..., Version]) -> Callable[[], Version]:
+    """The newest build extracted here, in the archive's order, unnamed: what an
+    invariant test reads, since what it checks holds on every build."""
+
+    def look_up() -> Version:
+        label = _newest_label()
+        if label is None:
+            pytest.skip(NOT_EXTRACTED.format(label="no build"))
+        return extracted(label)
+
+    return look_up
+
+
+@pytest.fixture(scope="session")
+def newest_export(exported: Callable[[str], Path]) -> Callable[[], Path]:
+    """What `export` wrote for the newest extracted build, unnamed."""
+
+    def look_up() -> Path:
+        label = _newest_label()
+        if label is None:
+            pytest.skip(NOT_EXPORTED.format(label="no build"))
+        return exported(label)
+
+    return look_up
+
+
+@pytest.fixture(scope="module")
+def cut(request: pytest.FixtureRequest) -> Callable[..., Version]:
+    """The build this module's values were cut from (`tests/cuts.py`):
+    ``cut()``, or ``cut(nth)`` where the module holds several, 0 the oldest."""
+    module = Path(str(request.module.__file__)).stem
+
+    def look_up(nth: int | str | None = None) -> Version:
+        held = cuts.cut(module, nth)
+        if cuts.RECORDER is not None:
+            # Cutting again: the live build the cut came from, recorded.
+            return cuts.RecordingVersion(held.version, SECTIONS)
+        return held
+
+    return look_up
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--cut-fixtures", action="store_true",
+        help="Record what each module reads of a real build and write it to tests/fixtures/builds (with -n0).",
+    )
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    if config.getoption("--cut-fixtures"):
+        if getattr(config.option, "numprocesses", None):
+            raise pytest.UsageError("--cut-fixtures records in one process: add -n0")
+        cuts.RECORDER = cuts.Recorder()
+        cuts.watch_pictures()
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    if cuts.RECORDER is not None:
+        cuts.RECORDER.module = Path(str(item.fspath)).stem
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    if cuts.RECORDER is not None:
+        for one in cuts.write(cuts.RECORDER, SECTIONS):
+            print(f"cut {one.relative_to(cuts.FIXTURES)}")
 
 
 @pytest.fixture(scope="session")
@@ -148,7 +239,7 @@ def exported() -> Callable[[str], Path]:
     """
 
     def look_up(label: str) -> Path:
-        directory = EXPORTED_ROOT / label
+        directory = EXPORTED / label
         if not directory.is_dir():
             pytest.skip(NOT_EXPORTED.format(label=label))
         return directory
@@ -240,14 +331,16 @@ def real_decipherer() -> Decipherer:
     broken import -- as "game not installed" and skip every test that depends on
     this fixture, silently, for the whole session.
     """
-    if not (SECTIONS_ROOT / REAL_CORPUS / MANIFEST).is_file():
+    if not (SECTIONS / REAL_CORPUS / MANIFEST).is_file():
         # Which of the two is missing, decided before the parse rather than out
         # of whatever the constructor raised. A fresh worktree lacks the
         # sections and a machine without the game lacks the bundle; one command
         # fixes each, and they are not the same command.
         pytest.skip(NOT_EXTRACTED.format(label=REAL_CORPUS))
     try:
-        return Decipherer(REAL_CORPUS)
+        archive = Archive()
+        bundle = archive.read_bundle(next(one.sha256 for one in archive.in_build_order() if one.label == REAL_CORPUS))
+        return Decipherer(REAL_CORPUS, bundle=bundle, sections_root=SECTIONS)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip(NO_BUNDLE)
 

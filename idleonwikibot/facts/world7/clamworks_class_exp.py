@@ -8,6 +8,10 @@ The class EXP calculation and the promotions screen::
 (``OptionsListAccount[464]``: promotions won) so every promotion past
 ``above`` adds ``per`` per cent class EXP, the promotions screen showing the
 multiplier to two decimals.
+
+1.23 removed the term from the class EXP calculation (its place reads a vial,
+``AlchVials["7classexp"]``); the promotions screen still holds the formula, and
+no promotion text carries its ``}`` mark.
 """
 
 from __future__ import annotations
@@ -35,4 +39,5 @@ CLAMWORKS_CLASS_EXP = Fact(
     ),
     gives=ClamworksClassExp,
     publish=OneRow("clamworks", place=Place("The Clamworks")),
+    retired_in="1.23",
 )

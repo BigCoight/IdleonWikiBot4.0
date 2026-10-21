@@ -21,7 +21,7 @@ from idleonwikibot.subjects.worship import Worship
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
     return result
 
 
@@ -29,8 +29,8 @@ def test_trapping_is_declared_once() -> None:
     assert data_pages.declared().count(trapping.Trapping) == 1
 
 
-def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Version]) -> None:
-    page = trapping._payload(Source.for_version(extracted("1.22")))
+def test_each_trap_chooses_the_boxes_up_to_its_own(cut: Callable[..., Version]) -> None:
+    page = trapping._payload(Source.for_version(cut(0)))
     assert [box["name"] for box in page["boxes"]] == [
         "Cardboard Traps", "Silkskin Traps", "Wooden Traps", "Natural Traps", "Steel Traps", "Meaty Traps", "Royal Traps"]
     # Royal and the four after it share the seventh box; Royal owns it.
@@ -40,8 +40,8 @@ def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Ve
     assert [tier["shiny"] for tier in page["boxes"][4]["tiers"]][1:3] == [80, 160]
 
 
-def test_a_traps_item_page_shows_its_boxes_its_own_marked(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(trapping.Trapping(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_a_traps_item_page_shows_its_boxes_its_own_marked(cut: Callable[..., Version]) -> None:
+    tables = json.loads(trapping.Trapping(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     wooden = [one for one in expanded(tables["trap"]) if one["item"] == "TrapBoxSet3"]
     assert [one["added"] for one in wooden] == [None, None, "Added by this trap"]
     # A trap sharing Royal's box adds none, and says so.
@@ -58,8 +58,8 @@ def test_the_salt_lick_is_declared_once() -> None:
     assert data_pages.declared().count(SaltLick) == 1
 
 
-def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(SaltLick(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_the_salt_lick_costs_every_level_by_the_game_rule(cut: Callable[..., Version]) -> None:
+    page = json.loads(SaltLick(Source.for_version(build := cut(0)), build.version).page().text)
     upgrades = expanded(page["_tables"]["upgrades"])
     assert len(upgrades) == 11
     # A level costs floor(base * growth ** level); the first upgrade's twenty levels sum to the wiki's 33234.
@@ -75,8 +75,8 @@ def test_the_atom_collider_and_construction_pages_are_listed_once() -> None:
     assert data_pages.declared().count(Construction) == 1
 
 
-def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], Version]) -> None:
-    atoms = json.loads(AtomCollider(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["atoms"]
+def test_the_atoms_cost_to_the_cap_the_game_computes(cut: Callable[..., Version]) -> None:
+    atoms = json.loads(AtomCollider(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]["atoms"]
     rows = expanded(atoms)
     # 20, +10 from a superbit, +20 from the Compass's Atomic Potential, +20 from an event-shop item.
     assert rows[0]["max_level"] == 70
@@ -99,12 +99,12 @@ def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], 
 
 
 def _construction(version: Version) -> dict[str, Any]:
-    tables: dict[str, Any] = json.loads(Construction(Source.for_version(version), "1.22").page().text)["_tables"]
+    tables: dict[str, Any] = json.loads(Construction(Source.for_version(version), version.version).page().text)["_tables"]
     return tables
 
 
-def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> None:
-    tables = _construction(extracted("1.22"))
+def test_the_flag_board_is_the_game_s(cut: Callable[..., Version]) -> None:
+    tables = _construction(cut(0))
     flags = [one["slots"] for one in expanded(tables["flags"])]
     tiny = [one["slots"] for one in expanded(tables["tinyFlags"])]
     assert [len(row) for row in flags] == [12] * 8
@@ -117,8 +117,8 @@ def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> No
     assert tiny[0][1]["requirement"] == 10066329600000000
 
 
-def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
+def test_worship_draws_its_totems_towers_ranks_and_sizes(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut(0))
     page = {"totems": worship._totems(source, worship._soul(source)), "towers": worship._towers(source),
             "ranks": worship._enemies(source, "rank"), "sizes": worship._enemies(source, "size")}
     assert [one["soul"] for one in page["totems"]][:2] == ["Forest Soul", "Dune Soul"]
@@ -134,8 +134,8 @@ def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[st
         ("Zoomo", 1 / 3), ("Normo", 1), ("Largo", 3), ("Gigao", 9)]
 
 
-def test_a_prayer_grows_a_tenth_of_its_first_level_value_each_level(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_a_prayer_grows_a_tenth_of_its_first_level_value_each_level(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Worship(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     brain = expanded(tables["prayers"])[0]
     assert brain["bonus_curve"] == {"kind": "add", "per": 3, "base": 30, "offset": -1}
     assert (brain["bonus_range"], brain["max_level"]) == ("30 - 177", 50)
@@ -144,8 +144,8 @@ def test_a_prayer_grows_a_tenth_of_its_first_level_value_each_level(extracted: C
     assert expanded(tables["totems"])[7]["default_name"] == "Totem 8"
 
 
-def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], Version]) -> None:
-    tiny = _construction(extracted("1.22"))["tinyCogs"]
+def test_a_new_tiny_cog_halves_its_chance_each_tier(cut: Callable[..., Version]) -> None:
+    tiny = _construction(cut(0))["tinyCogs"]
     tiers = expanded(tiny)
     # Nine climbs of one in two from T1, stopping at the first miss; T10 keeps what climbs all nine.
     assert len(tiny["values"]["k_heads"]) == 3
@@ -153,8 +153,8 @@ def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], V
     assert [one["tier"] for one in tiers] == list(range(1, 11))
 
 
-def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(extracted: Callable[[str], Version]) -> None:
-    jewels = _construction(extracted("1.22"))["jewelCogs"]["rows"]
+def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(cut: Callable[..., Version]) -> None:
+    jewels = _construction(cut(0))["jewelCogs"]["rows"]
     assert [one["name"] for one in jewels] == [
         "Topaz Cog", "Ruby Cog", "Amethyst Cog", "Garnet Cog", "Emerald Cog", "Bluegem Cog"]
     # Stops at each tier with .35 ** tier * .65; Bluegem keeps every fifth climb.
@@ -165,8 +165,8 @@ def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(extracted: Cal
         (None, None), (53, 63), (76, 86), (99, 109), (122, 132), (145, 155)]
 
 
-def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> None:
-    tables = _construction(extracted("1.22"))
+def test_boost_cogs_and_the_refinery(cut: Callable[..., Version]) -> None:
+    tables = _construction(cut(0))
     areas = expanded(tables["boostCogs"])
     # Each tier headed by its chance of a boost; a cell, an area's chance given one.
     assert tables["boostCogs"]["values"]["t_heads"] == ["Nooby (10%)", "Decent (25%)", "Superb (10%)", "Ultimate (10%)"]
@@ -182,8 +182,8 @@ def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> Non
     assert salts[1]["unlock_salt"] == "Redox Salts"
 
 
-def test_each_tiny_cog_kind_multiplies_by_tier(extracted: Callable[[str], Version]) -> None:
-    tiny = _construction(extracted("1.22"))["tinyCogs"]
+def test_each_tiny_cog_kind_multiplies_by_tier(cut: Callable[..., Version]) -> None:
+    tiny = _construction(cut(0))["tinyCogs"]
     tiers = expanded(tiny)
     assert tiny["values"]["k_heads"] == ["Total Flaggy Rate", "Total Build Rate", "Total Construction XP"]
     # SmallCogBonus: 2, 4 and 1 times (25 + 25 * tier^2) * (1 + tier / 5), shown as 1 + bonus / 100.
@@ -191,8 +191,8 @@ def test_each_tiny_cog_kind_multiplies_by_tier(extracted: Callable[[str], Versio
     assert tiers[9]["multipliers"] == ["115.8x", "230.6x", "58.4x"]
 
 
-def test_the_menagerie_unlock_adds_a_climb_and_a_tier(extracted: Callable[[str], Version]) -> None:
-    tables: dict[str, Any] = json.loads(Construction(Source.for_version(extracted("1.23")), "1.23").page().text)["_tables"]
+def test_the_menagerie_unlock_adds_a_climb_and_a_tier(cut: Callable[..., Version]) -> None:
+    tables: dict[str, Any] = json.loads(Construction(Source.for_version(build := cut(1)), build.version).page().text)["_tables"]
     tiers = expanded(tables["tinyCogs"])
     # Eleven tiers: T11 is out of reach until the unlock, and with it T10 and T11 each keep half of T9's chance.
     assert [one["tier"] for one in tiers] == list(range(1, 12))
@@ -202,8 +202,8 @@ def test_the_menagerie_unlock_adds_a_climb_and_a_tier(extracted: Callable[[str],
     assert tiers[0]["unlock_text"] == "Boost the Max Tiny Cog Tier to T11"
 
 
-def test_the_collider_opens_one_atom_for_the_luminous_menagerie(extracted: Callable[[str], Version]) -> None:
-    atoms = json.loads(AtomCollider(Source.for_version(extracted("1.23")), "1.23").page().text)["_tables"]["atoms"]
+def test_the_collider_opens_one_atom_for_the_luminous_menagerie(cut: Callable[..., Version]) -> None:
+    atoms = json.loads(AtomCollider(Source.for_version(build := cut(1)), build.version).page().text)["_tables"]["atoms"]
     heading = next(one["opens_heading"] for one in expanded(atoms) if one["opens_heading"])
     # The block the game opens it with is MenagerieStuff; the page it is explained on is the Menagerie's.
     assert "[[Luminous Menagerie]]" in heading and "MenagerieStuff" not in heading

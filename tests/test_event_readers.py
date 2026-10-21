@@ -132,11 +132,11 @@ def test_the_pity_is_placed_in_a_static_block_of_its_behaviour() -> None:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
-def test_the_running_event_on_122(v122: Version) -> None:
+def test_the_running_event(v122: Version) -> None:
     [running] = RunningEventFacts.load(v122).as_list
     assert running.server_keys == ["CropFun"]
     assert running.names["Event_Game_Name"] == "Singed_Cards"
@@ -146,13 +146,13 @@ def test_the_running_event_on_122(v122: Version) -> None:
     ]
 
 
-def test_the_lineup_names_its_upgrades_on_122(v122: Version) -> None:
+def test_the_lineup_names_its_upgrades(v122: Version) -> None:
     lineup = EventShopLineupRepo.load(v122).as_list
     assert [one.upgrade_index for one in lineup[:4]] == [10, 7, 53, 30]
     assert lineup[0].upgrade == "Storage Chest"
 
 
-def test_the_live_minigame_alone_carries_odds_on_122(v122: Version) -> None:
+def test_the_live_minigame_alone_carries_odds(v122: Version) -> None:
     prizes = EventMinigamePrizeFacts.load(v122).as_list
     live = [one for one in prizes if one.live]
     assert {one.minigame for one in live} == {4}

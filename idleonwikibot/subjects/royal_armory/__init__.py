@@ -159,7 +159,8 @@ def _marbles(source: Source, fills: ArmoryFills | None) -> dict[str, Any]:
         item = f"{drops.item_stem}{world}"
         if item in reached:
             rows.append({"marble": source.item_name(item), "world": world + 1,
-                         "chance": 1 / (float(fills.marble_base) + float(fills.marble_growth) * world ** 2)})
+                         "chance": float(drops.scale)
+                                   / (float(fills.marble_base) + float(fills.marble_growth) * world ** 2)})
     early = int(float(drops.early))
     return {"marbles": rows, "marbleNote": f"The first marble found is {early}x as likely, each one after "
                                             f"1x less, until the {early - 1}th."}

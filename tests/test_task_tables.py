@@ -98,7 +98,9 @@ class TestChapters:
         # The names are positional. A chapter added to the game would otherwise
         # be published under the name of the one before it.
         version = build(
-            SpelunkChapters=[[["+{_Base", "5", "0", "add", "1", "1", "1", "0"]]]
+            SpelunkChapters=[[["+{_Base", "5", "0", "add", "1", "1", "1", "0"]]],
+            # The chapters name their pages' items, read from the item tables.
+            **{"scripts.ItemDefinitions": {}},
         )
         SpelunkingChapterRepo.load(version)
         assert any("names 7" in problem for problem in version.warnings)

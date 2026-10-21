@@ -619,11 +619,11 @@ function p.list(frame)
                 (divides > 0 and ' A ÷ bonus divides instead of multiplying.' or '')
         end
     end
-    if drawn and #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
+    if drawn and #heads > 0 then out[#out + 1] = "<p><small>''" .. table.concat(heads, ' ') .. "''</small></p>" end
     if drawn then out[#out + 1] = draw(title, names, seen) end
     if #also > 0 then
-        out[#out + 1] = '<small>' .. (drawn and 'Also raised' or (mw.text.nowiki(title) .. ' is raised')) ..
-            ' by everything that raises: ' .. table.concat(also, ', ') .. '.</small>'
+        out[#out + 1] = '<p><small>' .. (drawn and 'Also raised' or (mw.text.nowiki(title) .. ' is raised')) ..
+            ' by everything that raises: ' .. table.concat(also, ', ') .. '.</small></p>'
     end
     -- A place that replaces the stat is a list of its own, opened by what it
     -- says; the places that add share one list, a section each.
@@ -651,8 +651,8 @@ function p.list(frame)
                 out[#out + 1] = draw(name, place.names, place.seen)
             end
             if #place.includes > 0 then
-                out[#out + 1] = '<small>Also raised by everything that raises: ' ..
-                    table.concat(place.includes, ', ') .. '.</small>'
+                out[#out + 1] = '<p><small>Also raised by everything that raises: ' ..
+                    table.concat(place.includes, ', ') .. '.</small></p>'
             end
         end
     end
@@ -672,7 +672,9 @@ function p.list(frame)
         for _, line in ipairs(lines) do out[#out + 1] = '<small>' .. line .. '</small>' end
     end
     for _, line in ipairs(errors) do out[#out + 1] = line end
-    return table.concat(out, '\n')
+    -- One block per list: its notes, its table and what else raises it; a faint rule
+    -- between neighbouring blocks (Template:GameTable/styles.css, .gt-bonus-list).
+    return '<div class="gt-bonus-list">\n' .. table.concat(out, '\n') .. '\n</div>'
 end
 
 --- One bonus's text, filled as a list fills it, with a level box that computes

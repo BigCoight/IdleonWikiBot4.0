@@ -251,15 +251,15 @@ class TestOnlyDataIsSent:
             )
 
 
-def test_a_repeated_name_publishes_the_later_row(extracted: Callable[[str], Version]) -> None:
+def test_a_repeated_name_publishes_the_later_row(cut: Callable[..., Version]) -> None:
     """`slimeB` is row 96, shelved, and row 160, Glunko The Massive: the later one is published."""
-    rows = companion.companion_rows(Source.for_version(extracted("1.22")))
+    rows = companion.companion_rows(Source.for_version(cut(0)))
     glunko = [row for row in rows if row["internalName"] == "slimeB"]
     assert [(row["name"], row["order"]) for row in glunko] == [("Glunko The Massive", 160)]
 
 
-def test_an_upgrade_that_repeats_the_effect_keeps_it(extracted: Callable[[str], Version]) -> None:
-    rows = {one["name"]: one for one in companion.companion_rows(Source.for_version(extracted("1.23")))}
+def test_an_upgrade_that_repeats_the_effect_keeps_it(cut: Callable[..., Version]) -> None:
+    rows = {one["name"]: one for one in companion.companion_rows(Source.for_version(cut(1)))}
     # Sheepie sells an upgrade (1,500) whose text is its own again: both are the game's.
     sheepie = rows["Sheepie"]
     assert sheepie["effectUpgraded"] == sheepie["effect"] == "All big bubbles in Alchemy count as equipped"

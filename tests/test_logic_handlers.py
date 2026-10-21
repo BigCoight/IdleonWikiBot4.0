@@ -8,11 +8,8 @@ named by `__name__` whose prototype holds its handlers, and table reads through
 from __future__ import annotations
 
 import pytest
-from conftest import NOT_EXTRACTED
 
-from idleonwikibot.core.cli.resolve import bundle_for
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.runner import MANIFEST
 from idleonwikibot.core.logic.handlers import (
     Handler,
     decipher_handler,
@@ -22,8 +19,6 @@ from idleonwikibot.core.logic.handlers import (
     tables_read,
 )
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
-from idleonwikibot.paths import SECTIONS_ROOT
 
 TABLE = b'a.engine.getGameAttribute("CustomLists").h'
 
@@ -114,23 +109,14 @@ class TestTheDrawingContext:
         assert drawing_context(handler, source) is None
 
 
-# -- the two worked checks, against the 1.22 bundle ---------------------------
+# -- the two worked checks, against the newest build ---------------------------
 
 
 @pytest.fixture(scope="module")
-def handlers_122() -> tuple[Decipherer, dict[str, Handler]]:
-    """1.22's handlers that read the game's tables, found once for the module."""
-    if not (SECTIONS_ROOT / "1.22" / MANIFEST).is_file():
-        pytest.skip(NOT_EXTRACTED.format(label="1.22"))
-    try:
-        bundle = bundle_for(Archive(ARCHIVE_ROOT), "1.22").source
-    except MissingArtefact:  # pragma: no cover
-        pytest.skip("the 1.22 bundle is not archived in this checkout")
-    if bundle is None:  # pragma: no cover
-        pytest.skip("the 1.22 bundle is not archived in this checkout")
-    decipherer = Decipherer("1.22", bundle=bundle.data)
-    found = find_handlers(decipherer.tree, decipherer.source, ruled_blocks(decipherer))
-    return decipherer, {one.name: one for one in found}
+def found(real_decipherer: Decipherer) -> tuple[Decipherer, dict[str, Handler]]:
+    """The newest build's handlers that read the game's tables, found once for the module."""
+    listed = find_handlers(real_decipherer.tree, real_decipherer.source, ruled_blocks(real_decipherer))
+    return real_decipherer, {one.name: one for one in listed}
 
 
 def readers(found: tuple[Decipherer, dict[str, Handler]], column: str) -> list[str]:
@@ -147,12 +133,12 @@ class TestTheWorkedChecks:
     """What the brief requires the export to answer without the raw bundle."""
 
     def test_the_chip_repository_rotation_reads_as_the_code_runs(
-        self, handlers_122: tuple[Decipherer, dict[str, Handler]]
+        self, found: tuple[Decipherer, dict[str, Handler]]
     ) -> None:
         # Its setup code, `ActorEvents_548.init`: three seeded draws, the
         # re-draw of a slot that repeats the last one, and the correction that
         # runs over all three slots.
-        decipherer, handlers = handlers_122
+        decipherer, handlers = found
         formula = decipher_handler(decipherer, handlers["ActorEvents_548.init"]).formula
         lines = [line.strip() for line in formula.split("\n")]
         seed = lines.index("FirebaseStorage.makeRandom(round(this._DN1))")
@@ -167,12 +153,12 @@ class TestTheWorkedChecks:
         ]
 
     def test_task_8s_columns_are_found_by_their_column(
-        self, handlers_122: tuple[Decipherer, dict[str, Handler]]
+        self, found: tuple[Decipherer, dict[str, Handler]]
     ) -> None:
         # A shop's purchase check, read through the field it parks the row in;
         # the worship trial's start; a companion's sprite placement.
-        assert "ActorEvents_312._event_" in readers(handlers_122, "TaskShopDesc[*][*][5]")
-        assert "ActorEvents_340._event_3" in readers(handlers_122, "WorshipBASEinfos[*][6]")
+        assert "ActorEvents_312._event_" in readers(found, "TaskShopDesc[*][*][5]")
+        assert "ActorEvents_340._event_3" in readers(found, "WorshipBASEinfos[*][6]")
         assert "ActorEvents_577._customEvent_CompStuff" in readers(
-            handlers_122, "CompanionDB[*][5]"
+            found, "CompanionDB[*][5]"
         )

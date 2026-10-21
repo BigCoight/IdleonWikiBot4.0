@@ -264,7 +264,7 @@ class TestWithProposalsAndMarkdown:
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
         capsys: pytest.CaptureFixture[str],
-        extracted: Callable[..., Version],
+        newest: Callable[[], Version],
     ) -> None:
         from conftest import fake_overrides
 
@@ -297,7 +297,7 @@ class TestWithProposalsAndMarkdown:
         destination = tmp_path / "out"
         args = argparse.Namespace(
             bundle=bundle,
-            version=extracted("1.20d").version,
+            version=newest().version,
             with_proposals=True,
             colour=False,
             markdown=destination,

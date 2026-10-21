@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W80 — Version history under every generated table |
+| **Task** | W80 — A History section on every entity and system page |
 | **Brief** | [`.claude/tasks/W80-version-history-under-every-generated-table.md`](../tasks/W80-version-history-under-every-generated-table.md) |
-| **Model** | **Sonnet 5.5** |
+| **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
+| **Size** | **L** |
 | **Status** | **Ready.** Start it in a fresh session. |
 
-**Why this model.** Sonnet 5.5: one `Module:GameTable` option reading data W79 shapes, with the design settled in the brief.
+**Why this model.** Opus: open design (compacting long histories, entities gathered across systems, the slice's shape that W84 then writes) agreed with the maintainer on mock-ups.
 
-**Why this effort.** `high`: it reaches every generated table, so render cost on the largest pages decides the shape. M: one session.
+**Why this effort.** `high`: it reaches every entity and system page and must stay under the include cap on the largest. L: a design round, then the slices and the drawing, more than one session.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W80 — Version history under every generated table
+TASK: W80 — A History section on every entity and system page
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W80-version-history-under-every-generated-table.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

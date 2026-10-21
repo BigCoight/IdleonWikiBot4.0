@@ -16,8 +16,8 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(card_pack.CardPack) == 1
 
 
-def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> None:
-    packs = {one["name"]: one for one in card_pack._payload(Source.for_version(extracted("1.22")))["packs"]}
+def test_a_new_accounts_odds_per_pass(cut: Callable[..., Version]) -> None:
+    packs = {one["name"]: one for one in card_pack._payload(Source.for_version(cut()))["packs"]}
     newbie = {c["card"]: c["chance"] for c in packs["Newbie Card Pack"]["rolls"][0]["cards"]}
     # 95% of picks are a Blunder Hills card when the draw is under 60 of 100:
     # 59 values, shared by 16 cards. The wiki's table used 60.
@@ -31,15 +31,15 @@ def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> No
             assert 0 < sum(c["chance"] for c in rolled["cards"]) <= 1 + 1e-9
 
 
-def test_a_pull_gives_one_card_or_a_tiers_worth(extracted: Callable[[str], Version]) -> None:
-    packs = {one["name"]: one for one in card_pack._payload(Source.for_version(extracted("1.22")))["packs"]}
+def test_a_pull_gives_one_card_or_a_tiers_worth(cut: Callable[..., Version]) -> None:
+    packs = {one["name"]: one for one in card_pack._payload(Source.for_version(cut()))["packs"]}
     green = next(c for c in packs["Newbie Card Pack"]["rolls"][0]["cards"] if c["card"] == "Green Mushroom Card")
     # Its first star asks for 5: a pull gives 1, 5*1+1 or 5*4+1, half, 35% and 15% of the time.
     assert [(one["cards"], round(one["share"], 4)) for one in green["given"]] == [(1, 0.5), (6, 0.35), (21, 0.15)]
 
 
-def test_a_pack_in_one_line(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
+def test_a_pack_in_one_line(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut())
     # The shop's picture of this pack rounds the borders to 30% / 35% / 35%;
     # the code draws randomInt(1,100) against 30 and 65.
     assert card_pack.pack_summary(source, "CardPack7") == (
@@ -50,8 +50,8 @@ def test_a_pack_in_one_line(extracted: Callable[[str], Version]) -> None:
     assert card_pack.pack_summary(source, "CardPack99") is None
 
 
-def test_the_gem_shop_carries_each_packs_summary(extracted: Callable[[str], Version]) -> None:
-    rows = {one["name"]: one["description"] for one in gemshop.gem_shop_rows(Source.for_version(extracted("1.22")))}
+def test_the_gem_shop_carries_each_packs_summary(cut: Callable[..., Version]) -> None:
+    rows = {one["name"]: one["description"] for one in gemshop.gem_shop_rows(Source.for_version(cut()))}
     # "Blah" is no text: the summary stands alone.
     assert rows["Spirit Card Pack"].startswith(gemshop.FROM_CODE + "Contains 4 cards")
     # The game's own text is kept, and the summary follows it.
@@ -60,8 +60,8 @@ def test_the_gem_shop_carries_each_packs_summary(extracted: Callable[[str], Vers
     assert gemshop.FROM_CODE not in rows["Smol Arcade Balls"]
 
 
-def test_an_articles_pass_is_the_roll_covering_it(extracted: Callable[[str], Version]) -> None:
-    packs = card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22")
+def test_an_articles_pass_is_the_roll_covering_it(cut: Callable[..., Version]) -> None:
+    packs = card_pack.CardPack(Source.for_version(build := cut()), build.version)
     # Eternal's fourth card is a roll of its own; its first three share one.
     assert packs.call_for("odds", "|pack=CardPack3|pass=2|caption=First|notes=yes") == (
         "odds", "|pack=CardPack3|roll=0|caption=First")
@@ -76,8 +76,8 @@ def test_a_chance_is_written_as_the_table_writes_it() -> None:
     assert card_pack.chance_text(0) == "&mdash;"
 
 
-def test_a_card_s_chance_under_the_player_states_its_outcomes_test(extracted: Callable[[str], Version]) -> None:
-    rows = card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22").odds_rows()
+def test_a_card_s_chance_under_the_player_states_its_outcomes_test(cut: Callable[..., Version]) -> None:
+    rows = card_pack.CardPack(Source.for_version(build := cut()), build.version).odds_rows()
     radiant = next(row for row in rows if row["pack"] == "CardPack1" and row["roll"] == 0
                    and row["card"] == "Radiant Amarok Card")
     assert radiant["states"][0]["when"] == [{"card": "Radiant Amarok", "op": "<", "level": 4},

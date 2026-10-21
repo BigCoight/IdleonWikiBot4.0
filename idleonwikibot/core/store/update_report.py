@@ -35,7 +35,7 @@ from idleonwikibot.core.diff.data import ExportDiff
 from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
-from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.repos.version import Version
 
@@ -60,6 +60,8 @@ class UpdateReport:
     previous: str | None
     #: Facts that refused, by name, and why.
     refused_facts: dict[str, str] = field(default_factory=dict)
+    #: Facts whose rule the game removed, by name, and why: not a break.
+    retired_facts: dict[str, str] = field(default_factory=dict)
     #: Repositories that raised while exporting, and the error.
     failed_repositories: dict[str, str] = field(default_factory=dict)
     #: Repositories copied from the last export because nothing they read changed.
@@ -123,6 +125,9 @@ def build_report(
     report.refused_facts.update(
         {name: why for name, why in lists.refused.items() if name not in report.refused_facts}
     )
+    report.retired_facts = {name: why for name, why in report.refused_facts.items() if why.startswith(RETIRED)}
+    for name in report.retired_facts:
+        del report.refused_facts[name]
     current = _problems(exported_root / label)
     held = _problems(exported_root / lists.previous) if lists.previous else None
     report.problems_compared = held is not None

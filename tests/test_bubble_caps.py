@@ -33,7 +33,7 @@ def test_each_capped_read() -> None:
     assert "Free" not in caps
 
 
-def test_the_kazam_bubbles_carry_their_caps(extracted: Callable[[str], Version]) -> None:
-    rows = {row["name"]: row for row in cauldrons(Source.for_version(extracted("1.22")))["Kazam Cauldron"]}
+def test_the_kazam_bubbles_carry_their_caps(cut: Callable[..., Version]) -> None:
+    rows = {row["name"]: row for row in cauldrons(Source.for_version(cut()))["Kazam Cauldron"]}
     assert (rows["STARTUE EXP"]["cap"], rows["GIFTS ABOUND"]["cap"], rows["CODFREY RULZ OK"]["cap"]) == (50, 35, 20)
     assert rows["UNDEVELOPED COSTS"]["capSharedWithVial"] is True

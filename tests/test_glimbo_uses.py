@@ -11,8 +11,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 
 
-def test_build_122_every_glimbo_trade_is_a_use_of_its_item(extracted: Callable[[str], Version]) -> None:
-    loader = Loader(extracted("1.22"))
+def test_every_glimbo_trade_is_a_use_of_its_item(cut: Callable[..., Version]) -> None:
+    loader = Loader(cut())
     trades = loader.get(MineheadGlimboTradeRepo).as_list
     uses = loader.get(ItemUsageRepo).by_key
     taken = {(item, one.key) for item, row in uses.items() for one in row.uses if one.kind == UseKind.Glimbo}

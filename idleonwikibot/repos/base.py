@@ -249,8 +249,10 @@ class Repository[T: Model](ABC):
         not wrong for that; a build whose code moved has the facts section
         without the record, which is. The first answers ``None`` quietly, the
         second records a problem -- so a table short of its code-held column is
-        always either explained by the build's age or reported. A record that
-        no longer fits its model is reported the same way.
+        always either explained by the build's age or reported. A fact the game
+        retired (``Fact.retired_in``) has no record from that build on, and
+        answers ``None`` quietly too. A record that no longer fits its model is
+        reported the same way.
         """
         if not self.version.has_section(FACTS_SECTION):
             return None
@@ -258,7 +260,8 @@ class Repository[T: Model](ABC):
         if fact.name not in held:
             record = self.version.section(FACTS_SECTION).get(fact.name)
             if record is None:
-                self._fact_missing(fact.name)
+                if fact.retired_in is None:
+                    self._fact_missing(fact.name)
                 return None
             try:
                 held[fact.name] = fact.gives.model_validate(record)

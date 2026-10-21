@@ -17,12 +17,12 @@ def test_the_subject_is_declared_once() -> None:
 
 
 def _tables(version: Version) -> dict[str, Any]:
-    tables: dict[str, Any] = json.loads(Colosseum(Source.for_version(version), "1.22").page().text)["_tables"]
+    tables: dict[str, Any] = json.loads(Colosseum(Source.for_version(version), version.version).page().text)["_tables"]
     return tables
 
 
-def test_the_waves_add_a_monsters_groups_and_end_on_the_total(extracted: Callable[[str], Version]) -> None:
-    waves = _tables(extracted("1.22"))["waves"]["rows"]
+def test_the_waves_add_a_monsters_groups_and_end_on_the_total(cut: Callable[..., Version]) -> None:
+    waves = _tables(cut())["waves"]["rows"]
     counts = {name: sum(1 for one in waves if one["name"] == name and one["wave"] != "Total")
               for name in ("Dewdrop", "Molten", "Whimsical")}
     assert counts == {"Dewdrop": 15, "Molten": 25, "Whimsical": 50}
@@ -32,7 +32,7 @@ def test_the_waves_add_a_monsters_groups_and_end_on_the_total(extracted: Callabl
     assert molten[-1]["wave"] == "Total" and molten[-1]["e1"][0]["total_file"] == "Molten_Colosseum.png"
 
 
-def test_the_chests_are_ordered_by_score(extracted: Callable[[str], Version]) -> None:
-    chests = [one for one in _tables(extracted("1.22"))["thresholds"]["rows"] if one["name"] == "Astro"]
+def test_the_chests_are_ordered_by_score(cut: Callable[..., Version]) -> None:
+    chests = [one for one in _tables(cut())["thresholds"]["rows"] if one["name"] == "Astro"]
     assert len(chests) == 8
     assert [one["score"] for one in chests] == sorted(one["score"] for one in chests)

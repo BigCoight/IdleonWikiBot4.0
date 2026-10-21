@@ -29,12 +29,10 @@ from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNot
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 
-BUILD = "1.22"
-
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted(BUILD, strict=True)
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 class TestMineheadOpponents:
@@ -203,11 +201,11 @@ class TestOrionAndPoppyBonuses:
 
 
 @pytest.fixture(scope="module")
-def v122_lenient(extracted: Callable[..., Version]) -> Version:
+def v122_lenient(cut: Callable[..., Version]) -> Version:
     # The Liquid Shop sells two rows named TALENT POINT, which `AlchemyBubbleRepo`
     # reports as a duplicate key. That report is the repository working, not
     # this change failing, so these checks read the build without raising on it.
-    return extracted(BUILD)
+    return cut()
 
 
 class TestLiquidShop:

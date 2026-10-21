@@ -19,8 +19,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.minigames import Minigames
 
 
-def test_the_wind_strengthens_with_scoring_hits(extracted: Callable[[str], Version]) -> None:
-    wind = DartsWindFacts.load(extracted("1.22"))
+def test_the_wind_strengthens_with_scoring_hits(cut: Callable[..., Version]) -> None:
+    wind = DartsWindFacts.load(cut())
     for hits in (6, 30, 60, 300):
         f = hits / (hits + 40)
         row = wind.require(str(hits))
@@ -31,22 +31,22 @@ def test_the_wind_strengthens_with_scoring_hits(extracted: Callable[[str], Versi
     assert "7" not in wind.by_key
 
 
-def test_the_outer_rings_stop_scoring_after_10_and_26_hits(extracted: Callable[[str], Version]) -> None:
-    rings = DartsRingFacts.load(extracted("1.22")).as_list
+def test_the_outer_rings_stop_scoring_after_10_and_26_hits(cut: Callable[..., Version]) -> None:
+    rings = DartsRingFacts.load(cut()).as_list
     assert [one.points for one in rings] == [1, 2, 3, 5]
     # The 26th scoring hit raises the lowest scoring ring past Tan: the page's 25 is wrong.
     assert [one.misses_after_hits for one in rings] == [10, 26, None, None]
 
 
-def test_bullseye_streaks_pay_lives_points_and_the_trophy(extracted: Callable[[str], Version]) -> None:
-    streaks = DartsStreakFacts.load(extracted("1.22")).as_list
+def test_bullseye_streaks_pay_lives_points_and_the_trophy(cut: Callable[..., Version]) -> None:
+    streaks = DartsStreakFacts.load(cut()).as_list
     assert [(one.every, one.lives, one.points, one.items) for one in streaks] == [
         (3, 1, 5, []), (9, 2, 20, ["Trophy24"]),
     ]
 
 
-def test_the_minigames_page_shows_the_wind_at_its_named_counts(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Minigames(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_the_minigames_page_shows_the_wind_at_its_named_counts(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Minigames(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     assert [one["hits"] for one in tables["wind"]["rows"]] == [*range(6, 61, 6), 90, 120, 180, 240, 300]
     assert tables["wind"]["values"]["intro"].startswith("The wind changes after every 6th scoring hit.")
     assert "new wind 60% of the time" in tables["wind"]["values"]["intro"]

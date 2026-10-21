@@ -39,7 +39,6 @@ from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
 
 #: ``ArcadeCost``, read with a bonus's level as ``L``.
 ARCADE_COST_READ = CostRead(ARCADE_COST, RULE, LEVEL)
@@ -138,9 +137,8 @@ def _history(source: Source, rows: list[dict[str, Any]]) -> None:
             raise ValueError(f"arcade_rotations: {entry['build']}: no evidence for its first rotation")
         if _label_key(str(entry["build"])) > here:
             continue
-        roots = source.version.sections_root
-        after = arcade_shop_rows(Source.for_version(Version(str(entry["build"]), roots)), history=False)
-        before = arcade_shop_rows(Source.for_version(Version(str(entry["before"]), roots)), history=False)
+        after = arcade_shop_rows(Source.for_version(source.version.sibling(str(entry["build"]))), history=False)
+        before = arcade_shop_rows(Source.for_version(source.version.sibling(str(entry["before"]))), history=False)
         through = int(entry["first_rotation"]) - 1
         for old, new in zip(before, after, strict=False):
             if any(old[field] != new[field] for field in _VERSIONED):

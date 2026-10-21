@@ -49,6 +49,7 @@ from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Found, PieceRefused, Pieces, scopes_of
 from idleonwikibot.facts.shapes.run import Run
+from idleonwikibot.facts.shapes.variants import Variants
 
 #: The kinds of mark: a piece's whole match, a hole, a chain, one of its
 #: thresholds or keys, a fill's arm, the nearest code of a refusal, a rule's
@@ -117,6 +118,14 @@ def trace(
     except FactNotFound as error:
         return Trace(_how(fact), None, (), str(error), _reader_file(fact))
     reader = fact.read
+    if isinstance(reader, Variants):
+        # The shape that reads; where none does, the newest, against which a
+        # new build's change is told.
+        shapes = reader.shapes
+        try:
+            reader = shapes[reader.first(node, source)[0]]
+        except FactNotFound:
+            reader = shapes[0]
     try:
         if isinstance(reader, Pieces):
             return _pieces(reader, node, source)
@@ -134,7 +143,7 @@ def trace(
 #: Each kind of reader, by what the trace calls it; any other reader is ``hand``.
 HOW: tuple[tuple[str, type], ...] = (
     ("pieces", Pieces), ("chain", Chain), ("fills", Fills), ("rules", RulesRead), ("collect", Collect),
-    ("branches", PerBranch), ("join", Join), ("run", Run),
+    ("branches", PerBranch), ("join", Join), ("run", Run), ("variants", Variants),
 )
 
 
@@ -213,6 +222,8 @@ def _shape_marks(reader: Any, node: Node, source: bytes) -> list[Mark]:
         code, _inputs = reader.code.code(node, source)
         count = len(reader.outcomes(node, source))
         return [Mark(code.start_byte, code.end_byte, f"{reader.code.key}: a formula, run for {count} inputs", "rule")]
+    if isinstance(reader, Variants):
+        return _shape_marks(reader.shapes[reader.first(node, source)[0]], node, source)
     if isinstance(reader, Join):
         marks: list[Mark] = []
         for name, part in reader.parts.items():

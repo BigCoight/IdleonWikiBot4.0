@@ -21,8 +21,8 @@ def test_a_stepped_amount_is_each_step_with_its_chance() -> None:
         stepped("c.randomInt(1,5)")
 
 
-def test_the_key_s_prizes_fill_its_use(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(SkeletonKey(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_the_key_s_prizes_fill_its_use(cut: Callable[..., Version]) -> None:
+    page = json.loads(SkeletonKey(Source.for_version(build := cut()), build.version).page().text)
     rows = page["_tables"]["prizes"]["rows"]
     assert [(one["prize"], one["quantity"]) for one in rows[:3]] == [
         ("Prisma Bubbles", 1), ("Cosmic Balls", 1), ("Gold Balls", 125)]

@@ -25,12 +25,10 @@ from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
-BUILD = "1.22"
-
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted(BUILD)
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 class TestWorshipTrials:

@@ -43,6 +43,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Int, Number, Strings, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world7.armory_fills import ArmoryFills, MarbleDrops
 from idleonwikibot.repos.places import Place
 
@@ -220,16 +221,20 @@ MARBLE_DROPS = Fact(
     name="marble_drops",
     at=WHOLE_FILE,
     about="how a kill rolls a Royal Marble",
-    read=Pieces(
-        anchor=(Literal("MarbleDrop"),),
-        pieces=(
-            'random.randomFloat() < RoyalG("MarbleDrop", floor(CurrentMap / $map_span), 0)'
-            " * max(1, $early - RoyalG[3][5])",
-            "DropSomething($item_stem + floor(CurrentMap / $map_span), $$$)",
-        ),
-        holes={"map_span": Int(1, 1000), "early": Number(1, 10000), "item_stem": Text()},
-        record=lambda holes: {name: holes[name] for name in ("map_span", "early", "item_stem")},
-    ),
+    read=Variants(tuple(
+        Pieces(
+            anchor=(Literal("MarbleDrop"),),
+            pieces=(
+                f'random.randomFloat() < {factor}RoyalG("MarbleDrop", floor(CurrentMap / $map_span), 0)'
+                " * max(1, $early - RoyalG[3][5])",
+                "DropSomething($item_stem + floor(CurrentMap / $map_span), $$$)",
+            ),
+            holes={"map_span": Int(1, 1000), "early": Number(1, 10000), "item_stem": Text(), **scale},
+            record=lambda holes: {name: holes[name] for name in ("map_span", "early", "item_stem", "scale") if name in holes},
+        )
+        # The roll as written, then with a factor on it (1.20c to 1.21).
+        for factor, scale in (("", {}), ("$scale * ", {"scale": Number(0, 1000)}))
+    )),
     gives=MarbleDrops,
     publish=OneRow("marbles", place=Place("Royal Armory")),
 )

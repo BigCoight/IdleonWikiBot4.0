@@ -13,8 +13,8 @@ from idleonwikibot.subjects.research import grid
 
 
 @pytest.fixture(scope="module")
-def squares(extracted: Callable[..., Version]) -> dict[int, dict[str, Any]]:
-    found = grid(Source.for_version(extracted("1.22")))
+def squares(cut: Callable[..., Version]) -> dict[int, dict[str, Any]]:
+    found = grid(Source.for_version(cut()))
     assert (found["width"], found["rows"]) == (20, 12)
     return {one["square"]: one for one in found["squares"]}
 

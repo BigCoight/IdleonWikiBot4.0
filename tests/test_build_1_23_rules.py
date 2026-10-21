@@ -33,8 +33,8 @@ from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRe
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Source:
-    return Source.for_version(extracted("1.23"))
+def build(cut: Callable[..., Version]) -> Source:
+    return Source.for_version(cut())
 
 
 def rows(build: Source, repository: type[Repository]) -> list:  # type: ignore[type-arg]
@@ -144,7 +144,7 @@ def test_the_seventh_artifact_form_counts_in_the_talent_book_maximum(build: Sour
 
     from idleonwikibot.subjects.talent_book_library import TalentBookLibrary
 
-    most = json.loads(TalentBookLibrary(build, "1.23").page().text)["_tables"]["levels"]["values"]["most"]
+    most = json.loads(TalentBookLibrary(build, build.version.version).page().text)["_tables"]["levels"]["values"]["most"]
     assert most["sources"]["artifact"] == {"name": "Fury Relic", "each": 25, "times": 7}
 
 
@@ -153,7 +153,7 @@ def test_a_legend_talent_shows_the_menagerie_max_level_and_the_unlock_that_adds_
 
     from idleonwikibot.subjects.legend_talents import LegendTalents
 
-    rows = {r["name"]: r for r in json.loads(LegendTalents(build, "1.23").page().text)["_tables"]["talents"]["rows"]}
+    rows = {r["name"]: r for r in json.loads(LegendTalents(build, build.version.version).page().text)["_tables"]["talents"]["rows"]}
     # Raised by the Menagerie alone, and by a Research Grid square and the Menagerie.
     assert rows["Coral Restoration"]["raised_extra"] == "(+3)"
     assert rows["Inevitable Builder"]["raised_extra"] == "(+6)"

@@ -130,8 +130,10 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     after_facts = set(now.section(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
     before_facts = set(then.section(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
     found.facts = update_day.fact_breaks(
-        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {}
+        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {},
+        report.retired_facts,
     )
+    found.retired = dict(report.retired_facts)
     if map_ is None:
         found.skipped["2. pages reading each fact"] = "no reads are recorded; run wiki-data once"
 

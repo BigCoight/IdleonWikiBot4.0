@@ -455,6 +455,7 @@ Fourteen names, and everything under them.
 | `/catalogue` | GET | ([guide](maintaining.md#where-does-x-live-catalogue)) Every repository and fact, searchable by name and description. `?q=` |
 | `/catalogue/<name>` | GET | One repository's page: its source, columns and the code that reads each, its health across builds, the wiki pages that read it, its files. `?version=` |
 | `/report` | GET | A build's update page: its checklist, what broke, what is new, what changed, and publishing. `?version=` |
+| `/update-checklist` | GET | The checklist `update-checklist` wrote for a build, as it wrote it (`.claude/context/updates/<build>-checklist.md`). `?version=` |
 | `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |
 | `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
 | `/capture` | GET | The capture view: a body drawn to click. `?version=`, and `?rule=`, `?handler=`, or `?find=` a string with `?at=` the function holding it |

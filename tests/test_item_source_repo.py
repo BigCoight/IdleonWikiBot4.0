@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
 from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
 from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
@@ -599,13 +600,13 @@ def test_the_number_in_a_handler_is_read_off_its_prefix(
 
 
 def test_every_named_handler_still_says_what_the_game_says_it_is(
-    extracted: Callable[[str], Version]
+    cut: Callable[..., Version]
 ) -> None:
     # The evidence check, run against a real build rather than a stub. An entry
     # here names a number, and the name beside it is what Stencyl's table called
     # that number when a person wrote the entry down. If the game ever renumbers,
     # this is what says so before a wrong name reaches a page.
-    version = extracted("1.20d")
+    version = cut()
     actors = {
         int(row["id"]): str(row.get("name") or "")
         for row in version.section("_resources")
@@ -622,12 +623,12 @@ def test_every_named_handler_still_says_what_the_game_says_it_is(
 
 
 def test_every_named_handler_is_one_the_game_still_compiles(
-    extracted: Callable[[str], Version]
+    cut: Callable[..., Version]
 ) -> None:
     # An entry for a handler nothing grants from is dead weight that reads as
     # coverage. The file is a classification of what `ItemCodeGrantRepo` found, so
     # every entry has to still be found.
-    version = extracted("1.20d")
+    version = cut()
     grants = Loader.for_version(version).get(ItemCodeGrantRepo)
     seen = {
         str(grant.reference) for entry in grants.as_list for grant in entry.grants
@@ -745,16 +746,15 @@ def test_unique_keeps_the_order_the_routes_ran_in() -> None:
 
 
 def test_task_shops_are_laid_out_in_world_order(
-    extracted: Callable[[str], Version]
+    cut: Callable[..., Version]
 ) -> None:
     # The shop index is read as a world index. The game states the alignment in
     # its own text -- one line of every shop reads "All <world> Mobs respawn" --
     # and a shop inserted mid-section would rename every later one silently.
     # Checked against the game rather than assumed, because that is the only
     # evidence there is.
-    version = extracted("1.20d")
-    shops = TaskShopUpgradeRepo(version)
-    shops.build()
+    # Built through the loader, which hands the repository the recipes it reads.
+    shops = Source.for_version(cut()).repo(TaskShopUpgradeRepo)
     lines: dict[int, str] = {}
     for row in shops.as_list:
         text = f"{row.description_1} {row.description_2}"
