@@ -16,10 +16,10 @@ TESTS = Path(__file__).resolve().parent
 #: in a temporary store, and is not one.
 READ = re.compile(
     r"""(extracted|exported)\(\s*["']1\.\d\d|for_version\(\s*["']1\.\d\d"""
-    r"""|Version\(\s*["']1\.\d\d[a-z]?["']\s*(\)|,\s*(strict|SECTIONS_ROOT|SECTIONS))"""
+    r"""|Version\(\s*["']1\.\d\d[a-z]?["']\s*(\)|,\s*(strict|SECTIONS_ROOT|SECTIONS\b))"""
     r"""|(SECTIONS_ROOT|EXPORTED_ROOT)\s*/\s*["']1\.\d\d|Decipherer\(\s*["']1\.\d\d|load_version\(\s*["']1\.\d\d"""
     # The live-build fixtures, however the build is named (a module's label constant).
-    r"""|(extracted|exported)\(|(extracted|exported): |real_decipherer"""
+    r"""|\b(extracted|exported)\(|\b(extracted|exported): |real_decipherer"""
 )
 LISTED = {
     line for line in (TESTS / "build_readers.txt").read_text(encoding="utf-8").splitlines()
