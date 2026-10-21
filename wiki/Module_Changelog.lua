@@ -10,7 +10,8 @@
 -- (Sailing › Artifacts); a table alone in its place takes the place's name.
 -- Every row the data page holds is drawn; a system starts folded.
 --
--- Called from Changelog/<build> as {{#invoke:Changelog|build|<build>}}.
+-- Called from Changelog/<build> as {{#invoke:Changelog|build|<build>}}; `contents=`
+-- (chips, columns, bars, tiles) chooses how the contents are drawn, chips by default.
 -- A cell is wikitext (a drawn item, a number through Numdisplay), so the whole
 -- output is preprocessed once.
 
@@ -249,23 +250,114 @@ local function arrivals(area, item, parent_arrived, found, level)
 	end
 end
 
+-- The contents at the top of the page, one way per `contents=` display option.
+-- Each is handed the areas in order, each with its link, its totals and its
+-- systems (name, link, new, changed, removed, tables, arrived).
+local contents = {}
+
+local function chip_link(parent, one)
+	parent:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+	if one.arrived then
+		badge(parent, 'NEW')
+	end
+end
+
+-- A line per area: its name beside its systems as chips.
+function contents.chips(picker, index)
+	for _, area in ipairs(index) do
+		local group = picker:tag('div'):addClass('cl-group')
+		group:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
+		local cards = group:tag('div'):addClass('cl-cards')
+		for _, one in ipairs(area.systems) do
+			local card = cards:tag('div'):addClass('cl-card')
+			if one.arrived then
+				card:addClass('cl-card-arrived')
+			end
+			chip_link(card, one)
+			card:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
+		end
+	end
+end
+
+-- Areas in newspaper columns, each a list of its systems with their counts.
+function contents.columns(picker, index)
+	local columns = picker:addClass('cl-columns')
+	for _, area in ipairs(index) do
+		local block = columns:tag('div'):addClass('cl-column-area')
+		block:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
+		for _, one in ipairs(area.systems) do
+			local line = block:tag('div'):addClass('cl-line')
+			chip_link(line:tag('span'):addClass('cl-line-name'), one)
+			line:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
+		end
+	end
+end
+
+-- A line per system with a bar of its new, changed and removed rows, scaled to
+-- the system with the most.
+function contents.bars(picker, index)
+	local most = 1
+	for _, area in ipairs(index) do
+		for _, one in ipairs(area.systems) do
+			most = math.max(most, one.new + one.changed + one.removed)
+		end
+	end
+	local list = picker:addClass('cl-bars')
+	for _, area in ipairs(index) do
+		list:tag('div'):addClass('cl-group-head cl-bars-area'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
+		for _, one in ipairs(area.systems) do
+			local line = list:tag('div'):addClass('cl-bar-line')
+			chip_link(line:tag('span'):addClass('cl-line-name'), one)
+			local bar = line:tag('span'):addClass('cl-bar')
+			for _, part in ipairs({ { 'new', one.new }, { 'changed', one.changed }, { 'removed', one.removed } }) do
+				if part[2] > 0 then
+					bar:tag('span'):addClass('cl-bar-' .. part[1])
+						:css('width', string.format('%.1f%%', 100 * part[2] / most))
+				end
+			end
+			line:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
+		end
+	end
+	local key = picker:tag('div'):addClass('cl-bar-key')
+	for _, part in ipairs({ 'new', 'changed', 'removed' }) do
+		key:tag('span'):addClass('cl-bar-swatch cl-bar-' .. part)
+		key:wikitext(' ' .. part .. ' ')
+	end
+end
+
+-- A tile per area, packed in a grid: the area and its totals, then its systems.
+function contents.tiles(picker, index)
+	local grid = picker:addClass('cl-tiles')
+	for _, area in ipairs(index) do
+		local tile = grid:tag('div'):addClass('cl-tile')
+		local head = tile:tag('div'):addClass('cl-tile-head')
+		head:wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
+		head:tag('span'):addClass('cl-count'):wikitext(counted(area.new, area.changed, area.removed))
+		for _, one in ipairs(area.systems) do
+			local line = tile:tag('div'):addClass('cl-line')
+			chip_link(line:tag('span'):addClass('cl-line-name'), one)
+			line:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
+		end
+	end
+end
+
 function p.build(frame)
 	local build = mw.text.trim(frame.args[1] or '')
+	local style = mw.text.trim(frame.args.contents or '')
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
 	local root = mw.html.create('div'):addClass('cl-page')
 	root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
 	local news = root:tag('div'):addClass('cl-arrivals')
 	local picker = root:tag('div'):addClass('cl-picker')
 	local found = {}
+	local index = {}
 	for _, area in ipairs(data.areas) do
 		local id = anchor(area.name)
 		local box = root:tag('div'):addClass('cl-area mw-collapsible'):attr('id', id)
 		local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 		local content = box:tag('div'):addClass('mw-collapsible-content')
-		local group = picker:tag('div'):addClass('cl-group')
-		group:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. id .. '|' .. area.name .. ']]')
-		local cards = group:tag('div'):addClass('cl-cards')
-		local new, changed, removed, tables = 0, 0, 0, 0
+		local listed = { name = area.name, id = id, systems = {}, new = 0, changed = 0, removed = 0 }
+		local tables = 0
 		for _, system in ipairs(area.systems) do
 			local item = { node = system }
 			if system.name == area.name then
@@ -278,22 +370,19 @@ function p.build(frame)
 			end
 			arrivals(area.name, item, false, found, 'system')
 			local a, c, r, t = tally(item)
-			new, changed, removed, tables = new + a, changed + c, removed + r, tables + t
-			local card = cards:tag('div'):addClass('cl-card')
-			if system.arrived then
-				card:addClass('cl-card-arrived')
-			end
-			card:wikitext('[[#' .. id_of(area.name, item) .. '|' .. system.name .. ']]')
-			if system.arrived then
-				badge(card, 'NEW')
-			end
-			card:tag('span'):addClass('cl-count'):wikitext(counted(a, c, r))
+			listed.new, listed.changed, listed.removed, tables = listed.new + a, listed.changed + c, listed.removed + r, tables + t
+			table.insert(listed.systems, {
+				name = system.name, id = id_of(area.name, item), arrived = system.arrived,
+				new = a, changed = c, removed = r,
+			})
 		end
+		table.insert(index, listed)
 		head:wikitext(area.name .. ' ')
 		local systems = count(area.systems)
 		local said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. tables_said(tables)
-		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(new, changed, removed))
+		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(listed.new, listed.changed, listed.removed))
 	end
+	;(contents[style] or contents.chips)(picker, index)
 	if #found > 0 then
 		news:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')
 		for _, one in ipairs(found) do
