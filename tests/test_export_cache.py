@@ -85,6 +85,6 @@ class TestWorkers:
         some = [one for one in all_repositories() if one(version).sections_present()][:12]
         monkeypatch.setattr(run, "all_repositories", lambda: some)
         serial = export_all(version, tmp_path / "serial", workers=1)
-        pooled = export_all(Version(version.version), tmp_path / "pooled", workers=3)
+        pooled = export_all(Version(version.version, version.sections_root), tmp_path / "pooled", workers=3)
         assert serial.rows == pooled.rows > 0
         assert written(tmp_path / "serial") == written(tmp_path / "pooled")
