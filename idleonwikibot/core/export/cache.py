@@ -35,6 +35,10 @@ from idleonwikibot.repos.version import Version
 #: Raised when what an entry holds, or how its key is made, changes.
 FORMAT = 1
 
+#: How many stored exports a repository keeps: the latest build's and the one before
+#: it, which an update rebuilds beside it to compare.
+KEPT = 3
+
 ENTRY = "entry.json"
 DATA = "data.ts"
 
@@ -53,19 +57,22 @@ class ExportCache:
         self.version = version
         self.typescript = typescript
         self.classes = classes
-        self._entries: dict[str, dict[str, Any] | None] = {}
-        self._keys: dict[str, str | None] = {}
+        self._entries: dict[str, list[tuple[Path, dict[str, Any]]]] = {}
+        self._resolved: dict[str, tuple[Path, dict[str, Any]] | None] = {}
         self._facts: dict[str, Any] | None = None
 
-    def entry(self, name: str) -> dict[str, Any] | None:
+    def candidates(self, name: str) -> list[tuple[Path, dict[str, Any]]]:
+        """The stored exports of ``name``, newest first, each with the folder it is in."""
         if name not in self._entries:
-            path = self.root / name / ENTRY
-            try:
-                found = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                found = None
-            if found is not None and found.get("format") != FORMAT:
-                found = None
+            found: list[tuple[Path, dict[str, Any]]] = []
+            folders = [one for one in (self.root / name).glob("*") if (one / ENTRY).is_file()]
+            for folder in sorted(folders, key=lambda one: (one / ENTRY).stat().st_mtime_ns, reverse=True):
+                try:
+                    held = json.loads((folder / ENTRY).read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if held.get("format") == FORMAT:
+                    found.append((folder, held))
             self._entries[name] = found
         return self._entries[name]
 
@@ -116,34 +123,33 @@ class ExportCache:
             *(f"{one}={deps[one]}" for one in sorted(deps)),
         )
 
-    def current_key(self, name: str) -> str | None:
-        """What the stored entry's key would be now, or ``None`` with no usable entry."""
-        if name not in self._keys:
-            self._keys[name] = None
-            found = self.entry(name)
-            if found is not None:
+    def resolve(self, name: str) -> tuple[Path, dict[str, Any]] | None:
+        """The stored export of ``name`` whose inputs have not changed, or ``None``.
+
+        An export is usable when the key made now from what it read equals the key
+        it was stored under. Its repositories are resolved the same way, so a
+        change anywhere below it makes it unusable.
+        """
+        if name not in self._resolved:
+            self._resolved[name] = None
+            for folder, held in self.candidates(name):
                 deps: dict[str, str] = {}
-                for one in found["reads"].get("repositories", []):
-                    below = self.current_key(one)
+                for one in held["reads"].get("repositories", []):
+                    below = self.resolve(one)
                     if below is None:
                         break
-                    deps[one] = below
+                    deps[one] = below[1]["key"]
                 else:
-                    self._keys[name] = self.key(name, found["reads"], deps)
-        return self._keys[name]
-
-    def usable(self, name: str) -> dict[str, Any] | None:
-        """The stored export of ``name`` if nothing it read has changed, else ``None``."""
-        found = self.entry(name)
-        if found is None or self.current_key(name) != found["key"]:
-            return None
-        return found
+                    if self.key(name, held["reads"], deps) == held["key"]:
+                        self._resolved[name] = (folder, held)
+                        break
+        return self._resolved[name]
 
     # ------------------------------------------------------------ restore/store
 
-    def restore(self, name: str, found: dict[str, Any], root: Path) -> RepoResult:
+    def restore(self, name: str, kept: tuple[Path, dict[str, Any]], root: Path) -> RepoResult:
         """Write a stored export's files under ``root`` and describe it as a build would."""
-        folder = self.root / name
+        folder, found = kept
         for relative in found["files"]:
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -163,8 +169,8 @@ class ExportCache:
 
     def store(self, result: RepoResult, key: str, root: Path) -> None:
         """Keep a fresh export under its key, replacing the one before."""
-        folder = self.root / result.name
-        building = folder.with_name(f"{result.name}.building")
+        folder = self.root / result.name / key[:16]
+        building = folder.with_name(f"{key[:16]}.building")
         shutil.rmtree(building, ignore_errors=True)
         for relative in result.files:
             target = building / "files" / relative
@@ -193,3 +199,5 @@ class ExportCache:
         shutil.rmtree(folder, ignore_errors=True)
         building.rename(folder)
         self._entries.pop(result.name, None)
+        for old, _ in self.candidates(result.name)[KEPT:]:
+            shutil.rmtree(old, ignore_errors=True)

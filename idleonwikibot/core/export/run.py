@@ -156,7 +156,7 @@ def export_all(
     results: dict[str, RepoResult] = {}
     if store is not None:
         for name in names:
-            found = store.usable(name)
+            found = store.resolve(name)
             if found is not None:
                 results[name] = store.restore(name, found, root)
                 summary.reused.append(name)

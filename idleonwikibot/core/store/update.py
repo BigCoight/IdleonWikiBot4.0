@@ -139,6 +139,8 @@ def run_update(
     at_the_time: bool = False,
     progress: Progress = _quiet,
     count: Count | None = None,
+    workers: int = 1,
+    cache: Path | None = None,
 ) -> UpdateResult:
     """Extract, export, decipher, archive, and compare against the last capture.
 
@@ -165,6 +167,8 @@ def run_update(
             messages between them.
         count: Called with ``(done, total, name)`` as each repository is
             exported.
+        workers: Processes the export uses; 0 picks from cores and memory.
+        cache: Where the export keeps each repository's last export, or ``None``.
 
     Raises:
         GameNotFound: If no bundle could be found.
@@ -195,7 +199,11 @@ def run_update(
 
     progress("exporting")
     result.export = export_all(
-        Version(label, sections_root), exported_root / label, progress=count
+        Version(label, sections_root),
+        exported_root / label,
+        progress=count,
+        workers=workers,
+        cache=cache,
     )
 
     progress("deciphering logic")

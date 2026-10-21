@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 from idleonwikibot.core.wiki.client import API_VAR, DEFAULT_API
-from idleonwikibot.paths import ARCHIVE_ROOT, EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.paths import ARCHIVE_ROOT, CACHE_ROOT, EXPORTED_ROOT, SECTIONS_ROOT
 
 
 def add_common(parser: argparse.ArgumentParser) -> None:
@@ -29,6 +29,27 @@ def add_common(parser: argparse.ArgumentParser) -> None:
         default=SECTIONS_ROOT,
         help="Directory holding one subdirectory of extracted JSON per version.",
     )
+
+
+def add_workers(parser: argparse.ArgumentParser) -> None:
+    """Add ``--workers`` and ``--no-cache``, for commands that export."""
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=0,
+        help="Processes building repositories. 0 (the default) picks as many as the "
+        "cores and the free memory allow; 1 builds in this process.",
+    )
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="Build every repository, ignoring the last export kept in generated/cache/.",
+    )
+
+
+def export_cache(args: argparse.Namespace) -> Path | None:
+    """Where ``--no-cache`` leaves the export's cache, or ``None`` when it was passed."""
+    return None if args.no_cache else CACHE_ROOT / "export"
 
 
 def add_exported_root(parser: argparse.ArgumentParser) -> None:
