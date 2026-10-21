@@ -89,3 +89,12 @@ def test_canonical_keeps_what_the_code_means() -> None:
     assert canonical("a.hp") != canonical("a.mp")
     assert canonical('x("Ab")') != canonical('x("Cd")')
     assert canonical("Hats,_and_FREE_chocolate") != canonical("Hats,_and_FREE_sushi")
+
+
+def test_a_facts_declaration_counts_only_the_code_that_decides_its_value() -> None:
+    from idleonwikibot.core.extract.fact_history import VALUE_PARTS, _closure, declaring_module
+    from idleonwikibot.paths import PACKAGE_ROOT
+
+    closure = _closure(Path(declaring_module(TINY_COG_ROLL).__file__ or ""))
+    parts = {one.relative_to(PACKAGE_ROOT).as_posix() for one in closure}
+    assert parts and all(one == "__init__.py" or one.startswith(VALUE_PARTS) for one in parts)

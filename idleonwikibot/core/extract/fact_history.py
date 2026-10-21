@@ -151,6 +151,7 @@ def declaration_hash(fact: Fact[Any]) -> str:
 
     A change to the shape library or the canonical tree therefore reads every
     shaped fact again, and a change to one fact's module reads that fact alone.
+    Only the parts that decide a value count (:data:`VALUE_PARTS`).
     """
     hashed = hashlib.sha256()
     for path in sorted(_closure(Path(declaring_module(fact).__file__ or ""))):
@@ -177,6 +178,18 @@ def _closure(path: Path) -> frozenset[Path]:
     return frozenset(seen)
 
 
+#: The parts of the package a fact's value can depend on: its reader, the
+#: shapes and the code machinery it runs, and the model it is validated
+#: against. A repository, a subject or a command reads facts and never changes
+#: one, so editing them does not read every build again.
+VALUE_PARTS = ("facts", "models", "core/extract", "core/logic", "paths.py")
+
+
+def _decides_value(path: Path) -> bool:
+    relative = path.relative_to(PACKAGE_ROOT).as_posix()
+    return relative == "__init__.py" or relative.startswith(VALUE_PARTS)
+
+
 @cache
 def _imported_files(path: Path) -> tuple[Path, ...]:
     found = []
@@ -186,7 +199,8 @@ def _imported_files(path: Path) -> tuple[Path, ...]:
         candidates = (PACKAGE_ROOT / relative.with_suffix(".py"),) if relative.parts else ()
         for candidate in (*candidates, PACKAGE_ROOT / relative / "__init__.py"):
             if candidate.is_file():
-                found.append(candidate)
+                if _decides_value(candidate):
+                    found.append(candidate)
                 break
     return tuple(found)
 
