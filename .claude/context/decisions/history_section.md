@@ -65,3 +65,10 @@ A field holding a list (drops, rewards, costs) on a changed row is drawn as Adde
 ## 14. A footer starts below the infobox
 
 `.cl-history { clear: both; }`: on the card page the footer's boxes ran under the floated infobox.
+
+## 15. An entity is its kind and its key, never its name
+
+An item page draws the item's rows (its item row, its card row where the item is a card, whose stats come from the card, its recipe, its own stat tables); an enemy page draws the monster's rows. The index is split by kind (`item`, `enemy`, `system`), and the article call names the kind: `{{History|item}}`, `{{History|enemy}}`, `{{History}}` on a system page, written by the article migration from the page's infobox. An item and a monster sharing a name (the item Copper Ore and the ore node Copper Ore) are two entities and never share a History.
+
+- **Why** (the maintainer): "An item is an item, not an enemy. Sometimes a card is an item though, but the stats come from the card. Shared internal names do not mean they should be in the same page."
+- Rows of other tables naming the entity (drops, uses, sources) stay off its page (decision 4).

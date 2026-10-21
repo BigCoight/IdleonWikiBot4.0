@@ -49,27 +49,37 @@ def test_a_slice_holds_every_build_that_changed_its_system_newest_first() -> Non
 
 
 def test_a_system_page_draws_its_whole_slice() -> None:
-    assert H.build(PAGES).pages["Arcade"] == {"World 2/Arcade": True}
+    assert H.build(PAGES).pages["system", "Arcade"] == {"World 2/Arcade": True}
 
 
 def test_an_entity_page_draws_its_own_rows_and_not_the_rows_naming_it() -> None:
     history = H.build(PAGES)
-    assert history.pages["Pufferfin"] == {"Enemies/Enemies": [["EnemyRepo", "w7b10"]]}
+    assert history.pages["enemy", "Pufferfin"] == {"Enemies/Enemies": [["EnemyRepo", "w7b10"]]}
     # The drop names Spike in a field: a source, which belongs to the enemy's page.
-    assert "Spike" not in history.pages
+    assert ("item", "Spike") not in history.pages
+
+
+def test_an_item_and_a_monster_sharing_a_name_are_two_pages() -> None:
+    history = H.build(PAGES).with_entities({
+        ("item", "Copper Ore"): [("ItemRepo", "Copper")], ("enemy", "Copper Ore"): [("EnemyRepo", "Copper")],
+    })
+    index = history.index()
+    assert index["item"]["Copper Ore"] == {"slices": {}}
+    assert index["enemy"]["Copper Ore"] == {"slices": {}}
+    assert history.own["item", "Copper Ore"] == [("ItemRepo", "Copper")]
 
 
 def test_introduced_is_the_oldest_build_holding_an_entitys_own_row() -> None:
     history = H.build(PAGES)
     order = ["1.00", "1.05", "1.21", "1.22", "1.23"]
     # Two own rows of one entity: the older build, by the archive's order, wins.
-    history.own["Pufferfin"].append(("CompanionRepo", "w7b10"))
+    history.own["enemy", "Pufferfin"].append(("CompanionRepo", "w7b10"))
     index = history.index(H.Introduced({"EnemyRepo": {"w7b10": "1.21"}, "CompanionRepo": {"w7b10": "1.05"}}, order))
-    assert index["pages"]["Pufferfin"]["introduced"] == "1.05"
+    assert index["enemy"]["Pufferfin"]["introduced"] == "1.05"
     assert index["builds"] == ["1.23", "1.22"]
-    assert "introduced" not in index["pages"]["Arcade"]
+    assert "introduced" not in index["system"]["Arcade"]
     first = history.index(H.Introduced({"EnemyRepo": {"w7b10": H.BEFORE_FIRST}}, order))
-    assert first["pages"]["Pufferfin"]["introduced"] == H.BEFORE_FIRST
+    assert first["enemy"]["Pufferfin"]["introduced"] == H.BEFORE_FIRST
 
 
 def test_the_written_tree_holds_every_slice_and_the_index(tmp_path: Path) -> None:
@@ -106,7 +116,7 @@ def test_a_rewrite_leaves_no_slice_of_an_earlier_run(tmp_path: Path) -> None:
 
 
 def test_an_entity_with_no_change_is_on_the_index_with_its_introducing_build() -> None:
-    history = H.build(PAGES).with_entities({"Copper": [("ItemRepo", "Copper")]})
-    entry = history.index(H.Introduced({"ItemRepo": {"Copper": H.BEFORE_FIRST}}, ["1.00"]))["pages"]["Copper"]
+    history = H.build(PAGES).with_entities({("item", "Copper"): [("ItemRepo", "Copper")]})
+    entry = history.index(H.Introduced({"ItemRepo": {"Copper": H.BEFORE_FIRST}}, ["1.00"]))["item"]["Copper"]
     assert entry == {"slices": {}, "introduced": H.BEFORE_FIRST}
 

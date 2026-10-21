@@ -4,7 +4,9 @@
 -- the system slices it reads (Module:History/<area>/<system>/data.json)
 -- and the rows it draws from each: every row on a system page, on an entity page
 -- its own rows and the rows naming it. A table the build brings is one line
--- linked to the build's changelog; in a table, new rows come first. Called by Template:History; |page= draws
+-- linked to the build's changelog; in a table, new rows come first. An entity
+-- is its kind and its title ({{History|item}}, {{History|enemy}}): an item and
+-- a monster sharing a name are two pages. Called by Template:History; |page= draws
 -- another page's history. Rows and fields are drawn by Module:Changelog's own
 -- functions, so a row reads the same on both.
 
@@ -122,8 +124,13 @@ function p.history(frame)
 	if title == '' then
 		title = mw.title.getCurrentTitle().text
 	end
+	-- An entity page names its kind (item, enemy); a system page names none.
+	local kind = mw.text.trim(frame.args[1] or (parent and parent.args[1]) or '')
+	if kind == '' then
+		kind = 'system'
+	end
 	local index = mw.loadJsonData(HISTORY .. '/data.json')
-	local entry = index.pages[title]
+	local entry = index[kind] and index[kind][title]
 	if not entry then
 		return ''
 	end

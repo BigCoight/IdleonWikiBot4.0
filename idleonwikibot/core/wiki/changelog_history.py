@@ -17,7 +17,8 @@ build's page is the one source, so a build added to the archive's changelog
 adds its rows here.
 
 **Which page a row reaches.** A system page is titled by its system's name and
-draws every row of its slice. An entity page draws only the entity's own rows: a
+draws every row of its slice. An entity page is its kind (``{{History|item}}``,
+``{{History|enemy}}``) and its title, and draws only the entity's own rows: a
 row whose name is drawn through the wiki's display template
 (:data:`changes.DISPLAY`), ``{{ItemDisplay|X}}``, is X's (its item row, its card
 row; an enemy's row and its companion row). A row of another table that names
@@ -45,6 +46,7 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changelog_page, changes
 from idleonwikibot.core.wiki.trees import Tree, folder_of
+from idleonwikibot.repos.names import NameSource
 
 #: Where the History footer's pages live.
 HISTORY = "Module:History"
@@ -52,8 +54,15 @@ HISTORY = "Module:History"
 INDEX_TITLE = f"{HISTORY}/data.json"
 #: What a row already in the earliest archived build is said to be introduced in.
 BEFORE_FIRST = "before 1.00"
-#: A page title named through one of the wiki's display templates.
-NAMED = re.compile(r"\{\{(?:" + "|".join(sorted(changes.DISPLAY.values())) + r")\|([^|}]+)")
+#: The kinds of page the index holds: a system's, and an entity's by the
+#: namespace its key is in. **An entity is its kind and its key**, never its
+#: name: the item Copper Ore and the ore node of the same name are two pages.
+SYSTEM = "system"
+KIND = {NameSource.ITEM: "item", NameSource.MONSTER: "enemy"}
+#: The kind of entity each of the wiki's display templates draws.
+DRAWS = {changes.DISPLAY[source]: kind for source, kind in KIND.items()}
+#: An entity named through one of the wiki's display templates.
+NAMED = re.compile(r"\{\{(" + "|".join(sorted(DRAWS)) + r")\|([^|}]+)")
 #: The row lists of a table node.
 KINDS = ("changed", "new", "removed")
 #: Where a written history tree keeps its pages, under the newest build's changelog tree.
@@ -79,9 +88,9 @@ def _tables(node: Mapping[str, Any]) -> Iterator[Mapping[str, Any]]:
         yield from _tables(below)
 
 
-def named(text: str) -> list[str]:
-    """The page titles a text names through a display template, in order, once each."""
-    return list(dict.fromkeys(one.strip() for one in NAMED.findall(text)))
+def named(text: str) -> list[tuple[str, str]]:
+    """The entities a text names through a display template, as ``(kind, title)``, once each."""
+    return list(dict.fromkeys((DRAWS[template], title.strip()) for template, title in NAMED.findall(text)))
 
 
 @dataclass
@@ -102,33 +111,37 @@ class Slice:
 
 @dataclass
 class History:
-    """Every slice, and the index: each page title's slices and rows."""
+    """Every slice, and the index: each page's slices and rows, by kind and title."""
 
     builds: list[str]
     slices: dict[str, Slice]
-    #: Title -> slice key -> ``True`` (every row) or the entity's ``[repository, key]`` rows.
-    pages: dict[str, dict[str, Any]]
-    #: Title -> the ``[repository, key]`` rows that are the entity's own.
-    own: dict[str, list[tuple[str, str]]]
+    #: ``(kind, title)`` -> slice key -> ``True`` (every row, a system page) or the
+    #: entity's ``[repository, key]`` rows.
+    pages: dict[tuple[str, str], dict[str, Any]]
+    #: ``(kind, title)`` -> the ``(repository, key)`` rows that are the entity.
+    own: dict[tuple[str, str], list[tuple[str, str]]]
 
     def index(self, introduced: Introduced | None = None) -> dict[str, Any]:
-        """The index page; ``introduced`` (:func:`introduced`) adds each entity's first build."""
-        pages: dict[str, Any] = {}
-        for title in sorted(self.pages):
-            entry: dict[str, Any] = {"slices": self.pages[title]}
-            first = introduced.first(self.own.get(title, [])) if introduced else ""
+        """The index page: the builds, then each kind's pages by title;
+        ``introduced`` (:func:`introduced`) adds each entity's first build."""
+        out: dict[str, Any] = {"_generated": {"from": self.builds[0] if self.builds else ""}, "builds": self.builds}
+        for kind in (SYSTEM, *KIND.values()):
+            out[kind] = {}
+        for kind, title in sorted(self.pages):
+            entry: dict[str, Any] = {"slices": self.pages[kind, title]}
+            first = introduced.first(self.own.get((kind, title), [])) if introduced else ""
             if first:
                 entry["introduced"] = first
-            pages[title] = entry
-        return {"_generated": {"from": self.builds[0] if self.builds else ""}, "builds": self.builds, "pages": pages}
+            out[kind][title] = entry
+        return out
 
-    def with_entities(self, found: Mapping[str, Iterable[tuple[str, str]]]) -> History:
+    def with_entities(self, found: Mapping[tuple[str, str], Iterable[tuple[str, str]]]) -> History:
         """Every entity of the newest build (:func:`entities`) on the index, changed or
         not, so a page with no change still says when it was introduced."""
-        for title, rows in found.items():
-            mine = self.own.setdefault(title, [])
+        for page, rows in found.items():
+            mine = self.own.setdefault(page, [])
             mine.extend(one for one in rows if one not in mine)
-            self.pages.setdefault(title, {})
+            self.pages.setdefault(page, {})
         return self
 
     def repositories(self) -> set[str]:
@@ -160,11 +173,11 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
     (a page written before the field) is kept and reaches system pages only.
     """
     slices: dict[str, Slice] = {}
-    reach: dict[str, dict[str, Any]] = {}
-    own: dict[str, list[tuple[str, str]]] = {}
+    reach: dict[tuple[str, str], dict[str, Any]] = {}
+    own: dict[tuple[str, str], list[tuple[str, str]]] = {}
 
-    def add(title: str, where: str, repo: str, key: str) -> None:
-        rows = reach.setdefault(title, {}).setdefault(where, [])
+    def add(page: tuple[str, str], where: str, repo: str, key: str) -> None:
+        rows = reach.setdefault(page, {}).setdefault(where, [])
         if rows is not True and [repo, key] not in rows:
             rows.append([repo, key])
 
@@ -177,7 +190,7 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
                 if system.get("arrived"):
                     drawn["arrived"] = True
                 one.builds.append(drawn)
-                reach.setdefault(system["name"], {})[one.key] = True
+                reach.setdefault((SYSTEM, system["name"]), {})[one.key] = True
                 for table in tables:
                     repo = table.get("repository")
                     if not repo:
@@ -185,15 +198,15 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
                     for kind in KINDS:
                         for row in table.get(kind, []):
                             key = str(row["key"])
-                            for title in named(row["name"]):
-                                add(title, one.key, repo, key)
-                                if (repo, key) not in own.setdefault(title, []):
-                                    own[title].append((repo, key))
+                            for entity in named(row["name"]):
+                                add(entity, one.key, repo, key)
+                                if (repo, key) not in own.setdefault(entity, []):
+                                    own[entity].append((repo, key))
     return History([page["new"] for page in pages], slices, reach, own)
 
 
-def entities(data: Mapping[str, Any], names: Names) -> dict[str, list[tuple[str, str]]]:
-    """Every row of a build's data that is an entity, by the page title it is drawn as.
+def entities(data: Mapping[str, Any], names: Names) -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """Every row of a build's data that is an entity, by its kind and the page title it is drawn as.
 
     A published repository whose style declares the namespace of its keys
     (:attr:`RowStyle.names`, an item or a monster) draws each row as that
@@ -201,11 +214,12 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[str, list[tuple[str,
     name for the row, or a card's own name where the item table gives none.
     """
     published = changelog_page.gameplay()
-    found: dict[str, list[tuple[str, str]]] = {}
+    found: dict[tuple[str, str], list[tuple[str, str]]] = {}
     for path, rows in data.items():
         repo = path.rpartition("/")[2]
         style = style_for(repo)
-        if repo not in published or style.names is None or not isinstance(rows, Mapping):
+        kind = KIND.get(style.names) if style.names else None
+        if repo not in published or kind is None or not isinstance(rows, Mapping):
             continue
         for key, row in rows.items():
             name = style.name_of(row)
@@ -213,7 +227,7 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[str, list[tuple[str,
                 card = names.card_name(str(key))
                 name = "" if card == key else card
             if name:
-                found.setdefault(name, []).append((repo, str(key)))
+                found.setdefault((kind, name), []).append((repo, str(key)))
     return found
 
 
