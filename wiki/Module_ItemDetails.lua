@@ -6,12 +6,13 @@ local Sources = require('Module:ItemSources')
 -- An item's tooltip, as {{ItemDetails}} draws it: the values
 -- [[Template:ItemDetails/tooltipbox]] shows, read in one query.
 
-local TABLES = 'ItemData,CardData,StampData,FishingToolkits,ItemData=Material'
+-- A stamp's material is named in its own query (`material`): Cargo refuses ItemData's own name in a
+-- query that also joins ItemData under an alias.
+local TABLES = 'ItemData,CardData,StampData,FishingToolkits'
 
 local JOIN = 'ItemData.InternalName=CardData.Item,' ..
     'ItemData.InternalName=StampData.Item,' ..
-    'ItemData.InternalName=FishingToolkits.Item,' ..
-    'StampData.MaterialItem=Material.InternalName'
+    'ItemData.InternalName=FishingToolkits.Item'
 
 local FIELDS = table.concat({
     'ItemData.Name=Name', 'ItemData.InternalName=Internal', 'ItemData.ItemClass=Class',
@@ -23,7 +24,7 @@ local FIELDS = table.concat({
     'ItemData.Misc2=MISC2', 'ItemData.Description=Description',
     'CardData.Category=CardSet', 'CardData.Effect=CardEffect',
     'CardData.Bonus=CardBonus', 'CardData.TierRequirement=TierReq',
-    'StampData.EffectText=StampEffect', 'Material.Name=StampMat',
+    'StampData.EffectText=StampEffect', 'StampData.MaterialItem=StampMatItem',
     'FishingToolkits.FishingSpeed=FishSpeed',
     'FishingToolkits.FishingPower=FishPower',
     'FishingToolkits.FishingExp=ExpBonus',
@@ -133,7 +134,8 @@ function p.tooltip(frame)
         if given(row.TierReq) then args.TierReq = row.TierReq end
     elseif given(row.StampEffect) then
         args.Bonus = safe(unmarked(row.StampEffect))
-        if given(row.StampMat) then args.StampMat = safe(row.StampMat) end
+        local material = given(row.StampMatItem) and Lookup.one(row.StampMatItem) or nil
+        if material and given(material.Name) then args.StampMat = safe(material.Name) end
     end
 
     if given(row.Internal) then
