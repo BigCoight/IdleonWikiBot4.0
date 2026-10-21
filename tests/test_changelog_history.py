@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
 from idleonwikibot.core.wiki import changelog_history as H
 from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enums.drop_kind import DropKind
 
@@ -46,6 +48,25 @@ def test_a_slice_holds_every_build_that_changed_its_system_newest_first() -> Non
     arcade = history.slices["World 2/Arcade"]
     assert [one["build"] for one in arcade.builds] == ["1.23", "1.22"]
     assert H.slice_title("World 2", "Arcade") == "Module:History/World 2/Arcade/data.json"
+
+
+def test_each_build_carries_its_rendered_size_estimate() -> None:
+    for one in H.build(PAGES).slices.values():
+        for drawn in one.builds:
+            data = len(json.dumps(drawn["tables"], ensure_ascii=False).encode("utf-8"))
+            assert drawn["size"] == H.RENDERED_PER_BYTE * data > 0
+
+
+def test_a_system_pages_room_is_on_the_index() -> None:
+    history = H.build(PAGES)
+    history.room = {"Arcade": 1234}
+    assert history.index()["system"]["Arcade"]["room"] == 1234
+
+
+def test_the_call_is_taken_out_to_measure_the_page_without_it() -> None:
+    text = "Intro\n{{#invoke:Arcade|beyond}}\n{{History}}\n"
+    assert H.CALL.sub("", text) == "Intro\n{{#invoke:Arcade|beyond}}\n"
+    assert H.CALL.sub("", "x {{History|item}}") == "x "
 
 
 def test_a_system_page_draws_its_whole_slice() -> None:
@@ -120,3 +141,28 @@ def test_an_entity_with_no_change_is_on_the_index_with_its_introducing_build() -
     entry = history.index(H.Introduced({"ItemRepo": {"Copper": H.BEFORE_FIRST}}, ["1.00"]))["item"]["Copper"]
     assert entry == {"slices": {}, "introduced": H.BEFORE_FIRST}
 
+
+
+class _Parsed(Wiki):
+    """A wiki whose pages render to a size set per title, and which saves nothing."""
+
+    def __init__(self, sizes: dict[str, int], texts: dict[str, str | None]) -> None:
+        super().__init__("https://example.invalid/api.php")
+        self.sizes, self.texts = sizes, texts
+        self.parsed: list[str] = []
+
+    def read_many(self, titles: Sequence[str]) -> dict[str, str | None]:
+        return {title: self.texts.get(title) for title in titles}
+
+    def _call(self, data: dict[str, str], post: bool = False, upload: Any = None) -> dict[str, Any]:
+        assert data["action"] == "parse" and data["prop"] == "limitreportdata"
+        self.parsed.append(data["text"])
+        size = self.sizes[data["title"]]
+        return {"parse": {"limitreportdata": [{"name": "limitreport-postexpandincludesize", "0": size, "1": INCLUDE_CAP}]}}
+
+
+def test_a_pages_room_is_the_cap_less_its_size_without_the_call_and_the_margin() -> None:
+    wiki = _Parsed({"Spelunking": 1_960_959, "Arcade": 300_000}, {"Spelunking": "x\n{{History}}\n", "Arcade": "y", "Gone": None})
+    room = H.rooms(wiki, ["Spelunking", "Arcade", "Gone"])
+    assert room == {"Spelunking": INCLUDE_CAP - 1_960_959 - H.MARGIN, "Arcade": INCLUDE_CAP - 300_000 - H.MARGIN}
+    assert all("{{History" not in text for text in wiki.parsed)

@@ -45,6 +45,7 @@ from idleonwikibot.core.diff.subjects import Names
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changelog_page, changes
+from idleonwikibot.core.wiki.client import BATCH, INCLUDE_CAP, Wiki
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.names import NameSource
 
@@ -69,6 +70,14 @@ KINDS = ("changed", "new", "removed")
 FOLDER = "history"
 #: Builds read at once by :func:`introduced`: each worker holds one build's whole data.
 WORKERS = 4
+#: Rendered bytes per byte of a build's slice data: the footer's estimate of
+#: what a build adds to a page. Measured on the 1.23 sandbox: Spelunking 4.8
+#: (17,110 rendered for 3,551 of data), Alchemy 4.3 (47,970 for 11,049).
+RENDERED_PER_BYTE = 5
+#: Room left unspent under the include cap, for an article's own growth.
+MARGIN = 50_000
+#: An article's own History call, taken out to measure the page without it.
+CALL = re.compile(r"\{\{\s*History\s*(\|[^{}]*)?\}\}\n?")
 
 
 def slice_title(area: str, system: str) -> str:
@@ -120,6 +129,8 @@ class History:
     pages: dict[tuple[str, str], dict[str, Any]]
     #: ``(kind, title)`` -> the ``(repository, key)`` rows that are the entity.
     own: dict[tuple[str, str], list[tuple[str, str]]]
+    #: A system page's room for its History, in rendered bytes (:func:`rooms`).
+    room: dict[str, int] = field(default_factory=dict)
 
     def index(self, introduced: Introduced | None = None) -> dict[str, Any]:
         """The index page: the builds, then each kind's pages by title;
@@ -132,6 +143,8 @@ class History:
             first = introduced.first(self.own.get((kind, title), [])) if introduced else ""
             if first:
                 entry["introduced"] = first
+            if kind == SYSTEM and title in self.room:
+                entry["room"] = self.room[title]
             out[kind][title] = entry
         return out
 
@@ -186,7 +199,10 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
             for system in area["systems"]:
                 one = slices.setdefault(slice_key(area["name"], system["name"]), Slice(area["name"], system["name"]))
                 tables = list(_tables(system))
-                drawn: dict[str, Any] = {"build": page["new"], "old": page["old"], "tables": tables}
+                drawn: dict[str, Any] = {
+                    "build": page["new"], "old": page["old"], "tables": tables,
+                    "size": RENDERED_PER_BYTE * len(json.dumps(tables, ensure_ascii=False).encode("utf-8")),
+                }
                 if system.get("arrived"):
                     drawn["arrived"] = True
                 one.builds.append(drawn)
@@ -311,6 +327,27 @@ def from_archive(archive: Archive, exported_root: Path, newest: ArchivedVersion,
             pages.append(json.loads(path.read_text(encoding="utf-8")))
     history = build(pages).with_entities(entities(newest.read(Artefact.DATA), names))
     return history, introduced(archive, history.repositories())
+
+
+def rooms(wiki: Wiki, titles: Iterable[str]) -> dict[str, int]:
+    """Each system article's room for its History: the include cap, less what the
+    article renders to without its History call, less :data:`MARGIN`.
+
+    The footer draws builds newest first while their sizes fit the room, and the
+    rest as one linked line each, so a page already near the cap (Spelunking
+    renders 1,960,959 of 2,097,152 bytes without one) never stops expanding.
+    An article that does not exist is left out, and its footer draws everything.
+    """
+    found = {}
+    asked = list(titles)
+    texts: dict[str, str | None] = {}
+    for at in range(0, len(asked), BATCH):
+        texts.update(wiki.read_many(asked[at : at + BATCH]))
+    for title, text in texts.items():
+        if text:
+            used = wiki.include_size(title, CALL.sub("", text))
+            found[title] = max(0, INCLUDE_CAP - used - MARGIN)
+    return found
 
 
 def written(root: Path) -> list[tuple[str, str]]:

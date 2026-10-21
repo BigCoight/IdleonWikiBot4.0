@@ -135,6 +135,8 @@ function p.history(frame)
 		return ''
 	end
 	local by_build = {}
+	-- Each build's rendered size, as the bot estimates it, for the page's room.
+	local sizes = {}
 	for where, wanted in pairs(entry.slices) do
 		local keep
 		if wanted ~= true then
@@ -145,20 +147,38 @@ function p.history(frame)
 		end
 		local data = mw.loadJsonData(HISTORY .. '/' .. where .. '/data.json')
 		for _, b in ipairs(data.builds) do
+			local counted_size = false
 			for _, one in ipairs(b.tables) do
 				local drawn = picked(one, keep)
 				if drawn then
 					by_build[b.build] = by_build[b.build] or {}
 					table.insert(by_build[b.build], { table = drawn, system = data.system, whole = wanted == true })
+					if not counted_size then
+						sizes[b.build] = (sizes[b.build] or 0) + (b.size or 0)
+						counted_size = true
+					end
 				end
 			end
 		end
 	end
 	local root = mw.html.create('div'):addClass('cl-page cl-history')
 	local first = true
+	-- A system page near the include cap has a room: builds are drawn newest first
+	-- while they fit it, and the rest are one line each, linked to their changelog.
+	local room, used = entry.room, 0
 	for _, build in ipairs(index.builds) do
 		local found = by_build[build]
-		if found then
+		local fits = found and (first or not room or used + (sizes[build] or 0) <= room)
+		if found and not fits then
+			local new, changed, removed = 0, 0, 0
+			for _, one in ipairs(found) do
+				new, changed, removed = new + count(one.table.new), changed + count(one.table.changed), removed + count(one.table.removed)
+			end
+			local line = root:tag('div'):addClass('cl-history-link')
+			line:wikitext('[[Changelog/' .. build .. '|' .. build .. ']] ')
+			line:tag('span'):addClass('cl-count'):wikitext(counted(new, changed, removed))
+		elseif found then
+			used = used + (sizes[build] or 0)
 			local new, changed, removed = 0, 0, 0
 			for _, one in ipairs(found) do
 				new, changed, removed = new + count(one.table.new), changed + count(one.table.changed), removed + count(one.table.removed)

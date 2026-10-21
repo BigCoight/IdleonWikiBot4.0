@@ -72,3 +72,10 @@ An item page draws the item's rows (its item row, its card row where the item is
 
 - **Why** (the maintainer): "An item is an item, not an enemy. Sometimes a card is an item though, but the stats come from the card. Shared internal names do not mean they should be in the same page."
 - Rows of other tables naming the entity (drops, uses, sources) stay off its page (decision 4).
+
+## 16. A page near the include cap draws builds while they fit, then links
+
+Each build in a slice carries its rendered size (data bytes × 5, measured on the 1.23 sandbox: Spelunking 4.8, Alchemy 4.3). `wiki-changes` measures each system article's room: the 2,097,152-byte cap, less what the article renders to without its History call, less a 50,000-byte margin (`Wiki.include_size`, an `action=parse` limit report; nothing saved). The footer draws the newest build always, then older builds while their sizes fit the room, and each remaining build as one line with its counts, linked to its changelog. Entity pages are small and have no room. `--offline` writes without measuring.
+
+- Measured 2026-10-22: 38 of 40 system articles (Enemies and Merit Shops have none) in 101 s; tightest Spelunking 13,305 bytes of room (it renders 1,960,959 without a History), then Cards 347,850 and Gem Shop 368,334.
+- **Why** (the maintainer): everything changed is drawn where it fits; a page never stops expanding its own tables.
