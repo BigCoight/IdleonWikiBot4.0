@@ -150,10 +150,10 @@ class ExportCache:
     def restore(self, name: str, kept: tuple[Path, dict[str, Any]], root: Path) -> RepoResult:
         """Write a stored export's files under ``root`` and describe it as a build would."""
         folder, found = kept
-        for relative in found["files"]:
+        for number, relative in enumerate(found["files"]):
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(folder / "files" / relative, target)
+            shutil.copyfile(folder / str(number), target)
         data = folder / DATA
         return RepoResult(
             name,
@@ -169,17 +169,17 @@ class ExportCache:
 
     def store(self, result: RepoResult, key: str, root: Path) -> None:
         """Keep a fresh export under its key, replacing the one before."""
-        folder = self.root / result.name / key[:16]
-        building = folder.with_name(f"{key[:16]}.building")
+        # Files are kept under their number in the entry's list and not under
+        # their export path: that path is already long, and the cache sits
+        # inside another tree, so a mirrored layout runs past Windows' limit.
+        folder = self.root / result.name / key[:12]
+        building = folder.with_name(f"{key[:12]}.new")
         shutil.rmtree(building, ignore_errors=True)
-        for relative in result.files:
-            target = building / "files" / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(root / relative, target)
-        if result.data is not None:
-            (building / DATA).parent.mkdir(parents=True, exist_ok=True)
-            (building / DATA).write_text(result.data, encoding="utf-8")
         building.mkdir(parents=True, exist_ok=True)
+        for number, relative in enumerate(result.files):
+            shutil.copyfile(root / relative, building / str(number))
+        if result.data is not None:
+            (building / DATA).write_text(result.data, encoding="utf-8")
         (building / ENTRY).write_text(
             json.dumps(
                 {
