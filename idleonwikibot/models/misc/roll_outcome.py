@@ -10,6 +10,9 @@ from idleonwikibot.models.types import Count, Numeric
 class RollRange(Model):
     """Where one draw must land for the outcome: ``start <= draw < stop``."""
 
+    class Meta:
+        whole = True
+
     #: The draw's own bounds, as the code writes them.
     draw_low: Numeric
     draw_high: Numeric
