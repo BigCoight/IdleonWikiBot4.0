@@ -18,6 +18,10 @@ The maintainer, 2026-10-21: no silly constants everywhere; an update must not de
 
 Changes to repositories are agreed with the Master Architect and asked of the maintainer first; this task is not on the list that may build repositories.
 
+## Added 2026-10-21
+
+- **Bonus lists nothing draws**: `update-checklist` lists every stat in `Module:Bonuses/data.json` that holds bonuses or that another stat `includes`, but that no page draws (no `{{BonusModifiers|stat=...}}` or module call names it). The Skill EXP Multiplier list (Meritocracy, Skillium Fancyson, Whale) was in the data and on no page until it was added to `Template:Skillingbonus/General` by hand.
+
 ## Acceptance
 
 Classes A (non-cost) and B emptied or each item declared with its check; every override claim checked on every build; the guard fails on a planted constant. Tests check invariants on every build. **CHECK, DON'T RECALL.**

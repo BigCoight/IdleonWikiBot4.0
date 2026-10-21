@@ -1,0 +1,13 @@
+{{BonusModifiers|title=Skilling EXP Gain|stat=Skill EXP|bonuses=Happy Dude, Left Hand of Learning, Anotha One|notes=Data:Skilling Bonus Notes}}
+
+{{BonusModifiers|title=Skill EXP Multiplier|stat=Skill EXP Multiplier|notes=Data:Skilling Bonus Notes}}
+
+{{#if:{{{noafk|}}}||{{BonusModifiers|title=Skill AFK|bonuses=Tick Tock, Giftmas Snoozy Cap, The Big Comatose, The OG Skiller (Bonus 1), Card Set Bonus (Mining AFK Gains), Arcade Bonus (Fighting AFK Gains), Merit Shop (Fighting AFK Gains)|notes=Data:Skilling Bonus Notes}} }}
+
+{{#if:{{{noeff|}}}||{{BonusModifiers|title=Skilling Efficiency|stat=All Skill Efficiency, Base Skill Efficiency|bonuses=Right Hand of Action, Toilet Paper Postage|notes=Data:Skilling Bonus Notes}} }}
+
+{{#if:{{{nospd|}}}||{{BonusModifiers|title=Skilling Speed (Tool swing speed)|stat=Mining Speed, Choppin Speed, Fishing Speed, Catching Speed|bonuses=Action Frenzy|notes=Data:Skilling Bonus Notes}} }}
+
+{{#if:{{{noprow|}}}||{{BonusModifiers|title=Prowess|stat=Mining Prowess, Choppin Prowess, Fishing Prowess, Catching Prowess|notes=Data:Skilling Bonus Notes}} }}
+
+{{#if:{{{nomini|}}}||{{BonusModifiers|title=Other|bonuses=Antifun Spirit, Miniature Game|notes=Data:Skilling Bonus Notes}} }}
