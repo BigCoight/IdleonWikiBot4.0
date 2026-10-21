@@ -1,43 +1,15 @@
-/* A build's changelog, drawn by Module:Changelog: a card per system under its
-   area, then each area holding its systems, subsystems and tables; in a table
-   the changed rows sit beside the new ones, one column on a narrow screen.
-   Colours come from the skin's theme. */
+/* A build's changelog, drawn by Module:Changelog: the areas in columns listing
+   their systems, then each area holding its systems, subsystems and tables; in
+   a table the changed rows sit beside the new ones, one column on a narrow
+   screen. Colours come from the skin's theme. */
 
 .cl-picker {
 	margin: 0.5em 0 1.5em;
 }
 
-/* A line per area: its name in a narrow column, its systems as chips sized to
-   their text, wrapping. On a narrow screen the name sits above its chips. */
-.cl-group {
-	display: grid;
-	grid-template-columns: 7em 1fr;
-	gap: 6px 10px;
-	align-items: baseline;
-	margin: 0 0 8px;
-}
-
 .cl-group-head {
+	margin: 0 0 4px;
 	font-weight: bold;
-}
-
-.cl-cards {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-}
-
-.cl-cards .cl-card {
-	padding: 2px 10px;
-	white-space: nowrap;
-}
-
-.cl-cards .cl-count {
-	margin-left: 6px;
-}
-
-.cl-cards .cl-badge {
-	margin-left: 6px;
 }
 
 .cl-card {
@@ -212,7 +184,7 @@
 	border-left: 3px solid var(--note, #1f9fb0);
 }
 
-/* The contents as columns: areas in newspaper columns, a line per system. */
+/* The contents: areas in newspaper columns, a line per system. */
 .cl-columns {
 	column-width: 15em;
 	column-gap: 24px;
@@ -235,91 +207,8 @@
 	white-space: nowrap;
 }
 
-/* The contents as bars: a line per system, its rows as a stacked bar. */
-.cl-bars {
-	display: grid;
-	grid-template-columns: minmax(8em, max-content) 1fr max-content;
-	gap: 3px 12px;
-	align-items: center;
-}
-
-.cl-bars-area {
-	grid-column: 1 / -1;
-	margin-top: 8px;
-}
-
-.cl-bar-line {
-	display: contents;
-}
-
-.cl-bar {
-	display: flex;
-	height: 10px;
-	min-width: 0;
-}
-
-.cl-bar-new {
-	background-color: var(--note, #1f9fb0);
-}
-
-.cl-bar-changed {
-	background-color: var(--accent-1, #a35bc0);
-}
-
-.cl-bar-removed {
-	background-color: var(--contrast-3, #6c6c7c);
-}
-
-.cl-bar-key {
-	margin-top: 8px;
-	font-size: 85%;
-}
-
-.cl-bar-swatch {
-	display: inline-block;
-	width: 10px;
-	height: 10px;
-	margin-left: 8px;
-}
-
-/* The contents as tiles: a tile per area, packed in a grid. */
-.cl-tiles {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-	gap: 10px;
-	align-items: start;
-}
-
-.cl-tile {
-	padding: 6px 10px 8px;
-	border: 1px solid var(--accent-1);
-	border-radius: 3px;
-	background-color: var(--base-2);
-}
-
-.cl-tile-head {
-	display: flex;
-	justify-content: space-between;
-	gap: 10px;
-	margin-bottom: 4px;
-	font-size: 110%;
-	font-weight: bold;
-}
-
 @media (max-width: 850px) {
 	.cl-cols {
 		grid-template-columns: 1fr;
-	}
-
-	.cl-group {
-		grid-template-columns: 1fr;
-	}
-
-	.cl-bars {
-		grid-template-columns: minmax(0, 1fr) 25% max-content;
-	}
-
-	.cl-cards .cl-card {
-		white-space: normal;
 	}
 }

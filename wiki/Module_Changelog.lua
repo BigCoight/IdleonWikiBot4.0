@@ -2,7 +2,7 @@
 -- by the bot. The data nests area -> system -> subsystem -> table (one table of
 -- the game's data) -> row. The page draws, in order:
 --   * what the build brings: a card per new system and per new table;
---   * a line per area, holding a chip per system with its counts;
+--   * the contents: areas in columns, each listing its systems with their counts;
 --   * each area holding its systems, each system its tables and subsystems, and
 --     in each table the changed rows beside the new ones, with the removed rows
 --     struck through under the changed.
@@ -10,8 +10,7 @@
 -- (Sailing › Artifacts); a table alone in its place takes the place's name.
 -- Every row the data page holds is drawn; a system starts folded.
 --
--- Called from Changelog/<build> as {{#invoke:Changelog|build|<build>}}; `contents=`
--- (chips, columns, bars, tiles) chooses how the contents are drawn, chips by default.
+-- Called from Changelog/<build> as {{#invoke:Changelog|build|<build>}}.
 -- A cell is wikitext (a drawn item, a number through Numdisplay), so the whole
 -- output is preprocessed once.
 
@@ -250,92 +249,20 @@ local function arrivals(area, item, parent_arrived, found, level)
 	end
 end
 
--- The contents at the top of the page, one way per `contents=` display option.
--- Each is handed the areas in order, each with its link, its totals and its
--- systems (name, link, new, changed, removed, tables, arrived).
-local contents = {}
-
-local function chip_link(parent, one)
-	parent:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
-	if one.arrived then
-		badge(parent, 'NEW')
-	end
-end
-
--- A line per area: its name beside its systems as chips.
-function contents.chips(picker, index)
+-- The contents at the top of the page: areas in newspaper columns, each a list
+-- of its systems with their counts.
+local function contents(picker, index)
+	picker:addClass('cl-columns')
 	for _, area in ipairs(index) do
-		local group = picker:tag('div'):addClass('cl-group')
-		group:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
-		local cards = group:tag('div'):addClass('cl-cards')
-		for _, one in ipairs(area.systems) do
-			local card = cards:tag('div'):addClass('cl-card')
-			if one.arrived then
-				card:addClass('cl-card-arrived')
-			end
-			chip_link(card, one)
-			card:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
-		end
-	end
-end
-
--- Areas in newspaper columns, each a list of its systems with their counts.
-function contents.columns(picker, index)
-	local columns = picker:addClass('cl-columns')
-	for _, area in ipairs(index) do
-		local block = columns:tag('div'):addClass('cl-column-area')
+		local block = picker:tag('div'):addClass('cl-column-area')
 		block:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
 		for _, one in ipairs(area.systems) do
 			local line = block:tag('div'):addClass('cl-line')
-			chip_link(line:tag('span'):addClass('cl-line-name'), one)
-			line:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
-		end
-	end
-end
-
--- A line per system with a bar of its new, changed and removed rows, scaled to
--- the system with the most.
-function contents.bars(picker, index)
-	local most = 1
-	for _, area in ipairs(index) do
-		for _, one in ipairs(area.systems) do
-			most = math.max(most, one.new + one.changed + one.removed)
-		end
-	end
-	local list = picker:addClass('cl-bars')
-	for _, area in ipairs(index) do
-		list:tag('div'):addClass('cl-group-head cl-bars-area'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
-		for _, one in ipairs(area.systems) do
-			local line = list:tag('div'):addClass('cl-bar-line')
-			chip_link(line:tag('span'):addClass('cl-line-name'), one)
-			local bar = line:tag('span'):addClass('cl-bar')
-			for _, part in ipairs({ { 'new', one.new }, { 'changed', one.changed }, { 'removed', one.removed } }) do
-				if part[2] > 0 then
-					bar:tag('span'):addClass('cl-bar-' .. part[1])
-						:css('width', string.format('%.1f%%', 100 * part[2] / most))
-				end
+			local name = line:tag('span'):addClass('cl-line-name')
+			name:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+			if one.arrived then
+				badge(name, 'NEW')
 			end
-			line:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
-		end
-	end
-	local key = picker:tag('div'):addClass('cl-bar-key')
-	for _, part in ipairs({ 'new', 'changed', 'removed' }) do
-		key:tag('span'):addClass('cl-bar-swatch cl-bar-' .. part)
-		key:wikitext(' ' .. part .. ' ')
-	end
-end
-
--- A tile per area, packed in a grid: the area and its totals, then its systems.
-function contents.tiles(picker, index)
-	local grid = picker:addClass('cl-tiles')
-	for _, area in ipairs(index) do
-		local tile = grid:tag('div'):addClass('cl-tile')
-		local head = tile:tag('div'):addClass('cl-tile-head')
-		head:wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
-		head:tag('span'):addClass('cl-count'):wikitext(counted(area.new, area.changed, area.removed))
-		for _, one in ipairs(area.systems) do
-			local line = tile:tag('div'):addClass('cl-line')
-			chip_link(line:tag('span'):addClass('cl-line-name'), one)
 			line:tag('span'):addClass('cl-count'):wikitext(counted(one.new, one.changed, one.removed))
 		end
 	end
@@ -343,7 +270,6 @@ end
 
 function p.build(frame)
 	local build = mw.text.trim(frame.args[1] or '')
-	local style = mw.text.trim(frame.args.contents or '')
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
 	local root = mw.html.create('div'):addClass('cl-page')
 	root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
@@ -382,7 +308,7 @@ function p.build(frame)
 		local said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. tables_said(tables)
 		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(listed.new, listed.changed, listed.removed))
 	end
-	;(contents[style] or contents.chips)(picker, index)
+	contents(picker, index)
 	if #found > 0 then
 		news:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')
 		for _, one in ipairs(found) do
