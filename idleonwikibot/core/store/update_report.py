@@ -62,6 +62,8 @@ class UpdateReport:
     refused_facts: dict[str, str] = field(default_factory=dict)
     #: Repositories that raised while exporting, and the error.
     failed_repositories: dict[str, str] = field(default_factory=dict)
+    #: Repositories copied from the last export because nothing they read changed.
+    reused_repositories: list[str] = field(default_factory=list)
     #: Repositories with problems the previous build did not record, and those.
     new_problems: dict[str, list[str]] = field(default_factory=dict)
     #: Whether the previous build's problems were there to compare against.
@@ -107,12 +109,14 @@ def build_report(
     failed_repositories: dict[str, str],
     changelog: Changelog | None,
     no_changelog: str | None = None,
+    reused_repositories: list[str] | None = None,
 ) -> UpdateReport:
     """The report for ``label``, from what the update has just written."""
     report = UpdateReport(
         label=label,
         previous=lists.previous,
         failed_repositories=dict(failed_repositories),
+        reused_repositories=list(reused_repositories or []),
         no_changelog=no_changelog,
     )
     report.refused_facts = refused_facts(Version(label, sections_root))

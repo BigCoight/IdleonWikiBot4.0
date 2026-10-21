@@ -200,6 +200,7 @@ def report_page_lines(result: UpdateResult) -> list[str]:
         f"  what broke : {len(page.refused_facts)} refused fact(s), "
         f"{len(page.failed_repositories)} failed repositor(ies), "
         f"{len(page.new_problems)} repositor(ies) with new problems",
+        f"  reused     : {len(page.reused_repositories)} repositor(ies) copied from the last export",
         f"  what's new : {len(page.new_sections)} section(s), {len(page.new_columns)} column(s), "
         f"{len(page.new_unnamed)} unnamed column(s), {len(page.new_code)} code entr(ies)",
         "",

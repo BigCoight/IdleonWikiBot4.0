@@ -31,15 +31,17 @@ def add_common(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def add_workers(parser: argparse.ArgumentParser) -> None:
-    """Add ``--workers`` and ``--no-cache``, for commands that export."""
+def add_workers(parser: argparse.ArgumentParser, cache: bool = True) -> None:
+    """Add ``--workers``, and ``--no-cache`` where the command has a cache to skip."""
     parser.add_argument(
         "--workers",
         type=int,
         default=0,
-        help="Processes building repositories. 0 (the default) picks as many as the "
-        "cores and the free memory allow; 1 builds in this process.",
+        help="Processes sharing the work. 0 (the default) uses the cores and free "
+        "memory the step can; 1 does everything in this process.",
     )
+    if not cache:
+        return
     parser.add_argument(
         "--no-cache",
         action="store_true",

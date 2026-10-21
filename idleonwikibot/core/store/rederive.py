@@ -280,7 +280,7 @@ def _run_pipeline(
     pak = _archived_pak(archive, entry)
 
     progress(f"{entry.label}: extracting the archived bundle")
-    extract_bundle(source, name, sections_root, pak=pak)
+    extract_bundle(source, name, sections_root, pak=pak, workers=0)
 
     progress(f"{entry.label}: exporting")
     export_all(

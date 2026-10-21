@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 
 from idleonwikibot.core.cli import progress
-from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
+from idleonwikibot.core.cli.common import add_archive_root, add_common, add_workers, fail
 from idleonwikibot.core.cli.resolve import Resolution, add_version, bundle_for
 from idleonwikibot.core.extract.facts_pass import facts_pass
 from idleonwikibot.core.extract.locate import parse
@@ -84,6 +84,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "build's existing _customblocks.json.",
     )
     add_common(extract)
+    add_workers(extract, cache=False)
     add_archive_root(extract)
     extract.set_defaults(handler=run)
 
@@ -125,7 +126,9 @@ def run(args: argparse.Namespace) -> int:
 
     progress.stage(STAGES[1])
     started = time.monotonic()
-    report = extract_bundle(source, label, args.sections_root, pak=pak)
+    report = extract_bundle(
+        source, label, args.sections_root, pak=pak, workers=args.workers
+    )
     elapsed = time.monotonic() - started
 
     print(f"  -> {args.sections_root / label}")

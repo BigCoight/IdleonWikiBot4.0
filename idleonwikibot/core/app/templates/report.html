@@ -58,6 +58,11 @@
 {% for name, why in R.failed_repositories.items() %}<tr><td class="mono"><a href="/data?version={{ V }}&amp;repo={{ name|urlencode }}">{{ name }}</a></td><td class="dim">{{ why }}</td></tr>{% endfor %}
 </table>
 {% endif %}
+{% if R.reused_repositories %}
+<h3>Repositories copied from the last export <span class="count">{{ R.reused_repositories|length }}</span></h3>
+<p class="dim">Nothing they read changed since they were last built, so their files were reused.</p>
+<p>{% for name in R.reused_repositories %}<a class="mono" href="/data?version={{ V }}&amp;repo={{ name|urlencode }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+{% endif %}
 {% if R.failed_unknown %}<p class="dim">This report was written for a build already captured, and which repositories failed to build was not kept: none are listed.</p>{% endif %}
 {% if not R.problems_compared %}<p class="dim">{{ R.previous or "The previous build" }} has no problems file to compare against, so every problem {{ V }} has is listed as new.</p>{% endif %}
 {% if R.new_problems %}
