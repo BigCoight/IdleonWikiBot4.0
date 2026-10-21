@@ -1,0 +1,132 @@
+/* Infoboxes in the frame of the section boxes and cards (Template:GameTable/styles.css):
+   the skin's theme colours, a 1 px accent border, 6 px corners, a full-width head.
+   Loaded by every infobox template and module. */
+
+.portable-infobox {
+	border: 1px solid var(--accent-1) !important;
+	border-radius: 6px;
+	background-color: var(--base-2) !important;
+	overflow: hidden;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+/* The head: the name in the game's font at the site's size (MediaWiki:Timeless.css), centred. */
+.portable-infobox .pi-title {
+	margin: 0 !important;
+	padding: 10px !important;
+	background-color: var(--accent-1) !important;
+	text-align: center;
+	border: 0 !important;
+}
+
+/* A group's head: a rule and small capitals, the section head's weight. */
+.portable-infobox .pi-header {
+	margin: 0 !important;
+	padding: 5px 12px !important;
+	background-color: var(--base-1) !important;
+	border-top: 1px solid var(--accent-1) !important;
+	font-size: 0.9em !important;
+	font-weight: bold;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-align: left;
+}
+
+/* The picture on the page's own background, framed by nothing. */
+.portable-infobox .pi-panel,
+.portable-infobox .pi-media {
+	background-color: var(--base-1) !important;
+	border: 0 !important;
+}
+.portable-infobox .pi-caption {
+	padding: 4px 12px 8px;
+	font-size: 0.9em;
+	font-style: normal;
+	line-height: 1.4;
+}
+
+/* The Slab's number, a chip centred under the picture. */
+.portable-infobox .SlabBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 10px 1px 4px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-2);
+	font-weight: bold;
+	line-height: 1.4;
+}
+.portable-infobox .pi-data[data-source="slab"] {
+	padding: 0 12px 10px !important;
+	border: 0 !important;
+	background-color: var(--base-1) !important;
+	justify-content: center;
+	text-align: center;
+}
+
+/* A row: label at a chip label's size, value at the text's, a hairline between rows. */
+.portable-infobox .pi-data {
+	padding: 5px 12px !important;
+	border-top: 1px solid var(--contrast-3) !important;
+	align-items: baseline;
+}
+.portable-infobox .pi-group > .pi-header + .pi-data {
+	border-top: 0 !important;
+}
+/* A label is as wide as its words and never breaks inside one ("Dropchance"). */
+.portable-infobox .pi-data-label {
+	flex: 0 0 auto !important;
+	min-width: 30%;
+	white-space: nowrap;
+	padding: 0 10px 0 0 !important;
+	font-size: 0.85em;
+	font-weight: normal;
+	opacity: 0.85;
+}
+.portable-infobox .pi-data-value {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 0 !important;
+	font-weight: bold;
+}
+
+/* Rows side by side (a card's stars, a toolkit's depths): columns of one width. */
+.portable-infobox .pi-horizontal-group {
+	margin: 0;
+	width: 100%;
+	table-layout: fixed;
+	border-top: 1px solid var(--contrast-3);
+}
+
+/* A card's star at one height in every row. The wiki puts a file's class on
+   its wrapper, not on the picture. */
+.portable-infobox .CardStar img {
+	width: auto;
+	height: 18px;
+}
+/* A faint rule between columns; a value stays on one line ("1.38 K"). */
+.portable-infobox .pi-horizontal-group-item {
+	padding: 4px 2px !important;
+	border: 0 !important;
+	text-align: center;
+	white-space: nowrap;
+}
+.portable-infobox .pi-horizontal-group-item + .pi-horizontal-group-item {
+	border-left: 1px solid var(--contrast-3) !important;
+}
+/* Seven columns share the box's 270 px: a value is drawn small and flush. */
+.portable-infobox td.pi-horizontal-group-item {
+	padding: 4px 0 !important;
+	font-size: 0.8em;
+}
+
+/* On a phone the box takes the column's width, above the text. */
+@media screen and (max-width: 720px) {
+	.portable-infobox {
+		float: none !important;
+		width: auto !important;
+		margin: 0 0 14px !important;
+	}
+}

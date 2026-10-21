@@ -160,7 +160,7 @@ function p.nodeInfobox(frame)
     local cardName = card.CardName and mw.text.decode(card.CardName) or nil
     local areas = {}
     for _, area in ipairs(node.areas) do areas[#areas + 1] = T.area(area) end
-    local out = { '<infobox><title><default>' .. page .. '</default></title>',
+    local out = { '<templatestyles src="Template:Infobox/styles.css" /><infobox><title><default>' .. page .. '</default></title>',
         '<image><default>[[File:' .. page .. '.png]]</default></image>',
         '<header>' .. NODE_KINDS[skill] .. '</header>',
         boxRow('Skill', '{{Skillicon|' .. skill .. '|y}}'),

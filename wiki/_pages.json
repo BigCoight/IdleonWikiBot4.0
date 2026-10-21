@@ -1822,5 +1822,9 @@
  {
   "file": "Template_Skillingbonus_General.wiki",
   "title": "Template:Skillingbonus/General"
+ },
+ {
+  "file": "Template_Infobox_styles.css",
+  "title": "Template:Infobox/styles.css"
  }
 ]

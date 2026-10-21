@@ -384,6 +384,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemBox/sandbox",
+  "revid": 105282,
+  "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemDetails/sandbox",
   "revid": 104161,
   "summary": "Sandbox draft: item tooltip recipe, sources and card tiers",
@@ -1032,6 +1038,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Infobox/styles.css",
+  "revid": 105283,
+  "summary": "Infobox look draft, in the frame of the section boxes and cards",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
@@ -1539,6 +1551,12 @@
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Infobox Look",
+  "revid": 105284,
+  "summary": "Item infobox: today's beside the proposed look",
   "how": "created by the bot"
  },
  {
