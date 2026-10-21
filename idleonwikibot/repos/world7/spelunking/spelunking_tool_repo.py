@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.spelunking_tool import SpelunkingTool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` read at the selected tool.
 NAME, REACH, STRENGTH, STAMINA = 13, 10, 11, 12
@@ -20,7 +21,7 @@ class SpelunkingToolRepo(Repository[SpelunkingTool]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     def build(self) -> None:
         found = in_step(self, "Spelunky", NAME, REACH, STRENGTH, STAMINA)

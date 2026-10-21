@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.guild_bonus import GuildBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class GuildBonusRepo(Repository[GuildBonus]):
     sections = ("GuildBonuses",)
-    category = "Misc"
+    place = Place("Guild Bonuses")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

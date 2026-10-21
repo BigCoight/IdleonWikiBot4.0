@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.legend_talent_names import LEGEND_TALENT_NAMES
 from idleonwikibot.models.world7.legend_talent import LegendTalent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 
 #: The `Spelunky` entry listing the talents in the screen's order, by index.
@@ -21,7 +22,7 @@ class LegendTalentRepo(Repository[LegendTalent]):
     sections = ("LegendTalents", "Spelunky")
     #: The talents are `LegendTalents` rows; `Spelunky` gives only their positions.
     columns_from = "LegendTalents"
-    category = "Worlds/7"
+    place = Place("Legend Talents")
 
     fills: LegendTalentFillRepo
 

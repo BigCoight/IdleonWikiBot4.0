@@ -120,6 +120,7 @@ def repository_source(labels: TableLabels) -> str:
     imports = [
         *_import(f"idleonwikibot.models.{labels.area}.{module}", labels.name),
         "from idleonwikibot.repos.base import Repository",
+        "from idleonwikibot.repos.places import Place",
         *made.imports,
     ]
     if labels.never_shown:
@@ -127,7 +128,7 @@ def repository_source(labels: TableLabels) -> str:
     body = [
         f"class {labels.repository}(Repository[{labels.name}]):",
         f'    sections = ("{labels.section}",)',
-        f'    category = "{labels.category or labels.area.title()}"',
+        f'    place = Place("{labels.system}")',
         *made.attributes,
         *never_shown_block(labels),
         "",

@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.misc.map_info import MapInfo
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Lists in a `MapDetails` row: the portal requirements, then a list whose first
 #: value is the crowd limit, then the map's label position on the world map.
@@ -35,7 +36,7 @@ class MapPortalRepo(Repository[MapInfo]):
     """
 
     sections = ("MapDetails",)
-    category = "Misc"
+    place = Place("Maps")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

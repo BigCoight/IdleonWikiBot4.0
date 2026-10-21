@@ -16,6 +16,7 @@ from idleonwikibot.models.world2.post_office_order import PostOfficePart
 from idleonwikibot.models.world2.post_office_reward import PostOfficeReward
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 
 SECTION = "PostOfficePossibleOrders"
@@ -42,7 +43,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/2"
+    place = Place("Post Office")
 
     orders: PostOfficeOrderRepo
 

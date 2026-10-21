@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.misc.equipment_set import EquipmentSet
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: A set's four lists, in the order the section holds them.
 ARMOUR, TOOLS, WEAPONS, META = range(4)
@@ -32,7 +33,7 @@ class EquipmentSetRepo(Repository[EquipmentSet]):
     """
 
     sections = ("EquipmentSets",)
-    category = "Misc"
+    place = Place("Equipment Sets")
 
     rando: RandoListRepo
 

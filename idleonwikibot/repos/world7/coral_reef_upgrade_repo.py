@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.coral_reef_upgrade import CoralReefUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CoralReefUpgradeRepo(Repository[CoralReefUpgrade]):
     sections = ("CoralReef",)
-    category = "Worlds/7"
+    place = Place("Coral Reef")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

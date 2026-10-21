@@ -62,6 +62,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occu
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.enemy.boss_rules import BossRules
+from idleonwikibot.repos.places import Place
 
 NUMBER = Number(-1e30, 1e30)
 COUNT = Int(0, 10**6)
@@ -677,5 +678,5 @@ BOSS_RULES = Fact(
     about="boss fight health, difficulties, damage rows and hits, the drops each kill rolls and splices, and world-boss spawns",
     read=read_boss_rules,
     gives=BossRules,
-    publish=OneRow("bosses", category="Enemies"),
+    publish=OneRow("bosses", place=Place("Bosses")),
 )

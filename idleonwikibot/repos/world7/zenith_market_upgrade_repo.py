@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.zenith_market_upgrade import ZenithMarketUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ZenithMarketUpgradeRepo(Repository[ZenithMarketUpgrade]):
     sections = ("ZenithMarket",)
-    category = "Worlds/7"
+    place = Place("Zenith Market")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

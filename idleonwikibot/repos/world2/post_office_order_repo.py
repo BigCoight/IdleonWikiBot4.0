@@ -11,6 +11,7 @@ from idleonwikibot.models.world2.post_office_order import (
 )
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: Each box's group holds its orders first, then its rewards.
 ORDERS, REWARDS = range(2)
@@ -34,7 +35,7 @@ class PostOfficeOrderRepo(Repository[PostOfficeOrder]):
     """
 
     sections = ("PostOfficePossibleOrders",)
-    category = "Worlds/2"
+    place = Place("Post Office", plumbing=True)
 
     def build(self) -> None:
         groups = self.section()

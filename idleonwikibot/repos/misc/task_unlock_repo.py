@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.task_unlock import TaskUnlock, TaskUnlocks
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class TaskUnlockRepo(Repository[TaskUnlocks]):
@@ -19,7 +20,7 @@ class TaskUnlockRepo(Repository[TaskUnlocks]):
     """
 
     sections = ("TaskUnlocks",)
-    category = "Misc"
+    place = Place("Tasks")
 
     def build(self) -> None:
         for world, tiers in enumerate(self.section()):

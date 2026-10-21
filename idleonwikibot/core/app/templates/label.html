@@ -173,7 +173,7 @@ function renderTableForm() {
     <label class="stacked">One row is <input type="text" data-table="about" value="${esc(LABELS.about)}" ${off} placeholder="One in-game hint."></label>
     <div class="two-fields">
       <label class="stacked">Area <select data-table="area" ${off}>${options(EXISTING ? [LABELS.area] : CTX.choices.areas, LABELS.area)}</select></label>
-      <label class="stacked">Category <input type="text" data-table="category" value="${esc(LABELS.category)}" ${off} placeholder="Worlds/6"></label>
+      <label class="stacked">System <input type="text" data-table="system" value="${esc(LABELS.system)}" ${off} placeholder="Sneaking"></label>
     </div>
     ${items ? `<label class="stacked">Item route <select data-route="verdict">${options(CTX.choices.route_verdicts, route.verdict, "-- verdict --")}</select></label>
       <label class="stacked">Why <input type="text" data-route="reason" value="${esc(route.reason)}" placeholder="the prize handed to a winner"></label>` : ""}`;

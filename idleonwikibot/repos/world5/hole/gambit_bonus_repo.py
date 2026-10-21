@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.gambit_bonus import GambitBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 BONUSES = 71
@@ -24,7 +25,7 @@ class GambitBonusRepo(Repository[GambitBonus]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Gambit")
 
     def build(self) -> None:
         found = entries(self, BONUSES)

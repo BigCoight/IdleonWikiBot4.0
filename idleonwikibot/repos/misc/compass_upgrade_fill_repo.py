@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "CompassBonus"
 SECTION = "CompassUpg"
@@ -33,7 +34,7 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
     """
 
     sections = (SECTION,)
-    category = "Misc"
+    place = Place("Compass", plumbing=True)
 
     def build(self) -> None:
         rules = self.rules(COMPASS_BONUS_RULE)

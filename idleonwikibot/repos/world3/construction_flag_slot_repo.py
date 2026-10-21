@@ -7,6 +7,7 @@ from idleonwikibot.facts.world3.flag_board import FLAG_BOARD
 from idleonwikibot.facts.world7.table_rules import FLAG_RULES
 from idleonwikibot.models.world3.construction_flag_slot import ConstructionFlagSlot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )
@@ -20,7 +21,7 @@ class ConstructionFlagSlotRepo(Repository[ConstructionFlagSlot]):
     The board's shape is the ``flag_board`` code fact; each requirement is the
     ``FlagReq`` rule run on the slot, reading `FlagReqs` for the main board.
     """
-    category = "Worlds/3"
+    place = Place("Construction")
 
     stored: ConstructionFlagRequirementRepo
 

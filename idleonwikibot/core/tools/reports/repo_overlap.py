@@ -75,6 +75,7 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.overrides import shared_identities
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -746,7 +747,7 @@ def _shared_input(shared: list[SharedSection]) -> list[str]:
 def _families(keys: dict[str, set[str]]) -> list[str]:
     """Export folders holding several repositories, and how little that joins them.
 
-    ``category`` decides which folder a repository's JSON is written to. It is an
+    A repository's ``place`` decides which folder its JSON is written to. It is an
     output folder and nothing else -- it says where a file goes, not that the
     files in it are about one thing -- and a folder with several repositories in
     it is the easiest place in this project to mistake one for the other.
@@ -762,7 +763,7 @@ def _families(keys: dict[str, set[str]]) -> list[str]:
     folders: dict[str, list[str]] = {}
     for repo in all_repositories():
         if repo.__name__ in keys:
-            folders.setdefault(repo.category, []).append(repo.__name__)
+            folders.setdefault(folder_of(repo), []).append(repo.__name__)
     rows = []
     for folder, who in sorted(folders.items()):
         if len(who) < 2:
@@ -780,7 +781,7 @@ def _families(keys: dict[str, set[str]]) -> list[str]:
     return [
         f"## Export folders holding more than one repository -- {len(rows)}",
         "",
-        "`category` says which folder a repository's JSON is written to. It is an"
+        "A repository's `place` says which folder its JSON is written to. It is an"
         " output folder and not a statement that the files in it are about one"
         " thing, and that is the easiest confusion to fall into here:"
         f" **{quiet} of the {len(rows)} folders below hold repositories that do"

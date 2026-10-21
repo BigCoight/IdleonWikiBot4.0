@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import GIANT_MOB
 from idleonwikibot.models.misc.giant_monster_chance import GiantMonsterChance
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 
 RULE = "GiantMob"
@@ -34,7 +35,7 @@ class GiantMonsterChanceRepo(Repository[GiantMonsterChance]):
     tests the prayer's bonus first. The table binds that bonus to the prayer's
     own base quantity, its value at level 1 (`WorshipPrayerRepo`).
     """
-    category = "Misc"
+    place = Place("Enemies")
 
     prayers: WorshipPrayerRepo
 

@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import ARCANE_RULES, LOG_RULES
 from idleonwikibot.models.misc.arcane_crystal_step import ArcaneCrystalStep
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 
 RULE = "ArcaneMapMulti"
 LOG10, LOG2 = "getLOG", "Log2"
@@ -33,7 +34,7 @@ class ArcaneCrystalStepFacts(Repository[ArcaneCrystalStep]):
     **The bonus a player sees is capped** by ``ArcaneMapMulti_bonMAX``, which
     reads a talent and an Arcane upgrade; the table is the rule before that cap.
     """
-    category = "Misc"
+    place = Place("Minigames")
 
     def build(self) -> None:
         rules, logs = self.rules(ARCANE_RULES), self.rules(LOG_RULES)

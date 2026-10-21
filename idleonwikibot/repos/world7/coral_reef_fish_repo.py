@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.coral_reef_fish import CoralReefFish
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which entry of `Spelunky` holds the fish, and how one is delimited.
 SPELUNKY_ROW = 19
@@ -22,7 +23,7 @@ class CoralReefFishRepo(Repository[CoralReefFish]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Coral Reef", plumbing=True)
     row_path = (SPELUNKY_ROW, DELIMITER)
 
     def build(self) -> None:

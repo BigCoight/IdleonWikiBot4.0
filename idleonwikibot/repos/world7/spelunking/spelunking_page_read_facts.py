@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.table_rules import STACK_CAP
 from idleonwikibot.models.world7.spelunking.page_read import PageReadLevels
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 
 CAP = "HardCappy"
 
@@ -37,7 +38,7 @@ class SpelunkingPageReadFacts(Repository[PageReadLevels]):
     past the game's stack cap (``MaxCapacity("HardCappy")``) is marked
     ``past_cap``. The chapter bonus to the levels is 0.
     """
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     def build(self) -> None:
         read = self.fact(LORE_PAGE_READ)

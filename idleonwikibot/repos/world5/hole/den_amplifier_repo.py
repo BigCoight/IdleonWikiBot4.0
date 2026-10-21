@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.den_amplifier import DenAmplifier
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: Name and description, two entries per amplifier.
@@ -19,7 +20,7 @@ class DenAmplifierRepo(Repository[DenAmplifier]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Den")
 
     def build(self) -> None:
         found = entries(self, AMPLIFIERS)

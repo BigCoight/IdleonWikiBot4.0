@@ -6,6 +6,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES, EGG_RULES
 from idleonwikibot.models.world4.breeding_egg_rarity import BreedingEggRarity
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 EXP, POWER, RANK_UP = "exp", "power", "rank_up"
 NEXT_PET = "3rdMulti"
@@ -25,7 +26,7 @@ class BreedingEggRarityFacts(Repository[BreedingEggRarity]):
     :func:`facts.world7.table_rules.read_egg_rules`); the terms around it are
     the player's and are not in the table.
     """
-    category = "Worlds/4"
+    place = Place("Breeding")
 
     def build(self) -> None:
         rules = self.rules(EGG_RULES)

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world4.cooking_meal import CookingMeal
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CookingMealRepo(Repository[CookingMeal]):
     sections = ("MealINFO",)
-    category = "Worlds/4"
+    place = Place("Cooking", "Meals")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

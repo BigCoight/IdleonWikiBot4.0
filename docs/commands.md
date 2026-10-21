@@ -235,7 +235,7 @@ python -m idleonwikibot new-repo <name> --section <section>
 | --- | --- | --- |
 | `name` | **yes** | The model's class name, e.g. JadeEmporiumUpgrade: the game system, then the thing. |
 | `--section` | **yes** | Which extracted section it reads, e.g. JadeUpg. Its row 0 is read so the generated columns carry the game's real values beside them. |
-| `--category` | no | The export category, e.g. `Worlds/6`. Defaults to the area. |
+| `--place` | no | Its system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`. The places test fails until one is set. |
 | `--area` | no | Which subdirectory of models/ and repos/ to write into. Defaults to misc. Default `misc`. |
 | `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
@@ -255,7 +255,7 @@ python -m idleonwikibot new-fact <name> --string <string>
 | `--string` | **yes** | A string literal the code holds exactly once, as the game writes it, without quotes. |
 | `--system` | no | Which package of facts/ to write into. Defaults to misc. Default `misc`. |
 | `--about` | no | What the fact is, in one line. |
-| `--category` | no | The export category, e.g. `Worlds/3`. Defaults from the system. |
+| `--place` | no | The fact's system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`. |
 | `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
@@ -919,7 +919,7 @@ python -m idleonwikibot new-subject <name>
 | `--section` | no | Start from this section instead: writes its model and repository first, as new-repo does. |
 | `--draft` | no | Write a saved draft's choices instead (the app's subject builder writes one). |
 | `--model` | no | With --section: the model's class name; the subject's by default. |
-| `--category` | no | With --section: the export category. |
+| `--place` | no | With --section: the repository's system, as places.toml lists it. |
 | `--area` | no | With --section: the models/ and repos/ folder. Default `misc`. |
 | `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |

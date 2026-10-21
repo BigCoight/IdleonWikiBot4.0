@@ -16,13 +16,11 @@ from idleonwikibot.repos.base import Repository
 class BonusMapRepo(Repository[BonusMap]):
     """An id-to-bonus table, keyed by the id the game itself gives.
 
-    Subclasses declare only `sections` and `category`. The section is a mapping
+    Subclasses declare only `sections` and `place`. The section is a mapping
     of id to bonus text, so the ids are read from it rather than counted: two of
     the three tables do not start at zero, and numbering by position would shift
     every entry of `IDforCardBonus` and `IDforETCbonus` by one.
     """
-
-    category = "Misc/BonusMap"
 
     def build(self) -> None:
         rows: Any = self.section()

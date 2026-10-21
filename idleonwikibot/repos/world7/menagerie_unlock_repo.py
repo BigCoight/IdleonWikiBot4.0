@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import (
     INPUTS,
@@ -42,7 +43,7 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Luminous Menagerie")
     source = "derived"
 
     def build(self) -> None:

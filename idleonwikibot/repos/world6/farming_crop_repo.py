@@ -6,6 +6,7 @@ from idleonwikibot.facts.world6.crop_rules import CROP_RULES
 from idleonwikibot.models.world6.farming_crop import FarmingCrop
 from idleonwikibot.models.world6.farming_seed import FarmingSeed
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class FarmingCropRepo(Repository[FarmingCrop]):
@@ -22,7 +23,7 @@ class FarmingCropRepo(Repository[FarmingCrop]):
 
     sections = ("SeedInfo",)
     columns_from = "SeedInfo"
-    category = "Worlds/6"
+    place = Place("Farming")
 
     def build(self) -> None:
         rules = self.fact(CROP_RULES)

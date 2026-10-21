@@ -17,6 +17,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world7.clamworks_class_exp import ClamworksClassExp
+from idleonwikibot.repos.places import Place
 
 #: The rule is in the class EXP total; the promotions screen shows the same
 #: rule, and the two must agree.
@@ -33,5 +34,5 @@ CLAMWORKS_CLASS_EXP = Fact(
         holes={"per": Number(0, 1000), "above": Number(0, 1000)},
     ),
     gives=ClamworksClassExp,
-    publish=OneRow("clamworks", category="Worlds/7"),
+    publish=OneRow("clamworks", place=Place("The Clamworks")),
 )

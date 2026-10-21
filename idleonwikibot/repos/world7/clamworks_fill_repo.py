@@ -19,6 +19,7 @@ from idleonwikibot.models.common.level_curve import (
 )
 from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
@@ -52,7 +53,7 @@ class ClamworksFillRepo(Repository[ClamworksFill]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/7"
+    place = Place("The Clamworks", plumbing=True)
 
     def build(self) -> None:
         fills, things, menagerie = self.fact(CLAMWORKS_FILLS), self.rules(CLAM_VALUE_RULES), self.rules(MENAGERIE_RULES) or {}

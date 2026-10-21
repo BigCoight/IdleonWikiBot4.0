@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world6.sneaking_floor import SneakingFloor
 from idleonwikibot.models.world6.sneaking_loot import SneakingLoot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
 #: The `NinjaInfo` entries holding one value per floor, by position.
@@ -30,7 +31,7 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
     """
 
     sections = ("NinjaInfo",)
-    category = "Worlds/6"
+    place = Place("Sneaking")
 
     gear: SneakingItemRepo
 

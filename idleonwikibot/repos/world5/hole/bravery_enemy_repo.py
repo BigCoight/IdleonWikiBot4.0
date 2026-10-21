@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bravery_enemy import BraveryEnemy
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The foes' names and their lines, by wave.
@@ -18,7 +19,7 @@ class BraveryEnemyRepo(Repository[BraveryEnemy]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = entries(self, NAMES, LINES)

@@ -78,7 +78,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Write a saved draft's choices instead (the app's subject builder writes one).",
     )
     new.add_argument("--model", help="With --section: the model's class name; the subject's by default.")
-    new.add_argument("--category", help="With --section: the export category.")
+    new.add_argument("--place", default="", help="With --section: the repository's system, as places.toml lists it.")
     new.add_argument("--area", default=new_repo.DEFAULT_AREA, help="With --section: the models/ and repos/ folder.")
     add_version(new)
     add_common(new)

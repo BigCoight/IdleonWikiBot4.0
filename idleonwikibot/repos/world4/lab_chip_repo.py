@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.common.component import component_for
 from idleonwikibot.models.world4.lab_chip import LabChip
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Three (item, quantity) pairs, consecutively from here.
 FIRST_REQUIREMENT = 3
@@ -14,7 +15,7 @@ EMPTY = "Blank"
 
 class LabChipRepo(Repository[LabChip]):
     sections = ("ChipDesc",)
-    category = "Worlds/4"
+    place = Place("Laboratory", "Lab Chips")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

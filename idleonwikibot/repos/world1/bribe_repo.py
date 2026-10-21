@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world1.bribe import Bribe
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BribeRepo(Repository[Bribe]):
     sections = ("BribeDescriptions",)
-    category = "Worlds/1"
+    place = Place("Bribes")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

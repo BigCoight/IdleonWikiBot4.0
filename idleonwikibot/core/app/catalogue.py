@@ -28,6 +28,7 @@ from idleonwikibot import paths
 from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
 
@@ -155,7 +156,7 @@ def entries() -> dict[str, Entry]:
         words = {name} | ({declared[name]} if name in declared else set())
         found[name] = Entry(
             name=name,
-            category=cls.category,
+            category=folder_of(cls),
             source=cls.data_source(),
             about=about,
             description=description,

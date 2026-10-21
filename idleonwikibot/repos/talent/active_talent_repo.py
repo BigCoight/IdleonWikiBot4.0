@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.talent.active_talent import ActiveTalent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The game's field names, and what this project calls them. The four left as
 #: the game writes them are the ones nobody has worked out.
@@ -38,7 +39,7 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
     """
 
     sections = ("scripts.CustomMaps",)
-    category = "Talents"
+    place = Place("Talents")
 
     def build(self) -> None:
         moves: Any = self.section()

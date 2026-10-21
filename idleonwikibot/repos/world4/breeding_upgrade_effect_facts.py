@@ -6,6 +6,7 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world4.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.models.world4.breeding_upgrade_effect import BreedingUpgradeEffect
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BreedingUpgradeEffectFacts(Repository[BreedingUpgradeEffect]):
@@ -19,7 +20,7 @@ class BreedingUpgradeEffectFacts(Repository[BreedingUpgradeEffect]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/4"
+    place = Place("Breeding")
 
     def build(self) -> None:
         found = self.fact(BREEDING_UPGRADES)

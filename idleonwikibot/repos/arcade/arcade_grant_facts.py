@@ -6,11 +6,12 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.arcade.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.models.arcade.arcade_grant import ArcadeGrant
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ArcadeGrantFacts(Repository[ArcadeGrant]):
     """One row per reward id the Arcade's grant event names, keyed by the id."""
-    category = "Arcade"
+    place = Place("Arcade")
 
     def build(self) -> None:
         fact = self.fact(ARCADE_GRANTS)

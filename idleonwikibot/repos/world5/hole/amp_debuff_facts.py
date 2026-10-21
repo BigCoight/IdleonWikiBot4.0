@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.amp_debuffs import AMP_DEBUFFS
 from idleonwikibot.models.world5.hole.amp_debuff import AmpDebuff
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AmpDebuffFacts(Repository[AmpDebuff]):
     """``_customblocks.amp_debuffs``, a row per amplifier keyed by its number."""
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Den")
 
     def build(self) -> None:
         found = self.fact(AMP_DEBUFFS)

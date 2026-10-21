@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world6.farming_crop_scientist import FarmingCropScientist
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.places import Place
 
 #: The entries of `NinjaInfo` read in step.
 DESCRIPTION = 31
@@ -18,7 +19,7 @@ class FarmingCropScientistRepo(Repository[FarmingCropScientist]):
     """
 
     sections = ("NinjaInfo",)
-    category = "Worlds/6"
+    place = Place("Farming", "Crop Scientist")
 
     def build(self) -> None:
         found = in_step(self, "NinjaInfo", DESCRIPTION)

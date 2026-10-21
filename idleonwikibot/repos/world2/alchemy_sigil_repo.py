@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world2.alchemy_sigil import AlchemySigil
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AlchemySigilRepo(Repository[AlchemySigil]):
     sections = ("SigilDesc",)
-    category = "Worlds/2"
+    place = Place("Alchemy", "Sigils")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN, TURN, EventScreenRecord
 from idleonwikibot.models.misc.event_minigame_prize import EventMinigamePrize
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class EventMinigamePrizeFacts(Repository[EventMinigamePrize]):
@@ -22,7 +23,7 @@ class EventMinigamePrizeFacts(Repository[EventMinigamePrize]):
     its slot's slices cover, and the chain it pays from is the one whose tiers
     test the slot the wheel writes. Such a tier has a chance and nothing shown.
     """
-    category = "Events"
+    place = Place("Events")
 
     def build(self) -> None:
         found = self.fact(EVENT_SCREEN)

@@ -209,7 +209,7 @@ def test_a_drafted_fact_reads_its_own_test_bundle(tmp_path: Path, monkeypatch: p
     drafted = new_fact.draft(root, "drafted_limit", "misc", "balls..._Come_back!", CODE, "a limit", "1.22")
     written = new_fact.write(drafted)
     assert [one.name for one in written] == ["drafted_limit.py", "test_fact_drafted_limit.py"]
-    assert 'publish=OneRow("drafted_limit", category="Misc")' in drafted.declaration
+    assert 'publish=OneRow("drafted_limit", place=Place(""))' in drafted.declaration
     # Imported under the name its test imports it by, then the test is run.
     spec = importlib.util.spec_from_file_location("idleonwikibot.facts.misc.drafted_limit", written[0])
     assert spec is not None and spec.loader is not None
@@ -228,9 +228,8 @@ def test_a_draft_never_overwrites_and_never_reuses_a_name(tmp_path: Path) -> Non
         new_fact.draft(root, "taken", "misc", "balls..._Come_back!", CODE, "", "1.22", taken=frozenset({"taken"}))
 
 
-def test_a_world_system_files_its_row_under_its_world() -> None:
-    assert new_fact.default_category("world3") == "Worlds/3"
-    assert new_fact.default_category("misc") == "Misc"
+def test_a_drafted_fact_waits_for_its_system_to_be_chosen() -> None:
+    assert new_fact.default_place("world3") == new_fact.default_place("misc") == ""
 
 
 # ----------------------------------------------------------------------

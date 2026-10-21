@@ -11,6 +11,7 @@ from idleonwikibot.models.world3.boost_cog_tier import (
     BoostCogTier,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 KEYS = "CogMapKeys"
 
@@ -19,7 +20,7 @@ class BoostCogTierRepo(Repository[BoostCogTier]):
     """One row per cog tier, keyed by the tier from 0, from the ``boost_cog_roll`` code fact."""
 
     sections = (KEYS,)
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         fact = self.fact(BOOST_COG_ROLL)

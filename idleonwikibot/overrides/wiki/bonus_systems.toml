@@ -12,7 +12,9 @@
 #
 #   [[system]]
 #   repository = "CardRepo"
-#   system     = "Cards"                 # the category cell's words
+#   system     = "Cards"                 # the category cell's words; left out,
+#                                        #   the repository's place names it
+#                                        #   (overrides/layout/places.toml)
 #   page       = "Cards"                 # the page they link to; "" for none
 #   name       = "{displayName}"         # the row's name: {field} from the row
 #                                        #   as the export writes it ("{name}" if
@@ -81,8 +83,9 @@
 # **A page must exist on the wiki**; a system with no page of its own has
 # `page = ""` and its name is not linked.
 #
-# `family` gathers systems under one heading where a list is grouped: the
-# equipment slots under Equipment, each world's systems under its world.
+# `family` gathers systems under one heading where a list is grouped. Left out,
+# it is the family of the repository's place's area (World 2, Equipment); a system moves to
+# another world in places.toml, not here. Item types are under Items.
 #
 # ItemRepo's rows are sorted by their item type, under `[item_types]`: a stamp
 # is Stamps, a golden food Golden Food. A type with no entry is Items.
@@ -116,52 +119,42 @@
 
 [[system]]
 repository = "ItemRepo"
-system = "Items"
 page = ""
 name = "{displayName}"
 icon = "item"
 curve = "specific.stampData.bonusCurve"
 amount = "specific.goldenFoodData.amount"
-family = "Equipment"
 
 [[system]]
 repository = "DungeonKeychainBonusRepo"
-system = "Keychains"
 page = "Keychains"
 name = "{displayName}"
 icon = "item"
 text = "+{#a} {bonuses[].bonus}"
 tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
-family = "Equipment"
 
 [[system]]
 repository = "CardRepo"
-system = "Cards"
 page = "Cards"
 name = "{displayName}"
 icon = "item"
 curve = "bonusCurve"
 counter = "tier"
-family = "Cards"
 
 [[system]]
 repository = "TalentRepo"
-system = "Talents"
 page = "Talents"
 case = "title"
 curve = "detail.bonusCurve"
 second = "detail.secondCurve"
 picture = "{name}.png"
-family = "Talents"
 
 [[system]]
 repository = "AlchemyBubbleRepo"
-system = "Alchemy Bubbles"
 page = "Alchemy"
 case = "title"
 curve = "bonusCurve"
 picture = "{cauldron}Bubble{index+1}.png"
-family = "World 2"
 
 [system.words.cauldron]
 "Power Cauldron" = "Orange"
@@ -171,190 +164,143 @@ family = "World 2"
 
 [[system]]
 repository = "CompassUpgradeRepo"
-system = "Compass"
 page = "Compass"
 curve = "bonusCurve"
 dollar = "dollarCurve"
 picture = "Compass {name}.png"
 # Wind Walker's Compass: the Master class of World 6.
-family = "World 6"
 
 [[system]]
 repository = "AchievementRepo"
-system = "Achievements"
 page = "Achievements"
 strip = "*{&"
 picture = "{name} Achievement.png"
-family = "Account"
 
 [[system]]
 repository = "StarSignRepo"
-system = "Star Signs"
 page = "Star Signs"
 picture = "{name}.png"
-family = "World 2"
 
 [[system]]
 repository = "HoleBuildingRepo"
-system = "The Caverns"
 page = "The Caverns"
 picture = "Schematic{position}.png"
-family = "World 5"
 
 [[system]]
 repository = "CompanionRepo"
-system = "Pets"
 page = "Pets"
 name = "{displayName}"
 strip = "{"
 picture = "{displayName} Idle.gif"
-family = "Account"
 
 [[system]]
 repository = "VaultUpgradeRepo"
-system = "Upgrade Vault"
 page = "Upgrade Vault"
 curve = "bonusCurve"
 picture = "Upgrade Vault {name}.png"
-family = "Account"
 
 [[system]]
 repository = "ArcadeBonusRepo"
-system = "Arcade"
 page = "Arcade"
 name = "Arcade Bonus"
 curve = "bonusCurve"
 picture = "Arcade Ball.png"
-family = "World 2"
 
 [[system]]
 repository = "CookingMealRepo"
-system = "Meals"
 page = "Cooking"
 curve = "bonusCurve"
 picture = "{name}.png"
-family = "World 4"
 
 [[system]]
 repository = "ResearchGridBonusRepo"
-system = "Research"
 page = "Research"
 curve = "bonusCurve"
 picture = "{name}.png"
-family = "World 7"
 
 [[system]]
 repository = "SummoningUpgradeRepo"
-system = "Summoning"
 page = "Summoning"
 curve = "bonusCurve"
-family = "World 6"
 
 [[system]]
 repository = "SushiRepo"
-system = "Sushi Station"
 page = "Sushi Station"
 fixed = "unlockBonus"
 picture = "Sushi Station Sushi {index+1}.png"
-family = "World 7"
 
 [[system]]
 repository = "ExoticMarketUpgradeRepo"
-system = "Exotic Market"
 page = "Farming"
 case = "title"
 curve = "bonusCurve"
-family = "World 6"
 
 [[system]]
 repository = "GamingSuperbitRepo"
-system = "Gaming Superbits"
 page = "Gaming"
-family = "World 5"
 # The wiki's names for the screen's pages; which page a bit is on is the game's layout.
 pages = ["Superbits", "Duperbits", "Zuperbits"]
 pages_from = "GamingSuperbitPlaceRepo"
 
 [[system]]
 repository = "PostOfficeBoxUpgradeRepo"
-system = "Post Office"
 page = "Post Office"
 curve = "bonuses[].bonusCurve"
-family = "World 2"
 
 [[system]]
 repository = "FountainUpgradeRepo"
-system = "Fountain"
 page = "The Caverns"
 curve = "bonusCurve"
-family = "World 5"
 
 [[system]]
 repository = "GrimoireUpgradeRepo"
-system = "Grimoire"
 page = "Grimoire"
 curve = "bonusCurve"
 picture = "GrimoireUpg{#i}.png"
-family = "World 6"
 
 [[system]]
 repository = "RiftSkillMasteryFacts"
-system = "Skill Mastery"
 page = "Skill Mastery"
 name = "Skill Mastery: {skillWord} {levelRequired}"
 case = "title"
-family = "Talents"
 
 [[system]]
 repository = "TesseractUpgradeRepo"
-system = "Tesseract"
 page = "Tesseract"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "SpelunkingUpgradeRepo"
-system = "Spelunking Shop"
 page = "Spelunking"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "ArmoryUpgradeRepo"
-system = "Royal Armory"
 page = "Royal Armory"
 curve = "bonusCurve"
 dollar = "dollarCurve"
 picture = "Royal Armory Upgrade {#n}.png"
-family = "World 7"
 
 [[system]]
 repository = "EventShopUpgradeRepo"
-system = "Event Shop"
 page = "Event Shop"
 picture = "{name}.png"
-family = "Account"
 
 [[system]]
 repository = "JarCollectibleRepo"
-system = "Jar Collectibles"
 page = "The Caverns/Underground Overgrowth"
 case = "title"
 curve = "bonusCurve"
 picture = "{name}.png"
-family = "World 5"
 
 [[system]]
 repository = "WorshipPrayerRepo"
-system = "Prayers"
 page = "Prayers"
 curve = "bonusCurve,curseCurve"
 picture = "{name}.png"
-family = "World 3"
 
 [[system]]
 repository = "SneakingItemRepo"
-system = "Sneaking"
 page = "Sneaking"
 brace = "+"
 mark = "}"
@@ -363,7 +309,6 @@ counter = "gem"
 fixed = "bonusValue"
 curve = "bonusCurve"
 picture = "{kind}{name}.png"
-family = "World 6"
 
 # A charm's file is `Charm <name>.png` and a gemstone's `Gem <name>.png`; the
 # other kinds are named alone.
@@ -377,321 +322,239 @@ symbol = ""
 
 [[system]]
 repository = "StatueRepo"
-system = "Statues"
 page = "Statues"
 name = "{name} Statue"
 picture = "{name} Statue.png"
-family = "World 1"
 
 [[system]]
 repository = "BallotBonusRepo"
-system = "Bonus Ballot"
 page = "Bonus Ballot"
 name = "Bonus Ballot"
 fixed = "bonus"
-family = "World 6"
 
 [[system]]
 repository = "SummoningWinBonusRepo"
-system = "Summoning"
 page = "Summoning"
 name = "Winner Bonus"
 strip = "<"
-family = "World 6"
 
 [[system]]
 repository = "SushiStationUpgradeRepo"
-system = "Sushi Station"
 page = "Sushi Station"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-family = "World 7"
 
 [[system]]
 repository = "LegendTalentRepo"
-system = "Legend Talents"
 page = "Legend Talents"
 curve = "bonusCurve"
 dollar = "dollarCurve"
 picture = "Legend Talent {#n}.png"
-family = "Talents"
 
 [[system]]
 repository = "GamingPaletteRepo"
-system = "Gaming Palette"
 page = "Gaming"
 curve = "bonusCurve"
-family = "World 5"
 
 [[system]]
 repository = "JellyUpgradeRepo"
-system = "Jelly Operation"
 page = "Jelly Operation"
-family = "World 7"
 
 [[system]]
 repository = "SailingArtifactRepo"
-system = "Artifacts"
 page = "Sailing"
 fixed = "qtyBonus"
 fixed_raw = true
 # The wiki files an artifact by the name of a drop (Genie Lamp) as "<name> (Sailing).png".
 picture = "{name} (Sailing).png|{name}.png"
-family = "World 5"
 
 [[system]]
 repository = "MonumentRewardRepo"
-system = "Monuments"
 page = "The Caverns"
 name = "{monumentName} Monument"
 curve = "bonusCurve"
 picture = "{monumentName} Monument Icon.png"
-family = "World 5"
 
 [[system]]
 repository = "JadeEmporiumUpgradeRepo"
-system = "Jade Emporium"
 page = "Sneaking"
-family = "World 6"
 
 [[system]]
 repository = "SneakingUpgradeRepo"
-system = "Sneaking"
 page = "Sneaking"
 curve = "bonusCurve"
 picture = "{name}.png"
-family = "World 6"
 
 [[system]]
 repository = "MeritocracyBonusRepo"
-system = "Meritocracy"
 page = "Meritocracy"
 name = "Meritocracy"
 fixed = "bonus"
-family = "World 6"
 
 [[system]]
 repository = "FarmingLandRankUpgradeRepo"
-system = "Land Ranks"
 page = "Farming"
 curve = "bonusCurve"
-family = "World 6"
 
 [[system]]
 repository = "MineheadOpponentRepo"
-system = "Minehead"
 page = "Minehead"
 fixed = "bonusAmount"
 picture = "Minehead {name}.png"
-family = "World 7"
 
 [[system]]
 repository = "BubbaUpgradeRepo"
-system = "Bubba"
 page = "Bubba"
-family = "World 7"
 
 [[system]]
 repository = "SpelunkingChapterRepo"
-system = "Spelunking Lore"
 page = "Spelunking"
 case = "title"
 curve = "bonuses[].bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "GameClassRepo"
-system = "Family Bonuses"
 page = "Family bonus"
 name = "{name} Family Bonus"
 case = "title"
 curve = "bonusCurve"
 second = "secondCurve"
-family = "Talents"
 
 [[system]]
 repository = "BribeRepo"
-system = "Bribes"
 page = "Bribes"
 picture = "{name}.png"
-family = "World 1"
 
 [[system]]
 repository = "LabChipRepo"
-system = "Lab Chips"
 page = "Laboratory"
 fixed = "baseValue"
 picture = "Lab - {name}.png"
-family = "World 4"
 
 [[system]]
 repository = "HoleMeasurementRepo"
-system = "Measurements"
 page = "The Caverns"
 name = "Measurement"
 curve = "bonusCurve"
-family = "World 5"
 
 [[system]]
 repository = "EquipmentSetRepo"
-system = "Equipment Sets"
 page = "Equipment Sets"
 case = "title"
 fixed = "bonusValue"
-family = "Equipment"
 
 [[system]]
 repository = "CosmoUpgradeRepo"
-system = "Cosmo Upgrades"
 page = "The Caverns"
 curve = "bonusCurve"
-family = "World 5"
 
 [[system]]
 repository = "CoveUpgradeRepo"
-system = "Cove"
 page = "The Caverns"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-family = "World 5"
 
 [[system]]
 repository = "BolaiaStudyRepo"
-system = "Bolaia Studies"
 page = "The Caverns"
 name = "Bolaia Study"
-family = "World 5"
 
 [[system]]
 repository = "MineheadUpgradeRepo"
-system = "Minehead"
 page = "Minehead"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-family = "World 7"
 
 [[system]]
 repository = "GuildBonusRepo"
-system = "Guild Bonuses"
 page = "Guild Bonuses"
 curve = "bonusCurve"
 picture = "{name}.png"
-family = "Account"
 
 [[system]]
 repository = "GambitBonusRepo"
-system = "Gambit"
 page = "The Caverns"
 name = "Gambit Bonus"
-family = "World 5"
 
 [[system]]
 repository = "CardSetBonusRepo"
-system = "Card Sets"
 page = "Cards"
 name = "Card Set Bonus"
-family = "Cards"
 
 [[system]]
 repository = "AtomColliderRepo"
-system = "Atom Collider"
 page = "Atom Collider"
 curve = "bonusCurve"
 picture = "{name}.png"
-family = "World 3"
 
 [[system]]
 repository = "GamingUpgradeRepo"
-system = "Gaming Fertilizer"
 page = "Gaming"
 picture = "Gaming Fertilizer {#n}.png"
-family = "World 5"
 
 [[system]]
 repository = "GamingShopUpgradeRepo"
-system = "Gaming"
 page = "Gaming"
 curve = "bonusCurve"
 picture = "Gaming Imports {name}.png"
-family = "World 5"
 
 [[system]]
 repository = "MsaBonusFacts"
-system = "Gaming"
 page = "Gaming"
 name = "MSA Bonus"
-family = "World 5"
 
 [[system]]
 repository = "DivinityGodRepo"
-system = "Divinity"
 page = "Divinity"
 curve = "passiveCurve@grantedPassive,blessingCurve@blessingBonus"
 picture = "{name}.png"
-family = "World 5"
 
 [[system]]
 repository = "LampWishRepo"
-system = "The Lamp"
 page = "The Caverns"
 marks = "markCurves"
-family = "World 5"
 
 [[system]]
 repository = "FarmingCropScientistRepo"
-system = "Crop Scientist"
 page = "Farming"
 name = "Crop Scientist"
-family = "World 6"
 
 [[system]]
 repository = "EmperorBonusRepo"
-system = "Emperor"
 page = "Emperor"
 name = "Emperor Bonus"
 curve = "bonusCurve"
 counter = "award"
-family = "World 6"
 
 [[system]]
 repository = "ConstructionShrineRepo"
-system = "Shrines"
 page = "Construction"
 curve = "bonusCurve"
 cut_from = "AFK Time to next Lv"
 picture = "{name}.png"
-family = "World 3"
 
 [[system]]
 repository = "BigFishBonusRepo"
-system = "Big Fish"
 page = ""
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "FarmingStickerRepo"
-system = "Stickers"
 page = "Farming"
 curve = "bonusCurve"
 counter = "sticker"
-family = "World 6"
 
 [[system]]
 repository = "ZenithMarketUpgradeRepo"
-system = "Zenith Market"
 page = "Zenith Market"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "MenagerieBoostRepo"
-system = "Luminous Menagerie"
 page = "Luminous Menagerie"
 name = "Menagerie Boost {position+1}"
 curve = "perLevel"
 picture = "Menagerie Boost {position+1}.png"
-family = "World 7"
 
 # Bonuses the game names nowhere (overrides/names/named_bonuses.toml): each
 # row carries its own system, page and family.
@@ -703,262 +566,194 @@ family = "{family}"
 
 [[system]]
 repository = "FarmingMarketUpgradeRepo"
-system = "Farming Market"
 page = "Farming"
 case = "title"
 curve = "bonusCurve"
-family = "World 6"
 
 [[system]]
 repository = "BellBonusRepo"
-system = "The Bell"
 page = "The Caverns"
 name = "Bell Bonus"
 curve = "bonusCurve"
-family = "World 5"
 
 [[system]]
 repository = "OrbletMarketUpgradeRepo"
-system = "Orblet Market"
 page = "Orblet"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "PoppyBonusRepo"
-system = "Poppy"
 page = "Poppy"
 name = "Poppy Bonus"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "DungeonItemRepo"
-system = "RNG Items"
 page = "Dungeons"
 case = "title"
 curve = "bonusCurve"
 offset = -1
 picture = "{name}.png"
-family = "World 1"
 
 [[system]]
 repository = "DungeonPassiveRepo"
-system = "Passive Stats"
 page = "Dungeons"
 name = "{passives[].effect}"
 text = "+{#a}{passives[].unit} {passives[].effect}"
 curve = "passives[].bonusCurve"
-family = "World 1"
 
 [[system]]
 repository = "DungeonFlurboShopRepo"
-system = "Flurbo Shop"
 page = "Dungeons"
 name = "{displayName}"
-family = "World 1"
 
 [[system]]
 repository = "OrionBonusRepo"
-system = "Orion"
 page = "Orion"
 name = "Orion Bonus"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "CoralKidUpgradeRepo"
-system = "Coral Kid"
 page = "Coral Reef"
 name = "Coral Kid"
 curve = "bonus.bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "DancingCoralUpgradeRepo"
-system = "Dancing Coral"
 page = "Coral Reef"
 name = "Dancing Coral"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "BellMethodRepo"
-system = "The Bell"
 page = "The Caverns"
 name = "Bell Method"
-family = "World 5"
 
 [[system]]
 repository = "SaltLickRepo"
-system = "Salt Lick"
 page = "Salt Lick"
 name = "{displayName}"
 curve = "bonusCurve"
-family = "World 3"
 
 [[system]]
 repository = "HarpStringRepo"
-system = "The Harp"
 page = "The Caverns"
 name = "Harp String"
-family = "World 5"
 
 [[system]]
 repository = "TomeBonusRepo"
-system = "Tome"
 page = "Tome"
 name = "Tome Bonus"
-family = "Account"
 
 [[system]]
 repository = "SpelunkingElixirRepo"
-system = "Elixirs"
 page = "Spelunking"
 name = "Elixir"
-family = "World 7"
 
 [[system]]
 repository = "LabBonusRepo"
-system = "Laboratory"
 page = "Laboratory"
 picture = "{name} Lab Bonus.png"
-family = "World 4"
 
 [[system]]
 repository = "LabJewelRepo"
-system = "Lab Jewels"
 page = "Laboratory"
 fixed = "bonusGiven"
 fixed_raw = true
 picture = "Console Jewel {name}.png"
-family = "World 4"
 
 [[system]]
 repository = "AlchemySigilRepo"
-system = "Sigils"
 page = "Alchemy"
 case = "title"
 tiers = "unlockBonus,boostBonus,level2Bonus,level3Bonus,level4Bonus"
 picture = "{name} Alchemy Sigil.png"
-family = "World 2"
 
 [[system]]
 repository = "BreedingUpgradeRepo"
-system = "Breeding Upgrades"
 page = "Breeding"
 name = "{upgradeName}"
-family = "World 4"
 
 [[system]]
 repository = "BreedingArenaBonusRepo"
-system = "Pet Arena"
 page = "Breeding"
 name = "Arena Bonus"
-family = "World 4"
 
 [[system]]
 repository = "RoyalStatueRepo"
-system = "Royal Statues"
 page = "Royal Guardian"
 name = "{name}"
 curve = "bonusCurve"
-family = "World 7"
 
 [[system]]
 repository = "EquinoxChallengeRepo"
-system = "Equinox Clouds"
 page = "Equinox"
 name = "Equinox Cloud"
-family = "World 3"
 
 [[system]]
 repository = "JellyObstructionRepo"
-system = "Jelly Operation"
 page = "Jelly Operation"
 fixed = "bonusAmount"
-family = "World 7"
 
 [[system]]
 repository = "BreedingPetRepo"
-system = "Shiny Pets"
 page = "Breeding"
 name = "Shiny {displayName}"
 curve = "shinyBonus.bonusCurve"
-family = "World 4"
 
 [[system]]
 repository = "TaskShopUpgradeRepo"
-system = "Merit Shops"
 page = "Tasks"
 name = "Merit Shop"
-family = "Account"
 
 [[system]]
 repository = "GemShopItemRepo"
-system = "Gem Shop"
 page = "Gem Shop"
 name = "{shopName}"
 case = "title"
-family = "Account"
 
 [[system]]
 repository = "KillroySkullShopRepo"
-system = "Skull Shop"
 page = "Killroy"
 name = "Skull Shop"
 curve = "bonus.bonusCurve"
 counter = "purchase"
-family = "World 2"
 
 [[system]]
 repository = "EquinoxUpgradeRepo"
-system = "Equinox"
 page = "Equinox"
 name = "{name}"
 curve = "bonusPerLevel"
 cut_from = "Total Bonus"
-family = "World 3"
 
 [[system]]
 repository = "ConstructionBuildingRepo"
-system = "Construction"
 page = "Construction"
 name = "{name}"
 curve = "bonusIncrement[0]"
-family = "World 3"
 
 [[system]]
 repository = "SailingCaptainBonusRepo"
-system = "Captains"
 page = "Sailing"
 name = "Captain Bonus"
-family = "World 5"
 
 [[system]]
 repository = "ClamworksPromotionRepo"
-system = "The Clamworks"
 page = "The Clamworks"
 name = "Clamworks {index}"
-family = "World 7"
 
 [[system]]
 repository = "FractalIslandBonusFacts"
-system = "Island Expeditions"
 page = "Island Expeditions"
 name = "Fractal Island"
-family = "World 2"
 
 [[system]]
 repository = "TomeEpilogueBonusRepo"
-system = "Tome Epilogue"
 page = "The Tome"
 name = "Tome Epilogue {index+1}"
-family = "World 4"
 
 [[system]]
 repository = "CookingMasteryRepo"
-system = "Cooking Mastery"
 page = "Cooking"
 case = "title"
-family = "World 4"

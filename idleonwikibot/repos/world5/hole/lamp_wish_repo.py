@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 def wish_values() -> dict[int, list[float]]:
@@ -20,7 +21,7 @@ class LampWishRepo(Repository[LampWish]):
     marks (``{}~`` or ``#$``, in that order) as so much per level of the wish."""
 
     sections = ("LampWishes",)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Lamp")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

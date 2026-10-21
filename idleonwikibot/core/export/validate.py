@@ -71,6 +71,16 @@ def _load(path: Path) -> Any | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _filed(root: Path, folder: str, name: str) -> Path:
+    """``<root>/<folder>/<name>.json``, or the one file of that name anywhere
+    under ``root``: a reference written before a repository moved folder."""
+    path = root / folder / f"{name}.json"
+    if path.is_file() or not root.is_dir():
+        return path
+    found = sorted(root.rglob(f"{name}.json"))
+    return found[0] if len(found) == 1 else path
+
+
 def compare_repo(
     name: str,
     category: str,
@@ -81,9 +91,9 @@ def compare_repo(
     """Compare one repository's keyed and ordered exports."""
     result = RepoComparison(repo=name)
 
-    old_keyed = _load(old_root / "repo" / category / f"{name}.json")
+    old_keyed = _load(_filed(old_root / "repo", category, name))
     new_keyed = _load(new_root / "repo" / category / f"{name}.json")
-    old_list = _load(old_root / "list" / category / f"{name}.json")
+    old_list = _load(_filed(old_root / "list", category, name))
     new_list = _load(new_root / "list" / category / f"{name}.json")
 
     if old_keyed is None and old_list is None:

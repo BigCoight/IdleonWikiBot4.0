@@ -7,6 +7,7 @@ from idleonwikibot.models.misc.scene_monster import SceneMonster
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.places import Place
 
 
 class SceneMonsterRepo(Repository[SceneMonster]):
@@ -17,7 +18,7 @@ class SceneMonsterRepo(Repository[SceneMonster]):
     index itself. A scene with no map of its own (the tutorial, the player
     select) adds nothing.
     """
-    category = "Misc"
+    place = Place("Maps", plumbing=True)
 
     layouts: MapLayoutRepo
     maps: MapRepo

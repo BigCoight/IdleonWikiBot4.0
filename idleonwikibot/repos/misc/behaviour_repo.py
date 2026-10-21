@@ -11,6 +11,7 @@ from idleonwikibot.models.misc.behaviour import (
     BehaviourSetting,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BehaviourRepo(Repository[Behaviour]):
@@ -28,7 +29,7 @@ class BehaviourRepo(Repository[Behaviour]):
     """
 
     sections = ("_behaviours",)
-    category = "Misc"
+    place = Place("Game Lists")
 
     def build(self) -> None:
         for row in self.section("_behaviours"):

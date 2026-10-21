@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world5.hole.cove_upgrade import CoveUpgrade
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.places import Place
 
 #: The `RandoListo2` entries, by their names in
 #: `overrides/tables/randolisto2.toml`.
@@ -23,7 +24,7 @@ class CoveUpgradeRepo(Repository[CoveUpgrade]):
     """
 
     sections = ("RandoListo2",)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Cove")
 
     rando: RandoListo2Repo
 

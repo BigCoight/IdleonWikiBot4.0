@@ -14,6 +14,7 @@ from idleonwikibot.facts.world1.forge_card_drop import (
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "forge"
@@ -34,7 +35,7 @@ class ForgeCardDropRepo(Repository[ForgeCardDrop]):
     """
 
     sections = ("RANDOlist",)
-    category = "Worlds/1"
+    place = Place("Forge")
 
     lists: RandoListRepo
 

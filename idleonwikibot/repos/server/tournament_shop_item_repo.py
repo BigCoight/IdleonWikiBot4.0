@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.server.tournament_shop_item import TournamentShopItem
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The section the server pass writes the tournament document as.
 TOURNAMENT = "_server_tournament"
@@ -37,7 +38,7 @@ class TournamentShopItemRepo(Repository[TournamentShopItem]):
     """
 
     sections = (TOURNAMENT, "CompanionDB")
-    category = "Server"
+    place = Place("Server")
 
     def build(self) -> None:
         payload = self.section(TOURNAMENT)

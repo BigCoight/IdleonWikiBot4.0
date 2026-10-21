@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.misc.game_attribute import GameAttribute, GameAttributeEntry
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: How a map's pairs arrive from the container, and the two fields each carries.
 MAP_ELEMENT = "MbsMapElement"
@@ -25,7 +26,7 @@ class GameAttributeRepo(Repository[GameAttribute]):
     """
 
     sections = ("_gameattributes",)
-    category = "Misc"
+    place = Place("Game Lists")
 
     def build(self) -> None:
         for row in self.section("_gameattributes"):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.character_slot import CharacterSlot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The game's "this slot never opens by level". Not a level.
 NEVER = 99999
@@ -17,7 +18,7 @@ class CharacterSlotRepo(Repository[CharacterSlot]):
     """
 
     sections = ("NewCharLvReq",)
-    category = "Misc"
+    place = Place("Character Slots")
 
     def build(self) -> None:
         for index, value in enumerate(self.section()):

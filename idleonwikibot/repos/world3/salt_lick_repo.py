@@ -6,6 +6,7 @@ from idleonwikibot.models.world3.salt_lick import SaltLick
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class SaltLickRepo(Repository[SaltLick]):
@@ -18,7 +19,7 @@ class SaltLickRepo(Repository[SaltLick]):
     """
 
     sections = ("SaltLicks",)
-    category = "Worlds/3"
+    place = Place("Construction", "Salt Lick")
 
     def build(self) -> None:
         names = Loader.for_version(self.version).get(DisplayNameRepo)

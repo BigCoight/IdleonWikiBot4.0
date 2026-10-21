@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The section the server pass writes the recorded lines as.
 HISTORY = "_server_leaderboard_history"
@@ -19,7 +20,7 @@ class LeaderboardHistoryRepo(Repository[LeaderboardHistory]):
     """
 
     sections = (HISTORY,)
-    category = "Server"
+    place = Place("Server")
 
     def build(self) -> None:
         pets = self.section(HISTORY)["pets"]

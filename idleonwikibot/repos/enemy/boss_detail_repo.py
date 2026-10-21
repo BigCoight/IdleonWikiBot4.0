@@ -8,6 +8,7 @@ from idleonwikibot.models.enemy.boss_details import BossAttack, BossDetails
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import boss_attacks, bosses, difficulties
+from idleonwikibot.repos.places import Place
 
 #: Lists at the start of a boss's row, one per statistic, each holding the three
 #: difficulties in order.
@@ -30,7 +31,7 @@ class BossDetailRepo(Repository[BossDetails]):
     """
 
     sections = ("BossDetails",)
-    category = "Enemies"
+    place = Place("Bosses")
     names_from = NameSource.MONSTER
 
     def build(self) -> None:

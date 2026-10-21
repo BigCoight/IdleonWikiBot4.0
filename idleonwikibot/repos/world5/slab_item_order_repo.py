@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world5.slab_item import SlabItem
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class SlabItemOrderRepo(Repository[SlabItem]):
@@ -21,7 +22,7 @@ class SlabItemOrderRepo(Repository[SlabItem]):
     """
 
     sections = ("SlabItemSort",)
-    category = "Worlds/5"
+    place = Place("The Slab")
     names_from = NameSource.ITEM
 
     def build(self) -> None:

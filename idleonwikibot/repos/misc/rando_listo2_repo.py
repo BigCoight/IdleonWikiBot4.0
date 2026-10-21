@@ -17,6 +17,7 @@ from __future__ import annotations
 import typing
 
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 
 class RandoListo2Repo(RandoListRepo):
@@ -27,5 +28,5 @@ class RandoListo2Repo(RandoListRepo):
     """
 
     sections = ("RandoListo2",)
-    category = "Misc"
+    place = Place("Game Lists")
     names_override: typing.ClassVar[str] = "randolisto2"

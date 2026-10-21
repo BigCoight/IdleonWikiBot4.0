@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.dungeons.dungeon_room import DungeonRoom
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Positions of a `DungPlatforms` row the repository reads itself; the model
 #: binds the rest.
@@ -30,7 +31,7 @@ class DungeonRoomRepo(Repository[DungeonRoom]):
     """
 
     sections = ("DungPlatforms",)
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.meritocracy_bonus import MeritocracyBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of `NinjaInfo` holding the bonuses, three values to a bonus.
 BONUSES = 41
@@ -18,7 +19,7 @@ class MeritocracyBonusRepo(Repository[MeritocracyBonus]):
     """
 
     sections = ("NinjaInfo",)
-    category = "Misc"
+    place = Place("Meritocracy")
 
     def build(self) -> None:
         entries = self.section()

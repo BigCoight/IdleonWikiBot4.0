@@ -102,7 +102,8 @@ class TableLabels:
     #: One line saying what a row is, for the model's docstring.
     about: str = ""
     area: str = "misc"
-    category: str = ""
+    #: The repository's system, as ``places.toml`` lists it.
+    system: str = ""
     #: The field rows are keyed on; empty keys them by position.
     key: str = ""
     width: int = 0
@@ -151,7 +152,7 @@ def from_json(payload: dict[str, Any]) -> TableLabels:
             section=str(payload["section"]),
             about=str(payload.get("about", "")).strip(),
             area=str(payload.get("area", "misc")).strip(),
-            category=str(payload.get("category", "")).strip(),
+            system=str(payload.get("system", "")).strip(),
             key=str(payload.get("key", "")),
             width=int(payload.get("width", 0)),
             columns=columns,

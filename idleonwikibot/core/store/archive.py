@@ -50,14 +50,15 @@ from idleonwikibot.core.store import signpost
 from idleonwikibot.core.store.blobs import BlobStore
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.repos.places import key_of
 from idleonwikibot.repos.renamed import current_keyed
 
 #: Where a picture of an item goes, and a picture of a monster. These are
-#: `ItemDetailRepo.category` and `MonsterRepo.category`, written out rather
+#: `ItemDetailRepo`'s and `MonsterRepo`'s export folders, written out rather
 #: than imported: reaching for those two classes here would pull the whole
 #: repository package into the archive for two strings, and a capture is
 #: read long after the code that built it.
-ITEM_CATEGORY = "Item"
+ITEM_CATEGORY = "Items"
 ENEMY_CATEGORY = "Enemies"
 
 #: Where a monster's sprite sheet and the animations cut from it live, under
@@ -198,14 +199,14 @@ class ArchivedVersion:
         if not self.holds(Artefact.DATA):
             return {}
         data = self.read(Artefact.DATA)
-        rows = data.get("Misc/AssetRepo", {})
+        rows = data.get(key_of("AssetRepo"), {})
         if not isinstance(rows, dict):
             return {}
-        monsters = set(data.get("Enemies/MonsterRepo", {}))
-        items = data.get("Item/ItemDetailRepo", {})
+        monsters = set(data.get(key_of("MonsterRepo"), {}))
+        items = data.get(key_of("ItemDetailRepo"), {})
         worlds = _worlds(data)
         keys = _monster_keys(data)
-        companions = set(data.get("Misc/CompanionRepo", {}))
+        companions = set(data.get(key_of("CompanionRepo"), {}))
         bindings = bound_asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
@@ -252,7 +253,7 @@ class ArchivedVersion:
         """
         if not self.holds(Artefact.DATA):
             return {}
-        rows = self.read(Artefact.DATA).get("Misc/AssetRepo", {})
+        rows = self.read(Artefact.DATA).get(key_of("AssetRepo"), {})
         if not isinstance(rows, dict):
             return {}
         return {
@@ -676,7 +677,7 @@ def _monster_keys(data: dict[str, Any]) -> dict[str, str]:
     `sprite_groups` is written against -- `Pet0` rather than `Squirrel`, because
     a registration key is stable across the renames a display name goes through.
     """
-    rows = data.get("Enemies/MonsterRepo", {})
+    rows = data.get(key_of("MonsterRepo"), {})
     if not isinstance(rows, dict):
         return {}
     return {
@@ -699,7 +700,7 @@ def _worlds(data: dict[str, Any]) -> dict[str, str]:
     in the data, and inventing one from the shape of their ids would be a guess
     that reads as a fact.
     """
-    rows = data.get("Enemies/MonsterMapRepo", {})
+    rows = data.get(key_of("MonsterMapRepo"), {})
     if not isinstance(rows, dict):
         return {}
     return {
@@ -752,15 +753,16 @@ def _row_category(
 
 
 def _category_of(repo: str, by_name: Any) -> str:
-    """The export category of a repository named in a family binding.
+    """The export folder of a repository named in a family binding.
 
-    Falls back to `Misc` for a binding naming a repository that no longer
+    Falls back to `General` for a binding naming a repository that no longer
     exists. That is a real state -- a binding outlives a rename -- and it is
     already reported by the loader; failing the whole image export over it would
     lose 17,440 pictures to one stale line of TOML.
     """
+    from idleonwikibot.repos.places import folder_of
+
     try:
-        category: str = by_name(repo).category
+        return folder_of(by_name(repo))
     except (KeyError, ValueError):
-        return "Misc"
-    return category
+        return "General"

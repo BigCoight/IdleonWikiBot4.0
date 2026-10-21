@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.justice_case import JusticeCase
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The cases, and the names of the people who bring them.
@@ -23,7 +24,7 @@ class JusticeCaseRepo(Repository[JusticeCase]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = entries(self, CASES, NPCS)

@@ -12,6 +12,7 @@ from idleonwikibot.repos.misc.companion_bundle_repo import CompanionBundleRepo
 from idleonwikibot.repos.misc.companion_odds_facts import CompanionOddsFacts
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class CompanionRepo(Repository[Companion]):
@@ -35,7 +36,7 @@ class CompanionRepo(Repository[Companion]):
 
     sections = ("CompanionDB",)
     columns_from = "CompanionDB"
-    category = "Misc"
+    place = Place("Pets")
     names_from = NameSource.MONSTER
 
     pools: CompanionPoolRepo

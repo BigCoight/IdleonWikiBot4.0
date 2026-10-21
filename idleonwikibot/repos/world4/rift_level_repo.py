@@ -10,6 +10,7 @@ from idleonwikibot.facts.world7.table_rules import RIFT_RULES
 from idleonwikibot.models.world4.rift_level import RiftBonusDetail, RiftLevel
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
 
 MOB, HEALTH, TASK, BONUS = "Mob", "mobHP", "Task", "riftBonus"
@@ -36,7 +37,7 @@ class RiftLevelRepo(Repository[RiftLevel]):
     """One row per Rift level, keyed by the level from 1, to the level whose task cannot be done."""
 
     sections = ("RiftStuff",)
-    category = "Worlds/4"
+    place = Place("Rift")
 
     def build(self) -> None:
         rules = self.rules(RIFT_RULES)
@@ -67,7 +68,7 @@ class RiftBonusDetailRepo(Repository[RiftBonusDetail]):
     """One row per Rift bonus, keyed by its name, in the game's order."""
 
     sections = ("RiftStuff",)
-    category = "Worlds/4"
+    place = Place("Rift")
 
     bonuses: RiftBonusRepo
 

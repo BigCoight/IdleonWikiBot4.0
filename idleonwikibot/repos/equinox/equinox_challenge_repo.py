@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.equinox.equinox_challenge import EquinoxChallenge
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class EquinoxChallengeRepo(Repository[EquinoxChallenge]):
     sections = ("DreamChallenge",)
-    category = "Misc/Equinox"
+    place = Place("Equinox", "Equinox Clouds")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

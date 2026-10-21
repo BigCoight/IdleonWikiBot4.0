@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.gaming_upgrade import GamingUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class GamingUpgradeRepo(Repository[GamingUpgrade]):
     sections = ("GamingUpgrades",)
-    category = "Worlds/5"
+    place = Place("Gaming", "Gaming Fertilizer")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

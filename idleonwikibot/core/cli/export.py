@@ -41,6 +41,7 @@ from idleonwikibot.core.export.validate import compare_repo, render
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.sweep import before_renumbering
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -164,7 +165,7 @@ def run_validate(args: argparse.Namespace) -> int:
         repo_class.load(version)
         results.append(
             compare_repo(
-                repo_class.__name__, repo_class.category, args.reference, new_root
+                repo_class.__name__, folder_of(repo_class), args.reference, new_root
             )
         )
     print(render(results))

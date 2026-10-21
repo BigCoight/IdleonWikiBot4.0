@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.hint import Hint
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class HintRepo(Repository[Hint]):
     sections = ("Hints",)
-    category = "Misc"
+    place = Place("Hints")
 
     def build(self) -> None:
         for world, in_world in enumerate(self.section()):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bravery_line import BraveryLine
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The lines said when a run is lost, and when it is fled.
@@ -18,7 +19,7 @@ class BraveryLineRepo(Repository[BraveryLine]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = entries(self, DEFEAT, FLED)

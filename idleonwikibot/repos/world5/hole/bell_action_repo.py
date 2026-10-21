@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.bell_actions import BELL_ACTIONS
 from idleonwikibot.models.world5.hole.bell import BellAction
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BellActionRepo(Repository[BellAction]):
@@ -15,7 +16,7 @@ class BellActionRepo(Repository[BellAction]):
     chance, moves with the methods unlocked and is left out, its ``%`` kept.
     """
 
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Bell")
 
     def build(self) -> None:
         found = self.fact(BELL_ACTIONS)

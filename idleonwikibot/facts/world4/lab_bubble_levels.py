@@ -16,6 +16,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.places import Place
 
 
 class LabBubbleLevelsRecord(Model):
@@ -54,5 +55,5 @@ LAB_BUBBLE_LEVELS = Fact(
                "below_level": Number(1, 1e9), "node": Int(0, 999)},
     ),
     gives=LabBubbleLevelsRecord,
-    publish=OneRow("bubbles", category="Worlds/4"),
+    publish=OneRow("bubbles", place=Place("Laboratory")),
 )

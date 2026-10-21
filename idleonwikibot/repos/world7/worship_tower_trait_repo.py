@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.worship_tower_trait import WorshipTowerTrait
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class WorshipTowerTraitRepo(Repository[WorshipTowerTrait]):
@@ -15,7 +16,7 @@ class WorshipTowerTraitRepo(Repository[WorshipTowerTrait]):
     """
 
     sections = ("TDtraits",)
-    category = "Worlds/7"
+    place = Place("Worship")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

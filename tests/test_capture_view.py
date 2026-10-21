@@ -23,6 +23,7 @@ from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write, writt
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.tiny_cog_roll import _record
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
+from idleonwikibot.repos.places import Place
 
 #: A small bundle: a function with a roll in it.
 SOURCE = (
@@ -152,7 +153,7 @@ TINY_COG_ROLL_122 = Fact(
         record=_record,
     ),
     gives=TinyCogRoll,
-    publish=OneRow("tiny_cogs", category="Worlds/3"),
+    publish=OneRow("tiny_cogs", place=Place("Construction")),
 )
 
 

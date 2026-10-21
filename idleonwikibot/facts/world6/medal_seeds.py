@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
+from idleonwikibot.repos.places import Place
 
 MEDAL_SEEDS = Fact(
     name="medal_seeds",
@@ -34,5 +35,5 @@ MEDAL_SEEDS = Fact(
         holes={"cap": Int(1, 1000), "tunnel": Int(0, 100), "levelled": Int(1, 100), "medal": Int(0, 100)},
     ),
     gives=MedalSeeds,
-    publish=OneRow("medal_seeds", category="Worlds/6"),
+    publish=OneRow("medal_seeds", place=Place("Farming")),
 )

@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.hole_rules import HoleRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "hole"
@@ -19,7 +20,7 @@ class HoleRulesRepo(Repository[HoleRules]):
     """
 
     sections = ("HolesInfo",)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns")
 
     def build(self) -> None:
         self.add(

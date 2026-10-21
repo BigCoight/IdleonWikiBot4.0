@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.named_bonus import NamedBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 
 class NamedBonusRepo(Repository[NamedBonus]):
@@ -16,7 +17,7 @@ class NamedBonusRepo(Repository[NamedBonus]):
     """
 
     sections = ()
-    category = "Misc"
+    place = Place("Bonus Index")
     source = "hand"
 
     def build(self) -> None:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.menagerie import MenagerieMission
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the missions, one value each, by the
 #: mission's place in the game's order.
@@ -20,7 +21,7 @@ class MenagerieMissionRepo(Repository[MenagerieMission]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Luminous Menagerie")
 
     def build(self) -> None:
         section = self.section()

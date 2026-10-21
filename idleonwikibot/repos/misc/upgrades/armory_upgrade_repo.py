@@ -8,6 +8,7 @@ from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding the order the Armory's shelves draw
 #: upgrades in. The developer's notes: `/43 - Royal Armory order of upgrades/`.
@@ -25,7 +26,7 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
 
     sections = ("ArmoryUpg", "Research")
     columns_from = "ArmoryUpg"
-    category = "Worlds/7"
+    place = Place("Royal Armory")
     row_model: type[TieredUpgrade] = ArmoryUpgrade
 
     def build(self) -> None:

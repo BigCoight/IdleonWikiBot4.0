@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.sneaking_mastery import SneakingMastery
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry holding the lines, by its name in
 #: `overrides/tables/randolist.toml`.
@@ -20,7 +21,7 @@ class SneakingMasteryRepo(Repository[SneakingMastery]):
     """
 
     sections = ()
-    category = "Worlds/6"
+    place = Place("Sneaking")
 
     randolist: RandoListRepo
 

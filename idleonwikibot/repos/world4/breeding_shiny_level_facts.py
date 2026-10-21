@@ -10,6 +10,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
 from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_shiny_level import BreedingShinyLevel
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE, ASKED = "SpecialPassives", "REQ"
 
@@ -24,7 +25,7 @@ class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):
     ``"REQ"`` reads the pet's current level through ``Breeding("SpecialPassives",
     "Lv")``, which is bound to the level below the one reached.
     """
-    category = "Worlds/4"
+    place = Place("Breeding")
     #: A build before the Menagerie has no ``menagerie_max_levels``.
     facts_optional = True
 

@@ -29,12 +29,15 @@ import time
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.locate import Definition, find_definitions
+
+if TYPE_CHECKING:
+    from idleonwikibot.repos.places import Place
 
 #: The section the records are written to, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -99,8 +102,8 @@ class OneRow:
 
     #: The row's key.
     key: str
-    #: Where the export files it, e.g. ``"Worlds/3"``.
-    category: str
+    #: Its system, which also says where the export files it.
+    place: Place
     name: str | None = None
 
 

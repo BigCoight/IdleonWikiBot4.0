@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.birthday_gift import BIRTHDAY_GIFT
 from idleonwikibot.models.talent.birthday_gift_drop import BirthdayGiftDrop
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The draw runs from 0 to this.
 DRAW = 100.0
@@ -17,7 +18,7 @@ class BirthdayGiftDropFacts(Repository[BirthdayGiftDrop]):
     width over 100, the last band running to 100.
     """
 
-    category = "Talents"
+    place = Place("Events")
 
     def build(self) -> None:
         found = self.fact(BIRTHDAY_GIFT)

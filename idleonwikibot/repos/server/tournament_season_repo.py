@@ -7,6 +7,7 @@ from typing import Any
 
 from idleonwikibot.models.server.tournament_season import TournamentSeason
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.tournament_shop_history_repo import HISTORY
 
 
@@ -23,7 +24,7 @@ class TournamentSeasonRepo(Repository[TournamentSeason]):
     """
 
     sections = (HISTORY,)
-    category = "Server"
+    place = Place("Server")
 
     def build(self) -> None:
         seen: dict[int, dict[str, Any]] = {}

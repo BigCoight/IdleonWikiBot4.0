@@ -37,7 +37,7 @@ that changed, keeps a hand-written `build()`, and records a rename in
 ## Or let the command write the first draft
 
 ```bash
-python -m idleonwikibot new-repo JadeEmporiumUpgrade --section JadeUpg --area world6 --category Worlds/6
+python -m idleonwikibot new-repo JadeEmporiumUpgrade --section JadeUpg --area world6 --place Sneaking
 ```
 
 It reads the real section, takes row 0, and writes the model, the repository and
@@ -188,7 +188,7 @@ from idleonwikibot.repos.base import Repository
 
 class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
     sections = ("JadeUpg",)
-    category = "Worlds/6"
+    place = Place("Sneaking", "Jade Emporium")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):
@@ -277,7 +277,7 @@ Build with `from_entry`, which also takes values that are not in the entry itsel
 # idleonwikibot/repos/item.py
 class ItemDetailRepo(Repository[ItemDetail]):
     sections = ITEM_SECTIONS
-    category = "Item"
+    place = Place("Items")
 
     def build(self) -> None:
         for section_name in self.sections:
@@ -458,7 +458,7 @@ TINY_COG_ROLL = Fact(
         record=_record,
     ),
     gives=TinyCogRoll,
-    publish=OneRow("tiny_cogs", category="Worlds/3"),
+    publish=OneRow("tiny_cogs", place=Place("Construction")),
 )
 ```
 
@@ -501,7 +501,7 @@ python -m idleonwikibot extract --version 1.22 --facts-only --only tiny_cog_roll
 python -m idleonwikibot export --version 1.22 --only TinyCogRollFacts
 ```
 
-writes `exported/1.22/repo/Worlds/3/TinyCogRollFacts.json`:
+writes `exported/1.22/repo/World 3/Construction/TinyCogRollFacts.json`:
 
 ```json
 {
@@ -529,7 +529,7 @@ build older than the fact.
 class TinyCogBonusFacts(Repository[TinyCogBonus]):
     """One row per kind and tier, keyed ``kind:tier``, every tier the roll can give."""
 
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         fact, roll = self.fact(TINY_COG_BONUS), self.fact(TINY_COG_ROLL)

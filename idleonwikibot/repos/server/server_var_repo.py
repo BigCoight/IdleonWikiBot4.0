@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.server.server_var import ServerVar
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The section the server pass writes the `_vars` document as.
 VARS = "_server_vars"
@@ -13,7 +14,7 @@ class ServerVarRepo(Repository[ServerVar]):
     """Every server variable, keyed by its name, as the server last held it for this build."""
 
     sections = (VARS,)
-    category = "Server"
+    place = Place("Server")
 
     def build(self) -> None:
         payload = self.section()

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 #: The entry of `Research` holding the order the interface lists upgrades in.
@@ -23,7 +24,7 @@ class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):
 
     sections = ("SushiUPG", "Research")
     columns_from = "SushiUPG"
-    category = "Worlds/7"
+    place = Place("Sushi Station")
 
     fills: SushiUpgradeFillsRepo
 

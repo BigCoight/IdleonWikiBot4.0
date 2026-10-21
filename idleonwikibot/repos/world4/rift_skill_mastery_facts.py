@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world4.skill_mastery import SKILL_MASTERY
 from idleonwikibot.models.world4.rift_skill_mastery import RiftSkillMastery
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class RiftSkillMasteryFacts(Repository[RiftSkillMastery]):
@@ -13,7 +14,7 @@ class RiftSkillMasteryFacts(Repository[RiftSkillMastery]):
     One row per skill the Rift's screen can select and per line, as the
     extract stage ran the Rift's drawing for it.
     """
-    category = "Worlds/4"
+    place = Place("Rift", "Skill Mastery")
 
     def build(self) -> None:
         found = self.fact(SKILL_MASTERY)

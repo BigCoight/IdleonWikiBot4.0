@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.steam_achievement import SteamAchievementReward
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class SteamAchievementRewardRepo(Repository[SteamAchievementReward]):
@@ -16,7 +17,7 @@ class SteamAchievementRewardRepo(Repository[SteamAchievementReward]):
     """
 
     sections = ("SteamAchieves",)
-    category = "Misc"
+    place = Place("Achievements")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

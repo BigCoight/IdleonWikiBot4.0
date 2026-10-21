@@ -9,6 +9,7 @@ from idleonwikibot.models.world4.cooking_ribbon import CookingRibbon
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 
 
@@ -28,7 +29,7 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/4"
+    place = Place("Cooking")
 
     sets: EquipmentSetRepo
     dreams: EquinoxChallengeRepo

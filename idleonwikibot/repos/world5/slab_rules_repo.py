@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world5.slab_rules import SlabRules
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "slab"
@@ -20,7 +21,7 @@ class SlabRulesRepo(Repository[SlabRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Worlds/5"
+    place = Place("The Slab")
 
     def build(self) -> None:
         self.add(

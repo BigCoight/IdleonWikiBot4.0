@@ -14,15 +14,24 @@ def test_every_repository_is_marked_once() -> None:
     assert cp.unmarked() == []
 
 
-def test_areas_follow_the_registry_category() -> None:
-    assert cp.area("Worlds/5") == "World 5"
-    assert cp.area("Item/Sources") == "Items"
-    assert cp.area("Misc") == "General"
-    assert cp.area("Arcade") == "Arcade"
+def test_an_area_is_its_folders_first_part() -> None:
+    assert cp.area("World 5/The Caverns/The Bell") == "World 5"
+    assert cp.area("Items") == "Items"
+    assert cp.area("") == "General"
+
+
+def test_gameplay_leaves_out_plumbing_and_code_facts() -> None:
+    from idleonwikibot.repos.places import place_of
+    from idleonwikibot.repos.registry import by_name
+
+    published = cp.gameplay()
+    assert published
+    assert all(place_of(by_name(one)).gameplay for one in published)
+    assert not any(one.endswith("Facts") for one in published)
 
 
 def _held(old_rows: int, old: list[str], new: list[str], new_rows: int = 3) -> dict[str, str]:
-    name = sorted(cp.marking().gameplay)[0]
+    name = sorted(cp.gameplay())[0]
     return cp.held([name, "AnUntouchedRepo"], {name: old}, {name: new}, {name: old_rows}, {name: new_rows}, "1.22", "1.23")
 
 
@@ -114,7 +123,7 @@ def test_a_row_is_named_by_its_rule_or_another_repositorys_row() -> None:
 
 def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() -> None:
     def page(slug: str) -> Page:
-        return Page(kind="data", slug=slug, title=slug, category="Worlds/5",
+        return Page(kind="data", slug=slug, title=slug, category="World 5/Sailing/Artifacts",
                     rows=[RowLine(kind="changed", title="a", key="a", fields=(FieldLine("Cost", "1", "2"),))])
 
     def repo(slug: str) -> RepoDiff:
@@ -127,6 +136,7 @@ def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() ->
     assert built.page["areas"] == [{"name": "World 5", "systems": [{
         "name": "SailingArtifactRepo",
         "changed": [{"name": "a", "fields": [{"label": "Cost", "before": "{{Numdisplay|1}}", "after": "{{Numdisplay|2}}"}]}],
+        "place": "Sailing",
     }]}]
     assert built.held == {"GamingSuperbitRepo": "builds no rows on 1.23"}
 
