@@ -17,10 +17,12 @@ build's page is the one source, so a build added to the archive's changelog
 adds its rows here.
 
 **Which page a row reaches.** A system page is titled by its system's name and
-draws every row of its slice. An entity is named by the wiki's display template
-(:data:`changes.DISPLAY`): a row drawn ``{{ItemDisplay|X}}`` is X's own row, and a
-row whose fields name ``{{ItemDisplay|X}}`` or ``{{MonsterDisplay|X}}`` is drawn
-on X's page too (an enemy's drop on the item's page).
+draws every row of its slice. An entity page draws only the entity's own rows: a
+row whose name is drawn through the wiki's display template
+(:data:`changes.DISPLAY`), ``{{ItemDisplay|X}}``, is X's (its item row, its card
+row; an enemy's row and its companion row). A row of another table that names
+the entity in a field (an enemy's drop, a recipe using the item) is not drawn on
+the entity's page; it belongs to its own.
 
 **Introduced** is the first archived build whose data holds the row's key
 (:func:`introduced`), for the rows an entity page draws as its own; a row
@@ -51,9 +53,6 @@ BEFORE_FIRST = "before 1.00"
 NAMED = re.compile(r"\{\{(?:" + "|".join(sorted(changes.DISPLAY.values())) + r")\|([^|}]+)")
 #: The row lists of a table node.
 KINDS = ("changed", "new", "removed")
-#: How an entity page reaches a row: its own, or a row whose fields name it.
-OWN = "own"
-NAMED_IN = "named"
 #: Where a written history tree keeps its pages, under the newest build's changelog tree.
 FOLDER = "history"
 #: Builds read at once by :func:`introduced`: each worker holds one build's whole data.
@@ -75,17 +74,6 @@ def _tables(node: Mapping[str, Any]) -> Iterator[Mapping[str, Any]]:
     yield from node.get("tables", [])
     for below in node.get("subsystems", []):
         yield from _tables(below)
-
-
-def _strings(value: Any) -> Iterator[str]:
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, Mapping):
-        for one in value.values():
-            yield from _strings(one)
-    elif isinstance(value, list):
-        for one in value:
-            yield from _strings(one)
 
 
 def named(text: str) -> list[str]:
@@ -115,8 +103,7 @@ class History:
 
     builds: list[str]
     slices: dict[str, Slice]
-    #: Title -> slice key -> ``True`` (every row) or ``[repository, key, how]`` rows,
-    #: ``how`` being ``own`` (the entity's row) or ``named`` (a row whose fields name it).
+    #: Title -> slice key -> ``True`` (every row) or the entity's ``[repository, key]`` rows.
     pages: dict[str, dict[str, Any]]
     #: Title -> the ``[repository, key]`` rows that are the entity's own.
     own: dict[str, list[tuple[str, str]]]
@@ -160,16 +147,10 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
     reach: dict[str, dict[str, Any]] = {}
     own: dict[str, list[tuple[str, str]]] = {}
 
-    def add(title: str, where: str, repo: str, key: str, how: str) -> None:
+    def add(title: str, where: str, repo: str, key: str) -> None:
         rows = reach.setdefault(title, {}).setdefault(where, [])
-        if rows is True:
-            return
-        for one in rows:
-            if one[:2] == [repo, key]:
-                if how == OWN:
-                    one[2] = OWN
-                return
-        rows.append([repo, key, how])
+        if rows is not True and [repo, key] not in rows:
+            rows.append([repo, key])
 
     for page in pages:
         for area in page["areas"]:
@@ -189,11 +170,9 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
                         for row in table.get(kind, []):
                             key = str(row["key"])
                             for title in named(row["name"]):
-                                add(title, one.key, repo, key, OWN)
+                                add(title, one.key, repo, key)
                                 if (repo, key) not in own.setdefault(title, []):
                                     own[title].append((repo, key))
-                            for title in named(" ".join(_strings(row.get("fields", [])))):
-                                add(title, one.key, repo, key, NAMED_IN)
     return History([page["new"] for page in pages], slices, reach, own)
 
 

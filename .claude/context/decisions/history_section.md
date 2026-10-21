@@ -19,12 +19,12 @@ The newest build is open, older builds folded; every changed field is drawn, bef
 
 - **Why** (the maintainer): "try fit everything changed".
 
-## 4. An entity's rows: its key, and its display template
+## 4. An entity page shows only the entity's own rows
 
-An entity page gathers its own rows by key and every row whose fields name it through its display template (`{{ItemDisplay|X}}`, `{{MonsterDisplay|X}}`).
+An entity page draws the rows that are the entity: a row whose name is drawn through its display template (`{{ItemDisplay|X}}`, `{{MonsterDisplay|X}}`) on X's page, so Magni Pufferfin draws its Enemy row and its Companion row, and Magni Pufferfin Card its Card row. A row of another table that only names the entity in a field (an enemy's drop of Magmaspike, a recipe using it) is not drawn there: sources and uses belong to their own pages.
 
-- Measured on 1.23: 18 entities named in other tables' fields, 19 row links (Magmaspike: Enemy `w7b10`'s drop and Alchemy Bubble `Vials: SPIKED DRINK`).
-- Not chosen: declaring `refers=` on model fields. No model declares one today.
+- **Why** (the maintainer, on the sandbox): "it should only show changes to the item, not things like used in … it also shouldn't show sources".
+- Superseded: rows naming the entity in their fields, drawn whole (asked first on the 1.23 rows).
 
 ## 5. Introduced is read from the archive
 
@@ -45,10 +45,6 @@ The index lists every entity the newest build names through a display template, 
 ## 9. Talents' history is on the system page
 
 Talents have no page of their own (`Roll Da Dice` redirects to `Special Talents`), and the changelog names a talent row in plain text; their changes are drawn in the History of the system page drawing the talent table.
-
-## 10. A row naming the entity is drawn whole
-
-Magni Pufferfin's 1.23 row, which names Magmaspike in its drops, is drawn on Magmaspike's page with every changed field, not only the drop line. Chosen on the sandbox render beside the naming-fields-only form.
 
 ## 11. The footer is its own module
 
