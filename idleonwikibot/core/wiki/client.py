@@ -403,6 +403,25 @@ class Wiki(FileCalls, SandboxCalls):
         }, post=True)
         return str(body["parse"]["text"]["*"])
 
+    def console(self, title: str, content: str, question: str) -> str:
+        """What ``question`` prints and returns when run against ``content`` as module
+        ``title`` (Scribunto's console, ``p`` being the module): a draft module tried
+        before it is saved, through functions no ``#invoke`` reaches. Needs a login;
+        saves nothing.
+
+        Raises:
+            WikiError: If nobody has logged in, or the draft or the question fails.
+        """
+        if self._token is None:
+            raise WikiError("not logged in")
+        body = self._call({
+            "action": "scribunto-console", "title": title, "content": content,
+            "question": question, "clear": "1", "token": self._token,
+        }, post=True)
+        if body.get("type") == "error":
+            raise WikiError(f"{title}: {body.get('message', body)}")
+        return str(body.get("print", "")) + str(body.get("return", ""))
+
     def log_in(self, username: str, password: str) -> None:
         """Log in with a bot password.
 

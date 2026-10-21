@@ -735,3 +735,55 @@
 	margin-top: 12px;
 	padding-top: 4px;
 }
+/* Tabs (Module:GameTable's tabs; MediaWiki:Gadget-GameTabs.js). Without the
+   script every panel shows under its name, one under another, and the strip
+   links to them. The script marks a running strip .gt-tabs-on: the strip
+   switches panels, a closed panel is hidden="until-found" (the browser's find
+   still reaches it), and "Show all" stacks them again. */
+.gt-tab-strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 4px;
+	padding: 6px 8px 0;
+	border-bottom: 1px solid var(--accent-1);
+}
+.gt-tab a {
+	display: inline-block;
+	padding: 4px 14px;
+	border: 1px solid var(--contrast-3);
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	background-color: var(--base-1);
+	color: inherit;
+	font-weight: bold;
+	white-space: nowrap;
+}
+.gt-tabs-on .gt-tab.gt-tab-open a {
+	background-color: var(--accent-1);
+}
+.gt-tabs-all {
+	display: none;
+	margin-left: auto;
+	padding: 4px 6px;
+	font-size: 0.85em;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.gt-tabs-on .gt-tabs-all,
+.gt-tabs-stacked .gt-tabs-all {
+	display: inline-block;
+}
+.gt-tab-name {
+	padding: 8px 12px 4px;
+	font-weight: bold;
+}
+.gt-tabs-on .gt-tab-name {
+	display: none;
+}
+/* A table in a panel fills it, flush to its edges, as in a section box. */
+.gt-tab-panel > table,
+.gt-tab-panel > .content-table-wrapper > .content-table > table {
+	width: 100%;
+	margin: 0;
+}

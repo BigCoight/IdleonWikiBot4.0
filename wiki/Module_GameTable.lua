@@ -1167,6 +1167,30 @@ function p.sections(frame, spec)
     return table.concat(out, '\n')
 end
 
+-- The category that loads MediaWiki:Gadget-GameTabs.js on a page.
+local TABS_CATEGORY = '[[Category:Pages with GameTable tabs]]'
+
+--- Panels under a strip of tabs, one shown at a time (MediaWiki:Gadget-GameTabs.js).
+---   tabs  { { name, id, body }, ... }: a tab's id is its anchor, by default
+---         its name's ('Totals' is #Totals); body is any wikitext
+--- Every panel is in the page under its own name. Without the script the
+--- panels read as sections one under another and the strip as links to them;
+--- with it, a hidden panel is still reached by the browser's find, a link to
+--- its id opens it, and "Show all" stacks the panels again.
+function p.tabs(frame, spec)
+    local strip, panels = {}, {}
+    for _, tab in ipairs(spec.tabs) do
+        local id = tab.id or mw.uri.anchorEncode(tab.name)
+        strip[#strip + 1] = '<span class="gt-tab" data-gt-tab="' .. id .. '">[[#' .. id .. '|' .. tab.name .. ']]</span>'
+        panels[#panels + 1] = '<div class="gt-tab-panel" id="' .. id .. '"><div class="gt-tab-name">' .. tab.name ..
+            '</div>\n' .. (tab.body or '') .. '\n</div>'
+    end
+    return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        '<div class="gt-tabs"><div class="gt-tab-strip" role="tablist">' .. table.concat(strip) ..
+        '<span class="gt-tabs-all" role="button" tabindex="0">Show all</span></div>\n' ..
+        table.concat(panels, '\n') .. '\n</div>' .. TABS_CATEGORY
+end
+
 local function yes(value)
     value = mw.text.trim(tostring(value or '')):lower()
     return value ~= '' and value ~= 'no' and value ~= '0' and value ~= 'false'

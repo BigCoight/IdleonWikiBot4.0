@@ -48,3 +48,18 @@ Survey measured on the live wiki, 2026-10-21. Answers are the maintainer's.
    ItemInfoboxLayout go to the maintainer's delete list; the calculator options
    keep the brief's names (`page=true`, `inside=true`, `col.formula`); W60 is
    consulted before any `GameTable/styles.css` change.
+
+## Second round (2026-10-22)
+
+9. **The infobox look is one sheet, `Template:Infobox/styles.css`**, loaded by every
+   infobox template and module before its `<infobox>`. The Slab number sits under the
+   picture; the title keeps the site's font and size; a card's two star rows have seven
+   columns of one width (the tier row starts at Star0 with a dash), stars at one height,
+   a faint rule between columns, values on one line; a label never breaks inside a word.
+   Reason: the Slab number covered the title's first letters, and the stars drew at full
+   size because the wiki puts a file's class on its wrapper.
+10. **Tabs have their own small gadget**, `MediaWiki:Gadget-GameTabs.js`, loaded on pages
+    in a hidden category that `Module:GameTable`'s tabs add. Reason: the calculator gadget
+    is 2,554 lines and item pages need only tabs.
+11. **The recipe box is "Recipe" holding tabs "Tree" and "Totals"**: `#Recipe`, `#Tree` and
+    `#Totals`, each unique on the page.
