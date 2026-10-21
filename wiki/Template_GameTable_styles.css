@@ -728,3 +728,10 @@
 	font-size: 0.85em;
 	font-style: italic;
 }
+
+/* Bonus lists: a faint rule between one list's block (notes, table, what else raises it) and the next. */
+.gt-bonus-list + .gt-bonus-list {
+	border-top: 1px solid var(--contrast-3, #ccc);
+	margin-top: 12px;
+	padding-top: 4px;
+}
