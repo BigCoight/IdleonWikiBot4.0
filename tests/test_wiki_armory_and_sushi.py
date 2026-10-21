@@ -203,13 +203,6 @@ class TestThePrices:
         assert shared.geometric(Fraction(2), Fraction(3), 3) == 2 + 6 + 18
         assert shared.geometric(Fraction(5), Fraction(1), 4) == 20
 
-    def test_the_first_station_prices_follow_the_game(self) -> None:
-        firsts = [sushi_station._sushi_costs(slot, 0, 1.1, 1)[0] for slot in range(6)]
-        assert firsts == ["5", "6", "8", "12", "18", "42.25"]
-
-    def test_a_station_upgrade_nobody_can_buy_has_no_price(self) -> None:
-        assert sushi_station._sushi_costs(45, 0, 1.1, 0) == (None, None)
-
 
 def test_the_armorys_flat_opening_prices_are_applied(
     extracted: Callable[[str], Version],

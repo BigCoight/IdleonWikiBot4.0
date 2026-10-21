@@ -17,21 +17,25 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.table_rules import DUNGEON_ITEM_COST
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
+from idleonwikibot.repos.dungeons.dungeon_item_repo import (
+    RARITIES,
+    RARITY,
+    DungeonItemRepo,
+)
 
-#: ``RngUpgCost``'s rarity step: the price grows by 4 to the power of the rarity
-#: over this.
-RARITY_STEP = 2.348
+#: ``RngUpgCost``, read with an item's level as ``L``.
+COST = CostRead(DUNGEON_ITEM_COST, "RngUpgCost", "DungUpg[0][t]")
 
 
-def cost_formula(rarity: int) -> str:
-    """The cost of an item's next level at level ``L``: ``RngUpgCost`` for rarity ``rarity``."""
-    factor = 1 + (rarity + 1) * 4 ** ((rarity + RARITY_STEP) / RARITY_STEP)
-    return check(f"floor((1 + 0.7 * pow(L, 1.5 + 0.05 * L)) * {number(factor)})")
+def cost_formula(source: Source, key: str, rarity: int) -> str:
+    """The cost of item ``key``'s next level at level ``L``: the game's ``RngUpgCost``,
+    which grows with the item's rarity (``DungItems[key][3]``)."""
+    return COST.price(source, [key], {"CustomMaps": {"h": {"DungItems": {"h": {key: {RARITY: rarity}}}}}}).formula
 
 
 def said(text: object) -> str:
@@ -50,11 +54,11 @@ def _items(source: Source) -> list[dict[str, Any]]:
             "base": one.base_value,
             "perLevel": one.increment,
             "maxLevel": one.max_level,
-            "costFormula": cost_formula(RARITIES.index(str(one.rarity))),
+            "costFormula": cost_formula(source, key, RARITIES.index(str(one.rarity))),
             "achievement": said(one.unlock_achievement) if one.unlock_achievement else None,
             "world": one.unlock_world,
         }
-        for one in source.repo(DungeonItemRepo).as_list
+        for key, one in source.repo(DungeonItemRepo).items()
     ]
 
 

@@ -24,7 +24,6 @@ from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
@@ -56,11 +55,9 @@ from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
 )
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
-from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
-from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
@@ -73,26 +70,22 @@ from idleonwikibot.subjects import (
     atom_collider,
     boss,
     breeding_tables,
-    bubba,
     clamworks,
     classes,
     cooking,
     coral_reef,
-    dungeon_items,
     farming,
     gaming,
     gemshop,
     grimoire,
     jelly_operator,
     killroy,
-    minehead,
     minigames,
     orion,
     poppy,
     post_office,
     royal_armory,
     sneaking,
-    sushi_station,
     tesseract,
     tome,
     upgrade_vault,
@@ -342,22 +335,6 @@ def test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule(v122: Ve
     assert checked >= 3 * (9 + 20)
 
 
-def test_every_bubba_cost_formula_is_the_games_rule(v122: Version) -> None:
-    repo = BubbaUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("bubba_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate bubba_cost_rule: extract --facts-only --version 1.22")
-    for position, (_name, one) in enumerate(repo.items()):
-        formula = bubba.cost_formula(position, one)
-        lists = {"h": {"BubbaUpg": {position: {1: float(one.cost_multiplier), 2: float(one.cost_exponent)}}}}
-        for level in levels_within(one.max_level):
-            game = rules["UpgCost"].run(position, 0, bindings={
-                'Minehead("BonusQTY",5,0)': 0, 'Bubbastuff("CharismaBonus",1,0)': 0,
-                **{f'Bubbastuff("TotUpgBonus",{at},0)': 0 for at in (4, 18, 26)},
-                "Bubba": {1: {position: level}}, "CustomLists": lists})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
-
-
 #: `AtomCost`'s reductions at nothing.
 NO_ATOM_REDUCTIONS: dict[str, object] = {
     'GamingStatType("PaletteBonus",35,0)': 0,
@@ -477,21 +454,6 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
                     "CustomLists": {"h": {"Spelunky": {29: {position: growth}}}}})
                 got = cost_formula.at(formula, level, {"promotion": promotion})
                 assert got == pytest.approx(game, rel=1e-12), (str(one.name), promotion, level)
-
-
-def test_every_dungeon_item_cost_formula_is_the_games_rule(v122: Version) -> None:
-    repo = DungeonItemRepo.load(v122)
-    rules = repo.rules(fact_named("dungeon_item_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate dungeon_item_cost_rule: extract --facts-only --version 1.22")
-    for position, one in enumerate(repo.as_list):
-        rarity = RARITIES.index(str(one.rarity))
-        formula = dungeon_items.cost_formula(rarity)
-        for level in (1, 10, 25):
-            game = rules["RngUpgCost"].run(position, 0, bindings={
-                "DungUpg": {0: {position: level}},
-                "CustomMaps": {"h": {"DungItems": {"h": {str(position): {3: rarity}}}}}})
-            assert cost_formula.at(formula, level) == game, (str(one.name), level)
 
 
 def test_every_sneaking_cost_formula_is_the_games_rule(v122: Version) -> None:
@@ -783,32 +745,16 @@ def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
 
 
-def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # Sushi, Jelly and Minehead each price an upgrade by its place t with
-    # UpgCost: Sushi reads its row from Research[32][t], its multiplier and
-    # growth from SushiUPG[row] and its level from Sushi[2][row]; Jelly reads
-    # Research[44][t], JellyUPG[row] and Research[17][row]; Minehead reads
-    # MineheadUPG[t], Research[8][t] and the server's A_MineCost. Every discount
-    # a save gives is bound to none; the running price sits in DNSM.
-    repo = SushiStationUpgradeRepo.load(v122)
-    sushi, jelly, mine = (repo.rules(fact_named(name)) for name in ("sushi_cost_rule", "jelly_cost_rule", "minehead_cost_rule"))
-    if sushi is None or jelly is None or mine is None:
-        pytest.skip("1.22's facts predate the station cost rules: extract --facts-only --version 1.22")
-    none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0,
-            "Minehead(...)": lambda *_: 0}
+def test_every_jelly_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # Jelly prices an upgrade by its place t with UpgCost: it reads its row from
+    # Research[44][t], its multiplier and growth from JellyUPG[row] and its level
+    # from Research[17][row]. Every discount a save gives is bound to none; the
+    # running price sits in DNSM.
+    jelly = SushiStationUpgradeRepo.load(v122).rules(fact_named("jelly_cost_rule"))
+    if jelly is None:
+        pytest.skip("1.22's facts predate jelly_cost_rule: extract --facts-only --version 1.22")
+    none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0}
     source = Source.for_version(v122)
-    upgrades = repo.as_list
-    for one in sushi_station.sushi_upgrade_rows(source):
-        if one["costFormula"] is None:
-            continue
-        t, row = one["order"] - 1, one["row"]
-        columns = {4: float(upgrades[row].cost_multiplier), 2: float(upgrades[row].cost_exponent)}
-        for level in (0, 4, 15):
-            # The rule's one statement sets DNSM's multiplier: the column, or 1 where it is 0.
-            game = sushi["UpgCost"].run(t, 0, bindings={**none, "Sushi": {2: {row: level}},
-                "DNSM": {"h": {"Sushi7zUpgCostDN": columns[4] or 1}},
-                "CustomLists": {"h": {"Research": {32: {t: row}}, "SushiUPG": {row: columns}}}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
     jelly_rules = published(JELLY_RULES).load(v122).row()
     jelly_upgrades = JellyUpgradeRepo.load(v122).as_list
     for one in jelly_operator.upgrade_rows(source, jelly_rules):
@@ -820,14 +766,6 @@ def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
             game = jelly["UpgCost"].run(t, 0, bindings={**none, "Research": {17: {row: level}},
                 "CustomLists": {"h": {"Research": {44: {t: row}}, "JellyUPG": {row: columns}}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
-    mine_cost = minehead.server_mine_cost(source)
-    assert mine_cost is not None
-    for t, (_key, owl) in enumerate(source.repo(MineheadUpgradeRepo).items()):
-        formula = minehead.minehead_cost_formula(t, float(owl.cost_exponent), mine_cost)
-        for level in (0, 4, 15):
-            game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": mine_cost,
-                "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: float(owl.cost_exponent)}}}}})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (owl.name, level)
 
 
 def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:

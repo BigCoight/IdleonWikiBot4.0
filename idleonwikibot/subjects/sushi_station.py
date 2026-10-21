@@ -7,11 +7,12 @@ import math
 from fractions import Fraction
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.table_rules import SUSHI_COST
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import (
     SushiKnowledgeBonusRepo,
@@ -21,7 +22,7 @@ from idleonwikibot.repos.world7.sushi_station_upgrade_repo import (
     SushiStationUpgradeRepo,
 )
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
-from idleonwikibot.subjects.shared import geometric, name_key, price
+from idleonwikibot.subjects.shared import name_key, price
 
 #: What the sushi station's upgrade table writes as a max level to mean none:
 #: `CanWeBuyUpg` lets any level through where the max is above this.
@@ -103,46 +104,37 @@ def _sushi_research_level(slot: int) -> int:
     )
 
 
-def _sushi_first(slot: int, multiplier: float) -> Fraction:
-    """The first level's price of the upgrade in ``slot``, before discounts."""
-    scale = Fraction(str(multiplier)) if multiplier else Fraction(1)
-    return (
-        max(Fraction(1, 10), scale)
-        * (5 + slot + max(0, slot - 1) ** 2)
-        * (Fraction(3, 2) + Fraction(max(0, slot - 3), 16)) ** max(0, slot - 4)
-        * Fraction(13, 10) ** max(0, slot - 20)
-    )
+#: ``UpgCost``, read with an upgrade's level as ``L``: the level of the row the
+#: Upgrades screen lists in place ``t`` (``Research[32][t]``).
+COST = CostRead(SUSHI_COST, "UpgCost", "Sushi[2][CustomLists.h.Research[32][t]]")
+
+#: Every discount ``UpgCost`` reads, at none: the upgrade, knowledge, Jelly and
+#: Royal Guardian discounts read a save.
+NO_DISCOUNTS: dict[str, object] = {
+    'SushiStuff("UpgradeQTY",36,0)': 0,
+    'SushiStuff("RoG_BonusQTY",26,0)': 0,
+    'SushiStuff("RoG_BonusQTY",44,0)': 0,
+    'SushiStuff("KnowledgeBonusTOT",6,0)': 0,
+    'JellyOperation("RoG_BonusQTY",18,0)': 0,
+}
 
 
-def sushi_cost_formula(slot: int, multiplier: float, exponent: float) -> str:
-    """The upgrade's next level at level ``L``, before discounts: its first
-    level's price × ``exponent^L``, as the game's sushi ``UpgCost``."""
-    return cost_geometric(float(_sushi_first(slot, multiplier)), exponent)
+def sushi_cost(source: Source, slot: int, row: int, multiplier: float, exponent: float, most: int | None) -> RuleCost:
+    """What the upgrade in game row ``row``, listed in place ``slot``, costs by level, before discounts."""
+    lists = {"h": {"Research": {32: {slot: row}}, "SushiUPG": {row: {2: exponent, 4: multiplier}}}}
+    return COST.price(source, [slot, 0], {**NO_DISCOUNTS, "CustomLists": lists}, most)
 
 
-def _sushi_costs(
-    slot: int, multiplier: float, exponent: float, most: int | None
-) -> tuple[str | None, str | None]:
-    """What the first level and every level cost, before discounts read from a save.
+def _sushi_costs(cost: RuleCost, most: int | None) -> tuple[str | None, str | None]:
+    """What the first level and every level cost: ``firstCost`` and ``costToMax``.
 
-    From the game's sushi ``UpgCost``, which prices by where the upgrade is
-    listed::
-
-        max(0.1, multiplier or 1) * (5 + k + max(0, k-1)**2)
-            * (1.5 + max(0, k-3)/16)**max(0, k-4) * 1.3**max(0, k-20)
-            * exponent**level
-
-    Left out: the upgrade, knowledge, Jelly and Royal Guardian discounts, which
-    read a save. None for an upgrade the game never lets be bought (a max of 0);
-    the second is None where the upgrade has no limit.
+    None for an upgrade the game never lets be bought (a max of 0); the second
+    is None where the upgrade has no limit.
     """
     if most == 0:
         return None, None
-    first = _sushi_first(slot, multiplier)
-    if most is None:
-        return price(first), None
-    ratio = Fraction(str(exponent))
-    return price(first), price(geometric(first, ratio, most))
+    first = price(Fraction(cost.at(0)))
+    return first, None if most is None else price(Fraction(cost.total(0, most)))
 
 
 def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
@@ -168,16 +160,10 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
         name = str(one.name)
         slot = int(one.display_order)
         most = int(one.max_level)
-        first, total = (
-            _sushi_costs(
-                slot,
-                float(one.cost_multiplier),
-                float(one.cost_exponent),
-                None if most > SUSHI_NO_LIMIT else most,
-            )
-            if slot >= 0
-            else (None, None)
-        )
+        limit = None if most > SUSHI_NO_LIMIT else most
+        cost = (sushi_cost(source, slot, at, float(one.cost_multiplier), float(one.cost_exponent), limit)
+                if slot >= 0 and most != 0 else None)
+        first, total = _sushi_costs(cost, limit) if cost is not None else (None, None)
         rows.append(
             {
                 "order": slot + 1 if slot >= 0 else None,
@@ -192,8 +178,7 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "costMultiplier": whole(one.cost_multiplier),
                 "firstCost": first,
                 "costToMax": total,
-                "costFormula": (sushi_cost_formula(slot, float(one.cost_multiplier), float(one.cost_exponent))
-                                if slot >= 0 and most != 0 else None),
+                "costFormula": cost.formula if cost is not None else None,
                 "curve": curve("add", per=float(one.bonus_per_level)),
             }
         )

@@ -42,6 +42,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import (
+    NO_RETURN,
     Evaluator,
     js_truthy,
     parse_number,
@@ -59,13 +60,21 @@ def _round(value: float) -> float:
     return float(math.floor(value + 0.5))
 
 
+def _pow(base: Any, exponent: Any) -> float:
+    """``Math.pow``: an overflow is infinity, as JavaScript gives, not an error."""
+    try:
+        return float(float(base) ** float(exponent))
+    except OverflowError:
+        return math.inf
+
+
 def _log(value: float) -> float:
     return math.log(value) if value > 0 else float("-inf")
 
 
 #: The ``Math`` functions a rule may call, as JavaScript defines them.
 MATH: dict[str, Callable[..., float]] = {
-    "pow": lambda base, exponent: float(base) ** float(exponent),
+    "pow": _pow,
     "floor": lambda value: float(math.floor(value)),
     "ceil": lambda value: float(math.ceil(value)),
     "round": _round,
@@ -237,6 +246,24 @@ class RuleRunner(Evaluator):
         if js_truthy(left) == (operator == "||"):
             return left
         return self.evaluate(self._field(node, "right"))
+
+    def _exec(self, node: Node) -> Any:
+        """As the data evaluator, with ``if`` and blocks: a rule's statements set a
+        scratch value only where a row asks for it."""
+        if node.type == "statement_block":
+            for statement in node.named_children:
+                outcome = self._exec(statement)
+                if outcome is not NO_RETURN:
+                    return outcome
+            return NO_RETURN
+        if node.type == "if_statement":
+            if js_truthy(self.evaluate(self._field(node, "condition"))):
+                return self._exec(self._field(node, "consequence"))
+            other = node.child_by_field_name("alternative")
+            if other is None:
+                return NO_RETURN
+            return self._exec(other.named_children[-1] if other.type == "else_clause" else other)
+        return super()._exec(node)
 
     def _eval_this(self, node: Node) -> Any:
         """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""

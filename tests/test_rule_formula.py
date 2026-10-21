@@ -26,7 +26,8 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import arcade
+from idleonwikibot.subjects import arcade, bubba, dungeon_items, minehead, sushi_station
+from idleonwikibot.subjects.caverns import camp
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:
@@ -115,12 +116,28 @@ class CostPage:
     rows: Callable[[Source], list[dict[str, Any]]]
     formula: str
     total: str | None
-    levels: str
+    #: The row's field holding its top level, or a count of levels where it has none.
+    levels: str | int
+
+
+#: Levels checked on a row with no top of its own, or past the gadget's To Max limit.
+UNCAPPED = 100
+
+
+def _levels(row: dict[str, Any], levels: str | int) -> int:
+    most = row.get(levels) if isinstance(levels, str) else levels
+    return UNCAPPED if most is None or int(most) > 998 else int(most)
 
 
 PAGES = (
     CostPage(arcade.ARCADE_COST_READ, lambda source: arcade.arcade_shop_rows(source, history=False),
              "costFormula", "costToMax", "maxLevel"),
+    CostPage(dungeon_items.COST, dungeon_items._items, "costFormula", None, "maxLevel"),
+    CostPage(bubba.COST, lambda source: bubba.Bubba(source, "").upgrade_rows(), "cost_formula", None, "max_level"),
+    CostPage(minehead.COST, lambda source: minehead.Minehead(source, "").upgrade_rows(), "cost_formula", None,
+             "cost_max"),
+    CostPage(camp.MEASUREMENT_COST_READ, camp.measurement_rows, "costFormula", None, UNCAPPED),
+    CostPage(sushi_station.COST, sushi_station.sushi_upgrade_rows, "costFormula", "costToMax", "maxLevel"),
 )
 
 
@@ -145,11 +162,15 @@ def test_every_cost_page_prices_from_its_rule_on_every_build(page: CostPage) -> 
         rows = page.rows(Source.for_version(Version(label)))
         assert rows, label
         for row in rows:
-            formula, levels = row[page.formula], int(row[page.levels])
+            formula, levels = row[page.formula], _levels(row, page.levels)
+            if formula is None:
+                continue
             prices = [cost_formula.at(formula, level) for level in range(levels)]
             assert all(later >= earlier for earlier, later in zip(prices, prices[1:], strict=False)), (label, row)
-            if page.total:
-                assert row[page.total] == pytest.approx(cost_formula.total(formula, 0, levels)), (label, row)
+            if page.total and row[page.total] is not None:
+                # A total may be a price rounded to the unit.
+                summed = cost_formula.total(formula, 0, levels)
+                assert float(row[page.total]) == pytest.approx(summed, rel=1e-9, abs=1), (label, row)
 
 
 def test_every_declared_read_is_tested() -> None:

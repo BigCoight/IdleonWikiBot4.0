@@ -7,8 +7,10 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world5.measurement_rules import MeasurementRulesRecord
+from idleonwikibot.facts.world7.table_rules import MEASUREMENT_COST
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world5.hole.measurement_rules_facts import ONLY as MEASURES
@@ -34,7 +36,7 @@ def measurement_rows(source: Source) -> list[dict[str, Any]]:
             "statIndex": one.stat_index,
             "stat": said(game(one.stat)),
             "currency": one.cost_resource,
-            "costFormula": measurement_cost_formula(int(one.index)),
+            "costFormula": measurement_cost_formula(source, int(one.index)),
             **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
             **({"multiFormula": multi} if (multi := measurement_multi_formula(rules, int(one.stat_index))) else {}),
         }
@@ -54,11 +56,13 @@ def measurement_multi_formula(rules: MeasurementRulesRecord | None, kind: int) -
     return check(f"1 + {low} * ({x}) / {per} + {high} * max(0, ({x}) - {below}) / {per}")
 
 
-def measurement_cost_formula(position: int) -> str:
-    """A measurement's next level at level ``L``, before the Fountain's cut: the
-    game's ``MeasurementCost``, ``(250 + 50L) × 1.6^(t − 6⌊t/10⌋) × 1.1^L``."""
-    times = 1.6 ** (position - 6 * (position // 10))
-    return check(f"(250 + 50 * L) * pow(1.1, L) * {formula_number(times)}")
+#: ``MeasurementCost``, read with a measurement's level as ``L``.
+MEASUREMENT_COST_READ = CostRead(MEASUREMENT_COST, "MeasurementCost", "Holes[22][t]")
+
+
+def measurement_cost_formula(source: Source, position: int) -> str:
+    """A measurement's next level at level ``L``, before the Fountain's cut: the game's ``MeasurementCost``."""
+    return MEASUREMENT_COST_READ.price(source, [position, 0], {'Holes2("Fountain_BonTOT",2,14)': 0}).formula
 
 
 def study_rows(source: Source) -> list[dict[str, Any]]:

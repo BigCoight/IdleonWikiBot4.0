@@ -19,10 +19,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.part import shown_name
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.table_rules import BUBBA_COST
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.bubba_upgrade import BubbaUpgrade
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
@@ -51,16 +52,27 @@ def fills(source: Source) -> dict[str, object] | None:
     }
 
 
-def cost_formula(position: int, one: BubbaUpgrade) -> str:
+#: ``UpgCost``, read with an upgrade's level as ``L``.
+COST = CostRead(BUBBA_COST, "UpgCost", "Bubba[1][t]")
+
+#: Every discount ``UpgCost`` reads, at none: the published cost is the price before them.
+NO_DISCOUNTS: dict[str, object] = {
+    'Minehead("BonusQTY",5,0)': 0,
+    'Bubbastuff("TotUpgBonus",4,0)': 0,
+    'Bubbastuff("TotUpgBonus",18,0)': 0,
+    'Bubbastuff("TotUpgBonus",26,0)': 0,
+    'Bubbastuff("CharismaBonus",1,0)': 0,
+    'MenagerieStuff("BubbaCheapener",t,0)': 1,
+}
+
+
+def cost_formula(source: Source, position: int, one: BubbaUpgrade) -> str:
     """The cost of the upgrade at ``position``'s next level at level ``L``, before discounts: ``UpgCost``."""
-    linear, start = (position + 1) ** 2, (2.4 + position / 3.65) ** position
-    rule = f"{number(linear)} * L + {number(start)} * pow({number(float(one.cost_exponent))}, L)"
-    return check(f"({rule}) * {number(float(one.cost_multiplier))}")
+    upgrade = {position: {1: float(one.cost_multiplier), 2: float(one.cost_exponent)}}
+    bindings = {**NO_DISCOUNTS, "CustomLists": {"h": {"BubbaUpg": upgrade}}}
+    return COST.price(source, [position, 0], bindings, int(one.max_level)).formula
 
 
-#: The Megaflesh whose ``$`` the screen fills from the Megaflesh owned: CHROMATIC
-#: MEAT's 2 + (Megaflesh owned - 12) / 5, written as its curve. GLAZED HAM's is
-#: the player's running total, on a line of its own, which is left out.
 MEGAFLESH_FILLS = {11: "{2 + 0.2 per Megaflesh owned past 12}"}
 
 
@@ -100,7 +112,7 @@ class Bubba(Subject):
             row: dict[str, Any] = {
                 "index": at, "name": name, "bonus": one.bonus, "max_level": one.max_level,
                 "effect": _without(said(one.description), lambda line: "~" not in line),
-                "cost_formula": cost_formula(at, one), "dollar": None, "pats": None,
+                "cost_formula": cost_formula(self.source, at, one), "dollar": None, "pats": None,
                 "happiness_most": None, "happiness_half": None,
             }
             if found is not None:

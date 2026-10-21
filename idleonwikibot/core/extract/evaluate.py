@@ -514,6 +514,8 @@ class _NoReturn:
 
 
 _NO_RETURN = _NoReturn()
+#: What a statement gives when it does not return: a subclass running its own statements compares to it.
+NO_RETURN = _NO_RETURN
 
 
 def _js_str(value: Any) -> str:

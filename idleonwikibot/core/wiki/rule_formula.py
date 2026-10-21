@@ -40,6 +40,7 @@ from idleonwikibot.core.logic.run_rule import (
     term_name,
 )
 from idleonwikibot.core.wiki.cost_formula import at, check, folded, number, total
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, needs
 from idleonwikibot.facts.rules import GameRule, Rules
 
@@ -90,6 +91,9 @@ class RuleCost:
 #: How many levels from 0 a drawn price is checked against the game's rule, and every step.
 CHECKED_LEVELS = 100
 
+#: The game's scratch map, which a rule's statements write to and read back: empty when a rule starts.
+SCRATCH = "DNSM"
+
 #: Every rule a page prices from, as each :class:`CostRead` declares it.
 _READS: list[CostRead] = []
 
@@ -115,8 +119,15 @@ class CostRead:
         """``<fact>:<branch>``, as :class:`repos.misc.cost_rule_repo.CostRuleRepo` keys it."""
         return f"{self.fact.name}:{self.key}"
 
-    def cost(self, rule: GameRule | None, arguments: Sequence[Any], bindings: Mapping[str, Any] | None = None) -> RuleCost:
-        """One row's price, checked against the rule run at :data:`CHECKED_LEVELS` levels.
+    def cost(
+        self,
+        rule: GameRule | None,
+        arguments: Sequence[Any],
+        bindings: Mapping[str, Any] | None = None,
+        most: int | None = None,
+    ) -> RuleCost:
+        """One row's price, checked against the rule run at each level up to
+        :data:`CHECKED_LEVELS`, the row's top ``most`` or its first step, and at each step.
 
         Raises:
             FactMissing: The build holds no such rule, the gadget cannot write
@@ -128,10 +139,10 @@ class CostRead:
             found = rule_cost(rule, arguments, self.level, bindings)
         except RuleRefused as error:
             raise FactMissing(f"{self.name}: the price cannot be written: {error}") from error
-        stop = min(found.first_step or CHECKED_LEVELS, CHECKED_LEVELS)
+        stop = min(found.first_step or CHECKED_LEVELS, CHECKED_LEVELS, CHECKED_LEVELS if most is None else most)
         for level in (*range(stop), *found.steps):
             try:
-                game = rule.run(*arguments, bindings={**(bindings or {}), self.level: level},
+                game = rule.run(*arguments, bindings={SCRATCH: {"h": {}}, **(bindings or {}), self.level: level},
                                 with_statements=bool(rule.statements))
             except RuleRefused as error:
                 raise FactMissing(f"{self.name}: the rule does not run at level {level}: {error}") from error
@@ -139,6 +150,18 @@ class CostRead:
             if not (math.isclose(drawn, game, rel_tol=1e-9) or (math.isnan(drawn) and math.isnan(game))):
                 raise FactMissing(f"{self.name}: the drawn price is {drawn} at level {level}, the game's {game}")
         return found
+
+    def price(
+        self,
+        source: Source,
+        arguments: Sequence[Any],
+        bindings: Mapping[str, Any] | None = None,
+        most: int | None = None,
+    ) -> RuleCost:
+        """:meth:`cost` with the rule read from the build ``source`` holds."""
+        from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
+
+        return self.cost(source.repo(CostRuleRepo).rule(self.fact, self.key), arguments, bindings, most)
 
 
 def reads() -> tuple[CostRead, ...]:
@@ -245,6 +268,26 @@ class _Writer:
             return
         if node.type == "expression_statement":
             self.effect(node.named_children[0])
+            return
+        if node.type == "statement_block":
+            for one in node.named_children:
+                self.statement(one)
+            return
+        if node.type == "if_statement":
+            condition = node.child_by_field_name("condition")
+            then, other = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
+            assert condition is not None and then is not None
+            test = _bare(condition)
+            if test.type == "sequence_expression":
+                *effects, test = test.named_children
+                for one in effects:
+                    self.effect(one)
+            if self.depends(test):
+                raise self.refuse(node, "a statement guarded by the level")
+            if self.truthy(test):
+                self.statement(then)
+            elif other is not None:
+                self.statement(other.named_children[-1] if other.type == "else_clause" else other)
             return
         if node.type in {"empty_statement", "comment"}:
             return
@@ -409,17 +452,23 @@ class _Writer:
         """``target = value``: run where it reads no level, else kept as formula text."""
         local = _text(target) if target.type == "identifier" else None
         named = self.name(value)
-        if local is not None and named is not None and _bare(value).type == "call_expression" \
-                and named not in self.runner.bindings and not self.depends(value):
+        if local is not None and named is not None and named.isidentifier() \
+                and _bare(value).type == "call_expression" and named not in self.runner.bindings:
             # `e = getGameAttribute("DNSM")`: the local stands for the attribute.
             self.aliases[local] = named
             return
-        key = local if local is not None else self.name(target)
-        if key is None:
-            raise self.refuse(target, "an assignment to something unnamed")
-        if self.depends(value) or key in self.symbols or key.split(".", 1)[0].split("[", 1)[0] in self.aliases.values():
-            self.symbols[key] = self.write(value)
-            return
         if local is None:
-            raise self.refuse(target, "an assignment to a game value")
+            # A scratch value on a game map (`DNSM.h.Cost = ...`): kept as text, read back by name.
+            key = self.name(target)
+            if key is None:
+                raise self.refuse(target, "an assignment to something unnamed")
+            if self.depends(value):
+                self.symbols[key] = self.write(value)
+            else:
+                self.symbols.pop(key, None)
+                self.runner.bindings[key] = self.value(value)
+            return
+        if self.depends(value) or local in self.symbols:
+            self.symbols[local] = self.write(value)
+            return
         self.runner.bindings[local] = self.runner.evaluate(value)

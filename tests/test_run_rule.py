@@ -89,3 +89,14 @@ def test_a_keyed_map_lookup_refuses_what_is_not_a_map() -> None:
 def test_trigonometry_takes_radians_as_javascript_does() -> None:
     assert run_rule("Math.cos(0)+Math.sin(0)") == pytest.approx(1)
     assert run_rule("Math.sin(.01745329251994278*90)") == pytest.approx(1)
+
+
+def test_a_statement_runs_only_where_its_if_holds() -> None:
+    statements = ('if(a.engine.getGameAttribute("DNSM").h.Cost=1,0!=t){a.engine.getGameAttribute("DNSM").h.Cost=t}',)
+    rule = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.Cost)*2'
+    assert run_rule(rule, ("t",), (0,), {"DNSM": {"h": {}}}, statements) == 2
+    assert run_rule(rule, ("t",), (5,), {"DNSM": {"h": {}}}, statements) == 10
+
+
+def test_a_power_past_the_largest_number_is_infinity() -> None:
+    assert run_rule("Math.pow(10,t)", ("t",), (400,)) == float("inf")
