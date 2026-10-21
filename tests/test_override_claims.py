@@ -72,3 +72,10 @@ def test_harp_names_past_the_pictures_are_reported(
     version = extracted("1.23")
     Source.for_version(version).repo(HarpNoteRepo)
     assert any("harp notes" in one for one in _problems(version, "HarpNoteRepo"))
+
+
+def test_builds_agree_on_the_maps_per_world(extracted: Callable[[str], Version]) -> None:
+    for label in ("1.22", "1.23"):
+        version = extracted(label)
+        Source.for_version(version).repo(map_repo.MapRepo)
+        assert not [one for one in _problems(version, "MapRepo") if "maps a world" in one]

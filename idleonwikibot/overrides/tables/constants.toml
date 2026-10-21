@@ -767,10 +767,6 @@ key = "idleonwikibot.subjects.bonuses:DIVINITY_HALF"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.subjects.bonuses:MAPS_PER_WORLD"
-kind = "pending"
-
-[[constant]]
 key = "idleonwikibot.subjects.bonuses:MEASUREMENT_HALF"
 kind = "pending"
 
@@ -780,10 +776,6 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.boss:CYCLES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.subjects.caverns.buff_caverns:HARP_NOTES"
 kind = "pending"
 
 [[constant]]

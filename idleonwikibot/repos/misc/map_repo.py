@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.misc.map import Map
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
@@ -50,6 +51,12 @@ class MapRepo(Repository[Map]):
         targets = self.section()
         names = worlds()
         per_world = maps_per_world()
+        rules = self.fact(ENEMY_RULES)
+        if rules is not None and rules.crystal.maps_per_world != per_world:
+            self.version.problem(
+                f"enemy_tables says {per_world} maps a world; the crystal rule divides by "
+                f"{rules.crystal.maps_per_world}"
+            )
         for entry in self.maps.as_list:
             index = int(entry.id)
             portals = self.portals.get(str(index))

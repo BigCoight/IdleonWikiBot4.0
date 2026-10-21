@@ -120,3 +120,17 @@ def write_registry(found: list[str], registry: dict[str, dict[str, str]], path: 
             if entry.get(field):
                 lines.append(f'{field} = "{entry[field]}"')
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    """``python -m idleonwikibot.core.tools.checks.constants_scan``: drop the declarations whose
+    constant is gone, list new numbers as ``pending``, print what is still pending."""
+    path = paths.OVERRIDES_DIR / "tables" / "constants.toml"
+    found = scan()
+    write_registry(found, declared(), path)
+    print(f"{len(found)} typed numbers in {path.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -42,7 +42,7 @@ from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, Stat
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, maps_per_world
 from idleonwikibot.repos.places import place_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
@@ -665,10 +665,6 @@ MEASUREMENT_HALF = 100
 #: A god's passive is half grown at this divinity level (``60 + level``).
 DIVINITY_HALF = 60
 
-#: The game draws its worlds in blocks of 50 map numbers
-#: (``floor(CurrentMap/50)`` in the shrine rule).
-MAPS_PER_WORLD = 50
-
 
 def place_label(place: StatBonusPlace) -> str:
     """What a list calls a place: "dungeons", "The Cove (Cavern 18)", "World 3"."""
@@ -680,8 +676,9 @@ def place_label(place: StatBonusPlace) -> str:
     if place.kind == "map":
         return place.name.replace("_", " ") if place.name else f"map {place.start}"
     start, end = place.start or 0, place.end
-    if end is not None and start % MAPS_PER_WORLD == 0 and end % MAPS_PER_WORLD == 0:
-        first, last = start // MAPS_PER_WORLD + 1, end // MAPS_PER_WORLD
+    per_world = maps_per_world()
+    if end is not None and start % per_world == 0 and end % per_world == 0:
+        first, last = start // per_world + 1, end // per_world
         return f"World {first}" if first == last else f"Worlds {first}\u2013{last}"
     return f"maps {start}\u2013{end - 1}" if end is not None else f"maps from {start}"
 
@@ -693,8 +690,9 @@ TARGET_WORDS = {"boss": "bosses", "worship": "worship mobs", "bug nest": "bug ne
 def place_icon(place: StatBonusPlace) -> str:
     """The wiki's picture for a place where it has one: a single world's quest icon."""
     start, end = place.start or 0, place.end
-    if place.kind == "maps" and end is not None and end - start == MAPS_PER_WORLD and start % MAPS_PER_WORLD == 0:
-        return f"Quest Icon World{start // MAPS_PER_WORLD + 1}"
+    per_world = maps_per_world()
+    if place.kind == "maps" and end is not None and end - start == per_world and start % per_world == 0:
+        return f"Quest Icon World{start // per_world + 1}"
     return ""
 
 
