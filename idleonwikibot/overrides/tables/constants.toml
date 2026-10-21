@@ -15,7 +15,79 @@
 
 
 [[constant]]
+key = "idleonwikibot.repos.arcade.arcade_bonus_cost_repo:FULL_STAMP"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.arcade.arcade_bonus_cost_repo:NO_STAMP"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.arcade.arcade_level_step_repo:FIRST"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CARD_CHANCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CARD_VALUE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:COINS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CREDIT1"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CREDIT2"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:DAMAGE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:HEALTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:ITEM_CHANCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:BASE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:BONUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:DESC"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:INCREMENT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:LEVEL_TEXT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:MAX_LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:NAME"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_item_repo:RARITY"
 kind = "pending"
 
 [[constant]]
@@ -23,11 +95,67 @@ key = "idleonwikibot.repos.dungeons.dungeon_party_drop_facts:SIZES"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_room_repo:BACKGROUND"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_room_repo:PASS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_room_repo:SCORES"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:UNREACHABLE"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_room_repo:VIEW"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_room_repo:VIEW_WIDTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.dungeons.dungeon_room_repo:WAZAM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.boss_detail_repo:DEFENCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.boss_detail_repo:EXP"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.enemy.boss_detail_repo:FIRST_DAMAGE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.boss_detail_repo:HEALTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.boss_detail_repo:KEYS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.drop_table_repo:CHANCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.drop_table_repo:ITEM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.drop_table_repo:QUANTITY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.enemy.drop_table_repo:QUEST"
 kind = "pending"
 
 [[constant]]
@@ -40,6 +168,14 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.item.card_drop_chance_repo:DUNGEON_CHANCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.card_drop_chance_repo:POOL_CARDS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.card_drop_chance_repo:POOL_CHANCES"
 kind = "pending"
 
 [[constant]]
@@ -63,11 +199,43 @@ key = "idleonwikibot.repos.item.equipment_set_member_repo:WEAPONS_NEEDED"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.item.obol_stack_repo:ONE"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.item.obol_stack_repo:SCALE"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.item.obol_stack_repo:THREE"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.item.storage_order_repo:ORDERED_GROUPS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.trapping_trap_box_repo:EXPERIENCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.trapping_trap_box_repo:KIND"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.trapping_trap_box_repo:MULTIPLIER"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.trapping_trap_box_repo:QTY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.trapping_trap_box_repo:SHINY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.item.trapping_trap_box_repo:TIME"
 kind = "pending"
 
 [[constant]]
@@ -123,7 +291,23 @@ key = "idleonwikibot.repos.misc.drop_count_facts:SCAN"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.equipment_set_repo:ARMOUR"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.equipment_set_repo:META"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.equipment_set_repo:META_WIDTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.equipment_set_repo:TOOLS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.equipment_set_repo:WEAPONS"
 kind = "pending"
 
 [[constant]]
@@ -140,6 +324,22 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.misc.giant_monster_chance_repo:TITANS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.guild_icon_repo:COLOURS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.guild_icon_repo:FIRST"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.guild_icon_repo:LAST"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.guild_icon_repo:SHAPE"
 kind = "pending"
 
 [[constant]]
@@ -167,7 +367,27 @@ key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:CHECKED_AT"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:DROPS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:EXAMPLE_PURCHASES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:PRICE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:QUANTITY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:REWARD"
 kind = "pending"
 
 [[constant]]
@@ -183,11 +403,35 @@ key = "idleonwikibot.repos.misc.map_exit_repo:NO_REQUIREMENT"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.map_portal_repo:CROWD"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:DRAWN_BELOW"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.map_portal_repo:LABEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_UNLOCK_ONLY"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_WIDTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_X"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_Y"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.map_portal_repo:PORTALS"
 kind = "pending"
 
 [[constant]]
@@ -203,11 +447,39 @@ key = "idleonwikibot.repos.misc.obol_rule_repo:ACHIEVEMENT"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.obol_slot_repo:FAMILY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.obol_slot_repo:PERSONAL"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.pen_pals_bonus_repo:SCORE_STEP"
 kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.misc.rando_list_repo:MATCH_THRESHOLD"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.star_sign_repo:UI_COST"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.star_sign_repo:UI_INDEX"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.star_sign_repo:UI_PREVIOUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.star_sign_repo:UI_X"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.star_sign_repo:UI_Y"
 kind = "pending"
 
 [[constant]]
@@ -223,7 +495,27 @@ key = "idleonwikibot.repos.misc.talent_library_vip_repo:FIRST_TALENT"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.task_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.task_repo:FULL_WIDTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.task_repo:LEVEL_TEXT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.task_repo:NAME"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.task_repo:POINTS_BASE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.task_repo:SECOND_LINE"
 kind = "pending"
 
 [[constant]]
@@ -235,7 +527,31 @@ key = "idleonwikibot.repos.misc.tome_bonus_repo:LABELS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.misc.tome_line_repo:DECIMAL_DISPLAY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.tome_line_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.tome_line_repo:KEY_QUANTITY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.tome_line_repo:NAME"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.tome_line_repo:SCALING"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:SCORE_LINE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.misc.tome_line_repo:TOTAL_VALUE"
 kind = "pending"
 
 [[constant]]
@@ -259,6 +575,22 @@ key = "idleonwikibot.repos.npc.npc_repo:REQUIREMENT_WIDTH"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.npc.quest_name_repo:DIALOGUE_INDEX"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.npc.quest_name_repo:DIFFICULTY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.npc.quest_name_repo:NPC"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.npc.quest_name_repo:TITLE"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.overrides:BLANK"
 kind = "pending"
 
@@ -271,7 +603,23 @@ key = "idleonwikibot.repos.talent.birthday_gift_drop_facts:DRAW"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.talent.talent_tree_repo:PER_CLASS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.talent.talent_tree_repo:PER_SPECIAL"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.talent.talent_tree_repo:SPECIAL_TABS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:FIRST_TASK"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:LAST_TASK"
 kind = "pending"
 
 [[constant]]
@@ -283,6 +631,10 @@ key = "idleonwikibot.repos.world2.alchemy_bubble_repo:COST_GROWTH"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world2.alchemy_bubble_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:INGREDIENTS"
 kind = "pending"
 
@@ -291,11 +643,27 @@ key = "idleonwikibot.repos.world2.alchemy_bubble_repo:LIQUID_SHOP"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world2.alchemy_bubble_repo:NAME"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:QUANTITIES"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world2.alchemy_bubble_repo:SCALING"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:VIALS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.alchemy_bubble_repo:X1"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.alchemy_bubble_repo:X2"
 kind = "pending"
 
 [[constant]]
@@ -308,6 +676,30 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_vial_repo:VIALS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.fishing_pool_repo:CARD"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.fishing_pool_repo:CARD_CHANCE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.fishing_pool_repo:DAMAGE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.fishing_pool_repo:EFFICIENCY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.fishing_pool_repo:EXP"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.fishing_pool_repo:FISH"
 kind = "pending"
 
 [[constant]]
@@ -331,7 +723,15 @@ key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:UPGRADES"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world2.post_office_order_repo:ORDERS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world2.post_office_order_repo:PART_WIDTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world2.post_office_order_repo:REWARDS"
 kind = "pending"
 
 [[constant]]
@@ -371,11 +771,43 @@ key = "idleonwikibot.repos.world3.refinery_cost_repo:SLOTS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world3.worship_prayer_repo:MAX_LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world3.worship_prayer_repo:ZONE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world3.worship_trial_repo:FLAGS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world3.worship_trial_repo:NODES"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world4.breeding_egg_rarity_facts:RARITIES"
 kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_heart_facts:HEARTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.breeding_heart_facts:MOST_BREEDABILITY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.breeding_heart_facts:MOST_MULTI"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.breeding_heart_facts:PET"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.breeding_heart_facts:WORLD"
 kind = "pending"
 
 [[constant]]
@@ -395,7 +827,19 @@ key = "idleonwikibot.repos.world4.breeding_shiny_level_facts:BEFORE_MENAGERIE"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world4.cooking_kitchen_facts:FIRE"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world4.cooking_kitchen_facts:KITCHENS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.cooking_kitchen_facts:LUCK"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.cooking_kitchen_facts:SPEED"
 kind = "pending"
 
 [[constant]]
@@ -423,6 +867,14 @@ key = "idleonwikibot.repos.world4.lab_chip_repo:REQUIREMENTS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world4.lab_jewel_repo:COST_PAIRS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.lab_jewel_repo:FIRST_COST"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world4.rift_bonus_repo:BONUSES"
 kind = "pending"
 
@@ -431,7 +883,39 @@ key = "idleonwikibot.repos.world4.rift_bonus_repo:STRIDE"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world4.rift_level_repo:MONSTERS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world4.rift_level_repo:MOST_LEVELS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_level_repo:TASKS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_level_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_monster_repo:HUES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_monster_repo:MONSTERS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_task_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_task_repo:ORDER"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world4.rift_task_repo:REQUIREMENT"
 kind = "pending"
 
 [[constant]]
@@ -439,11 +923,31 @@ key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:PLEASED"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:PLEASED_SLOT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:SLOTS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:TIERS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:TIER_SLOT"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.gaming_fertilizer_repo:LEVELS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.gaming_import_repo:COST_EXPONENT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.gaming_import_repo:COST_MANTISSA"
 kind = "pending"
 
 [[constant]]
@@ -459,7 +963,15 @@ key = "idleonwikibot.repos.world5.gaming_seashell_rank_facts:RANKS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:ACORN_IMPORT"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:CHECKED_AT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:LOG_IMPORT"
 kind = "pending"
 
 [[constant]]
@@ -467,11 +979,59 @@ key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:NEAR"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:RAT_IMPORT"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SHOP_SIZE"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SNAIL_IMPORT"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.hole.bell_bonus_repo:BELL_BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bell_method_repo:BASE_COSTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bell_method_repo:MULTIPLIERS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bell_method_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bolaia_study_repo:CAVERNS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bolaia_study_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bolaia_study_repo:VALUES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bravery_enemy_repo:LINES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bravery_enemy_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bravery_line_repo:DEFEAT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.bravery_line_repo:FLED"
 kind = "pending"
 
 [[constant]]
@@ -499,11 +1059,55 @@ key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:BONUSES"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:FIELDS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:GROWS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:NOTE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:VALUE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.harp_string_repo:PER_LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.harp_string_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.hole.hole_building_repo:BUILDING_ORDER"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:BASE_BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:COST_RESOURCES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:STATS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:STAT_NAMES"
 kind = "pending"
 
 [[constant]]
@@ -519,11 +1123,59 @@ key = "idleonwikibot.repos.world5.hole.jar_collectible_repo:FIELDS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.hole.jar_type_repo:BAR_IMAGES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.jar_type_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:APPROVE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:CASES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:CHECK"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:FIELDS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:NPC"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:NPCS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:REJECT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:SCALED"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.justice_case_repo:TEXT"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.hole.monument_reward_repo:EACH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.monument_reward_repo:REWARDS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.hole.monument_reward_repo:VALUES"
 kind = "pending"
 
 [[constant]]
@@ -547,7 +1199,27 @@ key = "idleonwikibot.repos.world5.msa_bonus_facts:FAR"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world5.sailing_island_repo:ARTIFACTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.sailing_island_repo:MAP_X"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.sailing_island_repo:MAP_Y"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world5.sailing_ship_frame_facts:LEVELS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:CAPTAIN"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:SHIP"
 kind = "pending"
 
 [[constant]]
@@ -559,7 +1231,47 @@ key = "idleonwikibot.repos.world6.beanstalk_food_repo:TIERS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world6.emperor_bonus_repo:ORDER"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.emperor_bonus_repo:TEXT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.emperor_bonus_repo:VALUE"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world6.farming_crop_scientist_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_land_rank_upgrade_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_land_rank_upgrade_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_land_rank_upgrade_repo:RANKS_REQUIRED"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_land_rank_upgrade_repo:VALUES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_sticker_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_sticker_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.farming_sticker_repo:VALUES"
 kind = "pending"
 
 [[constant]]
@@ -567,7 +1279,43 @@ key = "idleonwikibot.repos.world6.jade_emporium_order_repo:ORDER"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world6.sneaking_floor_repo:BOSS_Y_OFFSET"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_floor_repo:COINS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_floor_repo:DETECTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_floor_repo:DOOR_HP"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_floor_repo:DOOR_X_OFFSET"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_floor_repo:EXP"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world6.sneaking_floor_repo:FIRST_LOOT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_twin_repo:START_FLOOR"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_twin_repo:UNTIE_BAR_X_OFFSET"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.sneaking_twin_repo:UNTIE_REQUIRED"
 kind = "pending"
 
 [[constant]]
@@ -576,6 +1324,66 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.world6.sneaking_upgrade_repo:NEEDS_COLUMN"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:DIFFICULTY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:ENEMY_ID"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:NAME"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:PICTURE_X_OFFSET"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:PICTURE_Y_OFFSET"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:WIN_BONUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:WIN_BONUS_VALUE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_battle_repo:_UNIT_LIST_VALUE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_endless_round_repo:AMOUNT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_endless_round_repo:BONUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_endless_round_repo:MODIFIER"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_endless_round_repo:MODIFIERS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_stone_repo:BOSS_DAMAGE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_stone_repo:BOSS_HP"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world6.summoning_stone_repo:ENEMY_ID"
 kind = "pending"
 
 [[constant]]
@@ -591,7 +1399,47 @@ key = "idleonwikibot.repos.world7.bubba_bonus_repo:FIRST_BONUS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world7.bubba_bonus_repo:PER_LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_bonus_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_charisma_repo:BONUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_charisma_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_charisma_repo:NAME"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world7.bubba_fills_repo:SMOKE_MEAT"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_gift_repo:BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_gift_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_gift_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_megaflesh_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.bubba_megaflesh_repo:NAME"
 kind = "pending"
 
 [[constant]]
@@ -643,6 +1491,18 @@ key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:SENTINEL"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world7.clamworks_upgrade_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.clamworks_upgrade_repo:GROWTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.clamworks_upgrade_repo:PER_LEVEL"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world7.coral_kid_upgrade_repo:SPELUNKY_ROW"
 kind = "pending"
 
@@ -659,7 +1519,19 @@ key = "idleonwikibot.repos.world7.coral_reef_fish_repo:SPELUNKY_ROW"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:COSTS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:FIRST_SHRINE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:PER_LEVEL"
 kind = "pending"
 
 [[constant]]
@@ -668,6 +1540,18 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.world7.jelly_cell_repo:SHAPES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.jelly_obstruction_repo:AMOUNTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.jelly_obstruction_repo:BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.jelly_obstruction_repo:NAMES"
 kind = "pending"
 
 [[constant]]
@@ -687,7 +1571,91 @@ key = "idleonwikibot.repos.world7.legend_talent_repo:ORDER"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world7.menagerie_boost_repo:PER_LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_boost_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_mission_repo:BASES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_mission_repo:STEPS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_mission_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_mission_repo:UNITS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_rules:BOOSTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_rules:MISSIONS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world7.menagerie_rules:RANKS_SEARCHED"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_rules:UNLOCKS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_unlock_repo:HOVERS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.menagerie_unlock_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_glimbo_trade_repo:COST_GROWTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_glimbo_trade_repo:ITEM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_glimbo_trade_repo:VAULT_RAISE_BOOSTED"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_glimbo_trade_repo:VAULT_UPGRADE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_opponent_repo:AMOUNTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_opponent_repo:BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_opponent_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_opponent_repo:ORDER"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_opponent_repo:ORDINALS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.minehead_opponent_repo:TITLES"
 kind = "pending"
 
 [[constant]]
@@ -731,7 +1699,47 @@ key = "idleonwikibot.repos.world7.research_lens_fill_repo:KALEIDOSCOPE"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world7.research_magnifier_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.research_magnifier_repo:NAME"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world7.research_posty_note_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.research_shape_repo:BONUSES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.research_shape_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.research_shape_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.research_shape_repo:SIZES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.research_shape_repo:VERTICES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.royal_statue_repo:BASE_BONUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.royal_statue_repo:BONUS_PER_LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.royal_statue_repo:DESCRIPTION"
 kind = "pending"
 
 [[constant]]
@@ -743,7 +1751,87 @@ key = "idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo:PLACES"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo:DESCRIPTIONS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo:QUANTITIES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_haul_repo:COLOURS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_haul_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_haul_repo:NUMBERS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.repos.world7.spelunking.spelunking_haul_repo:SLOTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tool_repo:NAME"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tool_repo:REACH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tool_repo:STAMINA"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tool_repo:STRENGTH"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo:BOSS_DEPTHS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo:LORE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo:NAMES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_knowledge_bonus_repo:KNOWLEDGE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_knowledge_bonus_repo:PERFECTED"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_repo:BASE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_repo:BONUS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_repo:CATEGORY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_repo:DESCRIPTION"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_repo:LABEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.sushi_repo:NAMES"
 kind = "pending"
 
 [[constant]]
@@ -752,6 +1840,22 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.world7.sushi_upgrade_fills_repo:LEVEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:MAXIMUM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:NUMBERS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:TEXTS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:THRESHOLD"
 kind = "pending"
 
 [[constant]]
@@ -776,6 +1880,14 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.boss:CYCLES"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.breeding_tables:DNA"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.breeding_tables:MEAL"
 kind = "pending"
 
 [[constant]]
@@ -831,6 +1943,14 @@ key = "idleonwikibot.subjects.cooking:MASTERY_POINTS"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.subjects.coral_reef:ANEMONE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.coral_reef:PILLAR"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.subjects.dungeon:NO_CARD"
 kind = "pending"
 
@@ -871,6 +1991,14 @@ key = "idleonwikibot.subjects.guilds:WEEKLY_GP"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.subjects.islands:MOST"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.islands:SHIMMERS"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.subjects.jelly_operator:FRAMES"
 kind = "pending"
 
@@ -887,7 +2015,39 @@ key = "idleonwikibot.subjects.killroy:PLACES"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.subjects.lab_rotation:CHIP_ONE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.lab_rotation:CHIP_TWO"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.lab_rotation:JEWEL"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.laboratory:BOARD_MARGIN"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.laboratory:BOARD_STEP"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.subjects.leaderboards:GRAPH_FROM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.minehead:CLOUD"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.minehead:EMPORIUM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.minehead:SUPER_BIT"
 kind = "pending"
 
 [[constant]]
@@ -923,6 +2083,10 @@ key = "idleonwikibot.subjects.royal_guardian:FLOORED_BELOW"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.subjects.sailing:CAPTAIN_SCALE"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.subjects.sailing:CAPTAIN_TIERS"
 kind = "pending"
 
@@ -931,7 +2095,27 @@ key = "idleonwikibot.subjects.sailing:FLOORED_BELOW"
 kind = "pending"
 
 [[constant]]
+key = "idleonwikibot.subjects.sailing:LOOT"
+kind = "pending"
+
+[[constant]]
 key = "idleonwikibot.subjects.sailing:SHIPS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.sailing:SPEED"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.sailing:TIER_BASE"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.sailing:TIER_STEP"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.sailing:TOP_TIER_FLOOR"
 kind = "pending"
 
 [[constant]]
@@ -976,6 +2160,18 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.tournament:TOTAL_POWERS"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.trapping:DAY"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.trapping:DAYS_FROM"
+kind = "pending"
+
+[[constant]]
+key = "idleonwikibot.subjects.trapping:HOUR"
 kind = "pending"
 
 [[constant]]

@@ -49,6 +49,11 @@ def is_typed_number(node: ast.expr) -> bool:
     return False
 
 
+def _typed(value: ast.expr) -> bool:
+    """A typed number, or a tuple of them unpacked into several names (``A, B = 1, 2``)."""
+    return is_typed_number(value)
+
+
 def scan_source(source: str, module: str) -> list[str]:
     """The ``module:NAME`` keys of the typed numbers assigned at module level."""
     found: list[str] = []
@@ -59,9 +64,11 @@ def scan_source(source: str, module: str) -> list[str]:
             targets, value = node.targets, node.value
         elif isinstance(node, ast.AnnAssign) and node.value is not None:
             targets, value = [node.target], node.value
-        if value is None or not is_typed_number(value):
+        if value is None or not _typed(value):
             continue
-        found += [f"{module}:{t.id}" for t in targets if isinstance(t, ast.Name)]
+        for target in targets:
+            names = target.elts if isinstance(target, ast.Tuple) else [target]
+            found += [f"{module}:{n.id}" for n in names if isinstance(n, ast.Name)]
     return found
 
 
