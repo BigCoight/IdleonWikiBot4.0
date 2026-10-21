@@ -6,12 +6,13 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The `HolesInfo` entry listing the upgrades that cannot be marbleized, each
 #: written ``"<group>_<index>"``.
-NOT_MARBLEIZED = 76
+NOT_MARBLEIZED = section_index("HolesInfo", "Holes2")
 
 
 class FountainUpgradeRepo(Repository[FountainUpgrade]):

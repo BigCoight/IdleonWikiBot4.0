@@ -6,11 +6,12 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The first of the `HolesInfo` entries holding each group's enhance caps
 #: (``EnhanceMaxLV``: ``HolesInfo[56 + group][index]``).
-ENHANCE_MAX = 56
+ENHANCE_MAX = section_index("HolesInfo", "EnhanceMaxLV")
 
 
 class CosmoUpgradeRepo(Repository[CosmoUpgrade]):

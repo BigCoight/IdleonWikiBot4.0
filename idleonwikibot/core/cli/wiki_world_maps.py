@@ -15,11 +15,17 @@ import hashlib
 
 from PIL import Image
 
-from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
+from idleonwikibot.core.cli.common import (
+    add_archive_root,
+    add_common,
+    add_exported_root,
+    fail,
+)
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.area import PICTURE
 
 
@@ -30,6 +36,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "into the export. Sends nothing.",
     )
     add_version(command)
+    add_common(command)
     add_exported_root(command)
     add_archive_root(command)
     command.set_defaults(handler=run)
@@ -37,10 +44,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 def run(args: argparse.Namespace) -> int:
     try:
-        _version, resolved = resolve(Archive(args.archive_root), args.version)
+        _found, resolved = resolve(Archive(args.archive_root), args.version)
+        version = Version(resolved.label, args.sections_root)
         images = ImageIndex(args.exported_root / resolved.label / "images")
         maps = world_maps.worlds(images)
-        glyphs = world_maps.glyphs(images)
+        glyphs = world_maps.glyphs(images, world_maps.boxes(version))
     except (MissingArtefact, FileNotFoundError, KeyError) as error:
         return fail(error)
     for one in maps:

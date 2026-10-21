@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import (
     MONUMENT_NAMES,
@@ -13,7 +14,7 @@ from idleonwikibot.repos.world5.hole.holes_info import (
 )
 
 #: The rewards, ten per monument, and the number each one's bonus uses.
-REWARDS, VALUES = 32, 37
+REWARDS, VALUES = section_indexes("HolesInfo", "MonumentRewards", "MonumentROGbonuses")
 EACH = 10
 
 

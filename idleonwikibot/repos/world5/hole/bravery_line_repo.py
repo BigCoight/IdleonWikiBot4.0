@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bravery_line import BraveryLine
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The lines said when a run is lost, and when it is fled.
-DEFEAT, FLED = 35, 36
+DEFEAT, FLED = section_indexes("HolesInfo", "BraveryDefeatLines", "BraveryFledLines")
 KINDS = {DEFEAT: "defeat", FLED: "fled"}
 
 

@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 #: The entry of `Research` holding the order the interface lists upgrades in.
 #: The game's own logic annotates it `UpgCost`.
-UPGRADE_ORDER = 32
+UPGRADE_ORDER = section_index("Research", "SushiUpgradeOrder")
 
 
 class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):

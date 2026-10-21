@@ -8,11 +8,12 @@ from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding the order the Armory's shelves draw
 #: upgrades in. The developer's notes: `/43 - Royal Armory order of upgrades/`.
-SHELF_ORDER = 43
+SHELF_ORDER = section_index("Research", "ArmoryUpgradeOrder")
 
 
 class ArmoryUpgradeRepo(TieredUpgradeRepo):
@@ -49,15 +50,19 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
                 for at in range(low, high + 1):
                     made[at] = LevelCurve.per_level(per[at] / 100, 1)
         # The rows the screen fills by a rule of their own, which comes before a range.
-        made.update({
-            # Purified maps: one plus the purify base and the level's bonus, in hundredths.
-            1: LevelCurve.per_level(per[1] / 100, 1 + float(fills.purify_base) / 100),
-            19: LevelCurve.per_level(per[19], float(fills.worker_base)),
-            21: LevelCurve.per_level(per[21], float(fills.guard_base)),
-            23: LevelCurve.per_level(float(fills.militia_base) * per[23] / 100, float(fills.militia_base)),
-            39: LevelCurve.per_level(per[39]),
-            40: LevelCurve.per_level(per[40]),
-        })
+        made.update(
+            {
+                # Purified maps: one plus the purify base and the level's bonus, in hundredths.
+                1: LevelCurve.per_level(per[1] / 100, 1 + float(fills.purify_base) / 100),
+                19: LevelCurve.per_level(per[19], float(fills.worker_base)),
+                21: LevelCurve.per_level(per[21], float(fills.guard_base)),
+                23: LevelCurve.per_level(
+                    float(fills.militia_base) * per[23] / 100, float(fills.militia_base)
+                ),
+                39: LevelCurve.per_level(per[39]),
+                40: LevelCurve.per_level(per[40]),
+            }
+        )
         for at, curve in made.items():
             one = rows[at] if at < len(rows) else None
             if isinstance(one, ArmoryUpgrade):

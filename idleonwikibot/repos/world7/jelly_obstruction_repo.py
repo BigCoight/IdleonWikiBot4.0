@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.jelly_obstruction import JellyObstruction
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the obstructions, one value each,
 #: indexed by the place in the fight order.
-NAMES, BONUSES, AMOUNTS = 45, 46, 47
+NAMES, BONUSES, AMOUNTS = section_indexes(
+    "Research", "JellyObstructionNames", "JellyObstructionBonuses", "RoG_BonusQTY"
+)
 ENTRIES = (NAMES, BONUSES, AMOUNTS)
 
 

@@ -12,53 +12,119 @@
 [[entry]]
 section = "SummonEnemies"
 index = 0
-name = "WinBonus"
+name = "SummoningStoneEnemyId"
 evidence = "rule"
+first = "mushG"
+note = "the game's rule names several entries WinBonus; this one is read by summoning_stone_repo"
+
+[[entry]]
+section = "SummonEnemies"
+index = 1
+name = "SummoningBattlePictureXOffset"
+evidence = "content"
+first = "26"
+note = "read by summoning_battle_repo"
+
+[[entry]]
+section = "SummonEnemies"
+index = 2
+name = "SummoningBattlePictureYOffset"
+evidence = "content"
+first = "41"
+note = "read by summoning_battle_repo"
+
+[[entry]]
+section = "SummonEnemies"
+index = 3
+name = "SummoningBattleUnitListValue"
+evidence = "content"
+first = "8"
+note = "read by summoning_battle_repo"
+
+[[entry]]
+section = "SummonEnemies"
+index = 4
+name = "SummoningBattleName"
+evidence = "content"
+first = "Jonesy_and_his_Lil_Mushies"
+note = "read by summoning_battle_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 5
-name = "WinBonus"
+name = "SummoningBattleWinBonus"
 evidence = "rule"
+first = "1"
+note = "the game's rule names several entries WinBonus; this one is read by summoning_battle_repo"
+
+[[entry]]
+section = "SummonEnemies"
+index = 6
+name = "SummoningWinBonusDescription"
+evidence = "content"
+first = "<x_Total_DMG"
+note = "read by summoning_win_bonus_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 7
-name = "WinBonus"
+name = "SummoningBattleWinBonusValue"
 evidence = "rule"
+first = "15"
+note = "the game's rule names several entries WinBonus; this one is read by summoning_battle_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 8
-name = "Summoning2"
+name = "SummoningBattleDifficulty"
 evidence = "function"
+first = "4"
+note = "the game's rule names several entries Summoning2; this one is read by summoning_battle_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 9
-name = "WinBonus"
+name = "SummoningEndlessRoundBonus"
 evidence = "rule"
+first = "21"
+note = "the game's rule names several entries WinBonus; this one is read by summoning_endless_round_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 10
-name = "WinBonus"
+name = "SummoningEndlessRoundAmount"
 evidence = "rule"
+first = "1"
+note = "the game's rule names several entries WinBonus; this one is read by summoning_endless_round_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 11
 name = "EndlessModifierID"
 evidence = "rule"
+first = "4"
+note = "read by summoning_endless_round_repo"
+
+[[entry]]
+section = "SummonEnemies"
+index = 12
+name = "SummoningEndlessRoundModifiers"
+evidence = "content"
+first = "Slow_Motion|All_units,_both_yours_and_my|own,_move_at_60%_speed."
+note = "read by summoning_endless_round_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 13
-name = "Summoning2"
+name = "SummoningStoneBossDamage"
 evidence = "function"
+first = "2000"
+note = "the game's rule names several entries Summoning2; this one is read by summoning_stone_repo"
 
 [[entry]]
 section = "SummonEnemies"
 index = 14
-name = "Summoning2"
+name = "SummoningStoneBossHp"
 evidence = "function"
+first = "250000"
+note = "the game's rule names several entries Summoning2; this one is read by summoning_stone_repo"

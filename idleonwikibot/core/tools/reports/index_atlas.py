@@ -226,6 +226,11 @@ def ragged_sections(version: str, sections: set[str]) -> set[str]:
     return ragged
 
 
+#: One entry as the files hold it: name, evidence, note, verdict, and `first` -- what the
+#: entry's own first element is, which refuses the index when a build moves it.
+Written = tuple[str, str, str, str, "str | int | float | None"]
+
+
 def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> int:
     """Record every index that could be named, keeping the hand-worked ones.
 
@@ -247,14 +252,26 @@ def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> i
     Returns:
         How many entries were written, across every file.
     """
-    written = {
-        key: (str(e.name), e.confidence, "", CONFIRMED)
+    written: dict[tuple[str, int], Written] = {
+        key: (str(e.name), e.confidence, "", CONFIRMED, None)
         for key, e in entries.items()
         if e.name
     }
     written.update(_existing(directory))
+    _write(written, directory)
+    return len(written)
+
+
+def record(directory: Path, entries: dict[tuple[str, int], Written]) -> None:
+    """Add or replace entries by ``(section, index)``, keeping every other one."""
+    written = _existing(directory)
+    written.update(entries)
+    _write(written, directory)
+
+
+def _write(written: dict[tuple[str, int], Written], directory: Path) -> None:
     directory.mkdir(parents=True, exist_ok=True)
-    by_section: dict[str, list[tuple[int, tuple[str, str, str, str]]]] = defaultdict(list)
+    by_section: dict[str, list[tuple[int, Written]]] = defaultdict(list)
     for (section, index), value in written.items():
         by_section[section].append((index, value))
     for path in sorted(directory.glob("*.toml")):
@@ -262,7 +279,7 @@ def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> i
             path.unlink()
     for section, rows in by_section.items():
         lines = _section_header(section)
-        for index, (name, evidence, note, verdict) in sorted(rows):
+        for index, (name, evidence, note, verdict, first) in sorted(rows):
             lines.append("[[entry]]")
             lines.append(f'section = "{section}"')
             lines.append(f"index = {index}")
@@ -274,13 +291,14 @@ def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> i
             # route nobody would look at.
             if verdict != CONFIRMED:
                 lines.append(f"verdict = {json.dumps(verdict)}")
+            if first is not None:
+                lines.append(f"first = {json.dumps(first)}")
             if note:
                 lines.append(f"note = {json.dumps(note)}")
             lines.append("")
         (directory / f"{section}.toml").write_text(
             "\n".join(lines).rstrip() + "\n", encoding="utf-8"
         )
-    return len(written)
 
 
 def _section_header(section: str) -> list[str]:
@@ -310,16 +328,16 @@ def _section_header(section: str) -> list[str]:
     ]
 
 
-def _existing(directory: Path) -> dict[tuple[str, int], tuple[str, str, str, str]]:
+def _existing(directory: Path) -> dict[tuple[str, int], Written]:
     """What the override files already say, so a regeneration does not lose it.
 
     Returns:
-        ``(section, index)`` to ``(name, evidence, note, verdict)``, exactly as
+        ``(section, index)`` to ``(name, evidence, note, verdict, first)``, exactly as
         written.
     """
     if not directory.is_dir():
         return {}
-    found: dict[tuple[str, int], tuple[str, str, str, str]] = {}
+    found: dict[tuple[str, int], Written] = {}
     for path in sorted(directory.glob("*.toml")):
         with path.open("rb") as handle:
             data = tomllib.load(handle)
@@ -329,6 +347,7 @@ def _existing(directory: Path) -> dict[tuple[str, int], tuple[str, str, str, str
                 str(one.get("evidence", "")),
                 str(one.get("note", "")),
                 str(one.get("verdict", CONFIRMED)),
+                one.get("first"),
             )
     return found
 

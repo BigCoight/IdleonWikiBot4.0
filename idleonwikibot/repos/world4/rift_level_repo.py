@@ -10,13 +10,16 @@ from idleonwikibot.facts.world7.table_rules import RIFT_RULES
 from idleonwikibot.models.world4.rift_level import RiftBonusDetail, RiftLevel
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
 
 MOB, HEALTH, TASK, BONUS = "Mob", "mobHP", "Task", "riftBonus"
 
 #: `RiftStuff`'s lists: the task texts, the monsters, the task each level sets.
-TEXTS, MONSTERS, TASKS = 0, 2, 4
+TEXTS, MONSTERS, TASKS = section_indexes(
+    "RiftStuff", "RiftLevelTexts", "WormholeMob", "Task"
+)
 
 #: A task text's progress mark. A task with none cannot be completed: the Rift
 #: ends at the first level that sets one.
@@ -51,7 +54,9 @@ class RiftLevelRepo(Repository[RiftLevel]):
                 task = str(lists[TEXTS][int(rules[TASK].run(0, bindings=bindings))])
                 row = RiftLevel(
                     level=at + 1,
-                    monster=str(lists[MONSTERS][int(rules[MOB].run(0, bindings=bindings))]),
+                    monster=str(
+                        lists[MONSTERS][int(rules[MOB].run(0, bindings=bindings))]
+                    ),
                     health=rules[HEALTH].run(0, bindings=bindings),
                     task=task,
                 )
@@ -89,8 +94,16 @@ class RiftBonusDetailRepo(Repository[RiftBonusDetail]):
                 self.refused(f"{RIFT_RULES.name} bonus {index}", error)
                 continue
             if opens is None:
-                self.version.problem(f"{RIFT_RULES.name} bonus {index} opens at no level up to {MOST_LEVELS}")
+                self.version.problem(
+                    f"{RIFT_RULES.name} bonus {index} opens at no level up to {MOST_LEVELS}"
+                )
                 continue
-            self.add(str(bonus.name), RiftBonusDetail(
-                index=index, name=str(bonus.name), opens_at=opens + 1,
-                description=screen.descriptions.get(str(index))))
+            self.add(
+                str(bonus.name),
+                RiftBonusDetail(
+                    index=index,
+                    name=str(bonus.name),
+                    opens_at=opens + 1,
+                    description=screen.descriptions.get(str(index)),
+                ),
+            )

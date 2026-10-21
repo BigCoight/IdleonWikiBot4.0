@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.elixir import SpelunkingElixir
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: Which entries of the ragged `Spelunky` array describe the elixirs. The
 #: sentences and the numbers that fill them in, in step.
-DESCRIPTIONS, QUANTITIES = 16, 17
+DESCRIPTIONS, QUANTITIES = section_indexes(
+    "Spelunky", "SpelunkingElixirDescriptions", "ElixirEffectQTY"
+)
 
 
 class SpelunkingElixirRepo(Repository[SpelunkingElixir]):

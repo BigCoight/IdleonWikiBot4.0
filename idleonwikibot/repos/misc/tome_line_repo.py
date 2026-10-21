@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.enums.tome_scaling import BY_INDEX
 from idleonwikibot.models.misc.tome_line import TomeLine
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: Columns of a `Tome` row.
@@ -12,7 +13,7 @@ NAME, KEY_QUANTITY, SCALING, TOTAL_VALUE, DECIMAL_DISPLAY, DESCRIPTION = range(6
 
 #: The entry of `NinjaInfo` holding the order the interface lists tome lines in.
 #: The game's own logic annotates it `isTomeUnlocked`.
-UI_ORDER = 32
+UI_ORDER = section_index("NinjaInfo", "isTomeUnlocked")
 
 #: The interface's "tap for more info" mark, on 46 of the 121 names. It is an
 #: icon the game draws, not a word, so it is taken out rather than spelled.

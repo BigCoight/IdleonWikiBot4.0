@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bravery_enemy import BraveryEnemy
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The foes' names and their lines, by wave.
-NAMES, LINES = 33, 34
+NAMES, LINES = section_indexes("HolesInfo", "Bravery_EnemyName", "BraveryEnemyLines")
 
 
 class BraveryEnemyRepo(Repository[BraveryEnemy]):

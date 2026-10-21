@@ -6,11 +6,12 @@ from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.models.world7.jelly_cell import JellyCell
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding each cell's shape: its slots as offsets from
 #: its core on a grid 18 slots wide, comma-joined.
-SHAPES = 49
+SHAPES = section_index("Research", "JellyCellShapes")
 
 #: What the cell screen writes where a cell has no special.
 NO_SPECIAL = "_"
@@ -40,7 +41,9 @@ class JellyCellRepo(Repository[JellyCell]):
             return
         research = self.section("Research")
         if len(research) <= SHAPES:
-            self.version.problem(f"Research has {len(research)} entries; the Jelly cell shapes are at {SHAPES}")
+            self.version.problem(
+                f"Research has {len(research)} entries; the Jelly cell shapes are at {SHAPES}"
+            )
             return
         names: list[str] = screen.cell_names
         shapes = research[SHAPES]
@@ -59,7 +62,9 @@ class JellyCellRepo(Repository[JellyCell]):
                     damage=rules.damage_scale * rules.damages[index],
                     attack_frames=rules.cooldown_scale * rules.cooldowns[index],
                     passive=passives[index] if index < len(passives) else "",
-                    special="" if screen.cell_specials[index] == NO_SPECIAL else screen.cell_specials[index],
+                    special=""
+                    if screen.cell_specials[index] == NO_SPECIAL
+                    else screen.cell_specials[index],
                     shape=[int(one) for one in str(shapes[index]).split(",")],
                     obtainable=index < rules.cells_most,
                 )

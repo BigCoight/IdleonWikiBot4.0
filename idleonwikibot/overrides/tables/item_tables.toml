@@ -1,3 +1,5 @@
+# NOT CHECKABLE: these are names for positions the game stores as numbers and never spells; nothing in the build can contradict them.
+#
 # Names the game does not write down, but which its item data indexes into.
 #
 # Every table here is a *positional* lookup: the game stores a number or a short

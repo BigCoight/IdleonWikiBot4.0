@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.tunnel import SpelunkingTunnel
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
     SpelunkingDiscoveryRepo,
@@ -12,7 +13,9 @@ from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
 #: The three entries of `Spelunky` describing the tunnels. Named in
 #: `overrides/names/section_indexes/` on content evidence -- no logic rule reads
 #: any of them.
-NAMES, BOSS_DEPTHS, LORE = 6, 7, 14
+NAMES, BOSS_DEPTHS, LORE = section_indexes(
+    "Spelunky", "TunnelNames", "TunnelBossDepth", "TunnelLoreBonus"
+)
 
 
 class SpelunkingTunnelRepo(Repository[SpelunkingTunnel]):
@@ -36,8 +39,7 @@ class SpelunkingTunnelRepo(Repository[SpelunkingTunnel]):
         rows = self.section()
         if len(rows) <= LORE:
             self.version.problem(
-                f"Spelunky holds {len(rows)} entries; the tunnel rows go up to "
-                f"{LORE}"
+                f"Spelunky holds {len(rows)} entries; the tunnel rows go up to {LORE}"
             )
             return
 
@@ -62,9 +64,7 @@ class SpelunkingTunnelRepo(Repository[SpelunkingTunnel]):
                 SpelunkingTunnel(
                     index=index,
                     name=name,
-                    boss_depth=(
-                        int(depths[index]) + 1 if index < len(depths) else 0
-                    ),
+                    boss_depth=(int(depths[index]) + 1 if index < len(depths) else 0),
                     lore_bonus=lore[index] if index < len(lore) else "",
                     discoveries=found,
                 ),

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.den_amplifier import DenAmplifier
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: Name and description, two entries per amplifier.
-AMPLIFIERS = 28
+AMPLIFIERS = section_index("HolesInfo", "DenAmplifiers")
 PAIR = 2
 
 

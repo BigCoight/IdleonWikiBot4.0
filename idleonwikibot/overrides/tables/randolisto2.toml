@@ -1,3 +1,5 @@
+# CHECKED BY: `RandoListRepo`: each named entry is matched against its sample, and a moved entry is reported.
+#
 # Names for the entries of the RandoListo2 section.
 #
 # RandoListo2 is a bare array of arrays, the same shape as RANDOlist and with

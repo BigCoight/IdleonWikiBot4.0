@@ -29,13 +29,15 @@ from __future__ import annotations
 
 import io
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image
 
 from idleonwikibot.core.wiki.files import ImageIndex
+from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
+from idleonwikibot.repos.version import Version
 
 #: The file the bot uploads for each world's map, by world counted from 1. New
 #: names: the wiki's older ``<World> World Map.png`` files, which the world
@@ -65,7 +67,8 @@ LAYERS: dict[int, tuple[tuple[str, tuple[int, int]], ...]] = {
 }
 
 #: The font the nodes are written in.
-FONT = "assets/graphics/1x/font-106.png"
+FONT_ID = 106
+FONT = f"assets/graphics/1x/font-{FONT_ID}.png"
 
 
 @dataclass(frozen=True)
@@ -74,8 +77,6 @@ class Glyph:
 
     #: The character the screen writes.
     character: str
-    #: The glyph's rectangle in the font's picture: x, y, width, height.
-    box: tuple[int, int, int, int]
     #: Where the screen writes it, from the node's ``MapDetails`` x and y.
     offset: tuple[int, int]
     #: The wiki's file for it.
@@ -83,8 +84,27 @@ class Glyph:
 
 
 #: The two glyphs a fully explored map shows.
-AREA = Glyph("[", (3, 94, 23, 18), (4, 5), "World Map Area Node.png")
-TOWN = Glyph("₹", (185, 4, 29, 24), (1, 5), "World Map Town Node.png")
+AREA = Glyph("[", (4, 5), "World Map Area Node.png")
+TOWN = Glyph("₹", (1, 5), "World Map Town Node.png")
+
+#: A glyph's rectangle in the font's picture: x, y, width, height.
+Box = tuple[int, int, int, int]
+
+
+def boxes(version: Version) -> dict[str, Box]:
+    """Each node glyph's rectangle in the font, by character, as the build's font shipped it.
+
+    Raises:
+        KeyError: If the build's font lacks one of the glyphs.
+    """
+    shipped = FontGlyphRepo.load(version)
+    out: dict[str, Box] = {}
+    for glyph in (AREA, TOWN):
+        one = shipped.get(glyph_key(FONT_ID, ord(glyph.character)))
+        if one is None:
+            raise KeyError(f"font {FONT_ID} has no glyph {glyph.character!r}")
+        out[glyph.character] = (one.x, one.y, one.width, one.height)
+    return out
 
 
 def glyph_for(map_index: int, per_world: int) -> Glyph:
@@ -139,8 +159,8 @@ def worlds(images: ImageIndex) -> list[Picture]:
     return out
 
 
-def glyphs(images: ImageIndex) -> list[Picture]:
-    """The area and town node glyphs, cut from the font.
+def glyphs(images: ImageIndex, box_of: Mapping[str, Box]) -> list[Picture]:
+    """The area and town node glyphs, cut from the font at the rectangles ``box_of`` gives.
 
     Raises:
         FileNotFoundError: If the export lacks the font's picture.
@@ -148,7 +168,7 @@ def glyphs(images: ImageIndex) -> list[Picture]:
     font = _open(images, FONT)
     out: list[Picture] = []
     for glyph in (AREA, TOWN):
-        x, y, width, height = glyph.box
+        x, y, width, height = box_of[glyph.character]
         cut = font.crop((x, y, x + width, y + height))
         how = f"the character {glyph.character} of the font the world map writes its nodes in"
         out.append(Picture(glyph.file, _png(cut), (FONT,), how))

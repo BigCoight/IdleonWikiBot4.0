@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.ballot_bonus import BallotBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `NinjaInfo` holding the bonuses, three values to a bonus.
-BONUSES = 38
+BONUSES = section_index("NinjaInfo", "VotingBonusz")
 WIDTH = 3
 
 

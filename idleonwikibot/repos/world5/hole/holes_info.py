@@ -11,12 +11,13 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 
 #: The section every Caverns list lives in.
 SECTION = "HolesInfo"
 
 #: The monuments' names, in monument order (0 Bravery, 1 Justice, 2 Wisdom).
-MONUMENT_NAMES = 41
+MONUMENT_NAMES = section_index("HolesInfo", "MonumentNames")
 
 
 def entries(repo: Repository[Any], *indexes: int) -> list[list[Any]] | None:

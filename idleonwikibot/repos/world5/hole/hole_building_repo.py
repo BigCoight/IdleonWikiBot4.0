@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `HolesInfo` holding the interface order. The game's own logic
 #: annotates it `BuildCost`.
-BUILDING_ORDER = 40
+BUILDING_ORDER = section_index("HolesInfo", "BuildCost")
 
 
 class HoleBuildingRepo(Repository[HoleBuilding]):

@@ -7,15 +7,18 @@ from typing import Any
 from idleonwikibot.models.world6.sneaking_floor import SneakingFloor
 from idleonwikibot.models.world6.sneaking_loot import SneakingLoot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index, section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
 #: The `NinjaInfo` entries holding one value per floor, by position.
-BOSS_Y_OFFSET, DOOR_X_OFFSET, DOOR_HP = 1, 2, 3
-DETECTION, COINS, EXP = 9, 10, 11
+BOSS_Y_OFFSET, DOOR_X_OFFSET, DOOR_HP = section_indexes(
+    "NinjaInfo", "SneakingFloorBossYOffset", "SneakingFloorDoorXOffset", "DoorMaxHP"
+)
+DETECTION, COINS, EXP = section_indexes("NinjaInfo", "DetectionDEC", "coin", "xp")
 
 #: The first `NinjaInfo` entry holding a loot table: floor *f*'s is `12 + f`.
-FIRST_LOOT = 12
+FIRST_LOOT = section_index("NinjaInfo", "SneakingFloorFirstLoot")
 
 
 class SneakingFloorRepo(Repository[SneakingFloor]):

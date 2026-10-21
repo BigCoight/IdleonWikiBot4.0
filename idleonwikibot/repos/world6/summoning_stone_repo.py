@@ -7,11 +7,17 @@ import re
 from idleonwikibot.facts.world6.summoning_stones import SUMMONING_STONES
 from idleonwikibot.models.world6.summoning_stone import SummoningStone
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world6.summoning_battle_repo import NAME, NO_OPPONENT
 
 #: `SummonEnemies`: the opponent ids, and each boss's base damage and HP.
-ENEMY_ID, BOSS_DAMAGE, BOSS_HP = 0, 13, 14
+ENEMY_ID, BOSS_DAMAGE, BOSS_HP = section_indexes(
+    "SummonEnemies",
+    "SummoningStoneEnemyId",
+    "SummoningStoneBossDamage",
+    "SummoningStoneBossHp",
+)
 
 #: The stone walking on from its first opponent (the White stone), and the boss mode.
 FIRST_STONE, BOSS_MODE = "0", "11"
@@ -57,7 +63,9 @@ class SummoningStoneRepo(Repository[SummoningStone]):
             try:
                 row = SummoningStone(
                     stone=stone,
-                    opponents=self._opponents(stone, ids, first, offset, deathnote, fights),
+                    opponents=self._opponents(
+                        stone, ids, first, offset, deathnote, fights
+                    ),
                     boss=boss_first + stone if boss_first is not None else None,
                     boss_damage=enemies[BOSS_DAMAGE][stone]
                     if stone < len(enemies[BOSS_DAMAGE])
@@ -86,8 +94,10 @@ class SummoningStoneRepo(Repository[SummoningStone]):
             stem = re.sub(r"\d+$", "", start)
             at = ids.index(start)
             out: list[int] = []
-            while at < len(ids) and re.sub(r"\d+$", "", ids[at]) == stem and (
-                most is None or len(out) < most
+            while (
+                at < len(ids)
+                and re.sub(r"\d+$", "", ids[at]) == stem
+                and (most is None or len(out) < most)
             ):
                 if at in self._fields:
                     out.append(at)

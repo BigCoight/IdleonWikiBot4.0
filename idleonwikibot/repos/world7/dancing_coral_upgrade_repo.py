@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.dancing_coral_upgrade import DancingCoralUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the upgrades, in step. The game's own
 #: logic annotates the first `DancingCoralCOST` and the third
 #: `DancingCoralBonus`.
-COSTS, BONUSES, PER_LEVEL = 22, 23, 24
+COSTS, BONUSES, PER_LEVEL = section_indexes(
+    "Spelunky", "DancingCoralCOST", "DancingCoralUpgradeBonuses", "DancingCoralBonus"
+)
 
 #: The `TowerInfo` row of the shrine upgrade 0 raises; upgrade *i* raises row
 #: `FIRST_SHRINE + i`. Column 0 is the shrine's name.

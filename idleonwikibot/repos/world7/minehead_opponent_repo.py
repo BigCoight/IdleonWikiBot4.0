@@ -4,12 +4,21 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.minehead_opponent import MineheadOpponent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the opponents. `ORDER` maps a position
 #: in the fight order to an opponent id, and `NAMES` is indexed by that id; the
 #: other four are indexed by the position.
-ORDER, NAMES, ORDINALS, TITLES, BONUSES, AMOUNTS = 10, 11, 15, 16, 19, 20
+ORDER, NAMES, ORDINALS, TITLES, BONUSES, AMOUNTS = section_indexes(
+    "Research",
+    "MineheadID",
+    "MineheadOpponentNames",
+    "MineheadOpponentOrdinals",
+    "MineheadOpponentTitles",
+    "MineheadOpponentBonuses",
+    "BonusQTY",
+)
 
 #: The entries indexed by position, beside `ORDER`, for the length check.
 BY_POSITION = (ORDINALS, TITLES, BONUSES, AMOUNTS)

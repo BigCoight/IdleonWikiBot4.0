@@ -25,6 +25,7 @@ from idleonwikibot.repos.world5.hole.bell_action_repo import BellActionRepo
 from idleonwikibot.repos.world5.hole.bell_bonus_repo import BellBonusRepo
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
+from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
 from idleonwikibot.repos.world5.hole.jar_collectible_page_repo import (
     JarCollectiblePageRepo,
@@ -34,10 +35,6 @@ from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
 from idleonwikibot.repos.world5.hole.lamp_wish_cost_facts import LampWishCostFacts
 from idleonwikibot.repos.world5.hole.lamp_wish_repo import LampWishRepo, wish_values
 from idleonwikibot.subjects.caverns.values import game, number, said
-
-#: The harp's notes the game has made; the tenth is the last with a picture.
-HARP_NOTES = 10
-
 
 
 def harp_rows(source: Source) -> dict[str, Any]:
@@ -60,7 +57,7 @@ def harp_rows(source: Source) -> dict[str, Any]:
             "made": per_level != 0,
         })
     notes = [{"note": 0, "cost": None}] + [
-        {"note": k + 1, "cost": round(150 * (1 + k) ** 1.5 * 4.5**k, 2)} for k in range(HARP_NOTES - 1)
+        {"note": k + 1, "cost": round(150 * (1 + k) ** 1.5 * 4.5**k, 2)} for k in range(len(source.repo(HarpNoteRepo).as_list) - 1)
     ]
     rules = source.repo(published(HARP_RULES)).row()
     shares = None if rules is None else {"divisor": rules.divisor, "opalBase": rules.opal_base}

@@ -5,10 +5,17 @@ from __future__ import annotations
 from idleonwikibot.models.world7.spelunking_tool import SpelunkingTool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` read at the selected tool.
-NAME, REACH, STRENGTH, STAMINA = 13, 10, 11, 12
+NAME, REACH, STRENGTH, STAMINA = section_indexes(
+    "Spelunky",
+    "SpelunkingToolName",
+    "SpelunkingToolReach",
+    "SpelunkingToolStrength",
+    "SpelunkingToolStamina",
+)
 
 
 class SpelunkingToolRepo(Repository[SpelunkingTool]):
@@ -27,7 +34,9 @@ class SpelunkingToolRepo(Repository[SpelunkingTool]):
         found = in_step(self, "Spelunky", NAME, REACH, STRENGTH, STAMINA)
         if found is None:
             return
-        for index, (name, reach, strength, stamina) in enumerate(zip(*found, strict=True)):
+        for index, (name, reach, strength, stamina) in enumerate(
+            zip(*found, strict=True)
+        ):
             try:
                 row = SpelunkingTool(
                     index=index,

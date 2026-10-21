@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bell import BellBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `HolesInfo` holding the bell's bonuses. The game's own logic
 #: annotates it `BellBonuss`.
-BELL_BONUSES = 59
+BELL_BONUSES = section_index("HolesInfo", "BellBonuss")
 
 
 class BellBonusRepo(Repository[BellBonus]):

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.button_task import ButtonTask
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding the schedule. The game's own logic annotates
 #: it `Button_Task`.
-SCHEDULE = 39
+SCHEDULE = section_index("Research", "Button_Task")
 
 
 class ButtonTaskRepo(Repository[ButtonTask]):
@@ -41,9 +42,7 @@ class ButtonTaskRepo(Repository[ButtonTask]):
 
         for index, row in enumerate(rows):
             try:
-                task = ButtonTask.from_row(
-                    row, index=index, cycles=cycles.get(index, [])
-                )
+                task = ButtonTask.from_row(row, index=index, cycles=cycles.get(index, []))
             except ValueError as error:
                 self.version.problem(f"ButtonTasks row {index}: {error}")
                 continue
