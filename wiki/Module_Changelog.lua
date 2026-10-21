@@ -98,6 +98,17 @@ local KINDS = {
 
 local field
 
+-- A changed entry naming the same thing on both sides names it once:
+-- "Magmaspike: 1 in 10 K -> 1 in 100 M". Its odds or amount are in brackets.
+local function once(one)
+	local named, was = tostring(one.before):match('^(.-) %((.*)%)$')
+	local now_named, now = tostring(one.after):match('^(.-) %((.*)%)$')
+	if named and named == now_named then
+		return { label = named .. ':', before = was, after = now }
+	end
+	return { label = '', before = one.before, after = one.after }
+end
+
 -- A list's entries without their places: on a changed row grouped as added,
 -- changed and removed; on a new or removed row, listed.
 local function entries(line, list, side)
@@ -120,7 +131,7 @@ local function entries(line, list, side)
 			part:tag('span'):addClass('cl-label'):wikitext(kind[1])
 			local box = part:tag('div'):addClass('cl-inside')
 			for _, one in ipairs(found) do
-				field(box, { label = '', before = one.before, after = one.after }, side)
+				field(box, once(one), side)
 			end
 		end
 	end
