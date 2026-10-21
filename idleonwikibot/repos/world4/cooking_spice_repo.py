@@ -9,6 +9,7 @@ from idleonwikibot.facts.world4.recipe_rules import RECIPE_RULES
 from idleonwikibot.models.world4.cooking_spice import CookingSpice
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
     BreedingTerritoryFightRepo,
 )
@@ -24,7 +25,7 @@ class CookingSpiceRepo(Repository[CookingSpice]):
 
     A build extracted before the facts existed holds nothing here.
     """
-    category = "Worlds/4"
+    place = Place("Cooking")
 
     rando: RandoListRepo
     territories: BreedingTerritoryFightRepo

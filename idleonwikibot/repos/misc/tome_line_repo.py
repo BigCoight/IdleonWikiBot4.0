@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.enums.tome_scaling import BY_INDEX
 from idleonwikibot.models.misc.tome_line import TomeLine
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Columns of a `Tome` row.
 NAME, KEY_QUANTITY, SCALING, TOTAL_VALUE, DECIMAL_DISPLAY, DESCRIPTION = range(6)
@@ -46,7 +47,7 @@ class TomeLineRepo(Repository[TomeLine]):
     """
 
     sections = ("Tome", "NinjaInfo")
-    category = "Misc"
+    place = Place("Tome")
 
     def build(self) -> None:
         order = self._ui_order()

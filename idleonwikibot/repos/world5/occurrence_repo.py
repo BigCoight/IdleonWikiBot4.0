@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.occurrence import Occurrence
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class OccurrenceRepo(Repository[Occurrence]):
@@ -15,7 +16,7 @@ class OccurrenceRepo(Repository[Occurrence]):
     """
 
     sections = ("Occurrences",)
-    category = "Worlds/5"
+    place = Place("The Caverns")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

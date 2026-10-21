@@ -10,6 +10,7 @@ from idleonwikibot.facts.roll_leaf import ItemFamily, RolledNumber, outcome_fiel
 from idleonwikibot.models.misc.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: A computed item that is a random pick from one `RANDOlist` entry. Matched
 #: against the code fact's own text of the expression, not the bundle.
@@ -23,7 +24,7 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
     entry's items as its pool: `GemP19` gives one of `RANDOlist[77]`'s boss
     obols.
     """
-    category = "Events"
+    place = Place("Items")
     #: It reaches other repositories through the loader.
     source = "derived"
 

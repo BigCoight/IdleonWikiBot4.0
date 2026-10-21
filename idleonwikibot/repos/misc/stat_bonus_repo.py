@@ -35,6 +35,7 @@ from idleonwikibot.models.misc.stat_bonus import (
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.registry import all_repositories
 
 #: A rule is a stat when this many of its own terms read game rows. One is
@@ -158,7 +159,7 @@ class StatBonusRepo(Repository[StatBonus]):
     not the stat's and is left out: Talent Points also writes each talent's
     max level, and those bonuses add no points.
     """
-    category = "Misc"
+    place = Place("Bonus Index")
     #: It reaches other repositories through the loader.
     source = "derived"
 

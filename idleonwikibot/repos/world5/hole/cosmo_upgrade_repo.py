@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The first of the `HolesInfo` entries holding each group's enhance caps
 #: (``EnhanceMaxLV``: ``HolesInfo[56 + group][index]``).
@@ -29,7 +30,7 @@ class CosmoUpgradeRepo(Repository[CosmoUpgrade]):
 
     sections = ("CosmoUpgrades", "HolesInfo")
     columns_from = "CosmoUpgrades"
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Cosmo Upgrades")
 
     def build(self) -> None:
         groups: Any = self.section("CosmoUpgrades")

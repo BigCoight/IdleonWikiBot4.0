@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world6.summoning_endless_round import SummoningEndlessRound
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.places import Place
 
 #: The entries of `SummonEnemies` read at the round, and the one read at the
 #: modifier.
@@ -22,7 +23,7 @@ class SummoningEndlessRoundRepo(Repository[SummoningEndlessRound]):
     """
 
     sections = ("SummonEnemies",)
-    category = "Worlds/6"
+    place = Place("Summoning")
 
     def build(self) -> None:
         found = in_step(self, "SummonEnemies", BONUS, AMOUNT, MODIFIER)

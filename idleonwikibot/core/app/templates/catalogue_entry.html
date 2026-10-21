@@ -6,7 +6,7 @@
 
 <table>
   <tr><th>source</th><td class="mono">{{ entry.source }}</td></tr>
-  <tr><th>category</th><td>{{ entry.category }}</td></tr>
+  <tr><th>place</th><td>{{ entry.category }}</td></tr>
   <tr><th>sections</th><td class="mono">{{ entry.sections|join(", ") or "none" }}</td></tr>
   {% if entry.declared_as %}<tr><th>declared as</th><td class="mono">{{ entry.declared_as }}</td></tr>{% endif %}
   {% if entry.fact %}<tr><th>read from</th><td><a class="mono" href="/facts/code?fact={{ entry.fact|urlencode }}">{{ entry.fact }}</a> <span class="dim">shown on the code it reads</span></td></tr>{% endif %}

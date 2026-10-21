@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
     sections = ("JadeUpg",)
-    category = "Worlds/6"
+    place = Place("Sneaking", "Jade Emporium")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

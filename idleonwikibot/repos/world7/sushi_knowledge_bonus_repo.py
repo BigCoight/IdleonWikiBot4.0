@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.world7.sushi_knowledge_bonus import SushiKnowledgeBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.sushi_repo import CATEGORY, SushiRepo
 
 RULE = "KnowledgeBonusSpecific"
@@ -30,7 +31,7 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/7"
+    place = Place("Sushi Station")
 
     sushi: SushiRepo
 

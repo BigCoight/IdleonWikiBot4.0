@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world4.cooking_rules import CookingRules
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "cooking"
@@ -20,7 +21,7 @@ class CookingRulesRepo(Repository[CookingRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Worlds/4"
+    place = Place("Cooking")
 
     def build(self) -> None:
         self.add(

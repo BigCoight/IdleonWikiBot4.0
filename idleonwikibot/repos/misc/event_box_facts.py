@@ -6,6 +6,7 @@ from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES, EventBoxesRecord
 from idleonwikibot.facts.roll_leaf import outcome_fields
 from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class EventBoxFacts(Repository[EventBoxOutcome]):
@@ -14,7 +15,7 @@ class EventBoxFacts(Repository[EventBoxOutcome]):
     A box its opening code gives no outcome to -- a time-skip item opened by
     the same functions -- has no rows.
     """
-    category = "Events"
+    place = Place("Events")
 
     def build(self) -> None:
         found = self.fact(EVENT_BOXES)

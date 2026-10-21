@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world4.rift_task import RiftTask
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which of the section's seven lists each part of a task lives in.
 DESCRIPTION, ORDER, REQUIREMENT = 0, 4, 5
@@ -23,7 +24,7 @@ class RiftTaskRepo(Repository[RiftTask]):
     """
 
     sections = ("RiftStuff",)
-    category = "Worlds/4"
+    place = Place("Rift")
 
     def build(self) -> None:
         lists: Any = self.section()

@@ -6,6 +6,7 @@ from idleonwikibot.facts.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world5.sailing_ship_frame import SailingShipFrame
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "BoatFrame"
 
@@ -26,7 +27,7 @@ class SailingShipFrameFacts(Repository[SailingShipFrame]):
     the next frame at each threshold. The last frames are drawn only with grid
     square 105 and a Menagerie unlock, so the rule is run without each and with both.
     """
-    category = "Worlds/5"
+    place = Place("Sailing")
 
     def build(self) -> None:
         rules = self.rules(SAILING_RULES)

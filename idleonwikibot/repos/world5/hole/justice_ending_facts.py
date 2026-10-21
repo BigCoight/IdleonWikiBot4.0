@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.justice_endings import JUSTICE_ENDINGS
 from idleonwikibot.models.world5.hole.justice_ending import JusticeEnding
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The record's keys, in the order a table lists them: no chest, then some.
 KINDS = ("none", "chests")
@@ -12,7 +13,7 @@ KINDS = ("none", "chests")
 
 class JusticeEndingFacts(Repository[JusticeEnding]):
     """``_customblocks.justice_endings``, a row per ending keyed by its kind."""
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = self.fact(JUSTICE_ENDINGS)

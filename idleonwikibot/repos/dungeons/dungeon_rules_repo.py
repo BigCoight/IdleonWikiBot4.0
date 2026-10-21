@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.dungeons.dungeon_rules import DungeonRules
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "dungeon"
@@ -20,7 +21,7 @@ class DungeonRulesRepo(Repository[DungeonRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         self.add(

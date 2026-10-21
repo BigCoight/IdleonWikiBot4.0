@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.models.world5.gaming_place import GamingPlace
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 
 
@@ -15,7 +16,7 @@ class GamingSuperbitPlaceRepo(Repository[GamingPlace]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/5"
+    place = Place("Gaming", "Gaming Superbits", plumbing=True)
 
     superbits: GamingSuperbitRepo
 

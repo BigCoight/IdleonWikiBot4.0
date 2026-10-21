@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.companion_bundle import CompanionBundle
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CompanionBundleRepo(Repository[CompanionBundle]):
@@ -16,7 +17,7 @@ class CompanionBundleRepo(Repository[CompanionBundle]):
     """
 
     sections = ("PetIDtoBundle",)
-    category = "Misc"
+    place = Place("Pets")
 
     def build(self) -> None:
         # A build from before this screen existed ships neither section, and a

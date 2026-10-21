@@ -10,6 +10,7 @@ from idleonwikibot.models.world4.breeding_infinite_territory import (
 )
 from idleonwikibot.models.world4.breeding_territory_enemy import ENEMY_WIDTH, MAX_ENEMIES
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The column after the five enemy groups.
 X1 = 20
@@ -45,7 +46,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
 
     sections = ("TerritoryINF",)
     columns_from = "TerritoryINF"
-    category = "Worlds/4"
+    place = Place("Breeding")
 
     def build(self) -> None:
         rows = self.section("TerritoryINF")

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world5.sailing_island import SailingIsland
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: Which columns of `IslandInfobox` hold the island's artifact count and its
 #: centre on the Sailing screen.
@@ -26,7 +27,7 @@ class SailingIslandRepo(Repository[SailingIsland]):
 
     sections = ("IslandInfo", "IslandInfobox", "SailingMapPaths")
     columns_from = "IslandInfo"
-    category = "Worlds/5"
+    place = Place("Sailing")
 
     def build(self) -> None:
         rows = self.section("IslandInfo")

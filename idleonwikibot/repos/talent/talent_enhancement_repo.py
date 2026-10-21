@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.talent.talent_enhancement import TalentEnhancement
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class TalentEnhancementRepo(Repository[TalentEnhancement]):
@@ -24,7 +25,7 @@ class TalentEnhancementRepo(Repository[TalentEnhancement]):
     """
 
     sections = ("TalentEnhDisp",)
-    category = "Talents"
+    place = Place("Talents")
 
     def build(self) -> None:
         rows: Any = self.section()

@@ -6,6 +6,7 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.world7.bubba_fills import BUBBA_FILLS
 from idleonwikibot.models.world7.bubba_fills import BubbaFills
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "bubba"
@@ -29,7 +30,7 @@ class BubbaFillsRepo(Repository[BubbaFills]):
 
     sections = ("Spelunky",)
     columns_from = "_customblocks"
-    category = "Worlds/7"
+    place = Place("Bubba", plumbing=True)
 
     def build(self) -> None:
         found = self.fact(BUBBA_FILLS)

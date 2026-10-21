@@ -8,6 +8,7 @@ from idleonwikibot.facts.world5.msa_bonuses import MSA_BONUSES
 from idleonwikibot.models.world5.msa_bonus import MsaBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 
 #: The total waves, as the rules read them: the Rift actor's ``_GenINFO[114]``.
 WAVES = 'PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481")._GenINFO[114]'
@@ -22,7 +23,7 @@ class MsaBonusFacts(Repository[MsaBonus]):
     Each bonus's rule is run on the total waves: ``per_ten_waves`` is what ten
     more waves add far in, ``waves_before`` the waves before its first step.
     """
-    category = "Worlds/5"
+    place = Place("Gaming")
 
     def build(self) -> None:
         found = self.fact(MSA_BONUSES)

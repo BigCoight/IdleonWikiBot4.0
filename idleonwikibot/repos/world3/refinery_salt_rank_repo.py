@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import REFINERY_RULES
 from idleonwikibot.models.world3.refinery_salt_rank import RefinerySaltRank
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 CAP, COST, POWER = "PowerCAP", "CostsMulti", "PowerPerCycle"
 
@@ -28,7 +29,7 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
     """
 
     sections = (LISTS,)
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         rules = self.rules(REFINERY_RULES)

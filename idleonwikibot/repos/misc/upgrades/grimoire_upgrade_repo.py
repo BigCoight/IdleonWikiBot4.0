@@ -7,11 +7,12 @@ from idleonwikibot.models.misc.tiered_upgrade import (
     TieredUpgrade,
 )
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 
 class GrimoireUpgradeRepo(TieredUpgradeRepo):
     """`GrimoireUpg`, the Death Bringer's Wraith-form upgrades."""
 
     sections = ("GrimoireUpg",)
-    category = "Misc"
+    place = Place("Grimoire")
     row_model: type[TieredUpgrade] = GrimoireUpgrade

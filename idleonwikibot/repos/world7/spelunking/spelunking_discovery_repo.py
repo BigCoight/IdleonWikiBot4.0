@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.discovery import SpelunkingDiscovery
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class SpelunkingDiscoveryRepo(Repository[SpelunkingDiscovery]):
@@ -15,7 +16,7 @@ class SpelunkingDiscoveryRepo(Repository[SpelunkingDiscovery]):
     """
 
     sections = ("SpelunkRocks",)
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     def build(self) -> None:
         for tunnel, rows in enumerate(self.section()):

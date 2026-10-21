@@ -14,6 +14,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.places import Place
 
 
 class HarpRulesRecord(Model):
@@ -35,5 +36,5 @@ HARP_RULES = Fact(
         holes={"divisor": Int(2, 100), "opal_base": Chance()},
     ),
     gives=HarpRulesRecord,
-    publish=OneRow("harp", category="Worlds/5/Hole"),
+    publish=OneRow("harp", place=Place("The Caverns", "The Harp")),
 )

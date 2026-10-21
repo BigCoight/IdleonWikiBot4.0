@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.monument_reward_waves import MONUMENT_REWARD_WAVES
 from idleonwikibot.models.world5.hole.monument_reward_wave import MonumentRewardWave
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class MonumentRewardWaveFacts(Repository[MonumentRewardWave]):
     """``_customblocks.monument_reward_waves``, keyed ``monument:position`` like `MonumentRewardRepo`."""
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = self.fact(MONUMENT_REWARD_WAVES)

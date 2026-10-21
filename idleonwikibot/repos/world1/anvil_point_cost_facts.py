@@ -7,6 +7,7 @@ from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world7.table_rules import ANVIL_RULES
 from idleonwikibot.models.world1.anvil_point_cost import AnvilPointCost
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The record holding a point's cost and the most points drops buy.
 COST = "Costs2"
@@ -24,7 +25,7 @@ class AnvilPointCostFacts(Repository[AnvilPointCost]):
     (``facts.world1.anvil_points``); a step's range starts where the one before
     it stops. ``anvil_rules`` gives each step's total and the last step's end.
     """
-    category = "Worlds/1"
+    place = Place("Anvil")
 
     def build(self) -> None:
         found = self.fact(ANVIL_POINT_COSTS)

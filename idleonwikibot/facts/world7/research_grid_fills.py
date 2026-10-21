@@ -31,6 +31,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.holes import Int, Named, Number, Strings, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
+from idleonwikibot.repos.places import Place
 
 #: The squares a grid has room for, as a hole's range.
 SQUARES = Int(0, 9999)
@@ -111,5 +112,5 @@ RESEARCH_GRID_FILLS = Fact(
         record=_record,
     ),
     gives=ResearchGridFills,
-    publish=OneRow("grid", category="Worlds/7"),
+    publish=OneRow("grid", place=Place("Research")),
 )

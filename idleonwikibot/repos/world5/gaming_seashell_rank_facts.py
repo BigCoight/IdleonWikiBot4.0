@@ -9,6 +9,7 @@ from idleonwikibot.facts.world5.gaming_pictures import SEASHELL_PICTURES
 from idleonwikibot.facts.world7.table_rules import GAMING_RULES
 from idleonwikibot.models.world5.gaming_seashell_rank import GamingSeashellRank
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "ShellRankREQ"
 
@@ -26,7 +27,7 @@ class GamingSeashellRankFacts(Repository[GamingSeashellRank]):
     ``min(cap, min(singles, rank) + floor(max(0, rank - singles) / every))``,
     from the ``seashell_pictures`` fact.
     """
-    category = "Worlds/5"
+    place = Place("Gaming")
 
     def build(self) -> None:
         rules = self.rules(GAMING_RULES)

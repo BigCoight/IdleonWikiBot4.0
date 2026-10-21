@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world2.fish_pool import FishingPoolEntry
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The six parallel lists a pool is made of, in the order the section holds them.
 FISH, EXP, DAMAGE, EFFICIENCY, CARD, CARD_CHANCE = range(6)
@@ -30,7 +31,7 @@ class FishingPoolRepo(Repository[FishingPoolEntry]):
     """
 
     sections = ("FishPools",)
-    category = "Worlds/2"
+    place = Place("Fishing", plumbing=True)
 
     def build(self) -> None:
         pools: dict[str, Any] = self.section()

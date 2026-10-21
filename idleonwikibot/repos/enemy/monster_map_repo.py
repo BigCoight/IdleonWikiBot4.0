@@ -8,6 +8,7 @@ from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import maps_per_world, worlds
+from idleonwikibot.repos.places import Place
 
 
 class MonsterMapRepo(Repository[MapData]):
@@ -25,7 +26,7 @@ class MonsterMapRepo(Repository[MapData]):
     """
 
     sections = ("MapAFKtarget",)
-    category = "Enemies"
+    place = Place("Enemies", plumbing=True)
     names_from = NameSource.MONSTER
 
     maps: MapNameRepo

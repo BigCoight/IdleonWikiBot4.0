@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 
 
@@ -17,7 +18,7 @@ class MineheadUpgradeRepo(Repository[SushiStationUpgrade]):
     """
 
     sections = ("MineheadUPG",)
-    category = "Worlds/7"
+    place = Place("Minehead")
 
     fills: MineheadUpgradeFillRepo
 

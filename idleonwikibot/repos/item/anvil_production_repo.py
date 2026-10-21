@@ -5,13 +5,14 @@ from __future__ import annotations
 from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class AnvilProductionRepo(Repository[AnvilProduce]):
     """`AnvilProductionInfo`, keyed by the item produced."""
 
     sections = ("AnvilProductionInfo",)
-    category = "Item"
+    place = Place("Anvil")
     names_from = NameSource.ITEM
 
     def build(self) -> None:

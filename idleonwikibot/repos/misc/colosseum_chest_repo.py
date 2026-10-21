@@ -7,6 +7,7 @@ from idleonwikibot.facts.misc.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.models.misc.colosseum_chest import ColosseumChest
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.colosseum_repo import ColosseumRepo
+from idleonwikibot.repos.places import Place
 
 SECTION = "ColosseumInfo"
 
@@ -20,7 +21,7 @@ class ColosseumChestRepo(Repository[ColosseumChest]):
     """
 
     sections = (SECTION,)
-    category = "Misc"
+    place = Place("Colosseum")
 
     colosseums: ColosseumRepo
 

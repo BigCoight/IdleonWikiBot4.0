@@ -8,11 +8,12 @@ from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.misc.crossover_rewards import CROSSOVER_REWARDS, Drop
 from idleonwikibot.models.misc.crossover_reward import CrossoverReward
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CrossoverRewardFacts(Repository[CrossoverReward]):
     """`_customblocks.crossover_rewards`, one row per tier, keyed by tier."""
-    category = "Events"
+    place = Place("Events")
 
     def build(self) -> None:
         found = self.fact(CROSSOVER_REWARDS)

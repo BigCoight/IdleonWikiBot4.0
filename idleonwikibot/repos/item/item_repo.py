@@ -10,6 +10,7 @@ from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 
 
@@ -38,7 +39,7 @@ class ItemRepo(Repository[Item]):
     """
 
     sections = ()
-    category = "Item"
+    place = Place("Items")
     names_from = NameSource.ITEM
 
     details: ItemDetailRepo

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.random_event_reward import RandomEventReward
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry naming each event's boss, by its name in
 #: `overrides/tables/randolist.toml`. The game reads each event's items from the
@@ -23,7 +24,7 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
 
     randolist: RandoListRepo
     sections = ("RandoMap",)
-    category = "Misc"
+    place = Place("Random Events")
 
     def build(self) -> None:
         odds = self.section("RandoMap")

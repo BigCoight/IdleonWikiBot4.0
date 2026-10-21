@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
 from idleonwikibot.models.world7.research_shape import ResearchShape
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the shapes, in step. The game's own
 #: logic annotates `BONUSES` `Grid_Bonus`.
@@ -26,7 +27,7 @@ class ResearchShapeRepo(Repository[ResearchShape]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Research")
 
     def build(self) -> None:
         section = self.section()

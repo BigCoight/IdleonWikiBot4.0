@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.haul import SpelunkingHaul
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which entries of the ragged `Spelunky` array describe the drops. The game
 #: indexes all three by the same value -- the slot a player has chosen -- which
@@ -28,7 +29,7 @@ class SpelunkingHaulRepo(Repository[SpelunkingHaul]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Spelunking")
     #: `uses_per_run` comes from entry 3, one value per drop -- not a column of a row,
     #: because no entry here holds a whole row.
     row_path = (NUMBERS, "")

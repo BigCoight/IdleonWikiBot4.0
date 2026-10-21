@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import (
     MONUMENT_NAMES,
     SECTION,
@@ -26,7 +27,7 @@ class MonumentRewardRepo(Repository[MonumentReward]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = entries(self, REWARDS, VALUES, MONUMENT_NAMES)

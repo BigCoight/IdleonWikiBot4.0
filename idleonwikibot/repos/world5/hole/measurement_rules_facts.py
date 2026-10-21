@@ -7,6 +7,7 @@ from idleonwikibot.facts.world5.measurement_rules import (
     MeasurementRulesRecord,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "measurements"
@@ -18,7 +19,7 @@ class MeasurementRulesFacts(Repository[MeasurementRulesRecord]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Worlds/5"
+    place = Place("The Caverns", "Measurements")
 
     def build(self) -> None:
         fact = self.fact(MEASUREMENT_RULES)

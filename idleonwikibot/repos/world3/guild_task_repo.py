@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world3.guild_task import GuildTask
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class GuildTaskRepo(Repository[GuildTask]):
@@ -15,7 +16,7 @@ class GuildTaskRepo(Repository[GuildTask]):
     """
 
     sections = ("GuildGPtasks",)
-    category = "Worlds/3"
+    place = Place("Guild Bonuses")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

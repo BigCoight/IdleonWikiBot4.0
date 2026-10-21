@@ -9,6 +9,7 @@ from idleonwikibot.models.misc.map_exit import MapExit
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.places import Place
 
 #: How far a portal may stand from the exit it serves: the scene makes it a few
 #: pixels off the place `_PortalsXY` lists.
@@ -40,7 +41,7 @@ class MapExitRepo(Repository[MapExit]):
     (Jungle Perimeter's way into The Base of the Bark). Where more than one of
     either is left, the requirements are reported, not guessed onto an exit.
     """
-    category = "Misc"
+    place = Place("Maps", plumbing=True)
 
     maps: MapRepo
     layouts: MapLayoutRepo

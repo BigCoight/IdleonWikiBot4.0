@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.npc.quest_meta import MainQuestLine
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: A row is three lists, and nothing says what any of them is for.
 LISTS = 3
@@ -19,7 +20,7 @@ class MainQuestRepo(Repository[MainQuestLine]):
     """
 
     sections = ("MainQuests",)
-    category = "Npc"
+    place = Place("Quests")
 
     def build(self) -> None:
         # A table a later patch added is empty in an earlier build, not a fault

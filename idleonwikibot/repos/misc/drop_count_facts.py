@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import COIN_DROP
 from idleonwikibot.models.misc.drop_count import DropCount
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_real
+from idleonwikibot.repos.places import Place
 
 RULE = "DropOdds"
 
@@ -40,7 +41,7 @@ class DropCountFacts(Repository[DropCount]):
     stretch of the draw times the stretch's length, the stretches found on the
     rule itself.
     """
-    category = "Misc"
+    place = Place("Enemies")
 
     def build(self) -> None:
         rules = self.rules(COIN_DROP)

@@ -6,6 +6,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_style import DivinityStyle
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 LEVEL = "StyleLvReq"
 
@@ -14,7 +15,7 @@ class DivinityStyleRepo(Repository[DivinityStyle]):
     """One row per meditation style, in the game's order, with the level each opens at."""
 
     sections = ("DivStyle",)
-    category = "Worlds/5"
+    place = Place("Divinity")
 
     def build(self) -> None:
         rules = self.rules(DIVINITY_RULES)

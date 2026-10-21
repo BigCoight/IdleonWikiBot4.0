@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.minehead_opponent import MineheadOpponent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the opponents. `ORDER` maps a position
 #: in the fight order to an opponent id, and `NAMES` is indexed by that id; the
@@ -24,7 +25,7 @@ class MineheadOpponentRepo(Repository[MineheadOpponent]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Minehead")
 
     def build(self) -> None:
         section = self.section()

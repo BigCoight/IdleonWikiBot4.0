@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.bubba_gift import BubbaGift
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the gifts, in step. The game's own logic
 #: annotates the third `GiftPassiveBonus`.
@@ -17,7 +18,7 @@ class BubbaGiftRepo(Repository[BubbaGift]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Bubba")
 
     def build(self) -> None:
         section = self.section()

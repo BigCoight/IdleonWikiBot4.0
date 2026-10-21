@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of `HolesInfo` holding the interface order. The game's own logic
 #: annotates it `BuildCost`.
@@ -27,7 +28,7 @@ class HoleBuildingRepo(Repository[HoleBuilding]):
 
     sections = ("HolesBuildings", "HolesInfo")
     columns_from = "HolesBuildings"
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns")
 
     def build(self) -> None:
         rows = self.section("HolesBuildings")

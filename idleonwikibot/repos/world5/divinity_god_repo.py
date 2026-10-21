@@ -6,6 +6,7 @@ from idleonwikibot.facts.world5.divinity_blessings import DIVINITY_BLESSINGS
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class DivinityGodRepo(Repository[DivinityGod]):
@@ -22,7 +23,7 @@ class DivinityGodRepo(Repository[DivinityGod]):
     """
 
     sections = ("GodsInfo",)
-    category = "Worlds/5"
+    place = Place("Divinity")
 
     def build(self) -> None:
         rows = self.section("GodsInfo")

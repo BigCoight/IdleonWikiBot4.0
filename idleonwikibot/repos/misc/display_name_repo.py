@@ -13,6 +13,7 @@ from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import is_placeholder
+from idleonwikibot.repos.places import Place
 
 #: What the item table calls a row it has not written. 278 items carry it, all
 #: cards, which are named after what they depict instead.
@@ -69,7 +70,7 @@ class DisplayNameRepo(Repository[DisplayName]):
     """
 
     sections = ()
-    category = "Misc"
+    place = Place("Text")
     #: It reaches other repositories through the loader.
     source = "derived"
     ts_keyed = True

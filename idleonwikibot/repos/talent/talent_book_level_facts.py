@@ -7,6 +7,7 @@ from idleonwikibot.facts.misc.talent_book_levels import (
     TalentBookLevelsRecord,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row's key.
 KEY = "levels"
@@ -15,7 +16,7 @@ KEY = "levels"
 class TalentBookLevelFacts(Repository[TalentBookLevelsRecord]):
     """`_customblocks.talent_book_levels`, one row: both formulas and the winner bonus's multipliers."""
 
-    category = "Talents"
+    place = Place("Talent Book Library")
 
     def build(self) -> None:
         found = self.fact(TALENT_BOOK_LEVELS)

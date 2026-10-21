@@ -6,6 +6,7 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION, as_record
 from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.models.misc.running_event import RunningEvent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class RunningEventFacts(Repository[RunningEvent]):
@@ -14,7 +15,7 @@ class RunningEventFacts(Repository[RunningEvent]):
     A record the build lacks leaves its fields empty, and is reported.
     """
 
-    category = "Events"
+    place = Place("Events")
 
     def build(self) -> None:
         if not self.version.has_section(FACTS_SECTION):

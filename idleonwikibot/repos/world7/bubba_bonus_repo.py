@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.bubba_bonus import BubbaBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the bonuses, in step. The game's own logic
 #: annotates the second `Bubbastuff`.
@@ -24,7 +25,7 @@ class BubbaBonusRepo(Repository[BubbaBonus]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Bubba")
 
     def build(self) -> None:
         section = self.section()

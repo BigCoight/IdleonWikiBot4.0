@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.repos.bonusmap.base import BonusMapRepo
+from idleonwikibot.repos.places import Place
 
 
 class CardSetBonusRepo(BonusMapRepo):
@@ -11,5 +12,7 @@ class CardSetBonusRepo(BonusMapRepo):
     Thirteen entries, one per set, and the only one of the three tables that
     starts at 0.
     """
+
+    place = Place("Card Sets")
 
     sections = ("IDforCardSETbonus",)

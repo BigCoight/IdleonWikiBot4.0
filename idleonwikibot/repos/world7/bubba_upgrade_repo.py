@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.bubba_upgrade import BubbaUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.bubba_fills_repo import BubbaFillsRepo
 
 
@@ -12,7 +13,7 @@ class BubbaUpgradeRepo(Repository[BubbaUpgrade]):
     joined on by the upgrade's position."""
 
     sections = ("BubbaUpg",)
-    category = "Worlds/7"
+    place = Place("Bubba")
 
     fills: BubbaFillsRepo
 

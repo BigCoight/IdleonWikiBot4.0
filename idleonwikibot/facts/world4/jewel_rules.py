@@ -20,6 +20,7 @@ from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.holes import Code, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world4.jewel_rules import JewelRules
+from idleonwikibot.repos.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -40,5 +41,5 @@ JEWEL_RULES = Fact(
         record=_record,
     ),
     gives=JewelRules,
-    publish=OneRow("jewels", category="Worlds/4"),
+    publish=OneRow("jewels", place=Place("Laboratory")),
 )

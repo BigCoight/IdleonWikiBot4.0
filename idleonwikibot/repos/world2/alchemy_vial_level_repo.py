@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world2.alchemy_vial_level import AlchemyVialLevel
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AlchemyVialLevelRepo(Repository[AlchemyVialLevel]):
@@ -14,7 +15,7 @@ class AlchemyVialLevelRepo(Repository[AlchemyVialLevel]):
     """
 
     sections = ("AlchemyVialQTYreq",)
-    category = "Worlds/2"
+    place = Place("Alchemy")
 
     def build(self) -> None:
         for level, value in enumerate(self.section()):

@@ -15,6 +15,7 @@ from idleonwikibot.facts.world5.gaming_shop_rules import (
 from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 
@@ -81,7 +82,7 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
     :class:`GamingImportRepo`; every other term a formula reads is the upgrade's
     own level. A formula that reads anything else is refused and reported.
     """
-    category = "Worlds/5"
+    place = Place("Gaming")
     source = "derived"
 
     imports: GamingImportRepo

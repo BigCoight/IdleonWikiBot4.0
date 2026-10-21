@@ -7,6 +7,7 @@ from idleonwikibot.models.misc.tiered_upgrade import (
     TieredUpgrade,
 )
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 
 class TesseractUpgradeRepo(TieredUpgradeRepo):
@@ -17,5 +18,5 @@ class TesseractUpgradeRepo(TieredUpgradeRepo):
     """
 
     sections = ("ArcaneUpg",)
-    category = "Misc"
+    place = Place("Tesseract")
     row_model: type[TieredUpgrade] = TesseractUpgrade

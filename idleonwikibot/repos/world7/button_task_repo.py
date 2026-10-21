@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.button_task import ButtonTask
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding the schedule. The game's own logic annotates
 #: it `Button_Task`.
@@ -20,7 +21,7 @@ class ButtonTaskRepo(Repository[ButtonTask]):
 
     sections = ("ButtonTasks", "Research")
     columns_from = "ButtonTasks"
-    category = "Worlds/7"
+    place = Place("The Button")
 
     def build(self) -> None:
         rows = self.section("ButtonTasks")

@@ -9,6 +9,7 @@ from idleonwikibot.models.npc.npc_head import NpcHead
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.overrides import load, worlds
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entries that group NPCs by world, in world order. Each is
 #: verified against its recorded sample on every run by `RandoListRepo`, so a
@@ -37,7 +38,7 @@ class NpcHeadRepo(Repository[NpcHead]):
     """
 
     sections = ("RANDOlist",)
-    category = "Npc"
+    place = Place("NPCs")
 
     rando: RandoListRepo
 

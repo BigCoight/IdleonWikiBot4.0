@@ -29,6 +29,7 @@ from idleonwikibot.facts.shapes.holes import Int, Text
 from idleonwikibot.facts.shapes.join import Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.misc.max_level_rules import MenagerieMaxLevels
+from idleonwikibot.repos.places import Place
 
 #: The Reef screen rewrites one coral's max level when a Menagerie unlock is owned.
 CORAL = Pieces(
@@ -74,5 +75,5 @@ MENAGERIE_MAX_LEVELS = Fact(
     about="the max levels a Luminous Menagerie unlock raises",
     read=Join({"coral": CORAL, "shiny": SHINY}, record=_record),
     gives=MenagerieMaxLevels,
-    publish=OneRow("menagerie_max_levels", category="Misc"),
+    publish=OneRow("menagerie_max_levels", place=Place("Luminous Menagerie")),
 )

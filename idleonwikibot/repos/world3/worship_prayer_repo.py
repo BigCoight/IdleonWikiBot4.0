@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world3.worship_prayer import WorshipPrayer
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which Wave Arena a prayer unlocks in. The row gives an index, not a name, and
 #: the names are not in the section. Kept here rather than in an override
@@ -25,7 +26,7 @@ ZONE, MAX_LEVEL = 8, 9
 
 class WorshipPrayerRepo(Repository[WorshipPrayer]):
     sections = ("PrayerInfo",)
-    category = "Worlds/3"
+    place = Place("Worship", "Prayers")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

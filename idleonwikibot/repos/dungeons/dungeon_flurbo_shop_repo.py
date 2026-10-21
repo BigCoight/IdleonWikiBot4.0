@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.dungeons.flurbo_shop_locks import FLURBO_SHOP_LOCKS
 from idleonwikibot.models.dungeons.dungeon_flurbo_shop import DungeonFlurboShop
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class DungeonFlurboShopRepo(Repository[DungeonFlurboShop]):
@@ -17,7 +18,7 @@ class DungeonFlurboShopRepo(Repository[DungeonFlurboShop]):
     """
 
     sections = ("DungFlurboShop",)
-    category = "Dungeon"
+    place = Place("Dungeons", "Flurbo Shop")
     facts_optional = True
 
     def build(self) -> None:

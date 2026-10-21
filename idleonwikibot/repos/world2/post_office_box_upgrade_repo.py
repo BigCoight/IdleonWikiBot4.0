@@ -6,6 +6,7 @@ from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.world2.post_office_box import PostOfficeBox
 from idleonwikibot.models.world2.post_office_upgrade import PostOfficeUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 UPGRADES = 3
 KEY_OFFSET = 16
@@ -15,7 +16,7 @@ MAX_LEVEL_COLUMN = 15
 
 class PostOfficeBoxUpgradeRepo(Repository[PostOfficeBox]):
     sections = ("PostOffUpgradeInfo",)
-    category = "Worlds/2"
+    place = Place("Post Office")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

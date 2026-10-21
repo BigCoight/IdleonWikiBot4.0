@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.gem_shop_item import GemShopItem
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import is_placeholder, load
+from idleonwikibot.repos.places import Place
 
 
 class GemShopItemRepo(Repository[GemShopItem]):
@@ -35,7 +36,7 @@ class GemShopItemRepo(Repository[GemShopItem]):
     """
 
     sections = ("MTXinfo",)
-    category = "Misc"
+    place = Place("Gem Shop")
 
     def build(self) -> None:
         declared = load("gem_shop").get("section", [])

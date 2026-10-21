@@ -12,6 +12,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.misc.skill_icons import SkillIcons
+from idleonwikibot.repos.places import Place
 
 SKILL_ICONS = Fact(
     name="skill_icons",
@@ -23,5 +24,5 @@ SKILL_ICONS = Fact(
         holes={"offset": Int(0, 1000)},
     ),
     gives=SkillIcons,
-    publish=OneRow("skill_icons", category="Misc"),
+    publish=OneRow("skill_icons", place=Place("Skills")),
 )

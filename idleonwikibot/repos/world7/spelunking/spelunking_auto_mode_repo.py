@@ -12,6 +12,7 @@ from idleonwikibot.models.world7.spelunking.auto_mode import (
 )
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
     SpelunkingElixirRepo,
 )
@@ -35,7 +36,7 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     upgrades: SpelunkingUpgradeRepo
     gems: GemShopItemRepo

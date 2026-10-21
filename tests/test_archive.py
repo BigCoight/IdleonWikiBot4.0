@@ -14,6 +14,7 @@ from idleonwikibot.core.store.blobs import BlobMismatch, BlobStore
 from idleonwikibot.core.store.capture import CaptureError, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.report import build_changelog
+from idleonwikibot.repos.places import key_of
 
 # ----------------------------------------------------------------------
 # fixtures: the smallest live tree a capture can read
@@ -114,8 +115,9 @@ def test_a_capture_holds_everything_the_four_comparisons_read(tmp_path: Path) ->
         "manifest.json",
         "rules.json",
     ]
+    # Read under today's folder, wherever the capture filed it.
     assert version.read(Artefact.DATA) == {
-        "Worlds/6/JadeEmporiumUpgradeRepo": {"row": {"cost": 1}}
+        key_of("JadeEmporiumUpgradeRepo"): {"row": {"cost": 1}}
     }
 
 

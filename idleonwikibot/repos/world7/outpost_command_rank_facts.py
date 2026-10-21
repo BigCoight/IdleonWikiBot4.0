@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
 from idleonwikibot.facts.world7.royal_guardian_screens import COMMAND_RANK_ORDER
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Where the rule reads a map's Glorification, by its slot in a map's row.
 MAPS, GLORIFIED = "RoyalMaps", 12
@@ -36,7 +37,7 @@ class OutpostCommandRankFacts(Repository[OutpostCommandRank]):
     number of types than the rule counts is refused**, since the names would
     then be paired by guesswork.
     """
-    category = "Worlds/7"
+    place = Place("Royal Armory")
 
     def build(self) -> None:
         rules = self.rules(ROYAL_GUARDIAN_RULES)

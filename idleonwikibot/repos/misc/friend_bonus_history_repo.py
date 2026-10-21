@@ -12,6 +12,7 @@ from idleonwikibot.models.misc.friend_bonus_era import FriendBonusEra
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.history_runs import runs, stored
+from idleonwikibot.repos.places import Place
 
 
 class FriendBonusHistoryRepo(Repository[FriendBonusEra]):
@@ -24,7 +25,7 @@ class FriendBonusHistoryRepo(Repository[FriendBonusEra]):
     """
 
     sections = (FACTS_SECTION,)
-    category = "Misc"
+    place = Place("Friends")
 
     #: Where the history files are. The project's; a test points it elsewhere.
     history_root: ClassVar[Path | None] = None

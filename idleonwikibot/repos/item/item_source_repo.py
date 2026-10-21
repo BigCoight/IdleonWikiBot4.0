@@ -82,6 +82,7 @@ from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names, worlds
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
@@ -152,7 +153,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     """
 
     sections = ()
-    category = "Item/Sources"
+    place = Place("Items")
     facts_optional = True
     names_from = NameSource.ITEM
 

@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
 SECTION = "LegendTalents"
@@ -27,7 +28,7 @@ class LegendTalentFillRepo(Repository[LegendTalentFill]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/7"
+    place = Place("Legend Talents", plumbing=True)
 
     def build(self) -> None:
         fills = self.fact(LEGEND_TALENT_FILLS)

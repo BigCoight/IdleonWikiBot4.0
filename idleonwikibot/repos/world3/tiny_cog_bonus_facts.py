@@ -7,6 +7,7 @@ from idleonwikibot.facts.world3.tiny_cog_bonus import TINY_COG_BONUS
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.models.world3.tiny_cog_bonus import TinyCogBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The branch of ``_customBlock_ResearchStuff`` that is a Tiny Cog's bonus.
 RULE = "SmallCogBonus"
@@ -15,7 +16,7 @@ RULE = "SmallCogBonus"
 class TinyCogBonusFacts(Repository[TinyCogBonus]):
     """One row per kind and tier, keyed ``kind:tier``, every tier the roll can give."""
 
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         fact, roll = self.fact(TINY_COG_BONUS), self.fact(TINY_COG_ROLL)

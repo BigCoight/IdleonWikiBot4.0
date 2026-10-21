@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.npc_appearance import NPC_APPEARANCE
 from idleonwikibot.models.npc.npc_appearance import NpcAppearance
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class NpcAppearanceFacts(Repository[NpcAppearance]):
@@ -12,7 +13,7 @@ class NpcAppearanceFacts(Repository[NpcAppearance]):
     ``ClassNames``. A build extracted before the fact existed holds nothing here."""
 
     sections = ("ClassNames",)
-    category = "NPCs"
+    place = Place("NPCs")
     facts_optional = True
 
     def build(self) -> None:

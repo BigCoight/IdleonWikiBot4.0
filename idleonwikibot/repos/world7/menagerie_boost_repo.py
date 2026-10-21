@@ -8,6 +8,7 @@ from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROW
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.menagerie import MenagerieBoost
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import BOOSTS, INPUTS, expression, open_at
 
@@ -28,7 +29,7 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Luminous Menagerie")
     source = "derived"
 
     def build(self) -> None:

@@ -1,6 +1,6 @@
 """The repositories a fact publishes itself, with no class written for them.
 
-A fact declared with ``publish=OneRow(key, category=…)`` is a repository of one
+A fact declared with ``publish=OneRow(key, place=…)`` is a repository of one
 row: its record, as its model, under ``key``. The class is made here, once per
 fact, named ``<Model>Facts`` (or the ``OneRow``'s ``name``), and the registry
 lists it beside the written ones. Code that needs the class asks
@@ -55,7 +55,7 @@ def published[M: Model](fact: Fact[M]) -> type[OneRowFacts[M]]:
             {
                 "__module__": fact.read.__module__,
                 "__doc__": f"``{fact.name}``, published as one row, ``{key}``: {fact.about}.",
-                "category": one.category,
+                "place": one.place,
                 "sections": (FACTS_SECTION,),
                 "key": key,
                 "build": build,

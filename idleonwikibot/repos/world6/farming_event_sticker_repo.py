@@ -6,6 +6,7 @@ from idleonwikibot.facts.world6.sticker_depot import STICKER_DEPOT
 from idleonwikibot.models.world6.farming_event_sticker import FarmingEventSticker
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 
 class FarmingEventStickerRepo(Repository[FarmingEventSticker]):
@@ -15,7 +16,7 @@ class FarmingEventStickerRepo(Repository[FarmingEventSticker]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/6"
+    place = Place("Farming", "Stickers")
 
     shop: EventShopUpgradeRepo
 

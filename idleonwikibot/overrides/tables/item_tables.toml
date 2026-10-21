@@ -52,18 +52,19 @@ stamps = [
 
 # The thirteen card sets, in the order `CardStuff` lists them. The set is not
 # written on the card -- only its position in the outer array says which one it
-# belongs to.
+# belongs to. A world's set is `World N`, read as that world's name from
+# `overrides/layout/places.toml`.
 card_sets = [
-  "Blunder Hills",
-  "Yum Yum Desert",
+  "World 1",
+  "World 2",
   "Easy Resources",
   "Medium Resources",
-  "Frostbite Tundra",
+  "World 3",
   "Hard Resources",
-  "Hyperion Nebula",
-  "Smolderin' Plateau",
-  "Spirited Valley",
-  "Shimmerfin Deep",
+  "World 4",
+  "World 5",
+  "World 6",
+  "World 7",
   "Dungeons",
   "Bosses",
   "Event",

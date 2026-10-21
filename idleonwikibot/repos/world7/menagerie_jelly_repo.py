@@ -11,6 +11,7 @@ from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.facts.world7.red_jelly_reread import RED_JELLY_REREAD
 from idleonwikibot.models.world7.menagerie import MenagerieJelly, MenagerieJellyPanel
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import INPUTS, expression, run
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
@@ -67,7 +68,7 @@ class MenagerieJellyRepo(Repository[MenagerieJelly]):
     down a chapter's bonuses, for as many tries as the longest chapter has.
     """
 
-    category = "Worlds/7"
+    place = Place("Luminous Menagerie")
     source = "derived"
 
     unlocks: MenagerieUnlockRepo
@@ -132,7 +133,7 @@ class MenagerieJellyPanelRepo(Repository[MenagerieJellyPanel]):
     (``MenagerieJellyRepo``'s box). Each bonus a level and cost is the rule's.
     """
 
-    category = "Worlds/7"
+    place = Place("Luminous Menagerie")
     source = "derived"
 
     def build(self) -> None:

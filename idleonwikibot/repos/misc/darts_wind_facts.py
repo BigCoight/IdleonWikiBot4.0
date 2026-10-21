@@ -6,6 +6,7 @@ from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.misc.darts_rules import DARTS_RULES, Shown, Wind
 from idleonwikibot.models.misc.darts_wind import DartsWind
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The scoring hits the rows run to: far enough for the wind to near its limit.
 HITS_RUN = 300
@@ -25,7 +26,7 @@ class DartsWindFacts(Repository[DartsWind]):
     the two draws agree and lies between those lengths otherwise. The direction
     is ``randomInt(low, high)``, both bounds inclusive.
     """
-    category = "Misc"
+    place = Place("Minigames")
 
     def build(self) -> None:
         found = self.fact(DARTS_RULES)

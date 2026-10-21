@@ -18,6 +18,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import folder_by_name
 
 
 def _record() -> dict[str, Any]:
@@ -44,15 +45,17 @@ def current_repository(name: str) -> str:
 
 
 def current_key(key: str) -> str:
-    """``Category/RepoName`` under the repository's current name.
+    """``Folder/RepoName`` under the repository's current name and folder.
 
-    Only the name moves. A category is where the export files a repository,
-    and a rename that also moved it would be recorded as a new category here
-    rather than guessed.
+    A capture keeps the folder its export wrote. A repository that exists
+    today is read under the folder its place gives now, so a system moved to
+    another area compares as itself; one that no longer exists keeps its old
+    folder.
     """
     category, _, name = key.rpartition("/")
     current = current_repository(name)
-    return f"{category}/{current}" if category else current
+    folder = folder_by_name(current) or category
+    return f"{folder}/{current}" if folder else current
 
 
 def current_keyed(keyed: Mapping[str, Any]) -> dict[str, Any]:

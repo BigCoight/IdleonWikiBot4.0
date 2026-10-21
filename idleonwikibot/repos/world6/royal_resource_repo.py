@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.royal_resource import RoyalResource
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class RoyalResourceRepo(Repository[RoyalResource]):
@@ -14,7 +15,7 @@ class RoyalResourceRepo(Repository[RoyalResource]):
     """
 
     sections = ("RoyalResources",)
-    category = "Worlds/6"
+    place = Place("Royal Armory")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

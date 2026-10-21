@@ -13,6 +13,7 @@ from idleonwikibot.core.export.run import export_all
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.version import Version
 
 
@@ -26,7 +27,7 @@ class Widget(Model):
 
 class WidgetRepo(Repository[Widget]):
     sections = ("Widgets",)
-    category = "Worlds/6"
+    place = Place("Sneaking")
 
     def build(self) -> None:
         for row in self.section():
@@ -73,8 +74,8 @@ class TestExport:
         root = tmp_path / "out"
         written = export_repository(WidgetRepo.load(version), root)
         assert len(written) == 2
-        assert (root / "repo/Worlds/6/WidgetRepo.json").is_file()
-        assert (root / "list/Worlds/6/WidgetRepo.json").is_file()
+        assert (root / "repo/World 6/Sneaking/WidgetRepo.json").is_file()
+        assert (root / "list/World 6/Sneaking/WidgetRepo.json").is_file()
 
     def test_keyed_view_omits_placeholders(
         self, version: Version, tmp_path: Path
@@ -82,7 +83,7 @@ class TestExport:
         root = tmp_path / "out"
         export_repository(WidgetRepo.load(version), root)
         keyed = json.loads(
-            (root / "repo/Worlds/6/WidgetRepo.json").read_text(encoding="utf-8")
+            (root / "repo/World 6/Sneaking/WidgetRepo.json").read_text(encoding="utf-8")
         )
         assert list(keyed) == ["Real One", "Other"]
 
@@ -90,7 +91,7 @@ class TestExport:
         root = tmp_path / "out"
         export_repository(WidgetRepo.load(version), root)
         ordered = json.loads(
-            (root / "list/Worlds/6/WidgetRepo.json").read_text(encoding="utf-8")
+            (root / "list/World 6/Sneaking/WidgetRepo.json").read_text(encoding="utf-8")
         )
         assert len(ordered) == 3
         assert ordered[1]["name"] == "FILLER"
@@ -99,16 +100,16 @@ class TestExport:
         root = tmp_path / "out"
         export_repository(WidgetRepo.load(version), root)
         keyed = json.loads(
-            (root / "repo/Worlds/6/WidgetRepo.json").read_text(encoding="utf-8")
+            (root / "repo/World 6/Sneaking/WidgetRepo.json").read_text(encoding="utf-8")
         )
         assert set(keyed["Real One"]) == {"name", "cost"}
 
-    def test_category_becomes_the_directory(
+    def test_the_place_becomes_the_directory(
         self, version: Version, tmp_path: Path
     ) -> None:
         root = tmp_path / "out"
         written = export_repository(WidgetRepo.load(version), root)
-        assert all("Worlds" in str(p) and "6" in str(p) for p in written)
+        assert all(p.parent.parts[-2:] == ("World 6", "Sneaking") for p in written)
 
 
 class TestReplacement:
@@ -140,7 +141,7 @@ class TestReplacement:
         export_all(version, root)
         for folder in ("repo", "list", "ts"):
             assert not files[folder].exists(), folder
-        assert (root / "repo/Worlds/6/WidgetRepo.json").is_file()
+        assert (root / "repo/World 6/Sneaking/WidgetRepo.json").is_file()
 
     def test_what_other_commands_write_is_left_alone(
         self, version: Version, tmp_path: Path
@@ -268,7 +269,7 @@ class ReadsDifferently(Repository[Widget]):
     """Its section exists, and holds a shape the repository does not expect."""
 
     sections = ("Widgets",)
-    category = "Worlds/6"
+    place = Place("Sneaking")
 
     def build(self) -> None:
         raise KeyError("vip_membership_star_talent")

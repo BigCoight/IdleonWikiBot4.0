@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world5.bog_log_guess import BogLogGuess
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.places import Place
 
 #: The `RandoListo2` entries the minigame reads, by their names in
 #: `overrides/tables/randolisto2.toml`.
@@ -24,7 +25,7 @@ class BogLogGuessRepo(Repository[BogLogGuess]):
     """
 
     sections = ()
-    category = "Worlds/5"
+    place = Place("Sailing")
 
     rando: RandoListo2Repo
 

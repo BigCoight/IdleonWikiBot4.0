@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.obol_slot import ObolSlot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `ObolXYcoords` that are slots: a character's, then the
 #: family's. Entries 2 and 3 are drawn items the level check does not read.
@@ -15,7 +16,7 @@ class ObolSlotRepo(Repository[ObolSlot]):
     """`ObolXYcoords[0]` and `[1]`, keyed `tab:index`."""
 
     sections = ("ObolXYcoords",)
-    category = "Misc"
+    place = Place("Obols")
 
     def build(self) -> None:
         lists = self.section()

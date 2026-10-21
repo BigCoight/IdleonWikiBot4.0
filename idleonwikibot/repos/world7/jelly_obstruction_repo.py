@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.jelly_obstruction import JellyObstruction
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Research` describing the obstructions, one value each,
 #: indexed by the place in the fight order.
@@ -20,7 +21,7 @@ class JellyObstructionRepo(Repository[JellyObstruction]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Jelly Operation")
 
     def build(self) -> None:
         section = self.section()

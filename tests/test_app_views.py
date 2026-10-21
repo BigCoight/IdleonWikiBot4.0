@@ -19,6 +19,7 @@ from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.versions import VersionLabel
+from idleonwikibot.repos.places import key_of
 
 # ----------------------------------------------------------------------
 # fixtures: write straight to disk, the way `store.capture` would have
@@ -202,12 +203,12 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
     manifest = {
         "sections": [{"name": "AchievementInfo", "status": "extracted", "entries": 1}]
     }
-    data = {"Misc/AchievementRepo": {"0": {"name": "First"}}}
+    data = {key_of("AchievementRepo"): {"0": {"name": "First"}}}
     rules = {
         "Fn.R": {"formula": "return AchievementInfo[0]", "calls": [], "state": [], "params": []}
     }
     archive = seed(tmp_path, "1.19", manifest=manifest, rules=rules, data=data)
-    context = views.data_browser_context(archive, "1.19", "Misc/AchievementRepo")
+    context = views.data_browser_context(archive, "1.19", key_of("AchievementRepo"))
     assert context.linked_rules == ["Fn.R"]
 
 
@@ -683,7 +684,7 @@ def test_a_scene_is_named_rather_than_shown(tmp_path: Path) -> None:
     # the raw filename over a broken image slot while the project held the name.
     old = [_asset("assets/data/scene-78.mbs", "BINARY", "s1", size=1253)]
     new = [_asset("assets/data/scene-78.mbs", "BINARY", "s2", size=1271)]
-    data = {"Misc/AssetRepo": {"assets/data/scene-78.mbs": {"displayName": "xSpaceaaTown"}}}
+    data = {key_of("AssetRepo"): {"assets/data/scene-78.mbs": {"displayName": "xSpaceaaTown"}}}
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old, data=data)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new, data=data)
     context = _kept_context(archive, "1.18", "1.19")

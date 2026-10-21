@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.item.shop_task_purchases import SHOP_TASK_PURCHASES
 from idleonwikibot.models.item.shop_task_purchase import ShopTaskPurchase
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ShopTaskPurchaseFacts(Repository[ShopTaskPurchase]):
@@ -13,7 +14,7 @@ class ShopTaskPurchaseFacts(Repository[ShopTaskPurchase]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Item"
+    place = Place("Vendors")
 
     def build(self) -> None:
         fact = self.fact(SHOP_TASK_PURCHASES)

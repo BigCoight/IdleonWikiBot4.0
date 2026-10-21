@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.repos.bonusmap.base import BonusMapRepo
+from idleonwikibot.repos.places import Place
 
 
 class EtcBonusRepo(BonusMapRepo):
@@ -11,5 +12,7 @@ class EtcBonusRepo(BonusMapRepo):
     Spelled `Etc`. The section is `IDforETCbonus`; an `Ect` spelling is a
     transposition in the reader's name, not in the game's.
     """
+
+    place = Place("Items")
 
     sections = ("IDforETCbonus",)

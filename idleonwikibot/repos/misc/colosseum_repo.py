@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.colosseum import Colosseum, ColosseumEnemy
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 
 class ColosseumRepo(Repository[Colosseum]):
@@ -18,7 +19,7 @@ class ColosseumRepo(Repository[Colosseum]):
 
     sections = ("ColosseumInfo", "ColosseumWaves")
     columns_from = "ColosseumInfo"
-    category = "Misc"
+    place = Place("Colosseum")
 
     def build(self) -> None:
         info = self.section("ColosseumInfo")

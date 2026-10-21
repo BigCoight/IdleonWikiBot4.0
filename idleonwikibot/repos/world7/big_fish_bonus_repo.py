@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.big_fish_bonus import BigFishBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which entry of the ragged Spelunky array holds these, and how it is delimited.
 SPELUNKY_ROW = 18
@@ -12,7 +13,7 @@ DELIMITER = ","
 
 class BigFishBonusRepo(Repository[BigFishBonus]):
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Big Fish")
     #: Not the section's own entries: entry 18, each one comma-separated. Stated
     #: here as well as in the loop below so that anything asking where a row came
     #: from reads it from the class rather than from the body of `build`.

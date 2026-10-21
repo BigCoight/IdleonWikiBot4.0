@@ -7,6 +7,7 @@ from idleonwikibot.models.enemy.scene_spawn import SceneSpawn
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import maps_per_world, worlds
+from idleonwikibot.repos.places import Place
 
 #: Stencyl's scene table, scene number to the scene's name, which is its map's internal name.
 SCENES_SECTION = "_scenes"
@@ -20,7 +21,7 @@ class SceneSpawnFacts(Repository[SceneSpawn]):
     name (a title screen, a cutscene) is left out.
     """
 
-    category = "Enemies"
+    place = Place("Enemies")
 
     maps: MapNameRepo
 

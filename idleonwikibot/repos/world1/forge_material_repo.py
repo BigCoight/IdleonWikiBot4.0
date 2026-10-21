@@ -9,6 +9,7 @@ from idleonwikibot.models.item.definition import ConsumableBlock, ItemDefinition
 from idleonwikibot.models.world1.forge_material import ForgeOil, ForgeOre
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX
+from idleonwikibot.repos.places import Place
 
 #: The forge names a bar ``<ore id>`` and this.
 BAR = "Bar"
@@ -35,7 +36,7 @@ class ForgeOreRepo(Repository[ForgeOre]):
     """
 
     section_prefix = ITEM_SECTION_PREFIX
-    category = "Worlds/1"
+    place = Place("Forge")
 
     def build(self) -> None:
         ores = _consumables(self, TypeGen.bOre)
@@ -59,7 +60,7 @@ class ForgeOilRepo(Repository[ForgeOil]):
     """Every oil barrel, keyed by its item id, in the game's order."""
 
     section_prefix = ITEM_SECTION_PREFIX
-    category = "Worlds/1"
+    place = Place("Forge")
 
     def build(self) -> None:
         for item, block in _consumables(self, TypeGen.cOil).items():

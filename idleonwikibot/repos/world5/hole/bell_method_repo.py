@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bell_method import BellMethod
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The base costs (``BellCosts``), the texts, and the multipliers
@@ -20,7 +21,7 @@ class BellMethodRepo(Repository[BellMethod]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Bell")
 
     def build(self) -> None:
         found = entries(self, BASE_COSTS, TEXTS, MULTIPLIERS)

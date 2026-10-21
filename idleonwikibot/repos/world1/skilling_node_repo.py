@@ -13,6 +13,7 @@ from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
+from idleonwikibot.repos.places import Place
 
 CHANCE = "ChanceToHarvest"
 
@@ -75,7 +76,7 @@ class SkillingNodeRepo(Repository[SkillingNode]):
     """
 
     sections = ("BugNestCurrentMap",)
-    category = "Worlds/1"
+    place = Place("Skills")
 
     monsters: MonsterRepo
     maps: MapRepo

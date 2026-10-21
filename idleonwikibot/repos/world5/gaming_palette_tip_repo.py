@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.gaming_palette_tip import GamingPaletteTip
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of the ragged `Spelunky` array holding the messages.
 MESSAGES = 15
@@ -13,7 +14,7 @@ class GamingPaletteTipRepo(Repository[GamingPaletteTip]):
     """`Spelunky[15]`, keyed by position."""
 
     sections = ("Spelunky",)
-    category = "Worlds/5"
+    place = Place("Gaming", "Gaming Palette", plumbing=True)
 
     def build(self) -> None:
         section = self.section()

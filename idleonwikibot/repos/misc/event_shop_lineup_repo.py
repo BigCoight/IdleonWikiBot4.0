@@ -6,6 +6,7 @@ from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
 from idleonwikibot.models.misc.event_shop_lineup_slot import EventShopLineupSlot
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 
 class EventShopLineupRepo(Repository[EventShopLineupSlot]):
@@ -14,7 +15,7 @@ class EventShopLineupRepo(Repository[EventShopLineupSlot]):
     Each upgrade number is named through `EventShopUpgradeRepo`; a number it does
     not hold is reported and kept, unnamed.
     """
-    category = "Events"
+    place = Place("Events")
 
     upgrades: EventShopUpgradeRepo
 

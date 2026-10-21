@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.repos.bonusmap.base import BonusMapRepo
+from idleonwikibot.repos.places import Place
 
 
 class CardBonusRepo(BonusMapRepo):
@@ -12,5 +13,7 @@ class CardBonusRepo(BonusMapRepo):
     deliberately not joined here -- a card's displayed bonus also needs its star
     level, which lives on the card, so the join belongs where both are in hand.
     """
+
+    place = Place("Cards")
 
     sections = ("IDforCardBonus",)

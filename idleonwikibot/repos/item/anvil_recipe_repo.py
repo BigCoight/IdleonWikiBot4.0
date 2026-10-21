@@ -7,6 +7,7 @@ from idleonwikibot.models.item.recipe import DetailedComponent, DetailedRecipe, 
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class AnvilRecipeRepo(Repository[Recipe]):
@@ -20,7 +21,7 @@ class AnvilRecipeRepo(Repository[Recipe]):
     """
 
     sections = ("ItemToCraftNAME", "ItemToCraftCostTYPE", "ItemToCraftEXP")
-    category = "Item"
+    place = Place("Anvil")
     ts_keyed = True
     names_from = NameSource.ITEM
 

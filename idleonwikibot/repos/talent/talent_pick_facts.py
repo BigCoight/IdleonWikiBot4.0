@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.misc.talent_picks import TALENT_PICKS, TalentPicksRecord
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row's key.
 KEY = "picks"
@@ -12,7 +13,7 @@ KEY = "picks"
 class TalentPickFacts(Repository[TalentPicksRecord]):
     """`talent_picks`, one row. A build extracted before the fact existed holds nothing here."""
 
-    category = "Talents"
+    place = Place("Talents")
     facts_optional = True
 
     def build(self) -> None:

@@ -11,6 +11,7 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
     RECIPE_ITEM,
     AnvilRecipeSourceRepo,
 )
+from idleonwikibot.repos.places import Place
 
 
 class BirthdayCardRepo(Repository[BirthdayCardDrop]):
@@ -22,7 +23,7 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
     The recipe is the one on that tab whose sources name the card. A drop with a
     state test or no chance is refused: it has no unconditional chance to state.
     """
-    category = "Item"
+    place = Place("Events")
 
     sources: AnvilRecipeSourceRepo
     recipes: AnvilRecipeRepo

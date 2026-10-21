@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.obol_reroll import OBOL_REROLL
 from idleonwikibot.models.misc.obol_reroll_step import ObolRerollStep
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ObolRerollStepFacts(Repository[ObolRerollStep]):
@@ -12,7 +13,7 @@ class ObolRerollStepFacts(Repository[ObolRerollStep]):
 
     How many rolls a reroll makes is ``rolls``: each runs the whole chain.
     """
-    category = "Misc"
+    place = Place("Obols")
 
     rolls: int = 0
 

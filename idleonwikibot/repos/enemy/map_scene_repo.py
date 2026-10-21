@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.enemy.map_scene import MapScene, MapTransition
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import placeholder_names
+from idleonwikibot.repos.places import Place
 
 #: The game's blanks. `_` marks an empty slot and `Na` a map with no nodes.
 BLANK, NO_NODES = "_", "Na"
@@ -36,7 +37,7 @@ class MapSceneRepo(Repository[MapScene]):
         "SceneNPCnodes",
     )
     columns_from = "MapMainNPC"
-    category = "Misc"
+    place = Place("Enemies")
 
     def build(self) -> None:
         npcs = self.section("MapMainNPC")

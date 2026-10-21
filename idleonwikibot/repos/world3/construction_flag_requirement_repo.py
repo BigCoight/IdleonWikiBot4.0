@@ -6,6 +6,7 @@ from idleonwikibot.models.world3.construction_flag_requirement import (
     ConstructionFlagRequirement,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class ConstructionFlagRequirementRepo(Repository[ConstructionFlagRequirement]):
@@ -16,7 +17,7 @@ class ConstructionFlagRequirementRepo(Repository[ConstructionFlagRequirement]):
     """
 
     sections = ("FlagReqs",)
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         for slot, value in enumerate(self.section()):

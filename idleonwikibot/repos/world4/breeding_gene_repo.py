@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world4.breeding_gene import BreedingGene
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BreedingGeneRepo(Repository[BreedingGene]):
     sections = ("PetGenes",)
-    category = "Worlds/4"
+    place = Place("Breeding")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

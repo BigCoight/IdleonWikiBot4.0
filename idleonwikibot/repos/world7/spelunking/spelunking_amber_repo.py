@@ -7,6 +7,7 @@ import re
 from idleonwikibot.models.world7.spelunking.amber import SpelunkingAmber
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
@@ -36,7 +37,7 @@ class SpelunkingAmberRepo(Repository[SpelunkingAmber]):
     """
 
     sections = ("SpelunkUpg",)
-    category = "Worlds/7"
+    place = Place("Spelunking")
 
     upgrades: SpelunkingUpgradeRepo
 

@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world3.refinery_unlocks import REFINERY_UNLOCKS
 from idleonwikibot.models.world3.refinery_unlock import RefineryUnlock
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class RefineryUnlockFacts(Repository[RefineryUnlock]):
     """One row per salt, keyed by the salt from 0, from the ``refinery_unlocks`` code fact."""
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         fact = self.fact(REFINERY_UNLOCKS)

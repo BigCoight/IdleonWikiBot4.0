@@ -13,6 +13,7 @@ from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
@@ -71,7 +72,7 @@ class ItemUsageRepo(Repository[ItemUses]):
     """
 
     sections = ()
-    category = "Item"
+    place = Place("Items")
     names_from = NameSource.ITEM
 
     recipes: AnvilRecipeRepo

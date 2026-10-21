@@ -1,0 +1,134 @@
+# Where every repository sits: area -> system -> subsystem.
+#
+# A repository declares only its system and subsystem
+# (`place = Place("Sneaking")`, `Place("The Caverns", "The Bell")`). This file
+# says which area each system belongs to and the order areas, systems and
+# subsystems are shown in. Moving a system to another world is moving its name
+# between two `systems` lists here; nothing else changes.
+#
+# AREAS. A world is `World N`, titled with the wiki's page name for it; the
+# titles are the one list of world names (`places.world_names()`), and a test
+# finds each in the build's text. A system sits in the world the game opens it
+# in; an area of its own is for a system no world opens. `shared = true` marks
+# an area of lookups (Items, NPCs): a subject reading one is filed under it only
+# when it reads no system of its own. `family` is the heading the bonus lists
+# group an area's systems under, where it is not the area's name (the wiki's
+# `Module:Bonuses` groups by Equipment, Cards, Talents, World 1-7, Account).
+#
+# NAMES. A system's name is the one its bonuses show on the wiki (the bonus
+# lists' system cell reads it): the game's own where it has one (its tab, menu
+# or map name), the wiki's section name otherwise.
+#
+# SUBSYSTEMS. Only where the game has a named sub-screen; a repository with no
+# subsystem sits at its system, and so does its export folder.
+#
+# PLUMBING. The area `Plumbing` holds the project's own indexes and the server
+# repositories; a fill or order table inside a system is marked on its
+# repository (`Place(..., plumbing=True)`). The changelog publishes neither.
+#
+# A test fails on a repository with no place, a system or subsystem not listed
+# here, a system listed twice, and a system no repository sits in.
+#
+# WRITTEN BY CODE: no.
+
+[[area]]
+name = "World 1"
+title = "Blunder Hills"
+systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Stamps", "Statues", "Dungeons"]
+[area.subsystems]
+"Dungeons" = ["Flurbo Shop", "Passive Stats", "RNG Items", "Keychains"]
+
+[[area]]
+name = "World 2"
+title = "Yum-Yum Desert"
+systems = ["Alchemy", "Arcade", "Fishing", "Island Expeditions", "Killroy", "Post Office", "Star Signs", "Weekly Battles", "Obols"]
+[area.subsystems]
+"Alchemy" = ["Alchemy Bubbles", "Sigils"]
+"Killroy" = ["Skull Shop"]
+
+[[area]]
+name = "World 3"
+title = "Frostbite Tundra"
+systems = ["Atom Collider", "Construction", "Equinox", "Pen Pals", "Trapping", "Worship"]
+[area.subsystems]
+"Construction" = ["Shrines", "Salt Lick"]
+"Equinox" = ["Equinox Clouds"]
+"Worship" = ["Prayers"]
+
+[[area]]
+name = "World 4"
+title = "Hyperion Nebula"
+systems = ["Breeding", "Cooking", "Laboratory", "Rift", "Tome Epilogue"]
+[area.subsystems]
+"Breeding" = ["Breeding Upgrades", "Pet Arena", "Shiny Pets"]
+"Cooking" = ["Meals", "Cooking Mastery"]
+"Laboratory" = ["Lab Chips", "Lab Jewels"]
+"Rift" = ["Skill Mastery"]
+
+[[area]]
+name = "World 5"
+title = "Smolderin' Plateau"
+systems = ["Divinity", "Gaming", "Sailing", "The Slab", "The Caverns"]
+[area.subsystems]
+"Gaming" = ["Gaming Fertilizer", "Gaming Palette", "Gaming Superbits"]
+"Sailing" = ["Artifacts", "Captains"]
+"The Caverns" = ["The Bell", "Bolaia Studies", "Cosmo Upgrades", "Cove", "The Den", "Fountain", "Gambit", "The Harp", "Jar Collectibles", "The Lamp", "Measurements", "Monuments", "The Well"]
+
+[[area]]
+name = "World 6"
+title = "Spirited Valley"
+systems = ["Bonus Ballot", "Compass", "Emperor", "Farming", "Grimoire", "Meritocracy", "Sneaking", "Summoning"]
+[area.subsystems]
+"Farming" = ["Crop Scientist", "Exotic Market", "Farming Market", "Land Ranks", "Stickers"]
+"Sneaking" = ["Jade Emporium"]
+
+[[area]]
+name = "World 7"
+title = "Shimmerfin Deep"
+systems = ["Big Fish", "Bubba", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Minehead", "Orblet Market", "Orion", "Poppy", "Research", "Royal Armory", "Royal Statues", "Spelunking", "Sushi Station", "Tesseract", "The Clamworks", "Zenith Market"]
+[area.subsystems]
+"Coral Reef" = ["Coral Kid", "Dancing Coral"]
+"Spelunking" = ["Spelunking Lore", "Spelunking Shop", "Elixirs"]
+
+[[area]]
+name = "Items"
+shared = true
+family = "Equipment"
+systems = ["Items", "Equipment Sets", "Vendors"]
+
+[[area]]
+name = "Cards"
+systems = ["Cards", "Card Sets", "Card Packs"]
+
+[[area]]
+name = "Talents"
+systems = ["Talents", "Talent Book Library", "Family Bonuses", "Classes"]
+
+[[area]]
+name = "Enemies"
+shared = true
+systems = ["Enemies", "Bosses", "Deathnote"]
+
+[[area]]
+name = "NPCs"
+shared = true
+systems = ["NPCs", "Quests"]
+
+[[area]]
+name = "Events"
+family = "Account"
+systems = ["Events", "Event Shop"]
+
+[[area]]
+name = "Account"
+systems = ["Achievements", "Gem Shop", "Guild Bonuses", "Merit Shops", "Tasks", "Pets", "Tome", "Upgrade Vault", "Character Slots", "Friends", "Pet Mart", "Pack Mule", "Minigames", "Tournament"]
+
+[[area]]
+name = "General"
+shared = true
+systems = ["Maps", "Skills", "Hints", "Random Events"]
+
+[[area]]
+name = "Plumbing"
+shared = true
+systems = ["Bonus Index", "Game Lists", "Text", "Assets", "Rules", "Server"]
