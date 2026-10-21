@@ -28,7 +28,15 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.holes import Int, Named, Number, Strings, Text, Words
+from idleonwikibot.facts.shapes.holes import (
+    HoleType,
+    Int,
+    Named,
+    Number,
+    Strings,
+    Text,
+    Words,
+)
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
@@ -81,7 +89,7 @@ ARCTIS = (
     Same("min(1, Companions($companion) * Research[0][$square]) * $all_bonus"),
     Same("$cell % $width != 0 && Research[0][max(0, min($last, round($cell - 1)))] >= 1 && $_"),
 )
-HOLES = {
+HOLES: dict[str, HoleType] = {
     "at": Named(),
     "scaled": SQUARES,
     "scale": Number(1, 1e6),
