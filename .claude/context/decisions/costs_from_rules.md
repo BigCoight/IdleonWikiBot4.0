@@ -27,3 +27,10 @@ Answered by the maintainer, 2026-10-21, on real 1.23 rows.
    it; pattern-matching prose breaks across builds.
 5. **Every subject moves before any send**: one batch of data sends at the
    end, each changed table diffed against the live page, with a go.
+6. **Spelunking's unlock price is the rule's**: its price at the locked level
+   `-1`, 9 × the base, where the hand table used 10 × (the maintainer,
+   2026-10-21). *Why:* the bot publishes what the game charges.
+7. **Caverns, Grimoire, Tesseract, Orion and Poppy move to 1.23** in this
+   send (the maintainer, 2026-10-21), each full diff shown before the go.
+8. **A page carrying main's float-for-integer change is sent with it**
+   (Sneaking, Breeding, Wind Walker): the value is the same within the last digit.
