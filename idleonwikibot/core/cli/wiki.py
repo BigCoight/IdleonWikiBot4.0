@@ -308,7 +308,7 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     except (MissingIndex, ValueError) as error:
         return fail(error)
     path = changelog_page.write(root, built)
-    print(f"{old.label} -> {new.label}: {built.systems} systems -> {path}")
+    print(f"{old.label} -> {new.label}: {built.tables} tables -> {path}")
     print(f"  compared using {mode}")
     if cleared:
         print(f"  cleared {len(cleared)} file(s) an earlier comparison left")

@@ -31,13 +31,20 @@ from typing import Any, Protocol
 
 from pydantic import ValidationError
 
+from idleonwikibot.core.wiki.curves import curve_text
 from idleonwikibot.core.wiki.values import number, reading
 from idleonwikibot.models.common.component import Component
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.enemy.class_drops import TypeRange
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.formula import describe, is_known
+from idleonwikibot.models.misc.roll_outcome import RollRange
+from idleonwikibot.models.misc.tempest_drops import DustRange
+from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
+from idleonwikibot.models.world7.menagerie_cost_growth import MenagerieCostGrowth
 
 #: What the game calls money in a drop table, and what a reader calls it.
 COINS = "Coins"
@@ -251,14 +258,66 @@ def scaling_said(curve: Scaling, names: Names) -> Subject:
     return Subject(said=f"{curve.func}({reading(x1)}, {reading(x2)})")
 
 
-#: Which models say themselves in one sentence, and how. A model is here only
-#: where the sentence carries **everything the fields carry** -- `Source.render`
-#: is a one-line summary that drops the chance and the quantity, and a changelog
+def level_curve_said(curve: LevelCurve, names: Names) -> Subject:
+    """A curve in the per-level notation every generated table uses: ``{2 per level}``,
+    ``{60 × level ÷ (100 + level)}``; a constant is its value."""
+    if curve.kind == "constant":
+        return Subject(said=reading(curve.base))
+    try:
+        return Subject(said=curve_text(curve.model_dump()))
+    except ValueError:
+        fields = ", ".join(f"{one} {reading(getattr(curve, one))}" for one in ("per", "base", "every", "x1", "x2"))
+        return Subject(said=f"{curve.kind}: {fields}{f', rounded {curve.round}' if curve.round else ''}")
+
+
+def mastery_scaling_said(scaling: SneakingMasteryScaling, names: Names) -> Subject:
+    """A Sneak Mastery rank's rule for one per-floor figure."""
+    figure = scaling.figure or f"NinjaInfo[{scaling.entry}]"
+    said = f"{figure}: each floor × {reading(scaling.factor)} × floor {scaling.base + 1}'s value ^ rank"
+    if scaling.first_floor is not None:
+        said += f", then floor 1 set to {reading(scaling.first_floor)}"
+    return Subject(said=said)
+
+
+def cost_growth_said(growth: MenagerieCostGrowth, names: Names) -> Subject:
+    """Each group of boosts' cost growth a level, boosts counted from 1."""
+    parts = [
+        f"×{reading(one.growth)} a level for boosts {', '.join(str(at + 1) for at in one.boosts)}"
+        for one in growth.groups
+    ]
+    return Subject(said="; ".join([*parts, f"×{reading(growth.otherwise)} for the rest"]))
+
+
+def roll_range_said(roll: RollRange, names: Names) -> Subject:
+    """Where a draw must land: ``a whole number from 1 to 100, landing from 1 to under 21``."""
+    drawn = "a whole number" if roll.whole else "a number"
+    low = reading(roll.start if roll.start is not None else roll.draw_low)
+    high = f"under {reading(roll.stop)}" if roll.stop is not None else reading(roll.draw_high)
+    return Subject(said=f"{drawn} from {reading(roll.draw_low)} to {reading(roll.draw_high)}, landing from {low} to {high}")
+
+
+def coin_range_said(found: DustRange | TypeRange, names: Names) -> Subject:
+    """From so many coins, the type a monster drops: ``⌊coins ÷ per⌋ mod modulo``, at most ``most``."""
+    return Subject(said=(
+        f"from {reading(found.start)} coins: ⌊coins ÷ {reading(found.per)}⌋ mod {found.modulo}, at most {found.most}"
+    ))
+
+
+#: Which models say themselves in one sentence, and how: the models declaring
+#: ``Meta.whole``, which a test holds to this table. A model is here only where
+#: the sentence carries **everything the fields carry** -- `Source.render` is a
+#: one-line summary that drops the chance and the quantity, and a changelog
 #: using it would hide two fields with no declaration and no count.
 SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {
     Drop: drop_said,
     Component: component_said,
     Scaling: scaling_said,
+    LevelCurve: level_curve_said,
+    SneakingMasteryScaling: mastery_scaling_said,
+    MenagerieCostGrowth: cost_growth_said,
+    RollRange: roll_range_said,
+    DustRange: coin_range_said,
+    TypeRange: coin_range_said,
 }
 
 
@@ -271,6 +330,9 @@ def said_of(model: type[Any] | None, value: Any, names: Names) -> Subject | None
     which is longer rather than wrong.
     """
     if model is None or not isinstance(value, dict):
+        return None
+    meta = getattr(model, "meta", None)
+    if meta is None or not meta("whole", False):
         return None
     make = SAID.get(model)
     if make is None:

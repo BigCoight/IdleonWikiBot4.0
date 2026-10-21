@@ -47,7 +47,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
@@ -72,6 +72,7 @@ from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
+from idleonwikibot.facts.registry import absent_from
 from idleonwikibot.repos import overrides, places
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
@@ -83,6 +84,9 @@ MODULE = changes.MODULE
 #: the extract stage could not read, a rule reading a value nothing binds, or
 #: any refused read a repository reported for a row.
 BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}")
+
+#: A code fact a build could not read, named in a repository's problem.
+UNREAD_FACT = re.compile(r"(\w+) is not in _customblocks")
 
 #: A field name that says its value may be a probability.
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
@@ -191,20 +195,102 @@ def gameplay() -> frozenset[str]:
     )
 
 
-def area(folder: str) -> str:
-    """The area an export folder is drawn under: ``World 5/The Caverns`` is ``World 5``."""
-    return folder.partition("/")[0] or "General"
+@cache
+def _placed() -> dict[str, places.Placed]:
+    """Every registered repository's place, by class name."""
+    found: dict[str, places.Placed] = {}
+    for one in all_repositories():
+        try:
+            found[one.__name__] = places.place_of(one)
+        except places.PlaceError:
+            continue
+    return found
 
 
-def _system(folder: str) -> str:
-    """The system an export folder names: ``World 5/The Caverns/The Bell`` is ``The Caverns``."""
-    return folder.split("/")[1] if folder.count("/") else ""
+def place(slug: str, folder: str = "") -> tuple[str, ...]:
+    """A table's place, ``("World 6", "Sneaking", "Jade Emporium")``: the registry's,
+    or its export folder's for a repository the registry does not hold."""
+    placed = _placed().get(slug)
+    if placed is not None:
+        return placed.parts
+    parts = tuple(one for one in folder.split("/") if one) or ("General",)
+    return parts if len(parts) > 1 else (parts[0], parts[0])
 
 
-def _in_order(areas: dict[str, list[dict[str, Any]]]) -> list[tuple[str, list[dict[str, Any]]]]:
-    """Areas in ``places.toml``'s order; one it does not list goes last."""
-    order = {one.name: at for at, one in enumerate(places.areas())}
-    return sorted(areas.items(), key=lambda one: order.get(one[0], len(order)))
+def _word(one: str) -> str:
+    one = one.lower()
+    return one[:-1] if one.endswith("s") else one
+
+
+def short_name(title: str, at: tuple[str, ...]) -> str:
+    """A table's name under its place: the leading words the place already says
+    are dropped (``Jade Emporium Order`` under Jade Emporium is ``Order``; a word
+    matches its plural), never every word."""
+    said = {_word(one) for part in at[1:] for one in part.split()}
+    parts = title.split()
+    start = 0
+    while start < len(parts) - 1 and _word(parts[start]) in said:
+        start += 1
+    return " ".join(parts[start:])
+
+
+def places_with_rows(rows: Mapping[str, int]) -> frozenset[tuple[str, ...]]:
+    """Every system and subsystem (``(area, system)``, ``(area, system, subsystem)``)
+    where some repository, plumbing included, has rows."""
+    found: set[tuple[str, ...]] = set()
+    for name, placed in _placed().items():
+        if rows.get(name):
+            found.add(placed.parts[:2])
+            found.add(placed.parts[:3])
+    return frozenset(found)
+
+
+def _ordered(names: Iterable[str], order: Iterable[str]) -> list[str]:
+    """``names`` in ``order``; one it does not list goes last, in the order met."""
+    at = {one: index for index, one in enumerate(order)}
+    return sorted(names, key=lambda one: at.get(one, len(at)))
+
+
+def _node(
+    name: str, at: tuple[str, ...], tables: list[dict[str, Any]], existed: frozenset[tuple[str, ...]] | None
+) -> dict[str, Any]:
+    out: dict[str, Any] = {"name": name}
+    if existed is not None and at not in existed:
+        out["arrived"] = True
+    if tables:
+        out["tables"] = sorted(tables, key=lambda one: not one.get("arrived"))
+    return out
+
+
+def _nested(tables: list[dict[str, Any]], existed: frozenset[tuple[str, ...]] | None) -> list[dict[str, Any]]:
+    """Tables grouped area -> system -> subsystem, in ``places.toml``'s order.
+
+    A table the newer build brings leads its group. A system or subsystem none of
+    whose repositories had rows on the older build is marked ``arrived``;
+    ``existed`` is ``None`` where the older build's rows are not known.
+    """
+    grouped: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = {}
+    for one in tables:
+        at = one["place"]
+        below = at[2] if len(at) > 2 else ""
+        grouped.setdefault(at[0], {}).setdefault(at[1], {}).setdefault(below, []).append(one)
+    known = {one.name: one for one in places.areas()}
+    out = []
+    for area_name in _ordered(grouped, known):
+        order = known[area_name].systems if area_name in known else {}
+        systems = []
+        for system_name in _ordered(grouped[area_name], order):
+            under = grouped[area_name][system_name]
+            drawn = _node(system_name, (area_name, system_name), under.get("", []), existed)
+            subsystems = [
+                _node(one, (area_name, system_name, one), under[one], existed)
+                for one in _ordered((one for one in under if one), order.get(system_name, ()))
+            ]
+            if subsystems:
+                drawn["subsystems"] = subsystems
+            systems.append(drawn)
+        out.append({"name": area_name, "systems": systems})
+    return out
 
 
 def held(
@@ -215,6 +301,7 @@ def held(
     new_rows: Mapping[str, int],
     old_label: str,
     new_label: str,
+    old_lacks: Callable[[str], bool] = lambda fact: False,
 ) -> dict[str, str]:
     """Gameplay repositories whose changes are not the game's, each with its reason.
 
@@ -223,12 +310,19 @@ def held(
     fail there by nature, and every row it has is news (the Luminous Menagerie
     on 1.23, whose rules 1.22 does not hold).
 
+    **A code fact the older build's code does not hold is new code, not a
+    failure** (``old_lacks``: none of the fact's anchors is in that build): the
+    repository is compared as each build reads it, and the fields the fact gives
+    show as new. A fact whose anchor is there and that still did not read is a
+    read failure and holds the repository.
+
     Args:
         names: The repositories the comparison touched; only gameplay ones are asked about.
         old_problems: Each repository's problems on the older build.
         new_problems: The same on the newer.
         old_rows: Each repository's row count on the older build.
         new_rows: The same on the newer.
+        old_lacks: Whether the older build's code holds none of a fact's anchors, by fact name.
     """
     found: dict[str, str] = {}
     for name in sorted(set(names) & gameplay()):
@@ -239,7 +333,11 @@ def held(
         if old_rows.get(name):
             sides.insert(0, (old_label, old_problems))
         for label, problems in sides:
-            broken = [one for one in problems.get(name, ()) if BROKEN.search(one)]
+            broken = [
+                one for one in problems.get(name, ())
+                if BROKEN.search(one)
+                and not (label == old_label and (fact := UNREAD_FACT.search(one)) and old_lacks(fact.group(1)))
+            ]
             if broken:
                 found[name] = f"{label}: {broken[0]}"
                 break
@@ -520,10 +618,10 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
     if row.kind == "changed" and not fields:
         return None
     if drawn.item:
-        return {"name": f"{{{{ItemDisplay|{drawn.item}}}}}", "fields": fields}
+        return {"name": f"{{{{ItemDisplay|{drawn.item}}}}}", "key": row.key, "fields": fields}
     if drawn.file:
-        return {"name": name, "picture": drawn.file, "fields": fields}
-    return {"name": name, "fields": fields}
+        return {"name": name, "key": row.key, "picture": drawn.file, "fields": fields}
+    return {"name": name, "key": row.key, "fields": fields}
 
 
 def system(
@@ -560,7 +658,7 @@ class Built:
     page: dict[str, Any]
     held: dict[str, str]
     undecided: list[str]
-    systems: int
+    tables: int
     #: Builds whose problems were not recorded, so nothing could be held for them.
     unchecked: list[str] = field(default_factory=list)
 
@@ -573,46 +671,47 @@ def data_page(
     pictures: PictureIndex | None = None,
     arrived: frozenset[str] = frozenset(),
     names: Names = UNRESOLVED,
+    existed: frozenset[tuple[str, ...]] | None = None,
 ) -> Built:
-    """The build's data page: areas in ``places.toml``'s order, each holding its systems.
+    """The build's data page: areas -> systems -> subsystems -> tables, in ``places.toml``'s order.
 
-    A system the newer build brings is marked ``arrived`` and leads its area.
+    Each table is one repository's rows, named without its place's words, with
+    its full name (``table``) and its place. A table the newer build brings is
+    marked ``arrived`` and leads its group.
 
     Args:
         pages: The patch as the changelog's pages (whole values, names resolved).
         diff: The data comparison the pages were built from, for whole rows.
         held_back: The repositories :func:`held` holds back.
         arrived: The repositories with no rows on the older build.
+        existed: The places with rows on the older build (:func:`places_with_rows`),
+            for marking a system the newer build brings; ``None`` marks none.
     """
     repos = {one.name: one for one in diff.repos}
     published = gameplay()
-    areas: dict[str, list[dict[str, Any]]] = {}
+    tables: list[dict[str, Any]] = []
     undecided: set[str] = set()
-    count = 0
     for page in pages.data:
         if page.slug not in published or page.slug in held_back or page.slug not in repos:
             continue
         drawn = system(page, repos[page.slug], undecided, export, pictures, names)
         if drawn is None:
             continue
+        at = place(page.slug, page.category)
+        drawn = {**drawn, "name": short_name(page.title, at), "table": page.title, "place": list(at)}
         if page.slug in arrived:
             drawn["arrived"] = True
-        if _system(page.category):
-            drawn["place"] = _system(page.category)
-        areas.setdefault(area(page.category), []).append(drawn)
-        count += 1
-    for systems in areas.values():
-        systems.sort(key=lambda one: not one.get("arrived"))
+        tables.append(drawn)
     return Built(
         page={
             "_generated": {"from": pages.new_version},
             "old": pages.old_version,
             "new": pages.new_version,
-            "areas": [{"name": name, "systems": systems} for name, systems in _in_order(areas)],
+            "areas": _nested(tables, existed),
         },
         held=dict(held_back),
         undecided=sorted(undecided),
-        systems=count,
+        tables=len(tables),
     )
 
 
@@ -655,7 +754,11 @@ def build(report: Changelog, names: Names, pictures: PictureIndex | None = None)
     old, new = problems_of(report.old), problems_of(report.new)
     touched = [one.name for one in diff.repos if one.touched]
     old_rows = row_counts(report.old)
-    held_back = held(touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label)
+    source = report.old.archive.read_bundle(report.old.entry.sha256) if report.old.has_bundle and report.old.archive else b""
+    held_back = held(
+        touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label,
+        old_lacks=lambda fact: bool(source) and absent_from(fact, source),
+    )
     arrived = frozenset(name for name in touched if not old_rows.get(name))
     built = data_page(
         report.pages(value_limit=None, names=names),
@@ -665,6 +768,7 @@ def build(report: Changelog, names: Names, pictures: PictureIndex | None = None)
         pictures,
         arrived,
         names,
+        places_with_rows(old_rows),
     )
     built.unchecked = [one.label for one, found in ((report.old, old), (report.new, new)) if found is None]
     return built

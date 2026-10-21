@@ -65,6 +65,9 @@ class LevelCurve(Model):
     ``floor((level - 1) * increment + base)``).
     """
 
+    class Meta:
+        whole = True
+
     kind: str
     per: float = 0
     base: float = 0

@@ -776,3 +776,39 @@ def test_bracket_only_runs_are_not_counted_as_changes() -> None:
 
     rows = _marked("return (A(1) + B(2)) * C(3)", "return (A(1) + B(2) + D(4)) * C(3)")
     assert [one.text.strip() for one in runs(rows)] == ["+ D(4)"]
+
+
+def test_a_row_inserted_mid_list_is_one_new_row() -> None:
+    old = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
+    new = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "X", "B", "C"])}
+    got = diff_repo("R", old, new)
+    assert got.added == ["1"] and got.removed == [] and got.changed == []
+    assert got.unchanged == 3
+
+
+def test_a_row_dropped_mid_list_keeps_its_old_position() -> None:
+    old = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
+    new = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "C"])}
+    got = diff_repo("R", old, new)
+    assert got.removed == ["old 1"] and got.added == [] and got.changed == []
+    assert got.rows["old 1"] == {"index": 1, "name": "B"}
+
+
+def test_rows_renamed_in_place_stay_paired() -> None:
+    old = {"0": {"index": 0, "name": "GLAZED HAM", "text": "x"}, "1": {"index": 1, "name": "PORK CUBE", "text": "y"}}
+    new = {"0": {"index": 0, "name": "GLAZED MEGAFLESH", "text": "x"}, "1": {"index": 1, "name": "PORK MEGAFLESH", "text": "y"}}
+    got = diff_repo("R", old, new)
+    assert [(one.key, [f.field for f in one.fields]) for one in got.changed] == [("0", ["name"]), ("1", ["name"])]
+
+
+def test_a_changed_row_after_an_insertion_pairs_with_itself() -> None:
+    old = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("B", 2), ("C", 3)])}
+    new = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("X", 9), ("B", 5), ("C", 3)])}
+    got = diff_repo("R", old, new)
+    assert got.added == ["1"]
+    assert [(one.key, [(f.field, f.before, f.after) for f in one.fields]) for one in got.changed] == [("2", [("cost", 2, 5)])]
+
+
+def test_a_table_keyed_by_name_is_compared_by_key() -> None:
+    got = diff_repo("R", {"a": {"v": 1}, "b": {"v": 2}}, {"b": {"v": 2}, "a": {"v": 3}})
+    assert [one.key for one in got.changed] == ["a"] and got.unchanged == 1
