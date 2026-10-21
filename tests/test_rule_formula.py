@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT
 from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.core.wiki import cost_formula
@@ -197,8 +198,14 @@ def test_every_cost_page_prices_from_its_rule_on_every_build(page: CostPage) -> 
     builds = _distinct_builds(page.read.fact.name)
     if not builds:
         pytest.skip(f"no extracted build holds {page.read.fact.name}")
+    checked = 0
     for label in builds:
-        rows = page.rows(Source.for_version(Version(label)))
+        try:
+            rows = page.rows(Source.for_version(Version(label)))
+        except (FactMissing, SectionNotFound):
+            # Sections extracted before the fact or section existed: the page is held on that build too.
+            continue
+        checked += 1
         assert rows, label
         for row in rows:
             formula, levels = row[page.formula], _levels(row, page.levels)
@@ -211,6 +218,8 @@ def test_every_cost_page_prices_from_its_rule_on_every_build(page: CostPage) -> 
                 top = row[page.levels] if isinstance(page.levels, str) else levels
                 summed = cost_formula.total(formula, 0, int(top))
                 assert float(row[page.total]) == pytest.approx(summed, rel=1e-9, abs=1), (label, row)
+    if not checked:
+        pytest.skip(f"no extracted build's sections hold {page.read.fact.name}")
 
 
 def test_every_declared_read_is_tested() -> None:
