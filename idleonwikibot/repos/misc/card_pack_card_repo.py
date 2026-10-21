@@ -6,6 +6,7 @@ import math
 from collections import Counter, defaultdict
 from typing import Any
 
+from idleonwikibot.core.logic import new_account
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models.misc.card_pack_card import CardPackCard
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
@@ -18,10 +19,7 @@ from idleonwikibot.repos.places import Place
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.
-NEW_ACCOUNT: dict[str, Any] = {
-    "RunCodeOfTypeXforThingY(...)": lambda *_: 0,
-    "OptionsListAccount": [0] * 1000,
-}
+NEW_ACCOUNT: dict[str, Any] = new_account.bindings("RunCodeOfTypeXforThingY(...)", "OptionsListAccount")
 
 #: The names the code gives a pack's pass counter.
 PASS_COUNTERS = ("s", "u")

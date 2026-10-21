@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.logic import new_account
 from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_OPPONENT_RULES
 from idleonwikibot.models.world7.minehead_opponent_fight import MineheadOpponentFight
@@ -18,13 +19,7 @@ HIT_POINTS, DEPTH_CHARGES = "MaxHP_Opp", "Mines_Opp"
 SERVER_VAR = "A_MineHP"
 
 #: The player's bonuses ``Mines_Opp`` subtracts, at a new account's value.
-NEW_ACCOUNT: dict[str, Any] = {
-    "GamingStatType(...)": lambda *_: 0,
-    "Dreamstuff(...)": lambda *_: 0,
-    "Ninja(...)": lambda *_: 0,
-    # A new account's save: build 1.23 reads `Spelunk[18][40]` in the depth charges.
-    "Spelunk": [[0] * 64 for _ in range(64)],
-}
+NEW_ACCOUNT: dict[str, Any] = new_account.bindings("GamingStatType(...)", "Dreamstuff(...)", "Ninja(...)", "Spelunk")
 
 
 class MineheadOpponentFightRepo(Repository[MineheadOpponentFight]):
