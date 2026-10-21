@@ -6,7 +6,9 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:CoralReef|<table>}}. The tables: fish, kid, dancing.
+-- An article draws a table with {{#invoke:CoralReef|<table>}}. The tables: fish, kid, singularity, dancing.
+-- {{#invoke:CoralReef|transmute}} draws the Transmute's calculator: Singularity Spirals from Divinity PTS,
+-- active kills, Time Elapsed and the level of the upgrade raising its base.
 
 local T = require('Module:GameTable')
 
@@ -44,7 +46,7 @@ layout.kid = {
             },
             under = {
                 { kind = 'plain', noted = { note = 'after' } },
-                { kind = 'plain', field = 'withCompanion', before = "''With the ", after = " companion:''", empty = '' },
+                { kind = 'plain', field = 'withCompanion', before = "''With the ", after = " pet:''", empty = '' },
                 {
                     kind = 'text',
                     field = 'textWithCompanion',
@@ -88,6 +90,11 @@ layout.kid = {
         },
     },
 }
+
+-- Singularity Mode's upgrades: the Divinity upgrades' columns, paid in Singularity Spirals.
+layout.singularity = mw.clone(layout.kid)
+layout.singularity.caption = 'Singularity Mode Upgrades'
+table.insert(layout.singularity.columns[4].today['then'], 1, { kind = 'plain', field = 'cost_unit', before = ' ' })
 
 layout.dancing = {
     caption = 'Upgrades',
@@ -189,6 +196,17 @@ function p.corals(frame)
             { id = 'max', head = 'Max Level' }, { id = 'cost', head = 'Initial cost' },
             { id = 'growth', head = 'Cost increase multi' }, { id = 'costs', head = 'Level Cost' } },
         rows = rows })
+end
+
+-- The Transmute: a box for each thing it reads, and the Singularity Spirals it gives.
+function p.transmute(frame)
+    local held = T.values('CoralReef', 'singularity').transmute
+    if not held then return '' end
+    return frame:preprocess(T.calculator({ name = 'transmute',
+        inputs = { { name = 'divinityPts', label = 'Divinity Points' }, { name = 'activeKills', label = 'Active Kills' },
+            { name = 'timeElapsed', label = 'Time Elapsed (hours)' },
+            { name = 'transmuteLevel', label = 'Singularity upgrade ' .. held.raisedBy .. ' level' } },
+        outputs = { { label = 'Singularity Spirals', formula = held.formula, format = 'full' } } }))
 end
 
 return p

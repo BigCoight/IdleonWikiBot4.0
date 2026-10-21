@@ -66,7 +66,7 @@ function p.gambitBonuses(frame)
     for k, one in ipairs(T.rows('Caverns', 'gambit')) do
         local text = T.glyphs(one.grows and said(one.text, nil, true) or said(one.text, one.value),
             'Caverns Gambit')
-        local at = one.atPoints and T.formulaField({ id = 'gambit' .. k, nan = 'locked',
+        local at = one.atPoints and T.formulaField({ id = 'gambit' .. k, nan = 'locked', shown = 'locked',
             formula = 'ifless(gambitPoints, ' .. string.format('%.15g', one.points) .. ', NaN, ' .. one.atPoints .. ')' })
         rows[#rows + 1] = { figure(one.points), text, said(one.note), at or '' }
     end
