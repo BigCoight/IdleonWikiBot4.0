@@ -42,6 +42,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import (
+    NO_RETURN,
     Evaluator,
     js_truthy,
     parse_number,
@@ -59,18 +60,27 @@ def _round(value: float) -> float:
     return float(math.floor(value + 0.5))
 
 
+def _pow(base: Any, exponent: Any) -> float:
+    """``Math.pow``: an overflow is infinity, as JavaScript gives, not an error."""
+    try:
+        return float(float(base) ** float(exponent))
+    except OverflowError:
+        return math.inf
+
+
 def _log(value: float) -> float:
     return math.log(value) if value > 0 else float("-inf")
 
 
-#: The ``Math`` functions a rule may call, as JavaScript defines them.
+#: The ``Math`` functions a rule may call, as JavaScript defines them: each takes
+#: its arguments as numbers, so ``Math.round("46")`` is 46.
 MATH: dict[str, Callable[..., float]] = {
-    "pow": lambda base, exponent: float(base) ** float(exponent),
-    "floor": lambda value: float(math.floor(value)),
-    "ceil": lambda value: float(math.ceil(value)),
-    "round": _round,
-    "max": lambda *values: float(max(values)),
-    "min": lambda *values: float(min(values)),
+    "pow": _pow,
+    "floor": lambda value: float(math.floor(float(value))),
+    "ceil": lambda value: float(math.ceil(float(value))),
+    "round": lambda value: _round(float(value)),
+    "max": lambda *values: max(float(one) for one in values),
+    "min": lambda *values: min(float(one) for one in values),
     "log": _log,
     "sqrt": lambda value: math.sqrt(value),
     "abs": lambda value: abs(value),
@@ -238,6 +248,24 @@ class RuleRunner(Evaluator):
             return left
         return self.evaluate(self._field(node, "right"))
 
+    def _exec(self, node: Node) -> Any:
+        """As the data evaluator, with ``if`` and blocks: a rule's statements set a
+        scratch value only where a row asks for it."""
+        if node.type == "statement_block":
+            for statement in node.named_children:
+                outcome = self._exec(statement)
+                if outcome is not NO_RETURN:
+                    return outcome
+            return NO_RETURN
+        if node.type == "if_statement":
+            if js_truthy(self.evaluate(self._field(node, "condition"))):
+                return self._exec(self._field(node, "consequence"))
+            other = node.child_by_field_name("alternative")
+            if other is None:
+                return NO_RETURN
+            return self._exec(other.named_children[-1] if other.type == "else_clause" else other)
+        return super()._exec(node)
+
     def _eval_this(self, node: Node) -> Any:
         """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""
         if "this" not in self.bindings:
@@ -298,6 +326,9 @@ class RuleRunner(Evaluator):
                 return family(*arguments)
             raise RuleRefused(f"`{term_name(node)}` is not bound")
         target = self.evaluate(self._field(callee, "object"))
+        if isinstance(target, list) and method == "indexOf" and len(arguments) == 1:
+            # `Array.indexOf`: the first entry equal to it, or -1.
+            return next((at for at, one in enumerate(target) if one == arguments[0]), -1)
         if isinstance(target, list) and method == "push":
             # A rule that builds a list pushes onto a temporary it emptied first.
             target.extend(arguments)
@@ -324,6 +355,43 @@ def _parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
     """The statements as one block, kept with the tree that owns it."""
     tree = parse(("{" + "\n".join(statements) + "}").encode())
     return tree, tree.root_node.named_children[0]
+
+
+def parsed_expression(expression: str) -> tuple[Tree, Node]:
+    """A rule's return expression as a syntax node, with the tree that owns it."""
+    return _parsed(expression)
+
+
+def parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
+    """A rule's statements as one block node, with the tree that owns it."""
+    return _parsed_statements(statements)
+
+
+def exact_levels(expression: str, level: str) -> set[int]:
+    """Every whole number ``expression`` tests the term ``level`` equal to.
+
+    ``101 == ArcadeUpg[t] ? 2 : 100 == ArcadeUpg[t] ? 5 : ...`` tests
+    ``ArcadeUpg[t]`` against 100 and 101: the levels a rule prices or treats on
+    their own. Only ``==`` and ``!=`` against a number literal count.
+    """
+    _tree, node = _parsed(expression)
+    found: set[int] = set()
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        stack.extend(one.named_children)
+        if one.type != "binary_expression":
+            continue
+        operator = one.child_by_field_name("operator")
+        if operator is None or _text(operator) not in {"==", "===", "!=", "!=="}:
+            continue
+        left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
+        for side, other in ((left, right), (right, left)):
+            if side is not None and other is not None and other.type == "number" and term_name(side) == level:
+                value = parse_number(_text(other))
+                if float(value).is_integer():
+                    found.add(int(value))
+    return found
 
 
 def run_rule(

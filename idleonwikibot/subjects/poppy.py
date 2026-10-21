@@ -17,37 +17,56 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, geometric, number
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, table_row
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
+from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 
-#: How many of the upgrades are the pond's; the rest are the Tar Pit's.
-POND_UPGRADES = 12
+#: The pond's upgrades, ``RooCost``, and the Tar Pit's, ``RooCost_T``, each read
+#: with an upgrade's level as ``L``.
+POND = CostRead(SUMMONING_COSTS, "RooCost", "OptionsListAccount[268+t|0]")
+TAR_PIT = CostRead(SUMMONING_COSTS, "RooCost_T", "OptionsListAccount[297+t|0]")
 
-#: The ``Owlz`` row of Poppy's first upgrade (``RooCost``'s ``t`` is the row less this).
-FIRST_ROW = 9
+#: The table both rules read an upgrade's price from, at the row ``t`` plus their own first row.
+OWLZ = "CustomLists.h.Owlz"
+
+#: What the rules read besides the row's own level, at none: the upgrades whose
+#: levels cut every pond price (an upgrade's own cut is its level, ``L``), the
+#: Megafeather, the event shop, the reset bonus and the Menagerie.
+NO_DISCOUNTS: dict[str, object] = {
+    "OptionsListAccount[268]": 0,
+    "OptionsListAccount[272]": 0,
+    "OptionsListAccount[300]": 0,
+    "OptionsListAccount[304]": 0,
+    'Summoning("EventShopOwned",52,0)': 0,
+    'Summoning("RooMegafeather",10,0)': 0,
+    'Summoning("RooRESETbon",2,0)': 0,
+    'MenagerieStuff("PoppyCheapener",t,0)': 1,
+}
 
 
-#: Pond upgrades whose own level cuts every pond price by this percent a level:
-#: theirs too, so their formula carries it.
-OWN_CUT = {4: 10}
+def first_rows(source: Source) -> tuple[int, int]:
+    """The ``Owlz`` rows of the pond's first upgrade and the Tar Pit's, from the rules."""
+    repo = source.repo(CostRuleRepo)
+    pond = needs(repo.rule(SUMMONING_COSTS, POND.key), "the summoning_cost_rules code fact")
+    tar = needs(repo.rule(SUMMONING_COSTS, TAR_PIT.key), "the summoning_cost_rules code fact")
+    try:
+        return table_row(pond, OWLZ, [0, 0]), table_row(tar, OWLZ, [0, 0])
+    except RuleRefused as error:
+        raise FactMissing(str(error)) from error
 
 
-def cost_formula(key: int, cost: float, growth: float) -> str:
+def cost_formula(source: Source, key: int, cost: float, growth: float) -> str:
     """The cost of the upgrade on ``Owlz`` row ``key`` at level ``L``, before discounts."""
-    position = key - FIRST_ROW
-    if position >= POND_UPGRADES:
-        return check(f"L + {number(cost)} * pow({number(growth)}, L)")
-    if position == 0:
-        rule = f"(1 + L) * {number(cost)} * pow({number(growth)}, L)"
-    else:
-        rule = geometric(cost, growth)
-    if position in OWN_CUT:
-        rule = f"{rule} / (1 + {number(OWN_CUT[position])} * L / 100)"
-    return check(rule)
+    pond, tar = first_rows(source)
+    read, t = (TAR_PIT, key - tar) if key >= tar else (POND, key - pond)
+    lists = {"h": {"Owlz": {key: {1: cost, 2: growth}}}}
+    return read.price(source, [t, 0], {**NO_DISCOUNTS, "CustomLists": lists}).formula
 
 
 def said(text: object) -> str:
@@ -79,16 +98,18 @@ class Poppy(Subject):
         return [
             {
                 "name": said(one.name), "text": said(one.description), "per_level": one.bonus_per_level or None,
-                "cost_formula": cost_formula(int(key), float(one.cost), float(one.cost_exponent)),
+                "cost_formula": cost_formula(self.source, int(key), float(one.cost), float(one.cost_exponent)),
             }
             for key, one in self.source.repo(PoppyUpgradeRepo).items()
         ]
 
     def pond_rows(self) -> list[dict[str, Any]]:
-        return self.upgrade_rows()[:POND_UPGRADES]
+        pond, tar = first_rows(self.source)
+        return self.upgrade_rows()[:tar - pond]
 
     def tar_rows(self) -> list[dict[str, Any]]:
-        return self.upgrade_rows()[POND_UPGRADES:]
+        pond, tar = first_rows(self.source)
+        return self.upgrade_rows()[tar - pond:]
 
     def mega_rows(self) -> list[Any]:
         return [one for one in self.source.repo(MegaRewardFacts).as_list if one.owner == "poppy"]

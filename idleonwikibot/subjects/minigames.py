@@ -24,28 +24,25 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.table_rules import MINIGAME_COSTS
 from idleonwikibot.repos.misc.darts_ring_facts import DartsRingFacts
 from idleonwikibot.repos.misc.darts_streak_facts import DartsStreakFacts
 from idleonwikibot.repos.misc.darts_wind_facts import DartsWindFacts
 from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
 
-#: Each upgrade's price as ``HoopsUpgCost`` and ``DartsUpgCost`` write it: a
-#: start and how many levels add one point, by minigame and upgrade; an upgrade
-#: not named takes the minigame's ``None`` entry.
-PRICES: dict[str, dict[int | None, tuple[float, float]]] = {
-    "Hoops": {2: (3, 8), None: (1, 20)},
-    "Darts": {1: (3, 0.25), 3: (5, 0.05), None: (2, 12)},
+#: Each minigame's upgrade price, read with an upgrade's level as ``L``.
+COSTS = {
+    "Hoops": CostRead(MINIGAME_COSTS, "HoopsUpgCost", "OptionsListAccount[Math.round(419+t)]"),
+    "Darts": CostRead(MINIGAME_COSTS, "DartsUpgCost", "OptionsListAccount[Math.round(435+t)]"),
 }
 
 
-def cost_formula(minigame: str, index: int) -> str:
-    """The cost of upgrade ``index``'s next level at level ``L``: ``floor(start + L ÷ per)``."""
-    prices = PRICES[minigame]
-    start, per = prices.get(index, prices[None])
-    return check(f"floor({number(start)} + L / {number(per)})")
+def cost_formula(source: Source, minigame: str, index: int) -> str:
+    """The cost of upgrade ``index``'s next level at level ``L``: the game's ``HoopsUpgCost`` or ``DartsUpgCost``."""
+    return COSTS[minigame].price(source, [index, 0]).formula
 
 
 #: The scoring hits the wind table shows: each change to 60, then wider steps
@@ -105,7 +102,7 @@ class Minigames(Subject):
     def _upgrades(self, minigame: str) -> list[dict[str, Any]]:
         return [
             {"number": int(one.index) + 1, "text": str(one.text).replace("_", " "), "per_level": 1,
-             "cost_formula": cost_formula(minigame, int(one.index))}
+             "cost_formula": cost_formula(self.source, minigame, int(one.index))}
             for _key, one in self.source.repo(MinigameUpgradeFacts).items()
             if one.minigame == minigame
         ]

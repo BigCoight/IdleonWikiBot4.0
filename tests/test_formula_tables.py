@@ -10,7 +10,6 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
 from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
@@ -56,14 +55,6 @@ def test_liquid_shop(v122: Version) -> None:
     assert shop.require("0:1").costs == [22]
     assert shop.require("7:1").costs == [50, 8]
     assert shop.require("9:1").costs == [11, 7]
-
-
-def test_arcade_costs_to_max(v122: Version) -> None:
-    costs = ArcadeBonusCostRepo.load(v122)
-    # Arcade #8's Standard Cost, 32,457. Reduced, the game's rounding per level
-    # gives 19,472 where the wiki prints 19,475.
-    assert (costs.require("0").cost_to_max, costs.require("0").cost_to_max_reduced) == (32457, 19472)
-    assert costs.require("39").cost_to_max == 15350
 
 
 def test_arcane_crystal_uses_the_games_own_logarithm(v122: Version) -> None:

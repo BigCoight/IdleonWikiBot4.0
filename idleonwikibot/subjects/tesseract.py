@@ -19,9 +19,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import level_plus
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.table_rules import ARCANE_COST
 from idleonwikibot.models.misc.tiered_upgrade import TesseractUpgrade
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -44,12 +45,21 @@ def said(text: object) -> str:
 
 #: ``ArcaneUpgCost``'s price for the upgrade at ``index``: ``3 × STEP^index``
 #: times the level's own price, whose growth is the table's plus ``GROWTH_ADD``.
-TIMES, STEP, GROWTH_ADD = 3, 1.04, 0.01
+COST = CostRead(ARCANE_COST, "ArcaneUpgCost", "Arcane[Math.round(t)]")
+
+#: The discounts ``ArcaneUpgCost`` reads, at none.
+NO_DISCOUNTS: dict[str, object] = {
+    'Summoning("First3MC_CostRedux",0,0)': 1,
+    'Summoning("AllMasterclassCostRedux",0,0)': 1,
+    'ArcaneType("ArcaneUpgBonus",49,0)': 0,
+    "getLOG(OptionsListAccount[392])": 0,
+}
 
 
-def cost_formula(index: int, one: TesseractUpgrade) -> str:
+def cost_formula(source: Source, index: int, one: TesseractUpgrade) -> str:
     """The cost of the next level at level ``L``, before discounts: ``ArcaneUpgCost``."""
-    return level_plus(float(one.base_cost), float(one.cost_scaling) + GROWTH_ADD, TIMES * STEP**index)
+    row = {index: {1: float(one.base_cost), 2: float(one.cost_scaling)}}
+    return COST.price(source, [index, 0], {**NO_DISCOUNTS, "CustomLists": {"h": {"ArcaneUpg": row}}}).formula
 
 
 #: The items the upgrades are bought with: ``Tach<cost type>``.
@@ -93,7 +103,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
             "perLevel": one.value,
             "requires": one.unlock_requirement,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
-            "costFormula": cost_formula(index, one),
+            "costFormula": cost_formula(source, index, one),
         }
         for index, one in enumerate(source.repo(TesseractUpgradeRepo).as_list)
         if isinstance(one, TesseractUpgrade) and said(one.description) != PLACEHOLDER

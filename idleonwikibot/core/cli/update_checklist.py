@@ -147,6 +147,16 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     found.held = changelog_page.held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
 
 
+def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """The pages priced from a cost rule that no longer build, and the cost rules no page reads."""
+    from idleonwikibot.core.wiki import cost_checks
+
+    now = Version(found.label, args.sections_root)
+    then = Version(found.previous, args.sections_root) if found.previous else None
+    found.cost_pages = cost_checks.refused_pages(now)
+    found.cost_rules = cost_checks.unread_rules(now, then)
+
+
 def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
     """The parts that read the wiki: pages that would change, renames, pictures and notes."""
     run = build_run(args)
@@ -268,6 +278,7 @@ def run(args: argparse.Namespace) -> int:
     args.version = report.label
     args.changed_only = False
     steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
+                                       ("2b-2c. cost rules", lambda: _costs(args, found)),
                                        ("3b. unread bonus rows", lambda: _unread(args, found)),
                                        ("3d. bonus text against effect", lambda: _text_effect(args, found))]
     if not args.offline:

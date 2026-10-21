@@ -173,6 +173,35 @@ The data page carries the method's result under its name, and the method sees
 the whole build through `self.source`. `value=lambda row: ...` does the same
 inline. An option can be read per row too: `unit=Field("cost_unit")`.
 
+### A price from the game's cost rule
+
+A price by level is **never typed**: the game's rule for it is extracted every
+build (a rules fact, `facts/rules`), and `CostRead` (`core/wiki/rule_formula.py`)
+writes it as the calculator gadget's formula for one row. Declare it once at
+module level, naming the rule's branch and the term it reads the level from:
+
+```python
+COST = CostRead(BUBBA_COST, "UpgCost", "Bubba[1][t]")
+
+def cost_formula(source: Source, position: int, one: BubbaUpgrade) -> str:
+    upgrade = {position: {1: float(one.cost_multiplier), 2: float(one.cost_exponent)}}
+    return COST.price(source, [position, 0], {**NO_DISCOUNTS, "CustomLists": {"h": {"BubbaUpg": upgrade}}},
+                      int(one.max_level)).formula
+```
+
+- The bindings are what the price is shown at: every discount at none, the
+  row's own table values. A term the rule reads and nothing binds refuses the
+  page, so a build that adds a discount is caught, never priced from a guess.
+- `price()` returns a `RuleCost`: `formula`, `at(level)`, `total(start, stop)`,
+  and `steps`, the levels the rule prices on its own (`100 == ArcadeUpg[t] ? 5`),
+  kept out of the formula because they are often paid in another currency.
+- Each written price is checked against the rule run level by level as the page
+  builds; where they part, the page is refused.
+- A new read is added to `PAGES` in `tests/test_rule_formula.py`, which builds
+  the page on one build per distinct value of its rule.
+- `update-checklist` lists every page priced from a rule that no longer builds,
+  and every cost rule a new build gained that no page reads.
+
 A value only the wiki knows, a name the game lacks or a link's target, is read
 from the row's note with `Noted("coralName")`: as an option
 (`to=Noted("link")`) or as the part's value where the note sets it

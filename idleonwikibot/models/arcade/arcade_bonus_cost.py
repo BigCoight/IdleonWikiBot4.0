@@ -7,11 +7,11 @@ from idleonwikibot.models.types import Count, Numeric
 
 
 class ArcadeBonusCost(Model):
-    """The gold balls an arcade bonus costs from level 0 to 100."""
+    """The gold balls an arcade bonus costs over its gold ball levels."""
 
     #: The bonus's row in `ArcadeShopInfo`.
     index: Count
-    #: ``DungeonCalc("ArcadeCost")`` summed over levels 0 to 99, with no Gold
+    #: ``DungeonCalc("ArcadeCost")`` summed over the gold ball levels, with no Gold
     #: Ball stamp.
     cost_to_max: Numeric
     #: The same with the stamp past the rule's floor on the discount.

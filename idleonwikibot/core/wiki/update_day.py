@@ -11,7 +11,9 @@ The parts, in the order a worker acts on them:
    repository reads (the update report's lists), and every section whose row width
    changed, with the models reading it.
 2. **Fact breaks**: facts that read on the previous build and fail on this one, with the
-   code the extraction found nearest, and the pages that read each.
+   code the extraction found nearest, and the pages that read each. **Cost rules**
+   (:mod:`core.wiki.cost_checks`): every page priced from a cost rule that no longer
+   builds, with why, and every cost rule the build gained that no page reads.
 3. **Repository row counts**: every repository's rows on the previous build against this
    one; one that falls to zero, errors or loses half is listed. A repository whose section
    grew while its rows did not is listed as stalled. **Bonus rows no code asks for**: a row
@@ -135,6 +137,10 @@ class Findings:
     #: Each note row on a bonus list's notes page that repeats a bonus the game's data draws.
     bonus_notes: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
+    #: Each page priced from a cost rule that does not build, with why.
+    cost_pages: list[str] = field(default_factory=list)
+    #: Each cost rule new on this build that no page reads.
+    cost_rules: list[str] = field(default_factory=list)
     #: Gameplay repositories the changelog holds back, each with its reason.
     held: dict[str, str] = field(default_factory=dict)
     skipped: dict[str, str] = field(default_factory=dict)
@@ -414,6 +420,8 @@ def render(found: Findings) -> str:
         [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.repositories]
         + [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.stalled],
     )
+    section("2b. Pages priced from a cost rule that do not build", [f"- {one}" for one in found.cost_pages])
+    section("2c. Cost rules new on this build that no page reads", [f"- {one}" for one in found.cost_rules])
     section("3b. Bonus rows no code asks for, new on this build", [f"- {one}" for one in found.unread])
     section(
         "3c. Repositories the changelog holds back: fix each before publishing it",

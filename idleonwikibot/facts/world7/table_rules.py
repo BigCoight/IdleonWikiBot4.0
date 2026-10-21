@@ -153,6 +153,10 @@ ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
 )
+ARCADE_BONUS = _functions(
+    "arcade_bonus_rule", ("ArcadeBonus",),
+    "an arcade bonus's value by its level, with the levels past the shop's last ball price",
+)
 SUMMONING_COSTS = rules_fact(
     "summoning_cost_rules", "Summoning",
     ("VaultUpgCost", "GrimoireUpgCost", "UpgCost", "OwlCost", "RooCost", "RooCost_T"),

@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import functools
+from collections import defaultdict
 from fractions import Fraction
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS, MARBLE_DROPS
+from idleonwikibot.facts.world7.table_rules import ARMORY_COST
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
@@ -20,67 +22,46 @@ from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeR
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
 from idleonwikibot.subjects.royal_armory.fills import Shelves, filled
-from idleonwikibot.subjects.shared import geometric, name_key, price
+from idleonwikibot.subjects.shared import name_key, price
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The
 #: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
 ARMORY_NO_LIMIT = 99999
 
 
-#: `ArmoryUpgCost`'s factor for the shelf an upgrade is on: 25 * 1.24**k * (3 + 5k).
-_ARMORY_SHELF_STEP = Fraction(124, 100)
+#: ``ArmoryUpgCost``, read with an upgrade's level as ``L``: the upgrade on shelf
+#: place ``t`` is row ``Research[43][t]``.
+COST = CostRead(ARMORY_COST, "ArmoryUpgCost", "RoyalG[2][Math.round(CustomLists.h.Research[43][t])]")
+
+#: The discounts ``ArmoryUpgCost`` reads, at none: the masterclass reduction and
+#: the Jelly bonuses on the first five and ten shelves.
+NO_DISCOUNTS: dict[str, object] = {
+    'Summoning("AllMasterclassCostRedux",0,0)': 1,
+    'JellyOperation("RoG_BonusQTY",11,0)': 0,
+    'JellyOperation("RoG_BonusQTY",26,0)': 0,
+}
 
 
-#: The two upgrades `ArmoryUpgCost` prices flat for their first levels, by row:
-#: (levels priced flat, the flat price).
-_ARMORY_FLAT = {46: (3, 2), 58: (1, 3)}
+def _armory_cost(source: Source, shelves: list[str], one: ArmoryUpgrade, row: int, most: int | None) -> RuleCost:
+    """What the upgrade in ``row`` costs by level, before discounts read from a save.
 
-
-def _armory_costs(
-    one: ArmoryUpgrade, row: int, most: int | None
-) -> tuple[str | None, str | None]:
-    """What the first level and every level cost, before discounts read from a save.
-
-    From the game's ``ArmoryUpgCost``: the shelf's factor times the base cost
-    times the scaling to the power of the level, with two upgrades priced flat
-    for their first levels. Left out: the masterclass cost reduction and the
-    Jelly bonuses on the first five and ten shelves, which read a save.
-
-    None for an upgrade on no shelf, which the game never prices; the second is
-    None where the upgrade has no limit.
+    Every other upgrade is held at level 0: the rule prices two upgrades flat
+    for their first levels by their own level.
     """
-    if one.shelf is None:
+    assert one.shelf is not None
+    upgrades = {row: {1: float(one.base_cost), 2: float(one.cost_scaling)}}
+    lists = {"h": {"Research": {43: shelves}, "ArmoryUpg": upgrades}}
+    bindings = {**NO_DISCOUNTS, "RoyalG": {2: defaultdict(int)}, "CustomLists": lists}
+    return COST.price(source, [int(one.shelf), 0], bindings, most)
+
+
+def _armory_costs(cost: RuleCost | None, most: int | None) -> tuple[str | None, str | None]:
+    """What the first level and every level cost: None for an upgrade on no shelf,
+    which the game never prices; the second None where the upgrade has no limit."""
+    if cost is None:
         return None, None
-    shelf = int(one.shelf)
-    step = (
-        25 * _ARMORY_SHELF_STEP**shelf * (3 + 5 * shelf)
-        * Fraction(str(float(one.base_cost)))
-    )
-    scaling = Fraction(str(float(one.cost_scaling)))
-    flat_levels, flat_price = _ARMORY_FLAT.get(row, (0, 0))
-    first = Fraction(flat_price) if flat_levels else step
-    if most is None:
-        return price(first), None
-    flat = min(flat_levels, most)
-    total = flat * flat_price + geometric(
-        step * scaling**flat, scaling, most - flat
-    )
-    return price(first), price(total)
-
-
-def _armory_cost_formula(one: ArmoryUpgrade, row: int) -> str | None:
-    """The cost of the next level at level ``L``, before discounts, as a formula in the
-    calculator gadget's language: :func:`_armory_costs`' rule level by level, the
-    flat price for the levels it covers. None for an upgrade on no shelf."""
-    if one.shelf is None:
-        return None
-    shelf = int(one.shelf)
-    step = 25 * float(_ARMORY_SHELF_STEP) ** shelf * (3 + 5 * shelf) * float(one.base_cost)
-    rule = f"{number(step)} * pow({number(float(one.cost_scaling))}, L)"
-    flat_levels, flat_price = _ARMORY_FLAT.get(row, (0, 0))
-    if flat_levels:
-        rule = f"ifless(L, {number(flat_levels)}, {number(flat_price)}, {rule})"
-    return check(rule)
+    first = price(Fraction(cost.at(0)))
+    return first, None if most is None else price(Fraction(cost.total(0, most)))
 
 
 def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
@@ -111,13 +92,17 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     ranks = source.repo(OutpostCommandRankFacts).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
+    # `Research[43]`: the row on each shelf place, as the game lists it.
+    placed = {int(one.shelf): at for at, one in enumerate(upgrades)
+              if isinstance(one, ArmoryUpgrade) and one.shelf is not None}
+    shelf_rows = [str(placed[place]) for place in sorted(placed)]
     for at, one in enumerate(upgrades):
         assert isinstance(one, ArmoryUpgrade)
         name = str(one.name)
         most = int(one.max_level)
-        first, total = _armory_costs(
-            one, at, None if most >= ARMORY_NO_LIMIT else most
-        )
+        limit = None if most >= ARMORY_NO_LIMIT else most
+        cost = _armory_cost(source, shelf_rows, one, at, limit) if one.shelf is not None else None
+        first, total = _armory_costs(cost, limit)
         rows.append(
             {
                 "shelf": one.shelf + 1 if one.shelf is not None else None,
@@ -133,7 +118,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "maxLevel": most,
                 "firstCost": first,
                 "costToMax": total,
-                "costFormula": _armory_cost_formula(one, at),
+                "costFormula": cost.formula if cost is not None else None,
                 **_filled(fills, shelves, at),
                 **_command_ranks(ranks, at),
                 **(_marbles(source, fills) if at == MARBLE_ROW else {}),

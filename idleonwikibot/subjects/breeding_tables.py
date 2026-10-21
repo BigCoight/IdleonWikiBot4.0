@@ -25,7 +25,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import figure, per_level
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world7.table_rules import BREEDING_COST
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world4.breeding_upgrade import BreedingUpgrade
 from idleonwikibot.models.world4.breeding_upgrade_effect import BreedingUpgradeEffect
@@ -112,17 +114,21 @@ def meal_of(one: BreedingUpgrade) -> int | None:
         return None
 
 
-def total_cost(base: float, scale: float, most: int) -> float:
-    return sum(base * (1 + level) * scale**level for level in range(most))
+#: ``PetUpgCostREAL``, read with an upgrade's level as ``L``: currency ``s`` 0 is
+#: the DNA (columns 4 and 5), 1 the meal (columns 6 and 7).
+COST = CostRead(BREEDING_COST, "PetUpgCostREAL", "Breeding[2][i]")
+DNA, MEAL = 0, 1
 
 
-def cost_formula(base: float, scale: float) -> str:
-    """The cost of the next level at level ``L``, in one currency: the game's
-    ``PetUpgCostREAL``, ``base × (1 + L) × scale^L``, in the calculator gadget's language."""
-    return check(f"{number(base)} * (1 + L) * pow({number(scale)}, L)")
+def upgrade_cost(source: Source, index: int, one: BreedingUpgrade, currency: int, most: int) -> RuleCost:
+    """What upgrade ``index`` costs by level in one currency: the game's ``PetUpgCostREAL``."""
+    columns = {4: float(one.base_mat_cost), 5: float(one.cost_mat_scale), 6: float(one.base_cost),
+               7: float(one.cost_scale)}
+    return COST.price(source, [0, index, currency], {"CustomLists": {"h": {"PetUpgradeINFO": {index: columns}}}},
+                      most)
 
 
-def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list[str],
+def upgrade_row(source: Source, at: int, one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list[str],
                 achievements: dict[int, str]) -> dict[str, Any]:
     most = int(one.max_level)
     name = said(one.upgrade_name).split("}")[0].strip()
@@ -134,8 +140,8 @@ def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list
         "effect": said(one.boost_effect).strip().replace("}", bonus_text(effect)),
         "atMax": bonus_at(effect, most),
         "effectText": said(one.boost_effect).strip(),
-        "dna": total_cost(float(one.base_mat_cost), float(one.cost_mat_scale), most),
-        "dnaCostFormula": cost_formula(float(one.base_mat_cost), float(one.cost_mat_scale)),
+        "dna": (dna := upgrade_cost(source, at, one, DNA, most)).total(0, most),
+        "dnaCostFormula": dna.formula,
     }
     curve, formula = bonus_curve(effect), bonus_formula(effect)
     if curve is not None:
@@ -144,8 +150,9 @@ def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list
         row["bonusFormula"] = formula
     if meal_index is not None:
         row["meal"] = meals[meal_index]
-        row["mealCost"] = total_cost(float(one.base_cost), float(one.cost_scale), most)
-        row["mealCostFormula"] = cost_formula(float(one.base_cost), float(one.cost_scale))
+        meal = upgrade_cost(source, at, one, MEAL, most)
+        row["mealCost"] = meal.total(0, most)
+        row["mealCostFormula"] = meal.formula
     if effect.achievement is not None:
         times = min(effect.most or 1, 1 + (effect.step or 0))
         row["achievement"] = {"name": achievements.get(effect.achievement, ""), "times": times,
@@ -162,5 +169,5 @@ def upgrades(source: Source) -> list[dict[str, Any]]:
         return []
     meals = [said(one.name) for one in source.repo(CookingMealRepo).as_list]
     achievements = {at: said(one.name) for at, one in enumerate(source.repo(AchievementRepo).as_list)}
-    return [upgrade_row(one, effects[at], meals, achievements)
+    return [upgrade_row(source, at, one, effects[at], meals, achievements)
             for at, one in enumerate(source.repo(BreedingUpgradeRepo).as_list) if at in effects]
