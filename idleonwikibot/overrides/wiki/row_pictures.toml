@@ -22,6 +22,9 @@
 #   case    = "title"                    # the game's capitals and underscores as the
 #                                        #   wiki writes names (HEARTY_DIGGY -> Hearty Diggy)
 #   [<repository>.words.<field>]         # a field's value as the file name writes it
+#   [<repository>.rows]                  # a row the game draws with a sprite no field
+#   "<key>" = "TaskAchA61"               #   of its own names, or the row whose picture
+#   "<key>" = "<Repository>|<key>"       #   it shares; each checked on every build
 #
 # A pattern fills {field} from the row as the export writes it, {field+1} its number
 # plus one, {#i} the row's place from 0 and {#n} from 1. A repository with no entry is
@@ -74,6 +77,7 @@ asset = "PachiShopICON{#i}"
 picture = "Gold Ball Shop {#n}.png"
 
 [CookingMealRepo]
+asset = "CookingM{#i}"
 picture = "{name}.png"
 
 [ResearchGridBonusRepo]
@@ -92,6 +96,7 @@ picture = "Royal Armory Upgrade {#n}.png"
 picture = "{name}.png"
 
 [JarCollectibleRepo]
+asset = "HoleJarC{index}"
 picture = "{name}.png"
 case = "title"
 
@@ -109,6 +114,7 @@ picture = "{kind}{name}.png"
 "symbol" = ""
 
 [StatueRepo]
+asset = "EquipmentStatues{#n}"
 picture = "{name} Statue.png"
 
 [LegendTalentRepo]
@@ -136,6 +142,7 @@ picture = "Lab - {name}.png"
 picture = "{name}.png"
 
 [AtomColliderRepo]
+asset = "Atom{#i}"
 picture = "{name}.png"
 
 [GamingUpgradeRepo]
@@ -241,3 +248,18 @@ none = "a step of the meal level cost table; the game draws no picture"
 
 [MenagerieRankRepo]
 none = "a step of the Menagerie rank table; the game draws no picture"
+
+# Achievements the game draws with another achievement's sprite.
+[AchievementRepo.rows]
+"Big Frog Big Sad" = "TaskAchA61"
+"I Like This Mob" = "TaskAchC37"
+"I LOVE These Mobs" = "TaskAchC38"
+
+# An import's acorn upgrades are drawn with the import's picture.
+[GamingShopUpgradeRepo.rows]
+"Autumn Squirrel (Upgrade 1)" = "GamingShopUpgradeRepo|Autumn Squirrel"
+"Autumn Squirrel (Upgrade 2)" = "GamingShopUpgradeRepo|Autumn Squirrel"
+"Autumn Squirrel (Upgrade 3)" = "GamingShopUpgradeRepo|Autumn Squirrel"
+"King Rat of Olde (Upgrade 1)" = "GamingShopUpgradeRepo|King Rat of Olde"
+"King Rat of Olde (Upgrade 2)" = "GamingShopUpgradeRepo|King Rat of Olde"
+"King Rat of Olde (Upgrade 3)" = "GamingShopUpgradeRepo|King Rat of Olde"

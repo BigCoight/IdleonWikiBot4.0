@@ -83,6 +83,14 @@ def test_an_item_a_reason_and_an_owner_are_recorded_as_such() -> None:
     assert out.problems == ["ShopCostRepo 9:0: its owner ShopRepo 9 is no row"]
 
 
+def test_a_row_the_rule_names_takes_its_own_sprite_or_shares_a_rows_picture() -> None:
+    rules = {"R": Rule("R", picture="{name}.png", rows={"x": "MenaIconY0", "y": "R|z", "w": "Gone"})}
+    out = built({"R": {"x": {"name": "X"}, "y": {}, "z": {"name": "Power Statue"}}}, rules)
+    assert out.rows["R"]["x"] == {"file": "Menagerie Mission 1.png", "by": "sprite"}
+    assert out.rows["R"]["y"] == {"file": "Power Statue.png", "by": "owner"}
+    assert out.problems == ["R w: row_pictures.toml names a row this build does not hold"]
+
+
 def test_a_repository_with_no_rule_is_pictured_by_its_rows_name_where_the_wiki_holds_it() -> None:
     out = built({"StatueRepo": {"0": {"name": "POWER_STATUE"}, "1": {"name": "Nothing"}}}, {})
     assert out.rows["StatueRepo"] == {"0": {"file": "Power Statue.png", "by": "row name"}, "1": {}}
@@ -156,14 +164,14 @@ def test_every_sprite_rule_finds_its_sprite_on_every_row(label: str) -> None:
     by_name = {one.__name__: one for one in all_repositories()}
     lacking = []
     for repository, rule in pi.rules().items():
-        if not rule.asset:
+        if not (rule.asset or rule.rows):
             continue
         try:
             rows = source.repo(by_name[repository]).items()
         except Exception:  # noqa: BLE001 -- a repository an older build does not hold has no rows to check
             continue
         for place, (key, row) in enumerate(rows):
-            sprite = rule.sprite(row.model_dump(by_alias=True, mode="json"), place)
-            if sprite not in written:
+            sprite = rule.sprite(row.model_dump(by_alias=True, mode="json"), place, key)
+            if sprite and sprite not in written or rule.asset and not sprite and key not in rule.rows:
                 lacking.append(f"{repository} {key}: {sprite}")
     assert not lacking, lacking[:20]

@@ -82,6 +82,9 @@ class Rule:
     case: str = ""
     #: A field's value as the file name writes it (a bubble's cauldron to its colour).
     words: dict[str, dict[str, str]] = field(default_factory=dict)
+    #: Rows the game draws with a sprite no field of theirs names, by key: the sprite, or
+    #: ``Repository|key`` for the row whose picture they share. Checked on every build.
+    rows: dict[str, str] = field(default_factory=dict)
 
     def names(self, row: Mapping[str, Any], place: int) -> list[str]:
         """The wiki files a row's picture could be, in the order the rule prefers them."""
@@ -95,11 +98,12 @@ class Rule:
                 found.append(name)
         return found
 
-    def sprite(self, row: Mapping[str, Any], place: int) -> str:
+    def sprite(self, row: Mapping[str, Any], place: int, key: str = "") -> str:
         """The internal path of the row's sprite, or ``""`` where the rule names none."""
-        if not self.asset:
+        given = self.rows.get(key, "")
+        if not (self.asset or given) or "|" in given:
             return ""
-        name = filled(self.asset, dict(row), place)
+        name = given or filled(self.asset, dict(row), place)
         return name if "/" in name else f"{SPRITES}{name}.png"
 
 
@@ -210,8 +214,10 @@ def _own_name(row: Mapping[str, Any], wiki: WikiFiles) -> dict[str, str]:
     return {}
 
 
-def _entry(rule: Rule, row: Mapping[str, Any], place: int, game: Mapping[str, str], wiki: WikiFiles,
+def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mapping[str, str], wiki: WikiFiles,
            problems: list[str], where: str) -> dict[str, str]:
+    if "|" in rule.rows.get(key, ""):
+        return {"owner": rule.rows[key]}
     if rule.item:
         name = filled(rule.item, dict(row), place).strip()
         return {"item": cased(name) if rule.case == "title" else name} if name else {}
@@ -222,7 +228,7 @@ def _entry(rule: Rule, row: Mapping[str, Any], place: int, game: Mapping[str, st
         at = filled(key, dict(row), place)
         return {"owner": f"{repository}|{at}"} if at else {"none": f"names no {repository} row"}
     wanted = rule.names(row, place)
-    sprite = rule.sprite(row, place)
+    sprite = rule.sprite(row, place, key)
     if sprite and sprite not in game:
         problems.append(f"{where}: the game holds no sprite {sprite}")
         sprite = ""
@@ -256,7 +262,7 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str
     for repository, held in rows.items():
         rule = rule_of.get(repository)
         out[repository] = {
-            key: (_entry(rule, row, place, game, wiki, problems, f"{repository} {key}") if rule is not None
+            key: (_entry(rule, key, row, place, game, wiki, problems, f"{repository} {key}") if rule is not None
                   else _own_name(row, wiki))
             for place, (key, row) in enumerate(held.items())
         }
@@ -274,6 +280,9 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str
                 entries[key] = {}
             else:
                 entries[key] = {**owned, "by": "owner"} if "file" in owned else dict(owned)
+    for repository, rule in rule_of.items():
+        problems += [f"{repository} {key}: row_pictures.toml names a row this build does not hold"
+                     for key in rule.rows if repository in rows and key not in rows[repository]]
     unknown = sorted(set(rule_of) - set(rows))
     problems += [f"{one}: row_pictures.toml has a rule for a repository this build does not hold"
                  for one in unknown]
