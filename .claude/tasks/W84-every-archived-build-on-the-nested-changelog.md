@@ -12,6 +12,14 @@ The maintainer, 2026-10-21: the changelog all the way back (depending on page si
 
 **And the History backfill** (the maintainer, 2026-10-22): W80 designs the History section and writes its spec (`.claude/context/decisions/history-design.md`); this task builds it from that spec: the per-system slices written beside each changelog data page, the History drawing on entity and system pages through the infobox and `Module:GameTable`, and the slices for every build in the same backfill run as the changelog pages.
 
+**Two layers, so an update or a restructure never re-compares old builds** (the maintainer, 2026-10-22):
+- **Stored changes**: each build pair's comparison is saved once, by repository and stable row key, as the raw change (field, before, after, row added or removed). Comparing two builds is the only expensive step and happens once per pair.
+- **Drawn history**: the changelog pages and the per-system History files are built from the stored changes by regrouping (places, sibling tables joined by key, labels, compare-whole sentences, player-facing fields). Rebuilding them takes seconds.
+- **A new build** adds one comparison and one entry to the systems it changed; nothing older is touched.
+- **A restructure** (Arcade Bonus and Arcade Bonus Cost joined into one system, a system moved to another area, a field hidden or renamed, a row renamed) changes only the drawn layer: rebuild it from the stored changes and send the pages that differ (`--changed-only`).
+- **A change to what is compared** (a bug in the comparison, a repository that now reads more from old builds) re-compares only the repositories it touches, over the pairs that hold them, and keeps every other stored change.
+- A test holds the line: drawing the history twice from the same stored changes gives identical pages, and regrouping never calls the comparison.
+
 ## The work
 
 0. **Only values a player cares about, before the backfill** (the maintainer, 2026-10-21). A changelog row shows player-facing values only: never sources, routes, references, table names, positions, origins or other internal fields (talent books now show only their highest book level; `TalentBooks.Meta.hide`). Each published model declares what a player reads (its `Meta.hide`, or a list of shown fields), and a test fails on a model that has not decided. **Sibling tables join by key**: repositories keyed by the same index of the same thing are one row (Arcade Bonus and Arcade Bonus Cost: one bonus with its effect and its cost), declared once, not two systems side by side. Shown on the 1.23 sandbox for the maintainer's agreement first.
@@ -24,5 +32,6 @@ The maintainer, 2026-10-21: the changelog all the way back (depending on page si
 ## Acceptance
 
 Every build's slices written with its changelog page; every entity and system page shows its History as W80's spec draws it.
+The backfill and an update use one path: the backfill is every pair's comparison stored once, then the drawn layer built; adding a build stores one comparison and redraws only the systems it changed.
 
 Every build the archive holds has a nested page grouped by place, within the size rule; the 1.23 page live (`Changelog/1.23` created with a go); old pages listed for deletion with their links moved. **CHECK, DON'T RECALL.**
