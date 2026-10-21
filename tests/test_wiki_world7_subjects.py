@@ -33,12 +33,12 @@ def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
 
 
 def _declared(subject: type[Subject], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(subject(Source.for_version(version), "1.22").page().text)
+    payload: dict[str, Any] = json.loads(subject(Source.for_version(version), version.version).page().text)
     return payload
 
 
-def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_build_122_holds_the_rows_the_wiki_tables_draw(cut: Callable[..., Version]) -> None:
+    version = cut(0)
     seal = _declared(Bubba, version)["_tables"]
     assert [len(expanded(seal[k])) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
     # The upgrades the screen draws a discount for, from the game's code.
@@ -88,8 +88,8 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
 
 
 
-def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_world_7s_hand_written_tables_are_drawn_from_the_game(cut: Callable[..., Version]) -> None:
+    version = cut(0)
     mine = _declared(Minehead, version)["_tables"]["opponents"]
     assert len(expanded(mine)) == 32
     first = expanded(mine)[0]
@@ -114,8 +114,8 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
     assert [one["bonus"] for one in by[2]["levels"]][:2] == ["}x Bones", "}x Villager EXP"]
 
 
-def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version]) -> None:
-    presses = expanded(_declared(Button, extracted("1.22"))["_tables"]["presses"])
+def test_the_buttons_page_holds_every_press(cut: Callable[..., Version]) -> None:
+    presses = expanded(_declared(Button, cut(0))["_tables"]["presses"])
     assert len(presses) == 500
     # The requirement as the panel rounds it, which the wiki's press 42 shows.
     assert presses[41]["requirement"] == 104_217
@@ -127,8 +127,8 @@ def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version])
     assert (by_bonus[8]["head_before"], by_bonus[8]["head_after"]) == ("+", "%")
 
 
-def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
-    page = _declared(CoralReef, extracted("1.22"))
+def test_build_122_fills_each_corals_marks_as_curves(cut: Callable[..., Version]) -> None:
+    page = _declared(CoralReef, cut(0))
     corals = {one["index"]: one for one in expanded(page["_tables"]["corals"])}
     # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and
     # Meritocracy shares the game adds read a save and are left out.
@@ -139,8 +139,8 @@ def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], 
     assert kid[2]["curve"] == {"kind": "decay", "x1": 20, "x2": 25}
 
 
-def test_a_legend_talent_lists_every_source_of_its_extra_levels(extracted: Callable[[str], Version]) -> None:
-    talents = _declared(LegendTalents, extracted("1.23"))["_tables"]["talents"]["rows"]
+def test_a_legend_talent_lists_every_source_of_its_extra_levels(cut: Callable[..., Version]) -> None:
+    talents = _declared(LegendTalents, cut(1))["_tables"]["talents"]["rows"]
     by_name = {one["name"]: one for one in talents}
     # Big Sig Fig gains 3 from Research Grid M6 and 3 from the Menagerie unlock, 6 in all.
     sources = by_name["Big Sig Fig"]
@@ -152,8 +152,8 @@ def test_a_legend_talent_lists_every_source_of_its_extra_levels(extracted: Calla
     assert all(one.get("raised_by") for one in talents if one.get("raised_extra"))
 
 
-def test_the_reefs_fish_are_listed_by_the_pow_they_need(extracted: Callable[[str], Version]) -> None:
-    fish = expanded(_declared(CoralReef, extracted("1.23"))["_tables"]["fish"])
+def test_the_reefs_fish_are_listed_by_the_pow_they_need(cut: Callable[..., Version]) -> None:
+    fish = expanded(_declared(CoralReef, cut(1))["_tables"]["fish"])
     # Sorted from the least POW, and every fish with a picture the wiki has a file for.
     assert [one["pow"] for one in fish] == sorted(one["pow"] for one in fish)
     assert [one["index"] for one in fish] == [0, 3, 2, 4, 1]

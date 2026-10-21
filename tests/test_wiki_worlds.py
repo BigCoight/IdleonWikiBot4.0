@@ -13,7 +13,7 @@ from idleonwikibot.subjects import worlds
 
 
 def _areas(version: Version) -> dict[str, list[dict[str, Any]]]:
-    payload = worlds._payload(Source.for_version(version), "1.22")
+    payload = worlds._payload(Source.for_version(version), version.version)
     return {one["name"]: one["features"] for one in payload["areas"]}
 
 
@@ -25,8 +25,8 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(worlds.Worlds) == 1
 
 
-def test_build_122_places_each_areas_things(extracted: Callable[[str], Version]) -> None:
-    areas = _areas(extracted("1.22"))
+def test_build_122_places_each_areas_things(cut: Callable[..., Version]) -> None:
+    areas = _areas(cut())
     froggy = areas["Froggy Fields"]
     assert _named(froggy, "enemy") == ["Frog"]
     assert sorted(_named(froggy, "npc")) == ["Hamish", "Picnic Stowaway", "Rocklyte", "Typhoon"]
@@ -38,26 +38,27 @@ def test_build_122_places_each_areas_things(extracted: Callable[[str], Version])
     assert _named(areas["Emperor's Castle"], "boss") == ["Emperor"]
 
 
-def test_build_122_reads_the_monsters_a_maps_code_spawns(extracted: Callable[[str], Version]) -> None:
-    areas = _areas(extracted("1.22"))
+def test_build_122_reads_the_monsters_a_maps_code_spawns(cut: Callable[..., Version]) -> None:
+    areas = _areas(cut())
     # Spawned in the map's own behaviour, and in a quest item's drop handler.
     assert _named(areas["Birch Enclave"], "miniboss") == ["Baba Yaga"]
     assert _named(areas["The Mimic Hole"], "miniboss") == ["Biggie Hours"]
     assert "Gloomie Mushroom" in _named(areas["The Hole"], "enemy")
-    spawned = {(one.map, one.monster) for one in Source.for_version(extracted("1.22")).repo(SceneMonsterRepo).as_list}
+    spawned = {(one.map, one.monster) for one in Source.for_version(cut()).repo(SceneMonsterRepo).as_list}
     assert (105, "mini3a") in spawned
 
 
-def test_build_122_draws_pictures_the_code_makes(extracted: Callable[[str], Version]) -> None:
-    areas = _areas(extracted("1.22"))
+def test_build_122_draws_pictures_the_code_makes(cut: Callable[..., Version]) -> None:
+    areas = _areas(cut())
     sprites = [one["sprite"] for one in areas["Deepwater Docks"] if one["kind"] == "sprite"]
     assert {"Raft", "IslandBoard"} <= set(sprites)
     portals = [one["world"] for one in areas["Blunder Hills"] if one["kind"] == "portal"]
     assert portals == ["Yum-Yum Desert"]
 
 
-def test_a_feature_carries_the_wiki_s_picture_where_the_rule_names_another(extracted: Callable[[str], Version]) -> None:
-    areas = {one["name"]: one for one in worlds._payload(Source.for_version(extracted("1.22")), "1.22")["areas"]}
+def test_a_feature_carries_the_wiki_s_picture_where_the_rule_names_another(cut: Callable[..., Version]) -> None:
+    build = cut()
+    areas = {one["name"]: one for one in worlds._payload(Source.for_version(build), build.version)["areas"]}
     furnace = next(one for one in areas["Blunder Hills"]["features"] if one.get("sprite") == "Furnace")
     assert (furnace["file"], furnace["link"]) == ("Forge.gif", "Forging")
     assert sum("file" in one or "noPicture" in one for area in areas.values() for one in area["features"]) == 130

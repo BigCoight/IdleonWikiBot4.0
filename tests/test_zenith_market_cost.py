@@ -49,8 +49,8 @@ def test_every_level_is_summed() -> None:
     assert rule.to_max(2, 6, 5) == 3120
 
 
-def test_build_122_prices_every_purchase(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(ZenithMarket(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_build_122_prices_every_purchase(cut: Callable[..., Version]) -> None:
+    page = json.loads(ZenithMarket(Source.for_version(build := cut()), build.version).page().text)
     rows = page["_tables"]["purchases"]["rows"]
     kruk = next(one for one in rows if one["name"] == "KRUK BUBBLES")
     assert kruk["cost_to_max"] == 3120

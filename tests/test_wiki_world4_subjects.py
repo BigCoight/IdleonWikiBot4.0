@@ -24,13 +24,13 @@ def test_cooking_is_declared_once() -> None:
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
     payload: dict[str, Any] = json.loads(
-        builder(Source.for_version(version), "1.22").text
+        builder(Source.for_version(version), version.version).text
     )
     return payload
 
 
-def test_cooking_on_build_122(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
+def test_cooking_on_build_122(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut(0))
     meals = cooking._meals(source)
     assert len(meals) == 74
     assert (meals[0]["name"], meals[0]["per_level"]) == ("Turkey of Thank", 2.0)
@@ -40,24 +40,24 @@ def test_cooking_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert levels[1]["total"] == pytest.approx(42.04)
     assert levels[-1]["level"] == 159
     # The meal levels' board: level 1 costs nothing, and a plate's row is ten to a row.
-    plates = cooking.Cooking(source, "1.22").plate_rows()
+    plates = cooking.Cooking(source, source.version.version).plate_rows()
     assert (plates[0]["cost"], plates[11]["row"], plates[11]["column"]) == (None, 1, 1)
 
 
 def _laboratory(version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(Laboratory(Source.for_version(version), "1.22").page().text)
+    payload: dict[str, Any] = json.loads(Laboratory(Source.for_version(version), version.version).page().text)
     return payload
 
 
-def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
-    nodes = _laboratory(extracted("1.22"))["_tables"]["nodes"]["rows"]
+def test_laboratory_on_build_122(cut: Callable[..., Version]) -> None:
+    nodes = _laboratory(cut(0))["_tables"]["nodes"]["rows"]
     assert len(nodes) == 18
     # Other pages link to a node by its anchor (the wiki writes its spaces as underscores).
     assert (nodes[0]["name"], nodes[0]["anchor"]) == ("Animal Farm", 'id="Animal Farm"')
 
 
-def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_breeding_on_build_122(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Breeding(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     assert [len(tables[k]["rows"]) for k in ("genetics", "territories", "arena")] == [34, 26, 16]
     # The round each Arena bonus unlocks at is the game's RANDOlist entry.
     assert [one["round"] for one in tables["arena"]["rows"]][:4] == [2, 5, 8, 12]
@@ -71,8 +71,8 @@ def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert tables["territories"]["rows"][14]["group"] == "The Blue Jeans Group"
 
 
-def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Breeding(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     # 3rdMulti: 1 + .25 * rarity ** 1.4 + (rarity / 3) ** 6; the wiki rounded these (Normal 1x, Godshard 2438x).
     # Module:Breeding writes them as the wiki did: 1.25x, 1,379x, 2,438x.
     eggs = expanded(tables["eggs"])
@@ -90,8 +90,8 @@ def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: 
     assert round(waves[0]["health"][0]) == 273
 
 
-def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(TheRift(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_the_rift_on_build_122(cut: Callable[..., Version]) -> None:
+    tables = json.loads(TheRift(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     challenges = tables["challenges"]["rows"]
     # Levels 1 to 65 set a task; level 66's task has no progress mark and ends the Rift.
     assert len(challenges) == 66
@@ -108,8 +108,8 @@ def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert bonuses[0]["description"].startswith("The trapper drone in World 3")
 
 
-def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Version]) -> None:
-    tables = _laboratory(extracted("1.22"))["_tables"]
+def test_the_laboratory_draws_its_jewels_and_chips(cut: Callable[..., Version]) -> None:
+    tables = _laboratory(cut(0))["_tables"]
     jewels = {one["name"]: one for one in tables["jewels"]["rows"]}
     assert tables["jewels"]["values"]["effect_head"] == "Effect (Base/Spelunker Obol Node)"
     # Each jewel is multiplied by the Spelunker Obol's 1.5 when connected; Pure Opal Navette is not.
@@ -120,9 +120,9 @@ def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Ve
     assert len(tables["chips"]["rows"]) == 22
 
 
-def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[str], Version]) -> None:
+def test_the_mainframe_board_places_every_node_and_jewel(cut: Callable[..., Version]) -> None:
     # The board is drawn by the module, from the values it reads.
-    board = _laboratory(extracted("1.22"))["_tables"]["board"]["values"]
+    board = _laboratory(cut(0))["_tables"]["board"]["values"]
     assert (len(board["nodes"]), len(board["jewels"])) == (18, 24)
     # Positions are icon centres from the background's corner, attached 58 px down the screen.
     amethyst = board["jewels"][0]
@@ -135,11 +135,12 @@ def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[st
     assert (board["width"], board["height"]) == (2100, 416)
 
 
-def test_no_bubble_left_behind_names_the_bubbles_it_levels(extracted: Callable[[str], Version]) -> None:
+def test_no_bubble_left_behind_names_the_bubbles_it_levels(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.laboratory import Laboratory
 
-    rows = {one["name"]: one for one in Laboratory(Source.for_version(extracted("1.22")), "1.22").node_rows()}
+    build = cut(0)
+    rows = {one["name"]: one for one in Laboratory(Source.for_version(build), build.version).node_rows()}
     node = rows["No Bubble Left Behind"]
     assert (node["bubbles_least"], node["bubbles_most"], node["least_level"], node["below_level"]) == (3, 10, 2, 10000)
     assert (node["first_bubbles"], node["wide_bubbles"], node["wide_chance"]) == (15, 30, 0.15)
@@ -164,8 +165,8 @@ def test_the_crucible_rules_are_read_from_the_arena_scan() -> None:
     assert record == {"unlock": 8, "arena_list": 53, "crucible_list": 115}
 
 
-def test_breeding_draws_the_crucible_bonuses_apart_from_the_arena_ones(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Breeding(Source.for_version(extracted("1.23")), "1.23").page().text)
+def test_breeding_draws_the_crucible_bonuses_apart_from_the_arena_ones(cut: Callable[..., Version]) -> None:
+    page = json.loads(Breeding(Source.for_version(build := cut(1)), build.version).page().text)
     tables = page["_tables"]
     assert [len(tables[name]["rows"]) for name in ("arena", "crucible")] == [16, 16]
     assert [one["round"] for one in tables["crucible"]["rows"]] == [
@@ -174,5 +175,5 @@ def test_breeding_draws_the_crucible_bonuses_apart_from_the_arena_ones(extracted
     assert tables["arena"]["rows"][-1]["round"] == 200
     assert tables["crucible"]["values"]["unlock_text"] == "Unlock the Crucible Mode in the Breeding Arena"
     # A build before the Crucible Mode has none of it.
-    before = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)
+    before = json.loads(Breeding(Source.for_version(build := cut(0)), build.version).page().text)
     assert before["_tables"]["crucible"]["rows"] == [] and before["_tables"]["crucible"].get("values", {}) == {}

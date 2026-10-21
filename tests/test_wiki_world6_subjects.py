@@ -23,14 +23,14 @@ def test_each_subject_is_found_once(subject: type[Subject]) -> None:
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = builder(Source.for_version(version), "1.22")
+    payload: dict[str, Any] = builder(Source.for_version(version), version.version)
     return payload
 
 
 def test_build_122_holds_the_rows_the_wiki_tables_draw(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    version = extracted("1.22")
+    version = cut()
     farm = _page(farming._payload, version)
     assert [len(farm[k]) for k in ("seeds", "landRanks", "stickers")] == [7, 20, 7]
     # The Medal Seed grows crops 230 to 329.
@@ -41,8 +41,8 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(
     assert farm["seeds"][-2]["level"] == 120
 
 
-def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_sneaking_on_build_122(cut: Callable[..., Version]) -> None:
+    version = cut()
     page = _page(sneaking._payload, version)
     # A charm runs from its base to twice its growth (the game's ItemStat); a
     # gemstone's label is the collection's own.
@@ -71,16 +71,16 @@ def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_the_emporium_order_names_every_place(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    slots = JadeEmporiumOrderRepo.load(extracted("1.22")).as_list
+    slots = JadeEmporiumOrderRepo.load(cut()).as_list
     assert len(slots) == 50
     # The three UNDER_CONSTRUCTION rows keep their places, unnamed.
     assert [slot.upgrade_index for slot in slots if slot.upgrade is None] == [47, 48, 49]
 
 
-def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
-    upgrades = _page(summoning._payload, extracted("1.22"))["upgrades"]
+def test_summoning_on_build_122(cut: Callable[..., Version]) -> None:
+    upgrades = _page(summoning._payload, cut())["upgrades"]
     # The board draws three cost cuts as discounts (the game's code says which).
     assert sorted(one["name"] for one in upgrades if one["discount"]) == [
         "Cost Crashing", "Cost Deflation", "Sell Sell Sell"]
@@ -96,8 +96,8 @@ def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert champ["maxLevel"] is None
 
 
-def test_summoning_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(summoning._payload, extracted("1.22"))
+def test_summoning_battles_on_build_122(cut: Callable[..., Version]) -> None:
+    page = _page(summoning._payload, cut())
     at = {one["at"]: one for one in page["battles"]}
     white = next(one for one in page["stones"] if one["stone"] == 0)
     first = at[white["opponents"][0]]

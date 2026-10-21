@@ -41,8 +41,8 @@ from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Version:
-    return extracted("1.22")
+def build(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def raw(text: Any) -> str:

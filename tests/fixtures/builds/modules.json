@@ -311,5 +311,75 @@
  ],
  "test_wiki_limited_specials": [
   "1.22"
+ ],
+ "test_wiki_npc": [
+  "1.22"
+ ],
+ "test_wiki_obol_reroll": [
+  "1.22"
+ ],
+ "test_wiki_obols": [
+  "1.22"
+ ],
+ "test_wiki_portal_requirements": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_post_office": [
+  "1.22"
+ ],
+ "test_wiki_random_events": [
+  "1.22"
+ ],
+ "test_wiki_skill_mastery": [
+  "1.22"
+ ],
+ "test_wiki_skilling": [
+  "1.22"
+ ],
+ "test_wiki_stamps": [
+  "1.22"
+ ],
+ "test_wiki_system_tables": [
+  "1.22"
+ ],
+ "test_wiki_tasks": [
+  "1.22"
+ ],
+ "test_wiki_third_batch_tables": [
+  "1.22"
+ ],
+ "test_wiki_world3_and_signs": [
+  "1.22"
+ ],
+ "test_wiki_world3_tables": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_world4_subjects": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_world6_subjects": [
+  "1.22"
+ ],
+ "test_wiki_world7_subjects": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_worlds": [
+  "1.22"
+ ],
+ "test_windwalker_rules": [
+  "1.22"
+ ],
+ "test_world3_account_and_dungeon_tables": [
+  "1.22"
+ ],
+ "test_world6": [
+  "1.20d"
+ ],
+ "test_zenith_market_cost": [
+  "1.22"
  ]
 }

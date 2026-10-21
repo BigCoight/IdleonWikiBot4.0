@@ -15,8 +15,8 @@ def test_the_obols_page_is_listed_once() -> None:
     assert data_pages.declared().count(obols.Obols) == 1
 
 
-def test_the_altar_and_the_tiers(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
+def test_the_altar_and_the_tiers(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut())
     slots, tiers = obols.obol_slots(source), obols.obol_tiers(source)
     # The screen's rows: five, four, three, four and five slots, each ordered left to right.
     assert [len(row) for row in slots["personal"]] == [5, 4, 3, 4, 5]
@@ -27,6 +27,6 @@ def test_the_altar_and_the_tiers(extracted: Callable[[str], Version]) -> None:
     assert tiers[2]["exceptions"] == ["Grumpy Obol of the Grandfrogger", "Vigilant Obol of Ice Guard"]
     assert tiers[-1]["name"] == "Hyper" and not tiers[-1]["combines"]
     # Each tab's rows are published with the tab, which an article keeps one of.
-    declared = json.loads(obols.Obols(source, "1.22").page().text)["_tables"]
+    declared = json.loads(obols.Obols(source, source.version.version).page().text)["_tables"]
     assert [one["tab"] for one in declared["slots"]["rows"]].count("personal") == 5
     assert declared["reroll"]["values"]["footer"].startswith("Tier: Bronze 0, Silver 1")

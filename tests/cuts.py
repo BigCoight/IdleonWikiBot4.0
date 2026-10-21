@@ -1,10 +1,10 @@
 """Builds cut for the tests: what one test module reads of a build, kept with it.
 
 A test that asserts a build's exact values reads them from a **cut**, never from
-a build folder: `tests/fixtures/builds/<module>/<label>/` holds the sections
-the module reads, the code facts among them trimmed to the facts it asks for,
-and the build's manifest. The module asks for it with the ``cut`` fixture and
-names no build; the folder says which build it was cut from.
+a build folder: `tests/fixtures/builds/<label>/` holds, gzipped, the sections
+the modules read of that build, every code fact as this checkout's histories
+read it, and the build's manifest; `modules.json` says which builds each module
+reads. A module asks with the ``cut`` fixture and names no build.
 
 A cut is written by running the module against a real build with
 ``--cut-fixtures`` (``pytest tests/test_x.py -n0 --cut-fixtures``): every read
@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import gzip
 import json
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -42,53 +41,11 @@ MANIFEST = "_manifest"
 AVAILABLE = "_available"
 
 
-class _Facts(dict[str, Any]):
-    """The code facts section, recording which facts are asked for by name."""
-
-    def __init__(self, held: dict[str, Any], asked: Reads) -> None:
-        super().__init__(held)
-        self._asked = asked
-
-    def get(self, key: str, default: Any = None) -> Any:
-        self._asked.facts.add(key)
-        return super().get(key, default)
-
-    def __getitem__(self, key: str) -> Any:
-        self._asked.facts.add(key)
-        return super().__getitem__(key)
-
-    def __contains__(self, key: object) -> bool:
-        if isinstance(key, str):
-            self._asked.facts.add(key)
-        return super().__contains__(key)
-
-    def _whole(self) -> None:
-        self._asked.every_fact = True
-
-    def __iter__(self) -> Iterator[str]:
-        self._whole()
-        return super().__iter__()
-
-    def keys(self) -> Any:
-        self._whole()
-        return super().keys()
-
-    def values(self) -> Any:
-        self._whole()
-        return super().values()
-
-    def items(self) -> Any:
-        self._whole()
-        return super().items()
-
-
 @dataclass
 class Reads:
     """What the modules of a run read of one build."""
 
     sections: set[str] = field(default_factory=set)
-    facts: set[str] = field(default_factory=set)
-    every_fact: bool = False
     #: Set where a module listed the build's sections.
     listed: bool = False
 
@@ -122,8 +79,6 @@ class RecordingVersion(Version):
         if reads is None:
             return value
         reads.sections.add(name)
-        if name == FACTS_SECTION and isinstance(value, dict):
-            return _Facts(value, reads)
         return value
 
     def has_section(self, name: str) -> bool:
@@ -141,7 +96,8 @@ class RecordingVersion(Version):
 
 
 def _write(path: Path, value: Any) -> None:
-    path.write_bytes(gzip.compress(json.dumps(value, ensure_ascii=False, sort_keys=True).encode(), mtime=0))
+    # In the build's own key order: rows read from a mapping keep their order.
+    path.write_bytes(gzip.compress(json.dumps(value, ensure_ascii=False).encode(), mtime=0))
 
 
 def _read(path: Path) -> Any:
@@ -166,10 +122,9 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
             value = json.loads(held.read_text(encoding="utf-8"))
             kept = target / f"{name}.json.gz"
             if name == FACTS_SECTION:
+                # Every fact, whichever the run asked for: a fact asked through a
+                # cached repository is not seen asked, and the section is small.
                 value = _facts(label, value)
-                if not reads.every_fact:
-                    before = _read(kept) if kept.is_file() else {}
-                    value = {one: value[one] for one in sorted(reads.facts | set(before)) if one in value}
             _write(kept, value)
         written.append(target)
     held = json.loads(MODULES.read_text(encoding="utf-8")) if MODULES.is_file() else {}

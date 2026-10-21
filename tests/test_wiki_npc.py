@@ -258,23 +258,23 @@ def test_comparing_a_page_reports_one_difference_per_line() -> None:
     ]
 
 
-def test_an_npc_is_published_under_its_pages_title(extracted: Callable[[str], Version]) -> None:
+def test_an_npc_is_published_under_its_pages_title(cut: Callable[..., Version]) -> None:
     # `wiki_names` gives `Dog_Bone` the page `Dog Bone (NPC)`, since an item
     # holds the name, and `D._Coral` the page `Dancing Coral`. Every row that
     # names an NPC links to it, so every row carries the page's title.
-    source = Source.for_version(extracted("1.22"))
+    source = Source.for_version(cut())
     names = {row["name"] for row in npc.npc_rows(source)}
     assert {"Dog Bone (NPC)", "Dancing Coral"} <= names
     assert not {"Dog Bone", "D. Coral"} & names
     assert {row["npc"] for row in quest.quest_rows(source)} >= {"Dog Bone (NPC)"}
-    sources = json.loads(item_source.item_source_data(source, "1.22").text)["sources"]
+    sources = json.loads(item_source.item_source_data(source, source.version.version).text)["sources"]
     assert "Dog Bone" not in {row.get("reference") for row in sources if row.get("kind") == "Quest"}
-    uses = json.loads(item_uses.item_uses_data(source, "1.22").text)["uses"]
+    uses = json.loads(item_uses.item_uses_data(source, source.version.version).text)["uses"]
     assert not [row for row in uses if str(row.get("key")).startswith("Dog Bone: ")]
 
 
-def test_only_bandit_bob_hands_over_cards_at_the_first_meeting(extracted: Callable[[str], Version]) -> None:
-    rows = npc.npc_rows(Source.for_version(extracted("1.22")))
+def test_only_bandit_bob_hands_over_cards_at_the_first_meeting(cut: Callable[..., Version]) -> None:
+    rows = npc.npc_rows(Source.for_version(cut()))
     granted = {row["name"]: row["cardGrant"] for row in rows if "cardGrant" in row}
     assert granted == {"Bandit Bob": {"card": "Bandit Bob Card", "quantity": 10.0,
                                       "condition": "first_meeting", "platform": 0}}

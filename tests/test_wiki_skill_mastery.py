@@ -76,9 +76,9 @@ def test_the_page_is_listed_once() -> None:
 
 
 def test_build_122_holds_every_skill_the_rift_draws(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    payload = _page(Source.for_version(extracted("1.22")))
+    payload = _page(Source.for_version(cut()))
     names = [s["name"] for s in payload["skills"]]
     assert len(names) == 19
     assert names[0] == "Mining"
