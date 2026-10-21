@@ -16,12 +16,14 @@ from collections.abc import Callable, Iterable, Mapping
 from functools import cache
 from pathlib import Path
 
+import cuts
 import pytest
 
 from idleonwikibot.core.extract.runner import MANIFEST
 from idleonwikibot.core.extract.sections import safe_filename
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
 from idleonwikibot.repos.version import Version
 
@@ -108,21 +110,17 @@ def _missing_sections(directory: Path) -> tuple[str, ...]:
 
 @pytest.fixture(scope="session")
 def extracted() -> Callable[[str], Version]:
-    """Look up one **named** build's sections, skipping where they are not here.
+    """Look up one named build's sections, skipping where they are not here.
 
-    **A test names the build it is about.** Asking the archive for whatever is
-    newest instead makes every assertion a statement about an unknown corpus:
-    the same line means one thing today and another after the next capture, and
-    the failure that follows reads as a bug in the reader rather than as the
-    build having moved. Moving a file forward is a deliberate edit of that file,
-    with its assertions re-checked against the build it now names.
+    **For cutting and for the newest build only.** A test does not read a build
+    by number: its exact values come from a cut (``cut``, `tests/cuts.py`) and
+    what holds on every build from ``newest``. With ``--cut-fixtures`` the build
+    returned records what the module reads, which is how a cut is made;
+    `build_readers.txt` lists the files not yet moved, and only shrinks.
 
-    **Skip, never fail.** That is what makes naming a build safe. `generated/`
-    is regenerable and routinely incomplete -- a fresh worktree holds none of
-    it, and a capture is brought current one command at a time -- so a checkout
-    that has not extracted a build has nothing to say about it, which is not the
-    same as the code being wrong. Thirteen tests failing for it instead is what
-    made two readings of this suite misleading.
+    **Skip, never fail.** `generated/` is regenerable and routinely incomplete,
+    so a checkout that has not extracted a build has nothing to say about it. A
+    worktree reads the main checkout's builds.
 
     Session-scoped so a module-scoped fixture can take it.
 
@@ -148,9 +146,62 @@ def extracted() -> Callable[[str], Version]:
                     what=f"{named} and {more} more" if more > 0 else named,
                 )
             )
+        if cuts.RECORDER is not None:
+            return cuts.RecordingVersion(label, SECTIONS, strict=strict)
         return Version(label, SECTIONS, strict=strict)
 
     return look_up
+
+
+@pytest.fixture(scope="session")
+def newest(extracted: Callable[..., Version]) -> Callable[[], Version]:
+    """The newest build extracted here, in the archive's order, unnamed: what an
+    invariant test reads, since what it checks holds on every build."""
+
+    def look_up() -> Version:
+        held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
+        if not held:
+            pytest.skip(NOT_EXTRACTED.format(label="no build"))
+        return extracted(held[-1])
+
+    return look_up
+
+
+@pytest.fixture(scope="module")
+def cut(request: pytest.FixtureRequest) -> Callable[..., Version]:
+    """The build this module's values were cut from (`tests/cuts.py`):
+    ``cut()``, or ``cut(nth)`` where the module holds several, 0 the oldest."""
+    module = Path(str(request.module.__file__)).stem
+
+    def look_up(nth: int | None = None) -> Version:
+        return cuts.cut(module, nth)
+
+    return look_up
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--cut-fixtures", action="store_true",
+        help="Record what each module reads of a real build and write it to tests/fixtures/builds (with -n0).",
+    )
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    if config.getoption("--cut-fixtures"):
+        if getattr(config.option, "numprocesses", None):
+            raise pytest.UsageError("--cut-fixtures records in one process: add -n0")
+        cuts.RECORDER = cuts.Recorder()
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    if cuts.RECORDER is not None:
+        cuts.RECORDER.module = Path(str(item.fspath)).stem
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    if cuts.RECORDER is not None:
+        for one in cuts.write(cuts.RECORDER, SECTIONS):
+            print(f"cut {one.relative_to(cuts.FIXTURES)}")
 
 
 @pytest.fixture(scope="session")
