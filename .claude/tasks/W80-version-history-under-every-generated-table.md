@@ -6,7 +6,7 @@
 
 ## Source
 
-The maintainer, 2026-10-21: version history on each page, the **whole** history, drawn from the changelog the bot makes, as a per-system slice (the changelog transposed: one page per system across every build). Starts after W79 has put the stable row key in the changelog data and backfilled the builds.
+The maintainer, 2026-10-21: version history on each page, the **whole** history, drawn from the changelog the bot makes, as a per-system slice (the changelog transposed: one page per system across every build). Starts after W84 has backfilled the builds (W79 put the row keys in the changelog data).
 
 ## The work
 
