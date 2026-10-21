@@ -307,10 +307,10 @@ def test_no_star_sign_block_refuses_the_fact() -> None:
 
 
 @pytest.fixture(scope="module")
-def mining(extracted: Callable[..., Version]) -> Any:
+def mining(cut: Callable[..., Version]) -> Any:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    return StatBonusRepo.load(extracted("1.22")).require("SkillStats.MiningEfficiency")
+    return StatBonusRepo.load(cut()).require("SkillStats.MiningEfficiency")
 
 
 def test_mining_efficiency_reaches_the_rows_the_wikis_list_names(mining: Any) -> None:
@@ -370,14 +370,14 @@ def test_a_term_in_a_percent_factor_is_told_from_an_added_one() -> None:
 
 
 def test_an_unnamed_rule_a_stat_reads_gives_its_rows_to_the_stat(
-    extracted: Callable[..., Version],
+    cut: Callable[..., Version],
 ) -> None:
     # Drop Rate reads Holes2("Cglunko_DR"), a piece of its own formula with no
     # name of its own: its Cove upgrades are Drop Rate's rows. LUK is a stat of
     # its own and stays an include.
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    drop = StatBonusRepo.load(extracted("1.22")).require("TotalStats.Drop_Rarity")
+    drop = StatBonusRepo.load(cut()).require("TotalStats.Drop_Rarity")
     assert any(one.via == "Holes2.Cglunko_DR" for one in drop.grants)
     assert all(one.where == "cavern 17" for one in drop.grants if one.via == "Holes2.Cglunko_DR")
     assert "TotalStats.LUK" in drop.includes
@@ -456,10 +456,10 @@ def test_a_guard_the_code_cannot_split_says_nothing_about_a_place() -> None:
     assert [str(one) for one in found.terms[Term("call", "EtcBonuses", ("2",))]] == ["None"]
 
 
-def test_places_on_1_22(extracted: Callable[..., Version]) -> None:
+def test_places_on_1_22(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    repo = StatBonusRepo.load(extracted("1.22"))
+    repo = StatBonusRepo.load(cut())
     drop = repo.require("TotalStats.Drop_Rarity")
     places = {one.id: one for one in drop.places}
     assert places["cavern 17"].name == "The Cove" and places["cavern 17"].replaces
@@ -484,13 +484,13 @@ def test_a_curve_is_the_games_scaling() -> None:
     assert falling is not None and falling.at(10) == 580
 
 
-def test_the_repositories_hold_the_bonus_curves(extracted: Callable[..., Version]) -> None:
+def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.base import Loader
     from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
     from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
     from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
-    loader = Loader.for_version(extracted("1.22"))
+    loader = Loader.for_version(cut())
     prayer = loader.get(WorshipPrayerRepo).as_list[1]
     # prayersReal: round(q * max(1, 1 + (level - 1) / 10)).
     assert prayer.bonus_curve is not None and prayer.curse_curve is not None
@@ -505,10 +505,10 @@ def test_the_repositories_hold_the_bonus_curves(extracted: Callable[..., Version
 # ----------------------------------------------------------------------
 
 
-def test_the_talents_that_raise_a_max_level_are_a_stat_of_their_own(extracted: Callable[..., Version]) -> None:
+def test_the_talents_that_raise_a_max_level_are_a_stat_of_their_own(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    repo = StatBonusRepo.load(extracted("1.22"))
+    repo = StatBonusRepo.load(cut())
     raised = repo.require("TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX")
     points = repo.require("TotalTalentPoints.TotalTalentPoints")
     assert raised.name == "Talent Max Level"
@@ -558,10 +558,10 @@ def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
     assert formulas.reference(Term("call", "ExpMulti", (None,))) is None
 
 
-def test_exp_and_forge_stats_are_split_by_branch(extracted: Callable[..., Version]) -> None:
+def test_exp_and_forge_stats_are_split_by_branch(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    repo = StatBonusRepo.load(extracted("1.22"))
+    repo = StatBonusRepo.load(cut())
     alchemy = repo.require("ExpMulti.5")
     assert alchemy.name == "Alchemy EXP"
     assert {"Brainstew Stamps", "Happy Dude", "Cauldron"} <= {one.name for one in alchemy.grants}
@@ -574,10 +574,10 @@ def test_exp_and_forge_stats_are_split_by_branch(extracted: Callable[..., Versio
     assert "Crude Oil" not in bars and "Toxic Sludge" not in speed
 
 
-def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(extracted: Callable[..., Version]) -> None:
+def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    repo = StatBonusRepo.load(extracted("1.22"))
+    repo = StatBonusRepo.load(cut())
     shared = repo.require("AFKgainrates.AllSkills")
     assert shared.name == "All Skill AFK Gains"
     terms = {one.term for one in shared.grants}
@@ -588,10 +588,10 @@ def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(extracted: Call
     assert "DNSM.AlchBubbles['MinFshAFK']" in mining
 
 
-def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(extracted: Callable[..., Version]) -> None:
+def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    repo = StatBonusRepo.load(extracted("1.22"))
+    repo = StatBonusRepo.load(cut())
     strength = [one for one in repo.require("TotalStats.STR").grants if one.equipment]
     names = {one.name for one in strength}
     assert {"Farmer Brim", "Demon Horns"} <= names

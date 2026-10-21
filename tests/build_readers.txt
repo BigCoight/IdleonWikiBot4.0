@@ -1,19 +1,7 @@
 # Test files that still read a real build by number. A file leaves this list when
 # its reads move to a cut (tests/cuts.py) or to the newest build; nothing joins it.
-test_achievement_tasks.py
-test_arcade_rotations.py
-test_armory_fills.py
-test_asset_repo.py
-test_birthday_gift.py
-test_bonus_stacking.py
-test_bonuses.py
 test_boss_rules.py
-test_breeding_gaming_dungeons.py
-test_bubble_caps.py
-test_build_1_23_rules.py
 test_caverns_tables.py
-test_clamworks_class_exp.py
-test_clamworks_scurgeworks.py
 test_cli.py
 test_code_fact_tables.py
 test_code_literal_tables.py

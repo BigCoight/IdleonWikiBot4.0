@@ -1,4 +1,42 @@
 {
+ "test_achievement_tasks": [
+  "1.22"
+ ],
+ "test_arcade_rotations": [
+  "1.22",
+  "1.23"
+ ],
+ "test_armory_fills": [
+  "1.22"
+ ],
+ "test_asset_repo": [
+  "1.20d"
+ ],
+ "test_birthday_gift": [
+  "1.22"
+ ],
+ "test_bonus_stacking": [
+  "1.22"
+ ],
+ "test_bonuses": [
+  "1.22"
+ ],
+ "test_breeding_gaming_dungeons": [
+  "1.22"
+ ],
+ "test_bubble_caps": [
+  "1.22"
+ ],
+ "test_build_1_23_rules": [
+  "1.23"
+ ],
+ "test_clamworks_class_exp": [
+  "1.22"
+ ],
+ "test_clamworks_scurgeworks": [
+  "1.22",
+  "1.23"
+ ],
  "test_royal_guardian": [
   "1.22"
  ]

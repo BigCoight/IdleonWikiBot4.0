@@ -67,6 +67,10 @@ class Version:
         mode = "strict" if self.strict else "lenient"
         return f"Version({self.version!r}, {mode})"
 
+    def sibling(self, version: str) -> Version:
+        """Another build of the same store, opened the way this one was."""
+        return type(self)(version, self.sections_root, self.strict)
+
     def section(self, name: str) -> Any:
         """Load one extracted section.
 
