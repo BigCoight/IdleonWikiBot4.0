@@ -745,7 +745,7 @@
 	flex-wrap: wrap;
 	align-items: flex-end;
 	gap: 4px;
-	padding: 6px 8px 0;
+	padding: 6px 12px 0;
 	border-bottom: 1px solid var(--accent-1);
 }
 .gt-tab a {
@@ -765,7 +765,7 @@
 .gt-tabs-all {
 	display: none;
 	margin-left: auto;
-	padding: 4px 6px;
+	padding: 4px 0 4px 12px;
 	font-size: 0.85em;
 	cursor: pointer;
 	white-space: nowrap;
@@ -786,4 +786,10 @@
 .gt-tab-panel > .content-table-wrapper > .content-table > table {
 	width: 100%;
 	margin: 0;
+}
+
+/* A section's lead line (sectionStart's lead): a chip at the top of its
+   content, inside the box's border. */
+.gt-section-lead {
+	padding: 8px 12px 4px;
 }

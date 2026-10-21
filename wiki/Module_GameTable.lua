@@ -1107,6 +1107,8 @@ end
 ---   name, image, count  what its head shows
 ---   collapsed  start closed
 ---   heading    a heading level (2 to 6) to write a real heading above it
+---   lead       { label, value }: a line at the top of its content, the two as
+---              a chip ('Recipe From' and where the recipe comes from)
 function p.sectionStart(spec)
     local id = sectionId(spec, nil, 1)
     local marks = tonumber(spec.heading)
@@ -1117,7 +1119,9 @@ function p.sectionStart(spec)
         (spec.image and spec.image ~= '' and (picture(spec.image, spec.headSize or 32) .. ' ') or '') ..
         '<span>' .. (spec.name or '') .. '</span>' ..
         (spec.count and spec.count ~= '' and ('<small>' .. spec.count .. '</small>') or '') ..
-        '</div><div class="mw-collapsible-content">\n'
+        '</div><div class="mw-collapsible-content">\n' ..
+        (spec.lead and ('<div class="gt-section-lead"><span class="gt-chip"><span class="gt-label">' ..
+            spec.lead.label .. '</span> <span class="gt-value">' .. spec.lead.value .. '</span></span></div>\n') or '')
 end
 
 function p.sectionEnd()

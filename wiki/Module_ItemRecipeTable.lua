@@ -93,9 +93,8 @@ function p.render(frame)
         total[#total + 1] = '{{ItemRecipeTotalRow|' .. name .. '|' ..
             string.format('%g', sum[name]) .. '}}'
     end
-    -- What unlocks the recipe, above it (Module:Anvil's Recipe From).
+    -- What unlocks the recipe (Module:Anvil's Recipe From): the box's lead line.
     local from = require('Module:Anvil').recipeFrom(one.Name, true)
-    local unlock = from ~= '' and ("'''Recipe From:''' " .. from .. '\n') or ''
     -- A list of rows, each an `{{ItemRecipeRow}}` or `{{ItemRecipeTotalRow}}`.
     local function listed(rows)
         return '{| class="wikitable"\n! style="width:80%;"|Item\n! Qty\n|-\n' ..
@@ -103,7 +102,9 @@ function p.render(frame)
     end
     -- One section box, Recipe (#Recipe), holding two tabs: the tree as the
     -- anvil asks for it (#Tree) and the raw materials it comes to (#Totals).
-    return frame:preprocess(T.sectionStart({ id = 'Recipe', name = 'Recipe' }) .. unlock ..
+    -- As wide as its tables.
+    return frame:preprocess(T.sectionStart({ id = 'Recipe', name = 'Recipe', class = 'gt-section-fit',
+            lead = from ~= '' and { label = 'Recipe From', value = from } or nil }) ..
         T.tabs(frame, { tabs = {
             { name = 'Tree', body = listed(recipe) },
             { name = 'Totals', body = listed(total) },
