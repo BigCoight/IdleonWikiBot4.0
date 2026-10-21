@@ -157,6 +157,13 @@ def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:
     found.cost_rules = cost_checks.unread_rules(now, then)
 
 
+def _claims(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """The recorded claims about the game that this build contradicts."""
+    from idleonwikibot.core.wiki import override_claims
+
+    found.claims = override_claims.claims(Version(found.label, args.sections_root))
+
+
 def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
     """The parts that read the wiki: pages that would change, renames, pictures and notes."""
     run = build_run(args)
@@ -279,6 +286,7 @@ def run(args: argparse.Namespace) -> int:
     args.changed_only = False
     steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
                                        ("2b-2c. cost rules", lambda: _costs(args, found)),
+                                       ("2d. claims about the game", lambda: _claims(args, found)),
                                        ("3b. unread bonus rows", lambda: _unread(args, found)),
                                        ("3d. bonus text against effect", lambda: _text_effect(args, found))]
     if not args.offline:

@@ -991,71 +991,11 @@ key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SNAIL_IMPORT"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.bell_bonus_repo:BELL_BONUSES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bell_method_repo:BASE_COSTS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bell_method_repo:MULTIPLIERS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bell_method_repo:TEXTS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bolaia_study_repo:CAVERNS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bolaia_study_repo:TEXTS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bolaia_study_repo:VALUES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bravery_enemy_repo:LINES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bravery_enemy_repo:NAMES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bravery_line_repo:DEFEAT"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.bravery_line_repo:FLED"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.cosmo_upgrade_repo:ENHANCE_MAX"
-kind = "pending"
-
-[[constant]]
 key = "idleonwikibot.repos.world5.hole.cove_upgrade_repo:PER_PAGE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.den_amplifier_repo:AMPLIFIERS"
-kind = "pending"
-
-[[constant]]
 key = "idleonwikibot.repos.world5.hole.den_amplifier_repo:PAIR"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.fountain_upgrade_repo:NOT_MARBLEIZED"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:BONUSES"
 kind = "pending"
 
 [[constant]]
@@ -1079,63 +1019,11 @@ key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:VALUE"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.harp_string_repo:PER_LEVEL"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.harp_string_repo:TEXTS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.hole_building_repo:BUILDING_ORDER"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:BASE_BONUSES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:BONUSES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:COST_RESOURCES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:STATS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.hole_measurement_repo:STAT_NAMES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.holes_info:MONUMENT_NAMES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.jar_collectible_repo:COLLECTIBLES"
-kind = "pending"
-
-[[constant]]
 key = "idleonwikibot.repos.world5.hole.jar_collectible_repo:FIELDS"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.jar_type_repo:BAR_IMAGES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.jar_type_repo:DESCRIPTIONS"
-kind = "pending"
-
-[[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:APPROVE"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:CASES"
 kind = "pending"
 
 [[constant]]
@@ -1148,10 +1036,6 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:NPC"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.justice_case_repo:NPCS"
 kind = "pending"
 
 [[constant]]
@@ -1171,27 +1055,7 @@ key = "idleonwikibot.repos.world5.hole.monument_reward_repo:EACH"
 kind = "pending"
 
 [[constant]]
-key = "idleonwikibot.repos.world5.hole.monument_reward_repo:REWARDS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.monument_reward_repo:VALUES"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.monument_unlock_repo:BONUSES"
-kind = "pending"
-
-[[constant]]
 key = "idleonwikibot.repos.world5.hole.monument_unlock_repo:EACH"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.monument_unlock_repo:HOURS"
-kind = "pending"
-
-[[constant]]
-key = "idleonwikibot.repos.world5.hole.well_sediment_repo:ROCKS"
 kind = "pending"
 
 [[constant]]

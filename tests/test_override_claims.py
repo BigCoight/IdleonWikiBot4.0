@@ -79,3 +79,22 @@ def test_builds_agree_on_the_maps_per_world(extracted: Callable[[str], Version])
         version = extracted(label)
         Source.for_version(version).repo(map_repo.MapRepo)
         assert not [one for one in _problems(version, "MapRepo") if "maps a world" in one]
+
+
+def test_no_build_contradicts_a_recorded_index(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki import override_claims
+
+    for label in ("1.22", "1.23"):
+        assert override_claims.index_claims(extracted(label)) == []
+
+
+def test_a_moved_entry_is_reported(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki import override_claims
+    from idleonwikibot.repos.overrides import SectionIndex
+
+    version = extracted("1.23")
+    moved = SectionIndex("HolesInfo", 21, "SedimentMax", "content", first="not the first")
+    from unittest import mock
+
+    with mock.patch.object(override_claims, "section_index_names", lambda: (moved,)):
+        assert any("starts with" in one for one in override_claims.index_claims(version))

@@ -141,6 +141,8 @@ class Findings:
     cost_pages: list[str] = field(default_factory=list)
     #: Each cost rule new on this build that no page reads.
     cost_rules: list[str] = field(default_factory=list)
+    #: Each claim about the game (an entry's place in its list, a recorded count) this build contradicts.
+    claims: list[str] = field(default_factory=list)
     #: Gameplay repositories the changelog holds back, each with its reason.
     held: dict[str, str] = field(default_factory=dict)
     skipped: dict[str, str] = field(default_factory=dict)
@@ -422,6 +424,7 @@ def render(found: Findings) -> str:
     )
     section("2b. Pages priced from a cost rule that do not build", [f"- {one}" for one in found.cost_pages])
     section("2c. Cost rules new on this build that no page reads", [f"- {one}" for one in found.cost_rules])
+    section("2d. Claims about the game this build contradicts", [f"- {one}" for one in found.claims])
     section("3b. Bonus rows no code asks for, new on this build", [f"- {one}" for one in found.unread])
     section(
         "3c. Repositories the changelog holds back: fix each before publishing it",

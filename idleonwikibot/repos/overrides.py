@@ -358,6 +358,10 @@ class SectionIndex:
     #: it again, and does not bind.
     verdict: str = CONFIRMED
     note: str = ""
+    #: What the entry's first element is, when a repository reads the entry by this
+    #: name: a build that moves the entry fails this instead of publishing another
+    #: list's values (`core.wiki.index_claims`).
+    first: str | int | float | None = None
 
     @property
     def is_confirmed(self) -> bool:
@@ -385,6 +389,7 @@ def section_index_names() -> tuple[SectionIndex, ...]:
             evidence=str(entry.get("evidence", "")),
             verdict=str(entry.get("verdict", CONFIRMED)),
             note=str(entry.get("note", "")),
+            first=entry.get("first"),
         )
         if recorded.verdict not in VERDICTS:
             raise ValueError(
@@ -394,6 +399,26 @@ def section_index_names() -> tuple[SectionIndex, ...]:
         if recorded.is_confirmed:
             found.append(recorded)
     return tuple(found)
+
+
+def section_index(section: str, name: str) -> int:
+    """The index of the entry of ``section`` that is named ``name``.
+
+    A repository reads its entry by this, so the index lives in
+    ``overrides/names/section_indexes/`` alone and a patch that moves it is one edit there.
+
+    Raises:
+        KeyError: If no confirmed entry of the section has that name, or more than one does.
+    """
+    found = [one.index for one in section_index_names() if one.section == section and one.name == name]
+    if len(found) != 1:
+        raise KeyError(f"{section!r} has {len(found)} entries named {name!r} in section_indexes")
+    return found[0]
+
+
+def section_indexes(section: str, *names: str) -> tuple[int, ...]:
+    """:func:`section_index` for several names of one section, in the order given."""
+    return tuple(section_index(section, name) for name in names)
 
 
 @dataclass(frozen=True, slots=True)

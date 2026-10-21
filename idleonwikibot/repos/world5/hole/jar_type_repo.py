@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.jar_type import JarType
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: What each jar holds, and its production bar's picture number.
-DESCRIPTIONS, BAR_IMAGES = 65, 66
+DESCRIPTIONS, BAR_IMAGES = section_indexes("HolesInfo", "JarDescriptions", "JarBarImages")
 
 
 class JarTypeRepo(Repository[JarType]):

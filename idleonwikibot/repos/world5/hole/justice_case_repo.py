@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.justice_case import JusticeCase
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The cases, and the names of the people who bring them.
-CASES, NPCS = 62, 63
+CASES, NPCS = section_indexes("HolesInfo", "JusticeCases", "Justice_EnemyName")
 
 #: A case's six ``|``-separated fields.
 NPC, TEXT, APPROVE, REJECT, SCALED, CHECK = range(6)

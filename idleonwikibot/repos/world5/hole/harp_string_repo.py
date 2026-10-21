@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.harp_string import HarpString
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: What a strum does and its level bonus, and the level bonus per level.
-TEXTS, PER_LEVEL = 45, 47
+TEXTS, PER_LEVEL = section_indexes("HolesInfo", "HarpStringTexts", "HarpStringLVbonus")
 
 #: The game's label between the two texts of a string.
 LEVEL_BONUS = "_@_LV_bonus:_"
