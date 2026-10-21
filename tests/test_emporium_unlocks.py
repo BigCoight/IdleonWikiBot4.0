@@ -37,8 +37,9 @@ def test_a_lab_bonus_a_set_value_and_a_range() -> None:
     }
 
 
-def test_the_emporium_rows_carry_what_they_unlock(extracted: Callable[[str], Version]) -> None:
-    rows = {row["name"]: row for row in _payload(Source.for_version(extracted("1.22")), "1.22")["emporium"]}
+def test_the_emporium_rows_carry_what_they_unlock(cut: Callable[..., Version]) -> None:
+    build = cut()
+    rows = {row["name"]: row for row in _payload(Source.for_version(build), build.version)["emporium"]}
     assert rows["The Artifact Matrix"]["labBonus"] == "Artifact Attraction"
     assert rows["Brighter Lighthouse Bulb"]["artifacts"][1:] == ["The Onyx Lantern", "The Shim Lantern",
                                                                  "The Winz Lantern"]

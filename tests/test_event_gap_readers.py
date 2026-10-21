@@ -192,8 +192,8 @@ def test_a_ribbon_on_the_shelf_is_the_1_04_form() -> None:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut(1)
 
 
 def test_the_box_drop_on_122_is_the_named_box(v122: Version) -> None:
@@ -222,8 +222,8 @@ def test_the_dig_on_122_has_five_kinds(v122: Version) -> None:
     assert kinds[2].raises == {"383": "EventFun[5]"}
 
 
-def test_the_1_04c_ticket_carries_its_odds_and_ribbons(extracted: Callable[..., Version]) -> None:
-    prizes = [one for one in EventMinigamePrizeFacts.load(extracted("1.04c")).as_list if one.live]
+def test_the_1_04c_ticket_carries_its_odds_and_ribbons(cut: Callable[..., Version]) -> None:
+    prizes = [one for one in EventMinigamePrizeFacts.load(cut(0)).as_list if one.live]
     assert [one.chance_shown for one in prizes] == ["2.50%", "2.65%", "5.85%", "14.30%", "34.50%", "40.20%"]
     assert [one.ribbons for one in prizes[:2]] == [[15], [13]]
     assert prizes[0].items[0].item == "EquipmentNametag31"

@@ -25,6 +25,8 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.fact_history import HISTORY_ROOT as HISTORY
+from idleonwikibot.core.extract.fact_history import load
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.repos.version import Version
 
@@ -163,15 +165,37 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
                 continue
             value = json.loads(held.read_text(encoding="utf-8"))
             kept = target / f"{name}.json.gz"
-            if name == FACTS_SECTION and not reads.every_fact:
-                before = _read(kept) if kept.is_file() else {}
-                value = {one: value[one] for one in sorted(reads.facts | set(before)) if one in value}
+            if name == FACTS_SECTION:
+                value = _facts(label, value)
+                if not reads.every_fact:
+                    before = _read(kept) if kept.is_file() else {}
+                    value = {one: value[one] for one in sorted(reads.facts | set(before)) if one in value}
             _write(kept, value)
         written.append(target)
     held = json.loads(MODULES.read_text(encoding="utf-8")) if MODULES.is_file() else {}
     held.update({module: sorted(labels) for module, labels in recorder.modules.items()})
     MODULES.write_text(json.dumps(dict(sorted(held.items())), indent=1) + "\n", encoding="utf-8")
     return written
+
+
+def _facts(label: str, extracted: dict[str, Any]) -> dict[str, Any]:
+    """The build's code facts as this checkout's declarations read them: each
+    fact's history (``facts-history``) where it holds the build, the extraction
+    otherwise. A cut then holds what the code under test reads, not what an
+    older checkout extracted."""
+    facts = dict(extracted)
+    for name in sorted(set(facts) | {path.stem for path in HISTORY.glob("*.json")}):
+        history = load(name)
+        if history is None:
+            continue
+        read = next((one for one in history.builds if one.label == label), None)
+        if read is None:
+            continue
+        if read.value is None:
+            facts.pop(name, None)
+        else:
+            facts[name] = history.values[read.value]
+    return facts
 
 
 class CutVersion(Version):

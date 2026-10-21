@@ -12,8 +12,11 @@ import re
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
+#: A real build read by number. ``Version("1.00", tmp_path)`` is a made-up build
+#: in a temporary store, and is not one.
 READ = re.compile(
-    r"""(extracted|exported)\(\s*["']1\.\d\d|Version\(\s*["']1\.\d\d|for_version\(\s*["']1\.\d\d"""
+    r"""(extracted|exported)\(\s*["']1\.\d\d|for_version\(\s*["']1\.\d\d"""
+    r"""|Version\(\s*["']1\.\d\d[a-z]?["']\s*(\)|,\s*(strict|SECTIONS_ROOT|SECTIONS))"""
     r"""|(SECTIONS_ROOT|EXPORTED_ROOT)\s*/\s*["']1\.\d\d|Decipherer\(\s*["']1\.\d\d|load_version\(\s*["']1\.\d\d"""
 )
 LISTED = {

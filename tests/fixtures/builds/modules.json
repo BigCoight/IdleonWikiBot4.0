@@ -37,6 +37,65 @@
   "1.22",
   "1.23"
  ],
+ "test_code_fact_tables": [
+  "1.22"
+ ],
+ "test_code_literal_tables": [
+  "1.22"
+ ],
+ "test_companions": [
+  "1.22",
+  "1.23"
+ ],
+ "test_cooking_recipes": [
+  "1.22"
+ ],
+ "test_coral_kid_swaps": [
+  "1.22"
+ ],
+ "test_darts_rules": [
+  "1.22"
+ ],
+ "test_declared_subjects": [
+  "1.22"
+ ],
+ "test_emporium_unlocks": [
+  "1.22"
+ ],
+ "test_enemy_rules": [
+  "1.22"
+ ],
+ "test_equinox_upgrade_max": [
+  "1.22"
+ ],
+ "test_event_gap_readers": [
+  "1.04c",
+  "1.22"
+ ],
+ "test_event_pets": [
+  "1.22"
+ ],
+ "test_event_readers": [
+  "1.22"
+ ],
+ "test_event_shop_history": [
+  "1.22"
+ ],
+ "test_farming_crops": [
+  "1.22"
+ ],
+ "test_farming_exotic": [
+  "1.22"
+ ],
+ "test_flurbo_shop_locks": [
+  "1.22"
+ ],
+ "test_forge_card_drop": [
+  "1.22"
+ ],
+ "test_formula_tables": [
+  "1.22"
+ ],
  "test_royal_guardian": [
   "1.22"
  ]

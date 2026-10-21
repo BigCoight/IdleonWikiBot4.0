@@ -132,8 +132,8 @@ def test_the_pity_is_placed_in_a_static_block_of_its_behaviour() -> None:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_the_running_event_on_122(v122: Version) -> None:

@@ -29,8 +29,8 @@ from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def raw(text: Any) -> str:
