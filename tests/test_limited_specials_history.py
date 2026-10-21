@@ -230,8 +230,8 @@ def test_a_manifest_the_list_holds_dates_its_build(tmp_path: Path) -> None:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_the_history_to_1_22_holds_every_period_of_both_series(v122: Version) -> None:

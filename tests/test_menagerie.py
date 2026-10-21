@@ -60,8 +60,8 @@ def test_a_growth_of_another_shape_is_refused() -> None:
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Loader:
-    return Loader.for_version(extracted("1.23"))
+def build(cut: Callable[..., Version]) -> Loader:
+    return Loader.for_version(cut())
 
 
 def test_build_123_lists_every_row(build: Loader) -> None:
@@ -108,8 +108,8 @@ def test_build_123_ranks_take_the_shells_the_rule_gives(build: Loader) -> None:
     assert ranks[3].total_shells == 1 + 2 + 2
 
 
-def test_build_123_page(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
+def test_build_123_page(cut: Callable[..., Version]) -> None:
+    page = json.loads(Menagerie(Source.for_version(build := cut()), build.version).page().text)
     tables = page["_tables"]
     assert {name: len(one["rows"]) for name, one in tables.items()} == {
         "missions": 33, "unlocks": 25, "boosts": 25, "ranks": 46, "jellies": 6, "jelly_panels": 8,
@@ -227,8 +227,8 @@ def test_a_changed_reread_refuses_the_fact(old: bytes, new: bytes) -> None:
         _reread(REREAD.replace(old, new, 1))
 
 
-def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
+def test_build_123_red_jelly_rereads_and_omega_chance(cut: Callable[..., Version]) -> None:
+    page = json.loads(Menagerie(Source.for_version(build := cut()), build.version).page().text)
     red = next(one for one in page["_tables"]["jellies"]["rows"] if one["colour"] == "Red")
     # 100 days kept: multiplier 30, so 10 re-reads of a chapter, and at most 7 are allowed;
     # 1 day: multiplier 1, so 1 re-read, up to 4 with the random 0 to 3 added.
@@ -238,7 +238,7 @@ def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str],
     # Each try's chance, as many tries as the longest chapter has bonuses.
     assert red["reread_tries"] == [0.125, 0.375, 0.5, 0.5]
     # The Omega Arcade Ball chance: 1 in 5,000 at none found, 1 in 122,500 at one (before Drop Rarity).
-    unlocks = Source.for_version(extracted("1.23")).repo(MenagerieUnlockRepo)
+    unlocks = Source.for_version(cut()).repo(MenagerieUnlockRepo)
     drop = unlocks.fact(OMEGA_BALL_DROP)
     assert drop is not None and [one.position for one in unlocks.as_list if one.odds is not None] == [drop.unlock]
     chance = page["_tables"]["unlocks"]["values"]["omega_chance"]

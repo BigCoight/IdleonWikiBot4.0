@@ -51,8 +51,8 @@ def test_the_bob_plays_one_sine_cycle_on_its_clock() -> None:
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Source:
-    return Source.for_version(extracted("1.23"))
+def build(cut: Callable[..., Version]) -> Source:
+    return Source.for_version(cut(1))
 
 
 def test_build_123_reads_each_rule_from_the_code(build: Source) -> None:
@@ -66,8 +66,8 @@ def test_build_123_reads_each_rule_from_the_code(build: Source) -> None:
     assert (rules.squashes[0].out, rules.squashes[0].every_ms) == ([2.7, 1.8], 4800)
 
 
-def test_build_122_has_no_second_coral_loop(extracted: Callable[[str], Version]) -> None:
-    rules = Source.for_version(extracted("1.22")).repo(published(FRAME_RULES)).row()
+def test_build_122_has_no_second_coral_loop(cut: Callable[..., Version]) -> None:
+    rules = Source.for_version(cut(0)).repo(published(FRAME_RULES)).row()
     assert rules is not None
     assert "CoralBoi" not in {one.animation for one in rules.rules}
     assert "Bandit_Bob" in {one.animation for one in rules.rules}

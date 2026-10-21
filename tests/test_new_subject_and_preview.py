@@ -23,8 +23,8 @@ from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
 from idleonwikibot.subjects.divinity import Divinity
 
 
-def test_a_draft_has_a_column_per_field_with_row_0_beside_it(extracted: Callable[[str], Version]) -> None:
-    drafted = draft_guess.draft_table("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
+def test_a_draft_has_a_column_per_field_with_row_0_beside_it(cut: Callable[..., Version]) -> None:
+    drafted = draft_guess.draft_table("Divinity", DivinityStyleRepo, Source.for_version(cut()))
     assert (drafted.name, drafted.key) == ("style", "name")
     # The key first: it names the row.
     assert [one.field for one in drafted.columns] == ["name", "description", "level_required"]
@@ -51,8 +51,8 @@ def test_nothing_is_overwritten(tmp_path: Path) -> None:
         new_subject._check_free([there])
 
 
-def test_the_notes_page_lists_each_table_and_its_columns(extracted: Callable[[str], Version]) -> None:
-    drafted = draft_guess.draft_table("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
+def test_the_notes_page_lists_each_table_and_its_columns(cut: Callable[..., Version]) -> None:
+    drafted = draft_guess.draft_table("Divinity", DivinityStyleRepo, Source.for_version(cut()))
     page = new_subject._notes_page("Divinity", [drafted])
     assert "* <code>style</code>: row = the row's name; columns <code>name</code>" in page
     assert "IdleonWikiBot never writes this page" in page

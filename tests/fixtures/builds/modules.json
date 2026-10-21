@@ -96,6 +96,73 @@
  "test_formula_tables": [
   "1.22"
  ],
+ "test_frame_replay": [
+  "1.22",
+  "1.23"
+ ],
+ "test_friend_bonuses": [
+  "1.22"
+ ],
+ "test_gaming_shop_upgrades": [
+  "1.22"
+ ],
+ "test_glimbo_uses": [
+  "1.22"
+ ],
+ "test_item_bonus_text": [
+  "1.22"
+ ],
+ "test_item_source_repo": [
+  "1.20d"
+ ],
+ "test_justice_rules": [
+  "1.22"
+ ],
+ "test_killroy_and_lore_rules": [
+  "1.22"
+ ],
+ "test_lab_rotation": [
+  "1.23"
+ ],
+ "test_library_book_max": [
+  "1.22"
+ ],
+ "test_limited_specials_history": [
+  "1.22"
+ ],
+ "test_map_exits": [
+  "1.22"
+ ],
+ "test_masterclass_drops": [
+  "1.22"
+ ],
+ "test_max_levels": [
+  "1.23"
+ ],
+ "test_measurement_rules": [
+  "1.22"
+ ],
+ "test_menagerie": [
+  "1.23"
+ ],
+ "test_merit_recipe_unlocks": [
+  "1.22"
+ ],
+ "test_named_bonuses": [
+  "1.23"
+ ],
+ "test_new_subject_and_preview": [
+  "1.22"
+ ],
+ "test_npc_appearance": [
+  "1.22"
+ ],
+ "test_orion_poppy_facts": [
+  "1.22"
+ ],
+ "test_override_claims": [
+  "1.23"
+ ],
  "test_royal_guardian": [
   "1.22"
  ]
