@@ -25,6 +25,11 @@ The maintainer, 2026-10-21: categorise every repository and subject by the world
 4. **The three readers move onto it**: the export's folder tree (`repo/<area>/<system>/`); the bonus lists' system names and grouping (`bonus_systems.toml` keeps only what the taxonomy cannot say: page links, families); and the changelog's nesting, handed to W69 as the source of its areas and systems.
 5. Folders under `repos/` may follow the declaration as a later, separate step. Not in this task unless the maintainer asks.
 
+## Hand lists this replaces (added 2026-10-21)
+
+- `overrides/layout/changelog_systems.toml` (the changelog's gameplay/plumbing list and areas, from the registry `category`) moves onto the declaration.
+- `bonus_systems.toml`'s `family` (a system's world, such as Compass under World 6) is read from it.
+
 ## Open questions (ask first, on real repositories)
 
 - Where cross-world systems go (Arcade, Talents, Items, Cards, Stamps): an area of their own, the world they unlock in, or both.

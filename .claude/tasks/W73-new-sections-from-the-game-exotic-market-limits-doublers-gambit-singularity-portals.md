@@ -20,6 +20,10 @@ GitHub issue #8 on `BigCoight/IdleonWikiBot4.0` ("Claude To-Do List (Part 6)"), 
 2. **Facts and subjects**, with invariant tests (the guide: no test names a build).
 3. **Publish** each with the maintainer's go, diffed against the live page; tick issue #8's boxes as they go live.
 
+## Added 2026-10-21 (issue #8)
+
+- **The Beanstalk**: a bonus section listing every gold food % source (the % the Beanstalk shows), drawn like the other bonus lists from the stat's formula.
+
 ## Acceptance
 
 Each item from the game's code; calculators match the game's formula at a few values checked by hand; no error at 375 px or desktop. **CHECK, DON'T RECALL.**
