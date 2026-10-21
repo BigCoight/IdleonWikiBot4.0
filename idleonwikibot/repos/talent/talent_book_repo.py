@@ -174,7 +174,13 @@ class TalentBookRepo(Repository[TalentBooks]):
         return self._order[slot]
 
     def _book(self, found: dict[int, list[TalentBook]], code: str, **fields: Any) -> None:
-        """One book from a literal code, filed on its talent; a code naming none is reported."""
+        """One book from a literal code, filed on its talent; a code naming none is reported.
+
+        A drop with a chance of 0 is not a source: the game lists the shared book table on
+        rows that never roll it (every Spelunking tunnel), and no player gets a book there.
+        """
+        if fields.get("chance") is not None and float(fields["chance"]) == 0:
+            return
         talent, level = self._talent(book_slot(code)), book_level(code)
         if talent is None:
             self.version.problem(

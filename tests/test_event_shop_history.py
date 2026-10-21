@@ -43,11 +43,11 @@ def test_a_build_with_no_lineup_has_no_edition() -> None:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
-def test_the_history_to_1_22_holds_both_series_twelve_editions(v122: Version) -> None:
+def test_the_history_holds_both_series_twelve_editions(v122: Version) -> None:
     # The old series' last edition, Summer Break 2025, runs on into 1.00 with
     # the same key and lineup: one edition, dated by its first build.
     history = EventShopHistoryRepo.load(v122)

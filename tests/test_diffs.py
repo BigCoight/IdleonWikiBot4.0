@@ -395,14 +395,14 @@ def test_two_character_operators_are_one_token() -> None:
 
 
 def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name(
-    extracted: Callable[..., Version],
+    newest: Callable[[], Version],
 ) -> None:
     # `save.Research[12]` is the player's research levels. Entry 12 of the
     # `Research` table is something else entirely, and labelling one with the
     # other would be confidently wrong.
     from idleonwikibot.core.logic.annotate import Annotator
 
-    annotator = Annotator(extracted("1.20d"))
+    annotator = Annotator(newest())
     annotator._indexes = {("Research", 12): "SomeTableEntry"}
     assert annotator.annotate_indexes("save.Research[12]") == "save.Research[12]"
     assert (
@@ -690,21 +690,21 @@ class TestALabelThatNamesSeveralSlots:
     """
 
     def test_a_label_claiming_one_slot_is_printed(
-        self, extracted: Callable[..., Version]
+        self, newest: Callable[[], Version]
     ) -> None:
-        annotator = Annotator(extracted("1.20d"))
+        annotator = Annotator(newest())
         annotator._indexes = {("Tbl", 3): "OnlyRule"}
         assert (
             annotator.annotate_indexes("CustomLists.Tbl[3]")
             == "CustomLists.Tbl[3 = OnlyRule]"
         )
 
-    def test_a_label_claiming_several_slots_is_not(self, monkeypatch, extracted) -> None:  # type: ignore[no-untyped-def]
+    def test_a_label_claiming_several_slots_is_not(self, monkeypatch, newest) -> None:  # type: ignore[no-untyped-def]
         monkeypatch.setattr(
             "idleonwikibot.core.logic.annotate.shared_index_names",
             lambda: frozenset({("Tbl", "BusyRule")}),
         )
-        annotator = Annotator(extracted("1.20d"))
+        annotator = Annotator(newest())
         annotator._indexes = {("Tbl", 3): "BusyRule", ("Tbl", 9): "BusyRule"}
         assert annotator.annotate_indexes("CustomLists.Tbl[3]") == "CustomLists.Tbl[3]"
         assert annotator.annotate_indexes("CustomLists.Tbl[9]") == "CustomLists.Tbl[9]"
@@ -776,3 +776,39 @@ def test_bracket_only_runs_are_not_counted_as_changes() -> None:
 
     rows = _marked("return (A(1) + B(2)) * C(3)", "return (A(1) + B(2) + D(4)) * C(3)")
     assert [one.text.strip() for one in runs(rows)] == ["+ D(4)"]
+
+
+def test_a_row_inserted_mid_list_is_one_new_row() -> None:
+    old = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
+    new = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "X", "B", "C"])}
+    got = diff_repo("R", old, new)
+    assert got.added == ["1"] and got.removed == [] and got.changed == []
+    assert got.unchanged == 3
+
+
+def test_a_row_dropped_mid_list_keeps_its_old_position() -> None:
+    old = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
+    new = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "C"])}
+    got = diff_repo("R", old, new)
+    assert got.removed == ["old 1"] and got.added == [] and got.changed == []
+    assert got.rows["old 1"] == {"index": 1, "name": "B"}
+
+
+def test_rows_renamed_in_place_stay_paired() -> None:
+    old = {"0": {"index": 0, "name": "GLAZED HAM", "text": "x"}, "1": {"index": 1, "name": "PORK CUBE", "text": "y"}}
+    new = {"0": {"index": 0, "name": "GLAZED MEGAFLESH", "text": "x"}, "1": {"index": 1, "name": "PORK MEGAFLESH", "text": "y"}}
+    got = diff_repo("R", old, new)
+    assert [(one.key, [f.field for f in one.fields]) for one in got.changed] == [("0", ["name"]), ("1", ["name"])]
+
+
+def test_a_changed_row_after_an_insertion_pairs_with_itself() -> None:
+    old = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("B", 2), ("C", 3)])}
+    new = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("X", 9), ("B", 5), ("C", 3)])}
+    got = diff_repo("R", old, new)
+    assert got.added == ["1"]
+    assert [(one.key, [(f.field, f.before, f.after) for f in one.fields]) for one in got.changed] == [("2", [("cost", 2, 5)])]
+
+
+def test_a_table_keyed_by_name_is_compared_by_key() -> None:
+    got = diff_repo("R", {"a": {"v": 1}, "b": {"v": 2}}, {"b": {"v": 2}, "a": {"v": 3}})
+    assert [one.key for one in got.changed] == ["a"] and got.unchanged == 1

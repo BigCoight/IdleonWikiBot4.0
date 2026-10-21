@@ -54,12 +54,12 @@ def test_a_test_that_is_not_a_position_is_refused() -> None:
         read_vault_rules(parse(source).root_node, source)
 
 
-def test_build_122_draws_every_cost_and_mastery(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_draws_every_cost_and_mastery(cut: Callable[..., Version]) -> None:
+    version = cut()
     rows = VaultUpgradeRepo.load(version).as_list
     # Blue, green and red: the upgrades Vault Mastery I, II and III boost.
     assert [sum(1 for one in rows if one.mastery == m) for m in (32, 61, 89)] == [26, 17, 18]
-    payload = json.loads(UpgradeVault(Source.for_version(version), "1.22").page().text)
+    payload = json.loads(UpgradeVault(Source.for_version(version), version.version).page().text)
     upgrades = payload["_tables"]["upgrades"]["rows"]
     # Every level of Bigger Damage to its own most is the wiki's figure; the page's total runs to the
     # most the Potluck bundle raises it to (its own 500, and 10).

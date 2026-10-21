@@ -56,6 +56,7 @@ OVERRIDES_DIR = paths.OVERRIDES_DIR
 FOLDER_OF: dict[str, str] = {
     # names/ -- this thing is identified as X, and the identification needs evidence.
     "asset_families": "names",
+    "not_data": "names",
     "bonus_fields": "names",
     "bonus_terms": "names",
     "unread_bonuses": "names",
@@ -123,8 +124,7 @@ FOLDER_OF: dict[str, str] = {
     "asset_files": "wiki",
     "doubled_pictures": "wiki",
     "shop_cuts": "wiki",
-    "bonus_pictures": "wiki",
-    "bonus_picture_aliases": "wiki",
+    "row_pictures": "wiki",
     "bonus_systems": "wiki",
     "embargoes": "wiki",
     "event_editions": "wiki",
@@ -135,7 +135,6 @@ FOLDER_OF: dict[str, str] = {
     "world_feature_pictures": "wiki",
     "glyphs": "wiki",
     "number_templates": "wiki",
-    "wiki_bonus_tabs": "wiki",
     "source_names": "wiki",
     "wiki_pages": "wiki",
     "wiki_prose": "wiki",

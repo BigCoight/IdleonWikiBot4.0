@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from typing import Any
+
+from pydantic import model_validator
+
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
@@ -112,15 +116,23 @@ class TalentBooks(Model):
     talent: int
     name: str
     books: list[TalentBook] = []
+    #: The highest level a book gives; ``None`` where no book's level is known.
+    max_level: int | None = None
 
     class Meta:
         match_on = "talent"
+        #: A changelog shows the highest book level a player can reach, not where each book drops.
+        hide = ("books",)
 
-    @property
-    def max_level(self) -> int | None:
-        """The highest level a book gives; ``None`` where no book's level is known."""
-        levels = [one.high for one in self.books if one.high is not None]
-        return max(levels) if levels else None
+    @model_validator(mode="before")
+    @classmethod
+    def _highest(cls, data: Any) -> Any:
+        """``max_level`` from the books where it is not given."""
+        if isinstance(data, dict) and data.get("max_level") is None:
+            highs = [one.high if isinstance(one, TalentBook) else one.get("high") for one in data.get("books") or []]
+            known = [int(one) for one in highs if one is not None]
+            data = {**data, "max_level": max(known) if known else None}
+        return data
 
     def render(self) -> str:
         return f"{self.name}: {len(self.books)} books, up to level {self.max_level}"

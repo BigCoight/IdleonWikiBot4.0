@@ -45,6 +45,6 @@ class OrbletMarketPriceRepo(Repository[OrbletMarketPrice]):
                     for level in range(int(upgrade.max_level))
                 ]
             except RuleRefused as error:
-                self.version.problem(f"{type(self).__name__}: {upgrade.name}: {error}")
+                self.refused(f"{upgrade.name}", error)
                 continue
             self.add(str(upgrade.name), OrbletMarketPrice(name=str(upgrade.name), position=position, prices=prices))

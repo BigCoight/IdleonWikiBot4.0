@@ -118,8 +118,8 @@ def test_the_language_fonts_are_left_out(tmp_path: Path) -> None:
     assert repo.get("622:21315") is None
 
 
-def test_build_122_draws_the_sushi_fuel_as_a_flame(extracted: Callable[[str], Version]) -> None:
-    repo = FontGlyphRepo(extracted("1.22"))
+def test_draws_the_sushi_fuel_as_a_flame(cut: Callable[..., Version]) -> None:
+    repo = FontGlyphRepo(cut())
     repo.build()
     fuel = repo.get("109:35782")
     assert fuel is not None

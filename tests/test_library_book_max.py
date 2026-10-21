@@ -41,8 +41,8 @@ def test_a_term_of_another_kind_is_refused() -> None:
         read("125+m._customBlock_Other(3)")
 
 
-def test_the_vip_shelf_lends_at_the_library_s_highest(extracted: Callable[[str], Version]) -> None:
-    books = TalentBookRepo.load(extracted("1.22"))
+def test_the_vip_shelf_lends_at_the_library_s_highest(cut: Callable[..., Version]) -> None:
+    books = TalentBookRepo.load(cut())
     shelf = [one for one in books.require("644").books if one.origin == "library_book_max"]
     assert [(one.name, one.high, one.more) for one in shelf] == [
         ("Talent Book Library, VIP shelf at 75% VIP membership", 230, "+{ Library Max")]

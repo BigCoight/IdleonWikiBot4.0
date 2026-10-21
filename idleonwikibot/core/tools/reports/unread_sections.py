@@ -63,7 +63,7 @@ class Unread:
         return next(iter(self.widths)) if len(self.widths) == 1 else None
 
 
-def sections_read(version: str) -> set[str]:
+def sections_read(version: str | Version) -> set[str]:
     """Every section some repository declares, prefixes expanded.
 
     Args:
@@ -71,7 +71,8 @@ def sections_read(version: str) -> set[str]:
             against. It is the build being reported on. Expanded against
             whichever build this module named for itself, a report on any other
             build expands `ItemDetailRepo`'s prefix against a different build's
-            tables and calls the difference unread.
+            tables and calls the difference unread. A label is read from
+            the checkout's sections; a ``Version`` from wherever it was opened.
     """
     from idleonwikibot.repos.registry import all_repositories
 
@@ -89,7 +90,7 @@ def sections_read(version: str) -> set[str]:
     return found
 
 
-def extracted_sections(version: str) -> set[str]:
+def extracted_sections(version: str | Version) -> set[str]:
     """Every section the extractor wrote, leaving out its own bookkeeping files.
 
     Raises:
@@ -100,7 +101,7 @@ def extracted_sections(version: str) -> set[str]:
             *read of total* -- come out as nought over nought rather than as a
             question nobody can answer yet.
     """
-    directory = Version(version).directory
+    directory = (version if isinstance(version, Version) else Version(version)).directory
     return {
         path.stem for path in directory.glob("*.json") if not path.stem.startswith("_")
     }

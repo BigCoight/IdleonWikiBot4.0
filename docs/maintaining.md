@@ -186,6 +186,35 @@ unless the cut names one); the cut refuses a box its keeper no longer stands
 in. After uploading, rerun
 `python -m idleonwikibot.core.wiki.asset_files` so the tables find the new files.
 
+### Row pictures: the changelog and the bonus lists
+
+Every row the changelog and the bonus lists draw takes its picture from one index per
+build, written by:
+
+```bash
+python -m idleonwikibot wiki-pictures --version 1.24
+```
+
+It reads the wiki's file list with each file's SHA-1 (read-only) and the images export,
+and writes `exported/<v>/pictures.json`: for each row, the wiki file holding its sprite's
+bytes, else the file its system's naming gives, else (for a repository with no rule) the
+file its name gives; or the item it names; or why it has none. Each repository's rule is
+in `overrides/wiki/row_pictures.toml` (`asset`, `picture`, `item`, `owner`, `none`, and
+`rows` for a row drawn with a sprite no field names). `wiki-changes` and `wiki-data` stop
+on a build without an index and name the command.
+
+`update-checklist` part 6c lists, by repository, the published rows with no picture and
+no recorded reason, and every sprite a rule names that the build lacks. The pictures
+whose sprite and name are both known go up in one batch, after a dry run and a go:
+
+```bash
+python -m idleonwikibot wiki-files --version 1.24 --pictures
+```
+
+Then run `wiki-pictures` again, so the index finds the new files. A new system's rows
+need one entry in `row_pictures.toml`: the sprite family its screen draws
+(`addImgInst("MenaIconY"+i)` is `asset = "MenaIconY{#i}"`) and the wiki's naming for it.
+
 ### Publishing from the app
 
 The changelog, the changed subjects' data pages and the images go to the wiki

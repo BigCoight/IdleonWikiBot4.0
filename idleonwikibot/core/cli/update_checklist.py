@@ -37,7 +37,7 @@ from idleonwikibot.core.cli.wiki_data import (
 )
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.update_report import UpdateReport, load_report
+from idleonwikibot.core.store.update_report import UpdateReport, load_report, problems_at
 from idleonwikibot.core.wiki import (
     animation_files,
     bonus_notes_check,
@@ -130,8 +130,10 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     after_facts = set(now.section(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
     before_facts = set(then.section(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
     found.facts = update_day.fact_breaks(
-        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {}
+        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {},
+        report.retired_facts,
     )
+    found.retired = dict(report.retired_facts)
     if map_ is None:
         found.skipped["2. pages reading each fact"] = "no reads are recorded; run wiki-data once"
 
@@ -145,6 +147,7 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     names = {s for one in sections_of.values() for s in one}
     found.stalled = update_day.stalled(_section_rows(then, names), _section_rows(now, names), sections_of, before, after)
     found.held = changelog_page.held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
+    found.refused_reads, found.new_account_reads = update_day.refused_reads(problems_at(args.exported_root / found.label))
 
 
 def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:
@@ -224,6 +227,15 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
     found.bonus_notes = [one.render() for one in repeats]
 
 
+def _unpictured(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """Part 6c: the published rows the picture index gives no picture and no reason."""
+    from idleonwikibot.core.wiki.picture_index import PictureIndex, rules
+    from idleonwikibot.subjects.bonuses import bonus_systems
+
+    index = PictureIndex.load(found.label, args.exported_root)
+    found.unpictured = update_day.unpictured(index, set(rules()) | set(bonus_systems()[0]))
+
+
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 3b: the bonus rows no call in this build's code asks for and no one has judged, less those
     the previous build had, and the verdicts that no longer fit."""
@@ -301,6 +313,7 @@ def run(args: argparse.Namespace) -> int:
                                        ("2d. claims about the game", lambda: _claims(args, found)),
                                        ("2e. ported rules", lambda: _ported(args, found)),
                                        ("3b. unread bonus rows", lambda: _unread(args, found)),
+                                       ("6c. rows with no picture", lambda: _unpictured(args, found)),
                                        ("3d. bonus text against effect", lambda: _text_effect(args, found))]
     if not args.offline:
         steps.append(("4-7. wiki parts", lambda: _wiki_parts(args, found)))

@@ -51,8 +51,8 @@ def build(tmp_path: Path) -> BuildVersion:
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut(0)
 
 
 def raw(text: Any) -> str:
@@ -222,12 +222,12 @@ class TestRules:
         assert rewards.require("1:0").monument_name == "Justice"
 
 
-def test_each_gambit_bonus_is_its_rule_at_the_pages_points(extracted: Callable[[str], Version]) -> None:
+def test_each_gambit_bonus_is_its_rule_at_the_pages_points(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.cost_formula import at
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.caverns.buff_caverns import gambit_rows
 
-    rows = gambit_rows(Source.for_version(extracted("1.23")))
+    rows = gambit_rows(Source.for_version(cut(1)))
     needs = [one["points"] for one in rows]
     assert needs == sorted(needs) and len(set(needs)) == len(needs)
     for one in rows:

@@ -8,7 +8,11 @@ exactly as the bundle is, so ``P<5`` in a pattern meets ``5>P`` in the code:
 - ``$_`` matches any one node and keeps nothing;
 - ``$$$`` matches any number of arguments, operands or statements, including
   none: ``x + $$$`` is ``x`` with any other terms, or ``x`` alone;
-- a bare name matches an identifier or a game attribute of that name.
+- a bare name matches an identifier or a game attribute of that name;
+- **a name of one or two lower-case letters is the minifier's local** (``i``,
+  ``t``, ``d``): it matches any local of one or two characters, the same local
+  at every place the pattern writes it. The minifier renames its locals between
+  builds, so a pattern that wrote ``i`` refused every build that named it ``n``.
 
 **Operands canonical order sorted are matched as a set**, so ``a + b`` meets
 ``b + a``; everything else is matched in order. A sequence ``(x, v)`` met where
@@ -22,6 +26,7 @@ so a refusal can show the code that came closest and say what differs.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from functools import cache
@@ -36,6 +41,12 @@ REST = "$$$"
 
 #: What a match holds: each named hole's code.
 Binding = dict[str, Canon]
+
+#: A minifier's local as a pattern writes it, and as the code holds it.
+_PATTERN_LOCAL = re.compile(r"[a-z][a-z0-9]?")
+_CODE_LOCAL = re.compile(r"[A-Za-z_$][\w$]?")
+#: How a local is bound while a pattern is matched; dropped from the binding after.
+_LOCAL_KEY = "@"
 
 
 class PatternError(ValueError):
@@ -89,7 +100,8 @@ def matches(p: Canon, t: Canon) -> list[Binding]:
     else:
         bindings = _match(root, t, {})
     unique: dict[tuple[tuple[str, bytes], ...], Binding] = {}
-    for one in bindings:
+    for found in bindings:
+        one = {key: code for key, code in found.items() if not key.startswith(_LOCAL_KEY)}
         unique.setdefault(tuple(sorted((k, v.digest) for k, v in one.items())), one)
     written = sorted(
         {one.label[1:]: one.start for one in p.walk() if is_hole(one) and one.label not in {ANY, REST}}.items(),
@@ -129,6 +141,10 @@ def _match(p: Canon, t: Canon, bound: Binding) -> Iterator[Binding]:
         return
     if p.kind == "name" and t.kind == "attr" and p.label == t.label:
         yield bound
+        return
+    if p.kind == "name" and _PATTERN_LOCAL.fullmatch(p.label):
+        if t.kind == "name" and _CODE_LOCAL.fullmatch(t.label):
+            yield from _hole(f"${_LOCAL_KEY}{p.label}", t, bound)
         return
     if p.kind != t.kind or p.label != t.label:
         if t.kind == "seq" and p.kind != "seq" and t.children:

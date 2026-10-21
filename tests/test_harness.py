@@ -83,7 +83,7 @@ def test_a_recorded_answer_too_big_for_json_is_still_a_number() -> None:
 
 @pytest.mark.slow
 def test_the_installed_game_runs_outside_the_game(
-    extracted: Callable[..., Version],
+    newest: Callable[[], Version],
 ) -> None:
     """The whole point, end to end: the game's own arithmetic, offline."""
     from idleonwikibot import paths
@@ -99,7 +99,7 @@ def test_the_installed_game_runs_outside_the_game(
         source = load_bundle().data
     except (GameNotFound, OSError):  # pragma: no cover
         pytest.skip("game bundle not available")
-    version = extracted("1.20d")
+    version = newest()
     save = newest_save(paths.SAVES_ROOT, version)
     if save is None:  # pragma: no cover
         pytest.skip("no saves committed")

@@ -17,7 +17,7 @@ from idleonwikibot.subjects.set_bonuses import SetBonuses
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
     return result
 
 
@@ -30,12 +30,12 @@ def test_the_pages_are_listed_once() -> None:
 
 def _divinity(version: Version) -> dict[str, Any]:
     """Divinity's declared tables, each its declaration and rows."""
-    tables: dict[str, Any] = json.loads(Divinity(Source.for_version(version), "1.22").page().text)["_tables"]
+    tables: dict[str, Any] = json.loads(Divinity(Source.for_version(version), version.version).page().text)["_tables"]
     return tables
 
 
-def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Classes(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_family_bonuses_follow_the_family_screen(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Classes(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     family = expanded(tables["family"])
     assert [one["class"] for one in family[:4]] == ["Warrior", "Archer", "Mage", "Journeyman"]
     # Fillers and Infinilyte, whose text is only a name, are left out; the Arcane Cultist is in.
@@ -49,16 +49,16 @@ def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Vers
     assert expanded(tables["masters"])[0]["master"] == "Death Bringer"
 
 
-def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
-    sets = json.loads(SetBonuses(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["sets"]["rows"]
+def test_sets_keep_the_games_order(cut: Callable[..., Version]) -> None:
+    sets = json.loads(SetBonuses(Source.for_version(build := cut()), build.version).page().text)["_tables"]["sets"]["rows"]
     assert sets[0]["name"] == "Copper Set"
     # One tool of the set's, listed after the armour.
     assert ([one["head"] for one in sets[0]["needs"] if one["kind"] == "some"], sets[0]["bonus"]) == (["1 tool"], 60)
     assert sets[3]["text"] == "}x Coins Dropped by Monsters"
 
 
-def test_general_rules(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_general_rules(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Mechanics(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     assert expanded(tables["giants"])[0] == {"spawned": 0, "chance": 1 / 150}
     assert expanded(tables["library"])[0] == {"talent": "Tiptoe Quickness", "membership": 1}
     # A 50% drop gives one a kill at most until the drop rate reaches 5.
@@ -70,8 +70,8 @@ def test_general_rules(extracted: Callable[[str], Version]) -> None:
     assert (total["levels"][1], average["levels"][0]) == ({"value": 8}, {"value": None})
 
 
-def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> None:
-    tables = _divinity(extracted("1.22"))
+def test_divinity_offerings_and_styles(cut: Callable[..., Version]) -> None:
+    tables = _divinity(cut())
     # The game's first row is 49 and 97 at 50% and 100%, not the wiki's 50 and 100.
     assert expanded(tables["offerings"])[0]["costs"] == [1, 5, 10, 25, 49, 97]
     # One column per offering, headed by its odds.
@@ -79,13 +79,13 @@ def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> N
     assert [one["name"] for one in expanded(tables["styles"])][:2] == ["Kinesis", "Chakra"]
 
 
-def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Version]) -> None:
-    styles = _divinity(extracted("1.22"))["styles"]["rows"]
+def test_divinity_styles_open_at_the_games_levels(cut: Callable[..., Version]) -> None:
+    styles = _divinity(cut())["styles"]["rows"]
     assert [one["level_required"] for one in styles] == [0, 5, 10, 15, 25, 40, 60, 80]
 
 
-def test_divinity_gods_grant_what_their_bonus_index_names(extracted: Callable[[str], Version]) -> None:
-    tables = _divinity(extracted("1.22"))
+def test_divinity_gods_grant_what_their_bonus_index_names(cut: Callable[..., Version]) -> None:
+    tables = _divinity(cut())
     gods = {one["name"]: one for one in expanded(tables["links"])}
     # Arctis grants the Lab link written on Nobisect's row, and Flutterbis the
     # skill EXP written on Arctis's (GodsInfo[g][13]).

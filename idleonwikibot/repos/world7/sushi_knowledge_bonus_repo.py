@@ -49,7 +49,7 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
                     for state in (0, 1)
                 )
             except RuleRefused as error:
-                self.version.problem(f"{SUSHI_RULES.name} sushi {index}: {error}")
+                self.refused(f"{SUSHI_RULES.name} sushi {index}", error)
                 continue
             self.add(
                 str(index),

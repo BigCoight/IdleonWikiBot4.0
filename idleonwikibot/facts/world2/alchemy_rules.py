@@ -67,7 +67,7 @@ ALCHEMY_RULES = Fact(
     read=Pieces(
         anchor=(Literal("MaxCauldronQTY"), Literal("aVialsOverlay"), Literal("NewVial")),
         pieces=(
-            Each(f"$at == {UNLOCKED} ? $fixed : $_"),
+            Each(f"$at == {UNLOCKED} ? $fixed : $_", arms="at"),
             f"1 + pow($scale * ({UNLOCKED} - $shift), $power) * pow($growth, {UNLOCKED} - $shift)",
             "$level == 0 ? CustomLists.h.AlchemyVialQTYreq[$_] : $liquid * $_",
             Same("$most > CauldronInfo[4][this._DN4]"),

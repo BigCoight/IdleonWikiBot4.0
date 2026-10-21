@@ -55,6 +55,6 @@ class ClamworksScurgeUpgradeRepo(Repository[ClamworksScurgeUpgrade]):
                     level_required=round(levels["ScurgeUpg_LvREQ"].run(index, 0)),
                 )
             except (ValueError, RuleRefused) as error:
-                self.version.problem(f"Scurgeworks upgrade {index}: {error}")
+                self.refused(f"Scurgeworks upgrade {index}", error)
                 continue
             self.add(str(index), upgrade)

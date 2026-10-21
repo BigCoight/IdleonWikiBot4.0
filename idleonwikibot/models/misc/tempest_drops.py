@@ -11,6 +11,9 @@ from idleonwikibot.models.types import Numeric
 class DustRange(Model):
     """From ``start`` coins the dust type is ``⌊coins / per⌋ % modulo``, at most ``most``."""
 
+    class Meta:
+        whole = True
+
     start: float
     per: float
     modulo: int

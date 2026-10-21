@@ -1,19 +1,28 @@
-# Task W80 — Version history under every generated table
+# Task W80 — A History section on every entity and system page
 
-**Model:** Sonnet 5.5 · **Size:** M
+**Model:** Opus · **Size:** L
 
-**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its "Code that lasts" section above all. **Lean**: fewest calls, batched scripts, short reports.
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its "Code that lasts" section above all. **Lean**: fewest calls, batched scripts, short reports. This task may change the bot's changelog code, subjects and modules: it fixes both sides.
 
 ## Source
 
-The maintainer, 2026-10-21: version history on each page, the **whole** history, drawn from the changelog the bot makes, as a per-system slice (the changelog transposed: one page per system across every build). Starts after W79 has put the stable row key in the changelog data and backfilled the builds.
+The maintainer, 2026-10-21, with two references: Genshin Impact's "Change History" (version → nested bullets) and the Terraria wiki's "History" (per version, one line per change, "Introduced" last). Answers:
+
+- **Where**: a History section on entity pages (an item, enemy, talent, NPC: changes to that one thing) and on system pages (Spelunking, Arcade: its tables' changes, grouped by table). Added automatically through the infobox and `Module:GameTable`, with no article edits.
+- **Detail**: every **changed** field, before → after. Not every new field: a new table or new rows are one line ("Table Jade Emporium added", "12 rows added") linking to the changelog page. Long histories need smart compacting, pagination or collapsing so they fit.
+- **Introduced**: the first archived build holding the row, as "Introduced"; rows already in the earliest archived build show "Introduced: before 1.00".
+- The full changelog (`Changelog/<build>`) is linked for more.
 
 ## The work
 
-1. **The slice**: when the bot writes `Module:Changelog/<build>/data.json`, it also writes one history page per system, `Module:Changelog/history/<area>/<system>/data.json`: every build that changed that system, newest first, each with its rows' changes keyed by row. Built from the same changelog data (no second diff), rewritten whole on each update; the backfill writes them for every build. Measure the largest system's page against the 2 MB cap; one that would pass it is split by row range.
-2. **A `Module:GameTable` option**: under a generated table, a collapsed "Version history" box listing every build that changed the table's system, newest first; each build folds to its rows' changes (field before → after, new rows, removed rows struck through), matched by row key, with a link to `Changelog/<build>#<system anchor>`. A page loads only the slices of the systems it draws. Every bot table gets it from its subject's place, with no article edit.
-3. Measured on Spelunking and Alchemy (render time, post-expand bytes) before publishing; the fold carries the ▾/▸ arrow as GameTable's sections draw it; checked at 375 px and desktop.
+1. **Design first, agreed before building wide** (as W79 did): on 1.23's real data, sandbox mock-ups of an item page, a talent page, Arcade and Spelunking (the largest), at 375 px and desktop, with the compacting rule (e.g. newest versions open, older folded; a cap per version with "…and N more"; a table folded per system). The maintainer may redesign; change until agreed.
+2. **The slice**: when the bot writes `Module:Changelog/<build>/data.json`, it also writes per-system history pages (`Module:Changelog/history/<area>/<system>/data.json`): every build that changed that system, newest first, rows keyed by the stable row key (W79), with each row's introducing build. Built from the changelog data only, rewritten whole on each update; W84's backfill writes them for every build. Split by row range where one passes the 2 MB cap.
+3. **Entities across systems**: an entity page's history gathers its rows from every system that keys rows by it (an item's own row, its recipes, its drops), through the places and keys the repositories declare, never a hand list.
+4. **The drawing**: one function in `Module:Changelog` drawing a History section for a page (entity or system), called by the infobox modules and by `Module:GameTable` once per page, loading only the slices the page needs; measured on Spelunking and Alchemy (render time, post-expand bytes) before publishing.
+5. Sends with a dry run and the maintainer's go; the infobox and GameTable changes built on their live text.
+
+Runs before or beside W84: W84's backfill fills the same slices for older builds; agree the slice's shape here first so W84 writes it.
 
 ## Acceptance
 
-Every generated table's box shows its system's whole history, renders under the include cap on the largest pages, and needs no article edit; the slices are rewritten by the update from the changelog data alone. **CHECK, DON'T RECALL.**
+Agreed design live on the sandbox, then every entity and system page carries its History from the slices, every changed field listed, compacted to fit the include cap on the largest pages, introduced lines from the archive. **CHECK, DON'T RECALL.**

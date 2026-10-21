@@ -37,33 +37,33 @@ def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
 
 
 def _rows(subject: type[Subject], table: str, version: Version) -> list[dict[str, Any]]:
-    payload = json.loads(subject(Source.for_version(version), "1.22").page().text)
+    payload = json.loads(subject(Source.for_version(version), version.version).page().text)
     rows: list[dict[str, Any]] = payload["_tables"][table]["rows"]
     return rows
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
     payload: dict[str, Any] = json.loads(
-        builder(Source.for_version(version), "1.22").text
+        builder(Source.for_version(version), version.version).text
     )
     return payload
 
 
-def test_bonus_ballot_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _rows(BonusBallot, "bonuses", extracted("1.22"))
+def test_bonus_ballot(cut: Callable[..., Version]) -> None:
+    bonuses = _rows(BonusBallot, "bonuses", cut())
     # Entry 0 is a copy of entry 1 the ballot never offers.
     assert [one["number"] for one in bonuses][:2] == [1, 2]
     assert len(bonuses) == 34
 
 
-def test_multi_meritocracy_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _rows(MultiMeritocracy, "bonuses", extracted("1.22"))
+def test_multi_meritocracy(cut: Callable[..., Version]) -> None:
+    bonuses = _rows(MultiMeritocracy, "bonuses", cut())
     assert len(bonuses) == 27
     assert (bonuses[0]["number"], bonuses[0]["bonus"]) == (1, 700)
 
 
-def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_equinox(cut: Callable[..., Version]) -> None:
+    version = cut()
     rows = {table: _rows(Equinox, table, version) for table in ("upgrades", "dreams", "nightmares")}
     assert len(rows["upgrades"]) == 14
     # The game's one list of challenges, drawn as dreams to position 36 and
@@ -75,15 +75,15 @@ def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert (str(first.name), first.max_level) == ("Equinox Dreams", 5)
 
 
-def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
-    assert len(_rows(WeeklyBattles, "tasks", extracted("1.22"))) == 25
-    kinds = [one["type"] for one in _rows(WeeklyBattles, "actions", extracted("1.22"))]
+def test_weekly_battles(cut: Callable[..., Version]) -> None:
+    assert len(_rows(WeeklyBattles, "tasks", cut())) == 25
+    kinds = [one["type"] for one in _rows(WeeklyBattles, "actions", cut())]
     assert [kinds.count(kind) for kind in ("ATTACK", "BUFF", "MISC")] == [9, 8, 5]
 
 
-def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
+def test_guilds(cut: Callable[..., Version]) -> None:
     # The bonuses' calculator boxes are drawn by the module, from the table it reads.
-    page = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)
+    page = json.loads(Guilds(Source.for_version(build := cut()), build.version).page().text)
     bonuses = expanded(page["_tables"]["bonuses"])
     assert len(bonuses) == 18
     # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
@@ -102,16 +102,16 @@ def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert "screenText" not in bonuses[1] and "inverseCurve" not in bonuses[1]
 
 
-def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None:
-    upgrades = _rows(UpgradeVault, "upgrades", extracted("1.22"))
+def test_upgrade_vault(cut: Callable[..., Version]) -> None:
+    upgrades = _rows(UpgradeVault, "upgrades", cut())
     assert len(upgrades) == 90
     # Needing no upgrades first, it is there initially; the Potluck bundle raises its own 500 by 10.
     assert (upgrades[0]["name"], upgrades[0]["own_max_level"], upgrades[0]["max_level"], upgrades[0]["requires"]) == (
         "Bigger Damage", 500, 510, None)
 
 
-def test_class_systems_on_build_122(extracted: Callable[[str], Version]) -> None:
-    version = extracted("1.22")
+def test_class_systems(cut: Callable[..., Version]) -> None:
+    version = cut()
     grim = _rows(Grimoire, "upgrades", version)
     tess = _rows(Tesseract, "upgrades", version)
     # The Tesseract's four unwritten slots (These pages are missing...) are left out of 63.

@@ -60,24 +60,24 @@ def test_a_growth_of_another_shape_is_refused() -> None:
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Loader:
-    return Loader.for_version(extracted("1.23"))
+def build(cut: Callable[..., Version]) -> Loader:
+    return Loader.for_version(cut())
 
 
-def test_build_123_lists_every_row(build: Loader) -> None:
+def test_lists_every_row(build: Loader) -> None:
     assert len(build.get(MenagerieMissionRepo).by_key) == 33
     assert len(build.get(MenagerieUnlockRepo).by_key) == 25
     assert len(build.get(MenagerieBoostRepo).by_key) == 25
 
 
-def test_build_123_missions_rise_a_step_a_claim(build: Loader) -> None:
+def test_missions_rise_a_step_a_claim(build: Loader) -> None:
     first = build.get(MenagerieMissionRepo).by_key["0"]
     # The screen at 8 claims: "Reach a Total Account LV of 20,000".
     assert (first.base, first.step) == (4000, 2000)
     assert first.base + first.step * 8 == 20000
 
 
-def test_build_123_unlocks_cost_as_the_screen_shows(build: Loader) -> None:
+def test_unlocks_cost_as_the_screen_shows(build: Loader) -> None:
     unlocks = build.get(MenagerieUnlockRepo).as_list
     assert [one.cost for one in unlocks[:5]] == [10, 27, 82, 259, 793]
     assert [one.rank for one in unlocks[5:10]] == [6, 7, 9, 11, 13]
@@ -87,7 +87,7 @@ def test_build_123_unlocks_cost_as_the_screen_shows(build: Loader) -> None:
     assert unlocks[6].odds == 5000
 
 
-def test_build_123_boosts_cost_as_the_screen_shows(build: Loader) -> None:
+def test_boosts_cost_as_the_screen_shows(build: Loader) -> None:
     boosts = build.get(MenagerieBoostRepo).as_list
     # The screen: Lv 2 costs 31, Lv 1 costs 32, then 37, 100 and 253 at Lv 0.
     shown = [(0, 2), (1, 1), (2, 0), (3, 0), (4, 0)]
@@ -99,7 +99,7 @@ def test_build_123_boosts_cost_as_the_screen_shows(build: Loader) -> None:
     assert [one.rank for one in boosts[4:8]] == [5, 6, 8, 10]
 
 
-def test_build_123_ranks_take_the_shells_the_rule_gives(build: Loader) -> None:
+def test_ranks_take_the_shells_the_rule_gives(build: Loader) -> None:
     ranks = build.get(MenagerieRankRepo).as_list
     assert [one.shells for one in ranks[:4]] == [1, 2, 2, 3]
     assert (ranks[8].shells, ranks[10].shells, ranks[22].shells, ranks[45].shells) == (4, 5, 8, 14)
@@ -108,8 +108,8 @@ def test_build_123_ranks_take_the_shells_the_rule_gives(build: Loader) -> None:
     assert ranks[3].total_shells == 1 + 2 + 2
 
 
-def test_build_123_page(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
+def test_page(cut: Callable[..., Version]) -> None:
+    page = json.loads(Menagerie(Source.for_version(build := cut()), build.version).page().text)
     tables = page["_tables"]
     assert {name: len(one["rows"]) for name, one in tables.items()} == {
         "missions": 33, "unlocks": 25, "boosts": 25, "ranks": 46, "jellies": 6, "jelly_panels": 8,
@@ -130,7 +130,7 @@ def test_build_123_page(extracted: Callable[[str], Version]) -> None:
     assert values["shells_spent_reaching_it_note"] == "the Shells for the next rank, summed over Ranks 0 to Rank - 1"
 
 
-def test_build_123_rank_box_agrees_with_every_rank(build: Loader) -> None:
+def test_rank_box_agrees_with_every_rank(build: Loader) -> None:
     repo = build.get(MenagerieRankRepo)
     outputs = dict(repo.calculator())
     shells, unlocks, boosts = outputs["Shells for the next rank"], outputs["Unlocks open"], outputs["Boosts open"]
@@ -141,7 +141,7 @@ def test_build_123_rank_box_agrees_with_every_rank(build: Loader) -> None:
     assert outputs["Shells spent reaching it"] == f"sumlevels(0, L, {shells})"
 
 
-def test_build_123_jellies_open_with_their_unlocks(build: Loader) -> None:
+def test_jellies_open_with_their_unlocks(build: Loader) -> None:
     from idleonwikibot.repos.world7.menagerie_jelly_repo import MenagerieJellyRepo
 
     jellies = build.get(MenagerieJellyRepo).as_list
@@ -151,7 +151,7 @@ def test_build_123_jellies_open_with_their_unlocks(build: Loader) -> None:
     assert [one.rank for one in jellies] == [4, 6, 9, 15, 19, 41]
 
 
-def test_build_123_jelly_calculators_are_the_games(build: Loader) -> None:
+def test_jelly_calculators_are_the_games(build: Loader) -> None:
     from idleonwikibot.repos.world7.menagerie_jelly_repo import (
         MenagerieJellyPanelRepo,
         MenagerieJellyRepo,
@@ -227,8 +227,8 @@ def test_a_changed_reread_refuses_the_fact(old: bytes, new: bytes) -> None:
         _reread(REREAD.replace(old, new, 1))
 
 
-def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Menagerie(Source.for_version(extracted("1.23")), "1.23").page().text)
+def test_red_jelly_rereads_and_omega_chance(cut: Callable[..., Version]) -> None:
+    page = json.loads(Menagerie(Source.for_version(build := cut()), build.version).page().text)
     red = next(one for one in page["_tables"]["jellies"]["rows"] if one["colour"] == "Red")
     # 100 days kept: multiplier 30, so 10 re-reads of a chapter, and at most 7 are allowed;
     # 1 day: multiplier 1, so 1 re-read, up to 4 with the random 0 to 3 added.
@@ -238,7 +238,7 @@ def test_build_123_red_jelly_rereads_and_omega_chance(extracted: Callable[[str],
     # Each try's chance, as many tries as the longest chapter has bonuses.
     assert red["reread_tries"] == [0.125, 0.375, 0.5, 0.5]
     # The Omega Arcade Ball chance: 1 in 5,000 at none found, 1 in 122,500 at one (before Drop Rarity).
-    unlocks = Source.for_version(extracted("1.23")).repo(MenagerieUnlockRepo)
+    unlocks = Source.for_version(cut()).repo(MenagerieUnlockRepo)
     drop = unlocks.fact(OMEGA_BALL_DROP)
     assert drop is not None and [one.position for one in unlocks.as_list if one.odds is not None] == [drop.unlock]
     chance = page["_tables"]["unlocks"]["values"]["omega_chance"]

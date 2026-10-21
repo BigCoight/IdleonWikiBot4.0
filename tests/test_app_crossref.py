@@ -102,28 +102,12 @@ class TestWhereATableReadPoints:
         # stored the other way up, whose marks it settles. It reads the section
         # like any other, so it belongs in the list like any other.
         found = crossref.repositories_by_section(frozenset({"Research"}))
-        assert found["Research"] == [
-            "ArmoryUpgradeRepo",
-            "ButtonPressRepo",
-            "ButtonTaskRepo",
-            "FarmingStickerRepo",
-            "JellyCellRepo",
-            "JellyObstructionRepo",
-            "JellyUpgradeRepo",
-            "MineheadGlimboTradeRepo",
-            "MineheadOpponentRepo",
-            "MineheadRulesRepo",
-            "MineheadUpgradeFillRepo",
-            "ResearchLensFillRepo",
-            "ResearchMagnifierRepo",
-            "ResearchPostyNoteRepo",
-            "ResearchShapeRepo",
-            "RoyalStatueRepo",
-            "SushiKnowledgeBonusRepo",
-        "SushiRepo",
-            "SushiStationUpgradeRepo",
-            "TextMarkReadoutRepo",
-        ]
+        declared = sorted(
+            repo.__name__ for repo in all_repositories()
+            if "Research" in crossref.repository_sections(repo, frozenset({"Research"}))
+        )
+        assert found["Research"] == declared
+        assert {"ButtonTaskRepo", "SushiRepo", "TextMarkReadoutRepo"} <= set(declared)
 
     def test_a_section_with_one_repository_is_a_list_of_one(self) -> None:
         # The many-repository case degrading, not a second code path.

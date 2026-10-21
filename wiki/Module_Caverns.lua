@@ -366,6 +366,12 @@ local function curved(text, curve)
     return said(text, nil, nil, { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') })
 end
 
+-- A generated note under a cell: what the game shows in place of a number, or its doubling.
+local function generatedNote(note)
+    if not note or note == '' then return '' end
+    return "<br><small>''" .. note .. "''</small>"
+end
+
 local function perLevel(text, value, compounds, dollar)
     if value == nil then return said(text, nil, true) end
     local curve = compounds and { kind = 'power', per = compounds } or { kind = 'add', per = value }
@@ -516,7 +522,7 @@ function p.fountain(frame)
             picture('HoleFountainUpg' .. number .. '_' .. one.index),
             one.name, resource(one.currency), figure(one.baseCost),
             figure(one.costScaling) .. (one.costFormula and T.costs({ formula = one.costFormula }) or ''),
-            T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain'),
+            T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain') .. generatedNote(one.dollarNote),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption,
@@ -534,7 +540,7 @@ function p.cove(frame)
             local cost = written(one.costBase) .. '<sup>LV</sup> + LV'
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
             rows[#rows + 1] = {
-                one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve),
+                one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve) .. generatedNote(one.dollarNote),
                 currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]',
                 cost .. (one.costFormula and T.costs({ formula = one.costFormula,
                     note = 'Before the discounts a save gives.' }) or ''),

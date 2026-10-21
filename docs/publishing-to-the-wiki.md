@@ -10,8 +10,6 @@ the wiki can be restored.
 
 | Page | Written by | Purpose |
 |---|---|---|
-| `Module:PetMart/data.json` | none: drawn from the JSON |
-| `Module:Tournament/data.json` | none: drawn from the JSON |
 | `Module:X/data.json` | the bot | the data, as JSON |
 | `Module:X` | a person, once | reads the JSON, emits one store call per row |
 | `Data:X` | a person, once | invokes the module; fills the table |
@@ -349,7 +347,8 @@ The order of an update, each step started by the maintainer or a worker they sta
    beside the changelog. The text is also in `.claude/context/updates/N-checklist.md` and
    in the app at `/update-checklist`.
 4. Fix models, facts and subjects the checklist names; run its sections again.
-5. Pictures in one `wiki-files` batch, with the maintainer's go.
+5. Pictures in one `wiki-files` batch, with the maintainer's go: the checklist's file
+   names, and the rows' pictures (`wiki-files --pictures`); then `wiki-pictures` again.
 6. Data pages in batches: `wiki-update --changed-only`, the printed diff, the maintainer's
    go per batch, `--upload`; a chain stops at its first failure.
 7. Articles last, one-off edits with a go each.
@@ -375,7 +374,6 @@ sends nothing.
 | `Module:AtomCollider/data.json` | none: drawn from the JSON |
 | `Module:Beanstalk/data.json` | none: drawn from the JSON |
 | `Module:BigFish/data.json` | none: drawn from the JSON |
-| `Module:Stamps/data.json` | none: drawn from the JSON |
 | `Module:BirthdayCard/data.json` | none: drawn from the JSON |
 | `Module:BonusBallot/data.json` | none: drawn from the JSON |
 | `Module:Bonuses/data.json` | none: drawn from the JSON |
@@ -398,13 +396,13 @@ sends nothing.
 | `Module:Dungeons/data.json` | none: drawn from the JSON |
 | `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
 | `Module:Equinox/data.json` | none: drawn from the JSON |
-| `Module:EventShop/data.json` | none: drawn from the JSON |
 | `Module:EventPets/data.json` | none: drawn from the JSON |
 | `Module:Events/data.json` | none: drawn from the JSON |
+| `Module:EventShop/data.json` | none: drawn from the JSON |
 | `Module:Farming/data.json` | none: drawn from the JSON |
 | `Module:Forging/data.json` | none: drawn from the JSON |
-| `Module:Gallery/data.json` | none: drawn from the JSON |
 | `Module:FriendBonuses/data.json` | none: drawn from the JSON |
+| `Module:Gallery/data.json` | none: drawn from the JSON |
 | `Module:Gaming/data.json` | none: drawn from the JSON |
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:Glyphs/data.json` | none: read by Module:GameTable to draw the game's glyphs |
@@ -418,7 +416,9 @@ sends nothing.
 | `Module:ItemUses/data.json` | `ItemUses` |
 | `Module:JellyOperator/data.json` | none: drawn from the JSON |
 | `Module:Killroy/data.json` | none: drawn from the JSON |
+| `Module:Lab Rotation/data.json` | none: drawn from the JSON |
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
+| `Module:Leaderboards/data.json` | none: drawn from the JSON |
 | `Module:LegendTalents/data.json` | none: drawn from the JSON |
 | `Module:LimitedSpecials/data.json` | none: drawn from the JSON |
 | `Module:MasterclassDrops/data.json` | none: drawn from the JSON |
@@ -431,6 +431,8 @@ sends nothing.
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Obols/data.json` | none: drawn from the JSON |
 | `Module:Orion/data.json` | none: drawn from the JSON |
+| `Module:PackMule/data.json` | none: drawn from the JSON |
+| `Module:PetMart/data.json` | none: drawn from the JSON |
 | `Module:Poppy/data.json` | none: drawn from the JSON |
 | `Module:PortalRequirements/data.json` | none: drawn from the JSON |
 | `Module:PostOffice/data.json` | none: drawn from the JSON |
@@ -438,30 +440,32 @@ sends nothing.
 | `Module:RandomEvents/data.json` | none: drawn from the JSON |
 | `Module:Research/data.json` | none: drawn from the JSON |
 | `Module:RoyalArmory/data.json` | `RoyalArmory` |
+| `Module:RoyalGuardian/data.json` | none: drawn from the JSON |
 | `Module:SailingShips/data.json` | none: drawn from the JSON |
 | `Module:SaltLick/data.json` | none: drawn from the JSON |
 | `Module:SetBonuses/data.json` | none: drawn from the JSON |
+| `Module:SkeletonKey/data.json` | none: drawn from the JSON |
 | `Module:Skilling/data.json` | none: drawn from the JSON |
 | `Module:SkillMastery/data.json` | none: drawn from the JSON |
-| `Module:SkeletonKey/data.json` | none: drawn from the JSON |
 | `Module:Sneaking/data.json` | none: drawn from the JSON |
 | `Module:Spelunking/data.json` | `SpelunkingAmber`, `SpelunkingChapters`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingRocks`, `SpelunkingShop`, `SpelunkingTunnels` |
+| `Module:Stamps/data.json` | none: drawn from the JSON |
 | `Module:StarSigns/data.json` | none: drawn from the JSON |
 | `Module:Summoning/data.json` | none: drawn from the JSON |
 | `Module:SushiStation/data.json` | `Sushi`, `SushiUpgrades` |
-| `Module:TalentBookLibrary/data.json` | none: drawn from the JSON |
 | `Module:Talent/data.json` | `Talents` |
+| `Module:TalentBookLibrary/data.json` | none: drawn from the JSON |
 | `Module:TalentTab/data.json` | `TalentTabs` |
 | `Module:Tasks/data.json` | none: drawn from the JSON |
 | `Module:Tesseract/data.json` | none: drawn from the JSON |
 | `Module:TheRift/data.json` | none: drawn from the JSON |
 | `Module:Tome/data.json` | `Tome` |
+| `Module:Tournament/data.json` | none: drawn from the JSON |
 | `Module:Trapping/data.json` | none: drawn from the JSON |
 | `Module:UpgradeVault/data.json` | none: drawn from the JSON |
+| `Module:Vendors/data.json` | none: drawn from the JSON |
 | `Module:WeeklyBattles/data.json` | none: drawn from the JSON |
 | `Module:WindWalker/data.json` | none: drawn from the JSON |
-| `Module:RoyalGuardian/data.json` | none: drawn from the JSON |
-| `Module:Vendors/data.json` | none: drawn from the JSON |
 | `Module:Worlds/data.json` | none: drawn from the JSON |
 | `Module:Worship/data.json` | none: drawn from the JSON |
 | `Module:ZenithMarket/data.json` | none: drawn from the JSON |

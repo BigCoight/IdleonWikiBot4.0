@@ -60,8 +60,8 @@ def test_a_bonus_is_worth_what_the_game_computes() -> None:
     assert worth(curve, 100, 90000) == worth(curve, 100, 30000)
 
 
-def test_each_bonus_is_dated_by_the_builds_that_offered_it(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(FriendBonuses(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_each_bonus_is_dated_by_the_builds_that_offered_it(cut: Callable[..., Version]) -> None:
+    page = json.loads(FriendBonuses(Source.for_version(build := cut()), build.version).page().text)
     rows = {one["name"]: one for one in page["_tables"]["bonuses"]["rows"]}
     assert (rows["Total Damage"]["from"], rows["Total Damage"].get("until")) == ("2025-11-06", None)
     assert (rows["Extra Kills"]["from"], rows["Extra Kills"]["from_build"]) == ("2026-06-21", "1.19")

@@ -34,7 +34,7 @@ class IslandExpeditionFacts(Repository[IslandExpedition]):
         try:
             by_unlocked = [self._costs(rule, unlocked) for unlocked in range(len(names))]
         except RuleRefused as error:
-            self.version.problem(f"{ISLAND_EXPEDITIONS.name}: {error}")
+            self.refused(f"{ISLAND_EXPEDITIONS.name}", error)
             return
         for index, name in enumerate(names):
             try:

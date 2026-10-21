@@ -34,7 +34,7 @@ def test_no_such_run_is_refused() -> None:
         read(f"{SIGNS}.h.The_Buff_Guy=1;")
 
 
-def test_four_signs_start_unlocked(extracted: Callable[[str], Version]) -> None:
-    signs = StarSignRepo.load(extracted("1.22")).as_list
+def test_four_signs_start_unlocked(cut: Callable[..., Version]) -> None:
+    signs = StarSignRepo.load(cut()).as_list
     assert sorted(str(one.name).replace("_", " ") for one in signs if one.starts_unlocked) == [
         "Flexo Bendo", "The Book Worm", "The Buff Guy", "The Fuzzy Dice"]

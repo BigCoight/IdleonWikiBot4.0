@@ -20,9 +20,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from idleonwikibot.core.wiki.bonus_pictures import loose
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.notes import NoteCall, note_calls
+from idleonwikibot.core.wiki.picture_index import loose
 from idleonwikibot.core.wiki.update_checks import read_in_batches
 
 #: The templates a bonus list is drawn by.

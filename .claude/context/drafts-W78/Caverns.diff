@@ -1,0 +1,21 @@
+--- Module:Caverns
++++ Module:Caverns (draft)
+@@ -368,2 +368,8 @@
+ 
++-- A generated note under a cell: what the game shows in place of a number, or its doubling.
++local function generatedNote(note)
++    if not note or note == '' then return '' end
++    return "<br><small>''" .. note .. "''</small>"
++end
++
+ local function perLevel(text, value, compounds, dollar)
+@@ -518,3 +524,3 @@
+             figure(one.costScaling) .. (one.costFormula and T.costs({ formula = one.costFormula }) or ''),
+-            T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain'),
++            T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain') .. generatedNote(one.dollarNote),
+         }
+@@ -536,3 +542,3 @@
+             rows[#rows + 1] = {
+-                one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve),
++                one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve) .. generatedNote(one.dollarNote),
+                 currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]',

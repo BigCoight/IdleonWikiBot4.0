@@ -4,13 +4,16 @@ from __future__ import annotations
 
 from functools import partial
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.run_rule import (
+    ReadsSave,
+    player_state,
+    run_rule,
+)
 from idleonwikibot.facts.world7.legend_talent_fills import LEGEND_TALENT_FILLS
-from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+from idleonwikibot.repos.screen_fill import FORMATTING, fitted, number_part
 
 SECTION = "LegendTalents"
 
@@ -38,11 +41,8 @@ class LegendTalentFillRepo(Repository[LegendTalentFill]):
         for index, expression in fills.dollar.items():
             at = int(index)
             per = float(talents[at][PER_LEVEL]) if at < len(talents) else 0.0
-            try:
-                found = fit_level_curve(partial(_run, number_part(expression), per))
-            except RuleRefused:
-                found = None
-            self.add(index, LegendTalentFill(index=at, curve=found))
+            one = fitted(self, f"talent {at}", partial(_run, number_part(expression), per))
+            self.add(index, LegendTalentFill(index=at, curve=one.curve, shows=one.shows))
 
 
 def _run(expression: str, per: float, level: int) -> float:
@@ -51,7 +51,11 @@ def _run(expression: str, per: float, level: int) -> float:
     Raises:
         RuleRefused: The expression reads the player, or returns no number.
     """
-    value = run_rule(expression, bindings={"this._DN1": per * level, **FORMATTING})
+    value = run_rule(expression, bindings={
+        "this._DN1": per * level,
+        **FORMATTING,
+        **player_state("the player's own totals", "WorkbenchStuff(...)", "Thingies(...)"),
+    })
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)

@@ -5,21 +5,36 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.run_rule import (
+    ReadsSave,
+    RuleRefused,
+    player_states,
+    run_rule,
+)
 from idleonwikibot.facts.world7.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
 from idleonwikibot.facts.world7.table_rules import JELLY_OPERATION_RULES
-from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+from idleonwikibot.repos.screen_fill import FORMATTING, fitted, number_part
+from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
+from idleonwikibot.repos.world7.menagerie_doublers import doubled_by, doubler_names
 
 SECTION = "JellyUPG"
 
 #: The row of the save that holds each upgrade's level: ``Research[17][row]``.
 LEVEL = section_index("Research", "JellyUpgradeFillLevel")
 
+
+#: The ``JellyOperation`` branches a fill reads that are the player's own state, each with what the screen shows.
+STATE = player_states({
+    "SlotPurchasesLeft": "the slots the operation has left to buy",
+    "EXPMulti": "the operation's EXP multiplier",
+    "CurrencyMulti": "the operation's currency multiplier",
+    "CellLV_tot": "the operation's cell levels added up",
+    "BloodcellDaily": "the blood cells the operation gains a day",
+})
 
 class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     """One row per upgrade the screen fills ``$`` for, keyed by its row.
@@ -35,23 +50,23 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     sections = (SECTION,)
     place = Place("Jelly Operation", plumbing=True)
 
+    boosts: MenagerieBoostRepo
+
     def build(self) -> None:
         fills = self.fact(JELLY_UPGRADE_FILLS)
         rules = self.rules(JELLY_OPERATION_RULES)
         if fills is None or rules is None:
             return
         upgrades = self.section(SECTION)
+        found = {}
         for row, expression in fills.dollar.items():
-            number = int(row)
-            if number >= len(upgrades):
-                continue
-            try:
-                found = fit_level_curve(
-                    partial(_run, number_part(expression), rules, upgrades, number)
-                )
-            except RuleRefused:
-                found = None
-            self.add(row, JellyUpgradeFill(row=number, curve=found))
+            if int(row) < len(upgrades):
+                found[row] = fitted(self, f"row {row}", partial(_run, number_part(expression), rules, upgrades, int(row)))
+        doublers = doubler_names(self, self.boosts) if any(one.filled for one in found.values()) else {}
+        for row, one in found.items():
+            self.add(row, JellyUpgradeFill(
+                row=int(row), curve=one.curve, shows=one.shows, doubled_by=doubled_by(one.filled, doublers) if one.curve else None,
+            ))
 
 
 def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> float:
@@ -69,6 +84,8 @@ def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> fl
     }
 
     def jelly(name: Any, t: Any = 0, i: Any = 0, *_: Any) -> Any:
+        if name in STATE:
+            raise STATE[name].refuse(f"JellyOperation({name!r})")
         if name not in rules:
             raise RuleRefused(f"JellyOperation({name!r}) reads the operation's state")
         return rules[name].run(t, i, bindings=bindings)
@@ -76,5 +93,5 @@ def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> fl
     bindings["JellyOperation(...)"] = jelly
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)

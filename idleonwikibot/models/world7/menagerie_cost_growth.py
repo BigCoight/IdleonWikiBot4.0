@@ -21,6 +21,9 @@ class MenagerieCostGrowth(Model):
     its base, among the other terms of ``MenagerieStuff("Cost", 2, i)``.
     """
 
+    class Meta:
+        whole = True
+
     groups: list[MenagerieCostGrowthGroup]
     otherwise: Numeric
 

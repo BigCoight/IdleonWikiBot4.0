@@ -53,6 +53,6 @@ class GiantMonsterChanceRepo(Repository[GiantMonsterChance]):
             try:
                 chance = rules[RULE].run(bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{GIANT_MOB.name}: {error}")
+                self.refused(f"{GIANT_MOB.name}", error)
                 return
             self.add(str(spawned), GiantMonsterChance(spawned=spawned, chance=chance))

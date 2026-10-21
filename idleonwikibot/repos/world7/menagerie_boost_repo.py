@@ -70,6 +70,6 @@ class MenagerieBoostRepo(Repository[MenagerieBoost]):
                     first_cost=round(at(formula, 0)),
                 )
             except (ValueError, RuleRefused) as error:
-                self.version.problem(f"Menagerie boost {position}: {error}")
+                self.refused(f"Menagerie boost {position}", error)
                 continue
             self.add(str(position), one)

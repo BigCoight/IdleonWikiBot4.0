@@ -101,7 +101,7 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                 tiers = _tiers(fact, len(rows))
                 bonuses = self._bonuses(fact, rows)
             except RuleRefused as error:
-                self.version.problem(f"{type(self).__name__}: {error}")
+                self.refused("its rule", error)
         for index, raw in enumerate(rows):
             try:
                 drops = str(raw[DROPS]) != "0"
@@ -138,7 +138,7 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
             try:
                 found[offer] = _bonus(rule, shown, fact, str(rows[offer][DESCRIPTION]))
             except RuleRefused as error:
-                self.version.problem(f"{type(self).__name__}: offer {offer}: {error}")
+                self.refused(f"offer {offer}", error)
         return found
 
 

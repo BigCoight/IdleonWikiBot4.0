@@ -28,8 +28,17 @@ from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name
-from idleonwikibot.facts.shapes.holes import Int, Named, Number, Strings, Text, Words
+from idleonwikibot.facts.shapes.holes import (
+    HoleType,
+    Int,
+    Named,
+    Number,
+    Strings,
+    Text,
+    Words,
+)
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos.places import Place
 
@@ -46,7 +55,9 @@ def _record(holes: dict[str, Any]) -> Record:
         "legend_talents": {
             str(square): [int(one) for one in listed]
             for listed, square in zip(
-                holes["talents"] + holes["last_talents"], holes["raising"] + holes["last_raising"], strict=True
+                holes["talents"] + holes.get("last_talents", []),
+                holes["raising"] + holes.get("last_raising", []),
+                strict=True,
             )
         },
         "arctis": {
@@ -60,57 +71,82 @@ def _record(holes: dict[str, Any]) -> Record:
             "unlock": holes["menagerie_unlock"],
             "levels": holes["menagerie_levels"],
             "talents": [int(one) for one in holes["menagerie_talents"]],
-        },
+        } if "menagerie_unlock" in holes else None,
         "width": holes["width"],
         "size": holes["last"] + 1,
     }
 
 
+#: The grid's screen and ResearchStuff read the squares' list; the Legend
+#: Talents' Max LV is its own rule.
+ANCHOR = (Name("ResGridSquares"), Literal("LegendTalent_MaxLV"))
+DOLLARS = Each("$at == $scaled ? Research[0][$at] * $scale : $_")
+ARCTIS = (
+    Same(
+        "this._GenINFO[1] == $square && (Companions($companion) == 1"
+        ' ? $_ = $_.replace($_, "<", $owned) : $_ = $_.replace($_, "<", $other))'
+    ),
+    Same("min(1, Companions($companion) * Research[0][$square]) * $all_bonus"),
+    Same("$cell % $width != 0 && Research[0][max(0, min($last, round($cell - 1)))] >= 1 && $_"),
+)
+HOLES: dict[str, HoleType] = {
+    "at": Named(),
+    "scaled": SQUARES,
+    "scale": Number(1, 1e6),
+    "talents": Strings(),
+    "raising": SQUARES,
+    "square": SQUARES,
+    "companion": Int(0, 9999),
+    "owned": Text(),
+    "other": Text(),
+    "all_bonus": Int(1, 1000),
+    "cell": Named(),
+    "width": Int(2, 1000),
+    "last": SQUARES,
+}
+
 RESEARCH_GRID_FILLS = Fact(
     name="research_grid_fills",
     at=WHOLE_FILE,
     about="what Research's grid squares are filled with",
-    read=Pieces(
-        # The grid's screen and ResearchStuff read the squares' list; the
-        # Legend Talents' Max LV is its own rule.
-        anchor=(Name("ResGridSquares"), Literal("LegendTalent_MaxLV")),
-        pieces=(
-            Each("$at == $scaled ? Research[0][$at] * $scale : $_"),
-            Each('$_.contains($talents, "" + $_) ? $_ = floor(ResearchStuff("Grid_Bonus", $raising, 1) + $_) : $_'),
-            Each('$_.contains($last_talents, "" + $_) && $_ = floor(ResearchStuff("Grid_Bonus", $last_raising, 1) + $_)'),
-            Same(
-                '$_.contains($menagerie_talents.split(" "), "" + $_) && MenagerieStuff("UnlockOwned", $menagerie_unlock, 0) == 1'
-                " && $_ = floor($menagerie_levels + $_)"
+    read=Variants((
+        # Each Legend Talent arm assigns, the last with no else, and the
+        # Menagerie raises nine more (1.23 on).
+        Pieces(
+            anchor=ANCHOR,
+            pieces=(
+                DOLLARS,
+                Each('$_.contains($talents, "" + $_) ? $_ = floor(ResearchStuff("Grid_Bonus", $raising, 1) + $_) : $_'),
+                Each('$_.contains($last_talents, "" + $_) && $_ = floor(ResearchStuff("Grid_Bonus", $last_raising, 1) + $_)'),
+                Same(
+                    '$_.contains($menagerie_talents.split(" "), "" + $_)'
+                    ' && MenagerieStuff("UnlockOwned", $menagerie_unlock, 0) == 1'
+                    " && $_ = floor($menagerie_levels + $_)"
+                ),
+                *ARCTIS,
             ),
-            Same(
-                "this._GenINFO[1] == $square && (Companions($companion) == 1"
-                ' ? $_ = $_.replace($_, "<", $owned) : $_ = $_.replace($_, "<", $other))'
-            ),
-            Same("min(1, Companions($companion) * Research[0][$square]) * $all_bonus"),
-            Same("$cell % $width != 0 && Research[0][max(0, min($last, round($cell - 1)))] >= 1 && $_"),
+            holes={
+                **HOLES,
+                "last_talents": Strings(),
+                "last_raising": SQUARES,
+                "menagerie_talents": Words(),
+                "menagerie_unlock": Int(0, 99),
+                "menagerie_levels": Int(1, 999),
+            },
+            record=_record,
         ),
-        holes={
-            "at": Named(),
-            "scaled": SQUARES,
-            "scale": Number(1, 1e6),
-            "talents": Strings(),
-            "raising": SQUARES,
-            "last_talents": Strings(),
-            "last_raising": SQUARES,
-            "menagerie_talents": Words(),
-            "menagerie_unlock": Int(0, 99),
-            "menagerie_levels": Int(1, 999),
-            "square": SQUARES,
-            "companion": Int(0, 9999),
-            "owned": Text(),
-            "other": Text(),
-            "all_bonus": Int(1, 1000),
-            "cell": Named(),
-            "width": Int(2, 1000),
-            "last": SQUARES,
-        },
-        record=_record,
-    ),
+        # Each Legend Talent arm gives the raised level.
+        Pieces(
+            anchor=ANCHOR,
+            pieces=(
+                DOLLARS,
+                Each('$_.contains($talents, "" + $_) ? floor(ResearchStuff("Grid_Bonus", $raising, 1) + $_) : $_'),
+                *ARCTIS,
+            ),
+            holes=HOLES,
+            record=_record,
+        ),
+    )),
     gives=ResearchGridFills,
     publish=OneRow("grid", place=Place("Research")),
 )

@@ -23,7 +23,6 @@ marks and all; the module fills them.
 
 from __future__ import annotations
 
-import dataclasses
 import re
 from collections import defaultdict
 from collections.abc import Callable
@@ -35,6 +34,10 @@ from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, scaling_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.picture_index import PictureIndex
+from idleonwikibot.core.wiki.row_patterns import cased as _cased
+from idleonwikibot.core.wiki.row_patterns import field_at as _field
+from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.common.level_curve import LevelCurve
@@ -60,7 +63,6 @@ class System:
     page: str = ""
     name: str = "{name}"
     case: str = ""
-    icon: str = ""
     curve: str = ""
     counter: str = "level"
     #: Added to the level the box reads before the curve is run, where the row
@@ -71,12 +73,6 @@ class System:
     #: The heading a grouped list puts the system under: the family of the
     #: place's area (World 2, Equipment) where left out.
     family: str = ""
-    #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
-    #: row, ``{field+1}`` its number plus one, ``{#i}`` its place from 0,
-    #: ``{#n}`` from 1. ``words`` maps a field's value to the word the file
-    #: name uses (a bubble's cauldron to its colour).
-    picture: str = ""
-    words: dict[str, dict[str, str]] = dataclasses.field(default_factory=dict)
     #: Where a curve is a number a level, the field holding what it starts from.
     base: str = ""
     #: The curve ``}`` stands for where the row has one of its own (a talent's
@@ -145,34 +141,6 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
     return systems, types
 
 
-def _field(row: Any, path: str, slot: int | None) -> Any:
-    """The value at ``path`` in an exported row; ``[]`` takes the slot's entry,
-    ``[n]`` entry ``n`` (a building's ``bonusIncrement[0]``)."""
-    value = row
-    for part in path.split("."):
-        name, _, index = part.partition("[")
-        if not isinstance(value, dict) or name not in value:
-            return None
-        value = value[name]
-        if index:
-            at = slot if index == "]" else int(index.rstrip("]"))
-            if not isinstance(value, list) or at is None or at >= len(value):
-                return None
-            value = value[at]
-    return value
-
-
-def _cased(text: str) -> str:
-    """The game's capitals and underscores as the wiki writes a name."""
-    words = text.replace("_", " ").split()
-    return " ".join(word.capitalize() if word.isupper() and len(word) > 1 else word
-                     for word in words)
-
-
-#: The game's blank in a text column: nothing is written there.
-BLANK = "_"
-
-
 def _paged(source: Source, system: System, place: int | None, label: str) -> str:
     """The system's label with the page its row sits on, where the system names its pages."""
     by_name = {one.__name__: one for one in all_repositories()}
@@ -185,80 +153,9 @@ def _paged(source: Source, system: System, place: int | None, label: str) -> str
     return f"{label} ({system.pages[page]})"
 
 
-def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
-            words: dict[str, dict[str, str]] | None = None) -> str:
-    """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry; a
-    ``words`` mapping applied; ``+1`` its number plus one), ``{#i}``/``{#n}``
-    its place, and ``{#a}`` the amount's mark."""
-    def fill(part: str) -> str:
-        field, _, rest = part.partition("}")
-        if field == "#i":
-            return str(place) + rest
-        if field == "#n":
-            return str(place + 1) + rest
-        if field == "#a":
-            return "{" + rest
-        plus = field.endswith("+1")
-        name = field[:-2] if plus else field
-        value = _field(row, name, slot)
-        if value is None or value == BLANK:
-            return rest
-        if plus:
-            return str(int(float(value)) + 1) + rest
-        return (words or {}).get(name, {}).get(str(value), str(value)) + rest
-
-    pieces = pattern.split("{")
-    return pieces[0] + "".join(fill(one) for one in pieces[1:])
-
-
 def _named(system: System, row: dict[str, Any], key: str, slot: int | None = None) -> str:
     name = _filled(system.name, row, 0, slot).strip() or key
     return _cased(name) if system.case == "title" else name
-
-
-def picture_names(system: System, row: dict[str, Any], place: int) -> list[str]:
-    """The wiki files a row's picture could be, in the order its system prefers them
-    (``picture`` holds one pattern, or several joined by ``|``)."""
-    names = []
-    for pattern in system.picture.split("|"):
-        name = _filled(pattern.strip(), row, place, words=system.words)
-        stem, dot, suffix = name.rpartition(".")
-        if system.case == "title":
-            stem = _cased(stem)
-        names.append(f"{stem}{dot}{suffix}" if dot else name)
-    return [one for one in names if one]
-
-
-def picture_name(system: System, row: dict[str, Any], place: int) -> str:
-    """The wiki file a row's picture would be, by its system's naming; "" for none."""
-    return next(iter(picture_names(system, row, place)), "")
-
-
-def held_picture_of(system: System, row: dict[str, Any], place: int) -> str:
-    """The first of a row's candidate pictures the wiki holds, or ""."""
-    return next((found for one in picture_names(system, row, place) if (found := held_picture(one))), "")
-
-
-@cache
-def wiki_pictures() -> frozenset[str]:
-    """The picture files ``overrides/wiki/bonus_pictures.toml`` records the wiki holds."""
-    held = load("bonus_pictures")
-    return frozenset(str(one) for one in [*held.get("files", []), *held.get("aliases", {}).values()])
-
-
-@cache
-def _aliases() -> dict[str, str]:
-    """A system's name for a picture, to the wiki file that differs from it only
-    in case or punctuation (``bonus_pictures.toml``'s ``aliases``)."""
-    return {str(name): str(file) for name, file in load("bonus_pictures").get("aliases", {}).items()}
-
-
-def held_picture(name: str) -> str:
-    """The wiki file a picture name stands for: itself where the wiki holds it,
-    the file it differs from only in case or punctuation, or ""."""
-    if name in _aliases():
-        return _aliases()[name]
-    return name if name in wiki_pictures() else ""
 
 
 #: Vials are rows of the bubble repository. The game draws a vial as its item
@@ -413,6 +310,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             feeds.setdefault(_identity(grant), [])
     worn = {_identity(grant) for stat in stats for grant in stat.grants if grant.equipment}
     rows = _rows(source, {one.repository for one in feeds})
+    pictures = PictureIndex.for_version(source.version)
     places = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
     drawn: dict[_Bonus, dict[str, Any]] = {}
     fills: dict[str, dict[tuple[int, ...], Any]] = {}
@@ -434,8 +332,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["page"] = page
         # A worn item is one of hundreds a stat's list draws: its name is plain
         # text, since a hover card for each would fill the page's include size.
-        if system.icon and bonus not in worn:
-            entry["icon"] = system.icon
+        picture = pictures.of(bonus.repository, bonus.key)
+        if picture.item and bonus not in worn:
+            entry["icon"] = "item"
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
         if bonus in worn and not text:
             text = _worn_text(row)
@@ -488,9 +387,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
-        picture = held_picture_of(system, row, places.get(bonus.repository, {}).get(bonus.key, 0))
-        if picture:
-            entry["picture"] = picture
+        if picture.file:
+            entry["picture"] = picture.file
         vial = _vial_item(source, row)
         if vial:
             entry["vial"] = vial
@@ -588,24 +486,6 @@ def _told_apart(base: str, group: list[_Bonus], feeds: dict[_Bonus, list[str]]) 
             qualifier = f"{qualifier}, {bonus.key}" if qualifier != bonus.key else qualifier
         names[bonus] = f"{base} ({qualifier})"
     return names
-
-
-def picture_candidates(source: Source) -> set[str]:
-    """Every file a bonus's picture could be, by its system's naming."""
-    systems, _ = bonus_systems()
-    wanted: dict[str, set[str]] = defaultdict(set)
-    for stat in source.repo(StatBonusRepo).as_list:
-        for grant in stat.grants:
-            if systems.get(grant.repository, System("", "")).picture:
-                wanted[grant.repository].add(grant.key)
-    rows = _rows(source, set(wanted))
-    found: set[str] = set()
-    for repository, keys in wanted.items():
-        held = rows.get(repository, {})
-        for place, (key, row) in enumerate(held.items()):
-            if key in keys:
-                found.update(picture_names(systems[repository], row, place))
-    return found - {""}
 
 
 def _without_twins(

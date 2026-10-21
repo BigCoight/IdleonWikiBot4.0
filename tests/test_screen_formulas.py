@@ -32,14 +32,14 @@ def test_a_sequence_site_reads_the_whole_comma_sequence() -> None:
     assert code[enclosing(site, code).start_byte : enclosing(site, code).end_byte] == b"1==p._customBlock_B(2)&&(i=2)"
 
 
-def test_fractal_island_bonuses_by_their_hours(extracted: Callable[[str], Version]) -> None:
-    rows = Source.for_version(extracted("1.22")).repo(FractalIslandBonusFacts).as_list
+def test_fractal_island_bonuses_by_their_hours(cut: Callable[..., Version]) -> None:
+    rows = Source.for_version(cut()).repo(FractalIslandBonusFacts).as_list
     assert [one.hours for one in rows] == [24, 200, 750, 2500, 1e4, 2e4, 4e4, 6e4]
     assert str(rows[3].text) == "1.20x Chance to find Sailing Artifacts"
 
 
-def test_the_rows_only_an_inline_rule_reads_are_grants(extracted: Callable[[str], Version]) -> None:
-    repo = Source.for_version(extracted("1.22")).repo(StatBonusRepo)
+def test_the_rows_only_an_inline_rule_reads_are_grants(cut: Callable[..., Version]) -> None:
+    repo = Source.for_version(cut()).repo(StatBonusRepo)
     rule = {name: key for key, name in stat_names().items()}
 
     def keys(stat: str, repository: str) -> list[str]:
@@ -66,8 +66,8 @@ def test_the_rows_only_an_inline_rule_reads_are_grants(extracted: Callable[[str]
     assert len(keys("Ribbon Bonus Ranks", "CookingMasteryRepo")) == 1
 
 
-def test_a_merit_bonus_reads_both_of_its_lines(extracted: Callable[[str], Version]) -> None:
-    repo = Source.for_version(extracted("1.22")).repo(StatBonusRepo)
+def test_a_merit_bonus_reads_both_of_its_lines(cut: Callable[..., Version]) -> None:
+    repo = Source.for_version(cut()).repo(StatBonusRepo)
     rule = {name: key for key, name in stat_names().items()}
     found = repo.get(rule["Printer Sample Size"])
     assert found is not None

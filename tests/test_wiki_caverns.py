@@ -41,8 +41,8 @@ def test_every_villager_is_published_to_the_same_level() -> None:
     assert {len(row["exp"]) for row in rows} == {villagers.MOST_LEVEL - 1}
 
 
-def test_the_page_is_json_data_the_bot_may_send(extracted: Callable[[str], Version]) -> None:
-    page = Caverns(Source.for_version(extracted("1.22")), "1.22").page()
+def test_the_page_is_json_data_the_bot_may_send(cut: Callable[..., Version]) -> None:
+    page = Caverns(Source.for_version(build := cut()), build.version).page()
     assert data_pages.only_data([page]) == [page]
     assert page.title == "Module:Caverns/data.json"
 
@@ -66,9 +66,9 @@ def test_the_fourth_cavern_takes_a_hundred_times_as_much() -> None:
 
 
 @pytest.fixture(scope="module")
-def page(extracted: Callable[[str], Version]) -> dict[str, Any]:
+def page(cut: Callable[..., Version]) -> dict[str, Any]:
     """Build 1.22's Caverns page once for the section tests below."""
-    built: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
+    built: dict[str, Any] = _payload(Source.for_version(build := cut()), build.version)
     return built
 
 
@@ -119,18 +119,18 @@ def test_jar_and_note_prices_follow_their_rules(page: dict[str, Any]) -> None:
     assert [g["points"] for g in page["gambit"][:2]] == [3000, 5024]
 
 
-def test_the_bell_s_ring_bonuses_and_clean_odds(extracted: Callable[[str], Version]) -> None:
+def test_the_bell_s_ring_bonuses_and_clean_odds(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.caverns import buff_caverns
 
-    source = Source.for_version(extracted("1.22"))
+    source = Source.for_version(cut())
     bonuses = buff_caverns.bell_bonus_rows(source)
     assert (bonuses[0]["text"], bonuses[0]["perLevel"]) == ("+{% BUCKET|FILL RATE", 10)
     assert buff_caverns.bell_odds(source) == {"base": 0.6, "per": 0.8, "most": 0.9}
 
 
-def test_the_harp_s_note_shares_and_opal_odds(extracted: Callable[[str], Version]) -> None:
+def test_the_harp_s_note_shares_and_opal_odds(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.caverns import buff_caverns
 
-    assert buff_caverns.harp_rows(Source.for_version(extracted("1.22")))["rules"] == {"divisor": 4, "opalBase": 0.2}
+    assert buff_caverns.harp_rows(Source.for_version(cut()))["rules"] == {"divisor": 4, "opalBase": 0.2}

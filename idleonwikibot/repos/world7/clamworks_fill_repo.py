@@ -7,7 +7,12 @@ from collections.abc import Callable
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.run_rule import (
+    ReadsSave,
+    RuleRefused,
+    player_state,
+    run_rule,
+)
 from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
 from idleonwikibot.facts.world7.clamworks_fills import CLAMWORKS_FILLS
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
@@ -74,23 +79,23 @@ class ClamworksFillRepo(Repository[ClamworksFill]):
             if place + PAGE_LENGTH * page >= len(lists[PER_LEVEL]):
                 continue
             number = number_part(expression)
+            refusal: RuleRefused | None = None
             try:
                 value_at = partial(_run, number, things, menagerie, lists, place, page)
                 found = _roundest(fit_level_curve(value_at, FIT_TO), value_at)
-            except RuleRefused:
-                found = None
+            except RuleRefused as error:
+                found, refusal = None, error
             formula = None
             if found is None:
                 try:
                     formula = _formula(number, things, place)
                 except RuleRefused:
+                    # Probe: a fill with no curve may still be one rule's formula; the curve's refusal is reported.
                     formula = None
-            self.add(
-                key,
-                ClamworksFill(
-                    key=key, place=place, page=page, curve=found, formula=formula
-                ),
-            )
+            if found is None and formula is None and refusal is not None:
+                self.refused(f"fill {key}", refusal)
+            shows = refusal.shows if found is None and formula is None and isinstance(refusal, ReadsSave) else None
+            self.add(key, ClamworksFill(key=key, place=place, page=page, curve=found, formula=formula, shows=shows))
 
 
 def _roundest(
@@ -128,6 +133,7 @@ def _bindings(lists: Any, place: int, page: int, level: int) -> dict[str, Any]:
         "OptionsListAccount": account,
         "Menagerie": [[0.0] * 20, [], [], [], [], owned],
         **FORMATTING,
+        **player_state("the players on the map", "OtherPlayers"),
     }
 
 
@@ -165,7 +171,7 @@ def _run(
     )
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)
 
 

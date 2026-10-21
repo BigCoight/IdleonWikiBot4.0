@@ -19,14 +19,9 @@
 #   name       = "{displayName}"         # the row's name: {field} from the row
 #                                        #   as the export writes it ("{name}" if
 #                                        #   left out)
-#   words      = {cauldron = {"Power Cauldron" = "Orange"}}
-#                                        # a field's value as the picture's name
-#                                        #   writes it (written [system.words.<field>])
 #   case       = "title"                 # "title": the game's capitals and
 #                                        #   underscores read as the wiki writes
 #                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
-#   icon       = "item"                  # "item": {{ItemDisplay|<name>}}, the
-#                                        #   wiki's own picture and link
 #   (a path's "[]" takes the slot's entry, "[n]" entry n)
 #   curve      = "bonusCurve"            # the row's curve as its repository holds
 #                                        #   it (`BonusCurved.bonus_curve`); "a,b"
@@ -68,13 +63,7 @@
 #                                        #   them in pieces: {field} from the row,
 #                                        #   {#a} the amount's mark, the game's
 #                                        #   blank "_" written as nothing
-#   picture    = "Compass {name}.png"    # the wiki's file for the row, by the
-#                                        #   wiki's own naming: {field} from the
-#                                        #   row, {#i} its place from 0, {#n} from 1.
-#                                        #   Drawn only where the wiki holds the
-#                                        #   file (overrides/wiki/bonus_pictures.toml).
-#                                        #   Several patterns joined by "|" are tried in
-#                                        #   order, the first file the wiki holds drawn
+#   (a row's picture and item are overrides/wiki/row_pictures.toml's)
 #
 # **A name two rows share is told apart where it is drawn**, not here: the
 # subject adds the box's bonus number, or the stat the row feeds, in brackets
@@ -121,7 +110,6 @@
 repository = "ItemRepo"
 page = ""
 name = "{displayName}"
-icon = "item"
 curve = "specific.stampData.bonusCurve"
 amount = "specific.goldenFoodData.amount"
 
@@ -129,7 +117,6 @@ amount = "specific.goldenFoodData.amount"
 repository = "DungeonKeychainBonusRepo"
 page = "Keychains"
 name = "{displayName}"
-icon = "item"
 text = "+{#a} {bonuses[].bonus}"
 tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
 
@@ -137,7 +124,6 @@ tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
 repository = "CardRepo"
 page = "Cards"
 name = "{displayName}"
-icon = "item"
 curve = "bonusCurve"
 counter = "tier"
 
@@ -147,76 +133,60 @@ page = "Talents"
 case = "title"
 curve = "detail.bonusCurve"
 second = "detail.secondCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "AlchemyBubbleRepo"
 page = "Alchemy"
 case = "title"
 curve = "bonusCurve"
-picture = "{cauldron}Bubble{index+1}.png"
 
-[system.words.cauldron]
-"Power Cauldron" = "Orange"
-"Quicc Cauldron" = "Green"
-"High-IQ Cauldron" = "Purple"
-"Kazam Cauldron" = "Yellow"
 
 [[system]]
 repository = "CompassUpgradeRepo"
 page = "Compass"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-picture = "Compass {name}.png"
 # Wind Walker's Compass: the Master class of World 6.
 
 [[system]]
 repository = "AchievementRepo"
 page = "Achievements"
 strip = "*{&"
-picture = "{name} Achievement.png"
 
 [[system]]
 repository = "StarSignRepo"
 page = "Star Signs"
-picture = "{name}.png"
 
 [[system]]
 repository = "HoleBuildingRepo"
 page = "The Caverns"
-picture = "Schematic{position}.png"
 
 [[system]]
 repository = "CompanionRepo"
 page = "Pets"
 name = "{displayName}"
 strip = "{"
-picture = "{displayName} Idle.gif"
 
 [[system]]
 repository = "VaultUpgradeRepo"
 page = "Upgrade Vault"
 curve = "bonusCurve"
-picture = "Upgrade Vault {name}.png"
 
 [[system]]
 repository = "ArcadeBonusRepo"
 page = "Arcade"
 name = "Arcade Bonus"
 curve = "bonusCurve"
-picture = "Arcade Ball.png"
 
 [[system]]
 repository = "CookingMealRepo"
 page = "Cooking"
 curve = "bonusCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "ResearchGridBonusRepo"
 page = "Research"
 curve = "bonusCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "SummoningUpgradeRepo"
@@ -227,7 +197,6 @@ curve = "bonusCurve"
 repository = "SushiRepo"
 page = "Sushi Station"
 fixed = "unlockBonus"
-picture = "Sushi Station Sushi {index+1}.png"
 
 [[system]]
 repository = "ExoticMarketUpgradeRepo"
@@ -256,7 +225,6 @@ curve = "bonusCurve"
 repository = "GrimoireUpgradeRepo"
 page = "Grimoire"
 curve = "bonusCurve"
-picture = "GrimoireUpg{#i}.png"
 
 [[system]]
 repository = "RiftSkillMasteryFacts"
@@ -279,25 +247,21 @@ repository = "ArmoryUpgradeRepo"
 page = "Royal Armory"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-picture = "Royal Armory Upgrade {#n}.png"
 
 [[system]]
 repository = "EventShopUpgradeRepo"
 page = "Event Shop"
-picture = "{name}.png"
 
 [[system]]
 repository = "JarCollectibleRepo"
 page = "The Caverns/Underground Overgrowth"
 case = "title"
 curve = "bonusCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "WorshipPrayerRepo"
 page = "Prayers"
 curve = "bonusCurve,curseCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "SneakingItemRepo"
@@ -308,23 +272,14 @@ mark_where = "kind=gemstone"
 counter = "gem"
 fixed = "bonusValue"
 curve = "bonusCurve"
-picture = "{kind}{name}.png"
 
 # A charm's file is `Charm <name>.png` and a gemstone's `Gem <name>.png`; the
 # other kinds are named alone.
-[system.words.kind]
-charm = "Charm "
-pristineCharm = "Charm "
-gemstone = "Gem "
-hat = ""
-hand = ""
-symbol = ""
 
 [[system]]
 repository = "StatueRepo"
 page = "Statues"
 name = "{name} Statue"
-picture = "{name} Statue.png"
 
 [[system]]
 repository = "BallotBonusRepo"
@@ -349,7 +304,6 @@ repository = "LegendTalentRepo"
 page = "Legend Talents"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-picture = "Legend Talent {#n}.png"
 
 [[system]]
 repository = "GamingPaletteRepo"
@@ -366,14 +320,12 @@ page = "Sailing"
 fixed = "qtyBonus"
 fixed_raw = true
 # The wiki files an artifact by the name of a drop (Genie Lamp) as "<name> (Sailing).png".
-picture = "{name} (Sailing).png|{name}.png"
 
 [[system]]
 repository = "MonumentRewardRepo"
 page = "The Caverns"
 name = "{monumentName} Monument"
 curve = "bonusCurve"
-picture = "{monumentName} Monument Icon.png"
 
 [[system]]
 repository = "JadeEmporiumUpgradeRepo"
@@ -383,7 +335,6 @@ page = "Sneaking"
 repository = "SneakingUpgradeRepo"
 page = "Sneaking"
 curve = "bonusCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "MeritocracyBonusRepo"
@@ -400,7 +351,6 @@ curve = "bonusCurve"
 repository = "MineheadOpponentRepo"
 page = "Minehead"
 fixed = "bonusAmount"
-picture = "Minehead {name}.png"
 
 [[system]]
 repository = "BubbaUpgradeRepo"
@@ -423,13 +373,11 @@ second = "secondCurve"
 [[system]]
 repository = "BribeRepo"
 page = "Bribes"
-picture = "{name}.png"
 
 [[system]]
 repository = "LabChipRepo"
 page = "Laboratory"
 fixed = "baseValue"
-picture = "Lab - {name}.png"
 
 [[system]]
 repository = "HoleMeasurementRepo"
@@ -469,7 +417,6 @@ dollar = "dollarCurve"
 repository = "GuildBonusRepo"
 page = "Guild Bonuses"
 curve = "bonusCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "GambitBonusRepo"
@@ -485,18 +432,15 @@ name = "Card Set Bonus"
 repository = "AtomColliderRepo"
 page = "Atom Collider"
 curve = "bonusCurve"
-picture = "{name}.png"
 
 [[system]]
 repository = "GamingUpgradeRepo"
 page = "Gaming"
-picture = "Gaming Fertilizer {#n}.png"
 
 [[system]]
 repository = "GamingShopUpgradeRepo"
 page = "Gaming"
 curve = "bonusCurve"
-picture = "Gaming Imports {name}.png"
 
 [[system]]
 repository = "MsaBonusFacts"
@@ -507,7 +451,6 @@ name = "MSA Bonus"
 repository = "DivinityGodRepo"
 page = "Divinity"
 curve = "passiveCurve@grantedPassive,blessingCurve@blessingBonus"
-picture = "{name}.png"
 
 [[system]]
 repository = "LampWishRepo"
@@ -531,7 +474,6 @@ repository = "ConstructionShrineRepo"
 page = "Construction"
 curve = "bonusCurve"
 cut_from = "AFK Time to next Lv"
-picture = "{name}.png"
 
 [[system]]
 repository = "BigFishBonusRepo"
@@ -554,7 +496,6 @@ repository = "MenagerieBoostRepo"
 page = "Luminous Menagerie"
 name = "Menagerie Boost {position+1}"
 curve = "perLevel"
-picture = "Menagerie Boost {position+1}.png"
 
 # Bonuses the game names nowhere (overrides/names/named_bonuses.toml): each
 # row carries its own system, page and family.
@@ -593,7 +534,6 @@ page = "Dungeons"
 case = "title"
 curve = "bonusCurve"
 offset = -1
-picture = "{name}.png"
 
 [[system]]
 repository = "DungeonPassiveRepo"
@@ -654,21 +594,18 @@ name = "Elixir"
 [[system]]
 repository = "LabBonusRepo"
 page = "Laboratory"
-picture = "{name} Lab Bonus.png"
 
 [[system]]
 repository = "LabJewelRepo"
 page = "Laboratory"
 fixed = "bonusGiven"
 fixed_raw = true
-picture = "Console Jewel {name}.png"
 
 [[system]]
 repository = "AlchemySigilRepo"
 page = "Alchemy"
 case = "title"
 tiers = "unlockBonus,boostBonus,level2Bonus,level3Bonus,level4Bonus"
-picture = "{name} Alchemy Sigil.png"
 
 [[system]]
 repository = "BreedingUpgradeRepo"

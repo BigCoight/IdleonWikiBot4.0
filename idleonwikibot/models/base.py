@@ -67,13 +67,13 @@ REFERS_KEY = "refers"
 
 #: Everything a model's optional ``Meta`` block may declare.
 #:
-#: **There is no key meaning "render me as one value".** A model says itself in
-#: one sentence only where a hand-written function in :mod:`core.diff.subjects`
-#: puts it in ``SAID``, and a model is in ``SAID`` only where that sentence
-#: carries **everything the fields carry**. ``render`` will not do: it is a
-#: summary, and on most models it drops fields -- ``Source.render`` drops six --
-#: so a key routing diffs through it would hide them with no declaration and no
-#: count.
+#: ``whole``    the model is one value (a drop, a curve, a range, a growth) and a
+#:               changelog compares it whole, as one sentence: the sentence is a
+#:               hand-written function in :mod:`core.diff.subjects`'s ``SAID``
+#:               that carries **everything the fields carry**, and a test holds
+#:               the flag and ``SAID`` to each other. ``render`` will not do: it
+#:               is a summary, and on most models it drops fields --
+#:               ``Source.render`` drops six.
 #:
 #: ``match_on``  in a list, match entries by this field rather than by position
 #: ``width``     required row width for positional data; inferred if omitted
@@ -106,6 +106,7 @@ META_KEYS = frozenset(
         "lift",
         "qualify",
         "drawn",
+        "whole",
     }
 )
 

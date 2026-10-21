@@ -53,7 +53,7 @@ class ArcaneCrystalStepFacts(Repository[ArcaneCrystalStep]):
             try:
                 kills = least_whole(reaches, 0, MOST_KILLS)
             except RuleRefused as error:
-                self.version.problem(f"{ARCANE_RULES.name}: {error}")
+                self.refused(f"{ARCANE_RULES.name}", error)
                 return
             if kills is None:
                 self.version.problem(f"{ARCANE_RULES.name}: {step}x is not reached by {MOST_KILLS} kills")

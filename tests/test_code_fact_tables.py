@@ -40,8 +40,8 @@ from idleonwikibot.repos.world7.nametag_deposit_facts import NametagDepositFacts
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_snail_ranks_are_the_gaming_screens_own_list(v122: Version) -> None:

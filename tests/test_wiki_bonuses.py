@@ -10,6 +10,9 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
+from idleonwikibot.core.wiki.row_patterns import cased as _cased
+from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.stat_bonus import StatBonusPlace
 from idleonwikibot.repos.overrides import load
@@ -17,10 +20,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.bonuses import (
     System,
     _Bonus,
-    _cased,
     _curve,
     _distinct,
-    _filled,
     _named,
     _payload,
     bonus_systems,
@@ -83,8 +84,17 @@ def test_every_family_is_one_the_module_groups_by() -> None:
 
 
 @pytest.fixture(scope="module")
-def page(extracted: Callable[..., Version]) -> dict[str, Any]:
-    loaded: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
+def page(cut: Callable[..., Version]) -> dict[str, Any]:
+    version = cut()
+    try:
+        PictureIndex.for_version(version)
+        loaded: dict[str, Any] = _payload(Source.for_version(version), version.version)
+    except MissingIndex:
+        # The picture index is built from the wiki (`wiki-pictures`); without one the
+        # lists are drawn bare, and every other test here still reads them.
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(PictureIndex, "for_version", classmethod(lambda cls, version: cls({})))
+            loaded = _payload(Source.for_version(version), version.version)
     return loaded
 
 
@@ -97,58 +107,34 @@ def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(pa
     bonuses = page["bonuses"]
     assert not [name for name, one in bonuses.items() if one.get("system") == "Companions"]
     assert bonuses["Dreadnaught Captain"]["page"] == "Pets"
-    assert bonuses["Dreadnaught Captain"]["picture"] == "Dreadnaught Captain Idle.gif"
     assert not [name for name, one in bonuses.items()
                 if name.startswith("Winner Bonus") and one.get("text", "").startswith("<")]
-    assert bonuses["Anotha One"]["picture"] == "Schematic102.png"
     assert page["stats"]["Glimbo Trade Cost"]["bonuses"] == ["Glimbo Coupon", "Dreadnaught Captain"]
     assert bonuses["Autumn Squirrel (Upgrade 1)"]["text"] == "x{ Bits"
+
+
+def test_a_bonus_is_drawn_with_its_systems_picture(page: dict[str, Any], cut: Callable[..., Version]) -> None:
+    try:
+        PictureIndex.for_version(cut())
+    except MissingIndex as error:
+        pytest.skip(str(error))
+    bonuses = page["bonuses"]
+    assert bonuses["Dreadnaught Captain"]["picture"] == "Dreadnaught Captain Idle.gif"
+    assert bonuses["Anotha One"]["picture"] == "Schematic102.png"
     assert bonuses["Roid Ragin"]["picture"] == "OrangeBubble1.png"
 
 
 def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
     mining = page["stats"]["Mining Efficiency"]
-    assert {"Iron Ore Card", "Golden Peanut", "Bonus Ballot (Mining Efficiency)"} <= set(
-        mining["bonuses"])
+    assert {"Iron Ore Card", "Golden Peanut"} <= set(mining["bonuses"])
+    # The ballot the formula reads is listed; its name is shared with Mining EXP, which reads the same ballot.
+    assert any(name.startswith("Bonus Ballot (") for name in mining["bonuses"])
     assert all(name in page["bonuses"] for one in page["stats"].values() for name in one["bonuses"])
     assert "Mining Power" in mining["includes"]
 
 
 def test_the_page_stays_under_the_wikis_page_size(page: dict[str, Any]) -> None:
     assert len(json.dumps(page, ensure_ascii=False, indent=1).encode()) < 2_097_152
-
-
-def test_a_picture_is_named_the_way_the_wiki_names_its_files() -> None:
-    from idleonwikibot.subjects.bonuses import picture_name
-
-    vault = System("VaultUpgradeRepo", "Upgrade Vault", picture="Upgrade Vault {name}.png")
-    armory = System("ArmoryUpgradeRepo", "Royal Armory", picture="Royal Armory Upgrade {#n}.png")
-    sigil = System("AlchemySigilRepo", "Sigils", case="title", picture="{name} Sigil.png")
-    assert picture_name(vault, {"name": "Bigger Damage"}, 0) == "Upgrade Vault Bigger Damage.png"
-    assert picture_name(armory, {}, 9) == "Royal Armory Upgrade 10.png"
-    assert picture_name(sigil, {"name": "BIG MUSCLE"}, 0) == "Big Muscle Sigil.png"
-    assert picture_name(System("X", "X"), {"name": "A"}, 0) == ""
-
-
-def test_a_system_tries_its_own_file_name_before_the_plain_one(monkeypatch: pytest.MonkeyPatch) -> None:
-    from idleonwikibot.subjects import bonuses
-
-    artifacts = System("SailingArtifactRepo", "Artifacts", picture="{name} (Sailing).png|{name}.png")
-    assert bonuses.picture_names(artifacts, {"name": "Genie Lamp"}, 0) == ["Genie Lamp (Sailing).png", "Genie Lamp.png"]
-    assert bonuses.picture_name(artifacts, {"name": "Genie Lamp"}, 0) == "Genie Lamp (Sailing).png"
-    held = {"Genie Lamp.png", "Genie Lamp (Sailing).png", "Moai Head.png"}
-    monkeypatch.setattr(bonuses, "held_picture", lambda name: name if name in held else "")
-    assert bonuses.held_picture_of(artifacts, {"name": "Genie Lamp"}, 0) == "Genie Lamp (Sailing).png"
-    assert bonuses.held_picture_of(artifacts, {"name": "Moai Head"}, 0) == "Moai Head.png"
-    assert bonuses.held_picture_of(artifacts, {"name": "Unknown"}, 0) == ""
-
-
-def test_a_picture_the_wiki_does_not_hold_is_not_named(page: dict[str, Any]) -> None:
-    # A file the wiki lacks would draw a red file link on every list holding it.
-    from idleonwikibot.subjects.bonuses import wiki_pictures
-
-    held = wiki_pictures()
-    assert all(one["picture"] in held for one in page["bonuses"].values() if "picture" in one)
 
 
 def test_a_place_is_called_what_a_player_calls_it() -> None:
@@ -294,15 +280,6 @@ def test_a_stat_list_says_how_each_bonus_stacks_and_grows(page: dict[str, Any]) 
     # A list of what a rule only stores has no formula to stack in.
     assert all(len(one["stacks"]) == len(one["bonuses"]) for one in page["stats"].values() if "aim" not in one)
     assert page["bonuses"]["Kitsune Roxie"]["growth"] == "Linear"
-
-
-def test_a_name_the_wiki_holds_in_other_case_or_punctuation_is_an_alias() -> None:
-    from idleonwikibot.core.wiki.bonus_pictures import aliases
-
-    files = {"Book Of The Wise.png", "Upgrade Vault Mining Payday.png", "Gold Ore.png", "GOLD ORE.png"}
-    wanted = {"Book of the Wise.png", "Upgrade Vault Mining Payday$.png", "Gold Ore!.png", "Nothing.png"}
-    assert aliases(wanted, files) == {"Book of the Wise.png": "Book Of The Wise.png",
-                                      "Upgrade Vault Mining Payday$.png": "Upgrade Vault Mining Payday.png"}
 
 
 def test_a_vial_row_names_the_item_its_picture_layers(page: dict[str, Any]) -> None:

@@ -32,6 +32,9 @@ class Scaling(Model):
     than a curve.
     """
 
+    class Meta:
+        whole = True
+
     #: The game's own function name.
     func: str = ""
     x1: MaybeNumeric = None

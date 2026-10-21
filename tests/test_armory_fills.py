@@ -22,8 +22,8 @@ from idleonwikibot.subjects.royal_armory.fills import without_saved
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 @pytest.fixture(scope="module")
@@ -116,11 +116,11 @@ def test_a_total_from_a_save_is_cut_to_the_end_of_its_line() -> None:
     assert without_saved("Rate. Total Bonus:+$%@Next") == "Rate.@Next"
 
 
-def test_build_122_royal_marble_lists_each_reached_marbles_base_chance(extracted: Callable[[str], Version]) -> None:
+def test_royal_marble_lists_each_reached_marbles_base_chance(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.royal_armory import royal_armory_rows
 
-    marble = next(one for one in royal_armory_rows(Source.for_version(extracted("1.22"))) if one.get("marbles"))
+    marble = next(one for one in royal_armory_rows(Source.for_version(cut())) if one.get("marbles"))
     assert marble["name"] == "Royal Marble"
     assert [(one["marble"], one["world"]) for one in marble["marbles"]] == [
         ("Leafy Marble", 1), ("Sandy Marble", 2), ("Frosty Marble", 3), ("Sparkly Marble", 4)]

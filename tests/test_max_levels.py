@@ -14,8 +14,8 @@ from idleonwikibot.repos.version import Version
 
 
 @pytest.fixture(scope="module")
-def build(extracted: Callable[[str], Version]) -> Source:
-    return Source.for_version(extracted("1.23"))
+def build(cut: Callable[..., Version]) -> Source:
+    return Source.for_version(cut())
 
 
 def test_each_rule_is_a_base_and_its_sources_with_their_multipliers(build: Source) -> None:

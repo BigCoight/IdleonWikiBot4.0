@@ -30,6 +30,6 @@ class DungeonPartyDropFacts(Repository[DungeonPartyDrop]):
             try:
                 multiplier = rules[RULE].run(bindings={'DungeonStat("PartySize")': size})
             except RuleRefused as error:
-                self.version.problem(f"{DUNGEON_PARTY.name}: {error}")
+                self.refused(f"{DUNGEON_PARTY.name}", error)
                 return
             self.add(str(size), DungeonPartyDrop(size=size, drop_rate_multiplier=multiplier))

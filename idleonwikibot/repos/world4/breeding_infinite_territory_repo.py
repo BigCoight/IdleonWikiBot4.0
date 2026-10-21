@@ -78,7 +78,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
                     hp_hard_by_cycle=hard_health,
                 )
             except RuleRefused as error:
-                self.version.problem(f"{PET_ARENA_RULES.name}: {error}")
+                self.refused(f"{PET_ARENA_RULES.name}", error)
                 return
             except (ValueError, IndexError) as error:
                 self.version.problem(f"TerritoryINF row {index}: {error}")

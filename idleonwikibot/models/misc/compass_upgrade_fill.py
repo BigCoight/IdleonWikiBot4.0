@@ -23,6 +23,8 @@ class CompassUpgradeFill(Model):
     bonus: LevelCurve | None = None
     dollar: LevelCurve | None = None
     dollar_reads_save: bool = False
+    #: What the screen shows at ``$`` where it reads the player's own state, as its repository declares it.
+    shows: str | None = None
 
     class Meta:
         match_on = "index"

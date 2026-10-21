@@ -57,7 +57,7 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
                 try:
                     bonuses.append(rules[RULE].run(place, bindings=bindings))
                 except RuleRefused as error:
-                    self.version.problem(f"{BEANSTALK_BONUS.name}: {error}")
+                    self.refused(f"{BEANSTALK_BONUS.name}", error)
                     return
             row = BeanstalkFood(place=place, item=str(item), effect=str(data.effect), stacks=[int(1e3 * 10**t) for t in TIERS], bonuses=bonuses)
             self.add(row.item, row)

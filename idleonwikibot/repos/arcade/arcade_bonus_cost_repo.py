@@ -46,7 +46,7 @@ class ArcadeBonusCostRepo(Repository[ArcadeBonusCost]):
                 full = self._total(rules[RULE], index, NO_STAMP, levels)
                 reduced = self._total(rules[RULE], index, FULL_STAMP, levels)
             except RuleRefused as error:
-                self.version.problem(f"{ARCADE_COST.name}: {error}")
+                self.refused(f"{ARCADE_COST.name}", error)
                 return
             row = ArcadeBonusCost(index=index, cost_to_max=full, cost_to_max_reduced=reduced)
             self.add(str(index), row)

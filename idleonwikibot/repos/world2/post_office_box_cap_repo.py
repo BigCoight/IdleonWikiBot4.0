@@ -47,7 +47,7 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
             try:
                 values = [rules[RULE].run(index, which, bindings=bindings) for which in BONUSES]
             except RuleRefused as error:
-                self.version.problem(f"{POST_OFFICE_RULES.name} {name}: {error}")
+                self.refused(f"{POST_OFFICE_RULES.name} {name}", error)
                 continue
             self.add(name, PostOfficeBoxCap(box=name, most_boxes=most, at_most=values))
 

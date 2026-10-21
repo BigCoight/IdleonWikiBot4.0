@@ -42,6 +42,7 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
+from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, value_name
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
@@ -205,7 +206,14 @@ def _dollar(fill: JellyUpgradeFill | None) -> dict[str, Any]:
     if fill is None:
         return {}
     drawn = fitted_curve(fill.curve)
-    return {"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}
+    return _noted({"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}, fill)
+
+
+
+def _noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
+    """``row`` with the fill's generated note (:func:`core.wiki.effect_notes.fill_note`) where it has one."""
+    note = fill_note(getattr(fill, "shows", None), getattr(fill, "doubled_by", None))
+    return {**row, "dollarNote": note} if note else row
 
 
 def obstruction_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
@@ -337,6 +345,7 @@ class JellyOperator(Subject):
                 "name": one["name"], "order": one["order"], "row": one["row"],
                 "max_level": most if most <= NO_LIMIT else None,
                 "effect": _effect(one), "curve": one["curve"], "dollarCurve": one.get("dollarCurve"),
+                "dollarNote": one.get("dollarNote"),
                 "offers": f"<br>Offers the [[#Cells|{one['cell']}]] cell." if one.get("cell") else None,
                 "researchLevel": one["researchLevel"], "firstCost": one["firstCost"],
                 "cost_formula": one["costFormula"] if most > 1 else None,

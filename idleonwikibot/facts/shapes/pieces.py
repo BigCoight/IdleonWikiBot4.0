@@ -71,10 +71,19 @@ class PieceRefused(FactNotFound):
 @dataclass(frozen=True, slots=True)
 class Each:
     """A piece matched ``least`` times or more: each hole is the list of its
-    values. ``least=0`` is a form the code may or may not write."""
+    values. ``least=0`` is a form the code may or may not write.
+
+    **Completeness.** A piece that matches the arms it can and skips one whose
+    code changed returns a short list and refuses nothing. ``arms`` names a hole
+    holding each arm's index: its values must be every whole number from 0 to
+    the highest, each once, so a missing arm refuses. ``count`` names a hole an
+    earlier piece read whose value (or its length) is how many arms there are.
+    """
 
     pattern: str
     least: int = 1
+    arms: str | None = None
+    count: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,6 +127,11 @@ class Pieces:
         unused = sorted(set(self.holes) - set(named))
         if untyped or unused:
             raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
+        for piece in self.pieces:
+            if isinstance(piece, Each) and piece.arms is not None and piece.arms not in holes_in(pattern(piece.pattern)):
+                raise ValueError(f"arms names {piece.arms}, which is not a hole of {piece.pattern!r}")
+            if isinstance(piece, Each) and piece.count is not None and piece.count not in self.holes:
+                raise ValueError(f"count names {piece.count}, which is not a hole")
 
     def __call__(self, node: Node, source: bytes) -> Record:
         values = self.values(scopes_of(node, source, self.anchor), source)
@@ -201,11 +215,13 @@ def read_piece(
         listed = holes_in(p)
         # A piece that may match nowhere is found, as no values, at its scope.
         where = found[0].node if found else trees[0]
-        return Found(
+        each = Found(
             where,
             {name: [one.values[name] for one in found] for name in listed},
             {name: tuple(span for one in found for span in one.spans[name]) for name in listed},
         )
+        _complete(piece, each.values, known or {}, index)
+        return each
     if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
         return found[0]
     if len(found) == 1:
@@ -228,6 +244,27 @@ def read_piece(
         f"({near.score:.0%} alike): `{text(near.node)[:160]}`; differs: {near.describe()}",
         near,
     )
+
+
+def _complete(piece: Each, values: Mapping[str, list[Any]], known: Mapping[str, Any], index: int) -> None:
+    """Refuse an :class:`Each` that matched fewer arms than the code holds.
+
+    Raises:
+        FactNotFound: Naming the arms missing, or the count against the matches.
+    """
+    label = f"piece {index + 1}"
+    if piece.arms is not None:
+        held = values[piece.arms]
+        wanted = list(range(max(held) + 1)) if held else []
+        if sorted(held) != wanted:
+            missing = sorted(set(wanted) - set(held))
+            raise FactNotFound(f"{label} reads arms {sorted(held)}: missing {missing}, or one read twice")
+    if piece.count is not None:
+        given = known[piece.count]
+        expected = len(given) if isinstance(given, list | tuple | str | dict) else int(given)
+        matched = len(next(iter(values.values()), []))
+        if matched != expected:
+            raise FactNotFound(f"{label} matches {matched} arms; {piece.count} says {expected}")
 
 
 def candidates(

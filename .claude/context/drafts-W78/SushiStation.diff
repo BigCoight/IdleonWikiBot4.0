@@ -1,0 +1,16 @@
+--- Module:SushiStation
++++ Module:SushiStation (draft)
+@@ -146,2 +146,8 @@
+ 
++-- A generated note under a cell: what the game shows in place of a number, or its doubling.
++local function generatedNote(note)
++    if not note or note == '' then return '' end
++    return "<br><small>''" .. note .. "''</small>"
++end
++
+ -- The station's upgrades, in the order the game lists them.
+@@ -170,3 +176,3 @@
+                 research = amount(one.researchLevel), name = "'''" .. tostring(one.name) .. "'''",
+-                bonus = said(text, fill), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
++                bonus = said(text, fill) .. generatedNote(one.dollarNote), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
+                 first = first, mult = amount(one.costExponent), toMax = amount(one.costToMax),

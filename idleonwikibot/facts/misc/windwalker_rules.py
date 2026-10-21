@@ -89,7 +89,7 @@ WINDWALKER_RULES = Fact(
             f" + $hp_square_scale * pow($titan, 2)) * pow($hp_growth, $titan))",
             Each("$below > CustomLists.h.Titans[$banded][2] ? $element : $_"),
             "$_ ? $_ : CustomLists.h.Titans[$weak][$weakness_column] % $elements",
-            Each("this._GenINFO[10][12] == $shown ? ($_, this._DT3 = $word) : $_"),
+            Each("this._GenINFO[10][12] == $shown ? ($_, this._DT3 = $word) : $_", arms="shown"),
             Each("this._GenINFO[10][12] == $last_shown && ($_, this._DT3 = $last_word)"),
             f'("" + {UPGRADE}[$surplus_column]).indexOf($surplus_word) != -1 && ($_'
             f" = ({LV} * $surplus_add + pow({LV} * $surplus_times, 2)) * pow($surplus_growth, {LV}))",

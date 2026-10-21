@@ -6,7 +6,8 @@ import re
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused, run_rule
 from idleonwikibot.facts.world7.minehead_upgrade_fills import MINEHEAD_UPGRADE_FILLS
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_SCREEN_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
@@ -21,6 +22,8 @@ from idleonwikibot.repos.screen_fill import (
     number_and_unit,
     pieces,
 )
+from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
+from idleonwikibot.repos.world7.menagerie_doublers import doubled_by, doubler_names
 
 SECTION = "MineheadUPG"
 #: The game lists a fill picks an entry from by the level (the grid sizes).
@@ -54,12 +57,15 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
     sections = (SECTION, LISTS)
     place = Place("Minehead", plumbing=True)
 
+    boosts: MenagerieBoostRepo
+
     def build(self) -> None:
         fills = self.fact(MINEHEAD_UPGRADE_FILLS)
         rules = self.rules(MINEHEAD_SCREEN_RULES)
         if fills is None or rules is None:
             return
         upgrades = self.section(SECTION)
+        doublers: dict[str, str] | None = None
         for row, expression in fills.dollar.items():
             number = int(row)
             listed = level_list(expression)
@@ -69,11 +75,17 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
                 )
                 continue
             value, unit = number_and_unit(expression)
-            try:
-                found = fit_level_curve(partial(_run, value, rules, upgrades, number))
-            except (RuleRefused, ArithmeticError):
-                # An odds of 0 at level 0 makes "1 in $" infinite: no curve here.
-                found = None
+            refusal: RuleRefused | None = None
+            with new_account.recording() as filled:
+                try:
+                    found = fit_level_curve(partial(_run, value, rules, upgrades, number))
+                except ArithmeticError:
+                    # An odds of 0 at level 0 makes "1 in $" infinite: no curve here.
+                    found = None
+                except RuleRefused as error:
+                    found, refusal = None, error
+            if filled and doublers is None:
+                doublers = doubler_names(self, self.boosts)
             if found is None:
                 sentence = self._sentence(expression, number, upgrades)
                 if sentence is not None:
@@ -83,10 +95,13 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
                 if words is not None:
                     self.add(row, MineheadUpgradeFill(row=number, words=words, unit=unit))
                     continue
-            self.add(
-                row,
-                MineheadUpgradeFill(row=number, curve=found, unit=unit if found else ""),
-            )
+            if refusal is not None:
+                self.refused(f"row {number}", refusal)
+            self.add(row, MineheadUpgradeFill(
+                row=number, curve=found, unit=unit if found else "",
+                shows=refusal.shows if isinstance(refusal, ReadsSave) else None,
+                doubled_by=doubled_by(tuple(filled), doublers or {}) if found else None,
+            ))
 
     def _sentence(
         self, expression: str, row: int, upgrades: Any
@@ -139,6 +154,7 @@ def _by_level(expression: str, rules: Any, upgrades: Any, row: int) -> list[str]
             for level in range(most + 1)
         ]
     except (RuleRefused, ArithmeticError):
+        # Probe: a fill with no curve may still list a value a level; the curve's refusal is reported.
         return None
     return [f"{value:g}" for value in values]
 
@@ -165,5 +181,5 @@ def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> fl
     bindings["Minehead(...)"] = minehead
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)
