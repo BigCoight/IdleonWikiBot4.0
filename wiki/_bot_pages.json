@@ -378,6 +378,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:History/sandbox",
+  "revid": 105269,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Islands/doc",
   "revid": 103386,
   "summary": "What this module is, and where its help is",
@@ -1032,6 +1038,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:History/styles.css",
+  "revid": 105277,
+  "summary": "History footer: styles",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
@@ -1539,6 +1551,54 @@
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Arcade",
+  "revid": 105274,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Magmaspike",
+  "revid": 105271,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Magni Pufferfin",
+  "revid": 105270,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Magni Pufferfin Card",
+  "revid": 105273,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Naming fields only/Magmaspike",
+  "revid": 105272,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Spelunking",
+  "revid": 105275,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Spelunking/History",
+  "revid": 105299,
+  "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Talent Book Library",
+  "revid": 105276,
+  "summary": "History footer: sandbox draft",
   "how": "created by the bot"
  },
  {

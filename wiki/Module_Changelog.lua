@@ -76,14 +76,81 @@ local function cell(text)
 	return (tostring(text):gsub('\n', '<br>'))
 end
 
-local function field(parent, one, side)
+-- A list's entries are keyed by their place in it (1, 2, 4); the place is the
+-- game's bookkeeping, never shown.
+local function positional(list)
+	local any = false
+	for _, one in ipairs(list) do
+		if one.inside or not tostring(one.label or ''):match('^%d+$') then
+			return false
+		end
+		any = true
+	end
+	return any
+end
+
+-- What happened to a list entry on a changed row, new first.
+local KINDS = {
+	{ 'Added', function(one) return one.after and not one.before end },
+	{ 'Changed', function(one) return one.after and one.before end },
+	{ 'Removed', function(one) return one.before and not one.after end },
+}
+
+local field
+
+-- A changed entry naming the same thing on both sides names it once:
+-- "Magmaspike: 1 in 10 K -> 1 in 100 M". Its odds or amount are in brackets.
+local function once(one)
+	local named, was = tostring(one.before):match('^(.-) %((.*)%)$')
+	local now_named, now = tostring(one.after):match('^(.-) %((.*)%)$')
+	if named and named == now_named then
+		return { label = named .. ':', before = was, after = now }
+	end
+	return { label = '', before = one.before, after = one.after }
+end
+
+-- A list's entries without their places: on a changed row grouped as added,
+-- changed and removed; on a new or removed row, listed.
+local function entries(line, list, side)
+	local inside = line:tag('div'):addClass('cl-inside')
+	if side ~= 'changed' then
+		for _, one in ipairs(list) do
+			field(inside, { label = '', before = one.before, after = one.after }, side)
+		end
+		return
+	end
+	for _, kind in ipairs(KINDS) do
+		local found = {}
+		for _, one in ipairs(list) do
+			if kind[2](one) then
+				table.insert(found, one)
+			end
+		end
+		if #found > 0 then
+			local part = inside:tag('div'):addClass('cl-field cl-group')
+			part:tag('span'):addClass('cl-label'):wikitext(kind[1])
+			local box = part:tag('div'):addClass('cl-inside')
+			for _, one in ipairs(found) do
+				field(box, once(one), side)
+			end
+		end
+	end
+end
+
+function field(parent, one, side)
 	local line = parent:tag('div'):addClass('cl-field')
 	line:tag('span'):addClass('cl-label'):wikitext(one.label)
 	if one.note then
 		line:addClass('cl-note')
 		return
 	end
+	if one.inside and positional(one.inside) then
+		line:addClass('cl-group')
+		entries(line, one.inside, side)
+		return
+	end
 	if one.inside then
+		line:addClass('cl-group')
 		local inside = line:tag('div'):addClass('cl-inside')
 		for _, nested in ipairs(one.inside) do
 			field(inside, nested, side)
@@ -109,7 +176,8 @@ end
 
 -- A row's tag says it is new only inside a table that was already there: in a
 -- table the build brings, every row is new and the table's badge says so.
-local function rows(parent, list, side, heading, tagged)
+-- ``wide``, where given, says which rows take a grid's whole width.
+local function rows(parent, list, side, heading, tagged, wide)
 	local n = count(list)
 	if n == 0 then
 		return
@@ -118,6 +186,9 @@ local function rows(parent, list, side, heading, tagged)
 	head:wikitext(heading .. ' '):tag('span'):addClass('cl-count'):wikitext(n)
 	for _, row in ipairs(list) do
 		local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
+		if wide and wide(row) then
+			box:css('grid-column', '1 / -1')
+		end
 		local name = box:tag('div'):addClass('cl-name')
 		if row.picture then
 			name:tag('span'):addClass('cl-picture'):wikitext(string.format(PICTURE, row.picture))
@@ -321,5 +392,8 @@ function p.build(frame)
 	local styles = frame:extensionTag('templatestyles', '', { src = STYLES })
 	return styles .. frame:preprocess(tostring(root))
 end
+
+-- Shared with Module:History, which draws a page's history from the same rows.
+p.count, p.counted, p.rows, p.badge, p.anchor, p.STYLES = count, counted, rows, badge, anchor, STYLES
 
 return p

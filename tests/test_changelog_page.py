@@ -147,6 +147,7 @@ def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() ->
             "name": "SailingArtifactRepo",
             "table": "SailingArtifactRepo",
             "place": ["World 5", "Sailing", "Artifacts"],
+            "repository": "SailingArtifactRepo",
             "changed": [{"name": "a", "key": "a", "fields": [
                 {"label": "Cost", "before": "{{Numdisplay|1}}", "after": "{{Numdisplay|2}}"}
             ]}],

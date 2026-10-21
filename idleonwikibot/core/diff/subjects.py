@@ -25,7 +25,7 @@ of it, and :class:`Subject` says which part and what sort of thing it is.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from typing import Any, Protocol
 
@@ -127,6 +127,11 @@ class Subject:
     #: What sort of thing :attr:`shown` is, or None where it is nothing a
     #: renderer has a way to draw.
     kind: SubjectKind | None = None
+    #: The run inside :attr:`said` that is a probability (`` (0.001)``), drawn
+    #: as the wiki's chance template, and the probability written positionally
+    #: for it. Empty where the sentence states no odds.
+    odds: str = ""
+    chance: str = ""
 
     def __post_init__(self) -> None:
         if self.shown and not self.argument:
@@ -163,7 +168,16 @@ def _chance(drop: Drop) -> str:
 
 
 def drop_said(drop: Drop, names: Names) -> Subject:
-    """One drop as a sentence, by what its columns mean for its own kind."""
+    """One drop as a sentence, by what its columns mean for its own kind, its
+    odds marked for a renderer to draw as a chance."""
+    said = _drop_said(drop, names)
+    odds = _chance(drop)
+    if not odds or not said.said.endswith(odds):
+        return said
+    return replace(said, odds=odds, chance=number(drop.chance))
+
+
+def _drop_said(drop: Drop, names: Names) -> Subject:
     chance = _chance(drop)
     if drop.kind is DropKind.Card:
         # Every card in the item table is called `DONTFILL` -- all 278 of them,

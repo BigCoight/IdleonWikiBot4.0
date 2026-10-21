@@ -609,7 +609,8 @@ def test_money_is_drawn_by_its_amount_and_not_by_a_name() -> None:
     line = changelog.FieldLine(
         label="Drops [0]", before="--", after=said.said, subject=(None, said)
     )
-    assert "{{Coindisplay|69}} (0.5)" in changes._field(line, 1)
+    assert said.odds == " (0.5)" and said.chance == "0.5"
+    assert "{{Coindisplay|69}} ({{Chancedisplay|0.5}})" in changes._field(line, 1)
 
 
 def test_a_subject_that_is_its_own_argument_says_so_once() -> None:

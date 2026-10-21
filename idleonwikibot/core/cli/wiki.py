@@ -49,7 +49,13 @@ from idleonwikibot.core.store.rederive import (
     rederive_pair,
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
-from idleonwikibot.core.wiki import changelog_page, changes, settle, upload
+from idleonwikibot.core.wiki import (
+    changelog_history,
+    changelog_page,
+    changes,
+    settle,
+    upload,
+)
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.compare import Difference, Kind, Report, compare_tree
 from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
@@ -109,6 +115,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
             "with a line saying it read the cache. This is the way past it."
         ),
     )
+    patch.add_argument(
+        "--offline",
+        action="store_true",
+        help=(
+            "Write the History without measuring each system article's room "
+            "under the include cap; its footer then draws every build."
+        ),
+    )
+    add_api(patch)
     add_exported_root(patch)
     add_common(patch)
     add_archive_root(patch)
@@ -309,6 +324,24 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         return fail(error)
     path = changelog_page.write(root, built)
     print(f"{old.label} -> {new.label}: {built.tables} tables -> {path}")
+    history, first = changelog_history.from_archive(archive, args.exported_root, new, names)
+    if not args.offline:
+        systems = [title for kind, title in history.pages if kind == changelog_history.SYSTEM]
+        try:
+            wiki = Wiki(api_for(args.api))
+            history.articles = changelog_history.articles(wiki, systems)
+            history.room = changelog_history.rooms(wiki, {history.article(one) for one in systems} - {""})
+        except WikiError as error:
+            return fail(f"measuring the system pages' room: {error} (--offline writes without it)")
+        print(f"  History: room measured on {len(history.room)} of {len(systems)} system page(s)")
+        for title, article in sorted(history.articles.items()):
+            print(f"  History of {title} on " + (article or "no article (its title leads to none)"))
+        for _kind, title in sorted(history.subpages()):
+            print(f"  History SUBPAGE {changelog_history.subpage_title(title)}: the whole History does not fit "
+                  f"{title}'s room of {history.room[title]:,} bytes")
+    changelog_history.write(root / changelog_history.FOLDER, history, first)
+    print(f"  History: {len(history.builds)} build page(s), {len(history.slices)} system(s), "
+          f"{len(history.pages)} page(s) -> {root / changelog_history.FOLDER}")
     print(f"  compared using {mode}")
     if cleared:
         print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
@@ -436,6 +469,7 @@ def _written_pages(
         return [
             (title, text)
             for title, text in changelog_page.written(root / tree.value, version)
+            + changelog_history.written(root / tree.value / changelog_history.FOLDER)
             if not only or only in title
         ]
     found: list[tuple[str, str]] = []
