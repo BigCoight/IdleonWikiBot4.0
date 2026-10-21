@@ -36,6 +36,8 @@
  *    from it to the max; its block shows the row's own text until a level is typed;
  *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
  *    value's index;
+ *  - a value that is no number writes data-calculator-nan-text where the field has one
+ *    (a Gambit bonus below the points it needs: "locked");
  *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
  *  - coins reads its coins from Module:CoinDisplay/coins.json (the full number until it
  *    arrives) and writes a figure below one coin as the figure;
@@ -1220,6 +1222,11 @@
 		elm.appendChild( picture( 'Gaming_Bits_-_' + BITS[ counted[ 0 ] ].name + '.png' ) );
 	};
 	var gameFormat = function ( elm, res ) {
+		// idleon.wiki: a value that is no number writes data-calculator-nan-text where the field has one.
+		if ( isNaN( res ) && elm.dataset.calculatorNanText ) {
+			elm.textContent = elm.dataset.calculatorNanText;
+			return;
+		}
 		// idleon.wiki: "pick" writes the entry of data-calculator-choices at the value.
 		if ( elm.dataset.calculatorFormat === 'pick' ) {
 			var choices = [];

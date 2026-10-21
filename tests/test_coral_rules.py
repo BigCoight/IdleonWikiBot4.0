@@ -7,6 +7,7 @@ it; the data page on build 1.22.
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Callable
 
 import pytest
@@ -86,3 +87,33 @@ def test_build_122_draws_the_reef_from_the_game(extracted: Callable[[str], Versi
     assert [(one["cost"], one["cost_growth"]) for one in kid[1:3]] == [(6e7, 1.25), (3.6e8, 1.1)]
     assert kid[3]["unlock_level"] == 1250
     assert tables["dancing"]["rows"][1]["currency"] == "Vibrant Coral"
+
+
+def test_singularity_mode_is_its_own_table_and_the_transmute_is_the_games_rule(
+        extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.cost_formula import at
+    from idleonwikibot.facts.misc.game_math import GAME_MATH
+    from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
+    from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
+
+    source = Source.for_version(extracted("1.23"))
+    reef = CoralReef(source, "1.23")
+    kid, singularity = reef.kid_rows(), reef.singularity_rows()
+    assert len(kid) + len(singularity) == len(source.repo(CoralKidUpgradeRepo).as_list)
+    assert [one["number"] for one in singularity] == list(range(1, len(singularity) + 1))
+    assert all(one["cost_unit"] for one in singularity)
+    transmute = reef.transmute_values()["transmute"]
+    rules = source.repo(CoralKidUpgradeRepo).rules(SINGULARITY_RULES)
+    logs = source.repo(CoralKidUpgradeRepo).rules(GAME_MATH)
+    assert rules is not None and logs is not None
+    for points, kills, hours, level in ((1e15, 1e8, 200, 0), (1e20, 5e9, 30, 4), (10, 0, 0, 0)):
+        read = {"Divinity[24]": points, "OptionsListAccount[623]": kills, "OptionsListAccount[624]": hours,
+                'Thingies("CoralKidUpgBonus",7,0)': 10 * level,
+                "getLOG(Divinity[24])": logs["getLOG"].run(points),
+                "getLOG(OptionsListAccount[623])": logs["getLOG"].run(kills),
+                "Log2(OptionsListAccount[623])": logs["Log2"].run(kills)}
+        parts = {name: rules[name].run(0, 0, bindings=read) for name in ("CK_BaseValue", "CK_KillMulti", "CK_TimeMulti")}
+        game = rules["CK_TotalValue"].run(0, 0, bindings={f'MenagerieStuff("{k}",0,0)': v for k, v in parts.items()})
+        page = at(transmute["formula"], 0, {"divinityPts": points, "activeKills": kills, "timeElapsed": hours,
+                                            "transmuteLevel": level})
+        assert page == math.floor(game)

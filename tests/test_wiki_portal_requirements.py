@@ -40,3 +40,15 @@ def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(extracted: C
     # A skill's area names its skill, not a monster count; an exit to no area is NULL.
     mine = next(one for one in world["rows"] if one["kind"] == "MINING")
     assert (mine["skillname"], mine["mob_amount"]) == ("Mining", None)
+
+
+def test_every_character_lock_is_on_its_areas_row(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.misc.map_character_lock_repo import MapCharacterLockRepo
+
+    source = Source.for_version(extracted("1.23"))
+    locks = {int(key): one.characters for key, one in source.repo(MapCharacterLockRepo).items()}
+    rows = {row["map"]: row for row in portal_requirements.PortalRequirements(source, "1.23").area_rows()}
+    assert locks and all(rows[at]["characters"] == count for at, count in locks.items())
+    assert all(row["characters"] is None for at, row in rows.items() if at not in locks)
+    # A locked area with more than one way on names the one its lock holds.
+    assert all(row["characters_to"] in row["leads"] for row in rows.values() if row["characters_to"])

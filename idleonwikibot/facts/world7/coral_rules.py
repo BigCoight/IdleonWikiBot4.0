@@ -12,7 +12,7 @@
 
 so each Kid upgrade costs ``kid_cost_bases[t]`` (``base * position_growth ** t``
 for the first six; ``(2 * (t - 6) + step) ** (t - 6)`` for the ones the Menagerie
-added), growing by its ``level_growth`` per level; its bonus is ``per * level`` (``linear``) or
+added, Singularity Mode's from ``kid_singularity_from``, paid in Singularity Spirals), growing by its ``level_growth`` per level; its bonus is ``per * level`` (``linear``) or
 ``most * level / (half + level)`` (``curve``); it unlocks at a total Divinity
 level; the first unlock costs ``first_cost`` Divinity points with a
 ``first_chance`` chance a try. Each Dancing Coral raises its shrine's max level
@@ -135,6 +135,7 @@ def _record(parts: dict[str, Any]) -> Record:
         "kid_unlock_levels": [float(one) for one in parts["unlocks"]["unlocks"].split(",")],
         "kid_first_cost": parts["first"]["cost"],
         "kid_first_chance": parts["first"]["chance"],
+        "kid_singularity_from": cost["first"],
         "shrine_levels": parts["shrine"]["sum"]["base"],
         "bonus_from": parts["from"]["from"],
     }
