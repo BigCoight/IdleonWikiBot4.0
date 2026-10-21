@@ -67,7 +67,8 @@
   "1.22"
  ],
  "test_declared_subjects": [
-  "1.22"
+  "1.22",
+  "1.23"
  ],
  "test_emporium_unlocks": [
   "1.22"
@@ -132,7 +133,7 @@
   "1.22"
  ],
  "test_harness": [
-  "1.20d"
+  "1.23"
  ],
  "test_item_bonus_text": [
   "1.22"
@@ -295,7 +296,7 @@
   "1.20d"
  ],
  "test_unread_sections": [
-  "1.20a"
+  "1.23"
  ],
  "test_upgrade_vault_rules": [
   "1.22"

@@ -31,9 +31,9 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.repos.version import Version
 
 #: Every cut: one folder per build, shared by the modules that read it, and
-#: which builds each module reads. What `export` wrote that code reads beside a
-#: build (the picture index) sits in ``exported/`` beside them, as the code
-#: looks for it.
+#: which builds each module reads. The rows and files the tests look up in a
+#: build's picture index sit in ``exported/<build>/pictures.json`` beside them,
+#: where the code looks for the index: a cut of it, not the generated index.
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "builds"
 EXPORTED = FIXTURES.parent / "exported"
 MODULES = FIXTURES / "modules.json"
@@ -55,14 +55,22 @@ class Reads:
 
 
 @dataclass
+class Pictures:
+    """What the tests looked up in one build's picture index: rows by repository, and wiki files."""
+
+    rows: dict[str, set[str]] = field(default_factory=dict)
+    files: set[str] = field(default_factory=set)
+
+
+@dataclass
 class Recorder:
     """What each build was read for, and by which modules, while ``--cut-fixtures`` runs."""
 
     module: str = ""
     reads: dict[str, Reads] = field(default_factory=dict)
     modules: dict[str, set[str]] = field(default_factory=dict)
-    #: Exported files read beside a build, by build: ``{label: {file name}}``.
-    exported: dict[str, set[str]] = field(default_factory=dict)
+    #: What the tests looked up in each build's picture index.
+    pictures: dict[str, Pictures] = field(default_factory=dict)
 
     def of(self, label: str) -> Reads:
         self.modules.setdefault(self.module, set()).add(label)
@@ -101,11 +109,63 @@ class RecordingVersion(Version):
         return super().available_sections()
 
 
-def record_exported(label: str, name: str) -> None:
-    """Note, while cutting, that the running module read ``name`` of a build's export."""
-    if RECORDER is not None:
+def watch_pictures() -> None:
+    """While cutting, note each picture index row and wiki file a test looks up.
+
+    The index is read by path, not through a build, so its loader and lookups
+    are wrapped for the run; ``write`` keeps only what they were asked.
+    """
+    from idleonwikibot.core.wiki import picture_index
+
+    built: dict[int, str] = {}
+    loaded, of, named = picture_index._loaded, picture_index.PictureIndex.of, picture_index.PictureIndex.named
+
+    def _asked(index: picture_index.PictureIndex) -> Pictures | None:
+        label = built.get(id(index))
+        if RECORDER is None or label is None:
+            return None
         RECORDER.of(label)
-        RECORDER.exported.setdefault(label, set()).add(name)
+        return RECORDER.pictures.setdefault(label, Pictures())
+
+    def noted_load(label: str, exported_root: Path) -> picture_index.PictureIndex:
+        found = loaded(label, exported_root)
+        built[id(found)] = label
+        return found
+
+    def noted_of(self: picture_index.PictureIndex, repository: str, key: str) -> picture_index.RowPicture:
+        asked = _asked(self)
+        if asked is not None:
+            asked.rows.setdefault(repository, set()).add(str(key))
+        return of(self, repository, key)
+
+    def noted_named(self: picture_index.PictureIndex, repository: str, name: str) -> picture_index.RowPicture:
+        found = named(self, repository, name)
+        asked = _asked(self)
+        if asked is not None and found.file:
+            asked.files.add(found.file)
+        return found
+
+    picture_index._loaded = noted_load  # type: ignore[assignment]
+    picture_index.PictureIndex.of = noted_of  # type: ignore[method-assign]
+    picture_index.PictureIndex.named = noted_named  # type: ignore[method-assign]
+
+
+def _cut_pictures(label: str, asked: Pictures, exported_root: Path) -> Path:
+    """The rows and files asked of a build's index, added to its cut."""
+    from idleonwikibot.core.wiki.picture_index import INDEX
+
+    whole = json.loads((exported_root / label / INDEX).read_text(encoding="utf-8"))
+    target = EXPORTED / label / INDEX
+    held = json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {"rows": {}, "files": []}
+    rows: dict[str, dict[str, Any]] = held["rows"]
+    for repository, keys in asked.rows.items():
+        entries = whole["rows"].get(repository, {})
+        rows.setdefault(repository, {}).update({key: entries[key] for key in keys if key in entries})
+    cut_index = {"rows": {name: entries for name, entries in sorted(rows.items()) if entries},
+                 "problems": [], "files": sorted(set(held["files"]) | asked.files)}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(cut_index, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return target
 
 
 def _write(path: Path, value: Any) -> None:
@@ -140,10 +200,8 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
                 value = _facts(label, value)
             _write(kept, value)
         written.append(target)
-    for label, names in sorted(recorder.exported.items()):
-        (EXPORTED / label).mkdir(parents=True, exist_ok=True)
-        for name in sorted(names):
-            shutil.copyfile(sections_root.parent / "exported" / label / name, EXPORTED / label / name)
+    for label, asked in sorted(recorder.pictures.items()):
+        written.append(_cut_pictures(label, asked, sections_root.parent / "exported"))
     held = json.loads(MODULES.read_text(encoding="utf-8")) if MODULES.is_file() else {}
     held.update({module: sorted(labels) for module, labels in recorder.modules.items()})
     MODULES.write_text(json.dumps(dict(sorted(held.items())), indent=1) + "\n", encoding="utf-8")
