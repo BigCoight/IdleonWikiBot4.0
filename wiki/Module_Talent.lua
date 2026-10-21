@@ -443,6 +443,23 @@ local function sourceCell(frame, T, t, note)
     return table.concat(lines, '<br>')
 end
 
+-- The page each talent's card is on, by the talent's name: its first tab in
+-- the game's order, the special tabs sharing one page.
+local SPECIAL_PAGE = 'Special Talents'
+local pages
+local function pageOf(name)
+    if not pages then
+        pages = {}
+        for _, slot in ipairs(T.rows(MODULES.tabs, 'tabs')) do
+            local key = slot.talentName
+            if key and key ~= '' and not pages[key] then
+                pages[key] = slot.special and SPECIAL_PAGE or slot.tabName
+            end
+        end
+    end
+    return pages[name] or ''
+end
+
 -- The talents another talent enhances, in the order its bonus reaches them.
 local function enhancedBy(name)
     local found = {}
@@ -473,7 +490,7 @@ local function enhancements(frame, talents)
             for _, t in ipairs(found) do
                 rows[#rows + 1] = { key = t.name, cells = {
                     level = amount(t.enhancedAt.bonus),
-                    talent = '{{TalentIcon|' .. t.name .. '||y}}',
+                    talent = '{{TalentIcon|' .. t.name .. '|' .. pageOf(t.name) .. '|y}}',
                     enhancement = t.enhancement,
                 } }
             end
@@ -568,7 +585,8 @@ local function cards(frame, talents, notes, caption)
                 description = T.text(t.description, fill),
                 -- The game ships one without words (`>`), which is not text.
                 enhancement = tostring(t.enhancement or ''):find('%a') and (t.enhancement .. (t.enhancedAt and
-                    ('<br><small>On once {{TalentIcon|' .. t.enhancedAt.by .. '||y}}\'s bonus reaches '
+                    ('<br><small>On once {{TalentIcon|' .. t.enhancedAt.by .. '|' .. pageOf(t.enhancedAt.by)
+                    .. '|y}}\'s bonus reaches '
                     .. t.enhancedAt.bonus .. '</small>') or '')) or '',
                 max = (capCell(t) or (max and (amount(max) .. grows(t.maxMore))) or rendered(frame, note.Max))
                     .. raisedBy(t),
