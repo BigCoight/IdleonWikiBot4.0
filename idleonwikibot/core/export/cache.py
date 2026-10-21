@@ -1,0 +1,195 @@
+"""The last export of each repository, kept to be reused when nothing it read has changed.
+
+A repository's export is a function of the sections and code facts it read, the
+repositories it read, and the code. Each stored export carries what it read, and
+a fingerprint of those inputs' content (:mod:`core.store.fingerprint`). On the
+next build the same reads are fingerprinted again against the new sections; if the
+result matches, the stored files are the files a rebuild would write.
+
+**A changed input always rebuilds.** The fingerprint covers every section the
+repository read, each fact it asked for, the repositories it read (recursively)
+and the package's own source, so there is nothing a repository can read that the
+key does not follow. A repository that read something unrecorded would be
+reused wrongly; :func:`core.export.parts.build_one` records every ask made while
+it builds, writes and checks.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot.core.export.parts import RepoResult
+from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.store.fingerprint import (
+    code_digest,
+    digest_file,
+    digest_json,
+    digest_text,
+)
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.version import Version
+
+#: Raised when what an entry holds, or how its key is made, changes.
+FORMAT = 1
+
+ENTRY = "entry.json"
+DATA = "data.ts"
+
+
+class ExportCache:
+    """Stored exports under ``root``, one folder per repository."""
+
+    def __init__(
+        self,
+        root: Path,
+        version: Version,
+        typescript: bool,
+        classes: dict[str, type[Repository[Any]]],
+    ) -> None:
+        self.root = root
+        self.version = version
+        self.typescript = typescript
+        self.classes = classes
+        self._entries: dict[str, dict[str, Any] | None] = {}
+        self._keys: dict[str, str | None] = {}
+        self._facts: dict[str, Any] | None = None
+
+    def entry(self, name: str) -> dict[str, Any] | None:
+        if name not in self._entries:
+            path = self.root / name / ENTRY
+            try:
+                found = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                found = None
+            if found is not None and found.get("format") != FORMAT:
+                found = None
+            self._entries[name] = found
+        return self._entries[name]
+
+    # ------------------------------------------------------------------ keys
+
+    def _fact_digest(self, fact: str) -> str:
+        if self._facts is None:
+            self._facts = (
+                self.version.section(FACTS_SECTION)
+                if self.version.has_section(FACTS_SECTION)
+                else {}
+            )
+        record = self._facts.get(fact) if isinstance(self._facts, dict) else None
+        return "absent" if record is None else digest_json(record)
+
+    def key(self, name: str, reads: dict[str, Any], deps: dict[str, str]) -> str:
+        """The fingerprint of one repository's inputs, given what it read.
+
+        Args:
+            reads: Its :class:`RepoResult` ``reads``.
+            deps: The key of each repository it read.
+        """
+        version = self.version
+        sections = [
+            f"{one}={digest_file(version.directory / f'{one}.json')}"
+            for one in reads.get("sections", [])
+            if one != FACTS_SECTION
+        ]
+        facts = [f"{one}={self._fact_digest(one)}" for one in sorted(reads.get("facts", {}))]
+        prefix = getattr(self.classes.get(name), "section_prefix", None)
+        listed = (
+            [one for one in version.available_sections() if one.startswith(prefix)]
+            if prefix
+            else []
+        )
+        return digest_text(
+            str(FORMAT),
+            code_digest(),
+            name,
+            str(version.strict),
+            str(self.typescript),
+            *sections,
+            "|facts",
+            *facts,
+            "|listed",
+            *listed,
+            "|deps",
+            *(f"{one}={deps[one]}" for one in sorted(deps)),
+        )
+
+    def current_key(self, name: str) -> str | None:
+        """What the stored entry's key would be now, or ``None`` with no usable entry."""
+        if name not in self._keys:
+            self._keys[name] = None
+            found = self.entry(name)
+            if found is not None:
+                deps: dict[str, str] = {}
+                for one in found["reads"].get("repositories", []):
+                    below = self.current_key(one)
+                    if below is None:
+                        break
+                    deps[one] = below
+                else:
+                    self._keys[name] = self.key(name, found["reads"], deps)
+        return self._keys[name]
+
+    def usable(self, name: str) -> dict[str, Any] | None:
+        """The stored export of ``name`` if nothing it read has changed, else ``None``."""
+        found = self.entry(name)
+        if found is None or self.current_key(name) != found["key"]:
+            return None
+        return found
+
+    # ------------------------------------------------------------ restore/store
+
+    def restore(self, name: str, found: dict[str, Any], root: Path) -> RepoResult:
+        """Write a stored export's files under ``root`` and describe it as a build would."""
+        folder = self.root / name
+        for relative in found["files"]:
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(folder / "files" / relative, target)
+        data = folder / DATA
+        return RepoResult(
+            name,
+            rows=found["rows"],
+            keyed=found["keyed"],
+            files=list(found["files"]),
+            problems=list(found["problems"]),
+            outside=list(found["outside"]),
+            reads=found["reads"],
+            models=[(a, b) for a, b in found["models"]],
+            data=data.read_text(encoding="utf-8") if data.is_file() else None,
+        )
+
+    def store(self, result: RepoResult, key: str, root: Path) -> None:
+        """Keep a fresh export under its key, replacing the one before."""
+        folder = self.root / result.name
+        building = folder.with_name(f"{result.name}.building")
+        shutil.rmtree(building, ignore_errors=True)
+        for relative in result.files:
+            target = building / "files" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / relative, target)
+        if result.data is not None:
+            (building / DATA).parent.mkdir(parents=True, exist_ok=True)
+            (building / DATA).write_text(result.data, encoding="utf-8")
+        building.mkdir(parents=True, exist_ok=True)
+        (building / ENTRY).write_text(
+            json.dumps(
+                {
+                    "format": FORMAT,
+                    "key": key,
+                    "rows": result.rows,
+                    "keyed": result.keyed,
+                    "files": result.files,
+                    "problems": result.problems,
+                    "outside": result.outside,
+                    "reads": result.reads,
+                    "models": result.models,
+                }
+            ),
+            encoding="utf-8",
+        )
+        shutil.rmtree(folder, ignore_errors=True)
+        building.rename(folder)
+        self._entries.pop(result.name, None)

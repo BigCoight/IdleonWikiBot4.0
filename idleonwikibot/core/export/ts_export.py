@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import types
 import typing
+from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 from typing import Annotated, Any
@@ -453,12 +454,36 @@ def data_source(repo: Repository[Any]) -> str:
     return body
 
 
+@dataclass(frozen=True)
+class TsPlan:
+    """What the TypeScript files need of one built repository, as plain values.
+
+    Carried instead of the repository so a worker process can build it and send
+    back only this, and a stored export can supply it without building anything.
+    """
+
+    name: str
+    #: The declared row model, then every other model the rows actually are.
+    models: tuple[type[Model], ...]
+    #: The repository's ``data/<name>.ts`` source.
+    data: str
+
+
+def ts_plan(repo: Repository[Any]) -> TsPlan:
+    return TsPlan(type(repo).__name__, tuple(row_models(repo)), data_source(repo))
+
+
 def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
     """Write interfaces, enums and data for a set of repositories.
 
     Returns:
         The paths written.
     """
+    return write_typescript([ts_plan(repo) for repo in repos], root)
+
+
+def write_typescript(plans: list[TsPlan], root: Path) -> list[Path]:
+    """Write interfaces, enums and data from each repository's :class:`TsPlan`."""
     written: list[Path] = []
     models: dict[str, type[Model]] = {}
     enums: dict[str, type[Enum]] = {}
@@ -477,12 +502,12 @@ def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
     # Which base models need a union declaration alongside their interface,
     # because their repository builds more than one kind of row.
     unions: dict[str, list[type[Model]]] = {}
-    for repo in repos:
-        members = row_models(repo)
+    for plan in plans:
+        members = list(plan.models)
         for member in members:
             collect(member)
         if len(members) > 1:
-            unions[repo.model_class().__name__] = members
+            unions[members[0].__name__] = members
 
     # A field the serialiser writes as whatever it holds may hold any subclass,
     # so the base's union has to exist wherever that field is written -- and in
@@ -515,10 +540,8 @@ def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
         written.append(
             _write(root / "ts/enum" / f"{lower_camel(name)}Enum.ts", enum_source(enum))
         )
-    for repo in repos:
-        written.append(
-            _write(root / "ts/data" / f"{type(repo).__name__}.ts", data_source(repo))
-        )
+    for plan in plans:
+        written.append(_write(root / "ts/data" / f"{plan.name}.ts", plan.data))
     return written
 
 
