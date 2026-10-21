@@ -75,9 +75,9 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.overrides import shared_identities
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.places import folder_of
 
 #: Where the report is written.
 REPORT = paths.REPORTS_ROOT / "repo-overlap.md"

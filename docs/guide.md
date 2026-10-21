@@ -261,10 +261,10 @@ section, with the section's first row beside each column. The start of
 
 - `--section` -- the section it reads (required).
 - `--area world7` -- the folder under `models/` and `repos/`.
-- `--category Worlds/7` -- where the export files it.
+- `--place "Zenith Market"` -- its system in `overrides/layout/places.toml`, which also says where the export files it.
 
 ```bash
-python -m idleonwikibot new-repo ZenithMarketUpgrade --section ZenithMarket --area world7 --category Worlds/7
+python -m idleonwikibot new-repo ZenithMarketUpgrade --section ZenithMarket --area world7 --place "Zenith Market"
 ```
 
 ### `new-fact`
@@ -277,7 +277,7 @@ each place listed. See [maintaining.md](maintaining.md#when-a-shape-does-not-fit
 
 - `--string` -- the string, as the game writes it, without quotes (required).
 - `--system world3` -- the package of `facts/` it goes in. Defaults to `misc`.
-- `--about`, `--category` -- what it is, and where the export files its row.
+- `--about`, `--place` -- what it is, and its system (which says where the export files its row).
 
 ```bash
 python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --version 1.22
@@ -293,7 +293,7 @@ notes page's first text, and its row in
 
 - `--repo` -- the repositories its tables draw, separated by commas.
 - `--section` -- start from a section instead, writing its model and repository
-  first, as `new-repo` does (`--model`, `--area`, `--category` as there).
+  first, as `new-repo` does (`--model`, `--area`, `--place` as there).
 
 ```bash
 python -m idleonwikibot new-subject ZenithMarket --repo ZenithMarketUpgradeRepo

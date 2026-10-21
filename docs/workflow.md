@@ -154,9 +154,10 @@ prints its plan and sends nothing without `--upload`.
 
 **The changelog is one page per build**, drawn by `Module:Changelog` from the
 build's data page: area, system, the changed and new rows side by side, every
-field. Only repositories marked `gameplay` in
-`overrides/layout/changelog_systems.toml` publish; a new repository is marked
-there before it can (a test refuses an unmarked one). A gameplay repository
+field. A repository publishes unless its place is plumbing (the `Plumbing`
+area, or `plumbing=True`; `overrides/layout/places.toml`); areas and systems
+are its place's, and a new repository needs a place before anything reads it
+(a test refuses one without). A gameplay repository
 that builds no rows, or reads a fact or value the build lacks, is held back:
 `wiki-changes` prints it as `HELD` and `update-checklist` lists it under 3c.
 A row's name, hidden fields and renames are that file's `[readable.<Repo>]`;

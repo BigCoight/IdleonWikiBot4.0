@@ -184,6 +184,19 @@ def folder_by_name(name: str) -> str | None:
     return _folders().get(name)
 
 
+def key_of(name: str) -> str:
+    """Today's export key of a repository, ``Folder/Name``: how a keyed export
+    read through ``renamed.current_keyed`` holds it.
+
+    Raises:
+        PlaceError: If no repository has that name.
+    """
+    folder = folder_by_name(name)
+    if folder is None:
+        raise PlaceError(f"no repository {name!r}")
+    return f"{folder}/{name}"
+
+
 @cache
 def _folders() -> dict[str, str]:
     from idleonwikibot.repos.registry import all_repositories
@@ -209,10 +222,10 @@ def faults(repositories: Iterable[type[Repository[Any]]]) -> list[str]:
             found.append(str(error))
             continue
         used.add((placed.system, placed.subsystem))
-    for one in areas():
-        for system, subsystems in one.systems.items():
+    for listed in areas():
+        for system, subsystems in listed.systems.items():
             if not any(s == system for s, _ in used):
-                found.append(f"{one.name} / {system} holds no repository")
+                found.append(f"{listed.name} / {system} holds no repository")
             found += [
                 f"{system} / {sub} holds no repository"
                 for sub in subsystems

@@ -86,8 +86,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "so the generated columns carry the game's real values beside them.",
     )
     new.add_argument(
-        "--category",
-        help="The export category, e.g. `Worlds/6`. Defaults to the area.",
+        "--place",
+        default="",
+        help="Its system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`. "
+        "The places test fails until one is set.",
     )
     new.add_argument(
         "--area",
@@ -194,13 +196,13 @@ def _plan(args: argparse.Namespace, row: list[Any]) -> Plan:
             f"model will be declared: JadeUpgrade, not jade_upgrade."
         )
     module = _snake(args.name)
-    category = args.category or args.area.replace("_", "/").title()
+    place = args.place
     return Plan(
         model_path=PACKAGE_ROOT / "models" / args.area / f"{module}.py",
         repo_path=PACKAGE_ROOT / "repos" / args.area / f"{module}_repo.py",
         test_path=REPO_ROOT / "tests" / f"test_{module}.py",
         model=_model(args, row),
-        repo=_repo(args, category),
+        repo=_repo(args, place),
         test=_test(args, row),
     )
 
@@ -254,7 +256,7 @@ class {args.name}(Model):
 '''
 
 
-def _repo(args: argparse.Namespace, category: str) -> str:
+def _repo(args: argparse.Namespace, place: str) -> str:
     module = _snake(args.name)
     return f'''"""Every row of `{args.section}`."""
 
@@ -262,11 +264,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.{args.area}.{module} import {args.name}
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class {args.name}Repo(Repository[{args.name}]):
     sections = ("{args.section}",)
-    category = "{category}"
+    place = Place("{place}")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

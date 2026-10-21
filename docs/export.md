@@ -20,7 +20,7 @@ Every file is one **repository**: one kind of game data, built from one or more
 of the bundle's sections. A repository's name says the game system and the
 thing -- `SpelunkingUpgradeRepo`, `AlchemyBubbleRepo`, `SneakingItemRepo` --
 in the words the player sees, so a name reads the same without its folder.
-The category (`Worlds/7`, `Item`, `Misc`) is where the file is filed, not part of
+The place's folder (`World 7/Bubba`, `Items`, `Plumbing/Server`) is where the file is filed, not part of
 its identity.
 
 Every field name says what the value is, from what the game does with it. A

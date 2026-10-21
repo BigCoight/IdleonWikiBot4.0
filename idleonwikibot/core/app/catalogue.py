@@ -28,9 +28,9 @@ from idleonwikibot import paths
 from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.places import folder_of
 
 #: Where the wiki's Python lives; a file here that names a repository reads it.
 WIKI_SOURCES = ("subjects", "core/wiki", "core/tools")

@@ -23,6 +23,7 @@ from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.sprites import SpriteExport, find_sheets, write_report
 from idleonwikibot.repos import overrides
+from idleonwikibot.repos.places import key_of
 
 
 def sheet(columns: int, rows: int, frames: int, cell: tuple[int, int] = (10, 12)) -> Image.Image:
@@ -558,18 +559,18 @@ def test_a_sprite_sheets_category_is_keyed_by_its_path(tmp_path: Path) -> None:
     (directory / Artefact.DATA.filename).write_text(
         json.dumps(
             {
-                "Misc/AssetRepo": {
+                key_of("AssetRepo"): {
                     "assets/graphics/1x/sprite-2-0.png": {
                         "name": "sprite-2-0",
                         "displayName": "Green Mushroom",
                         "namedBy": "Sprite",
                     }
                 },
-                "Enemies/MonsterRepo": {"mushG": {"name": "Green Mushroom"}},
-                "Enemies/MonsterMapRepo": {
+                key_of("MonsterRepo"): {"mushG": {"name": "Green Mushroom"}},
+                key_of("MonsterMapRepo"): {
                     "mushG": {"displayName": "Green Mushroom", "world": "Blunder Hills"}
                 },
-                "Misc/CompanionRepo": {"mushG": {}},
+                key_of("CompanionRepo"): {"mushG": {}},
             }
         ),
         encoding="utf-8",
@@ -828,8 +829,8 @@ class TestASheetIsCutByItsOwnMonster:
         (directory / Artefact.DATA.filename).write_text(
             json.dumps(
                 {
-                    "Misc/AssetRepo": {self.PATH: row},
-                    "Enemies/MonsterRepo": {
+                    key_of("AssetRepo"): {self.PATH: row},
+                    key_of("MonsterRepo"): {
                         "luckEvent2": {
                             "name": "Potluck",
                             "movingFrame": 4,
@@ -866,7 +867,7 @@ class TestASheetIsCutByItsOwnMonster:
         capture = self._capture(tmp_path, None)
         path = capture.directory / Artefact.DATA.filename
         data = json.loads(path.read_text(encoding="utf-8"))
-        del data["Enemies/MonsterRepo"]["luckEvent2"]
+        del data[key_of("MonsterRepo")]["luckEvent2"]
         path.write_text(json.dumps(data), encoding="utf-8")
         found, refused = find_sheets(capture)
         assert [s.monster for s in found] == ["PotG"]

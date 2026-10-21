@@ -15,6 +15,7 @@ from idleonwikibot.facts.registry import DuplicateFact, all_facts, discover
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
@@ -95,7 +96,7 @@ HELD_RULES = Fact(name="held_rules", about="a test", at=WHOLE_FILE, read=lambda 
 
 
 class HeldRepo(Repository[Held]):
-    category = "Misc"
+    place = Place("Hints")
 
     def build(self) -> None:
         found = self.fact(HELD)
@@ -155,13 +156,13 @@ PUBLISHED = Fact(
     at=WHOLE_FILE,
     read=lambda node, source: {},
     gives=Published,
-    publish=OneRow("only", category="Worlds/9"),
+    publish=OneRow("only", place=Place("Sneaking")),
 )
 
 
 def test_a_one_row_fact_publishes_a_repository_named_for_its_model(tmp_path: Path) -> None:
     made = published(PUBLISHED)
-    assert made.__name__ == "PublishedFacts" and made.category == "Worlds/9"
+    assert made.__name__ == "PublishedFacts" and made.place == Place("Sneaking")
     assert made.data_source() == "code" and published(PUBLISHED) is made
     repo = made.load(_version(tmp_path, {"published": {"count": 2}}))
     assert repo.require("only") == Published(count=2)

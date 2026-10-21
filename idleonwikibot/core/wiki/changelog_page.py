@@ -71,11 +71,10 @@ from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.row_pictures import Pictures, RowPicture
-from idleonwikibot.repos import overrides
+from idleonwikibot.repos import overrides, places
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.subjects.shared import without_phrases
-from idleonwikibot.repos import places
 
 MODULE = changes.MODULE
 

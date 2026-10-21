@@ -50,6 +50,7 @@ from idleonwikibot.core.store import signpost
 from idleonwikibot.core.store.blobs import BlobStore
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.repos.places import key_of
 from idleonwikibot.repos.renamed import current_keyed
 
 #: Where a picture of an item goes, and a picture of a monster. These are
@@ -198,14 +199,14 @@ class ArchivedVersion:
         if not self.holds(Artefact.DATA):
             return {}
         data = self.read(Artefact.DATA)
-        rows = data.get("Misc/AssetRepo", {})
+        rows = data.get(key_of("AssetRepo"), {})
         if not isinstance(rows, dict):
             return {}
-        monsters = set(data.get("Enemies/MonsterRepo", {}))
-        items = data.get("Item/ItemDetailRepo", {})
+        monsters = set(data.get(key_of("MonsterRepo"), {}))
+        items = data.get(key_of("ItemDetailRepo"), {})
         worlds = _worlds(data)
         keys = _monster_keys(data)
-        companions = set(data.get("Misc/CompanionRepo", {}))
+        companions = set(data.get(key_of("CompanionRepo"), {}))
         bindings = bound_asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
@@ -252,7 +253,7 @@ class ArchivedVersion:
         """
         if not self.holds(Artefact.DATA):
             return {}
-        rows = self.read(Artefact.DATA).get("Misc/AssetRepo", {})
+        rows = self.read(Artefact.DATA).get(key_of("AssetRepo"), {})
         if not isinstance(rows, dict):
             return {}
         return {
@@ -676,7 +677,7 @@ def _monster_keys(data: dict[str, Any]) -> dict[str, str]:
     `sprite_groups` is written against -- `Pet0` rather than `Squirrel`, because
     a registration key is stable across the renames a display name goes through.
     """
-    rows = data.get("Enemies/MonsterRepo", {})
+    rows = data.get(key_of("MonsterRepo"), {})
     if not isinstance(rows, dict):
         return {}
     return {
@@ -699,7 +700,7 @@ def _worlds(data: dict[str, Any]) -> dict[str, str]:
     in the data, and inventing one from the shape of their ids would be a guess
     that reads as a fact.
     """
-    rows = data.get("Enemies/MonsterMapRepo", {})
+    rows = data.get(key_of("MonsterMapRepo"), {})
     if not isinstance(rows, dict):
         return {}
     return {

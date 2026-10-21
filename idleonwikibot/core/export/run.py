@@ -23,9 +23,9 @@ from idleonwikibot.core.export.json_export import export_repository
 from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import export_typescript
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories, by_name
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.places import folder_of
 
 
 @dataclass(frozen=True, slots=True)

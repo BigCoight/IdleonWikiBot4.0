@@ -40,14 +40,14 @@ from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import place_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
 )
-from idleonwikibot.repos.places import place_of
-from idleonwikibot.repos.item.item_repo import ItemRepo
 
 
 @dataclass(frozen=True, slots=True)

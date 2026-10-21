@@ -60,8 +60,8 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import placeholder_names
-from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.places import folder_of
+from idleonwikibot.repos.registry import all_repositories
 
 #: What every repository class in this project is called at the end of its name.
 #: Dropped from a qualifier, because the answer a reader wants is `Companion`

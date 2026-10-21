@@ -271,21 +271,35 @@ def test_repository_present_in_only_one_version(tmp_path: Path) -> None:
     assert only == {"Old": "1", "New": "2"}
 
 
-def test_a_nested_category_survives_the_key(tmp_path: Path) -> None:
-    # Keyed on the stem, `Misc/Equinox/EquinoxChallengeRepo` arrived as
-    # `EquinoxChallengeRepo` with a category of `Equinox`, silently losing `Misc`.
-    # The archive stores these keys, so the loss would have been baked in.
+def test_a_nested_folder_survives_the_key(tmp_path: Path) -> None:
+    # Keyed on the stem, `Misc/Equinox/GoneRepo` would arrive as `GoneRepo`
+    # under `Equinox`, silently losing `Misc`. A repository no build has today
+    # keeps the folder its capture wrote.
     for version in ("1", "2"):
         folder = tmp_path / version / "repo" / "Misc" / "Equinox"
         folder.mkdir(parents=True)
-        (folder / "EquinoxChallengeRepo.json").write_text(
+        (folder / "GoneRepo.json").write_text(
             json.dumps({"row": {"n": int(version)}}), encoding="utf-8"
         )
 
     result = diff_exports("1", "2", tmp_path)
-    assert [(r.category, r.name) for r in result.repos] == [
-        ("Misc/Equinox", "EquinoxChallengeRepo")
-    ]
+    assert [(r.category, r.name) for r in result.repos] == [("Misc/Equinox", "GoneRepo")]
+
+
+def test_a_repository_is_compared_under_todays_folder(tmp_path: Path) -> None:
+    # A system moved to another area between two captures compares as itself.
+    from idleonwikibot.repos.places import key_of
+
+    for version, folder in (("1", ("Misc", "Equinox")), ("2", ("World 3", "Equinox"))):
+        held = tmp_path / version / "repo" / Path(*folder)
+        held.mkdir(parents=True)
+        (held / "EquinoxChallengeRepo.json").write_text(
+            json.dumps({"row": {"n": int(version)}}), encoding="utf-8"
+        )
+
+    result = diff_exports("1", "2", tmp_path)
+    assert [f"{r.category}/{r.name}" for r in result.repos] == [key_of("EquinoxChallengeRepo")]
+    assert not result.repos[0].only_in
 
 
 def test_an_archived_export_and_a_live_one_compare_the_same(tmp_path: Path) -> None:
