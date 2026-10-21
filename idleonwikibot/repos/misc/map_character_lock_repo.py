@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.map_character_lock import MapCharacterLock
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class MapCharacterLockRepo(Repository[MapCharacterLock]):
@@ -12,7 +13,7 @@ class MapCharacterLockRepo(Repository[MapCharacterLock]):
     first exit (portal 0) opens."""
 
     sections = ("MapMulticharReq",)
-    category = "Misc"
+    place = Place("Maps", plumbing=True)
 
     def build(self) -> None:
         for key, characters in self.section("MapMulticharReq").items():
