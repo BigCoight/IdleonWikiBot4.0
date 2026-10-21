@@ -1,3 +1,5 @@
+# CHECKED BY: `MapRepo` (maps_per_world against the crystal rule, the worlds against the maps, ignored_enemies against the fights) and `core.wiki.override_claims.table_claims` (each crystal is still a monster).
+#
 # Enemy-side lookups the game's data does not name.
 #
 # Five tables, all read by the enemy group of repositories: the world a map

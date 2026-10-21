@@ -1,3 +1,5 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update: the groups and lists named are the shape of `MTXinfo`.
+#
 # The gem shop's sections, as the interface groups them.
 #
 # `MTXinfo` is three groups of six lists of eight slots. It names none of them.

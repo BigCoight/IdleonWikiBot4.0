@@ -1,3 +1,5 @@
+# CHECKED BY: `RandoListRepo`: each named entry is matched against its sample, and a moved entry is reported.
+#
 # Names for the entries of the RANDOlist section.
 #
 # RANDOlist is a bare array of arrays: the game indexes into it by position and

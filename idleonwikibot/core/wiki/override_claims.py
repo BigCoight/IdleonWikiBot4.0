@@ -9,11 +9,15 @@ list's values.
 from __future__ import annotations
 
 import importlib
+from string import capwords
 from typing import Any
 
 from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.overrides import section_index_names
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.overrides import load, section_index_names
+from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
 
@@ -67,6 +71,39 @@ def sentinel_claims(version: Version) -> list[str]:
     return out
 
 
+def table_claims(version: Version) -> list[str]:
+    """Hand tables that name things of the build, with each name that the build no longer holds."""
+    source = Source.for_version(version)
+    out: list[str] = []
+    items, monsters = source.repo(ItemRepo), source.repo(MonsterRepo)
+    for one in load("drop_inserts").get("insert", []):
+        if items.get(str(one["item"])) is None:
+            out.append(f"drop_inserts: {one['item']} (into {one['table']}) is not an item of the build")
+    for one in load("flurbo_keychains").get("dice", []):
+        if items.get(str(one["item"])) is None:
+            out.append(f"flurbo_keychains: {one['item']} is not an item of the build")
+    for world, crystal in load("enemy_tables").get("crystals", {}).items():
+        if monsters.get(str(crystal)) is None:
+            out.append(f"enemy_tables: {world}'s crystal {crystal} is not a monster of the build")
+    kinds = {str(one.afk_type) for one in monsters.as_list}
+    for one in load("skill_drops").get("skill", []):
+        if str(one["afk_type"]) not in kinds:
+            out.append(f"skill_drops: no monster of the build has afk type {one['afk_type']}")
+    spelled = {capwords(str(one.name).replace("_", " ")) for one in source.repo(TalentRepo).as_list}
+    for one in load("talent_names").get("talent", []):
+        if str(one["ours"]) not in spelled:
+            out.append(f"talent_names: no talent of the build is spelled {one['ours']} by the bot")
+    if version.has_section("MTXinfo"):
+        groups = version.section("MTXinfo")
+        shop = load("gem_shop").get("section", [])
+        if len(shop) != len(groups):
+            out.append(f"gem_shop: {len(shop)} groups named; MTXinfo has {len(groups)}")
+        for named, held in zip(shop, groups, strict=False):
+            if len(named["names"]) != len(held):
+                out.append(f"gem_shop: group {named['group']} names {len(named['names'])} lists; MTXinfo has {len(held)}")
+    return out
+
+
 def claims(version: Version) -> list[str]:
     """Every claim a build contradicts, each with where it is recorded."""
-    return index_claims(version) + sentinel_claims(version)
+    return index_claims(version) + sentinel_claims(version) + table_claims(version)

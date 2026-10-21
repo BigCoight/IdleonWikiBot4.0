@@ -119,3 +119,39 @@ def test_a_real_value_past_the_threshold_is_reported(extracted: Callable[[str], 
     key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
     with mock.patch.object(override_claims, "declared", lambda: {key: entry}):
         assert override_claims.sentinel_claims(extracted("1.23"))
+
+
+#: Hand files that say something about the game; each states what refuses it when a build contradicts it.
+CLAIM_FILES = (
+    "tables/drop_inserts", "tables/enemy_tables", "tables/flurbo_keychains", "tables/gem_shop",
+    "tables/item_tables", "tables/killroy_room_upgrades", "tables/npc_heads", "tables/randolist",
+    "tables/randolisto2", "tables/readouts", "tables/skill_drops", "tables/spelunking_chapters",
+    "tables/talent_names", "names/royal_statue_names", "names/worship_totem_names",
+    "tables/companion_groups",
+)
+
+
+@pytest.mark.parametrize("name", CLAIM_FILES)
+def test_a_hand_file_says_what_checks_it(name: str) -> None:
+    from idleonwikibot.paths import OVERRIDES_DIR
+
+    first = (OVERRIDES_DIR / f"{name}.toml").read_text(encoding="utf-8").splitlines()[0]
+    assert first.startswith(("# CHECKED BY: ", "# NOT CHECKABLE: ")), name
+
+
+def test_no_build_contradicts_a_hand_table(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki import override_claims
+
+    for label in ("1.22", "1.23"):
+        assert override_claims.table_claims(extracted(label)) == []
+
+
+def test_a_name_the_build_lacks_is_reported(extracted: Callable[[str], Version]) -> None:
+    from unittest import mock
+
+    from idleonwikibot.core.wiki import override_claims
+
+    real = override_claims.load
+    fake = {"insert": [{"table": "DropTable1", "item": "NoSuchItem"}]}
+    with mock.patch.object(override_claims, "load", lambda n: fake if n == "drop_inserts" else real(n)):
+        assert any("NoSuchItem" in one for one in override_claims.table_claims(extracted("1.23")))
