@@ -129,6 +129,8 @@ class Findings:
     animations: list[str] = field(default_factory=list)
     #: Each bonus row no call asks for that the previous build did not show unread.
     unread: list[str] = field(default_factory=list)
+    #: Each bonus row whose text and effect disagree that no one has judged, and each stale verdict.
+    text_effect: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     #: Each note row on a bonus list's notes page that repeats a bonus the game's data draws.
     bonus_notes: list[str] = field(default_factory=list)
@@ -417,6 +419,7 @@ def render(found: Findings) -> str:
         "3c. Repositories the changelog holds back: fix each before publishing it",
         [f"- {name}: {why}" for name, why in found.held.items()],
     )
+    section("3d. Bonus text against effect: judge each in text_effect.toml", [f"- {one}" for one in found.text_effect])
     lines = [f"- REFUSED {title}: {why}" for title, why in found.refused.items()]
     for page in found.pages:
         lines.append(f"- {page.title} ({page.state})")
