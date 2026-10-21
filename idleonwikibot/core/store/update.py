@@ -43,6 +43,7 @@ from idleonwikibot.core.store.rederive import (
     needs_rederiving,
     rederive_pair,
 )
+from idleonwikibot.core.store.rederive_early import EarlyPredecessor
 from idleonwikibot.core.store.report import (
     AT_THE_TIME,
     REDERIVED,
@@ -139,6 +140,8 @@ def run_update(
     at_the_time: bool = False,
     progress: Progress = _quiet,
     count: Count | None = None,
+    workers: int = 1,
+    cache: Path | None = None,
 ) -> UpdateResult:
     """Extract, export, decipher, archive, and compare against the last capture.
 
@@ -165,6 +168,8 @@ def run_update(
             messages between them.
         count: Called with ``(done, total, name)`` as each repository is
             exported.
+        workers: Processes the export uses; 0 picks from cores and memory.
+        cache: Where the export keeps each repository's last export, or ``None``.
 
     Raises:
         GameNotFound: If no bundle could be found.
@@ -182,66 +187,81 @@ def run_update(
         result.already = existing
         return result
 
-    if label is None:
-        progress("naming the build")
-        result.named = derive(archive, _stated_rows(source), letter=True)
-        label = result.named.label
-        progress(result.named.render())
+    earlier = EarlyPredecessor(archive, at_the_time, workers)
+    if earlier.label is not None:
+        progress(f"rebuilding {earlier.label} beside this build, to compare against")
 
-    pak = _load_pak(pak_path, progress)
+    try:
+        if label is None:
+            progress("naming the build")
+            result.named = derive(archive, _stated_rows(source), letter=True)
+            label = result.named.label
+            progress(result.named.render())
 
-    progress("extracting")
-    result.report = extract_bundle(source, label, sections_root, pak=pak)
+        pak = _load_pak(pak_path, progress)
 
-    progress("exporting")
-    result.export = export_all(
-        Version(label, sections_root), exported_root / label, progress=count
-    )
+        progress("extracting")
+        result.report = extract_bundle(
+            source, label, sections_root, pak=pak, workers=workers
+        )
 
-    progress("deciphering logic")
-    decipherer = Decipherer(label, source.data, sections_root=sections_root)
-    written = write_all(label, exported_root / label / "logic", decipherer)
-    result.rules = len(written)
-    progress("rendering the handlers that read the game's tables")
-    write_handler_export(label, exported_root / label / "logic", decipherer)
+        progress("exporting")
+        result.export = export_all(
+            Version(label, sections_root),
+            exported_root / label,
+            progress=count,
+            workers=workers,
+            cache=cache,
+        )
 
-    progress("archiving")
-    # The inputs go in on every run, with no flag to remember. An N.js not kept
-    # on the day is gone -- Steam overwrites it in place -- and the cost of
-    # keeping one that turns out not to be needed is disk.
-    result.captured = capture(
-        archive,
-        label=label,
-        version=label,
-        sections_root=sections_root,
-        exported_root=exported_root,
-        inputs=GameInputs(bundle=source.data, pak=pak),
-    )
+        progress("deciphering logic")
+        decipherer = Decipherer(label, source.data, sections_root=sections_root)
+        written = write_all(label, exported_root / label / "logic", decipherer)
+        result.rules = len(written)
+        progress("rendering the handlers that read the game's tables")
+        write_handler_export(label, exported_root / label / "logic", decipherer)
 
-    _compare(
-        archive, label, sections_root, exported_root, result, at_the_time, progress
-    )
+        progress("archiving")
+        # The inputs go in on every run, with no flag to remember. An N.js not kept
+        # on the day is gone -- Steam overwrites it in place -- and the cost of
+        # keeping one that turns out not to be needed is disk.
+        result.captured = capture(
+            archive,
+            label=label,
+            version=label,
+            sections_root=sections_root,
+            exported_root=exported_root,
+            inputs=GameInputs(bundle=source.data, pak=pak),
+        )
 
-    progress("listing what this build holds that nothing reads")
-    lists = not_yet_read.gather(label, archive, sections_root, exported_root, decipherer)
-    not_yet_read.write(lists, exported_root)
-    result.report_page = build_report(
-        label,
-        sections_root,
-        exported_root,
-        lists,
-        failed_repositories=result.export.failed,
-        changelog=result.changelog,
-        no_changelog=result.no_changelog,
-    )
-    result.report_path = write_report(result.report_page, exported_root)
+        earlier.finish()
+        _compare(
+            archive, label, sections_root, exported_root, result, at_the_time, progress
+        )
 
-    # After the comparison and the report, so the committed folder carries this
-    # build's own changelog and report beside its data and one `git diff` is
-    # the whole patch.
-    progress("refreshing latest")
-    result.mirrored = refresh(exported_root, label)
-    return result
+        progress("listing what this build holds that nothing reads")
+        lists = not_yet_read.gather(label, archive, sections_root, exported_root, decipherer)
+        not_yet_read.write(lists, exported_root)
+        result.report_page = build_report(
+            label,
+            sections_root,
+            exported_root,
+            lists,
+            failed_repositories=result.export.failed,
+            reused_repositories=result.export.reused,
+            changelog=result.changelog,
+            no_changelog=result.no_changelog,
+        )
+        result.report_path = write_report(result.report_page, exported_root)
+
+        # After the comparison and the report, so the committed folder carries this
+        # build's own changelog and report beside its data and one `git diff` is
+        # the whole patch.
+        progress("refreshing latest")
+        result.mirrored = refresh(exported_root, label)
+        return result
+    finally:
+        earlier.finish()
 
 
 def _stated_rows(source: BundleSource) -> object:
