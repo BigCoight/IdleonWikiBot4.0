@@ -142,13 +142,77 @@ Written beside each build's changelog tree, under `history/`, rewritten whole on
 
 Rows and fields are drawn by `Module:Changelog`'s own functions (exported: `count`, `counted`, `rows`, `badge`, `anchor`, `STYLES`), so a row reads the same on both pages. Styles are `Template:Changelog/styles.css` plus `Template:History/styles.css`.
 
-## 6. The update step
+## 6. Two layers: stored changes and drawn history
+
+Comparing two builds is the only expensive step, and it happens once per pair. Everything a reader sees is drawn from the stored comparisons by regrouping, in seconds.
+
+### The stored change: one file per build pair
+
+`generated/history/changes/<old>__<new>.json`, written by `wiki-changes` from the comparison (`ExportDiff`), never edited by the drawn layer:
+
+```json
+{
+  "format": 1,
+  "old": "1.22", "new": "1.23",
+  "mode": "rederived",
+  "compared": {"ArcadeBonusRepo": "<fingerprint>", "...": "..."},
+  "held": {"ClamworksUpgradeRepo": "1.22: clamworks_names is not in _customblocks"},
+  "rows_before": {"ArcadeBonusRepo": 73, "MenagerieBoostRepo": 0},
+  "names": {"item:w7B10": "Magmaspike", "card:J22": "Magni Pufferfin Card"},
+  "repos": {
+    "ArcadeBonusRepo": {
+      "category": "World 2/Arcade",
+      "unchanged": 59,
+      "added":   {"Bonus 73": {"<the whole new row>": "..."}},
+      "removed": {"old 12": {"<the whole old row>": "..."}},
+      "changed": {"Bonus 23": {
+        "fields": [["effect", "<before>", "<after>"], ["lvlUpText", "<before>", "<after>"]],
+        "before": {"<the whole old row>": "..."}, "after": {"<the whole new row>": "..."}
+      }}
+    }
+  }
+}
+```
+
+- **Keyed by repository and stable row key**: the comparison's own key. A position-keyed table keeps its content-aligned key, and a removed row keeps `old N` (W79). Only touched repositories are stored, and only their touched rows.
+- **Raw values**, as the models export them, never drawn text. `fields` is the comparison's `FieldChange` list (field, before, after), with a field absent on one side written `{"$missing": true}`. `before` and `after` are the whole rows, which drawing needs to name a row, fill its marks and read its curve.
+- **`held`**: the repositories the comparison could not trust on that pair, with the reason (W79's rule). They are stored so a redraw holds them without re-reading the captures.
+- **`rows_before`**: each repository's row count on the older build, which marks a table or system as arrived.
+- **`names`**: every id the touched rows reference, resolved against the newer build's sources when compared. A redraw never needs an old build's sections.
+- **`compared`**: a fingerprint per repository of the code that compared it: its model's and repository's source, the facts it reads, and the comparison's format version.
+- **`mode`**: re-derived or at-the-time, as today.
+
+### The drawn layer: regrouping only
+
+`Module:Changelog/<build>/data.json` and every `Module:History` page are built from the stored changes alone. The drawn layer applies:
+- places (`places.toml`), short table names, systems and subsystems;
+- sibling tables joined by key (W84);
+- labels and hidden fields (`[readable]`, `Meta.hide`; only player-facing fields);
+- whole-value sentences (`Meta.whole`, `SAID`), per-level marks and curves;
+- number templates (`number_templates.toml`) and the drop's chance;
+- pictures (the newest build's picture index);
+- the History's slices, index, entities (the newest build's data), Introduced (the archive's row keys), rooms and subpages.
+
+It never reads a capture's comparison, and never compares.
+
+- **A new build** adds one stored comparison (`<old>__<new>.json`) and one entry in each slice it changed; nothing older is touched.
+- **A restructure** only redraws: a join, a moved area, a hidden or renamed field, a renamed row. The redraw rebuilds every build page and History file from the stored changes, and sends only the pages that differ (`--changed-only`).
+- **A change to what is compared** is a repository whose fingerprint differs, such as a comparison bug or a repository that now reads more from old builds. It re-compares only those repositories, over the stored pairs holding them, and keeps every other stored change.
+
+**Tests hold the line**:
+- drawing twice from the same stored changes gives identical pages;
+- drawing never calls the comparison (a test makes the comparison raise during a redraw);
+- a stored change round-trips (`ExportDiff` → file → the same drawn page as the live comparison).
+
+The prototype draws the History from the build pages (`Module:Changelog/<build>/data.json`), which this split moves: the build pages and the History are drawn side by side from the stored changes, not one from the other.
+
+## 7. The update step
 
 1. `wiki-changes <old> <new>` writes the build page, then the History. It reads every written build page up to `<new>`, takes the entities of `<new>`'s data and reads Introduced from the archive. It also resolves each system title's redirect and measures each system article's room, then lists the subpages needed (`History SUBPAGE`). `--offline` skips the wiki.
 2. `wiki-upload --tree changes` sends the build page, its article, every slice and the index.
 3. `wiki-history-calls <build> --kind system|enemy|item` adds the call to articles that lack it and creates the needed subpages. It runs as a dry run by default; with `--upload` it sends a batch, each save revision-guarded. A new build's new entities are added by running it again.
 
-## 7. For W84
+## 8. For W84
 
 - **The re-derivation cache serves stale captures.** `wiki-changes 1.22 1.23` without `--rebuild` read a cached re-derivation and wrote 198 tables, with `(no such field)` before-values and unfilled `+{%` marks. With `--rebuild` it wrote 45 tables, matching the live page. The backfill must not trust the cache until W82's keying lands.
 - **Changelog cells outside drops** still write raw numbers on older builds: number lists such as `1) … · 2) 1.5x10^16` (150 on 1.22's page), and 12 sentences whose `{%` mark has no curve. These are W84's (only player values; numbers through `{{Numdisplay}}`).
