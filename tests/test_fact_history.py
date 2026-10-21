@@ -92,7 +92,11 @@ def test_canonical_keeps_what_the_code_means() -> None:
 
 
 def test_a_facts_declaration_counts_only_the_code_that_decides_its_value() -> None:
-    from idleonwikibot.core.extract.fact_history import VALUE_PARTS, _closure, declaring_module
+    from idleonwikibot.core.extract.fact_history import (
+        VALUE_PARTS,
+        _closure,
+        declaring_module,
+    )
     from idleonwikibot.paths import PACKAGE_ROOT
 
     closure = _closure(Path(declaring_module(TINY_COG_ROLL).__file__ or ""))
