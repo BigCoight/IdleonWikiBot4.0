@@ -51,3 +51,6 @@ The maintainer's answers of 2026-10-21, taken in the question round. Measurement
    `wiki/Data_Coral_Reef_Notes.wiki`); `Template:Skillingbonus/Sneaking` gained the Jade list. Re-rendered after the
    writes: 10 pages, 0 errors, 0 leaked braces, `<pre` counts as before; More Coral drawn once, the Jade list once,
    two `HOURLY LUMI GAINS` rows in Lumi Gains, no `Crucible Bonus`.
+9. **The Compass system sits in the World 6 family** (the maintainer, 2026-10-21): Wind Walker is World 6's Master
+   class. The family is a heading chosen in `bonus_systems.toml`; the game's rows carry no world. 147 bonuses change
+   family and nothing else.

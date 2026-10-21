@@ -176,7 +176,8 @@ page = "Compass"
 curve = "bonusCurve"
 dollar = "dollarCurve"
 picture = "Compass {name}.png"
-family = "World 7"
+# Wind Walker's Compass: the Master class of World 6.
+family = "World 6"
 
 [[system]]
 repository = "AchievementRepo"
