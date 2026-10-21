@@ -1,23 +1,13 @@
 # Test files that still read a real build by number. A file leaves this list when
 # its reads move to a cut (tests/cuts.py) or to the newest build; nothing joins it.
-test_cli.py
 test_diffs.py
-test_event_boxes.py
 test_layout.py
 test_logic.py
 test_logic_handlers.py
 test_logic_markdown.py
 test_loop_headers.py
-test_manifest_record.py
-test_parent_repositories.py
-test_refused_reads_reported.py
 test_residue.py
-test_runner.py
-test_stated_version.py
-test_transposed_sections.py
 test_ts_export.py
 test_unread_sections.py
 test_wiki_caverns.py
 test_wiki_sailing_ships.py
-test_world5_and_world6_tables.py
-test_world7_tables.py

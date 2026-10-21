@@ -78,6 +78,15 @@
  "test_equinox_upgrade_max": [
   "1.22"
  ],
+ "test_event_boxes": [
+  "1.02",
+  "1.04c",
+  "1.07",
+  "1.09a",
+  "1.14a",
+  "1.19b",
+  "1.22"
+ ],
  "test_event_gap_readers": [
   "1.04c",
   "1.22"
@@ -192,11 +201,18 @@
  "test_pack_mule": [
   "1.22"
  ],
+ "test_parent_repositories": [
+  "1.22"
+ ],
  "test_pet_mart": [
   "1.22"
  ],
  "test_posty_notes": [
   "1.22"
+ ],
+ "test_refused_reads_reported": [
+  "1.22",
+  "1.23"
  ],
  "test_research_grid": [
   "1.22"
@@ -270,6 +286,10 @@
  ],
  "test_totem_and_nest_names": [
   "1.22"
+ ],
+ "test_transposed_sections": [
+  "1.20d",
+  "1.21"
  ],
  "test_unread_sections": [
   "1.20a"
@@ -414,8 +434,14 @@
  "test_world3_account_and_dungeon_tables": [
   "1.22"
  ],
+ "test_world5_and_world6_tables": [
+  "1.22"
+ ],
  "test_world6": [
   "1.20d"
+ ],
+ "test_world7_tables": [
+  "1.22"
  ],
  "test_zenith_market_cost": [
   "1.22"
