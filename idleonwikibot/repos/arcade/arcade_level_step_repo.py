@@ -51,18 +51,21 @@ class ArcadeLevelStepRepo(Repository[ArcadeLevelStep]):
             try:
                 price = cost.run(FIRST, bindings={"ArcadeUpg": {FIRST: level - 1}})
                 multiplier = bonus.run(FIRST, bindings=self._bonus_terms(info, level), with_statements=True)
+                owned = bonus.run(FIRST, bindings=self._bonus_terms(info, level, owned=1), with_statements=True)
             except RuleRefused as error:
                 self.version.problem(f"{ARCADE_BONUS.name}: {error}")
                 return
-            self.add(str(level), ArcadeLevelStep(level=level, price=price, currency=currency, multiplier=multiplier))
+            self.add(str(level), ArcadeLevelStep(level=level, price=price, currency=currency, multiplier=multiplier,
+                                                 with_companions=owned))
 
     @staticmethod
-    def _bonus_terms(info: list[Any], level: int) -> dict[str, Any]:
-        """``ArcadeBonus``'s terms with the bonus's curve at 1 and no companion: its multiplier alone."""
+    def _bonus_terms(info: list[Any], level: int, owned: int = 0) -> dict[str, Any]:
+        """``ArcadeBonus``'s terms with the bonus's curve at 1: its multiplier alone, with every
+        companion it reads owned (``owned=1``) or none."""
         return {
             "DNSM": {"h": {}},
             "CustomLists": {"h": {"ArcadeShopInfo": info}},
             "ArcadeUpg": {FIRST: level},
-            "Companions(...)": lambda *_: 0,
+            "Companions(...)": lambda *_: owned,
             "ArbitraryCode5Inputs(...)": lambda *_: 1,
         }

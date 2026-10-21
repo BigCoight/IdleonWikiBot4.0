@@ -163,8 +163,10 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
     ``%``, because a page printing *15* where the game means *15%* has
     published a wrong number. ``maxBonus`` is the curve at ``maxLevel``, the
     last level paid in gold balls; ``topLevel`` is the shop's top, past the
-    flat steps (:func:`arcade_beyond`), and ``topBonus`` the bonus there, its
-    curve times the step's multiplier.
+    flat steps (:func:`arcade_beyond`), and ``topBonus`` the most the bonus
+    reaches: its curve at ``maxLevel`` times what ``ArcadeBonus`` multiplies it
+    by at the top, with every companion the rule reads owned. The levels past
+    the gold balls multiply the bonus and do not raise its curve.
     ``history`` holds the versions an earlier build showed (:func:`_history`).
 
     ``costFormula`` is what the next level costs at level ``L``, in the
@@ -199,7 +201,7 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
                 "maxBonus": whole(curve.at(gold)) if curve else None,
                 "maxLevel": gold,
                 "topLevel": int(top.level) if top else gold,
-                "topBonus": (whole(curve.at(int(top.level)) * float(top.multiplier)) if top else whole(curve.at(gold)))
+                "topBonus": (whole(curve.at(gold) * float(top.with_companions)) if top else whole(curve.at(gold)))
                 if curve else None,
                 "costToMax": int(cost.total(0, gold)),
                 "costFormula": cost.formula,

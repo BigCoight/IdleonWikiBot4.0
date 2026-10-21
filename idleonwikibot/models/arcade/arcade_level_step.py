@@ -17,9 +17,11 @@ class ArcadeLevelStep(Model):
     currency: Count
     #: What ``ArcadeBonus`` multiplies a bonus's value by at this level.
     multiplier: Numeric
+    #: The same with every companion the rule reads owned (the Spirit Reindeer's doubling).
+    with_companions: Numeric
 
     class Meta:
         match_on = "level"
 
     def render(self) -> str:
-        return f"{self.level}: {self.price:g} of [{self.currency}], x{self.multiplier:g}"
+        return f"{self.level}: {self.price:g} of [{self.currency}], x{self.multiplier:g} (x{self.with_companions:g})"
