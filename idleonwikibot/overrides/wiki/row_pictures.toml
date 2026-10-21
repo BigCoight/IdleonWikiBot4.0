@@ -46,7 +46,7 @@ picture = "{name}.png"
 case = "title"
 
 [AlchemyBubbleRepo]
-picture = "{cauldron}Bubble{index+1}.png"
+picture = "{cauldron}Bubble{index+1}.png|{name}.png"
 case = "title"
 [AlchemyBubbleRepo.words.cauldron]
 "Power Cauldron" = "Orange"

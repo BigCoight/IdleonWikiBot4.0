@@ -373,7 +373,7 @@ class Cells:
         """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""
         if self.pictures is None or "{{" in name:
             return RowPicture()
-        return self.pictures.of(self.repository, key)
+        return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
     def side(self, value: str, line: FieldLine, which: int, row: Any) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""

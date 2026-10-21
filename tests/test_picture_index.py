@@ -113,6 +113,8 @@ def test_the_index_reads_back_and_names_its_command_when_absent(tmp_path: Path) 
     assert index.of("ItemRepo", "Copper").item == "Copper Ore"
     assert not index.of("ItemRepo", "Tin")
     assert index.unpictured() == {"R": ["0"]}
+    assert index.named("StatueFlairRepo", "power statue").file == "Power Statue.png"
+    assert not index.named("ItemRepo", "Power Statue")
     with pytest.raises(pi.MissingIndex, match="wiki-pictures --version 1.00"):
         PictureIndex.load("1.00", tmp_path)
 

@@ -30,7 +30,7 @@ import re
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path
 from typing import Any
 
@@ -196,9 +196,12 @@ class Built:
 
     rows: dict[str, dict[str, dict[str, str]]]
     problems: list[str]
+    #: The files the wiki held when the index was built, for a name a page shows.
+    files: frozenset[str] = frozenset()
 
     def payload(self, label: str) -> dict[str, Any]:
-        return {"_generated": {"from": label}, "rows": self.rows, "problems": self.problems}
+        return {"_generated": {"from": label}, "rows": self.rows, "problems": self.problems,
+                "files": sorted(self.files)}
 
 
 def _own_name(row: Mapping[str, Any], wiki: WikiFiles) -> dict[str, str]:
@@ -286,7 +289,7 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str
     unknown = sorted(set(rule_of) - set(rows))
     problems += [f"{one}: row_pictures.toml has a rule for a repository this build does not hold"
                  for one in unknown]
-    return Built(out, problems)
+    return Built(out, problems, wiki.names)
 
 
 @dataclass(frozen=True)
@@ -306,6 +309,8 @@ class PictureIndex:
 
     rows: Mapping[str, Mapping[str, Mapping[str, str]]]
     problems: tuple[str, ...] = ()
+    #: The files the wiki held when the index was built.
+    files: frozenset[str] = frozenset()
 
     @classmethod
     def load(cls, label: str, exported_root: Path = EXPORTED_ROOT) -> PictureIndex:
@@ -330,6 +335,21 @@ class PictureIndex:
         entry = self.rows.get(repository, {}).get(str(key), {})
         return RowPicture(file=entry.get("file", ""), item=entry.get("item", ""))
 
+    def named(self, repository: str, name: str) -> RowPicture:
+        """A shown name as a file the wiki held, for a repository with no picture rule:
+        the name a page draws a row by where its row holds no name field (``Power Statue``)."""
+        if repository in rules() or not name:
+            return RowPicture()
+        for extension in EXTENSIONS:
+            found = self._held.held(f"{name}{extension}")
+            if found:
+                return RowPicture(file=found)
+        return RowPicture()
+
+    @cached_property
+    def _held(self) -> WikiFiles:
+        return WikiFiles({"": tuple(self.files)})
+
     def unpictured(self) -> dict[str, list[str]]:
         """Each repository's rows with no picture and no recorded reason."""
         found: dict[str, list[str]] = {}
@@ -351,7 +371,7 @@ def _loaded(label: str, exported_root: Path) -> PictureIndex:
     if not path.is_file():
         raise MissingIndex(label, path)
     raw = json.loads(path.read_text(encoding="utf-8"))
-    return PictureIndex(raw["rows"], tuple(raw.get("problems", ())))
+    return PictureIndex(raw["rows"], tuple(raw.get("problems", ())), frozenset(raw.get("files", ())))
 
 
 def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT) -> Path:
