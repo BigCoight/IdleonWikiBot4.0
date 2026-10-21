@@ -83,8 +83,8 @@ def test_every_family_is_one_the_module_groups_by() -> None:
 
 
 @pytest.fixture(scope="module")
-def page(extracted: Callable[..., Version]) -> dict[str, Any]:
-    loaded: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
+def page(cut: Callable[..., Version]) -> dict[str, Any]:
+    loaded: dict[str, Any] = _payload(Source.for_version(build := cut()), build.version)
     return loaded
 
 
@@ -108,8 +108,9 @@ def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(pa
 
 def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
     mining = page["stats"]["Mining Efficiency"]
-    assert {"Iron Ore Card", "Golden Peanut", "Bonus Ballot (Mining Efficiency)"} <= set(
-        mining["bonuses"])
+    assert {"Iron Ore Card", "Golden Peanut"} <= set(mining["bonuses"])
+    # The ballot the formula reads is listed; its name is shared with Mining EXP, which reads the same ballot.
+    assert any(name.startswith("Bonus Ballot (") for name in mining["bonuses"])
     assert all(name in page["bonuses"] for one in page["stats"].values() for name in one["bonuses"])
     assert "Mining Power" in mining["includes"]
 

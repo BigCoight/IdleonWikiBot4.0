@@ -16,11 +16,11 @@ def test_the_subject_is_declared_once() -> None:
     assert data_pages.declared().count(Dungeon) == 1
 
 
-def test_the_page_holds_the_dungeons_rows(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_the_page_holds_the_dungeons_rows(cut: Callable[..., Version]) -> None:
+    page: dict[str, Any] = json.loads(Dungeon(Source.for_version(build := cut()), build.version).page().text)
     tables = page["_tables"]
     assert (len(tables["rooms"]["rows"]), len(tables["jobs"]["rows"])) == (42, 18)
-    enemies = {one["name"]: one for one in _enemies(Source.for_version(extracted("1.22")))}
+    enemies = {one["name"]: one for one in _enemies(Source.for_version(cut()))}
     # The wiki's Mafioso infobox: 105 HP, 2 damage, 1.5% and 0.18% credits, 16 coins.
     assert {k: enemies["Mafioso"][k] for k in ("health", "damage", "credits", "flurboCredits", "coins")} == {
         "health": 105, "damage": 2, "credits": 0.015, "flurboCredits": 0.0018, "coins": 16}
@@ -31,8 +31,8 @@ def test_the_page_holds_the_dungeons_rows(extracted: Callable[[str], Version]) -
     assert goal("It has }m to go. Dig {m.") == "It has Xm to go."
 
 
-def test_a_monster_is_a_box_and_its_zero_chances_are_left_out(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_a_monster_is_a_box_and_its_zero_chances_are_left_out(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Dungeon(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     enemies = tables["enemies"]
     # An article keeps one monster's box; Module:Dungeon draws it as {{DungeonEnemy}}.
     assert enemies["filters"] == ["name"]

@@ -26,8 +26,8 @@ def test_a_reward_is_filled_as_the_game_s_screen_fills_it() -> None:
 
 
 @pytest.fixture(scope="module")
-def data(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    built: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
+def data(cut: Callable[..., Version]) -> dict[str, Any]:
+    built: dict[str, Any] = _payload(Source.for_version(build := cut()), build.version)
     return built
 
 

@@ -115,13 +115,13 @@ def test_a_skipped_stretch_is_taken_out() -> None:
 
 
 @pytest.fixture(scope="module")
-def names(extracted: Callable[..., Version]) -> Source:
-    return Source.for_version(extracted("1.22"))
+def names(cut: Callable[..., Version]) -> Source:
+    return Source.for_version(cut(6))
 
 
-def edition(extracted: Callable[..., Version], names: Source, key: str) -> dict[str, Any]:
+def edition(cut: Callable[..., Version], names: Source, key: str) -> dict[str, Any]:
     entry = next(one for one in events.editions() if f"{one['event']} {one['year']}" == key)
-    built = Source.for_version(extracted(entry["build"]))
+    built = Source.for_version(cut(entry["build"]))
     return events._edition(entry, built, names, events.currencies(), [])
 
 
@@ -138,8 +138,8 @@ def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
     assert all(one.get("key") for one in events.editions())
 
 
-def test_cropfall_2025_from_1_02(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Cropfall 2025")
+def test_cropfall_2025_from_1_02(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Cropfall 2025")
     best = one["minigame"]["tiers"][0]
     assert best["chance"] == pytest.approx(0.017)
     assert best["currencies"] == [{"slot": "310", "quantity": 10}, {"slot": "324", "quantity": 10}]
@@ -152,8 +152,8 @@ def test_cropfall_2025_from_1_02(extracted: Callable[..., Version], names: Sourc
     assert (milestone["items"][0]["id"], milestone["from"], milestone["once"]) == ("EquipmentNametag9", 400, True)
 
 
-def test_giftmas_2025_from_1_04c(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Giftmas 2025")
+def test_giftmas_2025_from_1_04c(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Giftmas 2025")
     tiers = one["minigame"]["tiers"]
     assert [tier["shown"] for tier in tiers] == ["2.50%", "2.65%", "5.85%", "14.30%", "34.50%", "40.20%"]
     assert tiers[0]["ribbons"] == [15] and tiers[0]["items"][0]["id"] == "EquipmentNametag31"
@@ -165,16 +165,16 @@ def test_giftmas_2025_from_1_04c(extracted: Callable[..., Version], names: Sourc
     assert (coupon["low"], coupon["high"]) == (5, 50)
 
 
-def test_valenslimes_day_2026_from_1_07(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Valenslimes Day 2026")
+def test_valenslimes_day_2026_from_1_07(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Valenslimes Day 2026")
     assert one["minigame"]["tiers"][0]["shown"] == "1.962%"
     assert one["minigame"]["tiers"][1]["items"][0]["id"] == "EquipmentNametag32"
     # The wiki's 200 is not the edition's price.
     assert {up["name"]: up["price"] for up in one["shop"]}["Higgs Boson"] == 150
 
 
-def test_goldrush_2026_from_1_09a(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Goldrush 2026")
+def test_goldrush_2026_from_1_09a(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Goldrush 2026")
     tiers = one["minigame"]["tiers"]
     assert tiers[0]["shown"] == "1.804%"
     # The wiki's 12000 is not the game's.
@@ -182,8 +182,8 @@ def test_goldrush_2026_from_1_09a(extracted: Callable[..., Version], names: Sour
     assert {up["name"]: up["price"] for up in one["shop"]}["Glimbo VIP Pass"] == 199
 
 
-def test_anniversary_2026_from_1_14a(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Anniversary 2026")
+def test_anniversary_2026_from_1_14a(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Anniversary 2026")
     best = one["minigame"]["tiers"][0]
     assert best["shown"] == "2.037%"
     assert best["items"][0]["id"] == "EquipmentNametag36"
@@ -191,8 +191,8 @@ def test_anniversary_2026_from_1_14a(extracted: Callable[..., Version], names: S
     assert [box["boxId"] for box in one["boxes"]] == ["Quest85"]
 
 
-def test_summer_break_2026_from_1_19b(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Summer Break 2026")
+def test_summer_break_2026_from_1_19b(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Summer Break 2026")
     assert one["minigame"]["tiers"][0]["shown"] == "1.776%"
     cooler = next(box for box in one["boxes"] if box["boxId"] == "Quest49")
     # 1.19 moved the cooler's milestone from the 700th to the 500th.
@@ -201,8 +201,8 @@ def test_summer_break_2026_from_1_19b(extracted: Callable[..., Version], names: 
     assert sum(row["chance"] for row in key["rows"]) == pytest.approx(1)
 
 
-def test_cropfall_2026_from_1_22(extracted: Callable[..., Version], names: Source) -> None:
-    one = edition(extracted, names, "Cropfall 2026")
+def test_cropfall_2026_from_1_22(cut: Callable[..., Version], names: Source) -> None:
+    one = edition(cut, names, "Cropfall 2026")
     best = one["minigame"]["tiers"][0]
     assert best["chance"] == pytest.approx(0.01318)
     assert best["items"][0]["id"] == "EquipmentNametag42"
@@ -211,8 +211,8 @@ def test_cropfall_2026_from_1_22(extracted: Callable[..., Version], names: Sourc
     assert len(one["shop"]) == 12 and one["shop"][-1]["page"] == 3
 
 
-def test_a_box_folds_its_counts_on_1_22(extracted: Callable[..., Version], names: Source) -> None:
-    basket = box_table(Source.for_version(extracted("1.22")), names, "Quest109")
+def test_a_box_folds_its_counts_on_1_22(cut: Callable[..., Version], names: Source) -> None:
+    basket = box_table(Source.for_version(cut(6)), names, "Quest109")
     gem = next(row for row in basket["rows"] if row["items"][0]["id"] == "PremiumGem")
     assert gem["chance"] == pytest.approx(19 / 99)
     # 12-15 for the first hundred, 3-4 to the 399th, 1-2 once the 400th has

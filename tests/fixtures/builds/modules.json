@@ -238,5 +238,78 @@
  ],
  "test_tome_nametag_reset": [
   "1.22"
+ ],
+ "test_totem_and_nest_names": [
+  "1.22"
+ ],
+ "test_unread_sections": [
+  "1.20a"
+ ],
+ "test_upgrade_vault_rules": [
+  "1.22"
+ ],
+ "test_vendors": [
+  "1.22"
+ ],
+ "test_wiki_account_subjects": [
+  "1.22"
+ ],
+ "test_wiki_account_upgrades": [
+  "1.22"
+ ],
+ "test_wiki_alchemy": [
+  "1.22"
+ ],
+ "test_wiki_anvil": [
+  "1.22"
+ ],
+ "test_wiki_area": [
+  "1.22"
+ ],
+ "test_wiki_beanstalk": [
+  "1.22",
+  "1.23"
+ ],
+ "test_wiki_bonuses": [
+  "1.22"
+ ],
+ "test_wiki_boss": [
+  "1.22"
+ ],
+ "test_wiki_card_pack": [
+  "1.22"
+ ],
+ "test_wiki_class_and_stat_tables": [
+  "1.22"
+ ],
+ "test_wiki_colosseum": [
+  "1.22"
+ ],
+ "test_wiki_dungeon_and_gaming_tables": [
+  "1.22"
+ ],
+ "test_wiki_dungeon_data": [
+  "1.22"
+ ],
+ "test_wiki_dungeon_subjects": [
+  "1.22"
+ ],
+ "test_wiki_enemy": [
+  "1.22"
+ ],
+ "test_wiki_event_shop": [
+  "1.22"
+ ],
+ "test_wiki_events": [
+  "1.02",
+  "1.04c",
+  "1.07",
+  "1.09a",
+  "1.14a",
+  "1.19b",
+  "1.22"
+ ],
+ "test_wiki_limited_specials": [
+  "1.22"
  ]
 }

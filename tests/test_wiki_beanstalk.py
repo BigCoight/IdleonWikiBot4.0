@@ -11,8 +11,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.beanstalk import Beanstalk
 
 
-def test_beanstalk_foods_and_stacks(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Beanstalk(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_beanstalk_foods_and_stacks(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Beanstalk(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     foods, bonuses = tables["foods"]["rows"], tables["bonuses"]["rows"]
     assert len(foods) == 17
     assert [one["food"] for one in foods[:3]] == ["Golden Peanut", "Butter Bar", "Golden Jam"]
@@ -30,9 +30,9 @@ def test_beanstalk_foods_and_stacks(extracted: Callable[[str], Version]) -> None
     assert cheese["effect"] == "Claiming AFK gains levels up shrines [% faster."
 
 
-def test_the_golden_food_multiplier_is_a_named_stat_with_its_sources(extracted: Callable[[str], Version]) -> None:
+def test_the_golden_food_multiplier_is_a_named_stat_with_its_sources(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
-    stat = Source.for_version(extracted("1.23")).repo(StatBonusRepo).get("GoldFoodBonuses.GfoodBonusMULTI")
+    stat = Source.for_version(cut(1)).repo(StatBonusRepo).get("GoldFoodBonuses.GfoodBonusMULTI")
     assert stat is not None and stat.name == "Golden Food Bonus"
     assert len({one.term for one in stat.grants}) > 10

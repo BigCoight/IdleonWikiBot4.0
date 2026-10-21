@@ -25,12 +25,12 @@ from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), version.version).text)
     return result
 
 
-def test_arcade_rewards_are_what_the_code_hands_out(extracted: Callable[[str], Version]) -> None:
-    grants = ArcadeGrantFacts.load(extracted("1.22"))
+def test_arcade_rewards_are_what_the_code_hands_out(cut: Callable[..., Version]) -> None:
+    grants = ArcadeGrantFacts.load(cut())
     assert grants.require("a0").portal == "d0"
     assert grants.require("a7").slots == [75]
     assert grants.require("a9").currencies == ["ObolFragments"]
@@ -44,8 +44,8 @@ def test_arcade_rewards_are_what_the_code_hands_out(extracted: Callable[[str], V
     assert grants.require("a26").shares(0.03) == pytest.approx([2 / 3, 1 / 3])
 
 
-def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Version]) -> None:
-    buckets = arcade._payload(Source.for_version(extracted("1.22")), "1.22")["buckets"]
+def test_arcade_buckets_carry_each_rewards_grant(cut: Callable[..., Version]) -> None:
+    buckets = arcade._payload(Source.for_version(build := cut()), build.version)["buckets"]
     assert len(buckets) == 7
     white = {one["id"]: one for one in buckets[0]["rewards"]}
     assert (white["a0"]["portal"], white["a7"]["slots"], white["a8"]["amount"]) == ("d0", [75], "50xLV")
@@ -55,17 +55,17 @@ def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Vers
     assert [one["share"] for one in stamps] == pytest.approx([0.08, 0.184, 0.736])
 
 
-def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable[[str], Version]) -> None:
-    tasks = expanded(json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tasks"])
+def test_guild_tasks_split_daily_from_weekly_by_their_points(cut: Callable[..., Version]) -> None:
+    tasks = expanded(json.loads(Guilds(Source.for_version(build := cut()), build.version).page().text)["_tables"]["tasks"])
     kinds = [one["kind"] for one in tasks]
     assert (kinds.count("daily"), kinds.count("weekly")) == (13, 7)
     assert all(one["name"] != "Filler" for one in tasks)
     assert {one["name"]: one["gp"] for one in tasks}["Collect Cards"] == 30
 
 
-def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
+def test_weekly_bosses_and_shop(cut: Callable[..., Version]) -> None:
     # The bosses' boxes and the UI rows are drawn by the module, from the tables it reads.
-    page = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)
+    page = json.loads(WeeklyBattles(Source.for_version(build := cut()), build.version).page().text)
     bosses, shop = expanded(page["_tables"]["bosses"]), expanded(page["_tables"]["shop"])
     lazlo = bosses[0]
     assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", [2, 3, 18], 200)
@@ -74,17 +74,17 @@ def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
     assert {one["name"]: one["item"] for one in shop}["Pink Headband"] == "Pink Headband"
 
 
-def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(UpgradeVault(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_glimbos_trades(cut: Callable[..., Version]) -> None:
+    page = json.loads(UpgradeVault(Source.for_version(build := cut()), build.version).page().text)
     trades = expanded(page["_tables"]["glimbo"])
     assert len(trades) == 22
     assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": "Yes"}
     assert trades[2]["bogo"] == "No"
 
 
-def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) -> None:
+def test_arcade_odds_from_the_balls_motion(cut: Callable[..., Version]) -> None:
     odds = {one.reward + (":" + one.item if one.item else ""): one.per_launch
-            for one in ArcadeOddsRepo.load(extracted("1.22")).as_list}
+            for one in ArcadeOddsRepo.load(cut()).as_list}
     # The wiki measured 1/54 and 1/116; the motion gives 1/58 and 1/106.
     assert 1 / odds["a15:Gfoodcoupon"] == pytest.approx(58, abs=1)
     assert 1 / odds["a4"] == pytest.approx(106, abs=1)
@@ -92,17 +92,17 @@ def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) 
     assert not {"a0", "a1", "a2", "a3"} & set(odds)
 
 
-def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
-    outcomes = GuildGiftboxFacts.load(extracted("1.22")).as_list
+def test_the_guild_giftbox_rolls(cut: Callable[..., Version]) -> None:
+    outcomes = GuildGiftboxFacts.load(cut()).as_list
     assert len(outcomes) == 20
     assert (outcomes[0].item, outcomes[0].quantity, outcomes[0].chance) == ("Trophy9", 1, pytest.approx(0.002))
     assert sum(float(one.chance or 0) for one in outcomes) == pytest.approx(1)
-    page = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["giftbox"]["rows"]
+    page = json.loads(Guilds(Source.for_version(build := cut()), build.version).page().text)["_tables"]["giftbox"]["rows"]
     assert (page[11]["quantity_kind"], page[11]["low"], page[11]["high"]) == ("range", 1, 4)
 
 
-def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
-    picks = WeeklyShopPickFacts.load(extracted("1.22")).as_list
+def test_weekly_picks_by_progress(cut: Callable[..., Version]) -> None:
+    picks = WeeklyShopPickFacts.load(cut()).as_list
     food = {one.level: [p.item for p in picks if p.prefix == "FoodG" and p.level == one.level] for one in picks}
     assert food[1] == ["FoodG1", "FoodG2", "FoodG3", "FoodG4"]
     assert food[5][-1] == "FoodG10"
@@ -110,8 +110,8 @@ def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
     assert len(statues) == 13 and sum(p.chance for p in statues) == pytest.approx(1)
 
 
-def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> None:
-    trophies = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)[
+def test_weekly_trophies_per_difficulty(cut: Callable[..., Version]) -> None:
+    trophies = json.loads(WeeklyBattles(Source.for_version(build := cut()), build.version).page().text)[
         "_tables"]["trophies"]
     # floor(6 + (difficulty + 1) / 3): the wiki's row, a column per difficulty.
     assert expanded(trophies)[0]["pays"] == [6, 7, 7, 7, 8]
@@ -120,8 +120,8 @@ def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> 
     assert trophies["values"]["footer"].count("; ") == 1
 
 
-def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(tome.Tome(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_the_tomes_bonuses_are_its_rules(cut: Callable[..., Version]) -> None:
+    tables = json.loads(tome.Tome(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     bonuses = {name: expanded(tables[table]) for name, table in (
         ("pages", "bonusPages"), ("bubbles", "bonusBubbles"), ("epilogue", "bonusEpilogue"))}
     pages = {one["bonus"]: one for one in bonuses["pages"]}
@@ -134,8 +134,8 @@ def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) ->
     assert (len(bonuses["epilogue"]), bonuses["epilogue"][0]["most"], bonuses["epilogue"][0]["half"]) == (10, 420, 25)
 
 
-def test_weekly_digit_tasks_carry_the_least_count(extracted: Callable[[str], Version]) -> None:
-    tasks = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)[
+def test_weekly_digit_tasks_carry_the_least_count(cut: Callable[..., Version]) -> None:
+    tasks = json.loads(WeeklyBattles(Source.for_version(build := cut()), build.version).page().text)[
         "_tables"]["tasks"]["rows"]
     least = {at: one["least"] for at, one in enumerate(tasks) if one.get("least") is not None}
     # ceil(ln(n) / 2.30259) >= 5: exactly 10,000 reads 4 digits, so five start at 10,001.

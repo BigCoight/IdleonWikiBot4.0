@@ -173,7 +173,7 @@ def cut(request: pytest.FixtureRequest) -> Callable[..., Version]:
     ``cut()``, or ``cut(nth)`` where the module holds several, 0 the oldest."""
     module = Path(str(request.module.__file__)).stem
 
-    def look_up(nth: int | None = None) -> Version:
+    def look_up(nth: int | str | None = None) -> Version:
         return cuts.cut(module, nth)
 
     return look_up

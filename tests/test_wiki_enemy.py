@@ -16,8 +16,8 @@ from idleonwikibot.subjects.item_source import item_source_data
 
 
 @pytest.fixture(scope="module")
-def page(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    built = enemy_data(Source.for_version(extracted("1.22")), "1.22")
+def page(cut: Callable[..., Version]) -> dict[str, Any]:
+    built = enemy_data(Source.for_version(build := cut()), build.version)
     assert built.title == "Module:Enemy/data.json"
     loaded: dict[str, Any] = json.loads(built.text)
     return loaded
@@ -92,8 +92,8 @@ def test_class_drops_follow_the_game_s_rules(page: dict[str, Any]) -> None:
     assert said("Crystal Carrot") == [("Wind Walker", "Novadust")]
 
 
-def test_an_item_source_says_what_it_waits_on(extracted: Callable[[str], Version]) -> None:
-    rows = json.loads(item_source_data(Source.for_version(extracted("1.22")), "1.22").text)["sources"]
+def test_an_item_source_says_what_it_waits_on(cut: Callable[..., Version]) -> None:
+    rows = json.loads(item_source_data(Source.for_version(build := cut()), build.version).text)["sources"]
 
     def said(item: str, source: str) -> str:
         return str(next(one.get("condition", "") for one in rows if one["item"] == item and one.get("name") == source))

@@ -223,9 +223,10 @@ class CutVersion(Version):
         return held
 
 
-def cut(module: str, nth: int | None = None) -> Version:
+def cut(module: str, nth: int | str | None = None) -> Version:
     """The build ``module`` reads, cut; where it reads several, the ``nth`` in
-    build order (0 the oldest, -1 the newest).
+    build order (0 the oldest, -1 the newest), or the one a row of data names
+    (an event's edition): never a number written in the test.
 
     Raises:
         LookupError: If the module has no cut, or several and ``nth`` is not given.
@@ -235,4 +236,8 @@ def cut(module: str, nth: int | None = None) -> Version:
         raise LookupError(f"{module} reads no cut: run it with --cut-fixtures against a build")
     if nth is None and len(held) != 1:
         raise LookupError(f"{module} reads cuts of {len(held)} builds: say which, oldest 0")
+    if isinstance(nth, str):
+        if nth not in held:
+            raise LookupError(f"{module} reads no cut of {nth}: cut it with --cut-fixtures")
+        return CutVersion(nth, FIXTURES)
     return CutVersion(held[0 if nth is None else nth], FIXTURES)
