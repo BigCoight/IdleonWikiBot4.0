@@ -1,0 +1,35 @@
+# The History section on entity and system pages
+
+Decisions for the History drawn from the nested changelog on entity pages (an item, an enemy) and system pages (Arcade, Spelunking). Asked on the live `Module:Changelog/1.23/data.json` rows (2026-10-21).
+
+## 1. A footer call at the foot of the article
+
+Every entity and system page ends with `{{History}}`, which draws a `== History ==` section. The call is added to each article as a one-off edit, in batches with the maintainer's go; no bot marker is stamped. The call carries no rows: the page's entity or system is found from the page itself.
+
+- **Why**: a wiki's history sits at the page's foot. An infobox draws at the top and Lua cannot tell which call on a page is its last, so neither the infobox nor `Module:GameTable` can place a footer. Item pages end `{{ItemUsedIn}}` and enemy pages `{{EnemyDropTable}}`, all bot templates; system pages end in the editors' text (Arcade `{{#invoke:Arcade|beyond}}`, Spelunking `{{SkillMasteryTable|Spelunking}}`).
+- No version footer existed: the wiki's `Patchnote*` and `ChangelogHeader` templates are used only on `Changelog/*` pages.
+
+## 2. A system page groups by build, then by table
+
+Each build that changed the system is a fold, and inside it each changed table (named as on the changelog page, without its place's words) with its rows. Every table the build changed is listed.
+
+## 3. Nothing is capped
+
+The newest build is open, older builds folded; every changed field is drawn, before → after. Compacting is folding only; a cap applies only where a measured page passes the 2 MB include cap, and is then agreed on the measured numbers.
+
+- **Why** (the maintainer): "try fit everything changed".
+
+## 4. An entity's rows: its key, and its display template
+
+An entity page gathers its own rows by key and every row whose fields name it through its display template (`{{ItemDisplay|X}}`, `{{MonsterDisplay|X}}`).
+
+- Measured on 1.23: 18 entities named in other tables' fields, 19 row links (Magmaspike: Enemy `w7b10`'s drop and Alchemy Bubble `Vials: SPIKED DRINK`).
+- Not chosen: declaring `refers=` on model fields. No model declares one today.
+
+## 5. Introduced is read from the archive
+
+Each row's introducing build is the first archived build whose data holds its key, read from every archived build's data artefact by the slice writer. A row in the earliest archived build reads "before 1.00".
+
+- **Why**: exact now, without waiting for every build's changelog to be filled.
+
+## 6. The template is `Template:History`
