@@ -1,0 +1,16 @@
+<noinclude>
+The History section at the foot of an entity's or a system's page: every game build that changed it, the newest open and the older folded, every changed field before → after. Drawn by [[Module:History]] from the data the bot writes ([[Module:History/data.json]] and one page per system), built from each build's changelog (<code>Changelog/&lt;build&gt;</code>).
+
+=== Usage ===
+<pre>{{History}}</pre>
+The last line of the article. It takes no rows: the page's title says which entity or system it is.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>page</code> || Another page's history, by its title. Only needed where the article's title is not the entity's or the system's name.
+|}
+
+An entity page (an item, a monster) draws the entity's own rows; a system page (Arcade, Spelunking) draws every table of its system. A page with nothing recorded draws nothing.
+</noinclude><includeonly>{{#invoke:History|history|page={{{page|}}}}}</includeonly>

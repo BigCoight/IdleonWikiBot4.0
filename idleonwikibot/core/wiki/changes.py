@@ -305,7 +305,8 @@ def _shown(value: str, subject: Subject | None, repository: str, label: str) -> 
 
 
 def _drawn(said: str, subject: Subject | None) -> str:
-    """One side of a sentence, with the thing it is about drawn as itself.
+    """One side of a sentence, with the thing it is about drawn as itself and
+    its odds as a chance.
 
     The differ writes ``1100000x Glowfish Tail (0.001)`` for every renderer and
     says separately which run of that sentence is drawable and what sort of
@@ -322,7 +323,12 @@ def _drawn(said: str, subject: Subject | None) -> str:
     **once, where it appears** -- substituting a name that is also an ordinary
     word, and some are, would rewrite the sentence around it.
     """
-    if subject is None or not subject.shown or subject.kind is None:
+    if subject is None:
+        return said
+    if subject.odds and said.endswith(subject.odds):
+        # Odds are a probability: the wiki's chance template draws them, "1 in N".
+        said = said[: -len(subject.odds)] + f" ({template.inline(CHANCE, subject.chance)})"
+    if not subject.shown or subject.kind is None:
         return said
     drawn = DRAWN.get(subject.kind)
     if not drawn or subject.shown not in said:
@@ -358,6 +364,9 @@ DISPLAY = {
     NameSource.ITEM: "ItemDisplay",
     NameSource.MONSTER: "MonsterDisplay",
 }
+
+#: The wiki's template for a probability, drawn "1 in N" with the percentage on hover.
+CHANCE = "Chancedisplay"
 
 #: The wiki's own template for drawing what a *sentence* is about. Money is why
 #: this is not the same map as :data:`DISPLAY`: a coin drop names nothing, and

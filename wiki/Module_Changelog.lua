@@ -76,11 +76,66 @@ local function cell(text)
 	return (tostring(text):gsub('\n', '<br>'))
 end
 
-local function field(parent, one, side)
+-- A list's entries are keyed by their place in it (1, 2, 4); the place is the
+-- game's bookkeeping, never shown.
+local function positional(list)
+	local any = false
+	for _, one in ipairs(list) do
+		if one.inside or not tostring(one.label or ''):match('^%d+$') then
+			return false
+		end
+		any = true
+	end
+	return any
+end
+
+-- What happened to a list entry on a changed row, new first.
+local KINDS = {
+	{ 'Added', function(one) return one.after and not one.before end },
+	{ 'Changed', function(one) return one.after and one.before end },
+	{ 'Removed', function(one) return one.before and not one.after end },
+}
+
+local field
+
+-- A list's entries without their places: on a changed row grouped as added,
+-- changed and removed; on a new or removed row, listed.
+local function entries(line, list, side)
+	local inside = line:tag('div'):addClass('cl-inside')
+	if side ~= 'changed' then
+		for _, one in ipairs(list) do
+			field(inside, { label = '', before = one.before, after = one.after }, side)
+		end
+		return
+	end
+	for _, kind in ipairs(KINDS) do
+		local found = {}
+		for _, one in ipairs(list) do
+			if kind[2](one) then
+				table.insert(found, one)
+			end
+		end
+		if #found > 0 then
+			local part = inside:tag('div'):addClass('cl-field cl-group')
+			part:tag('span'):addClass('cl-label'):wikitext(kind[1])
+			local box = part:tag('div'):addClass('cl-inside')
+			for _, one in ipairs(found) do
+				field(box, { label = '', before = one.before, after = one.after }, side)
+			end
+		end
+	end
+end
+
+function field(parent, one, side)
 	local line = parent:tag('div'):addClass('cl-field')
 	line:tag('span'):addClass('cl-label'):wikitext(one.label)
 	if one.note then
 		line:addClass('cl-note')
+		return
+	end
+	if one.inside and positional(one.inside) then
+		line:addClass('cl-group')
+		entries(line, one.inside, side)
 		return
 	end
 	if one.inside then

@@ -55,3 +55,13 @@ Talents have no page of their own (`Roll Da Dice` redirects to `Special Talents`
 Within a build, each table is its own fold (open in the newest build, folded in older ones), holding its new rows first, then changed, then removed, each row drawn with its fields. A table the build brings is one line linked to its place on the build's changelog, never its rows. Rows sit in a grid, several to a line where narrow; a row whose longest line passes 60 characters takes the whole width. Inside a row, narrow fields flow several to a line and a group of fields keeps its own (`Template:History/styles.css`).
 
 - **Why** (the maintainer, on the sandbox): new rows belong in the history, a new table's rows do not; inner sections collapse like the changelog page; condense narrow changes.
+
+## 13. A list's changes are grouped by kind, without places; odds are chances
+
+A field holding a list (drops, rewards, costs) on a changed row is drawn as Added, Changed and Removed lines (new first), each naming its entry, never its place in the list (`Drops › 2`). A new or removed row lists its entries. A drop's odds are drawn through `{{Chancedisplay}}` ("1 in 100 M"), written positionally from the drop's chance; the changelog page follows the same rules, being drawn by the same code.
+
+- **Why** (the maintainer, on Magni Pufferfin's 1.23 drops): a changed chance and a new drop drawn alike under numbered lines read as one change. Places and raw `1x10^-8` text break the rule that a line shows only what a player cares about, and the guide's chance rule.
+
+## 14. A footer starts below the infobox
+
+`.cl-history { clear: both; }`: on the card page the footer's boxes ran under the floated infobox.

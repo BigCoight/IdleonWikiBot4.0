@@ -1,0 +1,87 @@
+"""The History footer's data: slices per system and the page index, from build pages."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+from idleonwikibot.core.wiki import changelog_history as H
+from idleonwikibot.core.wiki import changes
+from idleonwikibot.models.enemy.drop import Drop
+from idleonwikibot.models.enums.drop_kind import DropKind
+
+
+def _table(repo: str, name: str, place: list[str], **rows: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"name": name, "table": name, "place": place, "repository": repo, **rows}
+
+
+def _page(old: str, new: str, areas: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"_generated": {"from": new}, "old": old, "new": new, "areas": areas}
+
+
+ENEMY = ["Enemies", "Enemies"]
+FISH = {"name": "{{MonsterDisplay|Pufferfin}}", "key": "w7b10", "fields": [
+    {"label": "Drops", "inside": [{"label": "2", "before": "{{ItemDisplay|Spike}} (0.1)", "after": "{{ItemDisplay|Spike}} (0.2)"}]},
+]}
+PAGES = [
+    _page("1.22", "1.23", [
+        {"name": "Enemies", "systems": [{"name": "Enemies", "tables": [_table("EnemyRepo", "Enemy", ENEMY, changed=[FISH])]}]},
+        {"name": "World 2", "systems": [{"name": "Arcade", "tables": [
+            _table("ArcadeBonusRepo", "Bonus", ["World 2", "Arcade"], new=[{"name": "Bonus 73", "key": "Bonus 73", "fields": []}]),
+        ]}]},
+    ]),
+    _page("1.21", "1.22", [
+        {"name": "World 2", "systems": [{"name": "Arcade", "tables": [
+            _table("ArcadeBonusRepo", "Bonus", ["World 2", "Arcade"], changed=[{"name": "Bonus 1", "key": "Bonus 1", "fields": []}]),
+        ]}]},
+    ]),
+]
+
+
+def test_a_slice_holds_every_build_that_changed_its_system_newest_first() -> None:
+    history = H.build(PAGES)
+    assert history.builds == ["1.23", "1.22"]
+    arcade = history.slices["World 2/Arcade"]
+    assert [one["build"] for one in arcade.builds] == ["1.23", "1.22"]
+    assert H.slice_title("World 2", "Arcade") == "Module:History/World 2/Arcade/data.json"
+
+
+def test_a_system_page_draws_its_whole_slice() -> None:
+    assert H.build(PAGES).pages["Arcade"] == {"World 2/Arcade": True}
+
+
+def test_an_entity_page_draws_its_own_rows_and_not_the_rows_naming_it() -> None:
+    history = H.build(PAGES)
+    assert history.pages["Pufferfin"] == {"Enemies/Enemies": [["EnemyRepo", "w7b10"]]}
+    # The drop names Spike in a field: a source, which belongs to the enemy's page.
+    assert "Spike" not in history.pages
+
+
+def test_introduced_is_the_oldest_build_holding_an_entitys_own_row() -> None:
+    history = H.build(PAGES)
+    index = history.index({"EnemyRepo": {"w7b10": "1.05"}})
+    assert index["pages"]["Pufferfin"]["introduced"] == "1.05"
+    assert index["builds"] == ["1.23", "1.22"]
+    assert "introduced" not in index["pages"]["Arcade"]
+    first = H.build(PAGES).index({"EnemyRepo": {"w7b10": H.BEFORE_FIRST}})
+    assert first["pages"]["Pufferfin"]["introduced"] == H.BEFORE_FIRST
+
+
+def test_the_written_tree_holds_every_slice_and_the_index(tmp_path: Path) -> None:
+    written = H.write(tmp_path, H.build(PAGES))
+    assert {path.relative_to(tmp_path).as_posix() for path in written} == {
+        "Enemies/Enemies/data.json", "World 2/Arcade/data.json", "data.json",
+    }
+    index = json.loads((tmp_path / "data.json").read_text(encoding="utf-8"))
+    assert index["_generated"]["from"] == "1.23"
+
+
+def test_a_drops_odds_are_drawn_as_a_chance() -> None:
+    said = drop_said(Drop(item="Copper", chance=1e-8, quantity=3, kind=DropKind.Item), UNRESOLVED)
+    drawn = changes._drawn(said.said, said)
+    assert "{{Chancedisplay|0.00000001}}" in drawn
+    assert "x10^" not in drawn
+    always = drop_said(Drop(item="Copper", chance=1, quantity=3, kind=DropKind.Item), UNRESOLVED)
+    assert "Chancedisplay" not in changes._drawn(always.said, always)
