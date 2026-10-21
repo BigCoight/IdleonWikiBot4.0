@@ -124,6 +124,7 @@ FOLDER_OF: dict[str, str] = {
     "embargoes": "wiki",
     "event_editions": "wiki",
     "arcade_rotations": "wiki",
+    "talent_enhancement_marks": "wiki",
     "talent_pictures": "wiki",
     "table_pictures": "wiki",
     "world_feature_pictures": "wiki",
