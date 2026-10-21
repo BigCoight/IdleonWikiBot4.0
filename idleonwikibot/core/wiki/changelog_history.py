@@ -39,9 +39,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.diff.presentation import style_for
+from idleonwikibot.core.diff.subjects import Names
+from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki import changelog_page, changes
+from idleonwikibot.core.wiki.trees import Tree, folder_of
 
 #: Where the History footer's pages live.
 HISTORY = "Module:History"
@@ -119,6 +122,15 @@ class History:
             pages[title] = entry
         return {"_generated": {"from": self.builds[0] if self.builds else ""}, "builds": self.builds, "pages": pages}
 
+    def with_entities(self, found: Mapping[str, Iterable[tuple[str, str]]]) -> History:
+        """Every entity of the newest build (:func:`entities`) on the index, changed or
+        not, so a page with no change still says when it was introduced."""
+        for title, rows in found.items():
+            mine = self.own.setdefault(title, [])
+            mine.extend(one for one in rows if one not in mine)
+            self.pages.setdefault(title, {})
+        return self
+
     def repositories(self) -> set[str]:
         """Every repository whose rows an entity page draws as its own."""
         return {repo for rows in self.own.values() for repo, _key in rows}
@@ -180,6 +192,31 @@ def build(pages: Sequence[Mapping[str, Any]]) -> History:
     return History([page["new"] for page in pages], slices, reach, own)
 
 
+def entities(data: Mapping[str, Any], names: Names) -> dict[str, list[tuple[str, str]]]:
+    """Every row of a build's data that is an entity, by the page title it is drawn as.
+
+    A published repository whose style declares the namespace of its keys
+    (:attr:`RowStyle.names`, an item or a monster) draws each row as that
+    entity's display template, named as the changelog names it: the game's
+    name for the row, or a card's own name where the item table gives none.
+    """
+    published = changelog_page.gameplay()
+    found: dict[str, list[tuple[str, str]]] = {}
+    for path, rows in data.items():
+        repo = path.rpartition("/")[2]
+        style = style_for(repo)
+        if repo not in published or style.names is None or not isinstance(rows, Mapping):
+            continue
+        for key, row in rows.items():
+            name = style.name_of(row)
+            if not name or name == key:
+                card = names.card_name(str(key))
+                name = "" if card == key else card
+            if name:
+                found.setdefault(name, []).append((repo, str(key)))
+    return found
+
+
 def _keys(job: tuple[Path, str, frozenset[str]]) -> tuple[str, dict[str, list[str]]]:
     """One archived build's row keys of the named repositories (run in a worker)."""
     root, label, wanted = job
@@ -216,8 +253,19 @@ def introduced(
 
 
 def write(root: Path, history: History, introduced: Introduced | None = None) -> list[Path]:
-    """Every slice and the index, under ``root``, as ``<area>/<system>/data.json`` and ``data.json``."""
+    """Every slice and the index, under ``root``, as ``<area>/<system>/data.json`` and ``data.json``.
+
+    The History is rewritten whole: a slice an earlier run wrote and this one
+    does not is removed first, so the upload, which reads the tree by listing,
+    never sends it.
+    """
     newest = history.builds[0] if history.builds else ""
+    if root.is_dir():
+        for path in root.rglob("data.json"):
+            path.unlink()
+        for path in sorted(root.rglob("*"), key=lambda one: -len(one.parts)):
+            if path.is_dir() and not any(path.iterdir()):
+                path.rmdir()
     written = []
     for one in history.slices.values():
         path = root / one.area / one.system / "data.json"
@@ -231,3 +279,34 @@ def write(root: Path, history: History, introduced: Introduced | None = None) ->
                     newline="\n")
     written.append(path)
     return written
+
+
+def from_archive(archive: Archive, exported_root: Path, newest: ArchivedVersion, names: Names) -> tuple[History, Introduced]:
+    """The History from every build page written under ``exported_root`` up to ``newest``,
+    with every entity of ``newest``'s data and each one's introducing build.
+
+    A build whose changelog page has not been written is not in the History: it
+    joins when its page is (``wiki-changes <old> <build>``).
+    """
+    order = [entry.label for entry in archive.in_build_order()]
+    upto = order[: order.index(newest.label) + 1] if newest.label in order else order
+    pages = []
+    for label in reversed(upto):
+        path = folder_of(exported_root / label, Tree.CHANGES) / changelog_page.DATA_FILE
+        if path.is_file():
+            pages.append(json.loads(path.read_text(encoding="utf-8")))
+    history = build(pages).with_entities(entities(newest.read(Artefact.DATA), names))
+    return history, introduced(archive, history.repositories())
+
+
+def written(root: Path) -> list[tuple[str, str]]:
+    """What a written History tree sends, in order: every slice, then the index naming them."""
+    if not root.is_dir():
+        return []
+    slices = sorted(path for path in root.rglob("data.json") if path.parent != root)
+    found = [(f"{HISTORY}/{path.relative_to(root).as_posix()}", path.read_text(encoding="utf-8")) for path in slices]
+    index = root / "data.json"
+    if index.is_file():
+        found.append((INDEX_TITLE, index.read_text(encoding="utf-8")))
+    return found
+

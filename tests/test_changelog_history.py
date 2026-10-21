@@ -88,3 +88,25 @@ def test_a_drops_odds_are_drawn_as_a_chance() -> None:
     assert "x10^" not in drawn
     always = drop_said(Drop(item="Copper", chance=1, quantity=3, kind=DropKind.Item), UNRESOLVED)
     assert "Chancedisplay" not in changes._drawn(always.said, always)
+
+
+def test_the_upload_sends_every_slice_before_the_index_naming_them(tmp_path: Path) -> None:
+    H.write(tmp_path, H.build(PAGES))
+    titles = [title for title, _text in H.written(tmp_path)]
+    assert titles[-1] == H.INDEX_TITLE == "Module:History/data.json"
+    assert set(titles[:-1]) == {"Module:History/Enemies/Enemies/data.json", "Module:History/World 2/Arcade/data.json"}
+
+
+def test_a_rewrite_leaves_no_slice_of_an_earlier_run(tmp_path: Path) -> None:
+    H.write(tmp_path, H.build(PAGES))
+    H.write(tmp_path, H.build(PAGES[1:]))
+    assert [title for title, _text in H.written(tmp_path)] == [
+        "Module:History/World 2/Arcade/data.json", "Module:History/data.json",
+    ]
+
+
+def test_an_entity_with_no_change_is_on_the_index_with_its_introducing_build() -> None:
+    history = H.build(PAGES).with_entities({"Copper": [("ItemRepo", "Copper")]})
+    entry = history.index(H.Introduced({"ItemRepo": {"Copper": H.BEFORE_FIRST}}, ["1.00"]))["pages"]["Copper"]
+    assert entry == {"slices": {}, "introduced": H.BEFORE_FIRST}
+
