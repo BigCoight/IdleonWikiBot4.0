@@ -258,13 +258,13 @@ function p.render(frame)
             '[[The Slab|#' .. one.SlabOrder .. ']]</div></default></data>'
     end
     out[#out + 1] = '<title><default>' .. name .. '</default></title>'
-    -- The Slab's number sits with the picture, above it: in the title it
-    -- covered the name's first letters.
-    out[#out + 1] = '<panel><section>' .. slab .. '<image><default>' ..
+    -- The Slab's number sits under the picture: in the title it covered the
+    -- name's first letters.
+    out[#out + 1] = '<panel><section><image><default>' ..
         picture(name, kind) .. '</default>' ..
         (blank(one.Description) and ''
             or ('<caption><default>' .. lines(one.Description) .. '</default></caption>')) ..
-        '</image></section></panel>'
+        '</image>' .. slab .. '</section></panel>'
 
     if kind == 'Trophy' then
         group(out, 'Character Effect',
