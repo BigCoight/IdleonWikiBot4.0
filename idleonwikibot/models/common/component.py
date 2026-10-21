@@ -52,6 +52,7 @@ class Component(Model):
     kind: ComponentKind = ComponentKind.Item
 
     class Meta:
+        whole = True
         match_on = "item"
 
     def render(self) -> str:

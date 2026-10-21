@@ -11,6 +11,9 @@ from idleonwikibot.models.types import Numeric
 class TypeRange(Model):
     """From ``start`` coins the type is ``min(⌊coins / per⌋ % modulo, most)``."""
 
+    class Meta:
+        whole = True
+
     start: Numeric
     per: Numeric
     modulo: int

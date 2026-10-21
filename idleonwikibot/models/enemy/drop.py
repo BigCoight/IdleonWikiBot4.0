@@ -43,6 +43,7 @@ class Drop(Model):
     quest_link: str | None = None
 
     class Meta:
+        whole = True
         match_on = "item"
 
     @classmethod

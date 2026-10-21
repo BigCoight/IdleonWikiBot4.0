@@ -206,6 +206,15 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
     found.bonus_notes = [one.render() for one in bonus_notes_check.check(wiki)[1]]
 
 
+def _unpictured(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """Part 6c: the published rows the picture index gives no picture and no reason."""
+    from idleonwikibot.core.wiki.picture_index import PictureIndex, rules
+    from idleonwikibot.subjects.bonuses import bonus_systems
+
+    index = PictureIndex.load(found.label, args.exported_root)
+    found.unpictured = update_day.unpictured(index, set(rules()) | set(bonus_systems()[0]))
+
+
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 3b: the bonus rows no call in this build's code asks for and no one has judged, less those
     the previous build had, and the verdicts that no longer fit."""
@@ -281,6 +290,7 @@ def run(args: argparse.Namespace) -> int:
     steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
                                        ("2b-2c. cost rules", lambda: _costs(args, found)),
                                        ("3b. unread bonus rows", lambda: _unread(args, found)),
+                                       ("6c. rows with no picture", lambda: _unpictured(args, found)),
                                        ("3d. bonus text against effect", lambda: _text_effect(args, found))]
     if not args.offline:
         steps.append(("4-7. wiki parts", lambda: _wiki_parts(args, found)))

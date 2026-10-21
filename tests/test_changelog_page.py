@@ -14,10 +14,18 @@ def test_every_repository_is_marked_once() -> None:
     assert cp.unmarked() == []
 
 
-def test_an_area_is_its_folders_first_part() -> None:
-    assert cp.area("World 5/The Caverns/The Bell") == "World 5"
-    assert cp.area("Items") == "Items"
-    assert cp.area("") == "General"
+def test_a_table_is_placed_by_the_registry_or_its_folder() -> None:
+    assert cp.place("JadeEmporiumOrderRepo") == ("World 6", "Sneaking", "Jade Emporium")
+    assert cp.place("NoSuchRepo", "World 5/The Caverns/The Bell") == ("World 5", "The Caverns", "The Bell")
+    assert cp.place("NoSuchRepo", "Items") == ("Items", "Items")
+
+
+def test_a_table_is_named_without_its_places_words() -> None:
+    assert cp.short_name("Jade Emporium Order", ("World 6", "Sneaking", "Jade Emporium")) == "Order"
+    assert cp.short_name("Menagerie Rank", ("World 7", "Luminous Menagerie")) == "Rank"
+    assert cp.short_name("Statue Flair", ("World 1", "Statues")) == "Flair"
+    assert cp.short_name("Item", ("Items", "Items")) == "Item"
+    assert cp.short_name("Gaming Superbit", ("World 5", "Gaming", "Gaming Superbits")) == "Superbit"
 
 
 def test_gameplay_leaves_out_plumbing_and_code_facts() -> None:
@@ -81,7 +89,7 @@ def test_a_quantity_fills_its_bonus_and_is_not_shown_apart() -> None:
         (FieldLine("Tier bonus", ABSENT, "Level up +{% faster"), FieldLine("Tier bonus qty", ABSENT, "750")),
         {"tierBonus": "Level up +{% faster", "tierBonusQty": 750},
     )
-    assert drawn["new"] == [{"name": "Moai Head", "fields": [{"label": "Tier bonus", "after": "Level up +750% faster"}]}]
+    assert drawn["new"] == [{"name": "Moai Head", "key": "0", "fields": [{"label": "Tier bonus", "after": "Level up +750% faster"}]}]
 
 
 def test_a_mantissa_and_its_exponent_are_one_number() -> None:
@@ -133,38 +141,51 @@ def test_the_data_page_holds_gameplay_only_and_leaves_held_repositories_out() ->
     pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
     diff = ExportDiff("1.22", "1.23", repos=[repo(one) for one in slugs])
     built = cp.data_page(pages, diff, {"GamingSuperbitRepo": "builds no rows on 1.23"})
-    assert built.page["areas"] == [{"name": "World 5", "systems": [{
-        "name": "SailingArtifactRepo",
-        "changed": [{"name": "a", "fields": [{"label": "Cost", "before": "{{Numdisplay|1}}", "after": "{{Numdisplay|2}}"}]}],
-        "place": "Sailing",
-    }]}]
+    assert built.page["areas"] == [{"name": "World 5", "systems": [{"name": "Sailing", "subsystems": [{
+        "name": "Artifacts",
+        "tables": [{
+            "name": "SailingArtifactRepo",
+            "table": "SailingArtifactRepo",
+            "place": ["World 5", "Sailing", "Artifacts"],
+            "changed": [{"name": "a", "key": "a", "fields": [
+                {"label": "Cost", "before": "{{Numdisplay|1}}", "after": "{{Numdisplay|2}}"}
+            ]}],
+        }],
+    }]}]}]
     assert built.held == {"GamingSuperbitRepo": "builds no rows on 1.23"}
 
 
 def test_a_row_carries_its_picture_where_the_wiki_holds_one() -> None:
-    from idleonwikibot.core.wiki.row_pictures import Pictures
+    from idleonwikibot.core.wiki.picture_index import PictureIndex
 
     line = RowLine(kind="added", title="Moai Head", key="0", fields=(FieldLine("Bonus", ABSENT, "x"),))
     page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
     repo = RepoDiff(name="SailingArtifactRepo", rows={"0": {"name": "Moai Head"}})
     export = {"Worlds/5/SailingArtifactRepo": {"0": {"name": "Moai Head"}}}
-    drawn = cp.system(page, repo, set(), export, Pictures(frozenset({"Moai Head.png"})))
+    drawn = cp.system(page, repo, set(), export, PictureIndex({"SailingArtifactRepo": {"0": {"file": "Moai Head.png"}}}))
     assert drawn is not None
     assert drawn["new"][0]["picture"] == "Moai Head.png"
 
 
-def test_a_system_the_build_brings_is_marked_and_leads_its_area() -> None:
+def test_tables_nest_by_place_and_what_the_build_brings_is_marked() -> None:
     def page(slug: str) -> Page:
-        return Page(kind="data", slug=slug, title=slug, category="Worlds/7",
+        return Page(kind="data", slug=slug, title=slug, category="",
                     rows=[RowLine(kind="added", title="a", key="a", fields=(FieldLine("Cost", ABSENT, "2"),))])
 
-    slugs = ["ArmoryUpgradeRepo", "MenagerieRankRepo"]
+    slugs = ["JadeEmporiumUpgradeRepo", "ClamworksPromotionRepo", "ClamworksScurgeUpgradeRepo", "SneakingItemRepo"]
     pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
     diff = ExportDiff("1.22", "1.23", repos=[RepoDiff(name=one, added=["a"], rows={"a": {"cost": 2}}) for one in slugs])
-    built = cp.data_page(pages, diff, {}, arrived=frozenset({"MenagerieRankRepo"}))
-    systems = built.page["areas"][0]["systems"]
-    assert [(one["name"], one.get("arrived", False)) for one in systems] == [
-        ("MenagerieRankRepo", True), ("ArmoryUpgradeRepo", False)
+    existed = cp.places_with_rows({"ClamworksPromotionRepo": 3, "SneakingItemRepo": 1})
+    built = cp.data_page(pages, diff, {}, arrived=frozenset({"ClamworksScurgeUpgradeRepo"}), existed=existed)
+    drawn = {area["name"]: area["systems"] for area in built.page["areas"]}
+    sneaking, = drawn["World 6"]
+    assert sneaking["name"] == "Sneaking" and "arrived" not in sneaking
+    assert [one["table"] for one in sneaking["tables"]] == ["SneakingItemRepo"]
+    assert [(one["name"], one.get("arrived", False)) for one in sneaking["subsystems"]] == [("Jade Emporium", True)]
+    clamworks, = drawn["World 7"]
+    assert "arrived" not in clamworks
+    assert [(one["table"], one.get("arrived", False)) for one in clamworks["tables"]] == [
+        ("ClamworksScurgeUpgradeRepo", True), ("ClamworksPromotionRepo", False)
     ]
 
 
@@ -224,3 +245,20 @@ def test_a_fill_rule_says_what_a_names_mark_stands_for() -> None:
     row = {"base": 4000, "step": 2000}
     assert cp._marked_by(rule, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of 4000 (+2000 each time)"
     assert cp._marked_by({}, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of {"
+
+
+def test_a_fact_the_older_code_lacks_is_new_code_and_does_not_hold() -> None:
+    problem = {"LegendTalentRepo": ["LegendTalentRepo: legend_talent_names is not in _customblocks; ..."]}
+    rows = {"LegendTalentRepo": 40}
+    lacking = cp.held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: True)
+    present = cp.held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    assert lacking == {}
+    assert present["LegendTalentRepo"].startswith("1.22: ")
+
+
+def test_a_fact_is_absent_from_code_holding_none_of_its_anchors() -> None:
+    from idleonwikibot.facts.registry import absent_from
+
+    assert absent_from("legend_talent_names", b"var a = 1;")
+    assert not absent_from("legend_talent_names", b'x = "Minehead_My_Beloved";')
+    assert not absent_from("no_such_fact", b"")

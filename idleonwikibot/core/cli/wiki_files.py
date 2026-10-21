@@ -34,6 +34,7 @@ from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import files
 from idleonwikibot.core.wiki.client import Refused, Wiki, WikiError
+from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -67,6 +68,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         default=[],
         type=Path,
         help="A manifest of generated files, as wiki-sailing-map writes one.",
+    )
+    command.add_argument(
+        "--pictures",
+        nargs="*",
+        metavar="REPOSITORY",
+        help="Upload the rows' pictures the build's picture index (wiki-pictures) finds the "
+        "wiki lacking, under the name the row's rule gives: every repository's, or only "
+        "those named.",
     )
     command.add_argument(
         "--new-version",
@@ -106,10 +115,12 @@ def run(args: argparse.Namespace) -> int:
         red = files.red_file_links(wiki, args.red_links_from) if args.red_links_from else []
         candidates = [_candidate(index, mapped, one) for one in names + red]
         candidates += [one for one, _ in generated]
+        if args.pictures is not None:
+            candidates += _pictures(index, PictureIndex.load(resolved.label, args.exported_root), args.pictures)
         judged = files.plan(
             wiki, candidates, known, {_bare(one) for one in args.new_version}
         )
-    except (files.EmbargoUnaccounted, WikiError, ValueError) as error:
+    except (files.EmbargoUnaccounted, WikiError, ValueError, MissingIndex) as error:
         return fail(error)
 
     texts = {one.name: text for one, text in generated}
@@ -149,6 +160,17 @@ def run(args: argparse.Namespace) -> int:
             return fail(error)
         print(f"  sent File:{candidate.name}")
     return 0
+
+
+def _pictures(images: files.ImageIndex, index: PictureIndex, only: list[str]) -> list[files.Candidate]:
+    """Each row's sprite the wiki lacks, under the name its rule gives; one sprite once."""
+    found: dict[str, files.Candidate] = {}
+    for repository, rows in index.wanted().items():
+        if only and repository not in only:
+            continue
+        for entry in rows.values():
+            found.setdefault(entry["want"], images.asset(entry["sprite"], entry["want"]))
+    return list(found.values())
 
 
 def _candidate(index: files.ImageIndex, mapped: dict[str, str], given: str) -> files.Candidate:
