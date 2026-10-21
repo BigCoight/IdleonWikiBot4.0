@@ -40,6 +40,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.update_report import UpdateReport, load_report
 from idleonwikibot.core.wiki import (
     animation_files,
+    bonus_notes_check,
     changelog_page,
     data_pages,
     files,
@@ -191,26 +192,29 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
         if subject is not None and run.source is not None and old_text:
             found.notes += _notes(subject(run.source, run.label), wiki, old_text)
     _animations(args, found, wiki)
+    found.bonus_notes = [one.render() for one in bonus_notes_check.check(wiki)[1]]
 
 
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
-    """Part 3b: the bonus rows no call in this build's code asks for, less those the previous build had."""
+    """Part 3b: the bonus rows no call in this build's code asks for and no one has judged, less those
+    the previous build had, and the verdicts that no longer fit."""
     archive = Archive(args.archive_root)
 
-    def unread(label: str) -> set[tuple[str, str, str]]:
+    def unread(label: str) -> unread_rows.Finding:
         resolved = bundle_for(archive, label)
         assert resolved.source is not None
-        return {(one.repository, one.key, one.text)
-                for one in unread_rows.unread_rows(resolved.source.data, Version(resolved.label)).unread}
+        return unread_rows.unread_rows(resolved.source.data, Version(resolved.label))
 
     now = unread(found.label)
-    before = {(repository, key) for repository, key, _ in unread(found.previous)} if found.previous else set()
-    found.unread = [f"{repository} {key}: {text}" for repository, key, text in sorted(now)
-                    if (repository, key) not in before]
+    before = {(one.repository, one.key) for one in unread(found.previous).unread} if found.previous else set()
+    found.unread = [f"{one.repository} {one.key}: {one.text}"
+                    for one in sorted(now.unread, key=lambda row: (row.repository, row.key, row.text))
+                    if (one.repository, one.key) not in before]
+    found.unread += [f"stale verdict: {one.repository} {one.key or one.text!r}" for one in now.stale]
 
 
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:
-    """Part 6b: the exported animations the wiki holds an older copy of, or has no file for."""
+    """Part 6b: the exported animations the wiki holds an older copy of, or has no file for (an NPC the game has added shows as a new file)."""
     if not (args.exported_root / found.label / "images" / "Npc" / "Sprites").is_dir():
         found.skipped["6b. animations"] = f"no NPC and scenery export for this build: run sprites --version {found.label}"
         return
@@ -218,7 +222,6 @@ def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki
     for one in animation_files.plan(wiki, named):
         if one.action != "same":
             found.animations.append(f"{one.action}: File:{one.wiki} <- {one.local.parent.name}/{one.local.name}")
-    found.animations += [f"no wiki file: Npc/Sprites/{one}" for one in animation_files.unmapped(found.label, named, args.exported_root)]
 
 
 def _table_keys(text: str) -> dict[str, list[str]]:

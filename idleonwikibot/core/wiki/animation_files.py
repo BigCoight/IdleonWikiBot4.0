@@ -1,16 +1,16 @@
 """Send the exported animations whose wiki file differs: plan, and with ``--upload`` send.
 
-    python -m idleonwikibot wiki-animations [--version 1.23] [--upload] [--unmapped] [--only NAME ...]
+    python -m idleonwikibot wiki-animations [--version 1.23] [--upload] [--only NAME ...]
 
-Each wiki file named in ``overrides/wiki/animation_files.toml`` (each shop's in
-``shop_cuts.toml``, and each doubled picture's in ``doubled_pictures.toml``) is compared with the exported file it comes from, by
-SHA-1. Equal is left alone; different is a new version of the wiki's file;
-absent from the wiki is a new file. Nothing is sent without ``--upload``, and
-the run's printed plan is what a go is given on.
-
-``--unmapped`` lists the NPC animations the export wrote that no wiki file
-names and the manifest's ``[left]`` does not set aside, for an NPC the game
-has added.
+Every NPC sheet the export wrote goes to the wiki file of its NPC's name
+(:func:`npc_file`), except the sheets ``animation_files.toml``'s ``[left]`` sets
+aside. The scenery pictures the wiki names by its own words are that file's
+``[files]``, each shop's is in ``shop_cuts.toml`` and each doubled picture's in
+``doubled_pictures.toml``. Each is compared with the exported file it comes
+from, by SHA-1. Equal is left alone; different is a new version of the wiki's
+file; absent from the wiki is a new file, which is how an NPC the game has
+added shows. Nothing is sent without ``--upload``, and the run's printed plan
+is what a go is given on.
 """
 
 from __future__ import annotations
@@ -27,13 +27,15 @@ from PIL import Image
 from idleonwikibot.core.export.images import IMAGES_DIR
 from idleonwikibot.core.store import doubled
 from idleonwikibot.core.tools.scenes.animated_crop import FOLDER as CUT_FOLDER
-from idleonwikibot.core.tools.scenes.animated_crop import cuts
 from idleonwikibot.core.wiki import files, upload
 from idleonwikibot.core.wiki.client import DEFAULT_API, Refused, Wiki, WikiError
 from idleonwikibot.paths import GENERATED_ROOT
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, wiki_names
 
 NAME = "animation_files"
+
+#: Where the export writes the NPC sheets, under a build's ``images/``.
+NPC_SHEETS = Path("Npc") / "Sprites"
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,13 +48,23 @@ class Planned:
     action: str
 
 
+def npc_file(sheet: str) -> str:
+    """The wiki file an NPC sheet (``Dog Bone.gif``) is uploaded as: the NPC's wiki
+    name, which is the sheet's own unless the wiki spells it otherwise
+    (``Dog Bone (NPC).gif``, where an item holds the game's name)."""
+    stem = sheet.removesuffix(".gif")
+    return f"{wiki_names().get('npc:' + stem.replace(' ', '_'), stem)}.gif"
+
+
 def manifest(version: str, root: Path = GENERATED_ROOT / "exported") -> dict[str, Path]:
     """Each wiki file, to the exported file it is uploaded from."""
     images = root / version / IMAGES_DIR
-    named = {wiki: images / path for wiki, path in load(NAME).get("files", {}).items()}
-    for one in cuts():
-        if one.file:
-            named[one.file] = root / version / CUT_FOLDER / one.name
+    left = set(load(NAME).get("left", {}))
+    named = {npc_file(sheet.name): sheet for sheet in sorted((images / NPC_SHEETS).glob("*.gif"))
+             if sheet.name not in left}
+    named.update({wiki: images / path for wiki, path in load(NAME).get("files", {}).items()})
+    # The shops and Killroy are written under the wiki file each is uploaded as.
+    named.update({gif.name: gif for gif in sorted((root / version / CUT_FOLDER).glob("*.gif"))})
     if (images / "_index.json").is_file():
         for member in doubled.members(images, version):
             named[member.file] = images / member.path
@@ -65,6 +77,9 @@ def wiki_file_of(path: str) -> str | None:
     for wiki, exported in load(NAME).get("files", {}).items():
         if exported == path:
             return str(wiki)
+    sheet = Path(path)
+    if sheet.parent == NPC_SHEETS and sheet.name not in load(NAME).get("left", {}):
+        return npc_file(sheet.name)
     return None
 
 
@@ -163,15 +178,7 @@ def _new_file(wiki: Wiki, name: str, data: bytes, comment: str, text: str) -> No
         raise WikiError(f"upload refused for {name}: {answer}")
 
 
-def unmapped(version: str, named: dict[str, Path], root: Path = GENERATED_ROOT / "exported") -> list[str]:
-    """The NPC animations exported that no wiki file names."""
-    folder = root / version / IMAGES_DIR / "Npc" / "Sprites"
-    used = {path.resolve() for path in named.values()}
-    left = set(load(NAME).get("left", {}))
-    return sorted(one.name for one in folder.glob("*.gif") if one.resolve() not in used and one.name not in left)
-
-
-def run(version: str, upload_now: bool = False, list_unmapped: bool = False, only: list[str] | None = None) -> int:
+def run(version: str, upload_now: bool = False, only: list[str] | None = None) -> int:
     """Print the plan for one build and, with ``upload_now``, send it."""
     named = manifest(version)
     if only:
@@ -189,9 +196,6 @@ def run(version: str, upload_now: bool = False, list_unmapped: bool = False, onl
     counts = {action: sum(1 for one in planned if one.action == action)
               for action in ("same", "new version", "new file", "not exported")}
     print(", ".join(f"{count} {action}" for action, count in counts.items()))
-    if list_unmapped:
-        for sheet in unmapped(version, named):
-            print(f"  no wiki file: Npc/Sprites/{sheet}")
     if not upload_now:
         print("nothing was sent. Pass --upload to send the new versions and new files.")
         return 0
@@ -203,7 +207,6 @@ def run(version: str, upload_now: bool = False, list_unmapped: bool = False, onl
 def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--version", default="1.23", help="Which build's export, e.g. 1.23.")
     parser.add_argument("--upload", action="store_true", help="Send the new versions and new files.")
-    parser.add_argument("--unmapped", action="store_true", help="List the NPC animations no wiki file names.")
     parser.add_argument("--only", nargs="+", default=[], help="The wiki files this run looks at, by name; all by default.")
 
 
@@ -211,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="animation_files", description=__doc__.splitlines()[0])
     add_arguments(parser)
     args = parser.parse_args(argv)
-    return run(args.version, args.upload, args.unmapped, args.only)
+    return run(args.version, args.upload, args.only)
 
 
 if __name__ == "__main__":

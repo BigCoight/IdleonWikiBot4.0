@@ -242,7 +242,9 @@ Each prints what it would do and sends nothing without `--upload` (`wiki-check` 
   articles; `--missing-rows TABLE` keeps the pages that hold no row in a Cargo table.
 - `wiki-check cards` renders the pages drawn through `Module:GameTable` and reports
   leaked placeholders, empty fields and untitled tables; `wiki-check help` compares
-  the `Help:Bot Data` pages in `wiki/` with the live templates.
+  the `Help:Bot Data` pages in `wiki/` with the live templates; `wiki-check
+  bonus-notes` reports a bonus-list note row that repeats a bonus the game's data
+  already draws, and is run on update day with the others.
 - `wiki-help-index --write` rebuilds the notes-page index in `wiki/Help_Bot_Data_Notes.wiki`.
 
 ## Adding a subject

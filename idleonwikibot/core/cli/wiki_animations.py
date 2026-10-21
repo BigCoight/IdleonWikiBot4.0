@@ -24,4 +24,4 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def run(args: argparse.Namespace) -> int:
-    return animation_files.run(args.version, args.upload, args.unmapped, args.only)
+    return animation_files.run(args.version, args.upload, args.only)

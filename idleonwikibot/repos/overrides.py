@@ -57,6 +57,7 @@ FOLDER_OF: dict[str, str] = {
     "asset_families": "names",
     "bonus_fields": "names",
     "bonus_terms": "names",
+    "unread_bonuses": "names",
     "code_grants": "names",
     "export_differences": "names",
     "item_routes": "names",

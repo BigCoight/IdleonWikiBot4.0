@@ -677,13 +677,14 @@ python -m idleonwikibot wiki-files --red-links-from "Sneaking"
 Compares every animated picture the export writes (NPCs, scenery, `Coins.gif`,
 the shops and Killroy) with its wiki file by SHA-1, and with `--upload` sends
 the ones that changed and the new ones. Which wiki file each goes to is
-`overrides/wiki/animation_files.toml` and `overrides/wiki/shop_cuts.toml`.
+`overrides/wiki/animation_files.toml` and `overrides/wiki/shop_cuts.toml`. Every
+NPC sheet goes to its NPC's wiki name without a line (the sheets under `[left]`
+excepted), so an NPC the game adds shows as a new file in the plan.
 
-- `--unmapped` -- also list the NPC animations no wiki file names yet.
 - `--only NAME ...` -- look at these wiki files only.
 
 ```bash
-python -m idleonwikibot wiki-animations --version 1.23 --unmapped
+python -m idleonwikibot wiki-animations --version 1.23
 ```
 
 ### `unread-bonuses`
@@ -780,7 +781,10 @@ python -m idleonwikibot wiki-purge --embedding "Template:ItemInfobox" --namespac
 
 Read-only checks of the live wiki: `cards` renders the pages drawn through
 `Module:GameTable` and reports leaked markup, empty fields and untitled tables;
-`help` compares the `Help:Bot Data` pages in `wiki/` with the live templates.
+`help` compares the `Help:Bot Data` pages in `wiki/` with the live templates;
+`bonus-notes` reports a note row on a bonus list's notes page that draws a bonus
+the list already draws from the game (spelled with another case or punctuation),
+and exits 1 when there is one.
 
 ```bash
 python -m idleonwikibot wiki-check cards --page Pets

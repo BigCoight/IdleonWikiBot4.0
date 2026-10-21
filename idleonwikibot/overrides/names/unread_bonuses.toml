@@ -1,0 +1,315 @@
+# Bonus rows the game shows whose number no call in its code asks for, judged.
+#
+# `unread-bonuses` lists every row of a literal-read system that no call names; a row
+# judged here is counted under its kind instead of listed, and the update checklist
+# lists only the rows no one has judged. An entry rests on the row's text: when a build
+# changes the text, or a call starts to read the row, the entry is stale and is reported
+# until it is removed or rewritten.
+#
+# kind = "placeholder"   the text is a stand-in, a message or a name for something the game
+#                        does not have, so there is no bonus to apply
+# kind = "unlock"        the text names something it opens or hands over, not a number a
+#                        formula can take
+# kind = "not applied"   the text promises a bonus the code does not give; the case belongs
+#                        on the list of the game's text and effect mismatches
+#
+# `text` is the row's text as the export writes it. `key` names one row; with no key the
+# entry covers every row of the repository whose text is this.
+#
+# WRITTEN BY CODE: no. A person judges each entry from the game's code.
+
+[[row]]
+repository = "ArcadeBonusRepo"
+key = "Bonus 45"
+kind = "not applied"
+text = "+{% Burger"
+why = "'Burger' is the text of six list entries and no code reads it as a stat"
+
+[[row]]
+repository = "BallotBonusRepo"
+key = "0"
+kind = "not applied"
+text = "All your characters deal }x more damage to enemies"
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "BribeRepo"
+key = "The Art of the Flail"
+kind = "unlock"
+text = "Look buddy, I ain't got no more bribes, maybe an associate of mine will sort it out later..."
+why = "the last bribe of a set: its text names the next set to unlock"
+
+[[row]]
+repository = "BribeRepo"
+key = "The Art of the Bail"
+kind = "unlock"
+text = "Unlock the next Bribe Set from the Garbage Tuna on Trash Island in World 2 to buy."
+why = "the last bribe of a set: its text names the next set to unlock"
+
+[[row]]
+repository = "BribeRepo"
+key = "The Art of the Deal"
+kind = "unlock"
+text = "Unlocks the next set of 7 Bribes to be purchased."
+why = "the last bribe of a set: its text names the next set to unlock"
+
+[[row]]
+repository = "BribeRepo"
+key = "The Art of the Steal"
+kind = "unlock"
+text = "Unlocks the next set of 7 Bribes to be purchased."
+why = "the last bribe of a set: its text names the next set to unlock"
+
+[[row]]
+repository = "BribeRepo"
+key = "The Art of the Fail"
+kind = "unlock"
+text = "Unlocks the next set of 7 Bribes to be purchased."
+why = "the last bribe of a set: its text names the next set to unlock"
+
+[[row]]
+repository = "BribeRepo"
+key = "The Art of the Grail"
+kind = "unlock"
+text = "You must unlock the next Bribe set from the Jade Emporium in World 6 to buy this."
+why = "the last bribe of a set: its text names the next set to unlock"
+
+[[row]]
+repository = "CardSetBonusRepo"
+key = "8"
+kind = "not applied"
+text = "{% more Dungeon Credits"
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "ClamworksPromotionRepo"
+key = "2"
+kind = "not applied"
+text = "+10 LV/day for Kattlekruk bubbles"
+why = "the daily Kattlekruk bubble levels (KrukBubblesDaily) add no Clamworks term, so promotion 2 gives no levels"
+
+[[row]]
+repository = "CompanionRepo"
+key = "w6a2"
+kind = "not applied"
+text = "4x Summoning EXP gain"
+why = "the Summoning EXP formula reads Companions(121), a placeholder row; no call names this one"
+
+[[row]]
+repository = "CompanionRepo"
+kind = "placeholder"
+text = "Congratulations on winning the Tournament!"
+why = "the message shown for a Tournament win; the companion has no bonus text"
+
+[[row]]
+repository = "CompanionRepo"
+kind = "placeholder"
+text = "Not officially in the game and may never be"
+why = "a companion the game lists and does not offer: its own text says it is not in the game"
+
+[[row]]
+repository = "CompanionRepo"
+key = "slimeBz"
+kind = "placeholder"
+text = "Only 100 of these exist in IdleOn..."
+why = "a message the game shows in place of a bonus"
+
+[[row]]
+repository = "CompanionRepo"
+key = "fm_frog"
+kind = "placeholder"
+text = "Thanks a million for rescuing me from the Fortune Mill!"
+why = "a message the game shows in place of a bonus"
+
+[[row]]
+repository = "CompanionRepo"
+key = "r0d"
+kind = "placeholder"
+text = "The lord of amber herself is keeping her bonus a secret... for now..."
+why = "a message the game shows in place of a bonus"
+
+[[row]]
+repository = "EquinoxChallengeRepo"
+key = "16"
+kind = "unlock"
+text = "New Recipe in Anvil III for the 'Luckier Lad' trophy"
+why = "the text names what the challenge opens, not a number"
+
+[[row]]
+repository = "EquinoxChallengeRepo"
+key = "4"
+kind = "unlock"
+text = "New Star Talent"
+why = "the text names what the challenge opens, not a number"
+
+[[row]]
+repository = "EquinoxChallengeRepo"
+key = "8"
+kind = "unlock"
+text = "Tick Tock book from alchemy can now go up to Lv.200"
+why = "the text names what the challenge opens, not a number"
+
+[[row]]
+repository = "EventShopUpgradeRepo"
+key = "6 Star Cardifiers"
+kind = "not applied"
+text = "Gives you EIGHT usable 6star cardifiers!"
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "FractalIslandBonusFacts"
+key = "0"
+kind = "not applied"
+text = "1 in 100000 chance for Trophy per hr of Nothing AFK"
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "FractalIslandBonusFacts"
+key = "7"
+kind = "placeholder"
+text = "World 7 Bonus... I wonder what it will be..."
+why = "the island's last bonus is announced and not given yet"
+
+[[row]]
+repository = "GamingSuperbitRepo"
+kind = "placeholder"
+text = "Adds a new bonus to slab when W7 Skill 3 comes out"
+why = "a stand-in line the game shows for a superbit it does not give"
+
+[[row]]
+repository = "GamingSuperbitRepo"
+kind = "placeholder"
+text = "Aint no way I'm lettin' ya buy this here upgrade, no way no how."
+why = "a stand-in line the game shows for a superbit it does not give"
+
+[[row]]
+repository = "GamingSuperbitRepo"
+kind = "placeholder"
+text = "Yea, what he said."
+why = "a stand-in line the game shows for a superbit it does not give"
+
+[[row]]
+repository = "GuildBonusRepo"
+key = "Wait A Minute"
+kind = "placeholder"
+text = "+{% Nothing Yet"
+why = "its own text says it gives nothing yet"
+
+[[row]]
+repository = "GuildBonusRepo"
+key = "Anotha One"
+kind = "not applied"
+text = "+{% chance for 2x EXP when claiming AFK"
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "GuildBonusRepo"
+key = "Bonus GP for small guilds"
+kind = "not applied"
+text = "+}% GP earned if your guild has ] members or less..."
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "10"
+kind = "unlock"
+text = "1% Chance to permanently unlock the 3rd Killroy Weekly Fight!"
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "12"
+kind = "unlock"
+text = "Adds 1 nugget to your Shovel in Gaming, go dig it up!"
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "7"
+kind = "unlock"
+text = "Complete 1 Refinery Cycle auto- matically, right here right now!"
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "5"
+kind = "unlock"
+text = "Get 10 Balls! They're put right into the arcade!"
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "6"
+kind = "unlock"
+text = "Get 2 Library Checkouts! It's put right into the library!"
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "8"
+kind = "unlock"
+text = "Get 2 Mob Eggs! Pick them up off the floor."
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "9"
+kind = "unlock"
+text = "Get 3 Kitchen Ladles! Pick them up off the floor."
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "4"
+kind = "unlock"
+text = "Get a Dungeon Loot Dice! Pick it up off the floor."
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "1"
+kind = "unlock"
+text = "Get a black pearl, gives Skill EXP! Pick it up off the floor."
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "0"
+kind = "unlock"
+text = "Get a random time candy! Pick it up off the floor."
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "2"
+kind = "unlock"
+text = "Get a white pearl, gives Class EXP! Pick it up off the floor."
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "KillroySkullShopRepo"
+key = "3"
+kind = "unlock"
+text = "Your next kill spawns 1 Crystal Mob! Expires at end of day!"
+why = "the text names an item or a one-off effect the offer hands over; the bonus offers are the rows RandomEvent(KillroyBonuses) reads"
+
+[[row]]
+repository = "MeritocracyBonusRepo"
+key = "0"
+kind = "placeholder"
+text = "Multiplies everything in the game by 1.00x"
+why = "a stand-in line: it multiplies everything by 1.00x"
+
+[[row]]
+repository = "SneakingUpgradeRepo"
+key = "Mastery Loot"
+kind = "not applied"
+text = "Raise the max LV of all items found by +{ per Mastery you are currently on."
+why = "no call in the code asks for it, so the text is a claim the game does not keep"
+
+[[row]]
+repository = "BreedingArenaBonusRepo"
+key = "25"
+kind = "not applied"
+text = "35% RESEARCH EXP GAINS"
+why = "no call in the code asks for it, so the text is a claim the game does not keep"

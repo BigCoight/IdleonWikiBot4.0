@@ -4,12 +4,15 @@
 
 Run by ``sprites`` with the rest of the export. Which cuts there are, and each
 shop's box, is ``overrides/wiki/shop_cuts.toml``; a new vendor is one entry there.
+Each GIF is written under the name of the wiki file it is uploaded as: the map's
+name and ``Vendor.gif`` (``Faraway Piers Vendor.gif``), unless the entry names a file.
 
 **A shop is its map's painted ground and its keeper.** The building is painted
 into the ground picture and the keeper is an actor standing in it, so the GIF is
 the ground and the keeper drawn once per frame the keeper shows -- without the
 sky or the map's other actors -- cut to the shop's box. A box the keeper no
-longer stands in is refused: the map has moved under it.
+longer stands in is refused: the map has moved under it. A shop that names no
+box is cut to the keeper's own drawn extent.
 
 **Killroy is two actors** (``alone``), his head on his pile, drawn by themselves
 where the map places them and cut to what they draw.
@@ -61,17 +64,22 @@ class Cut:
 
     map: str
     animation: str
-    #: ``(left, top, right, bottom)`` in map pixels; None for actors drawn alone.
+    #: ``(left, top, right, bottom)`` in map pixels; None for the keeper's own drawn
+    #: extent, or for actors drawn alone.
     box: tuple[int, int, int, int] | None = None
     #: The animations drawn by themselves, without the map.
     alone: tuple[str, ...] = ()
-    #: The wiki file it is uploaded as.
+    #: The wiki file it is uploaded as, where it is not the map's name and ``Vendor.gif``.
     file: str = ""
 
     @property
-    def name(self) -> str:
-        """The exported file's name: the map and the animation, as the game names them."""
-        return f"{self.map} {self.animation}.gif"
+    def label(self) -> str:
+        """What a run says about it: the map and the animation, as the game names them."""
+        return f"{self.map} {self.animation}"
+
+    def wiki_file(self, map_name: str) -> str:
+        """The wiki file this cut is uploaded as: its own, or the shop's town and ``Vendor.gif``."""
+        return self.file or f"{map_name} Vendor.gif"
 
 
 @dataclass
@@ -92,12 +100,30 @@ class CutExport:
 
 
 def cuts() -> list[Cut]:
-    """Every cut the data file names."""
-    return [
+    """Every cut the data file names.
+
+    Raises:
+        ValueError: If an entry names both a box and actors drawn alone, or actors
+            drawn alone with no file (a shop is named by its town, they are not a shop).
+    """
+    found = [
         Cut(one["map"], one["animation"], tuple(one["box"]) if "box" in one else None,
             tuple(one.get("alone", ())), one.get("file", ""))
         for one in load(CUTS).get("cut", [])
     ]
+    for one in found:
+        if one.alone and (one.box is not None or not one.file):
+            raise ValueError(f"{one.label}: actors drawn alone take a file and no box")
+    return found
+
+
+def map_names(label: str) -> dict[str, str]:
+    """Each map's name in the game, by its scene name, for the build ``label``."""
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.repos.misc.map_repo import MapRepo
+    from idleonwikibot.repos.version import Version
+
+    return {str(one.internal_name): str(one.name) for one in Source.for_version(Version(label)).repo(MapRepo).as_list}
 
 
 def cut(loaded: Loaded, found: Map, one: Cut, rules: FrameRules | None) -> tuple[list[Image.Image], list[int]]:
@@ -123,21 +149,20 @@ def cut(loaded: Loaded, found: Map, one: Cut, rules: FrameRules | None) -> tuple
         if len(only) != len(one.alone):
             raise LookupError(f"{found.name} has not one actor for each of {', '.join(one.alone)}")
     else:
-        if one.box is None:
-            raise LookupError(f"{one.name} names neither a box nor the actors drawn alone")
         only = frozenset([actor.name, *(a.name for a in found.actors if a.type_name == GROUND)])
         left, top, right, bottom = _drawn_box(frames)
-        if not (one.box[0] <= left and one.box[1] <= top and right <= one.box[2] and bottom <= one.box[3]):
-            raise LookupError(f"{actor.name} draws in {(left, top, right, bottom)}, outside its box {one.box}")
+        box = one.box or (left, top, right, bottom)
+        if not (box[0] <= left and box[1] <= top and right <= box[2] and bottom <= box[3]):
+            raise LookupError(f"{actor.name} draws in {(left, top, right, bottom)}, outside its box {box}")
     pictures = [
         render(found, loaded.catalogue, loaded.read, loaded.growth, loaded.portals, loaded.player,
                plain=True, frame_of={actor.name: step.frame}, only=only).picture
         for step in order
     ]
     durations = [min(step.ms, LONGEST_HOLD) for step in order]
-    if one.box is None:
+    if one.alone:
         return framed(pictures), durations
-    return [picture.crop(one.box) for picture in pictures], durations
+    return [picture.crop(box) for picture in pictures], durations
 
 
 def _drawn_box(frames: list[tuple[Image.Image, tuple[int, int]]]) -> tuple[int, int, int, int]:
@@ -159,16 +184,20 @@ def export_version_cuts(archive: Archive, entry: VersionEntry, destination: Path
     loaded = load_maps(archive, entry, sorted({one.map for one in wanted}))
     rules, refused = frame_rules(loaded.source)
     by_name = {found.name: found for found in loaded.maps}
+    names = map_names(entry.label) if any(not one.file for one in wanted) else {}
     result = CutExport(root=destination / FOLDER, rules_refused=refused)
     result.root.mkdir(parents=True, exist_ok=True)
     for one in wanted:
         try:
+            if one.map not in names and not one.file:
+                raise LookupError(f"the game has no map called {one.map}, so the shop has no town to be named by")
             frames, durations = cut(loaded, by_name[one.map], one, rules)
         except LookupError as error:
-            result.refused[one.name] = str(error)
+            result.refused[one.label] = str(error)
             continue
-        save_transparent_gif(frames, durations, result.root / one.name)
-        result.written.append(one.name)
+        name = one.wiki_file(names.get(one.map, ""))
+        save_transparent_gif(frames, durations, result.root / name)
+        result.written.append(name)
     return result
 
 

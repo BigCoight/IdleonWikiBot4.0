@@ -205,15 +205,27 @@ def _named(system: System, row: dict[str, Any], key: str, slot: int | None = Non
     return _cased(name) if system.case == "title" else name
 
 
+def picture_names(system: System, row: dict[str, Any], place: int) -> list[str]:
+    """The wiki files a row's picture could be, in the order its system prefers them
+    (``picture`` holds one pattern, or several joined by ``|``)."""
+    names = []
+    for pattern in system.picture.split("|"):
+        name = _filled(pattern.strip(), row, place, words=system.words)
+        stem, dot, suffix = name.rpartition(".")
+        if system.case == "title":
+            stem = _cased(stem)
+        names.append(f"{stem}{dot}{suffix}" if dot else name)
+    return [one for one in names if one]
+
+
 def picture_name(system: System, row: dict[str, Any], place: int) -> str:
     """The wiki file a row's picture would be, by its system's naming; "" for none."""
-    if not system.picture:
-        return ""
-    name = _filled(system.picture, row, place, words=system.words)
-    stem, dot, suffix = name.rpartition(".")
-    if system.case == "title":
-        stem = _cased(stem)
-    return f"{stem}{dot}{suffix}" if dot else name
+    return next(iter(picture_names(system, row, place)), "")
+
+
+def held_picture_of(system: System, row: dict[str, Any], place: int) -> str:
+    """The first of a row's candidate pictures the wiki holds, or ""."""
+    return next((found for one in picture_names(system, row, place) if (found := held_picture(one))), "")
 
 
 @cache
@@ -464,7 +476,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
-        picture = held_picture(picture_name(system, row, places.get(bonus.repository, {}).get(bonus.key, 0)))
+        picture = held_picture_of(system, row, places.get(bonus.repository, {}).get(bonus.key, 0))
         if picture:
             entry["picture"] = picture
         vial = _vial_item(source, row)
@@ -580,7 +592,7 @@ def picture_candidates(source: Source) -> set[str]:
         held = rows.get(repository, {})
         for place, (key, row) in enumerate(held.items()):
             if key in keys:
-                found.add(picture_name(systems[repository], row, place))
+                found.update(picture_names(systems[repository], row, place))
     return found - {""}
 
 

@@ -70,7 +70,9 @@
 #                                        #   wiki's own naming: {field} from the
 #                                        #   row, {#i} its place from 0, {#n} from 1.
 #                                        #   Drawn only where the wiki holds the
-#                                        #   file (overrides/wiki/bonus_pictures.toml)
+#                                        #   file (overrides/wiki/bonus_pictures.toml).
+#                                        #   Several patterns joined by "|" are tried in
+#                                        #   order, the first file the wiki holds drawn
 #
 # **A name two rows share is told apart where it is drawn**, not here: the
 # subject adds the box's bonus number, or the stat the row feeds, in brackets
@@ -174,7 +176,8 @@ page = "Compass"
 curve = "bonusCurve"
 dollar = "dollarCurve"
 picture = "Compass {name}.png"
-family = "World 7"
+# Wind Walker's Compass: the Master class of World 6.
+family = "World 6"
 
 [[system]]
 repository = "AchievementRepo"
@@ -432,7 +435,8 @@ system = "Artifacts"
 page = "Sailing"
 fixed = "qtyBonus"
 fixed_raw = true
-picture = "{name}.png"
+# The wiki files an artifact by the name of a drop (Genie Lamp) as "<name> (Sailing).png".
+picture = "{name} (Sailing).png|{name}.png"
 family = "World 5"
 
 [[system]]
