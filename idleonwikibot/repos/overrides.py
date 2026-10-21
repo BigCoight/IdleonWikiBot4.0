@@ -93,6 +93,7 @@ FOLDER_OF: dict[str, str] = {
     "item_tables": "tables",
     "killroy_room_upgrades": "tables",
     "npc_heads": "tables",
+    "ported_rules": "tables",
     "post_offices": "tables",
     "randolist": "tables",
     "randolisto2": "tables",

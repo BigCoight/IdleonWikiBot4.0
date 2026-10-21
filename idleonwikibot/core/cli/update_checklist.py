@@ -164,6 +164,17 @@ def _claims(args: argparse.Namespace, found: update_day.Findings) -> None:
     found.claims = override_claims.claims(Version(found.label, args.sections_root))
 
 
+def _ported(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """The rules ported by hand whose text in this build no longer holds what the port copies."""
+    from idleonwikibot.core.logic.report import Decipherer
+    from idleonwikibot.core.wiki import ported_rules
+
+    resolved = bundle_for(Archive(args.archive_root), found.label)
+    assert resolved.source is not None
+    decipherer = Decipherer(found.label, bundle=resolved.source.data, sections_root=args.sections_root)
+    found.claims += ported_rules.contradicted(decipherer)
+
+
 def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
     """The parts that read the wiki: pages that would change, renames, pictures and notes."""
     run = build_run(args)
@@ -287,6 +298,7 @@ def run(args: argparse.Namespace) -> int:
     steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
                                        ("2b-2c. cost rules", lambda: _costs(args, found)),
                                        ("2d. claims about the game", lambda: _claims(args, found)),
+                                       ("2e. ported rules", lambda: _ported(args, found)),
                                        ("3b. unread bonus rows", lambda: _unread(args, found)),
                                        ("3d. bonus text against effect", lambda: _text_effect(args, found))]
     if not args.offline:

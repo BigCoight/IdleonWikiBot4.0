@@ -1,0 +1,209 @@
+# CHECKED BY: `core.wiki.ported_rules`, on every update: the game's text of each rule the bot ports by hand.
+#
+# Rules whose numbers the bot copied into Python (the Caverns' curves and grids, the boat
+# upgrades' prices, the ships' loot and speed). A rule appears here with the text its copy
+# depends on; a build whose rule no longer contains that text is listed on update-checklist
+# before the old numbers reach the wiki.
+#
+# `texts`: every one must appear in the deciphered rule. A rule whose whole text is copied
+# lists the whole text. A rule whose copy is a number inside it lists the fragment around the number.
+#
+# WRITTEN BY CODE: no. A person adds a rule here when a subject copies it.
+
+[[rule]]
+function = "Holes"
+rule = "AmpMulti"
+texts = [
+  "(11 * save.Holes[12][0] + (9 * save.Holes[12][1] + (8 * save.Holes[12][2]",
+]
+
+[[rule]]
+function = "Holes"
+rule = "AmpStoneMAX"
+texts = [
+  "if t == 2:\n    return 20\nelif t == 4:\n    return 30",
+]
+
+[[rule]]
+function = "Holes"
+rule = "BellEXPreq"
+texts = [
+  "return (10 + (10 * save.Holes[18][3] + pow(save.Holes[18][3], 2.5)))",
+]
+
+[[rule]]
+function = "Holes"
+rule = "Bravery_MonsterHP"
+texts = [
+  "pow(1.3, save.PixelHelperActor[25].ActorEvents_670._GenINFO[76])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "BuildCost"
+texts = [
+  "return 50 * max(0.01, pow(0.85, save.Holes[21][5])) * pow(1.28, t + floor(t / 2.7))",
+]
+
+[[rule]]
+function = "Holes"
+rule = "CosmoBonusQTY"
+texts = [
+  "if t == 2 and i == 1 then floor(max(1, pow(3,",
+]
+
+[[rule]]
+function = "Holes"
+rule = "CosmoUpgCoded"
+texts = [
+  "return if t == 0 then 5 else 7",
+]
+
+[[rule]]
+function = "Holes"
+rule = "EnhanceMaxLV"
+texts = [
+  "return CustomLists.HolesInfo[round(56 + t)][floor(i)]",
+]
+
+[[rule]]
+function = "Holes"
+rule = "HarpNewNote_Cost"
+texts = [
+  "return 150 * pow(1 + save.Holes[11][20], 1.5) * pow(4.5, save.Holes[11][20])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "HoundNextOpalScoreReq"
+texts = [
+  "return 12 * (150 + (30 + save.Holes[7][2]) * save.Holes[7][2]) * pow(1.5, save.Holes[7][2])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "JarNewJar_Cost"
+texts = [
+  "return 50 * pow(1 + save.Holes[11][37",
+]
+
+[[rule]]
+function = "Holes"
+rule = "LampBonuses"
+texts = [
+  "\"25,10,8;15,40,10;20,35,12;5,1,1;2,2,2\"",
+]
+
+[[rule]]
+function = "Holes"
+rule = "LampWishCost"
+texts = [
+  "floor(Holes_entry * CustomLists.LampWishes[floor(t)][2] + CustomLists.LampWishes[floor(t)][1])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "MonarchHP"
+texts = [
+  "return 100000000000 * pow(7.5, save.Holes[11][26])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "MonumentROGbonuses"
+texts = [
+  "MonumentROGbonuses_entry < 30",
+]
+
+[[rule]]
+function = "Holes"
+rule = "MushKillsLeft"
+texts = [
+  "return max(0, 5000 * pow(3.4, save.Holes[11][26]) - save.Holes[11][27])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "SchematicsAvailable"
+texts = [
+  "min(min(105, round(1 + 3 * save.Holes[1][1] + floor(save.Holes[1][1] / 5)))",
+]
+
+[[rule]]
+function = "Holes"
+rule = "WellOpal_cost"
+texts = [
+  "pow(3.5 + save.Holes[11][9] / 10, save.Holes[11][9])",
+]
+
+[[rule]]
+function = "Holes2"
+rule = "GambitPtsREQ"
+texts = [
+  "return 2000 + 1000 * (t + 1) * (1 + t / 5) * pow(1.26, t)",
+]
+
+[[rule]]
+function = "Holes2"
+rule = "JarRupieTypeGiven"
+texts = [
+  "if save.Holes[9][24] >= 500000 then randomInt(3, 5)",
+]
+
+[[rule]]
+function = "Holes2"
+rule = "StudyBolaiaBonuses"
+texts = [
+  "min(32, 12 + Holes_entry * CustomLists.HolesInfo[70",
+]
+
+[[rule]]
+function = "Sailing"
+rule = "BoatUpgCostType"
+texts = [
+  "if i == 0:\n    return if t < 4 then 0 else min(30, 1 + 2 * (t - 4))\nelif t < 2:\n    return t\nelif t < 5:\n    return 1 + 2 * (t - 2)\nelse:\n    return min(30, 2 * (t - 4))",
+]
+
+[[rule]]
+function = "Sailing"
+rule = "BoatUpgCostQty"
+texts = [
+  "cache.DNSM.SailzDN2 = save.Boats[floor(t)][round(3 + 2 * i)]\ncache.DNSM.SailzCR = 1 / (1 + max(0, 0.43 * Summoning(\"EventShopOwned\", 55, 0)))\nSailzDN2_value3 = (2 + cache.DNSM.SailzDN2) * pow(1.12 - 0.07 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) * cache.DNSM.SailzCR\nif Sailing(\"BoatUpgCostType\", t, i) == 0:\n    SailzDN2_value = (5 + 4 * cache.DNSM.SailzDN2) * pow(1.17 - 0.12 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) * cache.DNSM.SailzCR\n    return if SailzDN2_value < 1000000 then floor(SailzDN2_value) else SailzDN2_value\nelif Sailing(\"BoatUpgCostType\", t, i) % 2 == 1:\n    SailzDN2_value2 = (5 + 2 * cache.DNSM.SailzDN2) * pow(1.15 - 0.1 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) * cache.DNSM.SailzCR\n    return if SailzDN2_value2 < 1000000 then floor(SailzDN2_value2) else SailzDN2_value2\nelif SailzDN2_value3 < 1000000:\n    return floor(SailzDN2_value3)\nelse:\n    return SailzDN2_value3",
+]
+
+[[rule]]
+function = "Holes"
+rule = "VillagerExpREQ"
+texts = [
+  "if Holes(\"VillagerLV\", t, 0) == 1 and t == 0:\n    return 5\nelif t == 0:\n    return 10 * ((10 + 7 * pow(Holes(\"VillagerLV\", t, 0), 2.1)) * pow(2.1, Holes(\"VillagerLV\", t, 0)) * (1 + 0.75 * max(0, Holes(\"VillagerLV\", t, 0) - 4)) * pow(3.4, min(1, max(0, floor((100000 + save.DoOnceREAL) / 100247.3))) * max(0, Holes(\"VillagerLV\", t, 0) - 12)) - 1.5)\nelif t == 1:\n    return 30 * (10 + 6 * pow(Holes(\"VillagerLV\", t, 0), 1.8)) * pow(1.57, Holes(\"VillagerLV\", t, 0))\nelif t == 2:\n    return 50 * (10 + 5 * pow(Holes(\"VillagerLV\", t, 0), 1.7)) * pow(1.4, Holes(\"VillagerLV\", t, 0))\nelif t == 3:\n    return 120 * (30 + 10 * pow(Holes(\"VillagerLV\", t, 0), 2)) * pow(2, Holes(\"VillagerLV\", t, 0))\nelif t == 4:\n    return 500 * (10 + 5 * pow(Holes(\"VillagerLV\", t, 0), 1.3)) * pow(1.13, Holes(\"VillagerLV\", t, 0))\nelse:\n    return 10 * pow(10, 20)",
+]
+
+[[rule]]
+function = "Holes"
+rule = "MotherlodeEffBase"
+texts = [
+  "return 20000 * (1 + 99 * floor(t / 3)) * pow(1.8, 1 + save.Holes[11][round(1 + 2 * t)])",
+]
+
+[[rule]]
+function = "Holes"
+rule = "TotalOreREQ"
+texts = [
+  "return (1 + 99 * floor(t / 3)) * (200 * pow(2.2, 1 + save.Holes[11][round(1 + 2 * t)]) / (1 + (",
+]
+
+[[rule]]
+function = "Sailing"
+rule = "BoatValue"
+texts = [
+  "Boats_entry = save.Boats[floor(t)][3]\n",
+  "(5 + (2 + pow(floor(Boats_entry / 8), 2)) * Boats_entry)",
+]
+
+[[rule]]
+function = "Sailing"
+rule = "BoatSpeed"
+texts = [
+  "Boats_entry = save.Boats[floor(t)][5]\n",
+  "(10 + (5 + pow(floor(Boats_entry / 7), 2)) * Boats_entry)",
+]
