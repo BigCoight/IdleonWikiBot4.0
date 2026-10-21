@@ -21,6 +21,8 @@ The bot is maintained code, not a set of one-off fixes. Every change is judged b
 - **A code rewrite is a new shape in front of the old (`Variants`), never a replacement**, so a fact keeps reading every archived build.
 - **Value tests read a cut, invariants read `newest`.** Exact values live in small cuts kept with the tests (`tests/fixtures/builds`, `tests/fixtures/exported`; re-cut with `pytest <module> -n0 --cut-fixtures`); an invariant reads the newest extracted build. No test reads a build folder by number.
 - **A merge needs no extract or facts run for the tests.** A change to `facts/`, `models/`, `core/extract` or `core/logic` needs `facts-history` (about an hour) before `test_fact_invariants` passes.
+- **No new typed game value.** A module-level number, range or number list in `subjects/` or `repos/` fails `test_constants_guard` unless `overrides/tables/constants.toml` declares it: a check-backed game claim, a wiki choice or a bot parameter. The pending list only shrinks. A repository reads a ragged section's entry by name (`section_index`, `overrides/names/section_indexes/`), never by a typed position.
+- **Updates reuse what did not change.** `export` builds in a process pool and reuses a repository whose inputs are unchanged (`--workers`, `--no-cache`); `update` rebuilds the previous build beside the new one. A cache never changes output: it is byte-identical to a serial run.
 - **Small, reviewable diffs**: the change note says what moved into the library and what the next update no longer has to do by hand. The wiki agent reads the diff at merge and sends back one-off code, duplicated helpers and hand-kept game data.
 
 ## Permission
