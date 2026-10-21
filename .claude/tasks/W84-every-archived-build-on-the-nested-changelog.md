@@ -20,6 +20,8 @@ The maintainer, 2026-10-21: the changelog all the way back (depending on page si
 - **A change to what is compared** (a bug in the comparison, a repository that now reads more from old builds) re-compares only the repositories it touches, over the pairs that hold them, and keeps every other stored change.
 - A test holds the line: drawing the history twice from the same stored changes gives identical pages, and regrouping never calls the comparison.
 
+**From W80 (2026-10-22):** build from `.claude/context/decisions/history-design.md` (§6: draw from stored changes, not build pages); the prototype is `core/wiki/changelog_history.py`, `Module_History.lua`, `Template_History*`, `wiki-history-calls`. `wiki-changes` without `--rebuild` read a stale cached re-derivation (198 tables against 45 with `--rebuild`): the cache key must cover everything that changes the comparison, or the backfill publishes stale changes.
+
 ## The work
 
 0. **Only values a player cares about, before the backfill** (the maintainer, 2026-10-21). A changelog row shows player-facing values only: never sources, routes, references, table names, positions, origins or other internal fields (talent books now show only their highest book level; `TalentBooks.Meta.hide`). Each published model declares what a player reads (its `Meta.hide`, or a list of shown fields), and a test fails on a model that has not decided. **Sibling tables join by key**: repositories keyed by the same index of the same thing are one row (Arcade Bonus and Arcade Bonus Cost: one bonus with its effect and its cost), declared once, not two systems side by side. Shown on the 1.23 sandbox for the maintainer's agreement first.
