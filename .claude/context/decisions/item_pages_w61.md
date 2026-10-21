@@ -1,0 +1,44 @@
+# Item pages, tabs, DPL tables and the table calculator (W61, 2026-10-21)
+
+Survey measured on the live wiki, 2026-10-21. Answers are the maintainer's.
+
+## Measured
+
+- `#dpl` / `<dpl>` on 11 pages: Smithing (1), Template:InfoItem (3, on 31
+  articles), Template:Boss (12), Template:InfoEnemy (5),
+  Template:ItemInfoboxLayout (3) (the last three with no transclusion),
+  IdleOn:Embargoes (1), four user sandboxes (40).
+- `Module:ItemUsedIn` is on 2,294 pages and reads `UsedinExtraData` for 71 rows
+  (Bonus Levels 34, Smithing Points 26, Forging 10, Secrets 1); old
+  `Module:Usedin` is on 35 pages.
+- Recipe and Totals are a TabberNeue `<tabber>` (`Template:ItemRecipeTabs`);
+  anchors read `#tabber-Recipe`.
+- Alchemy parses in 2.70 s and Smithing in 3.26 s; `Template:Skillingbonus` takes
+  1.76 s of each, 1.30 s of it 118 `ItemDisplay` hover cards.
+
+## Decisions
+
+1. **Smithing's Production Items is a subject table** from `AnvilProductionRepo`,
+   and each item page's `{{ProductionSlot}}` reads the same row: no value is
+   typed on a page. Reason: the DPL's values were hand-typed on 11 pages.
+2. **`Usedin/datarow` is left alone.** `Module:ItemUsedIn` keeps reading it.
+3. **The pages still on `Template:InfoItem` (31) and `Template:Usedin` (35) move
+   to the new item templates** with `wiki-item-migrate`, batch by batch with a
+   go. InfoItem's three DPL calls then have no article caller.
+4. **Item pages get GameTable's own tabs**, not TabberNeue: a section box that
+   folds (full-width head, ▾/▸) and holds tabs. Reason: a tabber cannot fold,
+   and its links read `#tabber-…`.
+5. **A tab's anchor is its plain name** (`Protectors_Pride#Totals` opens and
+   scrolls to the tab); a name repeated on a page takes its section's name
+   first (`#Recipe-Totals`). Each tab strip has a switch that stacks its tabs
+   as sections. Item pages first; the other tabber pages are a later task.
+6. **`Template:Skillingbonus`'s list is drawn by one module call from bot
+   data**, icons and links without per-row hover cards. Data gaps go to the
+   Architect.
+7. **The infobox draft is written to the maintainer's sandbox**, today's look
+   beside the proposed one, at 375 px and desktop. No live page is touched.
+8. Defaults stated in the round and not overruled: `IdleOn:Embargoes`'s DPL
+   stays (it lists wiki subpages, not game data); Template:Boss, InfoEnemy and
+   ItemInfoboxLayout go to the maintainer's delete list; the calculator options
+   keep the brief's names (`page=true`, `inside=true`, `col.formula`); W60 is
+   consulted before any `GameTable/styles.css` change.
