@@ -136,6 +136,8 @@ class Findings:
     notes: list[str] = field(default_factory=list)
     #: Each note row on a bonus list's notes page that repeats a bonus the game's data draws.
     bonus_notes: list[str] = field(default_factory=list)
+    #: Each stat of Module:Bonuses/data.json that holds bonuses, or is included by one that does, which no page draws.
+    undrawn_stats: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
     #: Each page priced from a cost rule that does not build, with why.
     cost_pages: list[str] = field(default_factory=list)
@@ -456,6 +458,7 @@ def render(found: Findings) -> str:
         out.insert(len(out) - 1, f"python -m idleonwikibot wiki-animations --version {found.label} --upload")
     section("7. Notes that match no row", [f"- {one}" for one in found.notes])
     section("7b. Bonus-list notes that repeat a bonus the game's data draws", [f"- {one}" for one in found.bonus_notes])
+    section("7c. Stats with bonuses that no page draws", [f"- {one}" for one in found.undrawn_stats])
     section(
         "8. Patch notes against the changelog",
         [

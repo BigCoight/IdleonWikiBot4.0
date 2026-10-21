@@ -7,6 +7,7 @@ from idleonwikibot.core.wiki.bonus_notes_check import (
     bonuses_of,
     findings,
     notes_page_of,
+    undrawn,
 )
 from idleonwikibot.core.wiki.notes import NoteCall, note_calls
 
@@ -58,3 +59,16 @@ def test_a_row_the_data_holds_under_another_stat_is_reported_apart() -> None:
 def test_a_list_draws_its_stats_and_the_ones_they_include() -> None:
     assert bonuses_of(_call("{{BonusModifiers|stat=Daily Coral|bonuses=Amarok Card}}"), DATA) == {
         "More Coral", "Coral Statue", "Included One", "Amarok Card"}
+
+
+def test_a_stat_with_bonuses_that_no_page_draws_is_listed() -> None:
+    data = {"stats": {
+        "Drawn": {"bonuses": ["A"], "includes": ["Through"]},
+        "Through": {"bonuses": ["B"]},
+        "Alone": {"bonuses": ["C"]},
+        "Empty": {"bonuses": []},
+        "OnlyIncluded": {"bonuses": []},
+        "Parent": {"bonuses": [], "includes": ["OnlyIncluded"]},
+    }}
+    texts = {"Page": "{{BonusModifiers|title=x|stat=Drawn}}", "Other": "{{#invoke:Bonuses|list|stat = Missing}}"}
+    assert undrawn(texts, data) == ["Alone", "OnlyIncluded"]

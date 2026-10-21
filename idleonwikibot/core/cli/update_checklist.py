@@ -220,7 +220,8 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
         if subject is not None and run.source is not None and old_text:
             found.notes += _notes(subject(run.source, run.label), wiki, old_text)
     _animations(args, found, wiki)
-    found.bonus_notes = [one.render() for one in bonus_notes_check.check(wiki)[1]]
+    _pages, repeats, found.undrawn_stats = bonus_notes_check.check_all(wiki)
+    found.bonus_notes = [one.render() for one in repeats]
 
 
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
