@@ -22,8 +22,22 @@ from idleonwikibot.core.extract.runner import MANIFEST
 from idleonwikibot.core.extract.sections import safe_filename
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
 from idleonwikibot.repos.version import Version
+
+
+def _built(root: Path) -> Path:
+    """``root`` where this checkout holds anything under it; otherwise the main
+    checkout's. A worktree has no `generated/`, and its tests read the builds the
+    main checkout extracted, which no test writes."""
+    if root.is_dir() and any(root.iterdir()):
+        return root
+    return main_checkout(REPO_ROOT) / root.relative_to(REPO_ROOT)
+
+
+#: The extracted and exported builds the tests read.
+SECTIONS = _built(SECTIONS_ROOT)
+EXPORTED = _built(EXPORTED_ROOT)
 
 #: What a skip says when the build a test names is not extracted here, and the
 #: string :func:`pytest_terminal_summary` finds it again by. The message and its
@@ -117,7 +131,7 @@ def extracted() -> Callable[[str], Version]:
     """
 
     def look_up(label: str, strict: bool = False) -> Version:
-        directory = SECTIONS_ROOT / label
+        directory = SECTIONS / label
         if not (directory / MANIFEST).is_file():
             # Not `directory.is_dir()`: a directory that exists and is half
             # written passes that, and the tests then run against data that is
@@ -134,7 +148,7 @@ def extracted() -> Callable[[str], Version]:
                     what=f"{named} and {more} more" if more > 0 else named,
                 )
             )
-        return Version(label, strict=strict)
+        return Version(label, SECTIONS, strict=strict)
 
     return look_up
 
@@ -148,7 +162,7 @@ def exported() -> Callable[[str], Path]:
     """
 
     def look_up(label: str) -> Path:
-        directory = EXPORTED_ROOT / label
+        directory = EXPORTED / label
         if not directory.is_dir():
             pytest.skip(NOT_EXPORTED.format(label=label))
         return directory

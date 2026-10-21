@@ -57,3 +57,22 @@ def test_a_retired_facts_refusal_is_a_removal_not_a_break() -> None:
     assert retired(_fact(OLDER), "x") == "x"
     # Neither refused nor lost on the checklist.
     assert fact_breaks({}, ["climbs"], [], {}, retired=["climbs"]) == []
+
+
+ARMS = b'function f(){var a="Arm";0==t?x(1):1==t?x(2):3==t?x(4):y()}'
+
+
+def test_an_each_missing_an_arm_refuses_instead_of_reading_short() -> None:
+    from idleonwikibot.core.extract.facts import FactNotFound
+    from idleonwikibot.facts.shapes.pieces import Each
+
+    def arms(arms: str | None) -> Pieces:
+        return Pieces((Each("t == $at ? x($v) : $_", arms=arms),), holes={"at": Int(0, 99), "v": Int(0, 99)},
+                      anchor=Literal("Arm"))
+
+    tree = parse(ARMS)
+    assert arms(None)(tree.root_node, ARMS) == {"at": [0, 1, 3], "v": [1, 2, 4]}
+    with pytest.raises(FactNotFound, match=r"missing \[2\]"):
+        arms("at")(tree.root_node, ARMS)
+    with pytest.raises(ValueError, match="not a hole"):
+        arms("v2")
