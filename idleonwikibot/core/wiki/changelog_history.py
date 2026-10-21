@@ -76,6 +76,8 @@ WORKERS = 4
 RENDERED_PER_BYTE = 5
 #: Room left unspent under the include cap, for an article's own growth.
 MARGIN = 50_000
+#: A redirect, and the page it names.
+REDIRECT = re.compile(r"^\s*#redirect\s*\[\[([^\]|#]+)", re.IGNORECASE)
 #: An article's own History call, taken out to measure the page without it.
 CALL = re.compile(r"\{\{\s*History\s*(\|[^{}]*)?\}\}\n?")
 
@@ -129,8 +131,15 @@ class History:
     pages: dict[tuple[str, str], dict[str, Any]]
     #: ``(kind, title)`` -> the ``(repository, key)`` rows that are the entity.
     own: dict[tuple[str, str], list[tuple[str, str]]]
-    #: A system page's room for its History, in rendered bytes (:func:`rooms`).
+    #: A system page's room for its History, in rendered bytes (:func:`rooms`), by article.
     room: dict[str, int] = field(default_factory=dict)
+    #: The article each system's title leads to (:func:`articles`); ``""`` where
+    #: it leads to no article. A system not named here is its own article.
+    articles: dict[str, str] = field(default_factory=dict)
+
+    def article(self, title: str) -> str:
+        """The article a system's History is drawn on: one History per page."""
+        return self.articles.get(title, title)
 
     def index(self, introduced: Introduced | None = None) -> dict[str, Any]:
         """The index page: the builds, then each kind's pages by title;
@@ -138,14 +147,18 @@ class History:
         out: dict[str, Any] = {"_generated": {"from": self.builds[0] if self.builds else ""}, "builds": self.builds}
         for kind in (SYSTEM, *KIND.values()):
             out[kind] = {}
+        subpages = self.subpages()
         for kind, title in sorted(self.pages):
-            entry: dict[str, Any] = {"slices": self.pages[kind, title]}
+            at = self.article(title) if kind == SYSTEM else title
+            if not at:
+                continue
+            entry = out[kind].setdefault(at, {"slices": {}})
+            entry["slices"].update(self.pages[kind, title])
             first = introduced.first(self.own.get((kind, title), [])) if introduced else ""
             if first:
                 entry["introduced"] = first
-            if kind == SYSTEM and (kind, title) in self.subpages():
+            if kind == SYSTEM and (kind, at) in subpages:
                 entry["subpage"] = True
-            out[kind][title] = entry
         return out
 
     def with_entities(self, found: Mapping[tuple[str, str], Iterable[tuple[str, str]]]) -> History:
@@ -164,15 +177,12 @@ class History:
         subpage (``Spelunking/History``, :func:`subpage_title`), which draws every
         build with the whole include budget to itself.
         """
-        found = set()
+        sizes: dict[str, int] = {}
         for (kind, title), reached in self.pages.items():
-            room = self.room.get(title)
-            if kind != SYSTEM or room is None:
-                continue
-            size = sum(one["size"] for where in reached for one in self.slices[where].builds)
-            if size > room:
-                found.add((kind, title))
-        return found
+            if kind == SYSTEM and self.article(title):
+                size = sum(one["size"] for where in reached for one in self.slices[where].builds)
+                sizes[self.article(title)] = sizes.get(self.article(title), 0) + size
+        return {(SYSTEM, at) for at, size in sizes.items() if at in self.room and size > self.room[at]}
 
     def repositories(self) -> set[str]:
         """Every repository whose rows an entity page draws as its own."""
@@ -346,6 +356,31 @@ def from_archive(archive: Archive, exported_root: Path, newest: ArchivedVersion,
     return history, introduced(archive, history.repositories())
 
 
+def articles(wiki: Wiki, titles: Iterable[str]) -> dict[str, str]:
+    """The article each system title leads to, where it is a redirect: its
+    target, or ``""`` where the target is not an article (``Category:NPC``).
+
+    A system whose game name is not its article's title (``Deathnote``, the wiki's
+    ``Death Note``) is drawn on that article, merged with whatever else is filed
+    there: one History per page.
+    """
+    found = {}
+    for title, text in _texts(wiki, titles).items():
+        match = REDIRECT.match(text or "")
+        if match:
+            target = match.group(1).strip().replace("_", " ")
+            found[title] = "" if ":" in target else target
+    return found
+
+
+def _texts(wiki: Wiki, titles: Iterable[str]) -> dict[str, str | None]:
+    asked = list(dict.fromkeys(titles))
+    texts: dict[str, str | None] = {}
+    for at in range(0, len(asked), BATCH):
+        texts.update(wiki.read_many(asked[at : at + BATCH]))
+    return texts
+
+
 def subpage_title(title: str) -> str:
     """A system's History subpage: ``Spelunking/History``."""
     return f"{title}/History"
@@ -367,11 +402,7 @@ def rooms(wiki: Wiki, titles: Iterable[str]) -> dict[str, int]:
     An article that does not exist is left out, and its footer draws everything.
     """
     found = {}
-    asked = list(titles)
-    texts: dict[str, str | None] = {}
-    for at in range(0, len(asked), BATCH):
-        texts.update(wiki.read_many(asked[at : at + BATCH]))
-    for title, text in texts.items():
+    for title, text in _texts(wiki, titles).items():
         if text:
             used = wiki.include_size(title, CALL.sub("", text))
             found[title] = max(0, INCLUDE_CAP - used - MARGIN)

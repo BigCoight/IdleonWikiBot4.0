@@ -328,10 +328,14 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     if not args.offline:
         systems = [title for kind, title in history.pages if kind == changelog_history.SYSTEM]
         try:
-            history.room = changelog_history.rooms(Wiki(api_for(args.api)), systems)
+            wiki = Wiki(api_for(args.api))
+            history.articles = changelog_history.articles(wiki, systems)
+            history.room = changelog_history.rooms(wiki, {history.article(one) for one in systems} - {""})
         except WikiError as error:
             return fail(f"measuring the system pages' room: {error} (--offline writes without it)")
         print(f"  History: room measured on {len(history.room)} of {len(systems)} system page(s)")
+        for title, article in sorted(history.articles.items()):
+            print(f"  History of {title} on " + (article or "no article (its title leads to none)"))
         for _kind, title in sorted(history.subpages()):
             print(f"  History SUBPAGE {changelog_history.subpage_title(title)}: the whole History does not fit "
                   f"{title}'s room of {history.room[title]:,} bytes")

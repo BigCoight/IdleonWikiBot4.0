@@ -70,6 +70,24 @@ def test_a_system_whose_history_passes_its_room_gets_a_subpage() -> None:
     assert H.subpage_text("Arcade") == "{{History|page=Arcade}}\n"
 
 
+def test_systems_redirected_to_one_article_are_one_history_there() -> None:
+    history = H.build(PAGES).with_entities({("item", "Shop"): [("ItemRepo", "Shop")]})
+    history.articles = {"Arcade": "Shop", "Enemies": ""}
+    index = history.index()
+    assert "Arcade" not in index["system"] and "Enemies" not in index["system"]
+    assert index["system"]["Shop"] == {"slices": {"World 2/Arcade": True}}
+    # The entity filed under the same title is drawn on the same page, by the footer.
+    assert index["item"]["Shop"] == {"slices": {}}
+
+
+def test_a_redirect_to_no_article_leads_nowhere() -> None:
+    class Texts(_Parsed):
+        def read_many(self, titles: Sequence[str]) -> dict[str, str | None]:
+            return {"Deathnote": "#REDIRECT [[Death_Note]]", "NPCs": "#redirect [[Category:NPC]]", "Arcade": "x"}
+
+    assert H.articles(Texts({}, {}), ["Deathnote", "NPCs", "Arcade"]) == {"Deathnote": "Death Note", "NPCs": ""}
+
+
 def test_the_call_is_taken_out_to_measure_the_page_without_it() -> None:
     text = "Intro\n{{#invoke:Arcade|beyond}}\n{{History}}\n"
     assert H.CALL.sub("", text) == "Intro\n{{#invoke:Arcade|beyond}}\n"
@@ -173,3 +191,30 @@ def test_a_pages_room_is_the_cap_less_its_size_without_the_call_and_the_margin()
     room = H.rooms(wiki, ["Spelunking", "Arcade", "Gone"])
     assert room == {"Spelunking": INCLUDE_CAP - 1_960_959 - H.MARGIN, "Arcade": INCLUDE_CAP - 300_000 - H.MARGIN}
     assert all("{{History" not in text for text in wiki.parsed)
+
+
+def test_one_call_per_article_and_an_entitys_kind_wins_on_a_system_page() -> None:
+    from idleonwikibot.core.cli.wiki_history_calls import call, plan, with_call
+    from idleonwikibot.core.wiki.client import Revision
+
+    index: dict[str, Any] = {"system": {"Shop": {}, "Arcade": {}, "Bubba": {}}, "item": {"Shop": {}}}
+    live = {
+        "Shop": Revision(1, "x", "{{ItemInfobox}}"), "Arcade": Revision(2, "x", "Intro\n{{History}}"),
+        "Bubba": Revision(3, "x", "#REDIRECT [[Bubba's Market]]"),
+    }
+    batch = plan(index, "system", live)
+    assert batch.edits == {"Shop": "{{History|item}}"}
+    assert batch.left == {"called already": ["Arcade"], "redirect": ["Bubba"]}
+    assert with_call("A", "enemy") == "A\n{{History|enemy}}\n" and call("system") == "{{History}}"
+
+
+def test_an_entity_page_needs_its_kinds_infobox() -> None:
+    from idleonwikibot.core.cli.wiki_history_calls import plan
+    from idleonwikibot.core.wiki.client import Revision
+
+    index: dict[str, Any] = {"enemy": {"Node": {}, "Copper Ore": {}, "Gone": {}}}
+    live = {"Node": Revision(1, "x", "{{NodeInfobox}}"), "Copper Ore": Revision(2, "x", "{{ItemInfobox}}"), "Gone": None}
+    batch = plan(index, "enemy", live)
+    assert batch.edits == {"Node": "{{History|enemy}}"}
+    assert batch.left == {"other infobox": ["Copper Ore"], "missing": ["Gone"]}
+

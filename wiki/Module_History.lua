@@ -130,7 +130,19 @@ function p.history(frame)
 		kind = 'system'
 	end
 	local index = mw.loadJsonData(HISTORY .. '/data.json')
-	local entry = index[kind] and index[kind][title]
+	-- One History per page: an entity's page also draws any system filed under
+	-- its title (a system whose article it is).
+	local own = index[kind] and index[kind][title]
+	local system = kind ~= 'system' and index.system and index.system[title] or nil
+	local entry = own or system
+	if own and system then
+		entry = { slices = {}, introduced = own.introduced, subpage = system.subpage }
+		for _, one in ipairs({ own, system }) do
+			for where, wanted in pairs(one.slices) do
+				entry.slices[where] = wanted
+			end
+		end
+	end
 	if not entry then
 		return ''
 	end
