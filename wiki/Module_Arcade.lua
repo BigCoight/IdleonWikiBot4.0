@@ -16,6 +16,8 @@
 --          chance; the bucket's name and a non-item reward's name are the
 --          wiki's, on Data:Arcade Notes (see Template:TableNote).
 -- p.odds   each reward's chance per ball launched, from the ball's motion
+-- p.beyond the levels past the gold balls, the same for every bonus: each level,
+--          its price and currency, and what a bonus is multiplied by there.
 
 local T = require('Module:GameTable')
 local T = require('Module:GameTable')
@@ -84,10 +86,12 @@ local function atRotation(row, rotation)
     return shown
 end
 
--- The bonus at level 100 in its unit: an amount, a percentage, or a multiplier
--- (the game's `}x`, one plus the value in hundredths).
+-- The bonus at the shop's top level (`topLevel`, past the gold balls) in its
+-- unit: an amount, a percentage, or a multiplier (the game's `}x`, one plus the
+-- value in hundredths). Data from before the top was published gives the bonus
+-- at the last gold ball level.
 local function mostBonus(row)
-    local value = tonumber(row.maxBonus) or 0
+    local value = tonumber(row.topBonus or row.maxBonus) or 0
     if row.unit == 'multiplier' then return T.amount(1 + value / 100) .. 'x' end
     if row.unit == 'percent' then return T.amount(value) .. '%' end
     return T.amount(value)
@@ -153,9 +157,8 @@ function p.shop(frame)
             rows[#rows + 1] = { key = tostring(id), cells = {
                 icon = '[[File:Gold Ball Shop ' .. tostring(row.order) .. '.png|' .. ICON .. '|link=]]',
                 bonus = "'''" .. tostring(row.bonus or '') .. "'''",
-                -- No max level on a card: it is 100 for every bonus in the
-                -- shop. `MaxLevel` is in Cargo for a page that wants to state
-                -- it once.
+                -- No max level on a card: it is the same for every bonus in
+                -- the shop, and p.beyond states the levels past the gold balls.
                 most = mostBonus(row),
                 -- No ball beside the number: the wiki has no file for a plain
                 -- gold ball, and a red link is worse than a bare figure.
@@ -236,6 +239,28 @@ function p.all(frame)
         caption = frame.args.caption, rows = drawn, columns = {
             { id = 'bonus', head = ' Bonus ' }, { id = 'effect', head = ' Effect ' }, { id = 'most', head = ' Max Bonus ' },
             { id = 'cost', head = ' Cost to Max ' }, { id = 'buying', head = ' ' } } })
+end
+
+-- The levels past the gold balls: the price of reaching each, in its own
+-- currency, and what a bonus is multiplied by there. The cards' Cost to Max
+-- is the gold balls alone.
+function p.beyond(frame)
+    local rows = {}
+    local first
+    for _, one in ipairs(T.rows('Arcade', 'beyond')) do
+        first = first or one.level
+        rows[#rows + 1] = { key = tostring(one.level), cells = {
+            level = T.amount(one.level),
+            price = T.amount(one.price) .. 'x ' .. tostring(one.currency),
+            bonus = T.amount(one.multiplier) .. 'x',
+        } }
+    end
+    if first == nil then return '' end
+    local caption = frame.args.caption
+    if caption == nil or caption == '' then caption = 'Beyond Level ' .. tostring(first - 1) end
+    return T.draw(frame, { name = 'beyond', form = 'table', caption = caption, rows = rows,
+        columns = { { id = 'level', head = 'Level' }, { id = 'price', head = 'Price' },
+            { id = 'bonus', head = 'Bonus' } } })
 end
 
 -- A bucket's amount as the panel writes it: a number, or "50xLV" (that much
