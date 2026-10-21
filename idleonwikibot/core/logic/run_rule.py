@@ -72,14 +72,15 @@ def _log(value: float) -> float:
     return math.log(value) if value > 0 else float("-inf")
 
 
-#: The ``Math`` functions a rule may call, as JavaScript defines them.
+#: The ``Math`` functions a rule may call, as JavaScript defines them: each takes
+#: its arguments as numbers, so ``Math.round("46")`` is 46.
 MATH: dict[str, Callable[..., float]] = {
     "pow": _pow,
-    "floor": lambda value: float(math.floor(value)),
-    "ceil": lambda value: float(math.ceil(value)),
-    "round": _round,
-    "max": lambda *values: float(max(values)),
-    "min": lambda *values: float(min(values)),
+    "floor": lambda value: float(math.floor(float(value))),
+    "ceil": lambda value: float(math.ceil(float(value))),
+    "round": lambda value: _round(float(value)),
+    "max": lambda *values: max(float(one) for one in values),
+    "min": lambda *values: min(float(one) for one in values),
     "log": _log,
     "sqrt": lambda value: math.sqrt(value),
     "abs": lambda value: abs(value),
@@ -325,6 +326,9 @@ class RuleRunner(Evaluator):
                 return family(*arguments)
             raise RuleRefused(f"`{term_name(node)}` is not bound")
         target = self.evaluate(self._field(callee, "object"))
+        if isinstance(target, list) and method == "indexOf" and len(arguments) == 1:
+            # `Array.indexOf`: the first entry equal to it, or -1.
+            return next((at for at, one in enumerate(target) if one == arguments[0]), -1)
         if isinstance(target, list) and method == "push":
             # A rule that builds a list pushes onto a temporary it emptied first.
             target.extend(arguments)

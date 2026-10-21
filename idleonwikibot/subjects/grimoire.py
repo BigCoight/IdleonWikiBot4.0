@@ -18,9 +18,10 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import level_plus
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models.misc.tiered_upgrade import GrimoireUpgrade
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -38,12 +39,19 @@ def said(text: object) -> str:
 
 #: ``GrimoireUpgCost``'s price for the upgrade at ``position``: ``3 × STEP^position``
 #: times the level's own price, whose growth is the table's plus ``GROWTH_ADD``.
-TIMES, STEP, GROWTH_ADD = 3, 1.05, 0.01
+COST = CostRead(SUMMONING_COSTS, "GrimoireUpgCost", "Grimoire[Math.round(t)]")
+
+#: The masterclass discounts ``GrimoireUpgCost`` multiplies by, at none.
+NO_DISCOUNTS: dict[str, object] = {
+    'Summoning("First3MC_CostRedux",0,0)': 1,
+    'Summoning("AllMasterclassCostRedux",0,0)': 1,
+}
 
 
-def cost_formula(position: int, one: GrimoireUpgrade) -> str:
+def cost_formula(source: Source, position: int, one: GrimoireUpgrade) -> str:
     """The cost of the next level at level ``L``, before discounts: ``GrimoireUpgCost``."""
-    return level_plus(float(one.base_cost), float(one.cost_scaling) + GROWTH_ADD, TIMES * STEP**position)
+    row = {position: {1: float(one.base_cost), 2: float(one.cost_scaling)}}
+    return COST.price(source, [position, 0], {**NO_DISCOUNTS, "CustomLists": {"h": {"GrimoireUpg": row}}}).formula
 
 
 #: The items the upgrades are bought with: ``Bone<cost type>``.
@@ -67,7 +75,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
             "perLevel": one.value,
             "requires": one.unlock_requirement,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
-            "costFormula": cost_formula(position, one),
+            "costFormula": cost_formula(source, position, one),
         }
         for position, one in enumerate(source.repo(GrimoireUpgradeRepo).as_list)
         if isinstance(one, GrimoireUpgrade)

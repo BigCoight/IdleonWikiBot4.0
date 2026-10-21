@@ -26,8 +26,21 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import arcade, bubba, dungeon_items, minehead, sushi_station
+from idleonwikibot.subjects import (
+    arcade,
+    bubba,
+    dungeon_items,
+    grimoire,
+    minehead,
+    minigames,
+    orion,
+    poppy,
+    royal_armory,
+    sushi_station,
+    tesseract,
+)
 from idleonwikibot.subjects.caverns import camp
+from idleonwikibot.subjects.spelunking import shop
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:
@@ -138,6 +151,17 @@ PAGES = (
              "cost_max"),
     CostPage(camp.MEASUREMENT_COST_READ, camp.measurement_rows, "costFormula", None, UNCAPPED),
     CostPage(sushi_station.COST, sushi_station.sushi_upgrade_rows, "costFormula", "costToMax", "maxLevel"),
+    CostPage(grimoire.COST, grimoire._upgrades, "costFormula", None, "maxLevel"),
+    CostPage(tesseract.COST, tesseract._upgrades, "costFormula", None, "maxLevel"),
+    CostPage(orion.COST, lambda source: orion.Orion(source, "").upgrade_rows(), "cost_formula", None, UNCAPPED),
+    CostPage(poppy.POND, lambda source: poppy.Poppy(source, "").upgrade_rows(), "cost_formula", None, UNCAPPED),
+    CostPage(poppy.TAR_PIT, lambda source: poppy.Poppy(source, "").upgrade_rows(), "cost_formula", None, UNCAPPED),
+    CostPage(royal_armory.COST, royal_armory.royal_armory_rows, "costFormula", "costToMax", "maxLevel"),
+    CostPage(shop.COST, shop.spelunking_upgrade_rows, "costFormula", None, UNCAPPED),
+    CostPage(minigames.COSTS["Hoops"], lambda source: minigames.Minigames(source, "").hoops_rows(), "cost_formula",
+             None, UNCAPPED),
+    CostPage(minigames.COSTS["Darts"], lambda source: minigames.Minigames(source, "").darts_rows(), "cost_formula",
+             None, UNCAPPED),
 )
 
 
@@ -169,7 +193,8 @@ def test_every_cost_page_prices_from_its_rule_on_every_build(page: CostPage) -> 
             assert all(later >= earlier for earlier, later in zip(prices, prices[1:], strict=False)), (label, row)
             if page.total and row[page.total] is not None:
                 # A total may be a price rounded to the unit.
-                summed = cost_formula.total(formula, 0, levels)
+                top = row[page.levels] if isinstance(page.levels, str) else levels
+                summed = cost_formula.total(formula, 0, int(top))
                 assert float(row[page.total]) == pytest.approx(summed, rel=1e-9, abs=1), (label, row)
 
 

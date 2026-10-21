@@ -44,7 +44,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, needs
 from idleonwikibot.facts.rules import GameRule, Rules
 
-__all__ = ["CostRead", "RuleCost", "RuleRefused", "reads", "rule_cost"]
+__all__ = ["CostRead", "RuleCost", "RuleRefused", "reads", "rule_cost", "table_row"]
 
 #: ``Math`` functions and the gadget function each is written as.
 _MATH = {"pow": "pow", "floor": "floor", "ceil": "ceil", "max": "max", "min": "min", "round": "jsround", "log": "log"}
@@ -67,6 +67,9 @@ class RuleCost:
     formula: str
     #: The flat price the rule names for one exact level, by that level.
     steps: dict[int, float] = field(default_factory=dict)
+    #: The row's level term with its indices worked out (``ArcadeUpg[39]``):
+    #: the rule may name it so where it tests one row.
+    level_name: str = ""
 
     def at(self, level: int) -> float:
         """The price of the next level at ``level``: its step, else the formula."""
@@ -84,8 +87,11 @@ class RuleCost:
 
     @property
     def first_step(self) -> int | None:
-        """The lowest level a step names: where the formula's levels end."""
-        return min(self.steps) if self.steps else None
+        """The lowest level from 0 a step names: where the formula's levels end.
+
+        A step below 0 (``-1 == Spelunk[5][t]``) is a state the game marks, not a level.
+        """
+        return min((level for level in self.steps if level >= 0), default=None)
 
 
 #: How many levels from 0 a drawn price is checked against the game's rule, and every step.
@@ -140,10 +146,10 @@ class CostRead:
         except RuleRefused as error:
             raise FactMissing(f"{self.name}: the price cannot be written: {error}") from error
         stop = min(found.first_step or CHECKED_LEVELS, CHECKED_LEVELS, CHECKED_LEVELS if most is None else most)
-        for level in (*range(stop), *found.steps):
+        for level in (*range(max(stop, 0)), *found.steps):
             try:
-                game = rule.run(*arguments, bindings={SCRATCH: {"h": {}}, **(bindings or {}), self.level: level},
-                                with_statements=bool(rule.statements))
+                held = {SCRATCH: {"h": {}}, **(bindings or {}), self.level: level, found.level_name: level}
+                game = rule.run(*arguments, bindings=held, with_statements=bool(rule.statements))
             except RuleRefused as error:
                 raise FactMissing(f"{self.name}: the rule does not run at level {level}: {error}") from error
             drawn = found.at(level)
@@ -162,6 +168,29 @@ class CostRead:
         from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 
         return self.cost(source.repo(CostRuleRepo).rule(self.fact, self.key), arguments, bindings, most)
+
+
+def table_row(rule: GameRule, table: str, arguments: Sequence[Any]) -> int:
+    """The row of ``table`` (``CustomLists.h.Owlz``) the rule reads for these arguments.
+
+    ``Owlz[t + 9 | 0]`` is row 9 for ``t = 0``: where one rule's rows start in a
+    table several rules share.
+
+    Raises:
+        RuleRefused: The rule reads no row of ``table``, or its index does not run.
+    """
+    scope = dict(zip(rule.inputs, arguments, strict=False))
+    _tree, node = parsed_expression(rule.expression)
+    for one in _subtree(node):
+        target, index = one.child_by_field_name("object"), one.child_by_field_name("index")
+        if one.type == "subscript_expression" and target is not None and index is not None \
+                and term_name(target) == table:
+            try:
+                found = RuleRunner(scope).evaluate(index)
+            except (ExtractionError, KeyError, IndexError, TypeError, ValueError) as error:
+                raise RuleRefused(f"{rule.name}: the row of {table} does not run: {error}") from error
+            return int(found)
+    raise RuleRefused(f"{rule.name} reads no row of {table}")
 
 
 def reads() -> tuple[CostRead, ...]:
@@ -202,6 +231,15 @@ def _text(node: Node) -> str:
     return raw.decode("utf-8", "replace") if raw is not None else ""
 
 
+def _subtree(node: Node) -> list[Node]:
+    found, stack = [], [node]
+    while stack:
+        one = stack.pop()
+        found.append(one)
+        stack.extend(one.named_children)
+    return found
+
+
 def _bare(node: Node) -> Node:
     while node.type == "parenthesized_expression" and node.named_children:
         node = node.named_children[0]
@@ -215,13 +253,20 @@ class _Writer:
         scope = dict(bindings)
         scope.update(zip(rule.inputs, arguments, strict=False))
         self.rule = rule
-        self.level = level
         self.runner = RuleRunner(scope)
         #: Locals the rule computes from the level, as formula text, by name.
         self.symbols: dict[str, str] = {}
         #: Locals that stand for a game attribute (``e`` for ``DNSM``), by local.
         self.aliases: dict[str, str] = {}
         self.steps: dict[int, float] = {}
+        #: Each index worked out for this row, by where it sits in its text.
+        self._indices: dict[tuple[int, int, str], str | None] = {}
+        self._level_tree, level_node = parsed_expression(level)
+        found = self.name(level_node)
+        if found is None:
+            raise RuleRefused(f"{rule.name}: the level term {level!r} names nothing")
+        #: The row's level, its indices worked out: ``ArcadeUpg[39]``.
+        self.level = found
 
     def refuse(self, node: Node, why: str) -> RuleRefused:
         return RuleRefused(f"{self.rule.name}: {why}: `{_text(node)[:120]}`")
@@ -229,7 +274,18 @@ class _Writer:
     # -- names ---------------------------------------------------------
 
     def name(self, node: Node) -> str | None:
-        """``node``'s term name, a local standing for an attribute read as the attribute."""
+        """``node``'s term name for this row: each index worked out where it can be
+        (``OptionsListAccount[254 + t | 0]`` is ``OptionsListAccount[254]`` on row 0),
+        and a local standing for an attribute read as the attribute."""
+        node = _bare(node)
+        if node.type == "subscript_expression":
+            target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
+            owner = self.name(target) if target is not None else None
+            found = term_name(node)
+            if target is None or owner is None or index is None or found is None:
+                return None
+            worked = self.index(index)
+            return f"{owner}[{worked}]" if worked is not None else owner + found[len(term_name(target) or ""):]
         found = term_name(node)
         if found is None:
             return None
@@ -237,6 +293,23 @@ class _Writer:
         if head in self.aliases:
             return self.aliases[head] + found[len(head):]
         return found
+
+    def index(self, node: Node) -> str | None:
+        """An index's value for this row, as a name writes it; None where it reads the level or cannot run."""
+        key = (node.start_byte, node.end_byte, _text(node))
+        if key not in self._indices:
+            worked: str | None = None
+            if not any(self.name(one) in self.symbols for one in _subtree(node)):
+                try:
+                    value = self.runner.evaluate(node)
+                except (RuleRefused, ExtractionError, KeyError, IndexError, TypeError, ValueError):
+                    value = None
+                if isinstance(value, str):
+                    worked = value
+                elif isinstance(value, int | float) and not isinstance(value, bool) and float(value).is_integer():
+                    worked = str(int(value))
+            self._indices[key] = worked
+        return self._indices[key]
 
     def depends(self, node: Node) -> bool:
         """Whether ``node`` reads the level, or a local computed from it."""
@@ -256,7 +329,7 @@ class _Writer:
                 self.statement(statement)
         _tree, node = parsed_expression(self.rule.expression)
         text = self.head(node)
-        return RuleCost(formula=check(folded(text)), steps=dict(sorted(self.steps.items())))
+        return RuleCost(formula=check(folded(text)), steps=dict(sorted(self.steps.items())), level_name=self.level)
 
     def statement(self, node: Node) -> None:
         if node.type in {"variable_declaration", "lexical_declaration"}:
@@ -315,7 +388,36 @@ class _Writer:
                 if level not in self.steps:
                     self.steps[level] = at(folded(self.write(step)), level)
                 return self.head(rest)
+            test = self.condition(condition)
+            if isinstance(test, bool):
+                return self.head(then if test else other)
         return self.write(node)
+
+    def condition(self, node: Node) -> bool | tuple[str, Node, Node]:
+        """A test as this row decides it: a boolean, or one comparison on the level.
+
+        ``&&`` and ``||`` drop the parts this row decides; two comparisons on the
+        level in one test are refused.
+        """
+        node = _bare(node)
+        if not self.depends(node):
+            return self.truthy(node)
+        if node.type != "binary_expression":
+            raise self.refuse(node, "a level test the gadget cannot write")
+        operator = _text(node.child_by_field_name("operator") or node)
+        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+        assert left is not None and right is not None
+        if operator in {"&&", "||"}:
+            a, b = self.condition(left), self.condition(right)
+            settles = operator == "||"
+            if a is settles or b is settles:
+                return settles
+            if isinstance(a, bool):
+                return b
+            if isinstance(b, bool):
+                return a
+            raise self.refuse(node, "two level tests in one")
+        return operator, left, right
 
     def exact_level(self, condition: Node) -> tuple[int, bool] | None:
         """``(level, is ==)`` where ``condition`` tests the level against one whole number."""
@@ -401,13 +503,10 @@ class _Writer:
         condition = node.child_by_field_name("condition")
         then, other = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
         assert condition is not None and then is not None and other is not None
-        if not self.depends(condition):
-            return self.write(then if self.truthy(condition) else other)
-        test = _bare(condition)
-        operator = _text(test.child_by_field_name("operator") or test) if test.type == "binary_expression" else ""
-        left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
-        if left is None or right is None:
-            raise self.refuse(node, "a level test the gadget cannot write")
+        test = self.condition(condition)
+        if isinstance(test, bool):
+            return self.write(then if test else other)
+        operator, left, right = test
         a, b, yes, no = self.write(left), self.write(right), self.write(then), self.write(other)
         if operator in {"==", "==="}:
             return f"ifequal({a}, {b}, {yes}, {no})"
@@ -466,7 +565,11 @@ class _Writer:
                 self.symbols[key] = self.write(value)
             else:
                 self.symbols.pop(key, None)
-                self.runner.bindings[key] = self.value(value)
+                held = self.value(value)
+                self.runner.bindings[key] = held
+                plain = term_name(target)
+                if plain is not None:
+                    self.runner.bindings[plain] = held
             return
         if self.depends(value) or local in self.symbols:
             self.symbols[local] = self.write(value)

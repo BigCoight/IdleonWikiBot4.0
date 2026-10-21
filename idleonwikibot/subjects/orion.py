@@ -17,34 +17,37 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, geometric, number
+from idleonwikibot.core.wiki.rule_formula import CostRead
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
+from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
-#: ``OwlCost`` holds the first upgrade's growth at least this, and prices it by
-#: the level as well.
-FIRST_GROWTH_FLOOR = 1.05
+#: ``OwlCost``, read with an upgrade's level (``OptionsListAccount[254 + t]``) as ``L``.
+COST = CostRead(SUMMONING_COSTS, "OwlCost", "OptionsListAccount[254+t|0]")
 
-#: Upgrades whose own level cuts every price ``OwlCost`` gives, by this percent a
-#: level: theirs too, so their formula carries it. Another upgrade's price is
-#: given before them, as before the player's other discounts.
-OWN_CUT = {3: 10, 7: 20}
+#: What ``OwlCost`` reads besides the row's own level, at none: the upgrades
+#: whose levels cut every price (an upgrade's own cut is its level, ``L``), the
+#: Megafeathers and the Menagerie.
+NO_DISCOUNTS: dict[str, object] = {
+    "OptionsListAccount[254]": 0,
+    "OptionsListAccount[257]": 0,
+    "OptionsListAccount[261]": 0,
+    'Summoning("OwlMegafeather",2,0)': 0,
+    'Summoning("OwlMegafeather",8,0)': 0,
+    'MenagerieStuff("OrionCheapener",t,0)': 1,
+}
 
 
-def cost_formula(key: int, cost: float, growth: float) -> str:
+def cost_formula(source: Source, key: int, cost: float, growth: float) -> str:
     """The cost of upgrade ``key``'s next level at level ``L``, before discounts: ``OwlCost``."""
-    if key == 0:
-        rule = f"{number(cost)} * L * pow({number(max(FIRST_GROWTH_FLOOR, growth))}, L)"
-    else:
-        rule = geometric(cost, growth)
-    if key in OWN_CUT:
-        rule = f"{rule} / (1 + {number(OWN_CUT[key])} * L / 100)"
-    return check(rule)
+    lists = {"h": {"Owlz": {key: {1: cost, 2: growth}}}}
+    return COST.price(source, [key, 0], {**NO_DISCOUNTS, "CustomLists": lists}).formula
 
 
 def said(text: object) -> str:
@@ -82,7 +85,7 @@ class Orion(Subject):
                 "fill_per_level": fills.per_level[at] if fills and at < len(fills.per_level) else None,
                 "discount_per_level": fills.discount_per_level if fills else None,
                 "restart": restart,
-                "cost_formula": cost_formula(at, float(one.cost), float(one.cost_exponent)),
+                "cost_formula": cost_formula(self.source, at, float(one.cost), float(one.cost_exponent)),
             })
         return out
 

@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import math
-from fractions import Fraction
 from typing import Any
 
 from idleonwikibot.core.bonuses import marks
-from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world7.table_rules import SPELUNKING_COST
 from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
@@ -43,64 +43,36 @@ def _filled(description: str, readouts: TextMarkReadoutRepo, section: str, row: 
     )
 
 
-#: What ``ShopUpgCost`` multiplies a spelunking shop price by for where the
-#: upgrade is drawn: 9.5 per column across, 6.3 per tier down. Held as exact
-#: fractions -- the far corner of the shop is 9.5**21 * 6.3**3 * 1e16, and a
-#: float carries about seventeen digits of that.
-_SHOP_COLUMN_STEP = Fraction(19, 2)
+#: ``ShopUpgCost``, read with an upgrade's level as ``L``. A level of ``-1`` is
+#: an upgrade nobody has unlocked: the rule's price there is the unlock's.
+COST = CostRead(SPELUNKING_COST, "ShopUpgCost", "Spelunk[5][t]")
+
+#: The level the game holds for an upgrade nobody has unlocked.
+LOCKED = -1
+
+#: What ``ShopUpgCost`` reads besides the upgrade, at none: a talent, a meal, the
+#: character's spelunking level, and the Sushi and Jelly bonuses.
+NO_DISCOUNTS: dict[str, object] = {
+    "getbonus2(1,235,-1)": 0,
+    "DNSM.h.CalcTalentMAP.h[235]": 0,
+    "DNSM.h.MealBonusesS.h.SplkUpg": 0,
+    "GetPlayersUsernames": [""],
+    "PlayerDATABASE": {"h": {"": {"h": {"Lv0": {19: 0}}}}},
+    'SushiStuff("RoG_BonusQTY",6,0)': 0,
+    'SushiStuff("RoG_BonusQTY",27,0)': 0,
+    'JellyOperation("RoG_BonusQTY",22,0)': 0,
+}
 
 
-_SHOP_TIER_STEP = Fraction(63, 10)
+def shop_cost(source: Source, upgrade: Any, at: int) -> RuleCost:
+    """What upgrade ``at`` costs by level, before discounts, from the game's ``ShopUpgCost``."""
+    row = {1: float(upgrade.cost_base), 2: float(upgrade.cost_increment), 7: int(upgrade.column), 8: int(upgrade.tier)}
+    return COST.price(source, [at, 0], {**NO_DISCOUNTS, "CustomLists": {"h": {"SpelunkUpg": {at: row}}}})
 
 
-#: The two jumps the game makes partway along the shop, by the index it tests.
-_SHOP_JUMPS = ((52, 10**7), (66, 10**9))
-
-
-def _shop_cost(upgrade: Any, at: int) -> tuple[str, str]:
-    """What an upgrade costs to unlock and what its first level costs.
-
-    Both come out of the game's ``ShopUpgCost``, which is::
-
-        (10 + level) * costBase * 9.5 ** column * 6.3 ** tier
-
-    times a jump at the 52nd and 66th upgrade, and then quartered for a level
-    that is already unlocked. So the first level costs ``2.5 * costBase * ...``
-    and the unlock costs four times that.
-
-    **The unlock figure follows the wiki's hand-written table, which may be a
-    tenth too high.** Read literally, ``ShopUpgCost`` takes ``10 + level`` with
-    a level of ``-1`` for an upgrade nobody has bought, which is nine rather
-    than ten. The table a person typed uses ten -- four times the first level's
-    price -- for all forty-three rows it covers, and that is what is published
-    here, so the page does not change under the reader before the question is
-    settled.
-
-    Returned as strings. These are exact whole numbers of amber and the top of
-    the shop is past 1e30, which no float holds.
-    """
-    cost = (
-        Fraction(str(float(upgrade.cost_base)))
-        * _SHOP_COLUMN_STEP ** int(upgrade.column)
-        * _SHOP_TIER_STEP ** int(upgrade.tier)
-    )
-    for index, jump in _SHOP_JUMPS:
-        if at >= index:
-            cost *= jump
-    return str(math.ceil(cost * 10)), str(math.ceil(cost * Fraction(5, 2)))
-
-
-def cost_formula(upgrade: Any, at: int) -> str:
-    """The cost of the next level at level ``L``, before discounts: ``ShopUpgCost`` for an
-    unlocked upgrade, ``0.25 × (10 + L) × K × increment^L + L² + 5L``, where ``K`` is
-    :func:`_shop_cost`'s ``costBase × 9.5^column × 6.3^tier`` with its jumps. A
-    formula in the calculator gadget's language."""
-    factor = float(upgrade.cost_base) * 9.5 ** int(upgrade.column) * 6.3 ** int(upgrade.tier)
-    for index, jump in _SHOP_JUMPS:
-        if at >= index:
-            factor *= jump
-    return check(f"0.25 * (10 + L) * {number(factor)} * pow({number(float(upgrade.cost_increment))}, L)"
-                 " + L * L + 5 * L")
+def _rounded_up(value: float) -> str:
+    """A price in whole amber, rounded up as the shop charges it."""
+    return str(math.ceil(value))
 
 
 def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
@@ -111,8 +83,9 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     shop, which is what the wiki numbers its pictures by.
 
     ``unlockCost`` and ``levelCost`` are what it costs to open the upgrade and
-    what its first level costs, from :func:`_shop_cost`; ``costFormula`` is a
-    level's cost at level ``L`` (:func:`cost_formula`). They are the price with
+    what its first level costs, rounded up; ``costFormula`` is a level's cost
+    at level ``L``. All three are the game's ``ShopUpgCost`` (:func:`shop_cost`):
+    the unlock is its price at the locked level, ``-1``. They are the price with
     no player behind it -- a talent, a meal and a Sushi bonus all discount it,
     and none of them is a fact about the upgrade. ``costBase`` stays beside them
     because it is what the game's own row holds.
@@ -145,7 +118,7 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     readouts = source.repo(TextMarkReadoutRepo)
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(SpelunkingUpgradeRepo).as_list):
-        unlock_cost, level_cost = _shop_cost(one, at)
+        cost = shop_cost(source, one, at)
         said, total = says(str(one.description))
         rows.append(
             {
@@ -154,9 +127,9 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "order": at + 1,
                 "column": int(one.column) + 1,
                 "tier": int(one.tier) + 1,
-                "unlockCost": unlock_cost,
-                "levelCost": level_cost,
-                "costFormula": cost_formula(one, at),
+                "unlockCost": _rounded_up(cost.at(LOCKED)),
+                "levelCost": _rounded_up(cost.at(0)),
+                "costFormula": cost.formula,
                 "description": said,
                 "filled": _filled(str(one.description), readouts, "SpelunkUpg", at),
                 "totalBonus": total,

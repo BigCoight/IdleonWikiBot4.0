@@ -34,7 +34,8 @@ COST = CostRead(DUNGEON_ITEM_COST, "RngUpgCost", "DungUpg[0][t]")
 
 def cost_formula(source: Source, key: str, rarity: int) -> str:
     """The cost of item ``key``'s next level at level ``L``: the game's ``RngUpgCost``,
-    which grows with the item's rarity (``DungItems[key][3]``)."""
+    which grows with the item's rarity (``DungItems[key][3]``). ``key`` is the
+    item's place in ``DungItems``, as text."""
     return COST.price(source, [key], {"CustomMaps": {"h": {"DungItems": {"h": {key: {RARITY: rarity}}}}}}).formula
 
 
@@ -54,11 +55,11 @@ def _items(source: Source) -> list[dict[str, Any]]:
             "base": one.base_value,
             "perLevel": one.increment,
             "maxLevel": one.max_level,
-            "costFormula": cost_formula(source, key, RARITIES.index(str(one.rarity))),
+            "costFormula": cost_formula(source, str(position), RARITIES.index(str(one.rarity))),
             "achievement": said(one.unlock_achievement) if one.unlock_achievement else None,
             "world": one.unlock_world,
         }
-        for key, one in source.repo(DungeonItemRepo).items()
+        for position, one in enumerate(source.repo(DungeonItemRepo).as_list)
     ]
 
 

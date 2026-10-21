@@ -23,17 +23,12 @@ from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
-from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
-from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
-from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
-from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
-from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
@@ -58,11 +53,6 @@ from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRe
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
-from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
-from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
-from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
-    SpelunkingUpgradeRepo,
-)
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 from idleonwikibot.subjects import (
@@ -77,16 +67,10 @@ from idleonwikibot.subjects import (
     farming,
     gaming,
     gemshop,
-    grimoire,
     jelly_operator,
     killroy,
-    minigames,
-    orion,
-    poppy,
     post_office,
-    royal_armory,
     sneaking,
-    tesseract,
     tome,
     upgrade_vault,
     windwalker,
@@ -94,7 +78,6 @@ from idleonwikibot.subjects import (
 )
 from idleonwikibot.subjects.caverns import camp as caverns_camp
 from idleonwikibot.subjects.caverns import workshop as caverns_workshop
-from idleonwikibot.subjects.spelunking import shop as spelunking_shop
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"
@@ -220,49 +203,6 @@ def test_every_arcade_curve_is_the_games_scaling(v122: Version) -> None:
             assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (row["bonus"], level)
 
 
-#: The masterclass discounts both books' costs read, at nothing.
-NO_MASTERCLASS_DISCOUNTS: dict[str, object] = {
-    'Summoning("First3MC_CostRedux",0,0)': 1,
-    'Summoning("AllMasterclassCostRedux",0,0)': 1,
-}
-
-
-@pytest.mark.parametrize(
-    ("fact", "rule", "repo", "levels", "table", "subject", "terms"),
-    [
-        (SUMMONING_FACT, "GrimoireUpgCost", GrimoireUpgradeRepo, "Grimoire", "GrimoireUpg", grimoire, {}),
-        ("arcane_cost_rule", "ArcaneUpgCost", TesseractUpgradeRepo, "Arcane", "ArcaneUpg", tesseract,
-         {'ArcaneType("ArcaneUpgBonus",49,0)': 0, "getLOG(OptionsListAccount[392])": 0}),
-    ],
-)
-def test_every_masterclass_cost_formula_is_the_games_rule(
-    v122: Version,
-    fact: str,
-    rule: str,
-    repo: type[Repository[Any]],
-    levels: str,
-    table: str,
-    subject: object,
-    terms: dict[str, object],
-) -> None:
-    # The position multiplier (3 x 1.05^t, 3 x 1.04^t) is folded into the
-    # formula; running the rule for every row catches a row's position read
-    # from the published order rather than the game's.
-    loaded = repo.load(v122)
-    rules = loaded.rules(fact_named(fact))
-    if rules is None:
-        pytest.skip(f"1.22's facts predate {fact}: extract --facts-only --version 1.22")
-    for position, one in enumerate(loaded.as_list):
-        formula = subject.cost_formula(position, one)  # type: ignore[attr-defined]
-        # Levels the upgrade has: a single purchase (most 1, growth 99999) is
-        # priced at 0 only, and its price past that overflows a float.
-        for level in sorted({0, min(10, int(one.max_level) - 1), min(25, int(one.max_level) - 1)}):
-            lists = {"h": {table: {position: {1: float(one.base_cost), 2: float(one.cost_scaling)}}}}
-            game = rules[rule].run(position, 0, bindings={
-                **NO_MASTERCLASS_DISCOUNTS, **terms, levels: {position: level}, "CustomLists": lists})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
-
-
 #: `UpgCost`'s (Summoning) discounts at nothing.
 NO_SUMMONING_DISCOUNTS: dict[str, object] = {
     "getbonus2(1,595,-1)": 0,
@@ -285,9 +225,7 @@ def levels_within(most: object) -> list[int]:
     return sorted({0, min(10, top), min(25, top)})
 
 
-def test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # Orion's and Poppy's first upgrades are priced by the level as well;
-    # running every rule catches a first row priced as the rest.
+def test_every_summoning_cost_formula_is_the_games_rule(v122: Version) -> None:
     repo = SummoningUpgradeRepo.load(v122)
     rules = repo.rules(fact_named(SUMMONING_FACT))
     if rules is None:
@@ -304,35 +242,7 @@ def test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule(v122: Ve
                 "Summon": {0: {position: level}}})
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
             checked += 1
-    for key, owl in OrionUpgradeRepo.load(v122).items():
-        position = int(key)
-        formula = orion.cost_formula(position, float(owl.cost), float(owl.cost_exponent))
-        for level in (0, 10, 25):
-            game = rules["OwlCost"].run(position, 0, bindings={
-                'Summoning("OwlMegafeather",2,0)': 0, 'Summoning("OwlMegafeather",8,0)': 0,
-                "OptionsListAccount": {254: 0, 257: 0, 261: 0, 254 + position: level},
-                "CustomLists": owlz(position, float(owl.cost), float(owl.cost_exponent))})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(owl.name), level)
-            checked += 1
-    for key, roo in PoppyUpgradeRepo.load(v122).items():
-        row = int(key)
-        formula = poppy.cost_formula(row, float(roo.cost), float(roo.cost_exponent))
-        tar = row - poppy.FIRST_ROW >= poppy.POND_UPGRADES
-        position = row - poppy.FIRST_ROW - (poppy.POND_UPGRADES if tar else 0)
-        for level in (0, 10, 25):
-            terms: dict[str, object] = {
-                "DNSM": {"h": {}}, 'Summoning("RooMegafeather",10,0)': 0,
-                "CustomLists": owlz(row, float(roo.cost), float(roo.cost_exponent))}
-            if tar:
-                terms["OptionsListAccount"] = {304: 0, 297 + position: level}
-                game = rules["RooCost_T"].run(position, 0, bindings=terms)
-            else:
-                terms.update({'Summoning("EventShopOwned",52,0)': 0, 'Summoning("RooRESETbon",2,0)': 0,
-                              "OptionsListAccount": {268: 0, 272: 0, 300: 0, 304: 0, 268 + position: level}})
-                game = rules["RooCost"].run(position, 0, bindings=terms)
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(roo.name), level)
-            checked += 1
-    assert checked >= 3 * (9 + 20)
+    assert checked
 
 
 #: `AtomCost`'s reductions at nothing.
@@ -364,58 +274,6 @@ def test_every_atom_cost_formula_is_the_games_rule(v122: Version) -> None:
                 **NO_ATOM_REDUCTIONS, "DNSM": {"h": {"AlchBubbles": {"h": {"Y5": 0}}}},
                 "Atoms": {position: level},
                 "CustomLists": {"h": {"AtomInfo": {position: {1: growth, 2: exponent, 3: base}}}}})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
-
-
-def test_every_armory_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # Two upgrades are priced flat for their first levels (rows 46 and 58), then
-    # by the shelf's factor; levels on both sides of the flat run are checked.
-    repo = ArmoryUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("armory_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate armory_cost_rule: extract --facts-only --version 1.22")
-    upgrades = repo.as_list
-    order: dict[int, int] = {int(one.shelf): row for row, one in enumerate(upgrades) if one.shelf is not None}
-    research = [order[shelf] for shelf in range(len(order))]
-    checked = 0
-    for row, one in enumerate(upgrades):
-        formula = royal_armory._armory_cost_formula(one, row)
-        if formula is None:
-            continue
-        shelf = int(one.shelf)
-        for level in levels_within(one.max_level) + [1, 2]:
-            game = rules["ArmoryUpgCost"].run(shelf, 0, bindings={
-                'Summoning("AllMasterclassCostRedux",0,0)': 1,
-                'JellyOperation("RoG_BonusQTY",11,0)': 0, 'JellyOperation("RoG_BonusQTY",26,0)': 0,
-                # Only the Jelly discounts on the first shelves read it, and they are at nothing.
-                'CustomLists.h.Research[43].indexOf(""+t)': -1,
-                "RoyalG": {2: {46: 99, 58: 99, row: level}},
-                "CustomLists": {"h": {"Research": {43: research},
-                                      "ArmoryUpg": {row: {1: float(one.base_cost), 2: float(one.cost_scaling)}}}}})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
-            checked += 1
-    assert checked >= 69 * 3
-
-
-def test_every_spelunking_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # The rule's statements compute the talent and meal discounts it then
-    # applies; they run here at nothing, as the published price is before them.
-    repo = SpelunkingUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("spelunking_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate spelunking_cost_rule: extract --facts-only --version 1.22")
-    for at, one in enumerate(repo.as_list):
-        formula = spelunking_shop.cost_formula(one, at)
-        row = {1: float(one.cost_base), 2: float(one.cost_increment), 7: int(one.column), 8: int(one.tier)}
-        for level in levels_within(one.max_level):
-            game = rules["ShopUpgCost"].run(at, 0, with_statements=True, bindings={
-                "getbonus2(1,235,-1)": 0,
-                'SushiStuff("RoG_BonusQTY",6,0)': 0, 'SushiStuff("RoG_BonusQTY",27,0)': 0,
-                'JellyOperation("RoG_BonusQTY",22,0)': 0,
-                "DNSM": {"h": {"CalcTalentMAP": {"h": {235: 0}}, "MealBonusesS": {"h": {"SplkUpg": 0}}}},
-                "GetPlayersUsernames": {0: "one"},
-                "PlayerDATABASE": {"h": {"one": {"h": {"Lv0": {19: 0}}}}},
-                "Spelunk": {5: {at: level}}, "CustomLists": {"h": {"SpelunkUpg": {at: row}}}})
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
 
 
@@ -523,23 +381,6 @@ def test_the_post_office_streak_formula_gives_the_listed_rows(v122: Version) -> 
     for row in rows:
         assert cost_formula.at(post_office.STREAK_FORMULA, row.streak) == row.bonus_boxes, row.streak
     assert cost_formula.at(post_office.STREAK_FORMULA, 301) == 0
-
-
-def test_every_minigame_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # The rules read the level from OptionsListAccount[419 + t] (Hoops) and
-    # [435 + t] (Darts), each upgrade's own slot.
-    repo = MinigameUpgradeFacts.load(v122)
-    rules = repo.rules(fact_named("minigame_cost_rules"))
-    if rules is None:
-        pytest.skip("1.22's facts predate minigame_cost_rules: extract --facts-only --version 1.22")
-    rows = list(repo.as_list)
-    assert len(rows) == 8
-    for one in rows:
-        formula = minigames.cost_formula(one.minigame, int(one.index))
-        for level in (0, 7, 40):
-            game = rules[f"{one.minigame}UpgCost"].run(int(one.index), 0, bindings={
-                "OptionsListAccount": {int(one.level_slot): level}})
-            assert cost_formula.at(formula, level) == game, (one.minigame, one.index, level)
 
 
 def test_every_palette_level_up_formula_is_the_games_rule(v122: Version) -> None:
