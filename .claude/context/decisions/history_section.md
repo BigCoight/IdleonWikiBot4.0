@@ -46,6 +46,10 @@ The index lists every entity the newest build names through a display template, 
 
 Talents have no page of their own (`Roll Da Dice` redirects to `Special Talents`), and the changelog names a talent row in plain text; their changes are drawn in the History of the system page drawing the talent table.
 
-## Open
+## 10. A row naming the entity is drawn whole
 
-- A row of another table naming the entity (Magni Pufferfin's drop of Magmaspike): the whole row, or only the fields naming the entity. To be decided on the wiki sandbox render.
+Magni Pufferfin's 1.23 row, which names Magmaspike in its drops, is drawn on Magmaspike's page with every changed field, not only the drop line. Chosen on the sandbox render beside the naming-fields-only form.
+
+## 11. The footer is its own module
+
+`Module:History` draws it, reading `Module:History/data.json` and `Module:History/<area>/<system>/data.json`; `Module:Changelog` keeps the build pages and exports its row drawing (`count`, `counted`, `rows`, `badge`, `anchor`, `STYLES`) so a row reads the same on both.

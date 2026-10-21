@@ -26,44 +26,16 @@ local function names_of(list)
 	return table.concat(out, ', ')
 end
 
--- Whether a text names ``title`` through a display template ({{ItemDisplay|X}}).
-local function names(text, title)
-	text = tostring(text or '')
-	return text:find('|' .. title .. '}}', 1, true) ~= nil or text:find('|' .. title .. '|', 1, true) ~= nil
-end
-
--- The fields of a row that name ``title``, keeping the fields they sit in.
-local function naming(fields, title)
-	local out = {}
-	for _, one in ipairs(fields or {}) do
-		if one.inside then
-			local inside = naming(one.inside, title)
-			if #inside > 0 then
-				table.insert(out, { label = one.label, inside = inside })
-			end
-		elseif names(one.before, title) or names(one.after, title) then
-			table.insert(out, one)
-		end
-	end
-	return out
-end
-
--- A table's rows the page draws: all of them, or those ``keep`` names. With
--- ``only_naming``, a row reached because it names ``title`` keeps only the
--- fields naming it.
-local function picked(one, keep, title, only_naming)
+-- A table's rows the page draws: all of them, or those ``keep`` names. A row
+-- naming the entity is drawn whole.
+local function picked(one, keep)
 	if not keep then
 		return one
 	end
 	local out, any = { name = one.name, table = one.table, place = one.place, arrived = one.arrived }, false
 	for _, kind in ipairs({ 'changed', 'new', 'removed' }) do
 		for _, row in ipairs(one[kind] or {}) do
-			local how = keep[one.repository .. '|' .. row.key]
-			if how and only_naming and how == 'named' and kind == 'changed' then
-				local fields = naming(row.fields, title)
-				row = #fields > 0 and { name = row.name, key = row.key, picture = row.picture, fields = fields } or nil
-			end
-			if how and row then
+			if keep[one.repository .. '|' .. row.key] then
 				out[kind] = out[kind] or {}
 				table.insert(out[kind], row)
 				any = true
@@ -117,7 +89,6 @@ function p.history(frame)
 	if title == '' then
 		title = mw.title.getCurrentTitle().text
 	end
-	local only_naming = (frame.args.named or (parent and parent.args.named)) == 'fields'
 	local index = mw.loadJsonData(HISTORY .. '/data.json')
 	local entry = index.pages[title]
 	if not entry then
@@ -129,13 +100,13 @@ function p.history(frame)
 		if wanted ~= true then
 			keep = {}
 			for _, one in ipairs(wanted) do
-				keep[one[1] .. '|' .. one[2]] = one[3] or 'own'
+				keep[one[1] .. '|' .. one[2]] = true
 			end
 		end
 		local data = mw.loadJsonData(HISTORY .. '/' .. where .. '/data.json')
 		for _, b in ipairs(data.builds) do
 			for _, one in ipairs(b.tables) do
-				local drawn = picked(one, keep, title, only_naming)
+				local drawn = picked(one, keep)
 				if drawn then
 					by_build[b.build] = by_build[b.build] or {}
 					table.insert(by_build[b.build], { table = drawn, system = data.system, whole = wanted == true })
