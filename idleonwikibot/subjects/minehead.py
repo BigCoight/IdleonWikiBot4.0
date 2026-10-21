@@ -178,6 +178,7 @@ class Minehead(Subject):
                 "text": found.get("text", said(one.description)),
                 "curve": curve("add", per=float(one.bonus_per_level)),
                 "dollar": dollar, "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
+                "dollar_note": found.get("dollarNote"),
                 "dollar_words": f"{words[1]}{unit} → {words[-1]}{unit}" if words else None,
                 "cost_formula": (minehead_cost_formula(source, at, float(one.cost_exponent), mine_cost, int(one.max_level))
                                  if mine_cost is not None and one.max_level != 1 else None),

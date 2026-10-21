@@ -187,7 +187,7 @@ class WindWalker(Subject):
                     "name": one["name"], "group": tab, "tab_caption": CAPTIONS[tab], "text": text,
                     "picture_check": "yes" if one["index"] >= OWN_PICTURES else "no",
                     "curve": curve or {"kind": "add", "per": one["value"]},
-                    "multi_curve": curve, "dollar_curve": one.get("dollarCurve"),
+                    "multi_curve": curve, "dollar_curve": one.get("dollarCurve"), "dollar_note": one.get("dollarNote"),
                     "dust": one["dust"], "cost": one["cost"], "growth": one["growth"], "cost_to_max": one["costToMax"],
                     "cost_formula": one["costFormula"] if one["maxLevel"] != 1 else None,
                     "level_max": one["maxLevel"] if bounded else None,

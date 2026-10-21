@@ -158,7 +158,7 @@ class LegendTalents(Subject):
             row = {
                 "number": (one["position"] if one["position"] is not None else at) + 1,
                 "name": one["name"], "text": text, "max_level": one["maxLevel"],
-                "curve": one.get("curve"), "dollar_curve": one.get("dollarCurve"),
+                "curve": one.get("curve"), "dollar_curve": one.get("dollarCurve"), "dollar_note": one.get("dollarNote"),
                 "raised_link": None, "raised_extra": None, "raised_hover": None,
                 "unlocked_by": one.get("unlockedBy") or None,
                 "unlocked_link": MENAGERIE_UNLOCKS if one.get("unlockedBy") else None,

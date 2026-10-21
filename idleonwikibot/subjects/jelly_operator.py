@@ -345,6 +345,7 @@ class JellyOperator(Subject):
                 "name": one["name"], "order": one["order"], "row": one["row"],
                 "max_level": most if most <= NO_LIMIT else None,
                 "effect": _effect(one), "curve": one["curve"], "dollarCurve": one.get("dollarCurve"),
+                "dollarNote": one.get("dollarNote"),
                 "offers": f"<br>Offers the [[#Cells|{one['cell']}]] cell." if one.get("cell") else None,
                 "researchLevel": one["researchLevel"], "firstCost": one["firstCost"],
                 "cost_formula": one["costFormula"] if most > 1 else None,
