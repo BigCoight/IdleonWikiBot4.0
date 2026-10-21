@@ -38,6 +38,7 @@
 ## Failing on main (added 2026-10-21)
 
 - `tests/test_coral_rules.py::test_build_122_draws_the_reef_from_the_game` fails since the Singularity split (KeyError `cost` on 1.22's Coral Kid rows): a test pinned to one build's values; replace it with an invariant.
+- `tests/test_arcade_rotations.py::test_1_22_has_no_history_of_a_later_build` needs the `arcade_bonus_rule` fact on 1.22, extracted before it existed: pinned to one build.
 - Twelve more failed on `main` before W75 and still do: `test_docs`, `test_ts_export`, `test_overrides_store` (`wiki_bonus_tabs` declared with no file, `not_data` undeclared), `test_wiki_titles`, `test_app_docs`, `test_app_progress`, `test_app_crossref`, `test_item_routes`, `test_task_tables`, `test_wiki_data_pages`, `test_derivation_is_a_pure_function`. Each is fixed or turned into an invariant here.
 
 ## Acceptance
