@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.base import Model
 
 
@@ -59,7 +57,7 @@ class TowerMax(Model):
     #: Each a block call (``block``, ``bonus``, ``number``, ``times``), an atom's levels
     #: (``atom``, ``times``), a Construct Mastery line (``mastery``, ``line``, ``adds``) or the
     #: later towers' more (``later``, ``from``, ``store``, ``currency``).
-    sources: list[dict[str, Any]]
+    sources: list[dict[str, str | int | float]]
 
 
 class MaxLevelRules(Model):
