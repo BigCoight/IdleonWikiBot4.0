@@ -68,7 +68,7 @@ class GamingFertilizerRepo(Repository[GamingFertilizerLevel]):
             try:
                 self._levels(upgrade, rules[COST], rules[effect], server)
             except (RuleRefused, KeyError, ValueError) as error:
-                self.version.problem(f"{GAMING_RULES.name} {effect}: {error}")
+                self.refused(f"{GAMING_RULES.name} {effect}", error)
 
     def _levels(self, upgrade: int, cost: GameRule, effect: GameRule, server: dict[str, Any]) -> None:
         """Every level of one upgrade, up to its cap or :data:`LEVELS`."""

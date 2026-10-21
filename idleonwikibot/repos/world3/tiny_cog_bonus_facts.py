@@ -28,7 +28,7 @@ class TinyCogBonusFacts(Repository[TinyCogBonus]):
                 try:
                     bonus = rule.run(kind, tier)
                 except RuleRefused as error:
-                    self.version.problem(f"{TINY_COG_BONUS.name}: {error}")
+                    self.refused(f"{TINY_COG_BONUS.name}", error)
                     return
                 label = fact.labels[kind] if kind < len(fact.labels) else ""
                 row = TinyCogBonus(kind=kind, tier=tier, bonus=bonus, label=label)

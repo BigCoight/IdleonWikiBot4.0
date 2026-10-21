@@ -52,7 +52,7 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
             per_try = int(rules["Statue_Cost"].run(0, 0))
             rule = readable(_enchant_arm(rules["StatueUpgOdds"].expression), {"t": "n", f"{LEVELS}[0][t]": "L"})
         except RuleRefused as error:
-            self.version.problem(f"{type(self).__name__}: {error}")
+            self.refused("its rule", error)
             return
         for index, (description, base_bonus, bonus_per_level) in enumerate(zip(*found, strict=True)):
             glyph = glyphs[index] if index < len(glyphs) else None
@@ -74,7 +74,7 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
                     items_per_try=per_try,
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"Research[{DESCRIPTION}][{index}]: {error}")
+                self.refused(f"Research[{DESCRIPTION}][{index}]", error)
                 continue
             self.add(str(index), row)
 

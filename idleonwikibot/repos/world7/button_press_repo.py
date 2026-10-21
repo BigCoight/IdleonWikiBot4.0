@@ -52,7 +52,7 @@ class ButtonPressRepo(Repository[ButtonPress]):
                     bonus=int(run_rule(slot.expression, slot.inputs, (made,))),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{BUTTON_RULES.name} press {press}: {error}")
+                self.refused(f"{BUTTON_RULES.name} press {press}", error)
                 return
             self.add(str(press), row)
 

@@ -45,6 +45,7 @@ layout.upgrades = {
                 ['$'] = { kind = 'perLevel', field = 'dollarCurve' },
             },
             ['then'] = { { kind = 'plain', field = 'offers' } },
+            under = { { kind = 'plain', field = 'dollarNote', small = true, italic = true } },
         },
         { kind = 'amount', head = 'Research LV', id = 'research', field = 'researchLevel', align = 'center' },
         {

@@ -80,7 +80,7 @@ class KillroyRoomUpgradeFacts(Repository[KillroyRoomUpgrade]):
         try:
             offered = readable(fact.offered, symbols)
         except RuleRefused as error:
-            self.version.problem(f"{type(self).__name__}: the offered count: {error}")
+            self.refused("the offered count", error)
             return
         for position, upgrade in enumerate(fact.upgrades):
             slot = int(upgrade.slot)
@@ -93,7 +93,7 @@ class KillroyRoomUpgradeFacts(Repository[KillroyRoomUpgrade]):
             try:
                 row = _upgrade(fact, position, upgrade, named[slot], terms, symbols, values, offered)
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{type(self).__name__}: slot {slot}: {error}")
+                self.refused(f"slot {slot}", error)
                 continue
             self.add(str(slot), row)
 

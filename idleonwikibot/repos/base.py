@@ -37,6 +37,8 @@ from pydantic import BaseModel, ValidationError
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
+from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic.run_rule import ReadsSave, refused_problem
 from idleonwikibot.facts.rules import GameRule, Rules
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.names import NameSource
@@ -318,6 +320,16 @@ class Repository[T: Model](ABC):
         if kinds == {"server", "table"}:
             return "server"
         return kinds.pop() if len(kinds) == 1 else "derived"
+
+    def refused(self, what: str, error: Exception) -> None:
+        """Report that a rule run for ``what`` (``row 6``) was refused, naming the term; a :class:`ReadsSave` is the row's own answer.
+
+        **Every catch of** :class:`RuleRefused` **ends here or re-raises**, so a
+        read that broke is listed on the checklist and holds the repository off
+        the changelog, never published as a removed value.
+        """
+        if not isinstance(error, ReadsSave):
+            self.version.problem(refused_problem(type(self).__name__, what, error))
 
     # ------------------------------------------------------------------
     # Contents. Both views preserve the order the game declared things in,
@@ -652,7 +664,7 @@ class Loader:
         self._building.append(name)
         own = Reads()
         try:
-            with recording(own):
+            with recording(own), new_account.recording(boundary=True) as filled:
                 instance = repo_cls(self.version)
                 for attribute, dependency in repo_cls.dependencies().items():
                     setattr(instance, attribute, self.get(dependency))
@@ -660,6 +672,8 @@ class Loader:
                     present = dependency(self.version).sections_present()
                     setattr(instance, attribute, self.get(dependency) if present else None)
                 instance.build()
+            for term in filled:
+                self.version.problem(new_account.filled_problem(name, term))
         finally:
             self._building.pop()
             self.repo_reads[name] = own

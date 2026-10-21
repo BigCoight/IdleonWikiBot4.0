@@ -38,7 +38,7 @@ class CompanionFoodFacts(Repository[CompanionFood]):
                 try:
                     row = self._row(rules, banner, option, slot, tier)
                 except (RuleRefused, ValueError) as error:
-                    self.version.problem(f"{COMPANION_FOOD.name} {banner} {tier}: {error}")
+                    self.refused(f"{COMPANION_FOOD.name} {banner} {tier}", error)
                     return
                 self.add(f"{banner}:{tier}", row)
 

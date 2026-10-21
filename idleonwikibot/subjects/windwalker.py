@@ -31,6 +31,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -186,7 +187,7 @@ class WindWalker(Subject):
                     "name": one["name"], "group": tab, "tab_caption": CAPTIONS[tab], "text": text,
                     "picture_check": "yes" if one["index"] >= OWN_PICTURES else "no",
                     "curve": curve or {"kind": "add", "per": one["value"]},
-                    "multi_curve": curve, "dollar_curve": one.get("dollarCurve"),
+                    "multi_curve": curve, "dollar_curve": one.get("dollarCurve"), "dollar_note": one.get("dollarNote"),
                     "dust": one["dust"], "cost": one["cost"], "growth": one["growth"], "cost_to_max": one["costToMax"],
                     "cost_formula": one["costFormula"] if one["maxLevel"] != 1 else None,
                     "level_max": one["maxLevel"] if bounded else None,
@@ -266,7 +267,8 @@ def _compass_fill(fill: CompassUpgradeFill | None) -> dict[str, Any]:
         out["dollarCurve"] = dollar
     elif fill.dollar_reads_save:
         out["dollarReadsSave"] = True
-    return out
+    note = fill_note(fill.shows)
+    return {**out, "dollarNote": note} if note else out
 
 
 def _listing(rando: RandoListRepo, number: int) -> list[str]:

@@ -227,6 +227,11 @@ def load_report(label: str, exported_root: Path) -> UpdateReport:
     return UpdateReport.from_json(json.loads(path.read_text(encoding="utf-8")))
 
 
+def problems_at(directory: Path) -> dict[str, list[str]] | None:
+    """The problems an exported build recorded, by repository, or None where it kept none."""
+    return _problems(directory)
+
+
 def _problems(directory: Path) -> dict[str, list[str]] | None:
     path = directory / PROBLEMS
     if not path.is_file():

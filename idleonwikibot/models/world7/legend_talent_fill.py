@@ -17,6 +17,8 @@ class LegendTalentFill(Model):
 
     index: Count
     curve: LevelCurve | None = None
+    #: What the screen shows at ``$`` where it reads the player's own state, as its repository declares it.
+    shows: str | None = None
 
     class Meta:
         match_on = "index"

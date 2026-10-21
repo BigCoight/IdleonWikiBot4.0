@@ -71,7 +71,7 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
                     if ODDS_MARK in str(text) else None,
                 )
             except (ValueError, RuleRefused) as error:
-                self.version.problem(f"Menagerie unlock {position}: {error}")
+                self.refused(f"Menagerie unlock {position}", error)
                 continue
             self.add(str(position), one)
 
@@ -84,7 +84,7 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         try:
             return level_formula(expression(rules, "ScurgeEXP_Req"), {SCURGE_LEVEL: "L"}, INPUTS, (UNLOCKS, 0))
         except (RuleRefused, KeyError) as error:
-            self.version.problem(f"Menagerie Scurge EXP formula: {error}")
+            self.refused("Menagerie Scurge EXP formula", error)
             return None
 
     def scurge_unlock(self) -> MenagerieUnlock | None:
@@ -104,5 +104,5 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         try:
             return level_formula(expression(rules, "OmegaArcBallChance"), {OMEGA_COUNT: "L"}, INPUTS, (UNLOCKS, 0))
         except (RuleRefused, KeyError) as error:
-            self.version.problem(f"Menagerie Omega Arcade Ball chance formula: {error}")
+            self.refused("Menagerie Omega Arcade Ball chance formula", error)
             return None

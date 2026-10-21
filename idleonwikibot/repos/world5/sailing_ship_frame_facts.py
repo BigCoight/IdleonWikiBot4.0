@@ -38,7 +38,7 @@ class SailingShipFrameFacts(Repository[SailingShipFrame]):
             owned = self._firsts(rules[RULE], square=1, unlock=1)
             no_square = self._firsts(rules[RULE], square=0, unlock=1)
         except RuleRefused as error:
-            self.version.problem(f"{SAILING_RULES.name}: {error}")
+            self.refused(f"{SAILING_RULES.name}", error)
             return
         for frame, level in sorted(owned.items()):
             row = SailingShipFrame(

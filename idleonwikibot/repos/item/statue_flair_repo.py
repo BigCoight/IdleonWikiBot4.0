@@ -56,7 +56,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
             unlock = self._unlocked_by(rules["SF_unlocked"].run)
             most = int(rules["SF_maxLV"].run(0, 0, bindings=OWNED))
         except RuleRefused as error:
-            self.version.problem(f"{type(self).__name__}: {error}")
+            self.refused("its rule", error)
             return
         bonus = rules["SF_bonus"]
         try:
@@ -66,7 +66,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
                 if one.world_reached
             }
         except RuleRefused as error:
-            self.version.problem(f"{type(self).__name__}: the marble drop: {error}")
+            self.refused("the marble drop", error)
             return
         for key, statue in self.statues.items():
             if statue.flair_marble is None:
@@ -89,7 +89,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
                     for tier in range(most)
                 ]
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{type(self).__name__}: statue {index}: {error}")
+                self.refused(f"statue {index}", error)
                 continue
             self.add(key, StatueFlair(
                 statue=index,

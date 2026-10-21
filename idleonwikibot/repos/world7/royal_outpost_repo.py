@@ -46,7 +46,7 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
         try:
             reached = int(rules["MapWorldsUnlocked"].run(0, 0, bindings={"RoyalG(...)": self._bought}))
         except RuleRefused as error:
-            self.version.problem(f"{type(self).__name__}: the worlds reached: {error}")
+            self.refused("the worlds reached", error)
             return
         per_world = maps_per_world()
         bindings: dict[str, Any] = {
@@ -63,7 +63,7 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
                     continue
                 kills = rules["OutpostKillsReq"].run(index, 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{type(self).__name__}: map {index}: {error}")
+                self.refused(f"map {index}", error)
                 continue
             world = index // per_world
             self.add(str(index), RoyalOutpost(

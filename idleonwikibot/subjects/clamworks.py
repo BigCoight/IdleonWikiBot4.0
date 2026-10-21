@@ -23,6 +23,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, folded, number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.rules import GameRule
@@ -162,7 +163,9 @@ class Clamworks(Subject):
             at, amount = int(one.index), float(one.bonus_per_level)
             fill = fills.get(f"{at}:1")
             dollar = _shown(fill) if fill is not None else None
+            note = fill_note(fill.shows) if fill is not None else None
             out.append({
+                **({"dollar_note": note} if note else {}),
                 "name": said(one.name) if one.name else "", "text": said(one.description),
                 "per_level": curve("add", per=amount),
                 "dollar_curve": dollar if isinstance(dollar, dict) else None,

@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused, run_rule
 from idleonwikibot.facts.world7.coral_fills import CORAL_FILLS
 from idleonwikibot.facts.world7.table_rules import CORAL_SHARE_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
@@ -40,6 +40,7 @@ def per_level(expression: str, coral: int) -> float | None:
         try:
             value = run_rule(expression, bindings={LEVELS: levels})
         except RuleRefused:
+            # Probe: only a fill of the level alone has an amount per level; the full curve's refusal is reported.
             return None
         if isinstance(value, bool) or not isinstance(value, int | float):
             return None
@@ -67,7 +68,7 @@ def _share(expression: str, rules: Any, coral: int, level: int) -> float:
     bindings["Thingies(...)"] = thingies
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)
 
 
@@ -90,7 +91,8 @@ class CoralReefFillFacts(Repository[CoralReefFill]):
                 at = int(coral)
                 try:
                     curve = fit_level_curve(partial(_share, expression, shares, at))
-                except RuleRefused:
+                except RuleRefused as error:
+                    self.refused(f"coral {at} {mark}", error)
                     curve = None
                 self.add(f"{at}:{mark}", CoralReefFill(
                     coral=at, mark=mark, expression=expression, per_level=per_level(expression, at),

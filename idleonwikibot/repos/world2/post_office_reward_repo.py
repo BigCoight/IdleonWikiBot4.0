@@ -56,7 +56,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
             try:
                 self._box(pick, lists, box, name, one.rewards)
             except RuleRefused as error:
-                self.version.problem(f"{POST_OFFICE_REWARDS.name} {name}: {error}")
+                self.refused(f"{POST_OFFICE_REWARDS.name} {name}", error)
 
     def _box(
         self, pick: PostOfficeRewardsRecord, lists: Any, box: int, name: str, rewards: list[PostOfficePart]

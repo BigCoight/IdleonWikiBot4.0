@@ -303,6 +303,7 @@ class _Writer:
                 try:
                     value = self.runner.evaluate(node)
                 except (RuleRefused, ExtractionError, KeyError, IndexError, TypeError, ValueError):
+                    # Probe: an index that cannot be run is written as the formula's term.
                     value = None
                 if isinstance(value, str):
                     worked = value

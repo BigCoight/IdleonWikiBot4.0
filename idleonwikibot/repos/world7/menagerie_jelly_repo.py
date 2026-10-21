@@ -101,7 +101,7 @@ class MenagerieJellyRepo(Repository[MenagerieJelly]):
                     reread_power=None if reread is None else reread.power,
                     reread_tries=None if reread is None else [reread.try_chance(attempt) for attempt in range(tries)]))
             except (StopIteration, RuleRefused, ValueError) as error:
-                self.version.problem(f"Menagerie jelly {number}: {error}")
+                self.refused(f"Menagerie jelly {number}", error)
 
     @staticmethod
     def _box(rules: Any, ladles: Any, colour: str, reread: Any = None) -> tuple[str | None, list[list[str]] | None]:
@@ -144,7 +144,7 @@ class MenagerieJellyPanelRepo(Repository[MenagerieJellyPanel]):
             for one in self._panels(rules):
                 self.add(f"{one.jelly}: {one.name}", one)
         except (RuleRefused, ValueError) as error:
-            self.version.problem(f"Menagerie jelly panels: {error}")
+            self.refused("Menagerie jelly panels", error)
 
     @staticmethod
     def _panels(rules: Any) -> list[MenagerieJellyPanel]:

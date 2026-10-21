@@ -47,3 +47,15 @@ MENAGERIE_RULES = rules_fact(
     "menagerie_rules", "MenagerieStuff", KEYS,
     "the Luminous Menagerie's mission requirements, unlock and boost costs, rank gates, Shells a rank and Lumi rate",
 )
+
+
+#: The Menagerie's upgrade doublers, by the game's key: how many a player owns
+#: (``<Feature>DoublersOwned``, a boost's quantity) and how many are left
+#: (``<Feature>DoublersLEFT``, the owned less the save list of doubled upgrades).
+DOUBLER_KEYS = ("MineheadDoublersOwned", "MineheadDoublersLEFT", "SushiDoublersOwned", "SushiDoublersLEFT",
+                "JellyOpDoublersOwned", "JellyOpDoublersLEFT")
+
+MENAGERIE_DOUBLER_RULES = rules_fact(
+    "menagerie_doubler_rules", "MenagerieStuff", DOUBLER_KEYS,
+    "the Menagerie's upgrade doublers: the boost each is counted from and the save list of upgrades doubled",
+)
