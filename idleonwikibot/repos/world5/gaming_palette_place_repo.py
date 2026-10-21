@@ -7,6 +7,7 @@ import math
 from idleonwikibot.facts.world5.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.models.world5.gaming_place import GamingPlace
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 
 
@@ -18,7 +19,7 @@ class GamingPalettePlaceRepo(Repository[GamingPlace]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/5"
+    place = Place("Gaming", "Gaming Palette", plumbing=True)
 
     palette: GamingPaletteRepo
 

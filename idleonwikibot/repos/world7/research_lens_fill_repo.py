@@ -8,6 +8,7 @@ from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.table_rules import RESEARCH_LENS_RULES
 from idleonwikibot.models.world7.research_lens_fill import ResearchLensFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 
 #: The lens whose text the screen fills: the Kaleidoscope, type 2.
@@ -29,7 +30,7 @@ class ResearchLensFillRepo(Repository[ResearchLensFill]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Research", plumbing=True)
 
     lenses: ResearchMagnifierRepo
 

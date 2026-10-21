@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.minigame_upgrades import MINIGAME_UPGRADES
 from idleonwikibot.models.misc.minigame_upgrade import MinigameUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class MinigameUpgradeFacts(Repository[MinigameUpgrade]):
@@ -12,7 +13,7 @@ class MinigameUpgradeFacts(Repository[MinigameUpgrade]):
 
     Upgrade ``index`` keeps its level at ``OptionsListAccount[level_slot + index]``.
     """
-    category = "Misc"
+    place = Place("Minigames")
 
     def build(self) -> None:
         found = self.fact(MINIGAME_UPGRADES)

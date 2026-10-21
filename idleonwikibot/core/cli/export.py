@@ -43,6 +43,7 @@ from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.places import folder_of
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -164,7 +165,7 @@ def run_validate(args: argparse.Namespace) -> int:
         repo_class.load(version)
         results.append(
             compare_repo(
-                repo_class.__name__, repo_class.category, args.reference, new_root
+                repo_class.__name__, folder_of(repo_class), args.reference, new_root
             )
         )
     print(render(results))

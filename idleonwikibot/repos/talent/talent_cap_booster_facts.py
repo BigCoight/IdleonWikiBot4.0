@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.talent_cap_boosters import TALENT_CAP_BOOSTERS
 from idleonwikibot.models.talent.talent_cap_booster import TalentCapBooster
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class TalentCapBoosterFacts(Repository[TalentCapBooster]):
@@ -13,7 +14,7 @@ class TalentCapBoosterFacts(Repository[TalentCapBooster]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Talents"
+    place = Place("Talents")
 
     def build(self) -> None:
         fact = self.fact(TALENT_CAP_BOOSTERS)

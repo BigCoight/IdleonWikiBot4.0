@@ -8,6 +8,7 @@ from idleonwikibot.facts.misc.upgrade_vault_hints import UPGRADE_VAULT_HINTS
 from idleonwikibot.facts.misc.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos.places import Place
 
 
 class VaultUpgradeRepo(TieredUpgradeRepo):
@@ -20,7 +21,7 @@ class VaultUpgradeRepo(TieredUpgradeRepo):
     """
 
     sections = ("UpgradeVault",)
-    category = "Misc"
+    place = Place("Upgrade Vault")
     facts_optional = True
     row_model: type[TieredUpgrade] = VaultUpgrade
 

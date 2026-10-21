@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.bubba_charisma import BubbaCharisma
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` read in step.
 NAME, DESCRIPTION, BONUS = 36, 35, 37
@@ -19,7 +20,7 @@ class BubbaCharismaRepo(Repository[BubbaCharisma]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Bubba")
 
     def build(self) -> None:
         found = in_step(self, "Spelunky", NAME, DESCRIPTION, BONUS)

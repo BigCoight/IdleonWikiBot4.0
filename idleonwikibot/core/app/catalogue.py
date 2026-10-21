@@ -30,6 +30,7 @@ from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos.places import folder_of
 
 #: Where the wiki's Python lives; a file here that names a repository reads it.
 WIKI_SOURCES = ("subjects", "core/wiki", "core/tools")
@@ -155,7 +156,7 @@ def entries() -> dict[str, Entry]:
         words = {name} | ({declared[name]} if name in declared else set())
         found[name] = Entry(
             name=name,
-            category=cls.category,
+            category=folder_of(cls),
             source=cls.data_source(),
             about=about,
             description=description,

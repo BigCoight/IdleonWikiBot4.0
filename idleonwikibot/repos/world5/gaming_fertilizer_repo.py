@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.table_rules import GAMING_RULES
 from idleonwikibot.models.world5.gaming_fertilizer_level import GamingFertilizerLevel
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
 COST = "FertilizerUpgCosts"
@@ -50,7 +51,7 @@ class GamingFertilizerRepo(Repository[GamingFertilizerLevel]):
     """
 
     sections = (VARS,)
-    category = "Worlds/5"
+    place = Place("Gaming", "Gaming Fertilizer")
 
     server: ServerVarRepo
 

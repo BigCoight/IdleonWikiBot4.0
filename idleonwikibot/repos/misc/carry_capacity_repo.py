@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.misc.carry_capacity_bag import CarryCapacityBag
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CarryCapacityRepo(Repository[CarryCapacityBag]):
@@ -16,7 +17,7 @@ class CarryCapacityRepo(Repository[CarryCapacityBag]):
     """
 
     sections = ("CarryCapItemNames",)
-    category = "Misc"
+    place = Place("Items")
 
     def build(self) -> None:
         bags: Any = self.section()

@@ -10,6 +10,7 @@ from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class EnemyRepo(Repository[Enemy]):
@@ -28,7 +29,7 @@ class EnemyRepo(Repository[Enemy]):
     """
 
     sections = ()
-    category = "Enemies"
+    place = Place("Enemies")
     names_from = NameSource.MONSTER
 
     monsters: MonsterRepo

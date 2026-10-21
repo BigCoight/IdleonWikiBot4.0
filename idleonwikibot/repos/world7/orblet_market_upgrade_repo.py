@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.exotic_market import OrbletMarketUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class OrbletMarketUpgradeRepo(Repository[OrbletMarketUpgrade]):
     """`OrbletMarket`, keyed by the upgrade's name."""
 
     sections = ("OrbletMarket",)
-    category = "Worlds/7"
+    place = Place("Orblet Market")
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

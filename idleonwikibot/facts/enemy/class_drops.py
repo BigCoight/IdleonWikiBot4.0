@@ -53,6 +53,7 @@ from idleonwikibot.facts.shapes.links import (
     subject_of,
 )
 from idleonwikibot.models.enemy.class_drops import ClassDrops
+from idleonwikibot.repos.places import Place
 
 NUMBER = Number(-1e12, 1e12)
 #: Each quantity curve, the fullest first: ``[max(least,] pow(max(1, t[ - after])[ / divide], power)[)]``.
@@ -254,5 +255,5 @@ CLASS_DROPS = Fact(
     about="the Death Bringer, Wind Walker and Arcane Cultist kill drops: who gives them, which, and how many",
     read=read_class_drops,
     gives=ClassDrops,
-    publish=OneRow("classes", category="Enemies"),
+    publish=OneRow("classes", place=Place("Classes")),
 )

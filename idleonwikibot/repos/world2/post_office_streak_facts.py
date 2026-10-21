@@ -6,6 +6,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world2.tier_chains import POST_OFFICE_STREAK
 from idleonwikibot.models.world2.post_office_streak import PostOfficeStreak
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "streak_bonus"
 
@@ -19,7 +20,7 @@ class PostOfficeStreakFacts(Repository[PostOfficeStreak]):
     The chain reads the completed order's streak at
     ``PostOfficeInfo[1][slot][1]``; slot 0 is bound to each streak in turn.
     """
-    category = "Worlds/2"
+    place = Place("Post Office")
 
     def build(self) -> None:
         rules = self.rules(POST_OFFICE_STREAK)

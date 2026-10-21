@@ -53,11 +53,11 @@ from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionT
 from idleonwikibot.repos.renamed import current_keyed
 
 #: Where a picture of an item goes, and a picture of a monster. These are
-#: `ItemDetailRepo.category` and `MonsterRepo.category`, written out rather
+#: `ItemDetailRepo`'s and `MonsterRepo`'s export folders, written out rather
 #: than imported: reaching for those two classes here would pull the whole
 #: repository package into the archive for two strings, and a capture is
 #: read long after the code that built it.
-ITEM_CATEGORY = "Item"
+ITEM_CATEGORY = "Items"
 ENEMY_CATEGORY = "Enemies"
 
 #: Where a monster's sprite sheet and the animations cut from it live, under
@@ -752,15 +752,16 @@ def _row_category(
 
 
 def _category_of(repo: str, by_name: Any) -> str:
-    """The export category of a repository named in a family binding.
+    """The export folder of a repository named in a family binding.
 
-    Falls back to `Misc` for a binding naming a repository that no longer
+    Falls back to `General` for a binding naming a repository that no longer
     exists. That is a real state -- a binding outlives a rename -- and it is
     already reported by the loader; failing the whole image export over it would
     lose 17,440 pictures to one stale line of TOML.
     """
+    from idleonwikibot.repos.places import folder_of
+
     try:
-        category: str = by_name(repo).category
+        return folder_of(by_name(repo))
     except (KeyError, ValueError):
-        return "Misc"
-    return category
+        return "General"

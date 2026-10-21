@@ -13,6 +13,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.places import Place
 
 
 class BellMethodOddsRecord(Model):
@@ -33,5 +34,5 @@ BELL_METHOD_ODDS = Fact(
         holes={"base": Chance(), "per": Number(0, 100), "most": Chance()},
     ),
     gives=BellMethodOddsRecord,
-    publish=OneRow("odds", category="Worlds/5/Hole"),
+    publish=OneRow("odds", place=Place("The Caverns", "The Bell")),
 )

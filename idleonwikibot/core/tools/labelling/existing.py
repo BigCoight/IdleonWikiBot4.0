@@ -120,7 +120,7 @@ def open_repository(repo_class: type[Repository[Any]]) -> Opened:
         section=tables[0],
         about=inspect.getdoc(model) or "",
         area=area,
-        category=repo_class.category,
+        system=repo_class.place.system if repo_class.place else "",
         width=model.expected_width(),
         columns=columns,
         never_shown=[
@@ -403,7 +403,7 @@ def _never_shown_edit(tree: ast.ClassDef, wanted: TableLabels) -> Edit:
         node
         for node in tree.body
         if isinstance(node, ast.Assign)
-        and any(isinstance(one, ast.Name) and one.id in ("sections", "category") for one in node.targets)
+        and any(isinstance(one, ast.Name) and one.id in ("sections", "place") for one in node.targets)
     ]
     after = max((node.end_lineno or node.lineno for node in settings), default=tree.lineno)
     return Edit(after + 1, after, block)

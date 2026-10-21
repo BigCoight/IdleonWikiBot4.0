@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world3.jewel_cog_roll import JEWEL_COG_ROLL
 from idleonwikibot.models.world3.jewel_cog_tier import JewelCogTier
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: A Jewel Cog's id is this and its tier.
 ITEM = "CogCry"
@@ -12,7 +13,7 @@ ITEM = "CogCry"
 
 class JewelCogTierFacts(Repository[JewelCogTier]):
     """One row per tier, keyed by the tier from 0, from the ``jewel_cog_roll`` code fact."""
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         fact = self.fact(JEWEL_COG_ROLL)

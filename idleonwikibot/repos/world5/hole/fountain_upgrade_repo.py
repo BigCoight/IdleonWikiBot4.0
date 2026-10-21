@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The `HolesInfo` entry listing the upgrades that cannot be marbleized, each
@@ -30,7 +31,7 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
 
     sections = ("HoleFountUPG", SECTION)
     columns_from = "HoleFountUPG"
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Fountain")
 
     def build(self) -> None:
         groups: Any = self.section("HoleFountUPG")

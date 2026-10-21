@@ -11,6 +11,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.models.world7.owl_upgrade import OrionUpgrade, reworked
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Where Orion's upgrades end and Poppy's begin.
 POPPY_STARTS_AT = 9
@@ -22,7 +23,7 @@ class OrionUpgradeRepo(Repository[OrionUpgrade]):
 
     sections = ("Owlz",)
     columns_from = "Owlz"
-    category = "Worlds/7"
+    place = Place("Orion")
 
     def build(self) -> None:
         fills = self.fact(ORION_FILLS)

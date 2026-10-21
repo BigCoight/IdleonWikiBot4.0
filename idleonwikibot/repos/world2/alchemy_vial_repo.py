@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world2.alchemy_vial import AlchemyVial
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
 #: cauldrons come first; see `overrides/tables/cauldrons.toml` for the order.
@@ -34,7 +35,7 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
         "AlchemyDescription",
     )
     columns_from = "AlchemyVialItems"
-    category = "Worlds/2"
+    place = Place("Alchemy")
 
     def build(self) -> None:
         items = self.section("AlchemyVialItems")

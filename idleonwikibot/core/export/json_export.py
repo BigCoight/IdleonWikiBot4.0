@@ -23,6 +23,7 @@ from typing import Any
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import writes_as_integer
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import folder_of
 
 #: Containers at or under this length, holding only scalars, go on one line.
 INLINE_ITEMS = 8
@@ -87,7 +88,7 @@ def export_repository(repo: Repository[Any], root: Path) -> list[Path]:
     ):
         if not payload:
             continue
-        path = root / kind / repo.category / f"{name}.json"
+        path = root / kind / folder_of(type(repo)) / f"{name}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(compact(payload) + "\n", encoding="utf-8")
         written.append(path)

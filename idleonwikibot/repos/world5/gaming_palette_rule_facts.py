@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.palette_rules import PALETTE_RULES
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "palette"
@@ -23,7 +24,7 @@ class GamingPaletteRuleFacts(Repository[GamingPaletteRule]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    category = "Worlds/5"
+    place = Place("Gaming", "Gaming Palette")
 
     def build(self) -> None:
         found = self.fact(PALETTE_RULES)

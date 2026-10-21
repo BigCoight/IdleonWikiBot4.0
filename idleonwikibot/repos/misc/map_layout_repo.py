@@ -13,6 +13,7 @@ from idleonwikibot.models.misc.map_layout import (
     MapRegion,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: What the map's own behaviour turns a terrain number into, and what the
 #: `StaticBG` turns the parallax number into.
@@ -37,7 +38,7 @@ class MapLayoutRepo(Repository[MapLayout]):
     """
 
     sections = ("_maps",)
-    category = "Misc"
+    place = Place("Maps")
 
     def build(self) -> None:
         payload = self.section("_maps")

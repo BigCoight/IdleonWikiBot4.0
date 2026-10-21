@@ -9,6 +9,7 @@ from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import crystals, nav_categories
+from idleonwikibot.repos.places import Place
 
 #: Internal names beginning with this are the crystal variants themselves, which
 #: have no crystal of their own.
@@ -29,7 +30,7 @@ class EnemyNavRepo(Repository[EnemyNav]):
     ``order +/- 1`` gets those two confused.
     """
 
-    category = "Enemies"
+    place = Place("Enemies")
     ts_keyed = True
     names_from = NameSource.MONSTER
 

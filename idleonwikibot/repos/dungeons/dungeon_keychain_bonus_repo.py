@@ -7,6 +7,7 @@ from idleonwikibot.models.dungeons.dungeon_keychain_bonuses import DungeonKeycha
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entries listing, per keychain tier, the `DungKEYCHAINS` rows
 #: its keychains roll their bonuses from, by their names in
@@ -23,7 +24,7 @@ class DungeonKeychainBonusRepo(Repository[DungeonKeychainBonuses]):
     """
 
     sections = ("DungKEYCHAINS",)
-    category = "Dungeon"
+    place = Place("Dungeons", "Keychains")
     names_from = NameSource.ITEM
 
     def build(self) -> None:

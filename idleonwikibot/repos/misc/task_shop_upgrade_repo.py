@@ -7,6 +7,7 @@ from idleonwikibot.models.misc.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The respawn merits, by shop and position, and the `RANDOlist` entry naming
 #: the monsters each covers. `MonsterRespawnTimeReset` divides those monsters'
@@ -32,7 +33,7 @@ class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
     """
 
     sections = ("TaskShopDesc",)
-    category = "Misc"
+    place = Place("Merit Shops")
     facts_optional = True
     anvil: AnvilRecipeRepo | None
 

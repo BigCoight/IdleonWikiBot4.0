@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.clamworks_promotion import ClamworksPromotion
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: Which entry of `Spelunky` holds the bonuses.
 SPELUNKY_ROW = 30
@@ -13,7 +14,7 @@ class ClamworksPromotionRepo(Repository[ClamworksPromotion]):
     """`Spelunky[30]`, keyed by the bonus's position."""
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("The Clamworks")
 
     def build(self) -> None:
         section = self.section()

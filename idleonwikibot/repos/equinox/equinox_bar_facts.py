@@ -6,6 +6,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import EQUINOX_BAR
 from idleonwikibot.models.equinox.equinox_bar_step import EquinoxBarStep
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The record, and the rule in it.
 RULE = "BarFillReq"
@@ -20,7 +21,7 @@ class EquinoxBarFacts(Repository[EquinoxBarStep]):
     The branch sums ``Dream[2]`` to ``Dream[15]`` into ``DNSM.DreamDN1`` and
     returns a formula of the sum; the sum is what is bound here.
     """
-    category = "Misc/Equinox"
+    place = Place("Equinox")
 
     def build(self) -> None:
         rules = self.rules(EQUINOX_BAR)

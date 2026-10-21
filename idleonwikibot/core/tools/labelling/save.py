@@ -125,7 +125,7 @@ def plan_new(
         plan,
         module,
         "minor",
-        f"- New repository `{labels.repository}` ({labels.category or labels.area.title()}), "
+        f"- New repository `{labels.repository}` ({labels.system or 'no system yet'}), "
         f"from `{labels.section}`: {rows} rows, {len(labels.exported())} fields.",
     )
     return plan

@@ -63,10 +63,10 @@ def model_name(name: str) -> str:
     return "".join(part.capitalize() for part in name.split("_")) + "Record"
 
 
-def default_category(system: str) -> str:
-    """``world3`` is ``Worlds/3``; any other system its own name, capitalised."""
-    found = re.fullmatch(r"world(\d+)", system)
-    return f"Worlds/{found.group(1)}" if found else system.capitalize()
+def default_place(system: str) -> str:
+    """No default: a drafted fact's system is chosen from ``places.toml``, and
+    the places test refuses the draft until it is."""
+    return ""
 
 
 def code_around(root: Node, source: bytes, string: str) -> str:
@@ -95,7 +95,7 @@ def test_bundle(code: str) -> str:
 
 def draft(
     root: Path, name: str, system: str, string: str, code: str, about: str, label: str,
-    category: str | None = None, taken: frozenset[str] = frozenset(),
+    place: str | None = None, taken: frozenset[str] = frozenset(),
 ) -> FactDraft:
     """The two files, checked to be writable.
 
@@ -123,7 +123,7 @@ def draft(
     return FactDraft(
         declaration_path,
         test_path,
-        declaration_source(name, string, code, about, label, category or default_category(system)),
+        declaration_source(name, string, code, about, label, place or default_place(system)),
         test_source(name, system, code, label),
         code,
     )
@@ -148,7 +148,7 @@ def _sentence(about: str) -> str:
     return text[0].upper() + text[1:] + ("" if text.endswith(".") else ".")
 
 
-def declaration_source(name: str, string: str, code: str, about: str, label: str, category: str) -> str:
+def declaration_source(name: str, string: str, code: str, about: str, label: str, place: str) -> str:
     model = model_name(name)
     shown = "\n".join(f"    {line}" for line in code.replace("\\", "\\\\").splitlines()[:12])
     return f'''"""{_sentence(about)}
@@ -175,6 +175,7 @@ from idleonwikibot.core.extract.facts import (
 )
 from idleonwikibot.facts.shapes.anchors import Literal, around, occurrences
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.places import Place
 
 #: The string the reader starts from.
 ANCHOR = Literal({json.dumps(string, ensure_ascii=False)})
@@ -203,7 +204,7 @@ def _read(root: Node, source: bytes) -> Record:
     about={json.dumps(about.strip() or name, ensure_ascii=False)},
     read=_read,
     gives={model},
-    publish=OneRow("{name}", category="{category}"),
+    publish=OneRow("{name}", place=Place("{place}")),
 )
 '''
 
@@ -235,7 +236,7 @@ __all__ = [
     "FactDraft",
     "code_around",
     "declaration_source",
-    "default_category",
+    "default_place",
     "draft",
     "model_name",
     "test_bundle",

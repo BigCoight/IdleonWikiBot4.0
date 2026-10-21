@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world3.worship_wave import WorshipWave
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class WorshipWaveRepo(Repository[WorshipWave]):
@@ -14,7 +15,7 @@ class WorshipWaveRepo(Repository[WorshipWave]):
     """
 
     sections = ("WorshipInfo",)
-    category = "Worlds/3"
+    place = Place("Worship")
 
     def build(self) -> None:
         for trial, waves in enumerate(self.section()):

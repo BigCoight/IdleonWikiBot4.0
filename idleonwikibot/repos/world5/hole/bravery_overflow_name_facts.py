@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world5.hole.bravery_overflow_name import BRAVERY_OVERFLOW_NAME
 from idleonwikibot.models.world5.hole.bravery_overflow_name import BraveryOverflowName
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BraveryOverflowNameFacts(Repository[BraveryOverflowName]):
     """``_customblocks.bravery_overflow_name``, one row keyed ``overflow``."""
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Monuments")
 
     def build(self) -> None:
         found = self.fact(BRAVERY_OVERFLOW_NAME)

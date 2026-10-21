@@ -7,6 +7,7 @@ from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
 from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
 from idleonwikibot.models.world7.button_bonus import ButtonBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 PER_PRESS = "Button_BonusPerTime"
 
@@ -17,7 +18,7 @@ class ButtonBonusFacts(Repository[ButtonBonus]):
     The panel names nine; the amount is ``Minehead("Button_BonusPerTime")`` run
     for each. A name with no amount is a problem, not a row with a zero.
     """
-    category = "Worlds/7"
+    place = Place("The Button")
 
     def build(self) -> None:
         rules = self.rules(BUTTON_RULES)

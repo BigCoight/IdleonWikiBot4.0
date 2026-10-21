@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entry of `Research` holding the order the upgrades are bought in. The
 #: game's `CanWeBuyUpg` reads it: position *t* can be bought only once the
@@ -29,7 +30,7 @@ class JellyUpgradeRepo(Repository[SushiStationUpgrade]):
 
     sections = ("JellyUPG", "Research")
     columns_from = "JellyUPG"
-    category = "Worlds/7"
+    place = Place("Jelly Operation")
 
     def build(self) -> None:
         rows = self.section("JellyUPG")

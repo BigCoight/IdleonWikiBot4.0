@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.steam_achievement import SteamAchievement
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
+from idleonwikibot.repos.places import Place
 
 
 class SteamAchievementRepo(Repository[SteamAchievement]):
@@ -21,7 +22,7 @@ class SteamAchievementRepo(Repository[SteamAchievement]):
     """
 
     sections = ("AchSteam2Reg",)
-    category = "Misc"
+    place = Place("Achievements")
 
     achievements: AchievementRepo
 

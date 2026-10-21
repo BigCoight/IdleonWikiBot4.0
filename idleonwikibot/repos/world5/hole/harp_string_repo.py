@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.harp_string import HarpString
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: What a strum does and its level bonus, and the level bonus per level.
@@ -21,7 +22,7 @@ class HarpStringRepo(Repository[HarpString]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "The Harp")
 
     def build(self) -> None:
         found = entries(self, TEXTS, PER_LEVEL)

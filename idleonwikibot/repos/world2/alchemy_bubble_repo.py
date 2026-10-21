@@ -9,6 +9,7 @@ from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.world2.alchemy_bubble import AlchemyBubble
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load, placeholder_names
+from idleonwikibot.repos.places import Place
 
 #: Columns holding the four ingredient slots, and the columns holding how many
 #: of each. The two runs are not adjacent -- the game puts the description
@@ -66,7 +67,7 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
         "AlchemyVialQTYreq",
     )
     columns_from = "AlchemyDescription"
-    category = "Worlds/2"
+    place = Place("Alchemy", "Alchemy Bubbles")
 
     def build(self) -> None:
         names = [str(name) for name in load("cauldrons")["names"]]

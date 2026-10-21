@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.item.stamp_description import StampDescription
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import stamp_books
+from idleonwikibot.repos.places import Place
 
 
 class StampDescriptionRepo(Repository[StampDescription]):
@@ -18,7 +19,7 @@ class StampDescriptionRepo(Repository[StampDescription]):
     """
 
     sections = ("StampDescriptions",)
-    category = "Item"
+    place = Place("Stamps")
     ts_keyed = True
 
     def build(self) -> None:

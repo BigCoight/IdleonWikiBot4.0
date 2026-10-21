@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.item.vendor import Vendor, VendorStock
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class VendorRepo(Repository[Vendor]):
@@ -17,7 +18,7 @@ class VendorRepo(Repository[Vendor]):
 
     sections = ("ShopNames", "ShopQTY", "ShopLocations")
     columns_from = "ShopNames"
-    category = "Item"
+    place = Place("Vendors")
 
     def build(self) -> None:
         items = self.section("ShopNames")

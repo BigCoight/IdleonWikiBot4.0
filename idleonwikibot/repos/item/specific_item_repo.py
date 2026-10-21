@@ -39,6 +39,7 @@ from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: What the game calls a food that is golden. The two are the same ``typeGen``
 #: and differ only by this label.
@@ -124,7 +125,7 @@ class SpecificItemRepo(Repository[BaseItem]):
     """
 
     section_prefix = ITEM_SECTION_PREFIX
-    category = "Item"
+    place = Place("Items")
     #: Keyed by item internal names, and named by `DisplayNameRepo` like every
     #: other repository. This was unset while the item table was the name source,
     #: because that table calls all 278 cards `DONTFILL` and setting it would

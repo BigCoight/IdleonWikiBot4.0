@@ -27,6 +27,7 @@ from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.main_quest_repo import MainQuestRepo
 from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
 from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
+from idleonwikibot.repos.places import Place
 
 #: The `addLine_` kinds that are quests. The other three -- `None`, `LevelReq`
 #: and `SpaceRequired` -- are dialogue that asks nothing.
@@ -57,7 +58,7 @@ class NpcRepo(Repository[Npc]):
     """
 
     sections = ("scripts.DialogueDefinitions", "scripts.DialogueDefinitions2")
-    category = "Npc"
+    place = Place("NPCs")
 
     heads: NpcHeadRepo
     account_wide: AccountWideQuestRepo

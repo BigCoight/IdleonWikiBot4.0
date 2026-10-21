@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.models.world4.breeding_territory_enemy import enemies_from_row
 from idleonwikibot.models.world4.breeding_territory_fight import BreedingTerritoryFight
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class BreedingTerritoryFightRepo(Repository[BreedingTerritoryFight]):
     sections = ("TerritoryInfo",)
-    category = "Worlds/4"
+    place = Place("Breeding")
 
     #: The battle's own details come first; enemies start after them.
     ENEMY_START = 8

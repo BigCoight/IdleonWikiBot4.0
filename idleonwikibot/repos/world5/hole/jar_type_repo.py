@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.jar_type import JarType
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: What each jar holds, and its production bar's picture number.
@@ -17,7 +18,7 @@ class JarTypeRepo(Repository[JarType]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Jar Collectibles")
 
     def build(self) -> None:
         found = entries(self, DESCRIPTIONS, BAR_IMAGES)

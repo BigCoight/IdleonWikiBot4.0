@@ -8,6 +8,7 @@ from idleonwikibot.models.dungeons.frog_cauldron_stage import (
     FrogIngredient,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The parts' item ids: this, then the part's number.
 PART = "DungeonA"
@@ -19,7 +20,7 @@ class FrogCauldronStageFacts(Repository[FrogCauldronStage]):
     A stage's counts are the ones the dungeon sets in the slots the cauldron's
     summons spend at that stage; see :mod:`facts.dungeons.frog_cauldron`.
     """
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         found = self.fact(FROG_CAULDRON)

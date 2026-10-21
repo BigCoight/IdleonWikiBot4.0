@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.server.server_var_reading import ServerVarReading
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The section the server pass writes the readings as.
 HISTORY = "_server_vars_history"
@@ -13,7 +14,7 @@ class ServerVarHistoryRepo(Repository[ServerVarReading]):
     """Every reading of the server variables, oldest first, keyed by the moment it was taken."""
 
     sections = (HISTORY,)
-    category = "Server"
+    place = Place("Server")
 
     def build(self) -> None:
         for reading in self.section(HISTORY)["readings"]:

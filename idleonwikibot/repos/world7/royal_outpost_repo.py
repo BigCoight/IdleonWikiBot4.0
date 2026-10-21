@@ -11,6 +11,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.overrides import maps_per_world
+from idleonwikibot.repos.places import Place
 
 #: The tables the rules read: every map's details, the kills set map by map,
 #: and the maps that are screens of another.
@@ -33,7 +34,7 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
     """
 
     sections = (DETAILS, KILLS_SET, SCREENS)
-    category = "Worlds/7"
+    place = Place("Royal Armory")
 
     maps: MapRepo
     armory: ArmoryUpgradeRepo

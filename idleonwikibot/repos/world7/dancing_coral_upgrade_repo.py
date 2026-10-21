@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.dancing_coral_upgrade import DancingCoralUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the upgrades, in step. The game's own
 #: logic annotates the first `DancingCoralCOST` and the third
@@ -25,7 +26,7 @@ class DancingCoralUpgradeRepo(Repository[DancingCoralUpgrade]):
     """
 
     sections = ("Spelunky", "TowerInfo")
-    category = "Worlds/7"
+    place = Place("Coral Reef", "Dancing Coral")
 
     def build(self) -> None:
         section = self.section("Spelunky")

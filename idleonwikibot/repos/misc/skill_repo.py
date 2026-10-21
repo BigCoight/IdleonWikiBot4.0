@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.skill import Skill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The game's blank, used for a statistic slot a skill does not fill.
 BLANK = "_"
@@ -25,7 +26,7 @@ class SkillRepo(Repository[Skill]):
 
     sections = ("SkillNames", "SkillDescriptions")
     columns_from = "SkillNames"
-    category = "Misc"
+    place = Place("Skills", plumbing=True)
 
     def build(self) -> None:
         names = self.section("SkillNames")

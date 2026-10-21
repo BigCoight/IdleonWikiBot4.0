@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.world4.lab_bonus import LabBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: A lab bonus row is this wide. `NinjaInfo` holds rows of many widths, and this
 #: is the first half of what tells a lab bonus from the rest of them.
@@ -25,7 +26,7 @@ class LabBonusRepo(Repository[LabBonus]):
 
     sections = ("LabMainBonus", "NinjaInfo")
     columns_from = "LabMainBonus"
-    category = "Worlds/4"
+    place = Place("Laboratory")
 
     def build(self) -> None:
         rows = list(self.section("LabMainBonus"))

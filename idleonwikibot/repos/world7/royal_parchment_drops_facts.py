@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.royal_parchment_drops import ROYAL_PARCHMENT_DROPS
 from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row's key.
 KEY = "parchments"
@@ -14,7 +15,7 @@ class RoyalParchmentDropsFacts(Repository[RoyalParchmentDrops]):
     """`_customblocks.royal_parchment_drops`, one row: the Royal Guardian's
     Parchment and every other class's, on the monster that drops them."""
 
-    category = "Worlds/7"
+    place = Place("Royal Armory")
 
     def build(self) -> None:
         found = self.fact(ROYAL_PARCHMENT_DROPS)

@@ -10,6 +10,7 @@ from idleonwikibot.facts.world2.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.models.world2.shimmer_challenge import ShimmerChallenge
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 
 #: A score past any the rule could still reward more for.
 HUGE_SCORE = 10**15
@@ -22,7 +23,7 @@ class ShimmerChallengeFacts(Repository[ShimmerChallenge]):
     run with the player's score in ``OptionsListAccount[181]`` and the week's
     challenge in ``_GenINFO[21]``; the score for the most is searched for on it.
     """
-    category = "Worlds/2"
+    place = Place("Island Expeditions")
 
     def build(self) -> None:
         found = self.fact(ISLAND_EXPEDITIONS)

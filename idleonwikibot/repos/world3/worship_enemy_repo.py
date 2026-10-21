@@ -7,6 +7,7 @@ from idleonwikibot.facts.world3.worship_enemies import WORSHIP_ENEMIES
 from idleonwikibot.facts.world7.table_rules import WORSHIP_MOB_RULES
 from idleonwikibot.models.world3.worship_enemy import WorshipEnemy, WorshipScreen
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 HEALTH = "WorshipMobHpMulti"
 
@@ -16,7 +17,7 @@ ONLY = "worship"
 
 class WorshipScreenFacts(Repository[WorshipScreen]):
     """One row, ``worship``, from the ``worship_enemies`` code fact."""
-    category = "Worlds/3"
+    place = Place("Worship")
 
     def build(self) -> None:
         fact = self.fact(WORSHIP_ENEMIES)
@@ -32,7 +33,7 @@ class WorshipEnemyRepo(Repository[WorshipEnemy]):
     The ranks stop at the screen's skull cap: ranks past it
     wear its skull, and the health keeps growing by the same rule.
     """
-    category = "Worlds/3"
+    place = Place("Worship")
 
     screens: WorshipScreenFacts
 

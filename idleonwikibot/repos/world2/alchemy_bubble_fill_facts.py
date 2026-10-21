@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.models.world2.alchemy_bubble_fill import AlchemyBubbleFill
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AlchemyBubbleFillFacts(Repository[AlchemyBubbleFill]):
@@ -14,7 +15,7 @@ class AlchemyBubbleFillFacts(Repository[AlchemyBubbleFill]):
     ``$`` the screen fills. A build extracted before the fact existed holds
     nothing here.
     """
-    category = "Worlds/2"
+    place = Place("Alchemy", "Alchemy Bubbles")
 
     def build(self) -> None:
         found = self.fact(ALCHEMY_BUBBLE_FILLS)

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world5.gaming_import import GamingImport
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
+from idleonwikibot.repos.places import Place
 
 #: The four `RandoListo2` entries, by the names
 #: `overrides/tables/randolisto2.toml` gives them and verifies on every load.
@@ -31,7 +32,7 @@ class GamingImportRepo(Repository[GamingImport]):
     """
 
     sections = ("GamingBoxes",)
-    category = "Worlds/5"
+    place = Place("Gaming")
 
     rando: RandoListo2Repo
 

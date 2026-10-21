@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.models.world7.orion_bonus import OrionBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The `Owlz` column the side panels draw from.
 PANEL = 4
@@ -24,7 +25,7 @@ class OrionBonusRepo(Repository[OrionBonus]):
     """
 
     sections = ("Owlz",)
-    category = "Worlds/7"
+    place = Place("Orion")
     facts_optional = True
 
     def build(self) -> None:

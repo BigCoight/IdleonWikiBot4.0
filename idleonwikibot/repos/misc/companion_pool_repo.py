@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.companion_pool import BANDS, CompanionPool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: What separates one pulled pool from the next inside the single string the
 #: game writes them all into.
@@ -34,7 +35,7 @@ class CompanionPoolRepo(Repository[CompanionPool]):
     """
 
     sections = ("CompanionSetsInfo",)
-    category = "Misc"
+    place = Place("Pets")
 
     def build(self) -> None:
         declared = load("companion_groups").get("group", [])

@@ -31,7 +31,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     command.add_argument("--system", default="misc", help="Which package of facts/ to write into. Defaults to misc.")
     command.add_argument("--about", default="", help="What the fact is, in one line.")
-    command.add_argument("--category", help="The export category, e.g. `Worlds/3`. Defaults from the system.")
+    command.add_argument("--place", help="The fact's system as `overrides/layout/places.toml` lists it, e.g. `Sneaking`.")
     add_version(command)
     add_archive_root(command)
     command.set_defaults(handler=run)
@@ -55,7 +55,7 @@ def run(args: argparse.Namespace) -> int:
         code = new_fact.code_around(parse(source).root_node, source, args.string)
         drafted = new_fact.draft(
             REPO_ROOT, args.name, args.system, args.string, code, args.about, resolved.label,
-            args.category, frozenset(one.name for one in all_facts()),
+            args.place, frozenset(one.name for one in all_facts()),
         )
         written = new_fact.write(drafted)
     except new_fact.DraftRefused as error:

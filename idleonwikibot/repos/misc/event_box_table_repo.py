@@ -8,6 +8,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.misc.event_box_fold import fold
+from idleonwikibot.repos.places import Place
 
 
 class EventBoxTableRepo(Repository[EventBoxTable]):
@@ -20,7 +21,7 @@ class EventBoxTableRepo(Repository[EventBoxTable]):
     """
 
     sections = ()
-    category = "Events"
+    place = Place("Events")
 
     boxes: EventBoxFacts
     monsters: MonsterRepo

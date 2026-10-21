@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.sailing_artifact import SailingArtifact
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class SailingArtifactRepo(Repository[SailingArtifact]):
     sections = ("ArtifactInfo",)
-    category = "Worlds/5"
+    place = Place("Sailing", "Artifacts")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

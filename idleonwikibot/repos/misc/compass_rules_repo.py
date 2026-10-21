@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.misc.compass_rules import CompassRules
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "compass"
@@ -19,7 +20,7 @@ class CompassRulesRepo(Repository[CompassRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Misc"
+    place = Place("Compass")
 
     def build(self) -> None:
         self.add(

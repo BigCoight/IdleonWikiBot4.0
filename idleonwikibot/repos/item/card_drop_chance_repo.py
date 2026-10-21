@@ -9,6 +9,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 #: Which lists of a `FishPools` entry hold the cards and their chances. The
 #: entry is six parallel lists -- fish, three ladders of numbers, then these two
@@ -41,7 +42,7 @@ class CardDropChanceRepo(Repository[CardDropChance]):
     """
 
     sections = ("FishPools", "DungMobs")
-    category = "Item"
+    place = Place("Cards")
     ts_keyed = True
     names_from = NameSource.ITEM
 

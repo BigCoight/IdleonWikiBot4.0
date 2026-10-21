@@ -10,6 +10,7 @@ from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
 from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
 from idleonwikibot.models.world7.button_press import ButtonPress
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 TASK, REQUIREMENT = "Button_Task", "Button_REQ"
 
@@ -30,7 +31,7 @@ class ButtonPressRepo(Repository[ButtonPress]):
     """
 
     sections = ("ButtonTasks", "Research")
-    category = "Worlds/7"
+    place = Place("The Button")
 
     def build(self) -> None:
         rules = self.rules(BUTTON_RULES)

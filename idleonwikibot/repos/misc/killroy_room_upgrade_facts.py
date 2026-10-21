@@ -37,6 +37,7 @@ from idleonwikibot.models.misc.killroy_room_upgrade import (
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import readable
 
 #: How a formula writes the upgrade's own level.
@@ -62,7 +63,7 @@ CYCLE_SEARCHED = 200
 
 class KillroyRoomUpgradeFacts(Repository[KillroyRoomUpgrade]):
     """One row per upgrade, keyed by its level's ``OptionsListAccount`` slot."""
-    category = "Misc"
+    place = Place("Killroy")
 
     def build(self) -> None:
         fact = self.fact(KILLROY_ROOM)

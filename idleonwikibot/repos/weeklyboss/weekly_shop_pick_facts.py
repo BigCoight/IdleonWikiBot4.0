@@ -6,6 +6,7 @@ from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.facts.weeklyboss.weekly_shop_picks import WEEKLY_SHOP_PICKS
 from idleonwikibot.models.weeklyboss.weekly_shop_pick import WeeklyShopPick
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: How the pick's expressions name the week's seed and the progress level.
 SEED, LEVEL = "this._GenINFO[37]", "DummyNumber2"
@@ -18,7 +19,7 @@ class WeeklyShopPickFacts(Repository[WeeklyShopPick]):
     values as likely, so an item's chance is the share of seeds whose pick
     names it.
     """
-    category = "Misc/WeeklyBoss"
+    place = Place("Weekly Battles")
 
     def build(self) -> None:
         fact = self.fact(WEEKLY_SHOP_PICKS)

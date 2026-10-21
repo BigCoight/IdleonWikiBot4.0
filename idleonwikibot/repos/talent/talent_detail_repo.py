@@ -12,6 +12,7 @@ from idleonwikibot.models.talent.talent_detail import (
 from idleonwikibot.models.types import titlecase
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 
 class TalentDetailRepo(Repository[TalentDetail]):
@@ -38,7 +39,7 @@ class TalentDetailRepo(Repository[TalentDetail]):
     """
 
     sections = ("TalentIconNames", "TalentDescriptions")
-    category = "Talents"
+    place = Place("Talents")
 
     def build(self) -> None:
         spelled = {

@@ -8,12 +8,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.owl_upgrade import OwlUpgrade, upgrade_from_row
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.orion_upgrade_repo import POPPY_STARTS_AT
 
 
 class PoppyUpgradeRepo(Repository[OwlUpgrade]):
     sections = ("Owlz",)
-    category = "Worlds/7"
+    place = Place("Poppy")
 
     def build(self) -> None:
         rows = self.section()

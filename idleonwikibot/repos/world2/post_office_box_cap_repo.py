@@ -10,6 +10,7 @@ from idleonwikibot.facts.world7.table_rules import POST_OFFICE_RULES
 from idleonwikibot.models import formula
 from idleonwikibot.models.world2.post_office_box_cap import PostOfficeBoxCap
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
     MAX_LEVEL_COLUMN,
     PostOfficeBoxUpgradeRepo,
@@ -31,7 +32,7 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/2"
+    place = Place("Post Office")
 
     boxes: PostOfficeBoxUpgradeRepo
 

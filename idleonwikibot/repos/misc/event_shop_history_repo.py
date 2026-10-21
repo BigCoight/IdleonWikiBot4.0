@@ -21,6 +21,7 @@ from idleonwikibot.models.misc.event_shop_history import (
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 
 class EventShopHistoryRepo(Repository[EventShopHistory]):
@@ -40,7 +41,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
     """
 
     sections = (FACTS_SECTION, UPGRADES_SECTION)
-    category = "Events"
+    place = Place("Events")
 
     #: Where the history files are. The project's; a test points it elsewhere.
     history_root: ClassVar[Path | None] = None

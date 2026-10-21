@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.world1.orion_feather import OrionFeather
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class OrionFeatherRepo(Repository[OrionFeather]):
     sections = ("Owlz",)
-    category = "Worlds/1"
+    place = Place("Orion")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

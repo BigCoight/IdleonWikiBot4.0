@@ -40,6 +40,7 @@ from idleonwikibot.repos.overrides import (
     is_placeholder,
     sprite_sheets,
 )
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.registry import by_name
 from idleonwikibot.repos.version import Version
 
@@ -169,7 +170,7 @@ class _Naming:
 
 class AssetRepo(Repository[Asset]):
     sections = ("_assets",)
-    category = "Misc"
+    place = Place("Assets")
 
     item_details: ItemDetailRepo
     #: The other of the game's two id namespaces. 77 image filenames are a

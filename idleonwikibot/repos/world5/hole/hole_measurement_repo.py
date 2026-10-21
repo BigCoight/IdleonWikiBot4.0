@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.hole_measurement import HoleMeasurement
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The paid-in resource, the multiplying stat, the stat names, the bonus text
@@ -24,7 +25,7 @@ class HoleMeasurementRepo(Repository[HoleMeasurement]):
     """
 
     sections = (SECTION,)
-    category = "Worlds/5/Hole"
+    place = Place("The Caverns", "Measurements")
 
     def build(self) -> None:
         found = entries(self, COST_RESOURCES, STATS, STAT_NAMES, BONUSES, BASE_BONUSES)

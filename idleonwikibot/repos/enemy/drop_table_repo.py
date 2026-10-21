@@ -8,6 +8,7 @@ from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.drop_table import DropTable
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import drop_inserts
+from idleonwikibot.repos.places import Place
 
 #: Columns of a drop row. Chance comes before quantity, which is the opposite of
 #: the order they read in and the easiest thing here to get wrong.
@@ -47,7 +48,7 @@ class DropTableRepo(Repository[DropTable]):
     """
 
     sections = ("DropTables",)
-    category = "Enemies"
+    place = Place("Enemies")
 
     def build(self) -> None:
         tables: dict[str, DropTable] = {}

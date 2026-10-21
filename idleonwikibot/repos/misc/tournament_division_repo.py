@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.tournament_division import TournamentDivision
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The ``TournyStuff`` row naming the divisions, lowest first.
 NAMES = 13
@@ -22,7 +23,7 @@ class TournamentDivisionRepo(Repository[TournamentDivision]):
     """
 
     sections = ("TournyStuff",)
-    category = "Misc"
+    place = Place("Tournament")
 
     def build(self) -> None:
         for index, name in enumerate(self.section()[NAMES]):

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.dungeons.frog_part import FrogPart
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class FrogPartFacts(Repository[FrogPart]):
@@ -12,7 +13,7 @@ class FrogPartFacts(Repository[FrogPart]):
 
     See :mod:`facts.dungeons.frog_cauldron` for where each column is read.
     """
-    category = "Dungeon"
+    place = Place("Dungeons")
 
     def build(self) -> None:
         found = self.fact(FROG_CAULDRON)

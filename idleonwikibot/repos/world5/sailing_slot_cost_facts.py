@@ -8,6 +8,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world5.sailing_slot_cost import SailingSlotCost
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "NewCaptBoatSlot"
 
@@ -24,7 +25,7 @@ class SailingSlotCostFacts(Repository[SailingSlotCost]):
     A slot is bought once ``Sailing[1][0]``, the gold bars held, is at least the
     cost, so each cost is the rule's value rounded up.
     """
-    category = "Worlds/5"
+    place = Place("Sailing")
 
     def build(self) -> None:
         rules = self.rules(SAILING_RULES)

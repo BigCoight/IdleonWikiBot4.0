@@ -22,6 +22,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world4.lab_rotation import LabRotation
+from idleonwikibot.repos.places import Place
 
 SLOT = "this._GenINFO[102][i]"
 
@@ -63,5 +64,5 @@ LAB_ROTATION = Fact(
         record=_record,
     ),
     gives=LabRotation,
-    publish=OneRow("lab_rotation", category="Worlds/4"),
+    publish=OneRow("lab_rotation", place=Place("Laboratory")),
 )

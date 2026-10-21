@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world7.tome_epilogue_bonus import TomeEpilogueBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import is_placeholder
+from idleonwikibot.repos.places import Place
 
 #: The entries of `Spelunky` holding the bonuses: the text, and the two numbers
 #: joined by `DELIMITER`. The game's own logic annotates both `LoreEpiBon`.
@@ -22,7 +23,7 @@ class TomeEpilogueBonusRepo(Repository[TomeEpilogueBonus]):
     """
 
     sections = ("Spelunky",)
-    category = "Worlds/7"
+    place = Place("Tome Epilogue")
 
     def build(self) -> None:
         section = self.section()

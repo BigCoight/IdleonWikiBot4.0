@@ -6,6 +6,7 @@ from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models.world7.menagerie import MenagerieRank
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 from idleonwikibot.repos.world7.menagerie_rules import (
     BOOSTS,
@@ -28,7 +29,7 @@ class MenagerieRankRepo(Repository[MenagerieRank]):
     listed each rank takes its Shells.
     """
 
-    category = "Worlds/7"
+    place = Place("Luminous Menagerie")
     source = "derived"
 
     unlocks: MenagerieUnlockRepo

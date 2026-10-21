@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.item.vendor_buy_price import VENDOR_BUY_PRICE
 from idleonwikibot.models.item.vendor_price import VendorPrice
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "price"
@@ -16,7 +17,7 @@ class VendorPriceFacts(Repository[VendorPrice]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Item"
+    place = Place("Vendors")
 
     def build(self) -> None:
         fact = self.fact(VENDOR_BUY_PRICE)

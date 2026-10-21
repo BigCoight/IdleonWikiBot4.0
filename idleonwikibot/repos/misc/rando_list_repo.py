@@ -24,6 +24,7 @@ from typing import Any
 from idleonwikibot.models.misc.rando_list import RandoList
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: Fraction of an entry's recorded sample that must still be present for the name
 #: to be considered correct. Two of three elements surviving is a normal patch;
@@ -40,7 +41,7 @@ class RandoListRepo(Repository[RandoList]):
     """
 
     sections = ("RANDOlist",)
-    category = "Misc"
+    place = Place("Game Lists")
 
     #: Override stem holding this section's names. One file per section, because
     #: the names are unrelated and a single file would make an index ambiguous.

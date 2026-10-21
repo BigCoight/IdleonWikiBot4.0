@@ -42,6 +42,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.never_shown import NeverShown
 from idleonwikibot.repos.overrides import is_placeholder
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.reads import Reads, note_fact, note_repository, recording
 from idleonwikibot.repos.version import Version
 
@@ -83,8 +84,10 @@ class Repository[T: Model](ABC):
     #: the new one when it is too low.
     section_prefix: typing.ClassVar[str | None] = None
 
-    #: Where the exported JSON for this repository lives, e.g. ``"Worlds/6"``.
-    category: typing.ClassVar[str] = "Misc"
+    #: The system (and subsystem) this repository belongs to, which also says
+    #: where the export files it: ``Place("Sneaking")`` is ``World 6/Sneaking``.
+    #: ``overrides/layout/places.toml`` says which area each system is in.
+    place: typing.ClassVar[Place | None] = None
 
     #: Whether the TypeScript export keys entries by name rather than by position.
     #: Stated per repository, rather than decided by whether one happens to have
@@ -592,7 +595,7 @@ def _reads_a_fact(cls: type) -> bool:
 _NOT_DEPENDENCIES = {
     "sections",
     "section_prefix",
-    "category",
+    "place",
     "ts_keyed",
     "names_from",
     "row_path",

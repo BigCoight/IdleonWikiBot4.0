@@ -40,6 +40,7 @@ from idleonwikibot.models.misc.killroy_skull_shop_offer import (
 )
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import readable
 
 DESCRIPTION, PRICE, DROPS, REWARD, QUANTITY = range(5)
@@ -87,7 +88,7 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
     """
 
     sections = ("SkullShopDesc",)
-    category = "Misc"
+    place = Place("Killroy", "Skull Shop")
     facts_optional = True
 
     def build(self) -> None:

@@ -7,6 +7,7 @@ import string
 from idleonwikibot.models.misc.star_chart_constellation import StarChartConstellation
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import maps_per_world
+from idleonwikibot.repos.places import Place
 
 #: A padding row: every column is the game's blank.
 BLANK = "_"
@@ -26,7 +27,7 @@ class StarChartConstellationRepo(Repository[StarChartConstellation]):
     """
 
     sections = ("StarQuests",)
-    category = "Misc"
+    place = Place("Star Signs")
 
     def build(self) -> None:
         per_world = maps_per_world()

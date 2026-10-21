@@ -7,6 +7,7 @@ from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.models.arcade.arcade_bonus_cost import ArcadeBonusCost
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 RULE = "ArcadeCost"
 
@@ -26,7 +27,7 @@ class ArcadeBonusCostRepo(Repository[ArcadeBonusCost]):
     The rule reads the bonus's level at ``ArcadeUpg[bonus]`` and rounds each
     level's price, so the sum is of rounded prices.
     """
-    category = "Arcade"
+    place = Place("Arcade")
 
     bonuses: ArcadeBonusRepo
 

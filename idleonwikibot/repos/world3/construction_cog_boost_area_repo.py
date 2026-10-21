@@ -9,6 +9,7 @@ from idleonwikibot.models.world3.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: An offset is `[dx, dy]`.
 PAIR = 2
@@ -25,7 +26,7 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
     """
 
     sections = ("CogMatrices",)
-    category = "Worlds/3"
+    place = Place("Construction")
     facts_optional = True
 
     def build(self) -> None:

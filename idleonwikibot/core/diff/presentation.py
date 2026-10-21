@@ -61,6 +61,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos.places import folder_of
 
 #: What every repository class in this project is called at the end of its name.
 #: Dropped from a qualifier, because the answer a reader wants is `Companion`
@@ -428,7 +429,7 @@ def style_of(repo: type[Repository[Any]]) -> RowStyle:
     """One repository's presentation, derived from its model and its overrides."""
     model = repo.model_class()
     return replace(
-        style_of_model(model, title_of(repo.__name__, model.__name__), repo.category),
+        style_of_model(model, title_of(repo.__name__, model.__name__), folder_of(repo)),
         names=repo.key_namespace(),
     )
 

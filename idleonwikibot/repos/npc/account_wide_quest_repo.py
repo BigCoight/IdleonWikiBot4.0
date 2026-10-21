@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.npc.quest_meta import AccountWideQuest
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class AccountWideQuestRepo(Repository[AccountWideQuest]):
@@ -18,7 +19,7 @@ class AccountWideQuestRepo(Repository[AccountWideQuest]):
     """
 
     sections = ("AccountWideQuests",)
-    category = "Npc"
+    place = Place("Quests")
 
     def build(self) -> None:
         # A table a later patch added is empty in an earlier build, not a fault

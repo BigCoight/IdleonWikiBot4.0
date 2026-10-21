@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.misc.game_class import GameClass
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: The game's word for "no choice here", in the promotion table.
 NONE = "Na"
@@ -43,7 +44,7 @@ class GameClassRepo(Repository[GameClass]):
         "ClassFamilyBonusDISPorder",
     )
     columns_from = "ClassFamilyBonuses"
-    category = "Misc"
+    place = Place("Family Bonuses")
 
     def build(self) -> None:
         family = self.section("ClassFamilyBonuses")

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.item.statue import StatueData
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class StatueRepo(Repository[StatueData]):
     sections = ("StatueInfo",)
-    category = "Item"
+    place = Place("Statues")
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

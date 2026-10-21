@@ -9,6 +9,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry naming the totems, by its name in `overrides/tables/randolist.toml`.
 TOTEM_NAMES = "td_areas"
@@ -30,7 +31,7 @@ class WorshipTotemRepo(Repository[WorshipTotem]):
 
     sections = ("WorshipBASEinfos", "WorshipMapType")
     columns_from = "WorshipBASEinfos"
-    category = "Worlds/3"
+    place = Place("Worship")
 
     lists: RandoListRepo
     achievements: AchievementRepo

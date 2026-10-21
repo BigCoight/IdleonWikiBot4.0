@@ -7,10 +7,12 @@ Removed -> row (``Moai Head``) -> field -> the fields inside a field. **Every
 change is listed**: no row cap, no "...and N more". A system starts folded, so a
 long one costs a reader nothing until opened.
 
-**Gameplay only.** A system is a repository marked ``gameplay`` in
-``overrides/layout/changelog_systems.toml``. Code facts, server repositories and
-histories are never published; every other repository is marked one way or the
-other, and :func:`unmarked` lists any that is not (a test holds it at none).
+**Gameplay only.** A repository is published where its place is gameplay: not
+in the ``Plumbing`` area and not marked ``plumbing`` (``repos/places.py``).
+Code facts, server repositories and histories are never published. Areas are
+the places' areas, in ``overrides/layout/places.toml``'s order, and each
+system carries its place's system; :func:`unmarked` lists any repository
+without a place (a test holds it at none).
 
 **A repository that broke is held back, never published.** One that builds no
 rows on the new build, reads a code fact the build lacks, or runs a rule over a
@@ -73,6 +75,7 @@ from idleonwikibot.repos import overrides
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.subjects.shared import without_phrases
+from idleonwikibot.repos import places
 
 MODULE = changes.MODULE
 
@@ -82,9 +85,6 @@ BROKEN = re.compile(r"is not in _customblocks|is not bound")
 
 #: A field name that says its value may be a probability.
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
-
-#: A world's registry category, ``Worlds/5``.
-_WORLD = re.compile(r"^Worlds/(\d+)$")
 
 #: A game id: letters then a number (``GemQ20``, ``EquipmentNametag13``).
 _ID = re.compile(r"^[A-Za-z]+\d+[A-Za-z]?$")
@@ -117,11 +117,8 @@ def page_text(build: str) -> str:
 
 @dataclass(frozen=True)
 class Marking:
-    """The gameplay and plumbing lists, the area names and the readability rules."""
+    """The readability rules."""
 
-    gameplay: frozenset[str]
-    plumbing: frozenset[str]
-    areas: dict[str, str]
     readable: dict[str, dict[str, Any]]
     hidden: frozenset[str] = frozenset()
     hidden_patterns: tuple[re.Pattern[str], ...] = ()
@@ -154,9 +151,6 @@ def marking() -> Marking:
     """``changelog_systems.toml``, read once."""
     raw = overrides.load("changelog_systems")
     return Marking(
-        gameplay=frozenset(raw.get("gameplay", [])),
-        plumbing=frozenset(raw.get("plumbing", [])),
-        areas=dict(raw.get("areas", {})),
         readable={str(k): dict(v) for k, v in raw.get("readable", {}).items()},
         hidden=frozenset(raw.get("hide", {}).get("labels", [])),
         hidden_patterns=tuple(re.compile(one) for one in raw.get("hide", {}).get("patterns", [])),
@@ -180,32 +174,36 @@ def never_published(repository: type) -> str:
 
 
 def unmarked() -> list[str]:
-    """Every marking fault: a repository in neither list, in both, marked though
-    never published, or a listed name no repository has."""
-    mark = marking()
-    faults: list[str] = []
-    known = set()
-    for repository in all_repositories():
-        name = repository.__name__
-        known.add(name)
-        listed = (name in mark.gameplay) + (name in mark.plumbing)
-        why = never_published(repository)
-        if why and listed:
-            faults.append(f"{name} is marked but is never published ({why})")
-        elif not why and listed == 0:
-            faults.append(f"{name} is in neither gameplay nor plumbing")
-        elif listed == 2:
-            faults.append(f"{name} is in both gameplay and plumbing")
-    faults += [f"{name} is marked and no repository has that name" for name in sorted((mark.gameplay | mark.plumbing) - known)]
-    return faults
+    """Every repository the changelog cannot file: no place, or one
+    ``places.toml`` does not list."""
+    return places.faults(all_repositories())
 
 
-def area(category: str) -> str:
-    """The area a registry category is drawn under: ``Worlds/5`` is ``World 5``."""
-    if category in marking().areas:
-        return marking().areas[category]
-    found = _WORLD.match(category)
-    return f"World {found.group(1)}" if found else category or "General"
+@cache
+def gameplay() -> frozenset[str]:
+    """The repositories the changelog publishes: a gameplay place, and not
+    excluded by :func:`never_published`."""
+    return frozenset(
+        one.__name__
+        for one in all_repositories()
+        if not never_published(one) and places.place_of(one).gameplay
+    )
+
+
+def area(folder: str) -> str:
+    """The area an export folder is drawn under: ``World 5/The Caverns`` is ``World 5``."""
+    return folder.partition("/")[0] or "General"
+
+
+def _system(folder: str) -> str:
+    """The system an export folder names: ``World 5/The Caverns/The Bell`` is ``The Caverns``."""
+    return folder.split("/")[1] if folder.count("/") else ""
+
+
+def _in_order(areas: dict[str, list[dict[str, Any]]]) -> list[tuple[str, list[dict[str, Any]]]]:
+    """Areas in ``places.toml``'s order; one it does not list goes last."""
+    order = {one.name: at for at, one in enumerate(places.areas())}
+    return sorted(areas.items(), key=lambda one: order.get(one[0], len(order)))
 
 
 def held(
@@ -232,7 +230,7 @@ def held(
         new_rows: The same on the newer.
     """
     found: dict[str, str] = {}
-    for name in sorted(set(names) & marking().gameplay):
+    for name in sorted(set(names) & gameplay()):
         if not new_rows.get(name):
             found[name] = f"builds no rows on {new_label}"
             continue
@@ -581,7 +579,7 @@ def data_page(
     arrived: frozenset[str] = frozenset(),
     names: Names = UNRESOLVED,
 ) -> Built:
-    """The build's data page: areas in registry order, each holding its systems.
+    """The build's data page: areas in ``places.toml``'s order, each holding its systems.
 
     A system the newer build brings is marked ``arrived`` and leads its area.
 
@@ -592,18 +590,20 @@ def data_page(
         arrived: The repositories with no rows on the older build.
     """
     repos = {one.name: one for one in diff.repos}
-    gameplay = marking().gameplay
+    published = gameplay()
     areas: dict[str, list[dict[str, Any]]] = {}
     undecided: set[str] = set()
     count = 0
     for page in pages.data:
-        if page.slug not in gameplay or page.slug in held_back or page.slug not in repos:
+        if page.slug not in published or page.slug in held_back or page.slug not in repos:
             continue
         drawn = system(page, repos[page.slug], undecided, export, pictures, names)
         if drawn is None:
             continue
         if page.slug in arrived:
             drawn["arrived"] = True
+        if _system(page.category):
+            drawn["place"] = _system(page.category)
         areas.setdefault(area(page.category), []).append(drawn)
         count += 1
     for systems in areas.values():
@@ -613,7 +613,7 @@ def data_page(
             "_generated": {"from": pages.new_version},
             "old": pages.old_version,
             "new": pages.new_version,
-            "areas": [{"name": name, "systems": systems} for name, systems in areas.items()],
+            "areas": [{"name": name, "systems": systems} for name, systems in _in_order(areas)],
         },
         held=dict(held_back),
         undecided=sorted(undecided),

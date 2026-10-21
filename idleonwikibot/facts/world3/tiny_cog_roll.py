@@ -22,6 +22,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Named
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
+from idleonwikibot.repos.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -58,5 +59,5 @@ TINY_COG_ROLL = Fact(
         record=_record,
     ),
     gives=TinyCogRoll,
-    publish=OneRow("tiny_cogs", category="Worlds/3"),
+    publish=OneRow("tiny_cogs", place=Place("Construction")),
 )

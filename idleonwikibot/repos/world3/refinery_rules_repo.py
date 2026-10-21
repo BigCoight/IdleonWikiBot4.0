@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.world3.refinery_rules import RefineryRules
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.places import Place
 
 #: The one row.
 ONLY = "refinery"
@@ -20,7 +21,7 @@ class RefineryRulesRepo(Repository[RefineryRules]):
     """
 
     sections = ("RANDOlist",)
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         self.add(

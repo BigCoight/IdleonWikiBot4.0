@@ -10,6 +10,7 @@ from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.misc.companion_food import CompanionFood
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
+from idleonwikibot.repos.places import Place
 
 #: The banner option, and the screen's tier for each banner, as the rules read them.
 SCREEN = 'PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577")._GenINFO'
@@ -25,7 +26,7 @@ class CompanionFoodFacts(Repository[CompanionFood]):
     The tiers are the ones the cost rule's chains name: five for Legacy, four
     for the other banner.
     """
-    category = "Misc"
+    place = Place("Pets")
 
     def build(self) -> None:
         found = self.fact(COMPANION_FOOD)

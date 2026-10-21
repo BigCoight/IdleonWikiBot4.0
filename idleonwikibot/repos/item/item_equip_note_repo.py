@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.item.item_equip_note import ItemEquipNote
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.places import Place
 
 
 class ItemEquipNoteRepo(Repository[ItemEquipNote]):
@@ -21,7 +22,7 @@ class ItemEquipNoteRepo(Repository[ItemEquipNote]):
     """
 
     sections = ("ItemEquipDesc",)
-    category = "Item"
+    place = Place("Items")
     names_from = NameSource.ITEM
 
     def build(self) -> None:

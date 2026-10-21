@@ -56,6 +56,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, canonical_of, occurrence
 from idleonwikibot.facts.shapes.holes import Code, Int, Number
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
+from idleonwikibot.repos.places import Place
 
 #: The first band's item, which anchors the chain.
 FIRST = "EquipmentHats21"
@@ -249,5 +250,5 @@ LEVEL_UP_GIFT = Fact(
     about="what the Level Up Gift bubble drops, on which roll and under which conditions",
     read=read_level_up_gift,
     gives=AlchemyLevelUpGift,
-    publish=OneRow("alchemy", category="Worlds/2"),
+    publish=OneRow("alchemy", place=Place("Alchemy")),
 )

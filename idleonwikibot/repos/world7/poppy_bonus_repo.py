@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.models.world7.poppy_bonus import PoppyBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.orion_bonus_repo import PANEL
 
 #: The `Owlz` rows holding Poppy's bonuses. The panel draws rows 9 to 16: row 9
@@ -21,7 +22,7 @@ class PoppyBonusRepo(Repository[PoppyBonus]):
     """
 
     sections = ("Owlz",)
-    category = "Worlds/7"
+    place = Place("Poppy")
     facts_optional = True
 
     def build(self) -> None:

@@ -7,6 +7,7 @@ from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_heart import BreedingHeart
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_real
+from idleonwikibot.repos.places import Place
 
 MULTI, HEART = "2ndMulti", "heart"
 
@@ -33,7 +34,7 @@ class BreedingHeartFacts(Repository[BreedingHeart]):
     least multiplier whose heart is at least the row's, then the least
     breedability whose multiplier is at least that.
     """
-    category = "Worlds/4"
+    place = Place("Breeding")
 
     def build(self) -> None:
         rules = self.rules(BREEDING_RULES)

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.equinox_upgrade_max import EQUINOX_UPGRADE_MAX
 from idleonwikibot.models.equinox.equinox_upgrade import EquinoxUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class EquinoxUpgradeRepo(Repository[EquinoxUpgrade]):
@@ -16,7 +17,7 @@ class EquinoxUpgradeRepo(Repository[EquinoxUpgrade]):
     """
 
     sections = ("DreamUpg",)
-    category = "Misc/Equinox"
+    place = Place("Equinox")
     facts_optional = True
 
     def build(self) -> None:

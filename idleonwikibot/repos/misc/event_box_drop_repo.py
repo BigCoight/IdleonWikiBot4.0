@@ -6,6 +6,7 @@ from idleonwikibot.facts.misc.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.models.misc.event_box_drop import EventBoxDrop
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
+from idleonwikibot.repos.places import Place
 
 
 class EventBoxDropRepo(Repository[EventBoxDrop]):
@@ -15,7 +16,7 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
     `RunningEventFacts`'s names; a name the build does not give is reported and
     the item left empty.
     """
-    category = "Events"
+    place = Place("Events")
 
     running: RunningEventFacts
 

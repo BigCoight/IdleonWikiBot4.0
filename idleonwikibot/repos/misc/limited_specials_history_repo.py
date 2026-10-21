@@ -16,6 +16,7 @@ from idleonwikibot.models.misc.limited_specials_period import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 #: An offer's identity within a lineup: its slot and the item it hands over.
 type Offer = tuple[int, str]
@@ -40,7 +41,7 @@ class LimitedSpecialsHistoryRepo(Repository[LimitedSpecialsPeriod]):
     """
 
     sections = (SECTION,)
-    category = "Misc"
+    place = Place("Gem Shop")
 
     #: Where the history files are. The project's; a test points it elsewhere.
     history_root: ClassVar[Path | None] = None

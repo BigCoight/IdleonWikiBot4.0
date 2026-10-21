@@ -5,12 +5,13 @@ from __future__ import annotations
 from idleonwikibot.facts.world3.basic_cog_roll import BASIC_COG_ROLL
 from idleonwikibot.models.world3.basic_cog import BasicCogBody, BasicCogTier
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 
 
 class BasicCogTierRepo(Repository[BasicCogTier]):
     """``_customblocks.basic_cog_roll``'s tiers, keyed by tier from 0, named as `BoostCogTierRepo` names them."""
-    category = "Worlds/3"
+    place = Place("Construction")
 
     names: BoostCogTierRepo
 
@@ -31,7 +32,7 @@ class BasicCogBodyFacts(Repository[BasicCogBody]):
     The broken body shares its name with ``A0``: the cog naming reads the
     code's fifth and sixth characters, which are ``A0`` in both.
     """
-    category = "Worlds/3"
+    place = Place("Construction")
 
     def build(self) -> None:
         found = self.fact(BASIC_COG_ROLL)

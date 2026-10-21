@@ -12,6 +12,7 @@ from idleonwikibot.models.world7.royal_statue import RoyalStatue
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import readable
 
 #: The entries of `Research` read in step.
@@ -37,7 +38,7 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
     """
 
     sections = ("Research",)
-    category = "Worlds/7"
+    place = Place("Royal Statues")
 
     def build(self) -> None:
         found = in_step(self, "Research", DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL)

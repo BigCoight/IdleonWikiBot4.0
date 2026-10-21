@@ -19,6 +19,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world7.menagerie_ladles import MenagerieLadles
+from idleonwikibot.repos.places import Place
 
 
 def _record(holes: dict[str, Any]) -> Record:
@@ -39,5 +40,5 @@ MENAGERIE_LADLES = Fact(
         record=_record,
     ),
     gives=MenagerieLadles,
-    publish=OneRow("menagerie", category="Worlds/7"),
+    publish=OneRow("menagerie", place=Place("Luminous Menagerie")),
 )

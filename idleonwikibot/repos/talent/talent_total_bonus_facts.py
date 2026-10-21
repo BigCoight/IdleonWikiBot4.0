@@ -5,13 +5,14 @@ from __future__ import annotations
 from idleonwikibot.facts.misc.talent_total_bonus import TALENT_TOTAL_BONUS
 from idleonwikibot.models.talent.talent_bonus_rule import TalentTotalBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class TalentTotalBonusFacts(Repository[TalentTotalBonus]):
     """The ``talent_total_bonus`` code fact, keyed by the talent's id. A build extracted before the fact
     existed holds nothing here."""
 
-    category = "Talents"
+    place = Place("Talents")
     facts_optional = True
 
     def build(self) -> None:

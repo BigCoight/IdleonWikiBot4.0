@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world2.tier_chains import SAILING_CHEST_TIERS
 from idleonwikibot.models.world5.sailing_chest_tier import SailingChestTier
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class SailingChestTierFacts(Repository[SailingChestTier]):
@@ -14,7 +15,7 @@ class SailingChestTierFacts(Repository[SailingChestTier]):
     less the rarer tier's, and ``1`` less the last threshold for the tier every
     other draw gets.
     """
-    category = "Worlds/5"
+    place = Place("Sailing")
 
     def build(self) -> None:
         found = self.fact(SAILING_CHEST_TIERS)

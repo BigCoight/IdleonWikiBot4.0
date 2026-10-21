@@ -27,6 +27,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import HoleRefused, Int
 from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.places import Place
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,5 +85,5 @@ PET_MART_RULES = Fact(
         record=_record,
     ),
     gives=PetMartRulesRecord,
-    publish=OneRow("rules", category="Misc"),
+    publish=OneRow("rules", place=Place("Pet Mart")),
 )

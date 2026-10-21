@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.talent_library_vip import TalentLibraryVip
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.places import Place
 
 #: The `RANDOlist` entry holding each book's membership threshold, by its name
 #: in `overrides/tables/randolist.toml`.
@@ -24,7 +25,7 @@ class TalentLibraryVipRepo(Repository[TalentLibraryVip]):
     randolist: RandoListRepo
     sections = ("TalentOrder", "TalentIconNames")
     columns_from = "TalentOrder"
-    category = "Misc"
+    place = Place("Talent Book Library")
 
     def build(self) -> None:
         thresholds = self.randolist.elements(THRESHOLDS)

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.coral_kid_swaps import CORAL_KID_SWAPS
 from idleonwikibot.models.world7.coral_kid_swap import CoralKidSwap
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 class CoralKidSwapFacts(Repository[CoralKidSwap]):
@@ -13,7 +14,7 @@ class CoralKidSwapFacts(Repository[CoralKidSwap]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    category = "Worlds/7"
+    place = Place("Coral Reef", "Coral Kid")
 
     def build(self) -> None:
         found = self.fact(CORAL_KID_SWAPS)

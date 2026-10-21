@@ -55,6 +55,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occu
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import climb, number_of, read_on
 from idleonwikibot.models.enemy.enemy_rules import EnemyRules
+from idleonwikibot.repos.places import Place
 
 NUMBER = Number(-1e12, 1e12)
 COUNT = Int(0, 10**6)
@@ -317,5 +318,5 @@ ENEMY_RULES = Fact(
     about="the damage a monster deals, crystal and player-scaled monster stats, the ninja-hat drops, and drops handed over by code",
     read=read_enemy_rules,
     gives=EnemyRules,
-    publish=OneRow("enemies", category="Enemies"),
+    publish=OneRow("enemies", place=Place("Enemies")),
 )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.weeklyboss.weekly_boss import WeeklyBoss
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 
 #: The three columns holding indices into `WeeklyTASK`.
@@ -19,7 +20,7 @@ class WeeklyBossRepo(Repository[WeeklyBoss]):
     """
 
     sections = ("WeeklyBOSS",)
-    category = "Misc/WeeklyBoss"
+    place = Place("Weekly Battles")
 
     tasks: WeeklyTaskRepo
 
