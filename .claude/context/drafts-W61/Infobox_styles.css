@@ -111,8 +111,10 @@
 .ib-new .portable-infobox .pi-horizontal-group-item + .pi-horizontal-group-item {
 	border-left: 1px solid var(--contrast-3) !important;
 }
+/* Seven columns share the box's 270 px: a value is drawn small and flush. */
 .ib-new .portable-infobox td.pi-horizontal-group-item {
-	font-size: 0.9em;
+	padding: 4px 0 !important;
+	font-size: 0.8em;
 }
 
 /* On a phone the box takes the column's width, above the text. */
