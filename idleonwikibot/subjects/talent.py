@@ -175,17 +175,17 @@ def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
                     found.setdefault(key, set()).add((stat.name, slot, through))
     out: dict[int, list[dict[str, Any]]] = {}
     for talent, entries in found.items():
-        rows: list[tuple[int, str, dict[str, Any]]] = []
+        rows: list[tuple[int, str, int, dict[str, Any]]] = []
         for name, slot, through in entries:
             if slot == 0:
-                rows.append((0, name, {"stat": name, "enhancement": True}))
+                rows.append((0, name, 0, {"stat": name, "enhancement": True}))
             elif through < 0:
-                rows.append((0, name, {"stat": name, "bonus": slot}))
+                rows.append((0, name, slot, {"stat": name, "bonus": slot}))
             else:
                 level = _enhancer_level(source, talent, thresholds[through].bonus)
-                rows.append((level, name, {"stat": name, "bonus": slot,
+                rows.append((level, name, slot, {"stat": name, "bonus": slot,
                                            "tier": {"talent": names.get(through, str(through)), "level": level}}))
-        out[talent] = [row for _level, _name, row in sorted(rows, key=lambda one: (one[0], one[1]))]
+        out[talent] = [row for *_order, row in sorted(rows, key=lambda one: one[:3])]
     return out
 
 

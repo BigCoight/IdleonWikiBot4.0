@@ -103,3 +103,10 @@ def test_every_tier_names_an_enhanced_talent_and_no_text_holds_a_mark(builds: li
         assert tiers
         assert all(tier["talent"] in enhanced and tier["level"] > 0 for tier in tiers)
         assert not [row["name"] for row in rows if any(one in row["enhancement"] for one in ENHANCEMENT_MARKS)]
+
+
+def test_a_stat_both_bonuses_add_to_lists_bonus_1_first(builds: list[Source]) -> None:
+    for source in builds:
+        for row in talent_rows(source):
+            plain = [(feed["stat"], feed["bonus"]) for feed in row.get("feeds", []) if "tier" not in feed and "bonus" in feed]
+            assert plain == sorted(plain)
