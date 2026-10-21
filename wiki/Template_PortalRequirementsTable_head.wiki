@@ -1,0 +1,19 @@
+<includeonly>
+{|class="wikitable mw-collapsible {{#if:{{{collapsed|}}}|mw-collapsed|}}"
+|+class="nowrap" |{{{title|Table Title}}}
+!Area
+!Targets
+!Amount
+!Characters
+!Portal Requirements
+!Portal Areas
+</includeonly><noinclude><pre>
+Usage:
+{{PortalRequirementsHeader/head
+|title=example
+|collapsed=y (if set, the table will be collapsed by default)
+}}
+
+To end the table, add "|}" after the final row.</pre>
+[[Category:Table templates]]
+</noinclude>

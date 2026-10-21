@@ -11,7 +11,8 @@ calculator takes any level.
 
 A source read by one of the game's owned-or-not calls (``OWNED``: an Event
 Shop item, a super bit, an Emporium upgrade, a Menagerie unlock, a lore
-chapter, a Gambit milestone) counts 1 when owned, so it adds its multiplier. Any other source the
+chapter, an Equinox cloud) counts 1 when owned, so it adds its multiplier. A Gambit bonus adds
+its row's value, and has no top where the value grows with the Gambit points. Any other source the
 flow draws with no amount has no known top.
 """
 
@@ -28,6 +29,7 @@ from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import top_tier_times
+from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
 #: The fields a row holds its most levels in, as the export writes them.
@@ -36,7 +38,7 @@ MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
 #: The calls that answer 1 when the player owns the thing and 0 otherwise, by block and key.
 OWNED = frozenset({
     ("Summoning", "EventShopOwned"), ("GamingStatType", "SuperBitType"), ("Ninja", "EmporiumBonus"),
-    ("MenagerieStuff", "UnlockOwned"), ("Spelunk", "DoWeHaveLoreN1"), ("Holes", "GambitBonuses"),
+    ("MenagerieStuff", "UnlockOwned"), ("Spelunk", "DoWeHaveLoreN1"), ("Dreamstuff", "CloudBonus"),
 })
 
 #: An owned-or-not source the bonus flow names nowhere: its system, the page it lives on, and the
@@ -97,6 +99,14 @@ def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> di
     elif curve and curve.get("kind") == "decay":
         out["approaches"] = curve["x1"] * times
         out["most"] = out["approaches"]
+    elif entry.get("repository") == "GambitBonusRepo":
+        gambit = source.repo(GambitBonusRepo).get(entry["key"])
+        if gambit is None or gambit.grows_with_points:
+            out["grows"] = "Gambit Points"
+            out["most"] = None
+        else:
+            out["fixed"] = gambit.value * times
+            out["most"] = out["fixed"]
     elif owned and not curve:
         out["fixed"] = times
         out["most"] = times

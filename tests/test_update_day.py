@@ -100,7 +100,7 @@ def test_the_sandbox_pass_writes_only_inside_the_sandbox_and_records_it(tmp_path
     wiki = FakeWiki()
     plan = _plan([publish.Draft("Module:Tome/data.json", '{"a": 1}', None, json=True)])
     record = publish.write_sandbox(wiki, plan, tmp_path)  # type: ignore[arg-type]
-    assert wiki.edits == ["User:Bot/sandbox/1.22/Module:Tome/data.json", "User:Bot/sandbox/1.22/Changes/Subjects"]
+    assert wiki.edits == ["User:Bot/sandbox/1.22/Module:Tome/data.json (laid out)", "User:Bot/sandbox/1.22/Changes/Subjects"]
     assert record["pages"] == {"Module:Tome/data.json": publish.digest('{"a": 1}')}
     assert publish.load_record("1.22", "subjects", tmp_path) == record
 

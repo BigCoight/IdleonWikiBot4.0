@@ -70,7 +70,12 @@ RULES = {
     "Divinity.BlessingMaxLV": ("Divinity", "BlessingMaxLV"),
     "FarmingStuffs.LandRank5thColumnMaxLV": ("FarmingStuffs", "LandRank5thColumnMaxLV"),
     "GamingStatType.MaxSnailLV": ("GamingStatType", "MaxSnailLV"),
+    "FarmingStuffs.ExoticPurchasesAllowed": ("FarmingStuffs", "ExoticPurchasesAllowed"),
 }
+
+#: ``Gambit_SummoningDoublersLeft``: the doublers a player holds, less those in use; the sum has no base.
+DOUBLERS = InBranch("Holes2", "Gambit_SummoningDoublersLeft", Pieces(
+    ("max(0, round($sum - $_))",), holes={"sum": SUM}))
 
 
 #: ``MarketMaxLV``: the exempt upgrades, and the grid square that raises the rest.
@@ -171,6 +176,7 @@ def _record(parts: dict[str, Any]) -> Record:
         FactNotFound: If a rule has no base or no source.
     """
     market, column, vault = parts.pop("market"), parts.pop("column"), parts.pop("vault")
+    doublers = parts.pop("doublers")["sum"]
     towers = _towers(parts.pop("towers"), parts.pop("mastery"))
     rules: dict[str, Any] = {}
     for rule, read in parts.items():
@@ -182,6 +188,10 @@ def _record(parts: dict[str, Any]) -> Record:
             "sources": [{**one["call"], "times": one.get("times", 1),
                          **({"cap": one["cap"]} if "cap" in one else {})} for one in held["terms"]],
         }
+    if doublers["base"] is not None or not doublers["terms"]:
+        raise FactNotFound("Gambit_SummoningDoublersLeft is not a sum of sources")
+    rules["Holes2.Gambit_SummoningDoublersLeft"] = {"base": 0, "sources": [
+        {**one["call"], "times": one.get("times", 1)} for one in doublers["terms"]]}
     rules["FarmingStuffs.LandRank5thColumnMaxLV"]["every"] = column["every"]
     rules["FarmingStuffs.MarketMaxLV"] = {
         "base": None,
@@ -204,7 +214,7 @@ MAX_LEVEL_RULES = Fact(
     read=Join({
         **{rule: InBranch(block, key, Pieces(("round($sum)",), holes={"sum": SUM}))
            for rule, (block, key) in RULES.items()},
-        "market": MARKET, "column": COLUMN, "vault": VAULT, "towers": TOWERS, "mastery": MASTERY,
+        "market": MARKET, "column": COLUMN, "vault": VAULT, "doublers": DOUBLERS, "towers": TOWERS, "mastery": MASTERY,
     }, record=_record),
     gives=MaxLevelRules,
     publish=OneRow("max_level_rules", place=Place("Rules")),

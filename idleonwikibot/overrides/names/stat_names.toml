@@ -833,3 +833,7 @@ name = "Remote Trap Collection"
 [[stat]]
 rule = "MenagerieStuff.LumiGainRate"
 name = "Lumi Gains"
+
+[[stat]]
+rule = "GoldFoodBonuses.GfoodBonusMULTI"
+name = "Golden Food Bonus"

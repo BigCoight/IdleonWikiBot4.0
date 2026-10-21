@@ -55,7 +55,7 @@ _FUNCTIONS: dict[str, Callable[..., float]] = {
 #: reader for once: a page that publishes a formula naming one draws its box.
 PAGE_INPUTS = ("promotion", "crownmulti", "masterySalty", "masterySpicy", "masterySweet", "masterySour",
                "masterySavory", "masteryLadles", "masteryCookingLv", "masteryCakeLv", "masteryRibbons",
-               "masteryRank")
+               "masteryRank", "gambitPoints", "divinityPts", "activeKills", "timeElapsed", "transmuteLevel")
 
 #: Sums longer than this are refused, as the gadget refuses them (NaN).
 MOST_LEVELS = 1_000_000

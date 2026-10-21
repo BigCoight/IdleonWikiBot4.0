@@ -11,6 +11,8 @@
 - **Battles** (`SummoningBattleRepo`, `MonsterRepo`): every opponent a stone
   fields, by its position in the game's lists (``at``): its name, the monster it fields (by name), the winner bonus a win
   raises and by how much, and its difficulty.
+- **Doublers** (``max_levels``, :mod:`core.wiki.max_levels`): every source of the
+  Summoning Doublers a player holds, and what each gives.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -27,6 +30,9 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world6.summoning_stone_repo import SummoningStoneRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
+
+#: The Summoning Doublers a player holds, as the bonus flow names the rule.
+DOUBLERS = "Holes2.Gambit_SummoningDoublersLeft"
 
 #: The game's highest level for an upgrade that has none.
 NO_HIGHEST_LEVEL = 9999
@@ -99,6 +105,7 @@ class Summoning(Subject):
     upgrades = Table("_upgrades_rows", key="position", notes=False)
     stones = Table("_stones_rows", key="stone", notes=False)
     battles = Table("_battles_rows", key="name", notes=False)
+    max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
 
     @functools.cached_property
     def _built(self) -> dict[str, Any]:
@@ -117,3 +124,10 @@ class Summoning(Subject):
 
     def _battles_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["battles"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def max_level_values(self) -> dict[str, Any]:
+        """Every source of the Summoning Doublers (:mod:`core.wiki.max_levels`)."""
+        return {"doublers": max_level(self.source, DOUBLERS)}

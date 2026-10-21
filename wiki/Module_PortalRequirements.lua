@@ -33,6 +33,8 @@ layout.world = {
         },
         { kind = 'plain', field = 'skillname' },
         { kind = 'plain', id = 'mobAmount', field = 'mob_amount' },
+        { kind = 'plain', id = 'characters', field = 'characters' },
+        { kind = 'plain', id = 'charactersTo', field = 'characters_to' },
         { kind = 'list', id = 'portalreqs', field = 'reqs', each = { kind = 'plain' }, sep = ',' },
         { kind = 'list', id = 'portalareas', field = 'leads', each = { kind = 'plain' }, sep = ',' },
     },

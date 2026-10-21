@@ -29,7 +29,7 @@ The first name is the subject, the second the table. A call can add these option
 |-
 | <code>caption=</code> || Replaces the table's caption.
 |-
-| <code>collapsed=yes</code> || Starts the table folded.
+| <code>collapsed=yes</code> || Starts the table folded. <code>collapsed=no</code> starts it open, even where its module folds it. Works on every call that draws a table through GameTable, a module's own function too (<code><nowiki>{{#invoke:Caverns|villagerExp|villager=Kaipu|from=2|to=61|collapsed=yes}}</nowiki></code>).
 |-
 | <code>columns=a,b,c</code> || Draws only these columns (by id), in this order.
 |-
@@ -189,6 +189,28 @@ These need the GameCalculator gadget, which loads by itself on a page with a lev
 
 === Notes ===
 A table reads the notes page the data page names. A layout may name another: <code>notes = { page = 'Data:Breeding Notes', template = 'TableNote' }</code>.
+
+A table whose data page and layout name none reads <code>Data:&lt;Subject&gt; Notes</code>, the subject's words spaced (<code>FriendBonuses</code>: <code>Data:Friend Bonuses Notes</code>), with [[Template:TableNote]]. A note's arguments:
+
+{| class="wikitable"
+! Argument !! What it does
+|-
+| <code>1</code> || The table (as the notes page or the article's call names it). Required.
+|-
+| <code>2</code> || The row, by its key: the name as the game spells it, or its number. Required.
+|-
+| any column's id || Shown instead of that cell: the title (<code>name=</code>), the picture, a value, a date.
+|-
+| <code>&lt;column&gt;_tip</code> || A tooltip on that cell (<code>name_tip=</code>).
+|-
+| <code>note</code> || The Notes cell where the table has one; otherwise a note under the row's first cell.
+|-
+| <code>hide</code> || <code>yes</code> leaves the row out of the table; its data stays.
+|-
+| <code>row</code> || Attributes on the row itself (<code>row=style="opacity:0.6"</code>).
+|-
+| row <code>before &lt;row&gt;</code> with <code>raw=</code> || A row of your own wikitext drawn before that row.
+|}
 
 === Boards ===
 A board draws each row as a card at its place on a grid, as the game shows it. Give a layout <code>board = true</code> and:
@@ -419,6 +441,10 @@ A section's anchor is its <code>id</code>, else its name's, so a link to a group
 | <code>T.levelGroup(spec)</code> || A level box with the text it drives: <code>name</code>, <code>maxLevel</code>, <code>minLevel</code>, <code>digits</code>, <code>placeholder</code>, <code>body</code>.
 |-
 | <code>T.pageInput(spec)</code> || A number box the page's formulas read by name: <code>name</code>, <code>label</code>, <code>min</code>, <code>max</code>.
+|-
+| <code>T.formulaField(spec)</code> || A value the calculator works out from a formula reading the page's inputs: <code>id</code>, <code>formula</code>, <code>format</code> (<code>game</code> by default), <code>nan</code> (shown where the formula is NaN), <code>shown</code>, <code>label</code>.
+|-
+| <code>T.calculator(spec)</code> || A box for each of the page's own inputs (<code>{ name, label, min, max }</code>) and each output worked out from them (<code>{ label, formula, format, after }</code>); <code>name</code> keeps its ids apart from another calculator's.
 |}
 
 == Styling ==

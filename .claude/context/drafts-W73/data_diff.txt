@@ -1,0 +1,178 @@
+== Module:Beanstalk/data.json  live from 1.22
+== Module:Bonuses/data.json  live from 1.23
+  key bonuses: changed
+  key stats: changed
+== Module:Caverns/data.json  live from 1.22
+  table bellActions: rows removed ['Clean', 'Ping', 'Renew', 'Ring']
+  table bellActions: rows added ['Cleaning the Bell', 'Pinging the Bell', 'Renewing the Bell', 'Ringing the Bell']
+  table gambit fields: ["bonus", "grows", "note", "points", "text", "value"] -> ["atPoints", "bonus", "grows", "note", "points", "text", "value"]
+  table gambit row 0: atPoints: null -> "ifless(gambitPoints, 3000, 0, max(1, ceil(log(max(gambitPoints, 1)) / 0.6931471805599453 - 8 + (log(max(gambitPoints, 1)) / 2.30259 - 1))))"
+  table gambit row 1: atPoints: null -> "ifless(gambitPoints, 5024, 0, log(max(gambitPoints, 1)) / 2.30259)"
+  table gambit row 10: atPoints: null -> "ifless(gambitPoints, 334827.6442326948, 0, 1)"
+  table gambit row 11: atPoints: null -> "ifless(gambitPoints, 489985.8405622638, 0, 25 * (log(max(gambitPoints, 1)) / 2.30259))"
+  table gambit row 12: atPoints: null -> "ifless(gambitPoints, 709731.9643904582, 0, 1)"
+  table gambit row 13: atPoints: null -> "ifless(gambitPoints, 1018828.2956256031, 0, 1)"; points: 1018828 -> 1018829
+  table gambit row 14: atPoints: null -> "ifless(gambitPoints, 1450980.3212664844, 0, 250)"; points: 1450980 -> 1450981
+  table gambit row 15: atPoints: null -> "ifless(gambitPoints, 2051925.843981216, 0, 3)"
+  table gambit row 16: atPoints: null -> "ifless(gambitPoints, 2883555.1348113455, 0, 1)"; points: 2883555 -> 2883556
+  table gambit row 17: atPoints: null -> "ifless(gambitPoints, 4029397.059006916, 0, 1)"; points: 4029397 -> 4029398
+  table gambit row 18: atPoints: null -> "ifless(gambitPoints, 5601912.547046434, 0, 1)"
+  table gambit row 2: atPoints: null -> "ifless(gambitPoints, 8667.92, 0, 20)"
+  table gambit row 3: atPoints: null -> "ifless(gambitPoints, 14802.406400000002, 0, 25 * (log(max(gambitPoints, 1)) / 2.30259))"; points: 14802 -> 14803
+  table gambit row 4: atPoints: null -> "ifless(gambitPoints, 24684.263840000003, 0, 20)"; points: 24684 -> 24685
+  table gambit row 5: atPoints: null -> "ifless(gambitPoints, 40109.5632512, 0, 25 * (log(max(gambitPoints, 1)) / 2.30259))"
+  table gambit row 6: atPoints: null -> "ifless(gambitPoints, 63623.16377719041, 0, 35)"; points: 63623 -> 63624
+  table gambit row 7: atPoints: null -> "ifless(gambitPoints, 98804.3881881682, 0, 10 * (log(max(gambitPoints, 1)) / 2.30259))"; points: 98804 -> 98805
+  table gambit row 8: atPoints: null -> "ifless(gambitPoints, 150655.2386114558, 0, 100 * (log(max(gambitPoints, 1)) / 2.30259))"; points: 150655 -> 150656
+  table gambit row 9: atPoints: null -> "ifless(gambitPoints, 226126.35975265643, 0, 1)"; points: 226126 -> 226127
+  table monuments row Bravery: rewards: [{"bonus": "+{%|Mining|Efficiency", "decays": false, "value": 2, "curve": {"kind": "add", "per": 2}, "wave": 1, "stacks": "Additive (Mining Efficiency)"}, {"... -> [{"bonus": "+{%|Mining|Efficiency", "decays": false, "value": 2, "curve": {"kind": "add", "per": 2}, "wave": 1, "stacks": "Additive (Mining Efficiency)"}, {"...
+  table monuments row Justice: rewards: [{"bonus": "+{% Catching|Efficiency", "decays": false, "value": 2, "curve": {"kind": "add", "per": 2}, "wave": 1, "stacks": "Additive (Catching Efficiency)"}... -> [{"bonus": "+{% Catching|Efficiency", "decays": false, "value": 2, "curve": {"kind": "add", "per": 2}, "wave": 1, "stacks": "Additive (Catching Efficiency)"}...
+  table monuments row Wisdom: rewards: [{"bonus": "+{% Choppin|Efficiency", "decays": false, "value": 2, "curve": {"kind": "add", "per": 2}, "wave": 1, "stacks": "Additive (Choppin Efficiency)"}, ... -> [{"bonus": "+{% Choppin|Efficiency", "decays": false, "value": 2, "curve": {"kind": "add", "per": 2}, "wave": 1, "stacks": "Additive (Choppin Efficiency)"}, ...
+== Module:CoralReef/data.json  live from 1.23
+  table kid: rows removed ['10', '11', '12', '7', '8', '9']
+  table singularity: NEW, 6 rows
+== Module:Farming/data.json  live from 1.23
+  table max_levels values: {"market": {"base": null, "adds": 200, "most": null, "sources": [{"name": "Day 'N' Nite", "system": "Research", "page": "Research", "text": "Increases the Ma... -> {"market": {"base": null, "adds": 200, "most": null, "sources": [{"name": "Day 'N' Nite", "system": "Research", "page": "Research", "text": "Increases the Ma...
+== Module:PortalRequirements/data.json  live from 1.23
+  table world fields: ["area", "kind", "kind_title", "leads", "map", "mob_amount", "reqs", "skillname", "targets", "world"] -> ["area", "characters", "characters_to", "kind", "kind_title", "leads", "map", "mob_amount", "reqs", "skillname", "targets", "world"]
+  table world row 1: 
+  table world row 10: 
+  table world row 101: 
+  table world row 103: 
+  table world row 104: 
+  table world row 105: 
+  table world row 106: 
+  table world row 107: 
+  table world row 108: 
+  table world row 109: 
+  table world row 11: 
+  table world row 110: 
+  table world row 111: 
+  table world row 112: 
+  table world row 113: 
+  table world row 114: 
+  table world row 115: 
+  table world row 116: 
+  table world row 117: 
+  table world row 118: 
+  table world row 119: 
+  table world row 12: 
+  table world row 120: 
+  table world row 13: 
+  table world row 14: 
+  table world row 15: 
+  table world row 151: 
+  table world row 152: 
+  table world row 153: 
+  table world row 154: 
+  table world row 155: 
+  table world row 156: 
+  table world row 157: 
+  table world row 158: 
+  table world row 159: 
+  table world row 16: 
+  table world row 160: 
+  table world row 161: 
+  table world row 162: 
+  table world row 163: 
+  table world row 164: 
+  table world row 165: 
+  table world row 166: 
+  table world row 17: 
+  table world row 18: 
+  table world row 19: 
+  table world row 2: 
+  table world row 201: 
+  table world row 202: 
+  table world row 203: 
+  table world row 204: 
+  table world row 205: 
+  table world row 206: 
+  table world row 207: 
+  table world row 208: 
+  table world row 209: 
+  table world row 210: 
+  table world row 211: 
+  table world row 212: 
+  table world row 213: 
+  table world row 214: 
+  table world row 215: 
+  table world row 24: 
+  table world row 251: 
+  table world row 252: 
+  table world row 253: 
+  table world row 254: 
+  table world row 255: characters: null -> 2
+  table world row 256: 
+  table world row 257: 
+  table world row 258: 
+  table world row 259: characters: null -> 3
+  table world row 26: 
+  table world row 260: 
+  table world row 261: characters: null -> 3
+  table world row 262: 
+  table world row 263: 
+  table world row 264: 
+  table world row 265: 
+  table world row 266: 
+  table world row 27: 
+  table world row 28: 
+  table world row 29: 
+  table world row 30: 
+  table world row 301: 
+  table world row 302: 
+  table world row 303: characters: null -> 5; characters_to: null -> "Plastic Basin"
+  table world row 304: 
+  table world row 305: characters: null -> 2; characters_to: null -> "Deep End of the Koipond"
+  table world row 306: 
+  table world row 307: 
+  table world row 308: 
+  table world row 309: 
+  table world row 31: 
+  table world row 310: 
+  table world row 311: characters: null -> 6
+  table world row 312: 
+  table world row 315: 
+  table world row 316: 
+  table world row 317: characters: null -> 6; characters_to: null -> "Pirate Mess Hall"
+  table world row 318: 
+  table world row 319: 
+  table world row 32: 
+  table world row 320: characters: null -> 5
+  table world row 321: 
+  table world row 322: 
+  table world row 323: 
+  table world row 324: characters: null -> 7; leads: [] -> ["Molten Edge"]; reqs: [] -> ["1000000000"]
+  table world row 325: characters: null -> 11
+  table world row 326: 
+  table world row 36: 
+  table world row 38: 
+  table world row 39: 
+  table world row 40: 
+  table world row 51: 
+  table world row 52: 
+  table world row 53: 
+  table world row 54: 
+  table world row 55: 
+  table world row 57: 
+  table world row 58: 
+  table world row 59: 
+  table world row 6: 
+  table world row 60: 
+  table world row 61: 
+  table world row 62: 
+  table world row 63: 
+  table world row 64: 
+  table world row 65: 
+  table world row 66: 
+  table world row 67: 
+  table world row 68: 
+  table world row 69: 
+  table world row 7: 
+  table world row 70: 
+  table world row 71: 
+  table world row 72: 
+  table world row 8: 
+  table world row 9: 
+== Module:Summoning/data.json  live from 1.22
+  table max_levels: NEW, 0 rows

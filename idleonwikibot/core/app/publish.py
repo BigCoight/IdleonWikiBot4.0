@@ -105,8 +105,14 @@ def sandbox_root(account: str, label: str) -> str:
     return f"User:{account}/sandbox/{label}"
 
 
+#: What a data page's sandbox copy is titled after: a title ending ``.json`` is saved as JSON,
+#: which refuses the laid-out copy (:func:`sandbox_text`).
+LAID_OUT = " (laid out)"
+
+
 def sandbox_title(account: str, label: str, title: str) -> str:
-    return f"{sandbox_root(account, label)}/{title}"
+    """The sandbox copy's title: a JSON page's is laid out as text, so it does not end ``.json``."""
+    return f"{sandbox_root(account, label)}/{title}{LAID_OUT if title.endswith('.json') else ''}"
 
 
 def changes_title(account: str, label: str, batch: str) -> str:

@@ -11,7 +11,9 @@
   value and the game's text; the fifth column's upgrades their max level, with
   every source that raises it at its most.
 - **Max levels** (``max_levels``, :mod:`core.wiki.max_levels`): what raises the
-  markets' and the fifth land rank column's max level, and the rows each reaches.
+  markets' and the fifth land rank column's max level, and the rows each reaches;
+  and the Exotic Market's weekly purchases (``exoticPurchases``), its base and
+  every source raising it.
 - **Stickers** (`FarmingStickerRepo`): each sticker, the seed it comes from, the
   game's text and its picture on the wiki.
 - **Event stickers** (`FarmingEventStickerRepo`): the event-shop upgrades the
@@ -116,6 +118,8 @@ def _levelled(picker: MedalSeeds | None, seed: int) -> bool:
 
 #: The rules that raise the market upgrades' and the fifth land rank column's max level.
 MARKET_MAX, COLUMN_MAX = "FarmingStuffs.MarketMaxLV", "FarmingStuffs.LandRank5thColumnMaxLV"
+#: The Exotic Market's weekly purchases, as the bonus flow names the rule.
+EXOTIC_PURCHASES = "FarmingStuffs.ExoticPurchasesAllowed"
 
 
 def _exempt(rule: dict[str, Any], at: int) -> bool:
@@ -242,12 +246,14 @@ class Farming(Subject):
 
     def max_level_values(self) -> dict[str, Any]:
         """What raises the market upgrades' and the fifth land rank column's max level
-        (:mod:`core.wiki.max_levels`), with the rows each reaches by name."""
+        (:mod:`core.wiki.max_levels`), with the rows each reaches by name, and the Exotic
+        Market's weekly purchases."""
         market, column = self._raised
         markets, ranks = self._found()["markets"], self._found()["landRanks"]
         return {
             "market": {**market, "exemptNames": [str(row["name"]).title() for at, row in enumerate(markets) if _exempt(market, at)]},
             "landRank": {**column, "appliesTo": [row["name"] for row in ranks if "maxLevel" in row]},
+            "exoticPurchases": max_level(self.source, EXOTIC_PURCHASES),
         }
 
     def _found(self) -> dict[str, Any]:

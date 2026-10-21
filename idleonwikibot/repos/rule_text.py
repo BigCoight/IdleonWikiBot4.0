@@ -19,7 +19,9 @@ instead, the form a calculator evaluates: ``pow``, ``max``, ``min``, ``floor``,
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from contextvars import ContextVar
 from decimal import Decimal
+from types import MappingProxyType
 from typing import Any
 
 from tree_sitter import Node
@@ -32,6 +34,7 @@ from idleonwikibot.core.logic.run_rule import (
     run_rule,
     term_name,
 )
+from idleonwikibot.facts.rules import GameRule
 
 __all__ = ["level_formula", "readable"]
 
@@ -121,7 +124,15 @@ def _raw(node: Node) -> str:
 
 
 #: How a calculator spells the game's ``Math`` functions.
-FUNCTIONS = {"pow": "pow", "max": "max", "min": "min", "floor": "floor", "ceil": "ceil", "round": "jsround"}
+FUNCTIONS = {"pow": "pow", "max": "max", "min": "min", "floor": "floor", "ceil": "ceil", "round": "jsround",
+             "log": "log"}
+
+#: The game functions a formula writes out as their own body (:func:`level_formula`'s ``helpers``),
+#: for the formula being written.
+_HELPERS: ContextVar[Mapping[str, GameRule]] = ContextVar("_HELPERS", default=MappingProxyType({}))
+
+#: The joins a test is settled through, one side at a time.
+LOGICAL = ("||", "&&")
 
 #: The operators written as they are.
 ARITHMETIC = ("+", "-", "*", "/", "%")
@@ -133,6 +144,7 @@ def level_formula(
     inputs: Sequence[str] = (),
     arguments: Sequence[Any] = (),
     others: float | None = None,
+    helpers: Mapping[str, GameRule] | None = None,
 ) -> str:
     """``expression`` as plain arithmetic, for one choice of the rule's inputs.
 
@@ -149,6 +161,13 @@ def level_formula(
         arguments: A value per input.
         others: Where given, what every term ``terms`` does not name is
             written as: ``0`` reads a formula with each bonus it reads at none.
+        helpers: Game functions written out as their own body where the formula
+            calls them, by name without ``_customBlock_`` (``getLOG``, ``Log2``),
+            each a one-input rule read from the bundle.
+
+    A choice joined by ``||`` or ``&&`` drops a side the inputs and the numeric
+    terms settle: ``tutorial || points < need`` outside the tutorial is a choice on
+    ``points < need``.
 
     Raises:
         RuleRefused: If the formula reads a term ``terms`` does not name, or
@@ -159,7 +178,11 @@ def level_formula(
     node = tree.root_node.named_children[0].named_children[0]
     while node.type == "parenthesized_expression" and node.named_children:
         node = node.named_children[0]
-    return _plain(node, terms, bound, others)
+    held = _HELPERS.set({**_HELPERS.get(), **(helpers or {})})
+    try:
+        return _plain(node, terms, bound, others)
+    finally:
+        _HELPERS.reset(held)
 
 
 def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any],
@@ -180,8 +203,9 @@ def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any
         yes, no = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
         if yes is None or no is None:
             raise RuleRefused(f"`{_raw(node)[:80]}` has no branch to take")
+        test = _settled(test, terms, bound)
         try:
-            return _plain(yes if _holds(test, bound) else no, terms, bound, others)
+            return _plain(yes if _holds(test, bound, terms) else no, terms, bound, others)
         except RuleRefused:
             if test is None or test.type != "binary_expression":
                 raise
@@ -205,6 +229,10 @@ def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any
             if receiver == "Math" and method in FUNCTIONS:
                 parts = [_plain(one, terms, bound, others) for one in arguments.named_children]
                 return f"{FUNCTIONS[method]}({', '.join(parts)})"
+            helper = _HELPERS.get().get(method.removeprefix("_customBlock_"))
+            if helper is not None and len(arguments.named_children) == len(helper.inputs) == 1:
+                given = _plain(arguments.named_children[0], terms, bound, others)
+                return f"({level_formula(helper.expression, {helper.inputs[0]: f'({given})'})})"
     if named is not None and others is not None:
         return _full(others)
     raise RuleRefused(f"`{named or _raw(node)[:80]}` is a term nobody named")
@@ -220,6 +248,9 @@ def _choice(test: Node, yes: str, no: str, terms: Mapping[str, str | float], bou
     a, b = _plain(left, terms, bound, others), _plain(right, terms, bound, others)
     shapes = {"<": (a, b, yes, no), ">": (b, a, yes, no), ">=": (a, b, no, yes), "<=": (b, a, no, yes)}
     op = _raw(operator)
+    known = _decided(a, b, op)
+    if known is not None:
+        return yes if known else no
     if op in shapes:
         x, y, then, other = shapes[op]
         return f"ifless({x}, {y}, {then}, {other})"
@@ -228,17 +259,66 @@ def _choice(test: Node, yes: str, no: str, terms: Mapping[str, str | float], bou
     raise RuleRefused(f"`{_raw(test)[:80]}` is not a test the calculator writes")
 
 
-def _holds(test: Node | None, bound: Mapping[str, Any]) -> bool:
+def _decided(a: str, b: str, op: str) -> bool | None:
+    """A test of two numbers, worked out; None where either side is not a number."""
+    try:
+        x, y = float(a), float(b)
+    except ValueError:
+        return None
+    tests = {"<": x < y, ">": x > y, ">=": x >= y, "<=": y >= x, "==": x == y, "===": x == y,
+             "!=": x != y, "!==": x != y}
+    return tests.get(op)
+
+
+def _holds(test: Node | None, bound: Mapping[str, Any], terms: Mapping[str, str | float] | None = None) -> bool:
     if test is None:
         raise RuleRefused("a choice has no test")
-    return bool(run_rule(_raw(test), tuple(bound), tuple(bound.values())))
+    numbers = {name: value for name, value in (terms or {}).items() if not isinstance(value, str)}
+    return bool(run_rule(_raw(test), tuple(bound), tuple(bound.values()), numbers))
+
+
+def _settled(test: Node | None, terms: Mapping[str, str | float], bound: Mapping[str, Any]) -> Node | None:
+    """``test`` without a ``||`` side known false or a ``&&`` side known true."""
+    while test is not None and test.type == "parenthesized_expression" and test.named_children:
+        test = test.named_children[0]
+    if test is None or test.type != "binary_expression":
+        return test
+    operator = test.child_by_field_name("operator")
+    joined = _raw(operator) if operator is not None else ""
+    if joined not in LOGICAL:
+        return test
+    left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
+    for side, other in ((left, right), (right, left)):
+        try:
+            known = _holds(side, bound, terms)
+        except RuleRefused:
+            continue
+        if known == (joined == "&&"):
+            return _settled(other, terms, bound)
+    return test
 
 
 def _specialised(node: Node, bound: Mapping[str, Any]) -> str | None:
-    """``term_name`` of ``node``, its indexes worked out from the inputs."""
-    while node.type == "call_expression":
+    """``term_name`` of ``node``, its indexes worked out from the inputs.
+
+    A text field of a named row is named too: ``("" + h.string(row)).split("|")[1]``
+    is ``<row>.split("|")[1]``.
+    """
+    while True:
+        while node.type == "parenthesized_expression" and node.named_children:
+            node = node.named_children[0]
+        if node.type == "binary_expression" and _raw(node.child_by_field_name("left") or node) == '""':
+            node = node.child_by_field_name("right") or node
+            continue
+        if node.type != "call_expression":
+            break
         callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
         method = _raw(callee.child_by_field_name("property") or callee) if callee is not None else ""
+        if method == "split" and callee is not None and arguments is not None:
+            receiver = callee.child_by_field_name("object")
+            owner = _specialised(receiver, bound) if receiver is not None else None
+            parts = ",".join(_raw(one) for one in arguments.named_children)
+            return None if owner is None else f"{owner}.split({parts})"
         if method not in CONVERSIONS or arguments is None or len(arguments.named_children) != 1:
             break
         node = arguments.named_children[0]

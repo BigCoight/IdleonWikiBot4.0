@@ -1810,5 +1810,13 @@
  {
   "file": "Module_Changelog_doc.wiki",
   "title": "Module:Changelog/doc"
+ },
+ {
+  "file": "Template_PortalRequirementsTable_head.wiki",
+  "title": "Template:PortalRequirementsTable/head"
+ },
+ {
+  "file": "Template_PortalRequirementsTable_row.wiki",
+  "title": "Template:PortalRequirementsTable/row"
  }
 ]
