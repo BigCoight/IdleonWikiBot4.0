@@ -164,11 +164,12 @@ def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
             if grant.repository != TALENTS or not grant.key.isdigit():
                 continue
             key, slot = int(grant.key), (grant.slot or 0) + 1
-            through = int(grant.via_argument) \
-                if grant.via == ENHANCEMENT_RULE and grant.via_argument.isdigit() else None
-            if through is None:
+            if grant.via != ENHANCEMENT_RULE:
                 found.setdefault(key, set()).add((stat.name, slot, -1))
-            elif through in thresholds:
+                continue
+            # The map's own build (`TalentEnh(-1)`) reads no one enhancement.
+            through = int(grant.via_argument) if grant.via_argument.isdigit() else None
+            if through in thresholds:
                 found.setdefault(through, set()).add((stat.name, 0, -1))
                 if key == thresholds[through].by:
                     found.setdefault(key, set()).add((stat.name, slot, through))
