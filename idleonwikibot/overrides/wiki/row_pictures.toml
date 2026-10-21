@@ -215,6 +215,10 @@ picture = "Menagerie Mission {#n}.png"
 asset = "MenaIconO{#i}"
 picture = "Menagerie Unlock {#n}.png"
 
+[FarmingLandRankUpgradeRepo]
+asset = "RankUpg{index}"
+picture = "Land Rank Upgrade {index+1}.png"
+
 [BubbaMegafleshRepo]
 asset = "BubbaMF{index}"
 picture = "Bubba Megaflesh {index+1}.png"

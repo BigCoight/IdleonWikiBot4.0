@@ -109,6 +109,28 @@ def test_the_index_reads_back_and_names_its_command_when_absent(tmp_path: Path) 
         PictureIndex.load("1.00", tmp_path)
 
 
+def test_the_checklist_lists_published_rows_with_no_picture_and_no_reason() -> None:
+    from idleonwikibot.core.wiki.update_day import unpictured
+
+    index = PictureIndex({"R": {"0": {"file": "a.png"}, "1": {}, "2": {"want": "c.png", "sprite": "assets/data/C.png"},
+                                "3": {"none": "a step"}},
+                          "Unpublished": {"0": {}}}, ("R 9: its owner S 9 is no row",))
+    assert unpictured(index, {"R"}) == ["R: 2 row(s); 1 with a sprite the wiki lacks (1, 2)",
+                                        "PROBLEM R 9: its owner S 9 is no row"]
+
+
+def test_an_upload_takes_each_wanted_sprite_once_under_its_rules_name(tmp_path: Path) -> None:
+    from idleonwikibot.core.cli.wiki_files import _pictures
+    from idleonwikibot.core.wiki.files import ImageIndex
+
+    (tmp_path / "_index.json").write_text(json.dumps({"version": "9.99", "written": {"assets/data/C.png": "x/C.png"}}))
+    index = PictureIndex({"R": {"1": {"want": "Cee.png", "sprite": "assets/data/C.png"},
+                                "2": {"want": "Cee.png", "sprite": "assets/data/C.png"}, "3": {"want": "D.png"}},
+                          "S": {"0": {"want": "E.png", "sprite": "assets/data/C.png"}}})
+    picked = _pictures(ImageIndex(tmp_path), index, ["R"])
+    assert [(one.name, one.source) for one in picked] == [("Cee.png", "assets/data/C.png")]
+
+
 def test_every_rule_names_a_repository_and_fields_a_rule_takes() -> None:
     from idleonwikibot.repos.registry import all_repositories
 
