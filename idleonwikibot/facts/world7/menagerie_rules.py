@@ -41,7 +41,7 @@ from idleonwikibot.core.extract.rule_expressions import rules_fact
 KEYS = ("Cost", "CostExponent", "UpgUnlocked", "ShellEXPreq", "BoostQTY", "LumiGainRate", "OmegaArcBallChance",
         "PinkJellyBonus", "ConstBuildBONUSES", "PinkJellyCosts", "SilverJellyCosts", "RedJellyReadingMulti",
         "ObolMISCmulti", "ObolAutoTrashRate", "ConstBuildREQ", "SideJellyUnlocked",
-        "ScurgeUnlocked", "ScurgeEXP_Req", "ScurgeUpg_LvREQ", "ScurgeStartingEXP")
+        "ScurgeUnlocked", "ScurgeEXP_Req", "ScurgeUpg_LvREQ", "ScurgeStartingEXP", "ScurgeEXPgain")
 
 MENAGERIE_RULES = rules_fact(
     "menagerie_rules", "MenagerieStuff", KEYS,
