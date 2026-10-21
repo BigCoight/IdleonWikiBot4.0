@@ -34,13 +34,14 @@ from __future__ import annotations
 import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import floored_below, geometric
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.max_levels import max_level
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
+from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
 from idleonwikibot.repos.published import published
@@ -89,11 +90,26 @@ def picture(name: str) -> str:
     return f"{name}.png"
 
 
-def market_cost_formula(cost: float, growth: float) -> str:
+#: ``MarketCostQTY``, read with an upgrade's level as ``L``. The rule reads row
+#: ``i + 8t`` of ``MarketInfo``: an upgrade's place is passed as ``i``, with ``t``
+#: 0, and the cuts each market tab adds are bound to none either way.
+MARKET_COST = CostRead(MARKET_COST_RULE, "MarketCostQTY", "FarmUpg[Math.round(2+i+8*t)]")
+
+#: The Emperor's and the Exotic Market's cuts, at none.
+NO_MARKET_CUTS: dict[str, object] = {
+    'Thingies("EmperorBon",2,0)': 0,
+    'FarmingStuffs("ExoticBonusQTY",34,0)': 0,
+    'FarmingStuffs("ExoticBonusQTY",35,0)': 0,
+    'FarmingStuffs("ExoticBonusQTY",36,0)': 0,
+    'FarmingStuffs("ExoticBonusQTY",37,0)': 0,
+}
+
+
+def market_cost_formula(source: Source, position: int, cost: float, growth: float) -> str:
     """A market upgrade's next level at level ``L``, before the Emperor's and the
-    Exotic Market's cuts: the game's ``MarketCostQTY``, ``cost × growth^L``,
-    floored below 100 million."""
-    return floored_below(geometric(cost, growth), 1e8)
+    Exotic Market's cuts: the game's ``MarketCostQTY``."""
+    lists = {"h": {"MarketInfo": {position: {4: cost, 5: growth}}}}
+    return MARKET_COST.price(source, [0, position], {**NO_MARKET_CUTS, "CustomLists": lists}).formula
 
 
 def _medal_lore(source: Source) -> dict[str, str | None] | None:
@@ -193,8 +209,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
             {"name": str(one.name), "text": str(one.bonus).replace("_", " "), "perLevel": one.bonus_per_level,
              "maxLevel": one.max_level, "cost": one.cost, "costExponent": one.cost_exponent, "cropId": one.crop_id,
              "cropIdIncrement": one.crop_id_increment, "cropsFound": one.crop_req,
-             "costFormula": market_cost_formula(float(one.cost), float(one.cost_exponent))}
-            for one in source.repo(FarmingMarketUpgradeRepo).as_list
+             "costFormula": market_cost_formula(source, position, float(one.cost), float(one.cost_exponent))}
+            for position, one in enumerate(source.repo(FarmingMarketUpgradeRepo).as_list)
         ],
         "exotic": [
             {"index": index, "name": said(one.name), "text": said(one.bonus), "cropId": one.cost_type,

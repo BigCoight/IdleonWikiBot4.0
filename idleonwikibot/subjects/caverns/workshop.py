@@ -16,10 +16,10 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, floored_below, geometric
-from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world7.table_rules import CAVERNS_SHOP_COSTS
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
@@ -161,7 +161,8 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
                 "currency": FOUNTAIN_CURRENCIES + int(one.currency),
                 "baseCost": number(one.base_cost),
                 "costScaling": number(one.cost_multiplier),
-                "costFormula": fountain_cost_formula(float(one.base_cost), float(one.cost_multiplier)),
+                "costFormula": fountain_cost_formula(source, int(one.group), int(one.index), float(one.base_cost),
+                                                     float(one.cost_multiplier)),
                 "perLevel": number(one.bonus_per_level),
                 "description": said(one.description),
                 **_fountain_dollar(fills.get((int(one.group), int(one.index)))),
@@ -172,20 +173,29 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
     ]
 
 
-def fountain_cost_formula(base: float, growth: float) -> str:
-    """A Fountain upgrade's next level at level ``L``: the game's
-    ``Cost_FountainUPG``, ``base × growth^L``, or ``(L + 1) × growth^L`` where
-    the base is 1."""
-    if base == 1:
-        return check(f"(L + 1) * pow({formula_number(growth)}, L)")
-    return geometric(base, growth)
+#: The Fountain's ``Cost_FountainUPG`` and the Cove's ``Cglunko_upgCost``, each
+#: read with an upgrade's level as ``L``.
+FOUNTAIN_COST = CostRead(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", "Holes[31][t][i]")
+COVE_COST = CostRead(CAVERNS_SHOP_COSTS, "Cglunko_upgCost", "OptionsListAccount[Math.round(630+t)]")
+
+#: The Cove's discounts, at none: its own bonus and Bolaia's study.
+NO_COVE_DISCOUNTS: dict[str, object] = {
+    'Holes2("Cglunko_upgBon",7,0)': 0,
+    'Holes("StudyBolaiaBonuses",17,0)': 0,
+    "OptionsListAccount[604]": 0,
+}
 
 
-def cove_cost_formula(base: float, times: int) -> str:
-    """A Cove upgrade's next level at level ``L``, before the discounts a save
-    gives: the game's ``Cglunko_upgCost``, ``times × (base^L + L)``, floored
-    below a million."""
-    return floored_below(f"{times} * (pow({formula_number(base)}, L) + L)", 1e6)
+def fountain_cost_formula(source: Source, water: int, index: int, base: float, growth: float) -> str:
+    """A Fountain upgrade's next level at level ``L``: the game's ``Cost_FountainUPG``."""
+    lists = {"h": {"HoleFountUPG": {water: {index: {4: base, 5: growth}}}}}
+    return FOUNTAIN_COST.price(source, [water, index], {"CustomLists": lists}).formula
+
+
+def cove_cost(source: Source, upgrade: int, base: float) -> RuleCost:
+    """A Cove upgrade's price by level, before the discounts a save gives: the game's ``Cglunko_upgCost``."""
+    lists = {"h": {"RandoListo2": {14: {upgrade: base}}}}
+    return COVE_COST.price(source, [upgrade, 0], {**NO_COVE_DISCOUNTS, "CustomLists": lists})
 
 
 def _fountain_dollar(fill: Any) -> dict[str, Any]:
@@ -218,6 +228,7 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
             continue
         at, page = one.index, one.page
         i = at % COVE_PAGE
+        cost = cove_cost(source, at, float(one.cost_base))
         rows.append({
             "upgrade": at,
             "page": page,
@@ -226,8 +237,9 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
             "perLevel": number(one.bonus_per_level),
             "dollarCurve": fitted_curve(one.dollar_curve),
             "costBase": number(one.cost_base),
-            "costTimes": 5 if at % 2 == 1 else 1,
-            "costFormula": cove_cost_formula(float(one.cost_base), 5 if at % 2 == 1 else 1),
+            # The first level's price: the rule's multiple of `base^L + L`, which is 1 at level 0.
+            "costTimes": round(cost.at(0)),
+            "costFormula": cost.formula,
             "shape": source.item_name(f"HoleGshape{i // 2 + 6 * page}"),
         })
     return rows

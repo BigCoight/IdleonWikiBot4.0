@@ -161,7 +161,7 @@ def level_plus(base: float, growth: float, times: float = 1) -> str:
 
 def folded(formula: str) -> str:
     """``formula`` with each part that reads no name worked out, and ``x * 1``, ``x / 1``,
-    ``x + 0``, ``x - 0``, ``0 * x``, ``pow(x, 1)`` and ``pow(x, 0)`` written as their value.
+    ``x + 0``, ``x - 0``, ``0 * x``, ``pow(x, 1)``, ``pow(x, 0)`` and ``pow(1, x)`` written as their value.
 
     The value is unchanged for every finite input; a rule written with each bonus at none
     (``1 / (1 + 0 / 100) * x``) folds to ``x``. Names are kept as they are, so a formula
@@ -196,6 +196,8 @@ def _fold(node: ast.expr) -> ast.expr:
             return _constant(float(_FUNCTIONS[node.func.id](*values)))
         if node.func.id == "pow" and len(args) == 2 and values[1] in (0.0, 1.0):
             return _constant(1) if values[1] == 0 else args[0]
+        if node.func.id == "pow" and len(args) == 2 and values[0] == 1.0:
+            return _constant(1)
         return ast.Call(func=node.func, args=args, keywords=[])
     if isinstance(node, ast.BinOp):
         left, right = _fold(node.left), _fold(node.right)

@@ -28,18 +28,23 @@ from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
     arcade,
+    atom_collider,
+    breeding_tables,
     bubba,
     dungeon_items,
+    farming,
     grimoire,
     minehead,
     minigames,
     orion,
     poppy,
     royal_armory,
+    sneaking,
     sushi_station,
     tesseract,
+    windwalker,
 )
-from idleonwikibot.subjects.caverns import camp
+from idleonwikibot.subjects.caverns import camp, workshop
 from idleonwikibot.subjects.spelunking import shop
 
 
@@ -160,6 +165,16 @@ PAGES = (
     CostPage(shop.COST, shop.spelunking_upgrade_rows, "costFormula", None, UNCAPPED),
     CostPage(minigames.COSTS["Hoops"], lambda source: minigames.Minigames(source, "").hoops_rows(), "cost_formula",
              None, UNCAPPED),
+    CostPage(atom_collider.COST, atom_collider._atoms, "costFormula", None, UNCAPPED),
+    CostPage(farming.MARKET_COST, lambda source: farming._payload(source, "")["markets"], "costFormula", None,
+             "maxLevel"),
+    CostPage(breeding_tables.COST, breeding_tables.upgrades, "dnaCostFormula", "dna", "max"),
+    CostPage(sneaking.COST, lambda source: sneaking._payload(source, "")["upgrades"], "costFormula", None, UNCAPPED),
+    CostPage(workshop.FOUNTAIN_COST, lambda source: [one for water in workshop.fountain_rows(source) for one in water],
+             "costFormula", None, UNCAPPED),
+    CostPage(workshop.COVE_COST, workshop.cove_rows, "costFormula", None, UNCAPPED),
+    CostPage(windwalker.COMPASS, lambda source: windwalker._lists(source)["compass"], "costFormula", "costToMax",
+             "maxLevel"),
     CostPage(minigames.COSTS["Darts"], lambda source: minigames.Minigames(source, "").darts_rows(), "cost_formula",
              None, UNCAPPED),
 )

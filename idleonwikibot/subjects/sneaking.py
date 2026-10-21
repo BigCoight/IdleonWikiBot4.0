@@ -24,15 +24,15 @@
 from __future__ import annotations
 
 import functools
-import math
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
+from idleonwikibot.facts.world7.table_rules import SNEAKING_COST
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.sneaking_item import (
     SneakingCharm,
@@ -139,19 +139,28 @@ def _floors(source: Source, gear: dict[str, SneakingItem]) -> list[dict[str, Any
 #: The `RANDOlist` entry holding the gemstones' labels.
 GEM_LABELS = "ninja_upgrade_bonus_desc"
 
-#: ``JadeUpgCost``'s price step for the positions it prices higher.
-FIRST_STEP, LATE_FROM = 1e45, 16
+#: ``JadeUpgCost``, read with an upgrade's level as ``L``.
+COST = CostRead(SNEAKING_COST, "JadeUpgCost", "Ninja[103][t]")
+
+#: The discounts ``JadeUpgCost`` reads, at none.
+NO_DISCOUNTS: dict[str, object] = {
+    'Ninja("NLbonuses",0,0)': 0,
+    'Ninja("NLbonuses",1,0)': 0,
+    'Ninja("NLbonuses",18,0)': 0,
+    'Ninja("NLbonuses",24,0)': 0,
+    'Ninja("NLbonuses",25,0)': 0,
+    'Ninja("NLbonuses",26,0)': 0,
+    'Ninja("NinjaBonus",11,-1)': 0,
+    'Ninja("GemstoneBonus",6,0)': 0,
+    "TalentCalc(430)": 0,
+    "DNSM.h.AlchBubbles.h.Y10": 0,
+}
 
 
-def cost_formula(position: int, base: float, growth: float) -> str:
+def cost_formula(source: Source, position: int, base: float, growth: float) -> str:
     """The cost of the upgrade at ``position``'s next level at level ``L``: ``JadeUpgCost``."""
-    if position > LATE_FROM:
-        step = 10.0 ** math.floor(2 * (position - 15))
-    elif position == 0:
-        step = FIRST_STEP
-    else:
-        step = 1.0
-    return geometric(step * base, growth)
+    lists = {"h": {"NinjaUpg": {position: {7: base, 8: growth}}}}
+    return COST.price(source, [position, 0], {**NO_DISCOUNTS, "CustomLists": lists}).formula
 
 
 def _unlocks(source: Source, upgrade: int | None) -> dict[str, Any]:
@@ -239,6 +248,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "costBase": one.cost_base,
                 "costExponent": one.cost_exponent,
                 "costFormula": cost_formula(
+                    source,
                     one.position if one.position is not None else position,
                     float(one.cost_base),
                     float(one.cost_exponent),

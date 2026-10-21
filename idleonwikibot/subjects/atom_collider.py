@@ -23,10 +23,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import floored_below, number, total
 from idleonwikibot.core.wiki.max_levels import max_level
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.facts.world7.table_rules import ATOM_COST
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
@@ -57,13 +58,28 @@ def _opens(source: Source, one: AtomRuleSource) -> dict[str, Any]:
     return opened
 
 
-#: ``AtomCost`` floors a price below this and leaves a larger one whole.
-FLOOR_BELOW = 1e6
+#: ``AtomCost``, read with an atom's level as ``L``.
+COST = CostRead(ATOM_COST, "AtomCost", "Atoms[t]")
+
+#: ``AtomCost``'s reductions at none.
+NO_REDUCTIONS: dict[str, object] = {
+    'GamingStatType("PaletteBonus",35,0)': 0,
+    'StampBonusOfTypeX("AtomCost")': 0,
+    'AtomCollider("AtomBonuses",9,0)': 0,
+    'GamingStatType("SuperBitType",21,0)': 0,
+    'Summoning("GrimoireUpgBonus",51,0)': 0,
+    'Windwalker("CompassBonus",50,0)': 0,
+    'Bubbastuff("BubbaRoG_Bonuses",7,0)': 0,
+    "DNSM.h.AlchBubbles.h.Y5": 0,
+    "TowerInfo": {8: 0},
+    "Tasks": {2: {4: {6: 0}}},
+}
 
 
-def cost_formula(base: float, growth: float, exponent: float) -> str:
-    """The cost of an atom's next level at level ``L``, before reductions: ``AtomCost``."""
-    return floored_below(f"({number(base)} + {number(growth)} * L) * pow({number(exponent)}, L)", FLOOR_BELOW)
+def atom_cost(source: Source, position: int, base: float, growth: float, exponent: float) -> RuleCost:
+    """What atom ``position`` costs by level, before reductions: the game's ``AtomCost``."""
+    lists = {"h": {"AtomInfo": {position: {1: growth, 2: exponent, 3: base}}}}
+    return COST.price(source, [position, 0], {**NO_REDUCTIONS, "CustomLists": lists})
 
 
 #: Where an opening source's feature is explained, where its name is not its page.
@@ -84,13 +100,14 @@ def _cap(source: Source) -> int | None:
 def _atoms(source: Source) -> list[dict[str, Any]]:
     cap = _cap(source)
     atoms = []
-    for one in source.repo(AtomColliderRepo).as_list:
+    for position, one in enumerate(source.repo(AtomColliderRepo).as_list):
         base, growth, exponent = float(one.base_cost), float(one.growth_factor), float(one.base_exponent)
+        cost = atom_cost(source, position, base, growth, exponent)
         atoms.append({
             "name": _said(one.name), "text": _said(one.desc), "perLevel": one.bonus_per_lv,
             "baseCost": base, "costGrowth": growth, "costExponent": exponent,
-            "costFormula": cost_formula(base, growth, exponent),
-            "totalCost": None if cap is None else total(cost_formula(base, growth, exponent), 0, cap),
+            "costFormula": cost.formula,
+            "totalCost": None if cap is None else cost.total(0, cap),
         })
     return atoms
 

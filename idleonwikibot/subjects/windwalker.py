@@ -30,12 +30,13 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
+from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -75,6 +76,7 @@ def _lists(source: Source) -> dict[str, Any]:
     upgrades = source.repo(CompassUpgradeRepo).as_list
     rando = source.repo(RandoListRepo)
     slayers = [one for one in upgrades if one.group == SLAYERS]
+    lists = {number: _listing(rando, number) for number in range(len(rando.as_list))}
 
     abominations: list[dict[str, Any]] = []
     for index, titan in enumerate(titans):
@@ -102,10 +104,10 @@ def _lists(source: Source) -> dict[str, Any]:
         for position, at in enumerate(members):
             if label == SLAYERS and position >= len(titans):
                 continue
-            compass.append(_upgrade(upgrades[at], at, label, rules, items, rando))
+            compass.append(_upgrade(source, upgrades[at], at, label, items, lists))
     for at, one in enumerate(upgrades):
         if not one.group:
-            compass.append(_upgrade(one, at, "", rules, items, rando))
+            compass.append(_upgrade(source, one, at, "", items, lists))
     fills = {int(one.index): one for one in source.repo(CompassUpgradeFillRepo).as_list}
     for row in compass:
         row.update(_compass_fill(fills.get(int(row["index"]))))
@@ -203,36 +205,45 @@ class WindWalker(Subject):
         return dict(_lists(self.source)["drops"])
 
 
-def compass_cost_formula(rules: Any, first: float, growth: float, surplus: bool) -> str:
-    """A Compass upgrade's next level at level ``L``, at the least dust price and
-    before the reductions a save gives: the game's ``CompassUpgCost``,
-    ``first × growth^L``, plus ``((a·L)² + b·L) × c^L`` on a Path upgrade."""
-    formula = geometric(first, growth)
-    if surplus:
-        formula += (f" + (pow({number(float(rules.surplus_times))} * L, 2) + {number(float(rules.surplus_add))} * L)"
-                    f" * pow({number(float(rules.surplus_growth))}, L)")
-    return check(formula)
+#: ``CompassUpgCost``, read with an upgrade's level as ``L``.
+COMPASS = CostRead(COMPASS_COST, "CompassUpgCost", "Compass[0][t]")
+
+#: What ``CompassUpgCost`` reads besides the upgrade, at none: every Compass
+#: bonus, the masterclass reductions, and the server's dust price under the
+#: rule's own floor, so the price is at the least dust price.
+NO_REDUCTIONS: dict[str, object] = {
+    "Windwalker(...)": lambda *_: 0,
+    'Summoning("First3MC_CostRedux",0,0)': 1,
+    'Summoning("AllMasterclassCostRedux",0,0)': 1,
+    "server.DustCost": 0,
+}
+
+#: The columns of an upgrade's row the rule reads: its base cost, growth and path.
+COMPASS_COLUMNS = (1, 2, 10)
 
 
-def _upgrade(one: Any, at: int, group: str, rules: Any, items: ItemRepo, rando: RandoListRepo) -> dict[str, Any]:
+def compass_cost(source: Source, at: int, one: Any, lists: dict[int, list[str]], most: int | None) -> RuleCost:
+    """Upgrade ``at``'s price by level, at the least dust price and before the
+    reductions a save gives: the game's ``CompassUpgCost``, its Path surplus included."""
+    row = {number: _column(one, number) for number in COMPASS_COLUMNS}
+    lists_h = {"h": {"CompassUpg": {at: row}, "RANDOlist": lists}}
+    return COMPASS.price(source, [at, 0], {**NO_REDUCTIONS, "CustomLists": lists_h}, most)
+
+
+def _upgrade(source: Source, one: Any, at: int, group: str, items: ItemRepo,
+             lists: dict[int, list[str]]) -> dict[str, Any]:
     most = int(one.max_level)
-    # The surplus test reads the column the fact names; the price's list is the
-    # one the upgrade's path (column 10) numbers.
-    surplus = rules is not None and rules.surplus_word in str(_column(one, rules.surplus_column))
-    listed = _listing(rando, (rules.group_list if rules else 0) + int(one.path))
-    size, position = len(listed), (listed.index(str(at)) if str(at) in listed else -1)
-    cost = (lambda level: rules.cost(one.base_cost, one.cost_scaling, size, position, level, surplus)) if rules else None
+    cost = compass_cost(source, at, one, lists, most if most < UNBOUNDED else None)
     return {
         "index": at,
         "name": said(one.name),
         "group": group,
         "dust": dust_name(items, int(one.dust_type)),
-        "cost": cost(0) if cost else None,
+        "cost": cost.at(0),
         "growth": one.cost_scaling,
         "maxLevel": most,
-        "costToMax": sum(cost(level) for level in range(most)) if cost and most < UNBOUNDED else None,
-        # The surplus term is 0 at level 0: the first level's cost is the factor.
-        "costFormula": compass_cost_formula(rules, cost(0), float(one.cost_scaling), surplus) if cost else None,
+        "costToMax": cost.total(0, most) if most < UNBOUNDED else None,
+        "costFormula": cost.formula,
         "value": one.bonus_value,
         "text": said(one.description),
     }

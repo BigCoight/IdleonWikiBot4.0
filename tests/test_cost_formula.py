@@ -24,31 +24,22 @@ from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
-from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
-from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (
     BreedingUpgradeEffectFacts,
 )
-from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
 )
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import ONLY as PALETTE_RULE
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import GamingPaletteRuleFacts
-from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
-from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
-    FarmingMarketUpgradeRepo,
-)
-from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
@@ -57,27 +48,21 @@ from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUp
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 from idleonwikibot.subjects import (
     arcade,
-    atom_collider,
     boss,
     breeding_tables,
     clamworks,
     classes,
     cooking,
     coral_reef,
-    farming,
     gaming,
     gemshop,
     jelly_operator,
     killroy,
     post_office,
-    sneaking,
     tome,
     upgrade_vault,
-    windwalker,
     zenith_market,
 )
-from idleonwikibot.subjects.caverns import camp as caverns_camp
-from idleonwikibot.subjects.caverns import workshop as caverns_workshop
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"
@@ -245,38 +230,6 @@ def test_every_summoning_cost_formula_is_the_games_rule(v122: Version) -> None:
     assert checked
 
 
-#: `AtomCost`'s reductions at nothing.
-NO_ATOM_REDUCTIONS: dict[str, object] = {
-    'GamingStatType("PaletteBonus",35,0)': 0,
-    'StampBonusOfTypeX("AtomCost")': 0,
-    'AtomCollider("AtomBonuses",9,0)': 0,
-    'GamingStatType("SuperBitType",21,0)': 0,
-    'Summoning("GrimoireUpgBonus",51,0)': 0,
-    'Windwalker("CompassBonus",50,0)': 0,
-    'Bubbastuff("BubbaRoG_Bonuses",7,0)': 0,
-    "TowerInfo": {8: 0},
-    "Tasks": {2: {4: {6: 0}}},
-}
-
-
-def test_every_atom_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # The price is floored below a million and left whole above it: levels on
-    # both sides of that line are checked.
-    repo = AtomColliderRepo.load(v122)
-    rules = repo.rules(fact_named("atom_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate atom_cost_rule: extract --facts-only --version 1.22")
-    for position, one in enumerate(repo.as_list):
-        base, growth, exponent = float(one.base_cost), float(one.growth_factor), float(one.base_exponent)
-        formula = atom_collider.cost_formula(base, growth, exponent)
-        for level in (0, 10, 25, 60):
-            game = rules["AtomCost"].run(position, 0, bindings={
-                **NO_ATOM_REDUCTIONS, "DNSM": {"h": {"AlchBubbles": {"h": {"Y5": 0}}}},
-                "Atoms": {position: level},
-                "CustomLists": {"h": {"AtomInfo": {position: {1: growth, 2: exponent, 3: base}}}}})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
-
-
 def test_every_zenith_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The rule is read from the game's code; the formula is written from its
     # fields, so a floor line or growth read wrongly parts from it.
@@ -312,43 +265,6 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
                     "CustomLists": {"h": {"Spelunky": {29: {position: growth}}}}})
                 got = cost_formula.at(formula, level, {"promotion": promotion})
                 assert got == pytest.approx(game, rel=1e-12), (str(one.name), promotion, level)
-
-
-def test_every_sneaking_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # JadeUpgCost prices position 0 and every position past 16 higher; running
-    # it for every row catches a step put on the wrong position.
-    repo = SneakingUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("sneaking_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate sneaking_cost_rule: extract --facts-only --version 1.22")
-    for position, (_key, one) in enumerate(repo.items()):
-        base, growth = float(one.cost_base), float(one.cost_exponent)
-        formula = sneaking.cost_formula(position, base, growth)
-        for level in (0, 10, 25):
-            game = rules["JadeUpgCost"].run(position, 0, bindings={
-                **{f'Ninja("NLbonuses",{at},0)': 0 for at in (0, 1, 18, 24, 25, 26)},
-                'Ninja("NinjaBonus",11,-1)': 0, 'Ninja("GemstoneBonus",6,0)': 0, "TalentCalc(430)": 0,
-                "DNSM": {"h": {"AlchBubbles": {"h": {"Y10": 0}}}},
-                "Ninja": {103: {position: level}},
-                "CustomLists": {"h": {"NinjaUpg": {position: {7: base, 8: growth}}}}})
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
-
-
-def test_every_breeding_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # Two currencies a level: DNA (the rule's s = 0) and the meal (s = 1).
-    repo = BreedingUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("breeding_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate breeding_cost_rule: extract --facts-only --version 1.22")
-    for index, one in enumerate(repo.as_list):
-        row = {4: float(one.base_mat_cost), 5: float(one.cost_mat_scale), 6: float(one.base_cost),
-               7: float(one.cost_scale)}
-        formulas = (breeding_tables.cost_formula(row[4], row[5]), breeding_tables.cost_formula(row[6], row[7]))
-        for currency, formula in enumerate(formulas):
-            for level in (0, 10, 25):
-                game = rules["PetUpgCostREAL"].run(0, index, currency, bindings={
-                    "Breeding": {2: {index: level}}, "CustomLists": {"h": {"PetUpgradeINFO": {index: row}}}})
-                assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (index, currency, level)
 
 
 def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
@@ -495,95 +411,9 @@ def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
 
 
-def test_every_caverns_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # MeasurementCost reads a measurement's level from Holes[22][t] (the
-    # Fountain's cut bound to none); Cost_FountainUPG reads water t's upgrade i
-    # from HoleFountUPG[t][i] and its level from Holes[31][t][i]; Cglunko_upgCost
-    # reads a Cove upgrade's base from RandoListo2[14][t] and its level from
-    # OptionsListAccount[630 + t] (its own discount and Bolaia's study cut bound
-    # to none; it keeps its running price in DNSM).
-    repo = HoleMeasurementRepo.load(v122)
-    measured, shops = repo.rules(fact_named("measurement_cost_rule")), repo.rules(fact_named("caverns_shop_cost_rules"))
-    if measured is None or shops is None:
-        pytest.skip("1.22's facts predate the Caverns cost rules: extract --facts-only --version 1.22")
-    source = Source.for_version(v122)
-    for one in caverns_camp.measurement_rows(source):
-        at = int(one["position"])
-        for level in (0, 6, 40):
-            game = measured["MeasurementCost"].run(at, 0, bindings={
-                'Holes2("Fountain_BonTOT",2,14)': 0, "Holes": {22: {at: level}}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
-    for water, upgrades in enumerate(caverns_workshop.fountain_rows(source)):
-        for one in upgrades:
-            at = int(one["index"])
-            for level in (0, 5, 30):
-                game = shops["Cost_FountainUPG"].run(water, at, bindings={
-                    "CustomLists": {"h": {"HoleFountUPG": {water: {at: {4: one["baseCost"], 5: one["costScaling"]}}}}},
-                    "Holes": {31: {water: {at: level}}}})
-                assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (water, at, level)
-    for one in caverns_workshop.cove_rows(source):
-        at = int(one["upgrade"])
-        for level in (0, 3, 12):
-            game = shops["Cglunko_upgCost"].run(at, 0, bindings={
-                'Holes2("Cglunko_upgBon",7,0)': 0, 'Holes("StudyBolaiaBonuses",17,0)': 0, "DNSM": {"h": {}},
-                "CustomLists": {"h": {"RandoListo2": {14: {at: one["costBase"]}}}},
-                "OptionsListAccount": {630 + at: level, 604: 0}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
-
-
-def test_every_market_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # MarketCostQTY(t, i): market t's upgrade i reads MarketInfo[i + 8t] and its
-    # level from FarmUpg[2 + i + 8t]; the Emperor's and the Exotic Market's cuts
-    # are bound to none. It keeps its running cost in DNSM.
-    repo = FarmingMarketUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("market_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate market_cost_rule: extract --facts-only --version 1.22")
-    rows = farming._payload(Source.for_version(v122), "1.22")["markets"]
-    assert len(rows) == 16
-    for at, one in enumerate(rows):
-        market, i = divmod(at, 8)
-        for level in (0, 5, 20):
-            game = rules["MarketCostQTY"].run(market, i, bindings={
-                "Thingies(...)": lambda *_: 0, "FarmingStuffs(...)": lambda *_: 0, "DNSM": {"h": {}},
-                "CustomLists": {"h": {"MarketInfo": {at: {4: one["cost"], 5: one["costExponent"]}}}},
-                "FarmUpg": {2 + at: level}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
-
-
 #: The upgrade's place in its path's list, a list method the evaluator binds by name.
 COMPASS_POSITION = ('CustomLists.h.RANDOlist[Math.round(105+c.asNumber(a.engine.getGameAttribute("CustomLists")'
                     '.h.CompassUpg[0|t][10]))].indexOf(""+t)')
-
-
-def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # CompassUpgCost reads upgrade t's row from CompassUpg[t], its level from
-    # Compass[0][t] and its path's list from RANDOlist[105 + path]. The dust
-    # price is at its floor (the server's DustCost under it), and every
-    # reduction a save gives is bound to none. It keeps its terms in DNSM.
-    repo = CompassUpgradeRepo.load(v122)
-    rules = repo.rules(fact_named("compass_cost_rule"))
-    if rules is None:
-        pytest.skip("1.22's facts predate compass_cost_rule: extract --facts-only --version 1.22")
-    source = Source.for_version(v122)
-    rows = {one["index"]: one for one in windwalker._lists(source)["compass"]}
-    lists = {at: [str(x) for x in one.elements] for at, one in enumerate(RandoListRepo.load(v122).as_list)}
-    upgrades = list(repo.as_list)
-    assert len(rows) > 100
-    for at, one in rows.items():
-        if one["costFormula"] is None:
-            continue
-        upgrade = upgrades[at]
-        row = {number: windwalker._column(upgrade, number) for number in range(12)}
-        listed = lists.get(105 + int(upgrade.path), [])
-        position = listed.index(str(at)) if str(at) in listed else -1
-        for level in (0, 6, 30):
-            game = rules["CompassUpgCost"].run(at, 0, bindings={
-                COMPASS_POSITION: position,
-                "DNSM": {"h": {}}, "Windwalker(...)": lambda *_: 0, "Summoning(...)": lambda *_: 1,
-                "server.DustCost": 0, "Compass": {0: {at: level}},
-                "CustomLists": {"h": {"CompassUpg": {at: row}, "RANDOlist": lists}}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
 
 
 def test_every_jelly_cost_formula_is_the_games_rule(v122: Version) -> None:

@@ -533,6 +533,14 @@ class _Writer:
             assert left is not None and right is not None
             self.assign(left, right)
             return
+        if node.type == "ternary_expression":
+            condition = node.child_by_field_name("condition")
+            then, other = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
+            assert condition is not None and then is not None and other is not None
+            if self.depends(condition):
+                raise self.refuse(node, "a step guarded by the level")
+            self.effect(then if self.truthy(condition) else other)
+            return
         if node.type == "binary_expression":
             operator = _text(node.child_by_field_name("operator") or node)
             left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
