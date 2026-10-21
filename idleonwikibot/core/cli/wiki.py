@@ -53,7 +53,7 @@ from idleonwikibot.core.wiki import changelog_page, changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.compare import Difference, Kind, Report, compare_tree
 from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
-from idleonwikibot.core.wiki.row_pictures import Pictures
+from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of, title_of
 from idleonwikibot.repos.version import Version
@@ -303,14 +303,9 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     changes.write_pair(root, old.label, new.label, mode)
     names = _names_for(new.label, args.sections_root)
     try:
-        pictures = Pictures.from_wiki(Wiki(api_for(None)))
-    except WikiError as error:
-        # Offline the page still builds, with the bonus pictures recorded locally.
-        print(f"  the wiki's file list could not be read ({error}); pictures from bonus_pictures.toml only")
-        pictures = Pictures.recorded()
-    try:
+        pictures = PictureIndex.load(new.label, args.exported_root)
         built = changelog_page.build(report, names, pictures)
-    except ValueError as error:
+    except (MissingIndex, ValueError) as error:
         return fail(error)
     path = changelog_page.write(root, built)
     print(f"{old.label} -> {new.label}: {built.tables} tables -> {path}")

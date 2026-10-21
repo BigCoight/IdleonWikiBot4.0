@@ -1,0 +1,265 @@
+# How each repository's rows are pictured on the wiki, by repository class name.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
+# `wiki-pictures --version N` reads it, with each row, the game's sprites and the
+# wiki's files, into `exported/<v>/pictures.json`, which the changelog and the bonus
+# lists read (core/wiki/picture_index.py). A row's picture is the first of:
+#
+#   item    = "{displayName}"            # the item the row names, {{ItemDisplay}}
+#   none    = "a step of a cost table"   # no picture: why the game draws none
+#   owner   = "AlchemyLiquidShopRepo|{item}"
+#                                        # the row it is a step of: repository|key,
+#                                        #   the key filled from the row
+#   asset   = "MenaIconY{#i}"            # the game's sprite for the row (a bare name
+#                                        #   under assets/data/, .png): the wiki file
+#                                        #   holding its bytes, found by SHA-1
+#   picture = "Menagerie Mission {#n}.png"
+#                                        # the wiki's file by the wiki's naming, where
+#                                        #   the wiki holds it (case and punctuation
+#                                        #   aside); "a|b" tries a, then b. Also the
+#                                        #   name an upload of the sprite takes
+#   case    = "title"                    # the game's capitals and underscores as the
+#                                        #   wiki writes names (HEARTY_DIGGY -> Hearty Diggy)
+#   [<repository>.words.<field>]         # a field's value as the file name writes it
+#   [<repository>.rows]                  # a row the game draws with a sprite no field
+#   "<key>" = "TaskAchA61"               #   of its own names, or the row whose picture
+#   "<key>" = "<Repository>|<key>"       #   it shares; each checked on every build
+#
+# A pattern fills {field} from the row as the export writes it, {field+1} its number
+# plus one, {#i} the row's place from 0 and {#n} from 1. A repository with no entry is
+# pictured by its row's own name, where the wiki holds that file. Every `asset` is
+# checked on every build: a row whose sprite the game lacks is a problem the index
+# reports.
+
+[ItemRepo]
+item = "{displayName}"
+
+[DungeonKeychainBonusRepo]
+item = "{displayName}"
+
+[CardRepo]
+item = "{displayName}"
+
+[TalentRepo]
+picture = "{name}.png"
+case = "title"
+
+[AlchemyBubbleRepo]
+picture = "{cauldron}Bubble{index+1}.png|{name}.png"
+case = "title"
+[AlchemyBubbleRepo.words.cauldron]
+"Power Cauldron" = "Orange"
+"Quicc Cauldron" = "Green"
+"High-IQ Cauldron" = "Purple"
+"Kazam Cauldron" = "Yellow"
+
+[CompassUpgradeRepo]
+picture = "Compass {name}.png"
+
+[AchievementRepo]
+picture = "{name} Achievement.png"
+
+[StarSignRepo]
+picture = "{name}.png"
+
+[HoleBuildingRepo]
+picture = "Schematic{position}.png"
+
+[CompanionRepo]
+picture = "{displayName} Idle.gif"
+
+[VaultUpgradeRepo]
+picture = "Upgrade Vault {name}.png"
+
+[ArcadeBonusRepo]
+asset = "PachiShopICON{#i}"
+picture = "Gold Ball Shop {#n}.png"
+
+[CookingMealRepo]
+asset = "CookingM{#i}"
+picture = "{name}.png"
+
+[ResearchGridBonusRepo]
+picture = "{name}.png"
+
+[SushiRepo]
+picture = "Sushi Station Sushi {index+1}.png"
+
+[GrimoireUpgradeRepo]
+picture = "GrimoireUpg{#i}.png"
+
+[ArmoryUpgradeRepo]
+picture = "Royal Armory Upgrade {#n}.png"
+
+[EventShopUpgradeRepo]
+picture = "{name}.png"
+
+[JarCollectibleRepo]
+asset = "HoleJarC{index}"
+picture = "{name}.png"
+case = "title"
+
+[WorshipPrayerRepo]
+picture = "{name}.png"
+
+[SneakingItemRepo]
+picture = "{kind}{name}.png"
+[SneakingItemRepo.words.kind]
+"charm" = "Charm "
+"pristineCharm" = "Charm "
+"gemstone" = "Gem "
+"hat" = ""
+"hand" = ""
+"symbol" = ""
+
+[StatueRepo]
+asset = "EquipmentStatues{#n}"
+picture = "{name} Statue.png"
+
+[LegendTalentRepo]
+picture = "Legend Talent {#n}.png"
+
+[SailingArtifactRepo]
+picture = "{name} (Sailing).png|{name}.png"
+
+[MonumentRewardRepo]
+picture = "{monumentName} Monument Icon.png"
+
+[SneakingUpgradeRepo]
+picture = "{name}.png"
+
+[MineheadOpponentRepo]
+picture = "Minehead {name}.png"
+
+[BribeRepo]
+picture = "{name}.png"
+
+[LabChipRepo]
+picture = "Lab - {name}.png"
+
+[GuildBonusRepo]
+picture = "{name}.png"
+
+[AtomColliderRepo]
+asset = "Atom{#i}"
+picture = "{name}.png"
+
+[GamingUpgradeRepo]
+picture = "Gaming Fertilizer {#n}.png"
+
+[GamingShopUpgradeRepo]
+picture = "Gaming Imports {name}.png"
+
+[DivinityGodRepo]
+picture = "{name}.png"
+
+[ConstructionShrineRepo]
+picture = "{name}.png"
+
+[MenagerieBoostRepo]
+asset = "MenaIconP{position}"
+picture = "Menagerie Boost {position+1}.png"
+
+[DungeonItemRepo]
+picture = "{name}.png"
+case = "title"
+
+[LabBonusRepo]
+picture = "{name} Lab Bonus.png"
+
+[LabJewelRepo]
+picture = "Console Jewel {name}.png"
+
+[AlchemySigilRepo]
+picture = "{name} Alchemy Sigil.png"
+case = "title"
+
+# Rows the game draws from a sprite of their own, found by SHA-1 among the wiki's files.
+
+# The wiki names these by colour letter and a number within it (Summoning Upgrade B 1),
+# which no field of the row gives: the sprite is known, the name is not.
+[SummoningUpgradeRepo]
+asset = "SumUpgIc{#i}"
+
+[SpelunkingUpgradeRepo]
+asset = "CaveShopUpg{#i}"
+picture = "SpelunkingShop{#n}.png"
+
+[FountainUpgradeRepo]
+asset = "HoleFountainUpg{group}_{index}"
+picture = "HoleFountainUpg{group} {index}.png"
+
+[JellyUpgradeRepo]
+asset = "JellyUpg{#i}"
+picture = "JellyUpg{#i}.png"
+
+[JellyObstructionRepo]
+asset = "JellyOp{position}"
+picture = "JellyOp{position}.png"
+
+[TesseractUpgradeRepo]
+asset = "ArcaneUpg{#i}"
+picture = "ArcaneUpg{#i}.png"
+
+[MineheadUpgradeRepo]
+asset = "MineUpg{#i}"
+picture = "Minehead Upgrade {#n}.png"
+
+[SushiStationUpgradeRepo]
+asset = "SushiUpg{#i}"
+picture = "SushiUpg{#i}.png"
+
+[JadeEmporiumUpgradeRepo]
+asset = "NjJupg{imageId}"
+picture = "Emporium {name}.png|{name}.png"
+
+[MenagerieMissionRepo]
+asset = "MenaIconY{#i}"
+picture = "Menagerie Mission {#n}.png"
+
+[MenagerieUnlockRepo]
+asset = "MenaIconO{#i}"
+picture = "Menagerie Unlock {#n}.png"
+
+[FarmingLandRankUpgradeRepo]
+asset = "RankUpg{index}"
+picture = "Land Rank Upgrade {index+1}.png"
+
+[BubbaMegafleshRepo]
+asset = "BubbaMF{index}"
+picture = "Bubba Megaflesh {index+1}.png"
+
+# A step of another row: drawn with that row's picture.
+
+[JadeEmporiumOrderRepo]
+owner = "JadeEmporiumUpgradeRepo|{upgrade}"
+
+# A purchase of a liquid shop item: drawn with the item's picture.
+
+[AlchemyLiquidShopCostRepo]
+picture = "{name}.png"
+case = "title"
+
+# Steps of a cost table: the game draws no picture for them.
+
+[CookingMealLevelCostRepo]
+none = "a step of the meal level cost table; the game draws no picture"
+
+[MenagerieRankRepo]
+none = "a step of the Menagerie rank table; the game draws no picture"
+
+# Achievements the game draws with another achievement's sprite.
+[AchievementRepo.rows]
+"Big Frog Big Sad" = "TaskAchA61"
+"I Like This Mob" = "TaskAchC37"
+"I LOVE These Mobs" = "TaskAchC38"
+
+# An import's acorn upgrades are drawn with the import's picture.
+[GamingShopUpgradeRepo.rows]
+"Autumn Squirrel (Upgrade 1)" = "GamingShopUpgradeRepo|Autumn Squirrel"
+"Autumn Squirrel (Upgrade 2)" = "GamingShopUpgradeRepo|Autumn Squirrel"
+"Autumn Squirrel (Upgrade 3)" = "GamingShopUpgradeRepo|Autumn Squirrel"
+"King Rat of Olde (Upgrade 1)" = "GamingShopUpgradeRepo|King Rat of Olde"
+"King Rat of Olde (Upgrade 2)" = "GamingShopUpgradeRepo|King Rat of Olde"
+"King Rat of Olde (Upgrade 3)" = "GamingShopUpgradeRepo|King Rat of Olde"

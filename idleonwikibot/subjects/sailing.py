@@ -41,6 +41,7 @@ import math
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
@@ -222,14 +223,11 @@ def captains(source: Source) -> list[dict[str, Any]]:
 #: per note (list, row, display= and note=), read through Module:Notes.
 NOTES_PAGE, NOTE_TEMPLATE = "Data:Sailing Notes", "TableNote"
 
-def artifact_icon(name: str) -> str:
-    """The wiki file stem an artifact's icon is filed under: the system's own naming
-    (``bonus_systems.toml``), which tries ``<name> (Sailing)`` before ``<name>``, so an
-    artifact named like a drop (Genie Lamp) keeps its own picture."""
-    from idleonwikibot.subjects.bonuses import bonus_systems, held_picture_of
-
-    system = bonus_systems()[0]["SailingArtifactRepo"]
-    return held_picture_of(system, {"name": name}, 0).removesuffix(".png") or name
+def artifact_icon(source: Source, name: str) -> str:
+    """The wiki file stem an artifact's icon is filed under, from the picture index (its
+    rule tries ``<name> (Sailing)`` before ``<name>``, so an artifact named like a drop,
+    Genie Lamp, keeps its own picture); its name where the wiki holds none."""
+    return PictureIndex.for_version(source.version).of("SailingArtifactRepo", name).file.removesuffix(".png") or name
 
 
 def game_text(text: str, amount: Any = None) -> str:
@@ -332,7 +330,7 @@ class SailingShips(Subject):
             {"name": one["name"], "number": str(one["index"] + 1), "normal": one["treasures"][0],
              "rare": one["treasures"][1], "distance": one["distance"], "cloud": one["cloudUnlock"],
              "exp": one["captainExp"],
-             "relics": [{"icon": artifact_icon(name), "name": name} for name in one["artifacts"]]}
+             "relics": [{"icon": artifact_icon(self.source, name), "name": name} for name in one["artifacts"]]}
             for one in islands(self.source)
         ]
 
@@ -345,7 +343,7 @@ class SailingShips(Subject):
             for name in island["artifacts"]:
                 one = by_name[name]
                 out.append({
-                    "name": name, "icon": artifact_icon(name), "island": island["name"],
+                    "name": name, "icon": artifact_icon(self.source, name), "island": island["name"],
                     "island_heading": heading, "main": game_text(one["bonus"], one["bonusQty"]),
                     "forms": [game_text(form) if form else "&mdash;" for form in one["forms"]],
                 })
