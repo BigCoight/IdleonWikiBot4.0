@@ -18,6 +18,8 @@ READ = re.compile(
     r"""(extracted|exported)\(\s*["']1\.\d\d|for_version\(\s*["']1\.\d\d"""
     r"""|Version\(\s*["']1\.\d\d[a-z]?["']\s*(\)|,\s*(strict|SECTIONS_ROOT|SECTIONS))"""
     r"""|(SECTIONS_ROOT|EXPORTED_ROOT)\s*/\s*["']1\.\d\d|Decipherer\(\s*["']1\.\d\d|load_version\(\s*["']1\.\d\d"""
+    # The live-build fixtures, however the build is named (a module's label constant).
+    r"""|(extracted|exported)\(|(extracted|exported): |real_decipherer"""
 )
 LISTED = {
     line for line in (TESTS / "build_readers.txt").read_text(encoding="utf-8").splitlines()
@@ -26,7 +28,10 @@ LISTED = {
 
 
 def _reading() -> set[str]:
-    return {path.name for path in TESTS.glob("*.py") if READ.search(path.read_text(encoding="utf-8"))}
+    return {
+        path.name for path in TESTS.glob("test_*.py")
+        if path.name != Path(__file__).name and READ.search(path.read_text(encoding="utf-8"))
+    }
 
 
 def test_no_new_test_reads_a_build_by_number() -> None:
