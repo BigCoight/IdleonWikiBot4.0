@@ -46,3 +46,8 @@ The maintainer's answers of 2026-10-21, taken in the question round. Measurement
    beside `More Coral` (Gem Shop) because `Module:Bonuses` adds a note's row when its name is not exactly a bonus the
    list has, and the earlier sweeps compared names exactly. `wiki-check bonus-notes` compares them without case or
    punctuation and is part of the update checklist; on the live wiki it finds that one row.
+8. **Wiki writes, with the maintainer's go (2026-10-21).** `Module:Bonuses/data.json` sent from 1.23 (58 entries
+   changed, 39 articles purged); `Data:Coral Reef Notes` lost its `More coral` row (the saved text is in
+   `wiki/Data_Coral_Reef_Notes.wiki`); `Template:Skillingbonus/Sneaking` gained the Jade list. Re-rendered after the
+   writes: 10 pages, 0 errors, 0 leaked braces, `<pre` counts as before; More Coral drawn once, the Jade list once,
+   two `HOURLY LUMI GAINS` rows in Lumi Gains, no `Crucible Bonus`.
