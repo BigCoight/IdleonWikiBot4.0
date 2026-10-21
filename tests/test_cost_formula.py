@@ -21,13 +21,7 @@ from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
-from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
-    RULE,
-    STAMP,
-    ArcadeBonusCostRepo,
-)
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
@@ -165,21 +159,6 @@ def test_at_and_total_are_the_gadgets_atlevel_and_sumlevels() -> None:
 def test_a_sum_the_gadget_refuses_is_refused() -> None:
     with pytest.raises(ValueError):
         cost_formula.total("L", 0, cost_formula.MOST_LEVELS + 1)
-
-
-def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
-    # The formula is written from constants read off `ArcadeCost`; the rule
-    # itself runs here, so a constant read wrongly, or a row priced by the wrong
-    # branch, fails at the level where they part.
-    rules = ArcadeBonusCostRepo.load(v122).rules(ARCADE_COST)
-    assert rules is not None
-    rows = arcade.arcade_shop_rows(Source.for_version(v122))
-    assert len(rows) == 73
-    for index, row in enumerate(rows):
-        for level in (0, 50, 99):
-            game = rules[RULE].run(index, bindings={"ArcadeUpg": {index: level}, STAMP: 0})
-            assert cost_formula.at(row["costFormula"], level) == game, (row["bonus"], level)
-        assert cost_formula.total(row["costFormula"], 0, 100) == row["costToMax"]
 
 
 def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:

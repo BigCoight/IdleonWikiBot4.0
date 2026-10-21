@@ -326,6 +326,43 @@ def _parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
     return tree, tree.root_node.named_children[0]
 
 
+def parsed_expression(expression: str) -> tuple[Tree, Node]:
+    """A rule's return expression as a syntax node, with the tree that owns it."""
+    return _parsed(expression)
+
+
+def parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
+    """A rule's statements as one block node, with the tree that owns it."""
+    return _parsed_statements(statements)
+
+
+def exact_levels(expression: str, level: str) -> set[int]:
+    """Every whole number ``expression`` tests the term ``level`` equal to.
+
+    ``101 == ArcadeUpg[t] ? 2 : 100 == ArcadeUpg[t] ? 5 : ...`` tests
+    ``ArcadeUpg[t]`` against 100 and 101: the levels a rule prices or treats on
+    their own. Only ``==`` and ``!=`` against a number literal count.
+    """
+    _tree, node = _parsed(expression)
+    found: set[int] = set()
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        stack.extend(one.named_children)
+        if one.type != "binary_expression":
+            continue
+        operator = one.child_by_field_name("operator")
+        if operator is None or _text(operator) not in {"==", "===", "!=", "!=="}:
+            continue
+        left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
+        for side, other in ((left, right), (right, left)):
+            if side is not None and other is not None and other.type == "number" and term_name(side) == level:
+                value = parse_number(_text(other))
+                if float(value).is_integer():
+                    found.add(int(value))
+    return found
+
+
 def run_rule(
     expression: str,
     inputs: Sequence[str] = (),

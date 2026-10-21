@@ -1,0 +1,27 @@
+# The Arcade Shop's currencies past its gold balls, by `OptionsListAccount` counter.
+#
+# WHAT THIS IS FOR. The shop takes a bonus's levels past its gold balls from
+# other counters (the `arcade_level_currencies` code fact reads which counter
+# pays for which level). A counter holds no name of its own.
+#
+# AN ENTRY.
+#
+#   counter        the `OptionsListAccount` index, as the code fact names it.
+#   item           the item the counter counts, where the game holds one: its
+#                  name is read from the item, and the item must exist.
+#   name           where no item holds it: the name as the game's text writes it.
+#   evidence_item  with `name`: an item whose record (as `ItemRepo` reads it,
+#                  spaces for underscores) must hold `evidence_text`;
+#   evidence_text  the page is refused when the build stops saying it.
+#
+# A counter the code fact names with no entry here refuses the Arcade page.
+
+[[currency]]
+counter = 324
+name = "Cosmic Ball"
+evidence_item = "Quest120"
+evidence_text = "Cosmic Balls"
+
+[[currency]]
+counter = 625
+item = "ArcBallOmega"

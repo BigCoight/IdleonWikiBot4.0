@@ -16,46 +16,59 @@ from __future__ import annotations
 
 import functools
 import re
-from collections.abc import Container
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number, total
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
+from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
+from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
+from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
+    FULL_STAMP,
+    LEVEL,
+    NO_STAMP,
+    RULE,
+    STAMP,
+)
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
+from idleonwikibot.repos.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
-#: What the arcade caps a shop bonus at. The game's own `ArcadeCost` returns a
-#: flat 5 once a bonus reaches this, which is the branch that says where the top
-#: is; the Arcade article says the same in words.
-ARCADE_MAX_LEVEL = 100
+#: ``ArcadeCost``, read with a bonus's level as ``L``.
+ARCADE_COST_READ = CostRead(ARCADE_COST, RULE, LEVEL)
+
+#: The Gold Ball Stamp's bonus as the rule reads it: none, and past the floor
+#: the rule holds its discount at.
+_NO_STAMP, _FULL_STAMP = {STAMP: NO_STAMP}, {STAMP: FULL_STAMP}
 
 
-#: `ArcadeCost` by the index it tests, in the order it tests them. Each is what
-#: buying the next level costs at level ``L``, before the Gold Ball Stamp's
-#: discount -- that reads a save and is not a fact about the bonus.
-#:
-#: Order matters and the game's is kept: 39 is tested before the ranges, and
-#: `>= 70` before `>= 62` before `>= 55`, so a row is priced by the first branch
-#: that claims it.
-_ARCADE_COSTS: tuple[tuple[Container[int], float, float, float], ...] = (
-    #: (which rows, flat, per level, exponent)
-    ((39,), 5, 3, 0),
-    ((51, 54), 10, 5, 1.43),
-    (range(70, 1000), 20, 10, 1.92),
-    (range(62, 70), 20, 10, 1.69),
-    (tuple(one for one in range(55, 62) if one not in (60, 61)), 20, 10, 1.83),
-)
+def _arcade_cost(source: Source, at: int, stamp: dict[str, int]) -> RuleCost:
+    """What raising bonus ``at`` costs by level, from the game's ``ArcadeCost``.
+
+    The formula prices the gold ball levels; each level the rule prices on its
+    own (``100 == ArcadeUpg[t]``) is a flat step in another currency, drawn in
+    the shared ``beyond`` table. Rounded with ``jsround``, the game's
+    ``Math.round``.
+    """
+    return ARCADE_COST_READ.cost(source.repo(CostRuleRepo).rule(ARCADE_COST, RULE), [at], stamp)
 
 
-_ARCADE_STANDARD: tuple[float, float, float] = (5, 3, 1.3)
+def _gold_levels(cost: RuleCost) -> int:
+    """The levels paid in gold balls: up to the first flat step.
+
+    **Levels 0 to 99, not 1 to 100**: the cost of the next level is worked out
+    from the level you are on, so the hundredth is bought at level 99. Totalled
+    over levels 1 to 100, every figure is one step high (33,155 for a standard
+    bonus where the game charges 32,457).
+    """
+    return needs(cost.first_step, "a level ArcadeCost prices on its own")
 
 
 def _arcade_curve(func: str, x1: object, x2: object) -> dict[str, Any] | None:
@@ -71,38 +84,6 @@ def _arcade_curve(func: str, x1: object, x2: object) -> dict[str, Any] | None:
     if func in ("decay", "intervalAdd"):
         return {"kind": func, "x1": x1, "x2": x2}
     return None
-
-
-def _arcade_cost_formula(at: int) -> str:
-    """What buying the next level of an arcade bonus costs at level ``L``, as a formula.
-
-    From the game's ``ArcadeCost``, in the calculator gadget's language
-    (:mod:`core.wiki.cost_formula`). Rounded with ``jsround``, the game's
-    ``Math.round`` -- halves up -- rather than the way Python rounds, which is
-    half to even and would be a coin toss off on every level ending in .5.
-    """
-    flat, rate, power = _ARCADE_STANDARD
-    for which, one_flat, one_rate, one_power in _ARCADE_COSTS:
-        if at in which:
-            flat, rate, power = one_flat, one_rate, one_power
-            break
-    grows = f" + pow(L, {number(power)})" if power else ""
-    return check(f"jsround({number(flat)} + {number(rate)} * L{grows})")
-
-
-def _arcade_cost_to_max(at: int) -> int:
-    """Every gold ball a bonus costs, from nothing to full: :func:`_arcade_cost_formula` summed.
-
-    **Levels 0 to 99, not 1 to 100.** The cost of the next level is worked out
-    from the level you are on, so the hundredth is bought at level 99; the
-    ``level == 100`` branch returns a flat 5, which is what a maxed bonus shows
-    rather than a price anybody pays.
-
-    The wiki's Arcade article totals levels 1 to 100 instead and so prints every
-    figure one step high -- 33,155 for a standard bonus where the game charges
-    32,457.
-    """
-    return int(total(_arcade_cost_formula(at), 0, ARCADE_MAX_LEVEL))
 
 
 #: A bonus's text: the mark the running game fills with the bonus's value, then
@@ -180,12 +161,15 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
     mark stood for: an amount, a percentage or a multiplier (``}x``, shown as
     ``1 + value / 100``), and ``isPercent`` whether it stood in front of a
     ``%``, because a page printing *15* where the game means *15%* has
-    published a wrong number. ``maxBonus`` is the curve at level 100.
+    published a wrong number. ``maxBonus`` is the curve at ``maxLevel``, the
+    last level paid in gold balls; ``topLevel`` is the shop's top, past the
+    flat steps (:func:`arcade_beyond`), and ``topBonus`` the bonus there, its
+    curve times the step's multiplier.
     ``history`` holds the versions an earlier build showed (:func:`_history`).
 
     ``costFormula`` is what the next level costs at level ``L``, in the
-    calculator gadget's language, and ``costToMax`` is it summed over the
-    whole hundred levels. The Gold Ball Stamp discounts it by up to 40%,
+    calculator gadget's language, over the gold ball levels, and ``costToMax``
+    is it summed over them. The Gold Ball Stamp discounts it by up to 40%,
     which reads a save and is left out.
 
     ``curve`` is the bonus at a level as ``Module:PerLevel`` fills it (none for
@@ -194,10 +178,17 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
     needs and cannot disagree with this one.
     """
     rows: list[dict[str, Any]] = []
+    if history:
+        # An earlier build read for history may predate the fact; the published one may not.
+        needs(source.repo(CostRuleRepo).rule(ARCADE_BONUS, "ArcadeBonus"), "the arcade_bonus_rule code fact")
+    steps = source.repo(ArcadeLevelStepRepo).as_list
+    top = steps[-1] if steps else None
     for at, one in enumerate(source.repo(ArcadeBonusRepo).as_list):
         effect = str(one.effect).replace("_", " ").strip()
         said, unit = _bonus_text(effect)
         curve = one.scaling
+        cost = _arcade_cost(source, at, _NO_STAMP)
+        gold = _gold_levels(cost)
         rows.append(
             {
                 "order": at + 1,
@@ -205,10 +196,13 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
                 "effect": effect,
                 "unit": unit,
                 "isPercent": 1 if unit == "percent" else 0,
-                "maxBonus": whole(curve.at(ARCADE_MAX_LEVEL)) if curve else None,
-                "maxLevel": ARCADE_MAX_LEVEL,
-                "costToMax": _arcade_cost_to_max(at),
-                "costFormula": _arcade_cost_formula(at),
+                "maxBonus": whole(curve.at(gold)) if curve else None,
+                "maxLevel": gold,
+                "topLevel": int(top.level) if top else gold,
+                "topBonus": (whole(curve.at(int(top.level)) * float(top.multiplier)) if top else whole(curve.at(gold)))
+                if curve else None,
+                "costToMax": int(cost.total(0, gold)),
+                "costFormula": cost.formula,
                 "func": str(curve.func) if curve else "",
                 "x1": whole(curve.x1) if curve else None,
                 "x2": whole(curve.x2) if curve else None,
@@ -260,6 +254,39 @@ def arcade_odds(source: Source) -> list[dict[str, Any]]:
     return sorted(rewards.values(), key=lambda row: -row["perLaunch"])
 
 
+def arcade_beyond(source: Source) -> list[dict[str, Any]]:
+    """The levels past the gold balls, the same for every bonus: each level reached,
+    its price and currency, and what the bonus is multiplied by there.
+
+    The currency's name is read from the item its counter counts, or from
+    ``overrides/names/arcade_currencies.toml`` where no item holds it, checked
+    against the game's own text.
+
+    Raises:
+        FactMissing: A counter with no entry, an item the build lacks, or
+            evidence text the build no longer holds.
+    """
+    names = {int(one["counter"]): one for one in load("arcade_currencies").get("currency", [])}
+    items = source.repo(ItemRepo).by_key
+    rows: list[dict[str, Any]] = []
+    for step in source.repo(ArcadeLevelStepRepo).as_list:
+        entry = names.get(int(step.currency))
+        if entry is None:
+            raise FactMissing(f"arcade_currencies names no counter {step.currency}")
+        if "item" in entry:
+            if entry["item"] not in items:
+                raise FactMissing(f"arcade_currencies: counter {step.currency} names {entry['item']}, not in this build")
+            name = source.item_name(str(entry["item"]))
+        else:
+            held = items.get(str(entry["evidence_item"]))
+            if held is None or str(entry["evidence_text"]) not in held.model_dump_json():
+                raise FactMissing(f"arcade_currencies: {entry['evidence_item']} no longer says {entry['evidence_text']!r}")
+            name = str(entry["name"])
+        rows.append({"level": int(step.level), "price": whole(float(step.price)), "currency": name,
+                     "multiplier": whole(float(step.multiplier))})
+    return rows
+
+
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """The gold ball shop and the buckets."""
     bonuses = arcade_shop_rows(source)
@@ -273,8 +300,10 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "bonuses": bonuses,
         "buckets": arcade_buckets(source),
         "odds": arcade_odds(source),
+        "beyond": arcade_beyond(source),
         # Each bonus's cost to max with the Gold Ball Stamp's most reduction, in the bonuses' order.
-        "reducedCosts": [one.cost_to_max_reduced for one in source.repo(ArcadeBonusCostRepo).as_list],
+        "reducedCosts": [int(cost.total(0, _gold_levels(cost)))
+                         for cost in (_arcade_cost(source, at, _FULL_STAMP) for at in range(len(bonuses)))],
     }
 
 
@@ -285,6 +314,7 @@ class Arcade(Subject):
     bonuses = Table("_bonuses_rows", key="order", notes=False)
     buckets = Table("_buckets_rows", key="tier", notes=False)
     odds = Table("_odds_rows", key="id", notes=False)
+    beyond = Table("_beyond_rows", key="level", notes=False)
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
 
     @functools.cached_property
@@ -304,6 +334,9 @@ class Arcade(Subject):
 
     def _odds_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["odds"])
+
+    def _beyond_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["beyond"])
 
     def _no_rows(self) -> list[dict[str, Any]]:
         return []

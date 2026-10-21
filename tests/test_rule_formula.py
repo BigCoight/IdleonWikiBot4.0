@@ -1,0 +1,157 @@
+"""A game rule's price written as a cost formula, and every page that prices from one.
+
+The library is tested on rules kept here, in the bundle's own writing. Each
+page that prices from a rule is tested on one build per distinct value of the
+rule its archive holds: the page builds (each row's formula is checked against
+the rule run level by level as it is written), its prices rise with level, and
+its total is the formula's sum.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.extract.fact_history import HISTORY_ROOT
+from idleonwikibot.core.logic.run_rule import exact_levels
+from idleonwikibot.core.wiki import cost_formula
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, reads, rule_cost
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import FactMissing
+from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts.world7.table_rules import ARCADE_COST
+from idleonwikibot.paths import SECTIONS_ROOT
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import arcade
+
+
+def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:
+    return GameRule(name="Test.Cost", inputs=inputs, statements=statements, expression=expression)
+
+
+#: An arcade-shaped rule: two levels priced on their own, a row-chosen branch,
+#: a discount term, and the game's rounding.
+STEPPED = rule(
+    '101==a.engine.getGameAttribute("ArcadeUpg")[0|t]?2:100==a.engine.getGameAttribute("ArcadeUpg")[0|t]?5:'
+    '39==t?Math.round(Math.max(.6,1-k._customBlock_StampBonusOfTypeX("GoldBallz")/100)'
+    '*(5+3*c.asNumber(a.engine.getGameAttribute("ArcadeUpg")[0|t]))):'
+    'Math.round(Math.max(.6,1-k._customBlock_StampBonusOfTypeX("GoldBallz")/100)'
+    '*(5+(3*c.asNumber(a.engine.getGameAttribute("ArcadeUpg")[0|t])+'
+    'Math.pow(c.asNumber(a.engine.getGameAttribute("ArcadeUpg")[0|t]),1.3))))'
+)
+STAMP = 'StampBonusOfTypeX("GoldBallz")'
+LEVEL = "ArcadeUpg[t]"
+
+
+def test_flat_steps_are_kept_out_of_the_formula() -> None:
+    found = rule_cost(STEPPED, [0], LEVEL, {STAMP: 0})
+    assert found.steps == {100: 5, 101: 2}
+    assert found.first_step == 100
+    assert found.formula == "jsround(5 + (3 * L + pow(L, 1.3)))"
+    with pytest.raises(ValueError):
+        found.total(0, 101)
+
+
+def test_the_row_and_the_bindings_are_worked_out() -> None:
+    assert rule_cost(STEPPED, [39], LEVEL, {STAMP: 0}).formula == "jsround(5 + 3 * L)"
+    assert rule_cost(STEPPED, [39], LEVEL, {STAMP: 100}).formula == "jsround(0.6 * (5 + 3 * L))"
+
+
+def test_the_formula_is_the_rule_at_every_level() -> None:
+    for row, stamp in ((0, 0), (0, 100), (39, 0)):
+        found = rule_cost(STEPPED, [row], LEVEL, {STAMP: stamp})
+        for level in range(0, 102):
+            game = STEPPED.run(row, bindings={LEVEL: level, STAMP: stamp})
+            assert found.at(level) == game, (row, stamp, level)
+
+
+def test_a_test_on_the_level_below_the_head_is_the_gadgets() -> None:
+    found = rule_cost(rule('5>a.engine.getGameAttribute("Lv")[0|t]?1:a.engine.getGameAttribute("Lv")[0|t]'), [0], "Lv[t]")
+    assert found.formula == "ifless(L, 5, 1, L)"
+    assert [found.at(level) for level in (4, 5, 6)] == [1, 5, 6]
+
+
+def test_locals_computed_from_the_level_are_written_in() -> None:
+    # A scratch value on the game's DNSM map, set and read back, as several rules do.
+    found = rule_cost(
+        rule(
+            'e=a.engine.getGameAttribute("DNSM"),e.h.Cost=2*a.engine.getGameAttribute("Lv")[0|t],'
+            'c.asNumber(a.engine.getGameAttribute("DNSM").h.Cost)+1'
+        ),
+        [0],
+        "Lv[t]",
+    )
+    assert found.formula == "2 * L + 1"
+
+
+def test_an_unbound_term_is_refused() -> None:
+    with pytest.raises(RuleRefused):
+        rule_cost(STEPPED, [0], LEVEL, {})
+
+
+def test_exact_levels_names_the_levels_a_rule_treats_on_its_own() -> None:
+    assert exact_levels(STEPPED.expression, LEVEL) == {100, 101}
+
+
+def test_a_read_refuses_its_page_when_the_rule_is_missing() -> None:
+    read = CostRead(ARCADE_COST, "ArcadeCost", LEVEL)
+    with pytest.raises(FactMissing):
+        read.cost(None, [0])
+    assert read in reads()
+
+
+# -- every page that prices from a rule, on each distinct rule its archive holds ----
+
+
+@dataclass(frozen=True)
+class CostPage:
+    """A page's rows, and what in each row is its price."""
+
+    read: CostRead
+    rows: Callable[[Source], list[dict[str, Any]]]
+    formula: str
+    total: str | None
+    levels: str
+
+
+PAGES = (
+    CostPage(arcade.ARCADE_COST_READ, lambda source: arcade.arcade_shop_rows(source, history=False),
+             "costFormula", "costToMax", "maxLevel"),
+)
+
+
+def _distinct_builds(name: str) -> list[str]:
+    """One extracted build per distinct value of fact ``name`` in its history."""
+    path = HISTORY_ROOT / f"{name}.json"
+    if not path.is_file():
+        return []
+    seen: dict[str, str] = {}
+    for one in json.loads(path.read_text(encoding="utf-8"))["builds"]:
+        if one["value"] is not None and (SECTIONS_ROOT / one["label"]).is_dir():
+            seen[one["value"]] = one["label"]
+    return sorted(seen.values())
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda page: page.read.name)
+def test_every_cost_page_prices_from_its_rule_on_every_build(page: CostPage) -> None:
+    builds = _distinct_builds(page.read.fact.name)
+    if not builds:
+        pytest.skip(f"no extracted build holds {page.read.fact.name}")
+    for label in builds:
+        rows = page.rows(Source.for_version(Version(label)))
+        assert rows, label
+        for row in rows:
+            formula, levels = row[page.formula], int(row[page.levels])
+            prices = [cost_formula.at(formula, level) for level in range(levels)]
+            assert all(later >= earlier for earlier, later in zip(prices, prices[1:], strict=False)), (label, row)
+            if page.total:
+                assert row[page.total] == pytest.approx(cost_formula.total(formula, 0, levels)), (label, row)
+
+
+def test_every_declared_read_is_tested() -> None:
+    tested = {page.read.name for page in PAGES}
+    assert {one.name for one in reads()} <= tested
