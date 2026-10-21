@@ -1,0 +1,21 @@
+# Task W84 — Every archived build on the nested changelog, the old pages replaced
+
+**Model:** Opus · **Size:** L
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its "Code that lasts" section above all. **Lean**: fewest calls, batched scripts, short reports.
+
+## Source
+
+The maintainer, 2026-10-21: the changelog all the way back (depending on page sizes), replacing the old per-repository pages (`Changelog/<build>/<repository>`, 970 pages over about 60 builds). W79 built and agreed the page's design on 1.23 (nested by place, values compared whole, position-keyed rows aligned by content, older-build facts held only where their anchor is in that build's code); this task runs it over every build. One `--rebuild` takes 15–20 minutes: run W82's caching first if it has merged. Rows that need a picture read the picture index (`wiki-pictures --version N` per build).
+
+## The work
+
+1. **Every consecutive archived pair** through `wiki-changes <old> <new> --rebuild`, from the archive's data (no re-extraction of old builds), with the broken-repository hold. A system a build could not read shows as not read, never as a change.
+2. **Size first**: measure every build's data page and its render (post-expand bytes, time) before any send. A page near the 2 MB cap or slow to render is split by area or its rows capped with "…and N more"; agree the rule with the maintainer on the measured numbers.
+3. **Builds only the wiki holds**: map the wiki's labels (0.1.x, the 1.50–1.77 series) to the archive's. A build the archive lacks keeps its old pages, listed for the maintainer; nothing is parsed from them.
+4. **Replace the old pages**: once a build's nested page is live, its old pages are listed for the maintainer to delete; links into them (`list=backlinks`) point at the nested page's anchors.
+5. Sends in batches of builds, each with a dry run and the maintainer's go.
+
+## Acceptance
+
+Every build the archive holds has a nested page grouped by place, within the size rule; the 1.23 page live (`Changelog/1.23` created with a go); old pages listed for deletion with their links moved. **CHECK, DON'T RECALL.**

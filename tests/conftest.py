@@ -195,7 +195,11 @@ def cut(request: pytest.FixtureRequest) -> Callable[..., Version]:
     module = Path(str(request.module.__file__)).stem
 
     def look_up(nth: int | str | None = None) -> Version:
-        return cuts.cut(module, nth)
+        held = cuts.cut(module, nth)
+        if cuts.RECORDER is not None:
+            # Cutting again: the live build the cut came from, recorded.
+            return cuts.RecordingVersion(held.version, SECTIONS)
+        return held
 
     return look_up
 
@@ -212,6 +216,17 @@ def pytest_configure(config: pytest.Config) -> None:
         if getattr(config.option, "numprocesses", None):
             raise pytest.UsageError("--cut-fixtures records in one process: add -n0")
         cuts.RECORDER = cuts.Recorder()
+        # The picture index is read by path, not through a build: note each one loaded.
+        from idleonwikibot.core.wiki import picture_index
+
+        loaded = picture_index._loaded
+
+        def noted(label: str, exported_root: Path) -> picture_index.PictureIndex:
+            found = loaded(label, exported_root)
+            cuts.record_exported(label, picture_index.INDEX)
+            return found
+
+        picture_index._loaded = noted  # type: ignore[assignment]
 
 
 def pytest_runtest_setup(item: pytest.Item) -> None:

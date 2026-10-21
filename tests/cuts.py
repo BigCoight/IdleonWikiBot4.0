@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -30,8 +31,11 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.repos.version import Version
 
 #: Every cut: one folder per build, shared by the modules that read it, and
-#: which builds each module reads.
+#: which builds each module reads. What `export` wrote that code reads beside a
+#: build (the picture index) sits in ``exported/`` beside them, as the code
+#: looks for it.
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "builds"
+EXPORTED = FIXTURES.parent / "exported"
 MODULES = FIXTURES / "modules.json"
 
 #: The manifest every cut carries whole: the update report reads refusals from it.
@@ -57,6 +61,8 @@ class Recorder:
     module: str = ""
     reads: dict[str, Reads] = field(default_factory=dict)
     modules: dict[str, set[str]] = field(default_factory=dict)
+    #: Exported files read beside a build, by build: ``{label: {file name}}``.
+    exported: dict[str, set[str]] = field(default_factory=dict)
 
     def of(self, label: str) -> Reads:
         self.modules.setdefault(self.module, set()).add(label)
@@ -95,6 +101,13 @@ class RecordingVersion(Version):
         return super().available_sections()
 
 
+def record_exported(label: str, name: str) -> None:
+    """Note, while cutting, that the running module read ``name`` of a build's export."""
+    if RECORDER is not None:
+        RECORDER.of(label)
+        RECORDER.exported.setdefault(label, set()).add(name)
+
+
 def _write(path: Path, value: Any) -> None:
     # In the build's own key order: rows read from a mapping keep their order.
     path.write_bytes(gzip.compress(json.dumps(value, ensure_ascii=False).encode(), mtime=0))
@@ -127,6 +140,10 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
                 value = _facts(label, value)
             _write(kept, value)
         written.append(target)
+    for label, names in sorted(recorder.exported.items()):
+        (EXPORTED / label).mkdir(parents=True, exist_ok=True)
+        for name in sorted(names):
+            shutil.copyfile(sections_root.parent / "exported" / label / name, EXPORTED / label / name)
     held = json.loads(MODULES.read_text(encoding="utf-8")) if MODULES.is_file() else {}
     held.update({module: sorted(labels) for module, labels in recorder.modules.items()})
     MODULES.write_text(json.dumps(dict(sorted(held.items())), indent=1) + "\n", encoding="utf-8")

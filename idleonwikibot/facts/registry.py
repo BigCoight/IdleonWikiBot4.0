@@ -49,6 +49,21 @@ def all_facts() -> tuple[Fact[Any], ...]:
     return discover(package)
 
 
+def absent_from(name: str, source: bytes) -> bool:
+    """Whether a build's code holds none of fact ``name``'s anchors: the code it
+    reads is not in that build, rather than there and not read.
+
+    A fact with no anchor, or one no module declares, is never called absent.
+    """
+    from idleonwikibot.facts.shapes.anchors import anchors_in
+
+    try:
+        anchors = anchors_in(fact_named(name).read)
+    except KeyError:
+        return False
+    return bool(anchors) and not any(needle in source for one in anchors for needle in one.needles())
+
+
 def fact_named(name: str) -> Fact[Any]:
     """The fact filed under ``name``.
 

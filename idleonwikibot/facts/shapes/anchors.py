@@ -85,6 +85,32 @@ class Prefix:
 type Anchor = Literal | Name | Prefix
 
 
+def anchors_in(reader: object) -> list[Anchor]:
+    """Every anchor a reader names, however deeply its shapes nest it."""
+    found: list[Anchor] = []
+    seen: set[int] = set()
+
+    def walk(one: object) -> None:
+        if id(one) in seen or isinstance(one, (str, bytes, int, float, bool)) or one is None:
+            return
+        seen.add(id(one))
+        if isinstance(one, (Literal, Name, Prefix)):
+            found.append(one)
+            return
+        if isinstance(one, dict):
+            for value in one.values():
+                walk(value)
+        elif isinstance(one, (list, tuple, set, frozenset)):
+            for value in one:
+                walk(value)
+        elif hasattr(one, "__dataclass_fields__"):
+            for name in one.__dataclass_fields__:
+                walk(getattr(one, name, None))
+
+    walk(reader)
+    return found
+
+
 def occurrences(within: Node, source: bytes, anchor: Anchor) -> list[Node]:
     """Every node under ``within`` that is ``anchor``, in the code's order."""
     found: list[Node] = []

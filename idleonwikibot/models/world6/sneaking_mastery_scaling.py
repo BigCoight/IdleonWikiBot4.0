@@ -23,6 +23,7 @@ class SneakingMasteryScaling(Model):
     first_floor: Numeric | None = None
 
     class Meta:
+        whole = True
         match_on = "entry"
 
     def rescaled(self, values: list[float], rank: int) -> list[float]:
