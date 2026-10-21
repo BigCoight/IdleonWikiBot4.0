@@ -8,6 +8,7 @@ writes pass ruff, mypy and pytest as written is checked by running the command
 from __future__ import annotations
 
 import argparse
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -63,7 +64,9 @@ def test_a_preview_page_holds_one_bare_call_per_table() -> None:
     # Divinity's tables are laid out by its own module: each is called there.
     text = wiki_preview.sandbox_text(Divinity, "GameTable")
     assert "== styles ==\n{{#invoke:Divinity|styles}}" in text
-    assert text.count("{{#invoke:Divinity|") == 4
+    # One call under each heading, and nothing else.
+    headings = re.findall(r"^== .+ ==$", text, re.MULTILINE)
+    assert headings and text.count("{{#invoke:Divinity|") == len(headings)
 
 
 def test_a_subject_is_found_by_its_name_in_either_case() -> None:

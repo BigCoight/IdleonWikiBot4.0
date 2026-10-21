@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.dungeons.flurbo_keychains import FLURBO_KEYCHAINS
 from idleonwikibot.facts.misc.away_candy_talent import AWAY_CANDY_TALENT
 from idleonwikibot.facts.misc.random_event_loot import RANDOM_EVENT_LOOT
@@ -752,9 +753,8 @@ def test_task_shops_are_laid_out_in_world_order(
     # and a shop inserted mid-section would rename every later one silently.
     # Checked against the game rather than assumed, because that is the only
     # evidence there is.
-    version = cut()
-    shops = TaskShopUpgradeRepo(version)
-    shops.build()
+    # Built through the loader, which hands the repository the recipes it reads.
+    shops = Source.for_version(cut()).repo(TaskShopUpgradeRepo)
     lines: dict[int, str] = {}
     for row in shops.as_list:
         text = f"{row.description_1} {row.description_2}"
