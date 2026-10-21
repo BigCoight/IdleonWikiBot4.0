@@ -218,7 +218,10 @@ local TIER_HEADER = '{{Tooltip|Number of cards since unlocking previous tier ' .
 local function tier_costs(requirement, name, most)
     local costs = Cards.costs(requirement, name, most)
     if #costs == 0 then return '' end
-    local out = { '<group layout="horizontal">' }
+    -- Star0 costs nothing; its column keeps each star over its own column in
+    -- the bonus row above.
+    local out = { '<group layout="horizontal"><data><label>[[File:Star0.png|' ..
+        'class=CardStar|link=]]</label><default>&mdash;</default></data>' }
     for at, cost in ipairs(costs) do
         out[#out + 1] = '<data><label>[[File:Star' .. at ..
             '.png|class=CardStar|link=]]</label><default>{{Numdisplay|' ..

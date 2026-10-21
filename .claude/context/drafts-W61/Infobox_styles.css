@@ -87,15 +87,32 @@
 	font-weight: bold;
 }
 
-/* Rows side by side (a card's stars, a toolkit's depths): chips in a row. */
+/* Rows side by side (a card's stars, a toolkit's depths): columns of one width. */
 .ib-new .portable-infobox .pi-horizontal-group {
 	margin: 0;
+	width: 100%;
+	table-layout: fixed;
 	border-top: 1px solid var(--contrast-3);
 }
+
+/* A card's star at one height in every row. The wiki puts a file's class on
+   its wrapper, not on the picture. */
+.ib-new .portable-infobox .CardStar img {
+	width: auto;
+	height: 18px;
+}
+/* A faint rule between columns; a value stays on one line ("1.38 K"). */
 .ib-new .portable-infobox .pi-horizontal-group-item {
 	padding: 4px 2px !important;
 	border: 0 !important;
 	text-align: center;
+	white-space: nowrap;
+}
+.ib-new .portable-infobox .pi-horizontal-group-item + .pi-horizontal-group-item {
+	border-left: 1px solid var(--contrast-3) !important;
+}
+.ib-new .portable-infobox td.pi-horizontal-group-item {
+	font-size: 0.9em;
 }
 
 /* On a phone the box takes the column's width, above the text. */
