@@ -319,12 +319,25 @@ local function coded(T, book)
     return book.name
 end
 
--- The stats a talent's bonuses add to, as one line: by bonus where both add to some.
+-- The stats a talent's bonuses add to: by bonus where both add to some, then
+-- those its enhancement reaches, then, for a talent that enhances others, one
+-- line per enhancement in the order its level turns them on.
 local function feeds(t)
-    local by = {}
+    local by, enhanced, tiers, order = {}, {}, {}, {}
     for _, one in ipairs(t.feeds or {}) do
-        by[one.bonus] = by[one.bonus] or {}
-        table.insert(by[one.bonus], one.stat)
+        if one.tier then
+            local key = one.tier.level .. '|' .. one.tier.talent
+            if not tiers[key] then
+                tiers[key] = { level = one.tier.level, talent = one.tier.talent, stats = {} }
+                order[#order + 1] = tiers[key]
+            end
+            table.insert(tiers[key].stats, one.stat)
+        elseif one.enhancement then
+            enhanced[#enhanced + 1] = one.stat
+        elseif one.bonus then
+            by[one.bonus] = by[one.bonus] or {}
+            table.insert(by[one.bonus], one.stat)
+        end
     end
     local lines = {}
     for bonus = 1, 2 do
@@ -333,7 +346,21 @@ local function feeds(t)
                 .. mw.text.listToText(by[bonus])
         end
     end
+    if #enhanced > 0 then
+        lines[#lines + 1] = 'Its enhancement adds to: ' .. mw.text.listToText(enhanced)
+    end
+    for _, tier in ipairs(order) do
+        lines[#lines + 1] = 'Level ' .. amount(tier.level) .. ' (' .. tier.talent .. ') adds to: '
+            .. mw.text.listToText(tier.stats)
+    end
     return table.concat(lines, '<br>')
+end
+
+-- An enhancement's text and, under it, what the game shows in place of a value
+-- it fills from the player's own (the data's enhancementNote).
+local function withNote(text, t)
+    if not t.enhancementNote then return text end
+    return (text ~= '' and (text .. '<br>') or '') .. '<small>' .. t.enhancementNote .. '</small>'
 end
 
 -- A name the game writes in capitals (a bubble's), as a title.
@@ -491,7 +518,7 @@ local function enhancements(frame, talents)
                 rows[#rows + 1] = { key = t.name, cells = {
                     level = amount(t.enhancedAt.bonus),
                     talent = '{{TalentIcon|' .. t.name .. '|' .. pageOf(t.name) .. '|y}}',
-                    enhancement = t.enhancement,
+                    enhancement = withNote(t.enhancement, t),
                 } }
             end
             out[#out + 1] = T.draw(frame, {
@@ -584,10 +611,10 @@ local function cards(frame, talents, notes, caption)
                 name = t.name,
                 description = T.text(t.description, fill),
                 -- The game ships one without words (`>`), which is not text.
-                enhancement = tostring(t.enhancement or ''):find('%a') and (t.enhancement .. (t.enhancedAt and
+                enhancement = withNote(tostring(t.enhancement or ''):find('%a') and (t.enhancement .. (t.enhancedAt and
                     ('<br><small>On once {{TalentIcon|' .. t.enhancedAt.by .. '|' .. pageOf(t.enhancedAt.by)
                     .. '|y}}\'s bonus reaches '
-                    .. t.enhancedAt.bonus .. '</small>') or '')) or '',
+                    .. t.enhancedAt.bonus .. '</small>') or '')) or '', t),
                 max = (capCell(t) or (max and (amount(max) .. grows(t.maxMore))) or rendered(frame, note.Max))
                     .. raisedBy(t),
                 mana = t.manaCost and amount(t.manaCost) or '',
