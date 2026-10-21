@@ -97,3 +97,25 @@ def test_a_moved_entry_is_reported(extracted: Callable[[str], Version]) -> None:
 
     with mock.patch.object(override_claims, "section_index_names", lambda: (moved,)):
         assert any("starts with" in one for one in override_claims.index_claims(version))
+
+
+def test_no_build_contradicts_a_sentinel(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki import override_claims
+
+    for label in ("1.22", "1.23"):
+        assert override_claims.sentinel_claims(extracted(label)) == []
+
+
+def test_a_real_value_past_the_threshold_is_reported(extracted: Callable[[str], Version]) -> None:
+    from unittest import mock
+
+    from idleonwikibot.core.wiki import override_claims
+
+    entry = {
+        "repo": "idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo:GrimoireUpgradeRepo",
+        "field": "max_level",
+        "sentinels": [12],
+    }
+    key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
+    with mock.patch.object(override_claims, "declared", lambda: {key: entry}):
+        assert override_claims.sentinel_claims(extracted("1.23"))

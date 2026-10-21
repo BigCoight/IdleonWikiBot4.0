@@ -15,7 +15,9 @@ game or declared, and the list only shrinks).
 from __future__ import annotations
 
 import ast
+import json
 from pathlib import Path
+from typing import Any
 
 from idleonwikibot import paths
 
@@ -85,14 +87,14 @@ def scan(package: Path | None = None) -> list[str]:
     return sorted(found)
 
 
-def declared() -> dict[str, dict[str, str]]:
+def declared() -> dict[str, dict[str, Any]]:
     """The registry, by ``module:NAME``."""
     from idleonwikibot.repos.overrides import load
 
     return {str(e["key"]): e for e in load("constants").get("constant", [])}
 
 
-def problems(found: list[str], registry: dict[str, dict[str, str]]) -> list[str]:
+def problems(found: list[str], registry: dict[str, dict[str, Any]]) -> list[str]:
     """What is wrong between the typed numbers found and the registry."""
     out = [f"{k}: a typed number with no entry in constants.toml" for k in found if k not in registry]
     for key, entry in registry.items():
@@ -117,16 +119,18 @@ def _check_exists(check: str) -> bool:
         return False
 
 
-def write_registry(found: list[str], registry: dict[str, dict[str, str]], path: Path) -> None:
+def write_registry(found: list[str], registry: dict[str, dict[str, Any]], path: Path) -> None:
     """Rewrite ``constants.toml``: kept entries as they are, new numbers as ``pending``."""
     head = path.read_text(encoding="utf-8").split("[[constant]]", 1)[0] if path.exists() else ""
     lines = [head.rstrip() + "\n"] if head else []
     for key in found:
         entry = registry.get(key, {"kind": "pending"})
         lines.append(f'\n[[constant]]\nkey = "{key}"\nkind = "{entry["kind"]}"')
-        for field in ("check", "note"):
+        for field in ("check", "note", "repo", "field"):
             if entry.get(field):
-                lines.append(f'{field} = "{entry[field]}"')
+                lines.append(f"{field} = {json.dumps(entry[field])}")
+        if entry.get("sentinels"):
+            lines.append(f"sentinels = {list(entry['sentinels'])}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

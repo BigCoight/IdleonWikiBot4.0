@@ -1247,7 +1247,12 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.coral_reef_fish_repo:NO_MAP"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.world7.coral_reef_fish_repo:CoralReefFishRepo"
+field = "map_id"
+sentinels = [999]
 [[constant]]
 key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:FIRST_SHRINE"
 kind = "game-claim"
@@ -1401,7 +1406,12 @@ key = "idleonwikibot.subjects.colosseum:PER_ROW"
 kind = "pending"
 [[constant]]
 key = "idleonwikibot.subjects.companion:NOT_FOR_SALE"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.misc.companion_repo:CompanionRepo"
+field = "upgrade_cost"
+sentinels = [9999]
 [[constant]]
 key = "idleonwikibot.subjects.cooking:MASTERY_POINTS"
 kind = "pending"
@@ -1432,13 +1442,28 @@ key = "idleonwikibot.subjects.gaming:BOG_LOG_CARDS"
 kind = "pending"
 [[constant]]
 key = "idleonwikibot.subjects.gaming:UNBUYABLE"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.world5.gaming_superbit_repo:GamingSuperbitRepo"
+field = "cost_exponent"
+sentinels = [150]
 [[constant]]
 key = "idleonwikibot.subjects.gemshop:UNLIMITED"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.misc.gem_shop_item_repo:GemShopItemRepo"
+field = "max_purchases"
+sentinels = [100000]
 [[constant]]
 key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo:GrimoireUpgradeRepo"
+field = "max_level"
+sentinels = [999999]
 [[constant]]
 key = "idleonwikibot.subjects.guilds:WEEKLY_GP"
 kind = "pending"
@@ -1453,7 +1478,12 @@ key = "idleonwikibot.subjects.jelly_operator:FRAMES"
 kind = "pending"
 [[constant]]
 key = "idleonwikibot.subjects.jelly_operator:NO_LIMIT"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.world7.jelly_upgrade_repo:JellyUpgradeRepo"
+field = "max_level"
+sentinels = [9999]
 [[constant]]
 key = "idleonwikibot.subjects.jelly_operator:TIERED_MOST"
 kind = "pending"
@@ -1508,7 +1538,12 @@ key = "idleonwikibot.subjects.portal_requirements:LOCKED_PORTAL"
 kind = "pending"
 [[constant]]
 key = "idleonwikibot.subjects.royal_armory:ARMORY_NO_LIMIT"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.misc.upgrades.armory_upgrade_repo:ArmoryUpgradeRepo"
+field = "max_level"
+sentinels = [999999]
 [[constant]]
 key = "idleonwikibot.subjects.royal_armory:MARBLE_ROW"
 kind = "pending"
@@ -1556,10 +1591,20 @@ key = "idleonwikibot.subjects.spelunking.shop:SHOP_TEXT"
 kind = "pending"
 [[constant]]
 key = "idleonwikibot.subjects.summoning:NO_HIGHEST_LEVEL"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.world6.summoning_upgrade_repo:SummoningUpgradeRepo"
+field = "max_level"
+sentinels = [9999]
 [[constant]]
 key = "idleonwikibot.subjects.sushi_station:SUSHI_NO_LIMIT"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.world7.sushi_station_upgrade_repo:SushiStationUpgradeRepo"
+field = "max_level"
+sentinels = [9999]
 [[constant]]
 key = "idleonwikibot.subjects.tasks:TASKS_PER_WORLD"
 kind = "pending"
@@ -1568,7 +1613,12 @@ key = "idleonwikibot.subjects.tasks:UNLOCKS_FOR_TABS"
 kind = "pending"
 [[constant]]
 key = "idleonwikibot.subjects.tesseract:NO_HIGHEST_LEVEL"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo:TesseractUpgradeRepo"
+field = "max_level"
+sentinels = [999999]
 [[constant]]
 key = "idleonwikibot.subjects.tournament:LEAST_SHOWN"
 kind = "bot-parameter"
@@ -1600,4 +1650,9 @@ kind = "bot-parameter"
 note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.windwalker:UNBOUNDED"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.override_claims:sentinel_claims"
+note = "a value at or beyond this constant is the game's none; the check refuses a build whose field holds any other value there"
+repo = "idleonwikibot.repos.misc.compass_upgrade_repo:CompassUpgradeRepo"
+field = "max_level"
+sentinels = [999999]
