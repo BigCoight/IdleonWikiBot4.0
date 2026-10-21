@@ -9,6 +9,7 @@ from idleonwikibot.core.app.facts_view import runs
 from idleonwikibot.core.extract.fact_history import (
     BuildRead,
     History,
+    _imported_files,
     _merged,
     declaration_hash,
     digest,
@@ -63,3 +64,11 @@ def test_the_page_shows_builds_that_read_one_value_as_one_run() -> None:
         BuildRead("1.20", "a", "v1"), BuildRead("1.21", "b", "v1"), BuildRead("1.22", "c", "v2"),
     ])
     assert [(one.first, one.last, one.value) for one in runs(history)] == [("1.20", "1.21", "v1"), ("1.22", "1.22", "v2")]
+
+
+def test_a_module_importing_the_package_itself_is_hashed(tmp_path: Path) -> None:
+    module = tmp_path / "facts_module.py"
+    module.write_text("import idleonwikibot\nfrom idleonwikibot import paths\n", encoding="utf-8")
+    found = _imported_files(module)
+    assert any(one.name == "__init__.py" and one.parent.name == "idleonwikibot" for one in found)
+    assert any(one.name == "paths.py" for one in found)

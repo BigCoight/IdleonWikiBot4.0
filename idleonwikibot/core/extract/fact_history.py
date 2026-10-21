@@ -136,7 +136,9 @@ def _imported_files(path: Path) -> tuple[Path, ...]:
     found = []
     for name in sorted(_imported(path.read_text(encoding="utf-8"))):
         relative = Path(*name.split(".")[1:])
-        for candidate in (PACKAGE_ROOT / relative.with_suffix(".py"), PACKAGE_ROOT / relative / "__init__.py"):
+        # ``import idleonwikibot`` names the package itself: no module file.
+        candidates = (PACKAGE_ROOT / relative.with_suffix(".py"),) if relative.parts else ()
+        for candidate in (*candidates, PACKAGE_ROOT / relative / "__init__.py"):
             if candidate.is_file():
                 found.append(candidate)
                 break
