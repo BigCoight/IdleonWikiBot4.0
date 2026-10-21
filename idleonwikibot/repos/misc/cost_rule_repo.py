@@ -9,6 +9,7 @@ from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.facts.rules import Rules
 from idleonwikibot.models.misc.cost_rule import CostRule
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.places import Place
 
 
 def cost_facts() -> tuple[Fact[Any], ...]:
@@ -24,7 +25,7 @@ class CostRuleRepo(Repository[CostRule]):
     compares against the rules the subjects read.
     """
 
-    category = "Misc"
+    place = Place("Rules")
     sections = (FACTS_SECTION,)
 
     def build(self) -> None:
