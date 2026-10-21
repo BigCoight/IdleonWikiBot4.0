@@ -75,7 +75,7 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(skill_mastery.SkillMastery) == 1
 
 
-def test_build_122_holds_every_skill_the_rift_draws(
+def test_holds_every_skill_the_rift_draws(
     cut: Callable[..., Version],
 ) -> None:
     payload = _page(Source.for_version(cut()))

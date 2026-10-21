@@ -13,7 +13,7 @@ def built(cut: Callable[..., Version]) -> PackMule:
     return PackMule(Source.for_version(build := cut()), build.version)
 
 
-def test_build_122_each_list_ends_at_the_last_threshold(cut: Callable[..., Version]) -> None:
+def test_each_list_ends_at_the_last_threshold(cut: Callable[..., Version]) -> None:
     PackMule.hard_names = frozenset()
     subject = built(cut)
     levels = subject.level_rows()
@@ -33,7 +33,7 @@ def test_build_122_each_list_ends_at_the_last_threshold(cut: Callable[..., Versi
                     assert position[material["item"]] < one["order"] or material["item"] == one["item"]
 
 
-def test_build_122_the_materials_are_summed_over_the_crafts(cut: Callable[..., Version]) -> None:
+def test_the_materials_are_summed_over_the_crafts(cut: Callable[..., Version]) -> None:
     totals: dict[str, list[int]] = {}
     PackMule.hard_names = frozenset()
     rows = built(cut).material_rows()
@@ -74,7 +74,7 @@ def test_the_hard_items_page_lists_a_name_to_a_line() -> None:
     assert parse(text) == {"Birthday Hat", "Bellows Token", "Cue Tape"}
 
 
-def test_build_122_the_tab_lists_take_no_hard_item(cut: Callable[..., Version]) -> None:
+def test_the_tab_lists_take_no_hard_item(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.pack_mule_hard import LOCAL, parse
 
     PackMule.hard_names = parse(LOCAL.read_text(encoding="utf8"))

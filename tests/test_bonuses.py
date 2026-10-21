@@ -456,7 +456,7 @@ def test_a_guard_the_code_cannot_split_says_nothing_about_a_place() -> None:
     assert [str(one) for one in found.terms[Term("call", "EtcBonuses", ("2",))]] == ["None"]
 
 
-def test_places_on_1_22(cut: Callable[..., Version]) -> None:
+def test_places(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())

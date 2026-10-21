@@ -20,7 +20,7 @@ def test_a_bonus_text_is_split_into_what_it_does_and_its_unit() -> None:
             _bonus_text(odd)
 
 
-def test_1_23_keeps_the_wording_the_shop_had_before_it(cut: Callable[..., Version]) -> None:
+def test_the_newer_build_keeps_the_wording_the_shop_had_before_it(cut: Callable[..., Version]) -> None:
     rows = arcade_shop_rows(Source.for_version(cut(1)))
     # The six rows the game fills with `who knows` have no name or picture yet.
     assert len(rows) == 74

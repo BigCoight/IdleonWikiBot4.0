@@ -34,6 +34,6 @@ def test_another_slot_is_refused() -> None:
         TOME_NAMETAG_RESET.read(parse(source).root_node, source)
 
 
-def test_build_122_publishes_the_interval(cut: Callable[..., Version]) -> None:
+def test_publishes_the_interval(cut: Callable[..., Version]) -> None:
     tables = json.loads(Tome(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     assert tables["nametagReset"]["rows"] == [{"seconds": 2628000}]

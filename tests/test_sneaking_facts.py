@@ -97,7 +97,7 @@ def test_the_rule_rescales_in_place_so_later_floors_see_the_rescaled_base() -> N
     assert rule.rescaled([1.0, 2.0, 3.0], 1) == [2.0, 4.0, 12.0]
 
 
-def test_build_122_mastery_loot_and_scaling(cut: Callable[..., Version]) -> None:
+def test_mastery_loot_and_scaling(cut: Callable[..., Version]) -> None:
     version = cut()
     loot = SneakingMasteryLootRepo.load(version)
     assert len(loot.as_list) == 13
@@ -145,7 +145,7 @@ def test_a_price_reading_the_save_is_refused() -> None:
         JADE_EMPORIUM_PRICES.read(body, source)
 
 
-def test_build_122_prices_each_emporium_place(
+def test_prices_each_emporium_place(
     cut: Callable[..., Version],
 ) -> None:
     slots = JadeEmporiumOrderRepo.load(cut()).as_list
@@ -198,7 +198,7 @@ def test_screen_tests_that_disagree_on_the_open_row_are_refused() -> None:
         SNEAKING_UPGRADE_OPEN.read(parse(source).root_node, source)
 
 
-def test_build_122_upgrades_carry_their_prerequisite_and_gate(
+def test_upgrades_carry_their_prerequisite_and_gate(
     cut: Callable[..., Version],
 ) -> None:
     upgrades = SneakingUpgradeRepo.load(cut())

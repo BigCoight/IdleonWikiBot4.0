@@ -20,7 +20,7 @@ def _problems(version: Version, repository: str) -> list[str]:
     return version.problems_by_repository().get(repository, [])
 
 
-def test_build_123_contradicts_no_claim(cut: Callable[..., Version]) -> None:
+def test_contradicts_no_claim(cut: Callable[..., Version]) -> None:
     version = cut()
     source = Source.for_version(version)
     source.repo(CardSetRepo)

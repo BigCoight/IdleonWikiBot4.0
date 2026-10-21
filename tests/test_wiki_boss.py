@@ -35,7 +35,7 @@ def boss(data: dict[str, Any], page: str) -> dict[str, Any]:
     return next(one for one in data["bosses"] if one["page"] == page)
 
 
-def test_build_122_draws_six_bosses_and_four_world_bosses(data: dict[str, Any]) -> None:
+def test_draws_six_bosses_and_four_world_bosses(data: dict[str, Any]) -> None:
     assert [one["page"] for one in data["bosses"]] == [
         "Amarok", "Efaunt", "Chizoar", "Massive Troll", "Kattlekruk", "Emperor"]
     assert sorted(one["name"] for one in data["worldBosses"]) == [

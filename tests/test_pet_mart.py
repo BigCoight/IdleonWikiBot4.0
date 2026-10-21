@@ -19,7 +19,7 @@ def test_one_appearance_has_no_gap() -> None:
     assert recorded_gaps([238], [238]) == []
 
 
-def test_build_122_bundles_follow_the_servers_order(cut: Callable[..., Version]) -> None:
+def test_bundles_follow_the_servers_order(cut: Callable[..., Version]) -> None:
     version = cut()
     rows = PetMart(Source.for_version(version), version.version).bundle_rows()
     # The server's order names 14 of the game's 18 bundles. Of the other four, Glowing Pack's pet is

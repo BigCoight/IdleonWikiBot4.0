@@ -44,7 +44,7 @@ def multiplier(formula: str, quantity: float) -> float:
     return float(eval(formula.replace("L", repr(quantity)), {"max": max, "log": math.log}))  # noqa: S307
 
 
-def test_build_122_multipliers(cut: Callable[..., Version]) -> None:
+def test_multipliers(cut: Callable[..., Version]) -> None:
     rows = measurement_rows(Source.for_version(cut()))
     assert all("multiFormula" in row for row in rows)
     tome = rows[0]["multiFormula"]  # Tome Score: x = score / 2500

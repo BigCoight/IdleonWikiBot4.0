@@ -138,7 +138,7 @@ def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
     assert all(one.get("key") for one in events.editions())
 
 
-def test_cropfall_2025_from_1_02(cut: Callable[..., Version], names: Source) -> None:
+def test_cropfall_2025(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Cropfall 2025")
     best = one["minigame"]["tiers"][0]
     assert best["chance"] == pytest.approx(0.017)
@@ -152,7 +152,7 @@ def test_cropfall_2025_from_1_02(cut: Callable[..., Version], names: Source) -> 
     assert (milestone["items"][0]["id"], milestone["from"], milestone["once"]) == ("EquipmentNametag9", 400, True)
 
 
-def test_giftmas_2025_from_1_04c(cut: Callable[..., Version], names: Source) -> None:
+def test_giftmas_2025(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Giftmas 2025")
     tiers = one["minigame"]["tiers"]
     assert [tier["shown"] for tier in tiers] == ["2.50%", "2.65%", "5.85%", "14.30%", "34.50%", "40.20%"]
@@ -165,7 +165,7 @@ def test_giftmas_2025_from_1_04c(cut: Callable[..., Version], names: Source) -> 
     assert (coupon["low"], coupon["high"]) == (5, 50)
 
 
-def test_valenslimes_day_2026_from_1_07(cut: Callable[..., Version], names: Source) -> None:
+def test_valenslimes_day_2026(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Valenslimes Day 2026")
     assert one["minigame"]["tiers"][0]["shown"] == "1.962%"
     assert one["minigame"]["tiers"][1]["items"][0]["id"] == "EquipmentNametag32"
@@ -173,7 +173,7 @@ def test_valenslimes_day_2026_from_1_07(cut: Callable[..., Version], names: Sour
     assert {up["name"]: up["price"] for up in one["shop"]}["Higgs Boson"] == 150
 
 
-def test_goldrush_2026_from_1_09a(cut: Callable[..., Version], names: Source) -> None:
+def test_goldrush_2026(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Goldrush 2026")
     tiers = one["minigame"]["tiers"]
     assert tiers[0]["shown"] == "1.804%"
@@ -182,7 +182,7 @@ def test_goldrush_2026_from_1_09a(cut: Callable[..., Version], names: Source) ->
     assert {up["name"]: up["price"] for up in one["shop"]}["Glimbo VIP Pass"] == 199
 
 
-def test_anniversary_2026_from_1_14a(cut: Callable[..., Version], names: Source) -> None:
+def test_anniversary_2026(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Anniversary 2026")
     best = one["minigame"]["tiers"][0]
     assert best["shown"] == "2.037%"
@@ -191,7 +191,7 @@ def test_anniversary_2026_from_1_14a(cut: Callable[..., Version], names: Source)
     assert [box["boxId"] for box in one["boxes"]] == ["Quest85"]
 
 
-def test_summer_break_2026_from_1_19b(cut: Callable[..., Version], names: Source) -> None:
+def test_summer_break_2026(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Summer Break 2026")
     assert one["minigame"]["tiers"][0]["shown"] == "1.776%"
     cooler = next(box for box in one["boxes"] if box["boxId"] == "Quest49")
@@ -201,7 +201,7 @@ def test_summer_break_2026_from_1_19b(cut: Callable[..., Version], names: Source
     assert sum(row["chance"] for row in key["rows"]) == pytest.approx(1)
 
 
-def test_cropfall_2026_from_1_22(cut: Callable[..., Version], names: Source) -> None:
+def test_cropfall_2026(cut: Callable[..., Version], names: Source) -> None:
     one = edition(cut, names, "Cropfall 2026")
     best = one["minigame"]["tiers"][0]
     assert best["chance"] == pytest.approx(0.01318)
@@ -211,7 +211,7 @@ def test_cropfall_2026_from_1_22(cut: Callable[..., Version], names: Source) -> 
     assert len(one["shop"]) == 12 and one["shop"][-1]["page"] == 3
 
 
-def test_a_box_folds_its_counts_on_1_22(cut: Callable[..., Version], names: Source) -> None:
+def test_a_box_folds_its_counts(cut: Callable[..., Version], names: Source) -> None:
     basket = box_table(Source.for_version(cut(6)), names, "Quest109")
     gem = next(row for row in basket["rows"] if row["items"][0]["id"] == "PremiumGem")
     assert gem["chance"] == pytest.approx(19 / 99)

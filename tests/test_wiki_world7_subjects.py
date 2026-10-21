@@ -37,7 +37,7 @@ def _declared(subject: type[Subject], version: Version) -> dict[str, Any]:
     return payload
 
 
-def test_build_122_holds_the_rows_the_wiki_tables_draw(cut: Callable[..., Version]) -> None:
+def test_holds_the_rows_the_wiki_tables_draw(cut: Callable[..., Version]) -> None:
     version = cut(0)
     seal = _declared(Bubba, version)["_tables"]
     assert [len(expanded(seal[k])) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
@@ -127,7 +127,7 @@ def test_the_buttons_page_holds_every_press(cut: Callable[..., Version]) -> None
     assert (by_bonus[8]["head_before"], by_bonus[8]["head_after"]) == ("+", "%")
 
 
-def test_build_122_fills_each_corals_marks_as_curves(cut: Callable[..., Version]) -> None:
+def test_fills_each_corals_marks_as_curves(cut: Callable[..., Version]) -> None:
     page = _declared(CoralReef, cut(0))
     corals = {one["index"]: one for one in expanded(page["_tables"]["corals"])}
     # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and

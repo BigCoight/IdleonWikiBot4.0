@@ -49,7 +49,7 @@ def test_a_term_is_followed_through_a_table_field_whatever_alias_reads_it() -> N
     assert found["A"] == found["B"] == {("percent group", False)}
 
 
-def test_build_122_monument_and_gaming_terms(cut: Callable[..., Version]) -> None:
+def test_monument_and_gaming_terms(cut: Callable[..., Version]) -> None:
     stats = Loader(cut()).get(StatBonusRepo).by_key
     speed = {one.name: one for one in stats["GamingStatType.SproutGrowthTime"].grants}
     assert speed["Chartreuse"].stacks == ["percent"] and speed["Chartreuse"].divides
@@ -64,7 +64,7 @@ def test_a_factor_kept_and_summed_again_joins_that_group() -> None:
     assert _kinds(code)["A"] == {("percent group", False)}
 
 
-def test_build_122_monument_cards_say_how_each_reward_stacks(cut: Callable[..., Version]) -> None:
+def test_monument_cards_say_how_each_reward_stacks(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.caverns.monuments import monument_rows
 

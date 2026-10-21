@@ -116,7 +116,7 @@ def test_a_total_from_a_save_is_cut_to_the_end_of_its_line() -> None:
     assert without_saved("Rate. Total Bonus:+$%@Next") == "Rate.@Next"
 
 
-def test_build_122_royal_marble_lists_each_reached_marbles_base_chance(cut: Callable[..., Version]) -> None:
+def test_royal_marble_lists_each_reached_marbles_base_chance(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.royal_armory import royal_armory_rows
 

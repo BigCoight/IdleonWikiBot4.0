@@ -152,14 +152,14 @@ def test_both_kinds_of_code_drop_are_read() -> None:
     ]
 
 
-def test_build_122_reads_the_enemy_rules(cut: Callable[..., Version]) -> None:
+def test_reads_the_enemy_rules(cut: Callable[..., Version]) -> None:
     rules = published(ENEMY_RULES).load(cut()).row()
     assert rules is not None
     assert rules.player_scaled.monsters == ["slimeR", "crabcakeB", "shovelY", "sheepB", "snakeY"]
     assert [rules.ninja_hats.chance(index) for index in (0, 14)] == [5e-07, 4e-07]
 
 
-def test_build_122_splices_each_hat_onto_its_world_6_monster(cut: Callable[..., Version]) -> None:
+def test_splices_each_hat_onto_its_world_6_monster(cut: Callable[..., Version]) -> None:
     drops = MonsterDropRepo.load(cut())
     troll = drops.get("w6a4")
     assert troll is not None
@@ -173,7 +173,7 @@ def test_build_122_splices_each_hat_onto_its_world_6_monster(cut: Callable[..., 
     assert len(spliced) == 15
 
 
-def test_build_122_reads_the_class_drop_rules(cut: Callable[..., Version]) -> None:
+def test_reads_the_class_drop_rules(cut: Callable[..., Version]) -> None:
     classes = published(CLASS_DROPS).load(cut()).row()
     assert classes is not None
     assert (classes.bones.chance, classes.bones.most, classes.bones.excluded) == (0.25, 2, ["Crystal", "Chest"])

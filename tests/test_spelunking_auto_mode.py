@@ -126,7 +126,7 @@ def test_tiers_capped_by_another_purchase_are_refused() -> None:
         read(SPELUNK + changed)
 
 
-def test_build_122_tiers_and_pauses(cut: Callable[..., Version]) -> None:
+def test_tiers_and_pauses(cut: Callable[..., Version]) -> None:
     rule = SpelunkingAutoModeRepo.load(cut()).require("auto")
     # 35 // step + 1 updates of 10 ms: steps 1, 2, 3, 4 and 6.
     assert [rule.updates(tier) for tier in range(rule.max_tier + 1)] == [36, 18, 12, 9, 6]
@@ -140,7 +140,7 @@ def test_build_122_tiers_and_pauses(cut: Callable[..., Version]) -> None:
     assert by_elixir[9].source is AutoFlagSource.NEW_DEPTH and by_elixir[9].not_while == 6
 
 
-def test_build_122_page_lists_every_elixir(cut: Callable[..., Version]) -> None:
+def test_page_lists_every_elixir(cut: Callable[..., Version]) -> None:
     page = spelunking_page._payload(Source.for_version(build := cut()), build.version)
     auto = page["auto"]
     assert [one["seconds"] for one in auto["tiers"]] == [0.36, 0.18, 0.12, 0.09, 0.06]

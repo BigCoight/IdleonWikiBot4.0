@@ -28,7 +28,7 @@ def test_every_named_bonus_has_evidence_and_a_source() -> None:
     assert len(pointed) == len(keys)
 
 
-def test_build_123_lumi_gains_lists_every_source(cut: Callable[..., Version]) -> None:
+def test_lumi_gains_lists_every_source(cut: Callable[..., Version]) -> None:
     loader = Loader.for_version(cut())
     assert len(loader.get(NamedBonusRepo).by_key) == len(load("named_bonuses")["bonus"])
     lumi = loader.get(StatBonusRepo).by_key["MenagerieStuff.LumiGainRate"]
@@ -54,7 +54,7 @@ LUMI_TERMS = {
 }
 
 
-def test_build_123_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
+def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     """The amount each named Lumi source's text states is what the game's Lumi rule gives for one of it."""
     import re
 
@@ -93,7 +93,7 @@ def test_build_123_named_amounts_are_the_games(cut: Callable[..., Version]) -> N
         assert abs(effect - expected) < 1e-9, (key, effect, texts[key])
 
 
-def test_build_123_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
+def test_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
 
     # 1.23 takes the captains' loot bonus out of the additive bracket: `BoatValue` multiplies it
@@ -103,7 +103,7 @@ def test_build_123_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Ve
     assert len(loot.grants) >= 10 and loot.unresolved == []
 
 
-def test_build_123_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
+def test_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
     cut: Callable[..., Version],
 ) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import stat_names

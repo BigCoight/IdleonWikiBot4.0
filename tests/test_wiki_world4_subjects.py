@@ -29,7 +29,7 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
     return payload
 
 
-def test_cooking_on_build_122(cut: Callable[..., Version]) -> None:
+def test_cooking(cut: Callable[..., Version]) -> None:
     source = Source.for_version(cut(0))
     meals = cooking._meals(source)
     assert len(meals) == 74
@@ -49,14 +49,14 @@ def _laboratory(version: Version) -> dict[str, Any]:
     return payload
 
 
-def test_laboratory_on_build_122(cut: Callable[..., Version]) -> None:
+def test_laboratory(cut: Callable[..., Version]) -> None:
     nodes = _laboratory(cut(0))["_tables"]["nodes"]["rows"]
     assert len(nodes) == 18
     # Other pages link to a node by its anchor (the wiki writes its spaces as underscores).
     assert (nodes[0]["name"], nodes[0]["anchor"]) == ("Animal Farm", 'id="Animal Farm"')
 
 
-def test_breeding_on_build_122(cut: Callable[..., Version]) -> None:
+def test_breeding(cut: Callable[..., Version]) -> None:
     tables = json.loads(Breeding(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     assert [len(tables[k]["rows"]) for k in ("genetics", "territories", "arena")] == [34, 26, 16]
     # The round each Arena bonus unlocks at is the game's RANDOlist entry.
@@ -90,7 +90,7 @@ def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(cut: Callab
     assert round(waves[0]["health"][0]) == 273
 
 
-def test_the_rift_on_build_122(cut: Callable[..., Version]) -> None:
+def test_the_rift(cut: Callable[..., Version]) -> None:
     tables = json.loads(TheRift(Source.for_version(build := cut(0)), build.version).page().text)["_tables"]
     challenges = tables["challenges"]["rows"]
     # Levels 1 to 65 set a task; level 66's task has no progress mark and ends the Rift.

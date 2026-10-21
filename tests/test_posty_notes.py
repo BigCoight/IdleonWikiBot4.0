@@ -32,7 +32,7 @@ def test_another_rule_is_refused() -> None:
         POSTY_NOTES.read(parse(source).root_node, source)
 
 
-def test_build_122_places_and_levels(cut: Callable[..., Version]) -> None:
+def test_places_and_levels(cut: Callable[..., Version]) -> None:
     tables = json.loads(Research(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     assert tables["observations"]["rows"][0]["found_on"] == "Valley Of The Beans"
     assert [one["research_level"] for one in tables["postyNotes"]["rows"]][:3] == [10, 20, 30]

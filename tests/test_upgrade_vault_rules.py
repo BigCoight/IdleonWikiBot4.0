@@ -54,7 +54,7 @@ def test_a_test_that_is_not_a_position_is_refused() -> None:
         read_vault_rules(parse(source).root_node, source)
 
 
-def test_build_122_draws_every_cost_and_mastery(cut: Callable[..., Version]) -> None:
+def test_draws_every_cost_and_mastery(cut: Callable[..., Version]) -> None:
     version = cut()
     rows = VaultUpgradeRepo.load(version).as_list
     # Blue, green and red: the upgrades Vault Mastery I, II and III boost.

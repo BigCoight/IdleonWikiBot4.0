@@ -44,7 +44,7 @@ def test_a_formula_is_worked_as_a_calculator_works_it() -> None:
         value_at("__import__('os')", 1)
 
 
-def test_build_122_upgrades_are_the_games_formulas(cut: Callable[..., Version]) -> None:
+def test_upgrades_are_the_games_formulas(cut: Callable[..., Version]) -> None:
     rows = Loader(cut()).get(GamingShopUpgradeRepo).by_key
     assert rows["Autumn Squirrel (Upgrade 1)"].bonus_formula == "1 + 8 * L / (250 + L)"
     assert rows["Autumn Squirrel (Upgrade 2)"].text == "+{% faster"
@@ -56,7 +56,7 @@ def test_build_122_upgrades_are_the_games_formulas(cut: Callable[..., Version]) 
     assert rows["Bog Log (Highest Round)"].bonus_formula == "max(1, pow(1.2, L - 1))"
 
 
-def test_build_122_gaming_stats_read_their_upgrades(cut: Callable[..., Version]) -> None:
+def test_gaming_stats_read_their_upgrades(cut: Callable[..., Version]) -> None:
     stats = Loader(cut()).get(StatBonusRepo).by_key
     speed = {one.name for one in stats["GamingStatType.SproutGrowthTime"].grants}
     assert {"Sprout Speed", "Chartreuse", "Minty Blue", "Purrmep", "Kitsune Roxie",
@@ -67,7 +67,7 @@ def test_build_122_gaming_stats_read_their_upgrades(cut: Callable[..., Version])
     assert "Dreadnaught Captain" in {one.name for one in stats["Minehead.Glimbo_Cost"].grants}
 
 
-def test_build_122_imports_and_shops_are_tables_of_the_gaming_page(cut: Callable[..., Version]) -> None:
+def test_imports_and_shops_are_tables_of_the_gaming_page(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.gaming import Gaming
 
@@ -91,7 +91,7 @@ def test_a_test_of_the_level_is_written_as_the_calculators_choice() -> None:
         "ifless(24, L, 1, pow(2, 0))"
 
 
-def test_build_122_snail_and_crowns(cut: Callable[..., Version]) -> None:
+def test_snail_and_crowns(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.gaming import Gaming
 
@@ -106,7 +106,7 @@ def test_build_122_snail_and_crowns(cut: Callable[..., Version]) -> None:
     assert "34.8%" in tables["crownRules"]["rows"][1]["text"]
 
 
-def test_build_122_calculator_lines_read_as_the_words_do(cut: Callable[..., Version]) -> None:
+def test_calculator_lines_read_as_the_words_do(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki import cost_formula
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.gaming import Gaming

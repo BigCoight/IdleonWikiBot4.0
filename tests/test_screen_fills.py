@@ -145,7 +145,7 @@ class TestTheBubbleScreensDollar:
             "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
 
 
-def test_build_122_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> None:
+def test_gives_every_compass_upgrade_its_curve(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 
     fills = {one.index: one for one in Source.for_version(cut()).repo(CompassUpgradeFillRepo).as_list}
@@ -157,7 +157,7 @@ def test_build_122_gives_every_compass_upgrade_its_curve(cut: Callable[..., Vers
     assert fills[4].dollar is None and fills[4].dollar_reads_save
 
 
-def test_build_122_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
+def test_reads_each_minehead_dollar(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import (
         MineheadUpgradeFillRepo,
     )
@@ -186,7 +186,7 @@ def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
     assert level_list('"0 10 20".split(" ")[0|m._customBlock_Minehead("UpgradeQTY",17,0)]+"%"') == (["0", "10", "20"], "%", 17)
 
 
-def test_build_122_fits_the_fountains_own_share(cut: Callable[..., Version]) -> None:
+def test_fits_the_fountains_own_share(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
         FountainUpgradeFillRepo,
     )
@@ -229,7 +229,7 @@ def test_the_justice_endings_are_the_judges_two_lines() -> None:
         "none": "So_uh..._next_time...", "chests": "Well_that_was_stressful!"}
 
 
-def test_build_122_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) -> None:
+def test_basic_cogs_reach_one_more_body_per_tier(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.world3.basic_cog_repo import (
         BasicCogBodyFacts,
         BasicCogTierRepo,
@@ -309,7 +309,7 @@ def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> 
     }
 
 
-def test_build_122_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Version]) -> None:
+def test_caverns_data_carries_the_wishes_waves_and_foes(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.caverns.buff_caverns import lamp_rows
     from idleonwikibot.subjects.caverns.monuments import (
         bravery_lines,
@@ -350,7 +350,7 @@ def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
     assert AMP_DEBUFFS.read(branch, code) == {"0": "(5000 + 800 * L) * pow(1.25, L)", "1": "5 * L", "2": "L / 10"}
 
 
-def test_build_122_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
+def test_amplifiers_fill_from_the_game(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.caverns.monuments import amplifier_rows
 
     rows = amplifier_rows(Source.for_version(cut()))
@@ -359,7 +359,7 @@ def test_build_122_amplifiers_fill_from_the_game(cut: Callable[..., Version]) ->
     assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
 
 
-def test_build_122_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:
+def test_jewels_a_tesseract_upgrade_unlocks_name_it(cut: Callable[..., Version]) -> None:
     from idleonwikibot.subjects.laboratory import _jewels
 
     jewels = {one["name"]: one for one in _jewels(Source.for_version(cut()))}

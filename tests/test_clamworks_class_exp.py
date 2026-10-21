@@ -42,7 +42,7 @@ def test_a_screen_showing_another_rule_is_refused() -> None:
         CLAMWORKS_CLASS_EXP.read(parse(source).root_node, source)
 
 
-def test_build_122_carries_the_rule(cut: Callable[..., Version]) -> None:
+def test_carries_the_rule(cut: Callable[..., Version]) -> None:
     page = json.loads(Clamworks(Source.for_version(build := cut()), build.version).page().text)
     rows = page["_tables"]["promotions"]["rows"]
     # The game's ninth row is the class EXP multiplier: 1 + 5% per promotion past 8,

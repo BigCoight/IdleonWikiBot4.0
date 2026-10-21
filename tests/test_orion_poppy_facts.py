@@ -87,7 +87,7 @@ def test_a_last_reward_filled_another_way_is_refused() -> None:
         read_mega_rewards(parse(source).root_node, source)
 
 
-def test_build_122_has_the_live_tables_figures(cut: Callable[..., Version]) -> None:
+def test_has_the_live_tables_figures(cut: Callable[..., Version]) -> None:
     version = cut()
     assert [one.amount for one in OrionBonusRepo.load(version).as_list] == [5, 10, 2, 4, 1, 2]
     rewards = MegaRewardFacts.load(version)

@@ -72,7 +72,7 @@ def test_a_last_branch_not_reading_the_deathnote_is_refused() -> None:
         read_summoning_stones(parse(source).root_node, source)
 
 
-def test_build_122_stones_field_the_wikis_battles(
+def test_stones_field_the_wikis_battles(
     cut: Callable[..., Version],
 ) -> None:
     version = cut()

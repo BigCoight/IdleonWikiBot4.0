@@ -50,7 +50,7 @@ def test_multiplier_info_writes_two_decimals(value: float, written: str) -> None
     assert multiplier_info(value) == written
 
 
-def test_build_122_screen_lines(cut: Callable[..., Version]) -> None:
+def test_screen_lines(cut: Callable[..., Version]) -> None:
     version = cut()
     lines = [str(one.screen_text) for one in ResearchShapeRepo.load(version).as_list]
     assert len(lines) == 10

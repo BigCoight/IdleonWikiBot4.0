@@ -60,7 +60,7 @@ def test_a_charge_rule_of_another_shape_is_refused() -> None:
         read(source)
 
 
-def test_build_122_names_each_upgrades_currency(cut: Callable[..., Version]) -> None:
+def test_names_each_upgrades_currency(cut: Callable[..., Version]) -> None:
     source = Source.for_version(cut())
     arcane = json.loads(Tesseract(source, source.version.version).page().text)["_tables"]["upgrades"]["rows"]
     assert arcane[0]["cost_name"] == "Singulon"

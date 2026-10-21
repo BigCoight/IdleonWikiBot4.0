@@ -15,7 +15,7 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(area.Area) == 1
 
 
-def test_area_on_build_122(cut: Callable[..., Version]) -> None:
+def test_area(cut: Callable[..., Version]) -> None:
     page: dict[str, Any] = area._payload(Source.for_version(build := cut()), build.version)
     areas = {one["name"]: one for one in page["areas"]}
     assert len(page["areas"]) == len(areas) == 153

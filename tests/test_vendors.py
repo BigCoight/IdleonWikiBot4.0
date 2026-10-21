@@ -38,7 +38,7 @@ def test_a_vendor_picture_is_the_wikis_file() -> None:
     assert vendor_file("Magma Rivertown") == "Magma Rivertown Vendor.gif"
 
 
-def test_build_122_shops(cut: Callable[..., Version]) -> None:
+def test_shops(cut: Callable[..., Version]) -> None:
     rows = json.loads(Vendors(Source.for_version(build := cut()), build.version).page().text)["_tables"]["shop"]["rows"]
     counts: dict[str, int] = {}
     for row in rows:

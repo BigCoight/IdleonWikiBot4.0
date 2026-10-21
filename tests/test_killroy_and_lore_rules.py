@@ -220,7 +220,7 @@ def test_a_term_nobody_named_is_refused() -> None:
         readable(f"1+c.asNumber({OLA}[107])", {})
 
 
-def test_build_122_skull_shop_rows_16_and_17_apply_a_hundredth(cut: Callable[..., Version]) -> None:
+def test_skull_shop_rows_16_and_17_apply_a_hundredth(cut: Callable[..., Version]) -> None:
     repo = KillroySkullShopRepo.load(cut())
     masterclass = repo.require("16").bonus
     assert masterclass is not None
@@ -238,7 +238,7 @@ def test_build_122_skull_shop_rows_16_and_17_apply_a_hundredth(cut: Callable[...
     assert {one.place for one in exp.readers} == {"ResearchStuff.ResearchEXPmulti", "Spelunk.SpelunkingExpMulti"}
 
 
-def test_build_122_skull_shop_tiers_and_rewards(cut: Callable[..., Version]) -> None:
+def test_skull_shop_tiers_and_rewards(cut: Callable[..., Version]) -> None:
     repo = KillroySkullShopRepo.load(cut())
     assert [(one.offer, one.tier, one.unlocked_by, one.unlocked_at) for one in repo.as_list if one.offer in (9, 10, 15)] == [
         (9, 1, None, None),
@@ -258,7 +258,7 @@ def test_build_122_skull_shop_tiers_and_rewards(cut: Callable[..., Version]) -> 
     assert [one.price for one in repo.as_list] == [5, 9, 10, 3, 6, 4, 8, 1, 8, 5, 4, 9, 5, 6, 7, 15, 7, 6, 10, 12]
 
 
-def test_build_122_room_upgrades(cut: Callable[..., Version]) -> None:
+def test_room_upgrades(cut: Callable[..., Version]) -> None:
     rows = KillroyRoomUpgradeFacts.load(cut()).as_list
     assert [(one.slot, one.runs_to_unlock, one.kind) for one in rows] == [
         (106, 0, "value"),
@@ -277,7 +277,7 @@ def test_build_122_room_upgrades(cut: Callable[..., Version]) -> None:
     assert len(talents) == 36 and talents[:8] == [f"TalentPoint{n}" for n in (1, 2, 3, 4, 1, 2, 3, 6)]
 
 
-def test_build_122_lore_chances(cut: Callable[..., Version]) -> None:
+def test_lore_chances(cut: Callable[..., Version]) -> None:
     chapters = SpelunkingChapterRepo.load(cut()).as_list
     no_escape = chapters[3]
     assert no_escape.thresholds == [100, 4000, 100000, 2500000]
@@ -292,7 +292,7 @@ def test_build_122_lore_chances(cut: Callable[..., Version]) -> None:
             assert sum(one.read_chances[stack] for one in chapter.bonuses) == pytest.approx(1)
 
 
-def test_build_122_killroy_page_states_both_figures(cut: Callable[..., Version]) -> None:
+def test_killroy_page_states_both_figures(cut: Callable[..., Version]) -> None:
     published = json.loads(killroy.Killroy(Source.for_version(build := cut()), build.version).page().text)
     page = {name: expanded(published["_tables"][name]) for name in ("shop", "rooms", "prime")}
     masterclass = page["shop"][16]["bonus"]
@@ -310,7 +310,7 @@ def test_build_122_killroy_page_states_both_figures(cut: Callable[..., Version])
                                                       "damage": killroy.PRIME_DAMAGE_FORMULA}
 
 
-def test_build_122_chapter_rows_carry_their_read_chances(cut: Callable[..., Version]) -> None:
+def test_chapter_rows_carry_their_read_chances(cut: Callable[..., Version]) -> None:
     rows = spelunking_chapter_rows(Source.for_version(cut()))
     fourth = next(one for one in rows if one["chapter"] == 4 and one["order"] == 4)
     assert fourth["thresholds"] == [100, 4000, 100000, 2500000]

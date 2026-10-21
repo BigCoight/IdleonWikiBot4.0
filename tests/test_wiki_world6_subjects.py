@@ -27,7 +27,7 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
     return payload
 
 
-def test_build_122_holds_the_rows_the_wiki_tables_draw(
+def test_holds_the_rows_the_wiki_tables_draw(
     cut: Callable[..., Version],
 ) -> None:
     version = cut()
@@ -41,7 +41,7 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(
     assert farm["seeds"][-2]["level"] == 120
 
 
-def test_sneaking_on_build_122(cut: Callable[..., Version]) -> None:
+def test_sneaking(cut: Callable[..., Version]) -> None:
     version = cut()
     page = _page(sneaking._payload, version)
     # A charm runs from its base to twice its growth (the game's ItemStat); a
@@ -79,7 +79,7 @@ def test_the_emporium_order_names_every_place(
     assert [slot.upgrade_index for slot in slots if slot.upgrade is None] == [47, 48, 49]
 
 
-def test_summoning_on_build_122(cut: Callable[..., Version]) -> None:
+def test_summoning(cut: Callable[..., Version]) -> None:
     upgrades = _page(summoning._payload, cut())["upgrades"]
     # The board draws three cost cuts as discounts (the game's code says which).
     assert sorted(one["name"] for one in upgrades if one["discount"]) == [
@@ -96,7 +96,7 @@ def test_summoning_on_build_122(cut: Callable[..., Version]) -> None:
     assert champ["maxLevel"] is None
 
 
-def test_summoning_battles_on_build_122(cut: Callable[..., Version]) -> None:
+def test_summoning_battles(cut: Callable[..., Version]) -> None:
     page = _page(summoning._payload, cut())
     at = {one["at"]: one for one in page["battles"]}
     white = next(one for one in page["stones"] if one["stone"] == 0)

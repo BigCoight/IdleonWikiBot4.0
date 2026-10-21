@@ -14,7 +14,7 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(alchemy.Alchemy) == 1
 
 
-def test_build_122_draws_each_cauldron(cut: Callable[..., Version]) -> None:
+def test_draws_each_cauldron(cut: Callable[..., Version]) -> None:
     page = alchemy._payload(Source.for_version(build := cut()), build.version)
     assert list(page["cauldrons"]) == list(alchemy.CAULDRONS)
     power = page["cauldrons"]["Power Cauldron"]
@@ -24,7 +24,7 @@ def test_build_122_draws_each_cauldron(cut: Callable[..., Version]) -> None:
     assert {"Item", "Liquid", "Crop", "Spice"} <= kinds
 
 
-def test_build_122_draws_the_shop_vials_sigils_and_gift(cut: Callable[..., Version]) -> None:
+def test_draws_the_shop_vials_sigils_and_gift(cut: Callable[..., Version]) -> None:
     page = alchemy._payload(Source.for_version(build := cut()), build.version)
     # The fifth bubble needs 20 (the game's own), the sixth the formula's 88.06.
     assert page["charge"][:5] == [0.01, 0.15, 0.75, 5.0, 20.0]
@@ -47,7 +47,7 @@ def test_build_122_draws_the_shop_vials_sigils_and_gift(cut: Callable[..., Versi
     assert any(band["when"].get("skill") == "Fishing" for band in gift["bands"])
 
 
-def test_build_122_gives_each_bubble_its_curve_and_settles_its_dollar(
+def test_gives_each_bubble_its_curve_and_settles_its_dollar(
     cut: Callable[..., Version],
 ) -> None:
     page = alchemy._payload(Source.for_version(build := cut()), build.version)

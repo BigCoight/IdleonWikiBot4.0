@@ -116,7 +116,7 @@ def test_the_subject_is_declared_once() -> None:
     assert data_pages.declared().count(Tasks) == 1
 
 
-def test_build_122_has_the_board_the_wiki_shows(cut: Callable[..., Version]) -> None:
+def test_has_the_board_the_wiki_shows(cut: Callable[..., Version]) -> None:
     first = Tasks(Source.for_version(build := cut()), build.version)._worlds()[0]
     assert [task["name"] for task in first["tasks"]][0] == "Faceless Deathmachine"
     assert [tier["points"] for tier in first["tasks"][0]["tiers"]] == list(range(5, 15))

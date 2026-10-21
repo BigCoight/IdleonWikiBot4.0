@@ -196,13 +196,13 @@ def v122(cut: Callable[..., Version]) -> Version:
     return cut(1)
 
 
-def test_the_box_drop_on_122_is_the_named_box(v122: Version) -> None:
+def test_the_box_drop_is_the_named_box(v122: Version) -> None:
     [box] = EventBoxDropRepo.load(v122).as_list
     assert (box.item_from, box.item, box.level_above) == ("Event_BoxDrop", "Quest109", 12)
     assert [one.item for one in box.tokens] == ["Quest111", "Quest114", "Quest119"]
 
 
-def test_the_uses_on_122_sum_to_one(v122: Version) -> None:
+def test_the_uses_sum_to_one(v122: Version) -> None:
     uses = ItemUseOutcomeRepo.load(v122).as_list
     for item in ("Quest71", "Quest120"):
         assert sum(one.chance or 0 for one in uses if one.used == item) == pytest.approx(1)
@@ -210,13 +210,13 @@ def test_the_uses_on_122_sum_to_one(v122: Version) -> None:
     assert [one.account_slot for one in key] == [383, 324, 75]
 
 
-def test_the_crossover_on_122_has_ten_tiers(v122: Version) -> None:
+def test_the_crossover_has_ten_tiers(v122: Version) -> None:
     tiers = CrossoverRewardFacts.load(v122).as_list
     assert [one.tier for one in tiers] == list(range(10))
     assert [(one.item, one.quantity, one.times) for one in tiers[5].drops] == [("PremiumGem", 50, 11)]
 
 
-def test_the_dig_on_122_has_five_kinds(v122: Version) -> None:
+def test_the_dig_has_five_kinds(v122: Version) -> None:
     kinds = DailyDigFacts.load(v122).as_list
     assert [one.kind for one in kinds] == [0, 1, 2, 3, 4]
     assert kinds[2].raises == {"383": "EventFun[5]"}

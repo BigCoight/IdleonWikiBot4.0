@@ -25,7 +25,7 @@ def test_the_page_is_listed_once() -> None:
     assert data_pages.declared().count(worlds.Worlds) == 1
 
 
-def test_build_122_places_each_areas_things(cut: Callable[..., Version]) -> None:
+def test_places_each_areas_things(cut: Callable[..., Version]) -> None:
     areas = _areas(cut())
     froggy = areas["Froggy Fields"]
     assert _named(froggy, "enemy") == ["Frog"]
@@ -38,7 +38,7 @@ def test_build_122_places_each_areas_things(cut: Callable[..., Version]) -> None
     assert _named(areas["Emperor's Castle"], "boss") == ["Emperor"]
 
 
-def test_build_122_reads_the_monsters_a_maps_code_spawns(cut: Callable[..., Version]) -> None:
+def test_reads_the_monsters_a_maps_code_spawns(cut: Callable[..., Version]) -> None:
     areas = _areas(cut())
     # Spawned in the map's own behaviour, and in a quest item's drop handler.
     assert _named(areas["Birch Enclave"], "miniboss") == ["Baba Yaga"]
@@ -48,7 +48,7 @@ def test_build_122_reads_the_monsters_a_maps_code_spawns(cut: Callable[..., Vers
     assert (105, "mini3a") in spawned
 
 
-def test_build_122_draws_pictures_the_code_makes(cut: Callable[..., Version]) -> None:
+def test_draws_pictures_the_code_makes(cut: Callable[..., Version]) -> None:
     areas = _areas(cut())
     sprites = [one["sprite"] for one in areas["Deepwater Docks"] if one["kind"] == "sprite"]
     assert {"Raft", "IslandBoard"} <= set(sprites)

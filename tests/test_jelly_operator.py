@@ -172,7 +172,7 @@ def page(cut: Callable[..., Version]) -> dict[str, Any]:
             "cells": jelly_operator.cell_rows(source, rules), "cellLevels": jelly_operator.cell_level_rows(rules)}
 
 
-def test_build_122_upgrades(page: dict[str, Any]) -> None:
+def test_upgrades(page: dict[str, Any]) -> None:
     upgrades = page["upgrades"]
     assert len(upgrades) == 40
     first, second = upgrades[0], upgrades[1]
@@ -191,7 +191,7 @@ def test_build_122_upgrades(page: dict[str, Any]) -> None:
     assert [level["marks"]["$"] for level in viral["levels"]] == ["2", "3", "4", "5"]
 
 
-def test_build_122_feverizer_tiers(page: dict[str, Any]) -> None:
+def test_feverizer_tiers(page: dict[str, Any]) -> None:
     fever = next(one for one in page["upgrades"] if one["name"] == "Feverizer")
     assert [level["fever"]["name"] for level in fever["levels"]] == [
         "COLD", "RASH", "SEPSIS", "NAUSEA", "RABIES", "PLAGUE"]
@@ -203,7 +203,7 @@ def test_build_122_feverizer_tiers(page: dict[str, Any]) -> None:
     assert len(tiered) == 9
 
 
-def test_build_122_obstructions(page: dict[str, Any]) -> None:
+def test_obstructions(page: dict[str, Any]) -> None:
     rows = page["obstructions"]
     assert len(rows) == 72
     first, last = rows[0], rows[-1]
@@ -215,7 +215,7 @@ def test_build_122_obstructions(page: dict[str, Any]) -> None:
     assert sum(1 for one in rows if one["bonus"] is None) == 8
 
 
-def test_build_122_cells_and_levels(page: dict[str, Any]) -> None:
+def test_cells_and_levels(page: dict[str, Any]) -> None:
     cells = page["cells"]
     assert [one["name"] for one in cells] == [
         "Amoeba", "Plasmid", "Ribosome", "Organelle", "Immunoid", "Virus", "Mitochondria", "Gigacyst"]
@@ -229,7 +229,7 @@ def test_build_122_cells_and_levels(page: dict[str, Any]) -> None:
     assert levels[10]["damageBonus"] == 10
 
 
-def test_build_122_declares_each_upgrade_s_levels_under_its_heading(cut: Callable[..., Version]) -> None:
+def test_declares_each_upgrade_s_levels_under_its_heading(cut: Callable[..., Version]) -> None:
     built = json.loads(jelly_operator.JellyOperator(Source.for_version(build := cut()), build.version).page().text)
     if not built["_tables"]["upgrades"]["rows"]:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")

@@ -131,7 +131,7 @@ def test_the_bars_for_a_certain_card() -> None:
     assert RULE.bars_for_certain(60, 100000) == 34524806
 
 
-def test_build_122_drops_a_card_on_every_tab(cut: Callable[..., Version]) -> None:
+def test_drops_a_card_on_every_tab(cut: Callable[..., Version]) -> None:
     rule = ForgeCardDropRepo.load(cut()).require("forge")
     assert [(one.tab, one.first_slot, one.last_slot, one.card, one.roll) for one in rule.tabs] == [
         (1, 1, 4, "CardsC16", 100),
@@ -142,7 +142,7 @@ def test_build_122_drops_a_card_on_every_tab(cut: Callable[..., Version]) -> Non
     assert rule.bonus_max_level == 60
 
 
-def test_build_122_page_works_each_tab_s_chances(cut: Callable[..., Version]) -> None:
+def test_page_works_each_tab_s_chances(cut: Callable[..., Version]) -> None:
     page = forging.Forging(Source.for_version(build := cut()), build.version)._rule()
     assert page is not None
     assert [one["card"] for one in page["tabs"]] == [
@@ -158,7 +158,7 @@ def test_build_122_page_works_each_tab_s_chances(cut: Callable[..., Version]) ->
     assert [one["chance"] for one in fewest["chances"]][:2] == [0.02, 0.06]
 
 
-def test_build_122_declares_the_three_tables_one_call_draws(cut: Callable[..., Version]) -> None:
+def test_declares_the_three_tables_one_call_draws(cut: Callable[..., Version]) -> None:
     page = json.loads(forging.Forging(Source.for_version(build := cut()), build.version).page().text)
     # The rule's numbers a sentence writes are the cards table's values, for Module:Forging's value.
     assert page["_tables"]["cards"]["values"]["fewestBars"] == 4

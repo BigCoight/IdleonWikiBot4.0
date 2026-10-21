@@ -234,7 +234,7 @@ def v122(cut: Callable[..., Version]) -> Version:
     return cut()
 
 
-def test_the_history_to_1_22_holds_every_period_of_both_series(v122: Version) -> None:
+def test_the_history_holds_every_period_of_both_series(v122: Version) -> None:
     specials = LimitedSpecialsHistoryRepo.load(v122)
     firsts = [one.first for one in specials.as_list]
     assert len(firsts) == 44
