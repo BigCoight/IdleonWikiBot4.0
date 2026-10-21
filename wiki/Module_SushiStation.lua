@@ -144,6 +144,12 @@ function p.sushi(frame)
     return out
 end
 
+-- A generated note under a cell: what the game shows in place of a number, or its doubling.
+local function generatedNote(note)
+    if not note or note == '' then return '' end
+    return "<br><small>''" .. note .. "''</small>"
+end
+
 -- The station's upgrades, in the order the game lists them.
 function p.upgrades(frame)
     local drawn = {}
@@ -168,7 +174,7 @@ function p.upgrades(frame)
             drawn[#drawn + 1] = { key = tostring(one.name), maxLevel = one.costToMax and one.maxLevel, cells = {
                 image = '[[File:SushiUpg' .. tostring(one.row) .. '.png|link=]]',
                 research = amount(one.researchLevel), name = "'''" .. tostring(one.name) .. "'''",
-                bonus = said(text, fill), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
+                bonus = said(text, fill) .. generatedNote(one.dollarNote), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
                 first = first, mult = amount(one.costExponent), toMax = amount(one.costToMax),
             } }
         end

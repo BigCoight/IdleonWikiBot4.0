@@ -1,0 +1,6 @@
+--- Module:WindWalker
++++ Module:WindWalker (draft)
+@@ -73,2 +73,3 @@
+             },
++            under = { { kind = 'plain', field = 'dollar_note', small = true, italic = true } },
+         },
