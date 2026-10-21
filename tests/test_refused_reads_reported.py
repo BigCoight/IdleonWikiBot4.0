@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 
@@ -17,6 +18,7 @@ from idleonwikibot.core.logic.run_rule import (
 )
 from idleonwikibot.core.wiki import changelog_page, update_checks, update_day
 from idleonwikibot.core.wiki.effect_notes import fill_note
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.jelly_upgrade_fill_repo import JellyUpgradeFillRepo
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
@@ -85,10 +87,10 @@ class TestPlayerState:
 @pytest.mark.parametrize("repo", [SushiUpgradeFillsRepo, JellyUpgradeFillRepo, MineheadUpgradeFillRepo])
 @pytest.mark.parametrize("label", ["1.22", "1.23"])
 def test_a_doubled_upgrade_has_a_curve_and_a_doubler_the_game_names(
-    extracted: Callable[[str], Version], repo: type, label: str
+    extracted: Callable[[str], Version], repo: type[Repository[Any]], label: str
 ) -> None:
     version = extracted(label)
-    rows = repo.load(version).as_list
+    rows: list[Any] = repo.load(version).as_list
     doubled = [one for one in rows if one.doubled_by]
     assert all(one.curve is not None for one in doubled)
     assert all(one.doubled_by.endswith("Doublers") for one in doubled)
