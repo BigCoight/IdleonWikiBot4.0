@@ -129,6 +129,8 @@ class Findings:
     unread: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     patch_notes: list[PatchLine] = field(default_factory=list)
+    #: Gameplay repositories the changelog holds back, each with its reason.
+    held: dict[str, str] = field(default_factory=dict)
     skipped: dict[str, str] = field(default_factory=dict)
 
 
@@ -407,6 +409,10 @@ def render(found: Findings) -> str:
         + [f"- {r.name}: {r.before} -> {r.after} ({r.note})" for r in found.stalled],
     )
     section("3b. Bonus rows no code asks for, new on this build", [f"- {one}" for one in found.unread])
+    section(
+        "3c. Repositories the changelog holds back: fix each before publishing it",
+        [f"- {name}: {why}" for name, why in found.held.items()],
+    )
     lines = [f"- REFUSED {title}: {why}" for title, why in found.refused.items()]
     for page in found.pages:
         lines.append(f"- {page.title} ({page.state})")

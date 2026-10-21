@@ -43,10 +43,10 @@ from typing import Any
 
 from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.report import AT_THE_TIME
-from idleonwikibot.core.wiki import changes, upload
+from idleonwikibot.core.wiki import changelog_page, changes, upload
 from idleonwikibot.core.wiki.client import BATCH, Wiki
 from idleonwikibot.core.wiki.data_page import JSON_MODEL
-from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of, title_of
+from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of
 from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
 
 #: The batches, in the order a chain runs them.
@@ -139,23 +139,24 @@ def changelog_drafts(wiki: Wiki, exported_root: Path, label: str) -> Plan:
             f"publish. Re-derive both builds: python -m idleonwikibot wiki-changes <old> {label}"
         )
     hub = changes.hub_title(label)
-    written = [(hub, changes.hub_text(label))] + [
-        (title_of(Tree.CHANGES, path, label), path.read_text(encoding="utf-8"))
-        for folder in sorted(tree_root.iterdir())
-        if folder.is_dir()
-        for path in sorted(folder.rglob("*.txt"))
-    ]
+    data = changelog_page.data_title(label)
+    written = changelog_page.written(tree_root, label)
     omitted = upload.omitted_pages(root_of(version_root))
     plan = Plan("changelog", label)
     plan.held = [f"{title}: {why}" for title, why in omitted.items()]
+    plan.held += [f"{name}: {why}" for name, why in changelog_page.held_written(tree_root).items()]
     sent = [(title, text) for title, text in written if title not in omitted]
     live = read_all(wiki, [title for title, _ in sent])
     for title, text in sent:
         old = live.get(title)
         if title == hub:
-            # Written once and never edited: the hub is one template call.
+            # Written once and never edited: the page is one module call.
             if old is None:
                 plan.drafts.append(Draft(title, text, None))
+            continue
+        if title == data:
+            if old is None or json.loads(old) != json.loads(text):
+                plan.drafts.append(Draft(title, text, old, json=True))
             continue
         new = upload.wrap(text, label)
         if old is not None and old.strip() == new.strip():

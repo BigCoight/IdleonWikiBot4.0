@@ -117,6 +117,10 @@ class Ownership(StrEnum):
     #: moment it belongs to whoever maintains the wiki. No marker, because the
     #: marker's promise -- *edits here are overwritten* -- would be a lie.
     HANDED_OVER = "handed over"
+    #: **Not marked, and rewritten every run.** A ``data.json`` page: the bot's
+    #: rows, which a JSON page has no room to mark. Compared by its parsed
+    #: value, because the wiki re-lays out JSON on save.
+    DATA = "data"
 
 
 class CredentialsProblem(Exception):
@@ -189,6 +193,18 @@ def is_ours(current: str) -> bool:
     return current.lstrip().startswith(MARKER_PREFIX)
 
 
+def sent_text(text: str, version: str, ownership: Ownership = Ownership.OWNED) -> str:
+    """What is sent for a page: marked, or as it stands where the page carries no marker."""
+    return text if ownership in (Ownership.HANDED_OVER, Ownership.DATA) else wrap(text, version)
+
+
+def _same_json(one: str, other: str) -> bool:
+    try:
+        return bool(json.loads(one) == json.loads(other))
+    except ValueError:
+        return False
+
+
 def plan_page(
     title: str,
     text: str,
@@ -233,7 +249,7 @@ def plan_page(
         from the wiki; and only then the marker, which is what protects a page
         somebody else maintains.
     """
-    wanted = text if ownership is Ownership.HANDED_OVER else wrap(text, version)
+    wanted = sent_text(text, version, ownership)
     if omitted:
         return Plan(title, Action.OMIT, reason=omitted)
     if sent is not None and sent == wanted:
@@ -242,6 +258,10 @@ def plan_page(
         )
     if current is None:
         return Plan(title, Action.CREATE, delta=len(wanted), text=wanted)
+    if ownership is Ownership.DATA:
+        if _same_json(current, wanted):
+            return Plan(title, Action.SKIP, current=current, text=wanted)
+        return Plan(title, Action.EDIT, delta=len(wanted) - len(current), text=wanted, current=current)
     if ownership is not Ownership.OWNED and not overwrite:
         return Plan(
             title,
@@ -444,6 +464,12 @@ def sent_root(root: Path) -> Path:
     return root.parent / SENT
 
 
+def _record(root: Path, title: str) -> Path:
+    """One page's record file. A namespace's colon, which no Windows path holds, is ``_``:
+    `Module:Changelog/1.23/data.json` is kept as `Module_Changelog/1.23/data.json.txt`."""
+    return sent_root(root) / f"{title.replace(':', '_')}.txt"
+
+
 def last_sent(root: Path, title: str) -> str | None:
     """The exact text last sent for this page, or None if it never was.
 
@@ -455,7 +481,7 @@ def last_sent(root: Path, title: str) -> str | None:
     `Changelog/1.20a/Items` is a subpage of a subpage. The record tree therefore
     has the shape the wiki has, and one record can never shadow another.
     """
-    path = sent_root(root) / f"{title}.txt"
+    path = _record(root, title)
     if not path.is_file():
         return None
     return path.read_text(encoding="utf-8")
@@ -463,7 +489,7 @@ def last_sent(root: Path, title: str) -> str | None:
 
 def record_sent(root: Path, title: str, text: str) -> None:
     """Keep what was just sent, so the next run knows it has not moved."""
-    path = sent_root(root) / f"{title}.txt"
+    path = _record(root, title)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
 

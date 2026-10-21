@@ -149,3 +149,11 @@ def test_unread_bonus_rows_are_listed_as_part_3b() -> None:
     found.unread = ["ClamworksPromotionRepo 2: +10 LV/day for Kattlekruk bubbles"]
     text = update_day.render(found)
     assert "3b. Bonus rows no code asks for" in text and "Kattlekruk" in text
+
+
+def test_the_repositories_the_changelog_holds_back_are_listed() -> None:
+    found = update_day.Findings("1.23", "1.22")
+    found.held = {"StatueFlairRepo": "1.23: `MenagerieStuff(...)` is not bound"}
+    text = update_day.render(found)
+    assert "## 3c. Repositories the changelog holds back: fix each before publishing it (1)" in text
+    assert "- StatueFlairRepo: 1.23: `MenagerieStuff(...)` is not bound" in text

@@ -1,0 +1,12 @@
+---
+task: changelog-per-build
+bump: minor
+format: false
+renderer: false
+---
+- **The changelog is one page per build.** `wiki-changes <old> <new>` writes `Module:Changelog/<build>/data.json`, and `Changelog/<build>` is one call, `{{#invoke:Changelog|build|<build>}}`, drawn by the new `Module:Changelog` (with `Template:Changelog/styles.css`): a card per area, then area → system → changed rows beside new ones, removed rows struck through → fields → the fields inside a field. Every row is listed; each system starts folded. `wiki-upload --tree changes` sends the data page, then the page. The per-repository pages of 1.22 and earlier stay as they are.
+- **Gameplay only, marked once.** `overrides/layout/changelog_systems.toml` marks every repository `gameplay` (276) or `plumbing` (34); code facts, server repositories and histories are never published, and a test refuses a repository in neither list. Areas come from the registry category (`World 5`, `Items`, `General`).
+- **Broken repositories are held back.** A gameplay repository that builds no rows on the new build, or reads a code fact or a value nothing binds on a build where it had rows, is left off the page, printed as `HELD` by `wiki-changes`, and listed by `update-checklist` under 3c. A system the new build brings is not held for facts the old build lacks.
+- **Rows read as the wiki says them.** A quantity fills its bonus's mark; a cost's mantissa and exponent are one number; a mark left in a text is filled from the row's bonus curve in the per-level notation; screen positions and unread columns are hidden; a row keyed by an index is named by its system's rule (`Power Statue`, `Rank 3`). An unlisted bare number goes through `{{Numdisplay}}`; a chance field `number_templates.toml` does not answer is printed as `UNDECIDED` and published as written. Five fields gained a template there.
+- Library: `upload.Ownership.DATA` sends a `data.json` page unmarked and compares it by value; the sent record keeps a namespaced title on a path Windows can hold; `handover.save_local` names a module's `/doc` as wikitext and writes the manifest in its own layout.
+- Measured on 1.22 → 1.23 (cached re-derivation): 43 systems in 15 areas, 455 rows, 5 repositories held; `Changelog/1.23`'s call renders with no error at 506,066 bytes post-expand, 1.6 s. Tests ran in a worktree without `generated/`, on the files the change touches; `test_overrides_store.py` fails the same two ways on `main` (`wiki_bonus_tabs` declared with no file, `not_data` undeclared).

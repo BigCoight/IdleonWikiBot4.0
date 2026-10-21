@@ -1798,5 +1798,17 @@
  {
   "file": "Module_Max_Level.lua",
   "title": "Module:Max Level"
+ },
+ {
+  "file": "Module_Changelog.lua",
+  "title": "Module:Changelog"
+ },
+ {
+  "file": "Template_Changelog_styles.css",
+  "title": "Template:Changelog/styles.css"
+ },
+ {
+  "file": "Module_Changelog_doc.wiki",
+  "title": "Module:Changelog/doc"
  }
 ]

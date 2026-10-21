@@ -1,0 +1,167 @@
+/* A build's changelog, drawn by Module:Changelog: a card per area, then each
+   area holding its systems; in a system the changed rows sit beside the new
+   ones, one column on a narrow screen. Colours come from the skin's theme. */
+
+.cl-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 8px;
+	margin: 0.5em 0 1.5em;
+}
+
+.cl-card {
+	padding: 6px 10px;
+	border: 1px solid var(--accent-1);
+	border-radius: 3px;
+	background-color: var(--base-2);
+	font-weight: bold;
+}
+
+.cl-area {
+	margin: 24px 0;
+	border: 1px solid var(--accent-1);
+	border-radius: 3px;
+	background-color: var(--base-2);
+}
+
+.cl-system {
+	margin: 14px 12px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 3px;
+	background-color: var(--base-1);
+}
+
+.cl-head {
+	float: none;
+	padding: 10px 12px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.cl-count {
+	margin-left: 6px;
+	font-size: 85%;
+	font-weight: normal;
+}
+
+.cl-card .cl-count {
+	margin-left: 0;
+}
+
+.cl-cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+	padding: 4px 14px 14px;
+}
+
+.cl-col {
+	min-width: 0;
+}
+
+.cl-cols.cl-one {
+	grid-template-columns: 1fr;
+}
+
+.cl-one .cl-col {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	column-gap: 24px;
+	align-items: start;
+}
+
+.cl-one .cl-col-head {
+	grid-column: 1 / -1;
+}
+
+.cl-col-head {
+	margin: 10px 0 8px;
+	font-weight: bold;
+}
+
+.cl-row {
+	margin: 0 0 14px;
+	padding: 2px 0 2px 10px;
+	border-left: 2px solid var(--accent-1);
+	overflow-wrap: break-word;
+}
+
+.cl-name {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 4px;
+	font-weight: bold;
+}
+
+.cl-picture {
+	flex: none;
+	line-height: 0;
+}
+
+.cl-field {
+	margin-left: 14px;
+	font-size: 95%;
+}
+
+.cl-inside .cl-field {
+	margin-left: 14px;
+}
+
+.cl-label {
+	font-style: italic;
+}
+
+.cl-before {
+	color: var(--contrast-3);
+}
+
+/* What the build brings: a system new to the game, and a new row in a system
+   that was already there. */
+.cl-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background-color: var(--note, #1f9fb0);
+	color: var(--base-1);
+	font-size: 75%;
+	font-weight: bold;
+	letter-spacing: 0.05em;
+	vertical-align: middle;
+}
+
+.cl-arrivals {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 8px;
+	margin: 0.5em 0 1.5em;
+}
+
+.cl-arrivals-head {
+	grid-column: 1 / -1;
+	font-size: 115%;
+	font-weight: bold;
+}
+
+.cl-card-arrived {
+	border: 2px solid var(--note, #1f9fb0);
+}
+
+.cl-system.cl-arrived {
+	border: 2px solid var(--note, #1f9fb0);
+}
+
+.cl-col-new {
+	color: var(--note, #1f9fb0);
+}
+
+.cl-row.cl-new {
+	border-left: 3px solid var(--note, #1f9fb0);
+}
+
+@media (max-width: 850px) {
+	.cl-cols {
+		grid-template-columns: 1fr;
+	}
+}

@@ -87,10 +87,10 @@ def filename_for(title: str) -> str:
     """The file a title is kept in: its characters Windows refuses made ``_``, a module as ``.lua``.
 
     The names already in the folder (``Template_TomeStore.wiki``) follow this; a stylesheet or
-    a JSON page keeps the extension it is written with.
+    a JSON page keeps the extension it is written with, and a module's ``/doc`` is wikitext.
     """
     name = re.sub(r"[ :/]", "_", title)
-    if title.startswith("Module:") and not name.endswith((".json", ".css")):
+    if title.startswith("Module:") and not title.endswith("/doc") and not name.endswith((".json", ".css")):
         return f"{name}.lua"
     return name if name.endswith((".json", ".css")) else f"{name}.wiki"
 
@@ -114,7 +114,10 @@ def save_local(title: str, text: str, folder: Path | None = None) -> Path:
     (folder / filename).write_text(text, encoding="utf-8", newline="\n")
     if title not in known:
         declared.append({"title": title, "file": filename})
-        manifest.write_text(json.dumps(declared, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        # The manifest's own layout: one space, keys sorted, so an entry added is a diff of its lines.
+        manifest.write_text(
+            json.dumps(declared, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+        )
     return folder / filename
 
 

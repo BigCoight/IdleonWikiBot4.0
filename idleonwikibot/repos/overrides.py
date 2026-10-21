@@ -106,6 +106,7 @@ FOLDER_OF: dict[str, str] = {
     # layout/ -- you would rather look for these in one place. No evidence needed.
     "asset_groups": "layout",
     "changelog_pages": "layout",
+    "changelog_systems": "layout",
     "placeholders": "layout",
     "scale_families": "layout",
     # archive/ -- what a build is called.
