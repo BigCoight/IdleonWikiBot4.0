@@ -70,6 +70,8 @@ class History:
     declaration: str
     builds: list[BuildRead] = field(default_factory=list)
     values: dict[str, Any] = field(default_factory=dict)
+    #: The build the game removed the rule in (the fact's ``retired_in``).
+    retired_in: str | None = None
 
     def changes(self) -> list[tuple[str, str]]:
         """``(earlier build, build)`` for every build whose value differs from the
@@ -89,10 +91,13 @@ class History:
         return digest(canonical(self.values[key])) if key in self.values else key
 
     def lost(self) -> list[str]:
-        """Builds that refused after an earlier build read."""
+        """Builds that refused after an earlier build read, up to the build
+        the game removed the rule in."""
         seen = False
         lost: list[str] = []
         for one in self.builds:
+            if one.label == self.retired_in:
+                break
             if one.value is not None:
                 seen = True
             elif seen:
@@ -105,7 +110,9 @@ class History:
     @classmethod
     def from_json(cls, payload: dict[str, Any]) -> History:
         builds = [BuildRead(**one) for one in payload.get("builds", [])]
-        return cls(payload["name"], payload["declaration"], builds, dict(payload.get("values", {})))
+        return cls(
+            payload["name"], payload["declaration"], builds, dict(payload.get("values", {})), payload.get("retired_in")
+        )
 
 
 def digest(record: Any) -> str:
@@ -297,7 +304,7 @@ def _merged(
     held = None if again else load(fact.name, root)
     kept = {one.label: one for one in held.builds} if held is not None and held.declaration == declaration else {}
     values = dict(held.values) if held is not None and kept else {}
-    history = History(fact.name, declaration)
+    history = History(fact.name, declaration, retired_in=fact.retired_in)
     for label, sha in builds:
         if label in results and (fact.name in results[label][1] or fact.name in results[label][2]):
             _sha, records, refused = results[label]
