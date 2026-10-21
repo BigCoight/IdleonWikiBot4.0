@@ -68,7 +68,7 @@ def test_the_page_shows_builds_that_read_one_value_as_one_run() -> None:
 
 def test_a_module_importing_the_package_itself_is_hashed(tmp_path: Path) -> None:
     module = tmp_path / "facts_module.py"
-    module.write_text("import idleonwikibot\nfrom idleonwikibot import paths\n", encoding="utf-8")
+    module.write_text("import idleonwikibot\nfrom idleonwikibot.paths import REPO_ROOT\n", encoding="utf-8")
     found = _imported_files(module)
     assert any(one.name == "__init__.py" and one.parent.name == "idleonwikibot" for one in found)
     assert any(one.name == "paths.py" for one in found)
