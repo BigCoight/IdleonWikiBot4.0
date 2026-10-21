@@ -503,6 +503,7 @@ applied to every table of its kind.
 - **An upload is a wiki write**: planned and shown first, sent only with the
   maintainer's go. The bot's account holds `upload` and `reupload`; the wiki
   takes `png`, `gif`, `jpg`, `jpeg`, `webp` and `svg`, up to 104,857,600 bytes.
+- **One picture index per build.** `wiki-pictures --version N` writes `exported/<v>/pictures.json` from the game's sprites, the wiki's files (by SHA-1, then by name) and `overrides/wiki/row_pictures.toml`; the changelog, the bonus lists and every subject read a row's picture there, never a picture rule of their own. Run it after `images` and after any picture upload: `wiki-changes` and `wiki-data` stop on a build without one. A row the game draws nothing for records why (`none`); `update-checklist` part 6c lists rows with neither, and `wiki-files --pictures` uploads what the index finds missing.
 - **No duplicate.** Ask for the file's SHA-1 first
   (`list=allimages&aisha1=`). An identical file under another name is used, not
   uploaded again.
