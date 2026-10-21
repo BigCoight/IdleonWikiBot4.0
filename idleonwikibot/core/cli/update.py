@@ -27,6 +27,8 @@ from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
     add_exported_root,
+    add_workers,
+    export_cache,
     fail,
 )
 from idleonwikibot.core.extract.source import GameNotFound
@@ -92,6 +94,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_exported_root(update)
     add_archive_root(update)
     add_common(update)
+    add_workers(update)
     update.set_defaults(handler=run)
 
 
@@ -112,6 +115,8 @@ def run(args: argparse.Namespace) -> int:
             at_the_time=args.at_the_time,
             progress=progress.stage,
             count=exported,
+            workers=args.workers,
+            cache=export_cache(args),
         )
     except (
         GameNotFound,
@@ -165,6 +170,8 @@ def report(result: UpdateResult, *, strict: bool) -> int:
     print(f"  sections          : {result.report.extracted}")
     if result.export is not None:
         print(f"  repositories      : {len(result.export.built)}")
+        if result.export.reused:
+            print(f"  reused unchanged  : {len(result.export.reused)} of them")
     print(f"  logic pages       : {result.rules}")
     print(f"  mirrored to latest: {result.mirrored} files")
     print()
@@ -193,6 +200,7 @@ def report_page_lines(result: UpdateResult) -> list[str]:
         f"  what broke : {len(page.refused_facts)} refused fact(s), "
         f"{len(page.failed_repositories)} failed repositor(ies), "
         f"{len(page.new_problems)} repositor(ies) with new problems",
+        f"  reused     : {len(page.reused_repositories)} repositor(ies) copied from the last export",
         f"  what's new : {len(page.new_sections)} section(s), {len(page.new_columns)} column(s), "
         f"{len(page.new_unnamed)} unnamed column(s), {len(page.new_code)} code entr(ies)",
         "",
