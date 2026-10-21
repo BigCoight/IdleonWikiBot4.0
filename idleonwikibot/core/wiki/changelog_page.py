@@ -698,7 +698,10 @@ def data_page(
         if drawn is None:
             continue
         at = place(page.slug, page.category)
-        drawn = {**drawn, "name": short_name(page.title, at), "table": page.title, "place": list(at)}
+        drawn = {
+            **drawn, "name": short_name(page.title, at), "table": page.title, "place": list(at),
+            "repository": page.slug,
+        }
         if page.slug in arrived:
             drawn["arrived"] = True
         tables.append(drawn)

@@ -33,3 +33,19 @@ Each row's introducing build is the first archived build whose data holds its ke
 - **Why**: exact now, without waiting for every build's changelog to be filled.
 
 ## 6. The template is `Template:History`
+
+## 7. An entity page heads each table by system › table
+
+`Enemies › Enemy`, `Alchemy › Alchemy Bubbles › Bubble`: the full path, as the build page names it.
+
+## 8. Introduced on every entity page
+
+The index lists every entity the newest build names through a display template, with its introducing build, whether or not it ever changed. Its size is measured before a send.
+
+## 9. Talents' history is on the system page
+
+Talents have no page of their own (`Roll Da Dice` redirects to `Special Talents`), and the changelog names a talent row in plain text; their changes are drawn in the History of the system page drawing the talent table.
+
+## Open
+
+- A row of another table naming the entity (Magni Pufferfin's drop of Magmaspike): the whole row, or only the fields naming the entity. To be decided on the wiki sandbox render.
