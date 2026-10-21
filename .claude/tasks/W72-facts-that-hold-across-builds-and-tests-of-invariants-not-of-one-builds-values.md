@@ -35,6 +35,11 @@
 2. **Shapes and bindings**, with `facts-history` re-run as the measure.
 3. **Tests converted** in batches, the suite's touched files passing on every archived build.
 
+## Failing on main (added 2026-10-21)
+
+- `tests/test_coral_rules.py::test_build_122_draws_the_reef_from_the_game` fails since the Singularity split (KeyError `cost` on 1.22's Coral Kid rows): a test pinned to one build's values; replace it with an invariant.
+- Twelve more failed on `main` before W75 and still do: `test_docs`, `test_ts_export`, `test_overrides_store` (`wiki_bonus_tabs` declared with no file, `not_data` undeclared), `test_wiki_titles`, `test_app_docs`, `test_app_progress`, `test_app_crossref`, `test_item_routes`, `test_task_tables`, `test_wiki_data_pages`, `test_derivation_is_a_pure_function`. Each is fixed or turned into an invariant here.
+
 ## Acceptance
 
 Every fact's break causes classified; the shape changes in place and measured by `facts-history`; no test names a build number or asserts a live build's values; a merge needs no facts re-run. **CHECK, DON'T RECALL.**
