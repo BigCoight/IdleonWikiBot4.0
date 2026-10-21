@@ -29,6 +29,6 @@ class DartsRingFacts(Repository[DartsRing]):
                 points = run_rule(f"Math.round({rings.points})", bindings={str(rings.ring): ring})
                 row = DartsRing(ring=ring, points=points, misses_after_hits=min(after) if after else None)
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{type(self).__name__}: ring {ring}: {error}")
+                self.refused(f"ring {ring}", error)
                 continue
             self.add(str(ring), row)

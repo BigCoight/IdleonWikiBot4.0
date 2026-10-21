@@ -37,7 +37,7 @@ class CookingKitchenFacts(Repository[CookingKitchen]):
                 cost = rules[COST].run(kitchen, 0) if kitchen else None
                 speed, fire, luck = (rules[SPICE].run(kitchen, one) for one in (SPEED, FIRE, LUCK))
             except RuleRefused as error:
-                self.version.problem(f"{COOKING_RULES.name}: {error}")
+                self.refused(f"{COOKING_RULES.name}", error)
                 return
             row = CookingKitchen(
                 kitchen=kitchen,

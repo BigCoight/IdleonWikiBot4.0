@@ -54,7 +54,7 @@ class OutpostCommandRankFacts(Repository[OutpostCommandRank]):
             adds = [_risen(counts[rank - 1], counts[rank]) for rank in range(1, RANKS_RUN + 1)]
             glorified = _risen(counts[0], _counts(units, 0, 1, kinds))
         except RuleRefused as error:
-            self.version.problem(f"{type(self).__name__}: {error}")
+            self.refused("its rule", error)
             return
         cycle = _period(adds)
         for rank in range(1, 2 * cycle + 1):

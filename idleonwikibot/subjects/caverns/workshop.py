@@ -17,6 +17,7 @@ import math
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.table_rules import CAVERNS_SHOP_COSTS
@@ -201,7 +202,8 @@ def cove_cost(source: Source, upgrade: int, base: float) -> RuleCost:
 def _fountain_dollar(fill: Any) -> dict[str, Any]:
     """A Fountain upgrade's ``$`` as its row publishes it, or nothing."""
     drawn = fitted_curve(fill.curve) if fill is not None else None
-    return {"dollarCurve": drawn} if drawn is not None else {}
+    note = fill_note(fill.shows) if fill is not None else None
+    return {"dollarCurve": drawn} if drawn is not None else {"dollarNote": note} if note else {}
 
 
 #: Upgrades on each of the Cove's two pages, Crystal then Jeweled.

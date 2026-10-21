@@ -40,7 +40,7 @@ class ObolRuleRepo(Repository[ObolRule]):
             try:
                 row = self._row(rules, detail.internal_name, detail.item_id, detail.sell_price)
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{OBOL_RULES.name} {detail.internal_name}: {error}")
+                self.refused(f"{OBOL_RULES.name} {detail.internal_name}", error)
                 return
             self.add(row.item, row)
 

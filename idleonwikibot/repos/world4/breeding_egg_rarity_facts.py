@@ -44,6 +44,6 @@ class BreedingEggRarityFacts(Repository[BreedingEggRarity]):
                     next_pet_multiplier=breeding_rules[NEXT_PET].run(0, 0, 0, bindings={"Breeding": breeding, UNLOCKED: 1}),
                 )
             except RuleRefused as error:
-                self.version.problem(f"{EGG_RULES.name}: {error}")
+                self.refused(f"{EGG_RULES.name}", error)
                 return
             self.add(str(rarity), row)

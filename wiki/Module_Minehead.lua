@@ -36,6 +36,7 @@ layout.upgrades = {
                     },
                 },
             },
+            under = { { kind = 'plain', field = 'dollar_note', small = true, italic = true } },
             costs = {
                 kind = 'costs',
                 formula = { field = 'cost_formula' },

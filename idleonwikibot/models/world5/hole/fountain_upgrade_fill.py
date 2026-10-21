@@ -20,6 +20,8 @@ class FountainUpgradeFill(Model):
     water: Count
     index: Count
     curve: LevelCurve | None = None
+    #: What the screen shows at ``$`` where it reads the player's own state, as its repository declares it.
+    shows: str | None = None
 
     def render(self) -> str:
         return f"fountain {self.water}:{self.index}: {self.curve.render() if self.curve else 'unread'}"

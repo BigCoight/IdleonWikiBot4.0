@@ -29,6 +29,7 @@ layout.talents = {
                 ['$'] = { kind = 'perLevel', field = 'dollar_curve' },
             },
             under = {
+                { kind = 'plain', field = 'dollar_note', small = true, italic = true },
                 -- Every source of the extra levels, each linked to where it is explained.
                 {
                     kind = 'list',

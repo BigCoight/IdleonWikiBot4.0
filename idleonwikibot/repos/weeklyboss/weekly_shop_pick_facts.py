@@ -35,7 +35,7 @@ class WeeklyShopPickFacts(Repository[WeeklyShopPick]):
                         pick = int(run_rule(expression, bindings={SEED: seed, LEVEL: level}))
                         counts[pick] = counts.get(pick, 0) + 1
                 except (RuleRefused, ValueError) as error:
-                    self.version.problem(f"{WEEKLY_SHOP_PICKS.name} {prefix}: {error}")
+                    self.refused(f"{WEEKLY_SHOP_PICKS.name} {prefix}", error)
                     break
                 for pick, count in sorted(counts.items()):
                     item = f"{prefix}{pick}"

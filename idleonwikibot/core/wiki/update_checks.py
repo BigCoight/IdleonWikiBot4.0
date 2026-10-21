@@ -302,6 +302,8 @@ class TableChange:
     added: tuple[str, ...]
     removed: tuple[str, ...]
     changed: tuple[str, ...]
+    #: ``<row>: <field>`` for each field of a row on both sides that held a value and now is missing or null.
+    lost: tuple[str, ...] = ()
 
 
 def _row_id(row: dict[str, object], index: int) -> str:
@@ -331,9 +333,23 @@ def table_changes(old_text: str, new_text: str) -> list[TableChange]:
             TableChange(
                 name, len(old.get(name, [])), len(new.get(name, [])),
                 tuple(sorted(set(fresh) - both)), tuple(sorted(set(gone) - both)), tuple(sorted(both)),
+                _lost(old.get(name, []), new.get(name, []), both),
             )
         )
     return found
+
+
+def _lost(old: list[dict[str, object]], new: list[dict[str, object]], rows: set[str]) -> tuple[str, ...]:
+    """``<row>: <field>`` for each field of ``rows`` that held a value on the live page and the new page drops or nulls."""
+    before = {_row_id(r, i): r for i, r in enumerate(old)}
+    after = {_row_id(r, i): r for i, r in enumerate(new)}
+    found: list[str] = []
+    for row in sorted(rows):
+        was, now = before.get(row), after.get(row)
+        if was is None or now is None:
+            continue
+        found.extend(f"{row}: {field}" for field, value in was.items() if value is not None and now.get(field) is None)
+    return tuple(found)
 
 
 #: A table that loses at least this share of its rows is flagged whatever the build changed.
@@ -354,6 +370,7 @@ def flags(changes: Iterable[TableChange], expected: bool) -> list[str]:
     for one in listed:
         if one.before and one.after <= one.before * (1 - LOSS_SHARE):
             out.append(f"{one.name}: {one.before} rows fall to {one.after}")
+        out.extend(f"{one.name}: {lost} goes from a value to none" for lost in one.lost)
     return out
 
 

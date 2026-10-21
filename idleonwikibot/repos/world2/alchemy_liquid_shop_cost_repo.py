@@ -71,7 +71,7 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
                         costs=costs,
                     )
                 except RuleRefused as error:
-                    self.version.problem(f"{CAULDRON_COSTS.name}: {error}")
+                    self.refused(f"{CAULDRON_COSTS.name}", error)
                     return
                 except ValueError as error:
                     self.version.problem(f"{SECTION}[{SHOP}][{item}]: {error}")

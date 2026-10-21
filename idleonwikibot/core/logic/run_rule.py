@@ -28,7 +28,10 @@ call is ``m._customBlock_Companions(162)`` in one and ``x._customBlock_Companion
 **A term nobody bound is refused, never read as zero.** A rule that reads the
 player's state has that state bound by the repository that runs it, with the
 value it stands for said there; a term the caller did not foresee raises
-:class:`RuleRefused`, which the repository records as a problem.
+:class:`RuleRefused`, which the repository records as a problem. The one
+fallback is a save read -- a game attribute or a logic block -- that the
+new-account table holds (:mod:`core.logic.new_account`): it reads as a fresh
+account's value, and the term is recorded for the repository to report.
 """
 
 from __future__ import annotations
@@ -49,10 +52,66 @@ from idleonwikibot.core.extract.evaluate import (
     unescape,
 )
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.logic import new_account
 
 
 class RuleRefused(ValueError):
     """A rule read a term nobody bound, or a construct the evaluator cannot run."""
+
+
+#: What every reported refusal says, which the changelog's hold rule matches.
+REFUSED = "refused a read"
+
+
+def refused_problem(repository: str, what: str, error: Exception) -> str:
+    """The problem line for a rule refused while ``repository`` built ``what`` (``row 6``, ``statue 3``)."""
+    return f"{repository}: {what} {REFUSED}: {error}"
+
+
+class ReadsSave(RuleRefused):
+    """A refusal its repository means: the value is the player's own state.
+
+    A screen's number that reads a station's fuel, or a fill that is text, has
+    nothing a page can show; the row says so and no problem is reported. Every
+    other :class:`RuleRefused` a repository catches is reported, naming the row.
+
+    Args:
+        message: Why the rule stops.
+        shows: What the screen shows there instead, where the repository says
+            (``the station's own count``); a page writes it in the row's note.
+    """
+
+    def __init__(self, message: str, shows: str | None = None) -> None:
+        super().__init__(message)
+        self.shows = shows
+
+
+class PlayerState:
+    """A term bound as the player's own state: reading or calling it raises :class:`ReadsSave`.
+
+    A repository binds each save read its rows knowingly do not have (a
+    readout of the player's stats, a count the station holds) to one, saying
+    what it is; any other unbound read is reported.
+    """
+
+    def __init__(self, what: str) -> None:
+        self.what = what
+
+    def refuse(self, name: str) -> ReadsSave:
+        return ReadsSave(f"`{name}` is {self.what}", shows=self.what)
+
+    def __call__(self, *_: Any) -> Any:
+        raise self.refuse("the call")
+
+
+def player_state(what: str, *terms: str) -> dict[str, PlayerState]:
+    """``terms`` bound as the player's own ``what``: a row reading one answers that it reads the save."""
+    return dict.fromkeys(terms, PlayerState(what))
+
+
+def player_states(whats: Mapping[str, str]) -> dict[str, PlayerState]:
+    """Each term or block branch bound as the player's own state it names: ``{"FuelCap": "the station's fuel cap"}``."""
+    return {term: PlayerState(what) for term, what in whats.items()}
 
 
 def _round(value: float) -> float:
@@ -114,6 +173,9 @@ FAMILY = "(...)"
 #: ``Object.prototype.hasOwnProperty.call(map.h, "" + key)``. Run against the
 #: map as bound, so the rule's own lookup decides, not a caller's restatement.
 HAS_OWN = "Object.prototype.hasOwnProperty.call"
+
+#: The engine's list test, ``D.contains(list, value)``, on a module the minifier names.
+CONTAINS = "contains"
 
 #: The longest name the minifier gives a module: a call on one is named
 #: ``engine.<method>(...)``, whatever the module is called in this build.
@@ -226,12 +288,29 @@ class RuleRunner(Evaluator):
         super().__init__(scope=dict(bindings))
         #: The bindings, and every local the expression assigns as it runs.
         self.bindings = self.scope
+        #: The terms the caller bound, which a new account's value never overrides.
+        self.given = frozenset(bindings)
 
     def _bound(self, node: Node) -> tuple[bool, Any]:
         name = term_name(node)
         if name is not None and name in self.bindings:
-            return True, self.bindings[name]
+            found = self.bindings[name]
+            if isinstance(found, PlayerState):
+                raise found.refuse(name)
+            return True, found
         return False, None
+
+    def _new_account(self, name: str) -> Any:
+        """A save read nothing binds, at a fresh account's value; refused if the table lacks it.
+
+        The value is kept with the bindings, so a rule that pushes onto it sees its own push.
+        """
+        found, value = new_account.value(name)
+        if not found:
+            raise RuleRefused(f"`{name}` is not bound")
+        new_account.note_filled(name)
+        self.bindings[name] = value
+        return value
 
     def _eval_binary_expression(self, node: Node) -> Any:
         """As the data evaluator, with ``&&`` and ``||`` short-circuiting.
@@ -270,7 +349,10 @@ class RuleRunner(Evaluator):
         """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""
         if "this" not in self.bindings:
             raise RuleRefused("`this` is not bound")
-        return self.bindings["this"]
+        found = self.bindings["this"]
+        if isinstance(found, PlayerState):
+            raise found.refuse("this")
+        return found
 
     def _eval_identifier(self, node: Node) -> Any:
         found, value = self._bound(node)
@@ -286,6 +368,8 @@ class RuleRunner(Evaluator):
         target = node.child_by_field_name("object")
         if prop is not None and target is not None and _text(prop) == "length":
             return len(self.evaluate(target))
+        if target is not None and target.type == "member_expression" and _text(target).endswith("gameAttributes.h"):
+            return self._new_account(term_name(node) or _text(node))
         if target is not None and term_name(target) is not None:
             return super()._eval_member_expression(node)
         raise RuleRefused(f"`{_text(node)[:80]}` is not bound")
@@ -294,6 +378,10 @@ class RuleRunner(Evaluator):
         found, value = self._bound(node)
         if found:
             return value
+        name = term_name(node)
+        root = _save_root(node)
+        if name is not None and root is not None and root not in self.given and new_account.value(name)[0]:
+            return self._new_account(name)
         return super()._eval_subscript_expression(node)
 
     def _eval_call_expression(self, node: Node) -> Any:
@@ -306,6 +394,8 @@ class RuleRunner(Evaluator):
             raise RuleRefused(f"`{_text(node)[:80]}` calls no method")
         method = _text(self._field(callee, "property"))
         receiver = _text(self._field(callee, "object"))
+        if method in ATTRIBUTE_CALLS and len(arguments) == 1 and isinstance(arguments[0], str):
+            return self._new_account(arguments[0])
         if receiver == "Math" and method in MATH:
             return MATH[method](*arguments)
         if method in CONVERSIONS:
@@ -315,13 +405,23 @@ class RuleRunner(Evaluator):
         if method == "replace" and len(arguments) == 3:
             # The engine's `StringTools.replace(text, old, new)`: every occurrence.
             return str(arguments[0]).replace(str(arguments[1]), str(arguments[2]))
+        if method == CONTAINS and len(arguments) == 2 and len(receiver) <= MODULE_ALIAS:
+            # The engine's `Lambda.has(list, value)`: whether any entry equals it.
+            if not isinstance(arguments[0], list):
+                raise RuleRefused(f"`{_text(node)[:80]}` tests something not bound as a list")
+            return arguments[1] in arguments[0]
         if _text(callee) == HAS_OWN and len(arguments) == 2:
             # A lookup in one of the game's keyed maps, bound as a mapping.
             if not isinstance(arguments[0], Mapping):
                 raise RuleRefused(f"`{_text(node)[:80]}` tests a key of something not bound as a map")
             return str(arguments[1]) in arguments[0]
         if method.startswith(BLOCK):
-            family = self.bindings.get(f"{method[len(BLOCK):]}{FAMILY}")
+            name = f"{method[len(BLOCK):]}{FAMILY}"
+            family = self.bindings.get(name)
+            if not callable(family) and new_account.value(name)[0]:
+                family = self._new_account(name)
+            if isinstance(family, PlayerState):
+                raise family.refuse(term_name(node) or name)
             if callable(family):
                 return family(*arguments)
             raise RuleRefused(f"`{term_name(node)}` is not bound")
@@ -340,6 +440,29 @@ class RuleRunner(Evaluator):
                 return target[int(arguments[0]) : int(arguments[1]) if len(arguments) > 1 else None]
             return self._invoke(node, target, method, arguments)
         raise RuleRefused(f"`{term_name(node) or _text(node)[:80]}` is not bound")
+
+
+def _save_root(node: Node) -> str | None:
+    """The game attribute a chain of subscripts starts from, or None where it starts elsewhere.
+
+    ``a.engine.getGameAttribute("Spelunk")[52]`` starts from ``Spelunk``; ``s[2]`` from a local.
+    """
+    while node.type in {"subscript_expression", "parenthesized_expression"}:
+        inner = node.child_by_field_name("object") if node.type == "subscript_expression" else node.named_children[0]
+        if inner is None:
+            return None
+        node = inner
+    if node.type == "call_expression":
+        callee = node.child_by_field_name("function")
+        prop = callee.child_by_field_name("property") if callee is not None and callee.type == "member_expression" else None
+        if prop is not None and _text(prop) in ATTRIBUTE_CALLS:
+            return term_name(node)
+        return None
+    if node.type == "member_expression":
+        target = node.child_by_field_name("object")
+        if target is not None and _text(target).endswith("gameAttributes.h"):
+            return term_name(node)
+    return None
 
 
 @cache

@@ -61,7 +61,7 @@ class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
                     for tier in TIERS
                 ]
             except RuleRefused as error:
-                self.version.problem(f"{DIVINITY_RULES.name}: {error}")
+                self.refused(f"{DIVINITY_RULES.name}", error)
                 return
             row = DivinityOfferingCost(divines_pleased=pleased, odds=odds, costs=costs)
             self.add(str(pleased), row)

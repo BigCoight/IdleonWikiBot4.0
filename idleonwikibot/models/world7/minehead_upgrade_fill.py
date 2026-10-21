@@ -25,6 +25,10 @@ class MineheadUpgradeFill(Model):
     #: The upgrade's own row in ``MineheadUPG``.
     row: Count
     curve: LevelCurve | None = None
+    #: What the screen shows at ``$`` where it reads the player's own state, as its repository declares it.
+    shows: str | None = None
+    #: The Menagerie doubler that doubles this upgrade's bonus, by the game's name, where ``$`` reads one.
+    doubled_by: str | None = None
     words: list[str] | None = None
     unit: str = ""
     sentence: str | None = None

@@ -31,6 +31,6 @@ class PostOfficeStreakFacts(Repository[PostOfficeStreak]):
             try:
                 bonus = rules[RULE].run("Complete", 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{POST_OFFICE_STREAK.name}: {error}")
+                self.refused(f"{POST_OFFICE_STREAK.name}", error)
                 return
             self.add(str(streak), PostOfficeStreak(streak=streak, bonus_boxes=int(bonus)))

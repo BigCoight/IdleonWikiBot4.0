@@ -45,6 +45,6 @@ class MsaBonusFacts(Repository[MsaBonus]):
                     waves_before=(first or 0) - 10,
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{MSA_BONUSES.name} {bonus.index}: {error}")
+                self.refused(f"{MSA_BONUSES.name} {bonus.index}", error)
                 continue
             self.add(str(row.index), row)

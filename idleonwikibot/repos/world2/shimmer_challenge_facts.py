@@ -55,7 +55,7 @@ class ShimmerChallengeFacts(Repository[ShimmerChallenge]):
                     score_for_most=score,
                 )
             except RuleRefused as error:
-                self.version.problem(f"{ISLAND_EXPEDITIONS.name}: {error}")
+                self.refused(f"{ISLAND_EXPEDITIONS.name}", error)
                 return
             self.add(str(index), row)
 

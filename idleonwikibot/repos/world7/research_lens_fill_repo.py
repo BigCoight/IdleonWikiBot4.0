@@ -42,6 +42,6 @@ class ResearchLensFillRepo(Repository[ResearchLensFill]):
         try:
             value = rules["Kalei_MultiBase"].run(0, 0, bindings=bindings)
         except (RuleRefused, ArithmeticError) as error:
-            self.version.problem(f"{RESEARCH_LENS_RULES.name}: {error}")
+            self.refused(f"{RESEARCH_LENS_RULES.name}", error)
             return
         self.add(str(KALEIDOSCOPE), ResearchLensFill(index=KALEIDOSCOPE, value=round(100 * float(value))))

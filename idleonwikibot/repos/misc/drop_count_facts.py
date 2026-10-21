@@ -52,7 +52,7 @@ class DropCountFacts(Repository[DropCount]):
                 try:
                     expected = _average(rules[RULE], chance, rate)
                 except RuleRefused as error:
-                    self.version.problem(f"{COIN_DROP.name}: {error}")
+                    self.refused(f"{COIN_DROP.name}", error)
                     return
                 row = DropCount(chance=chance, drop_rate=rate, expected=expected)
                 self.add(f"{chance:g}:{rate:g}", row)

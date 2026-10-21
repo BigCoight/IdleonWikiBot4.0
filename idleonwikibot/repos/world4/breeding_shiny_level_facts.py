@@ -46,6 +46,6 @@ class BreedingShinyLevelFacts(Repository[BreedingShinyLevel]):
             try:
                 days = rules[RULE].run(ASKED, 0, 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{BREEDING_RULES.name}: {error}")
+                self.refused(f"{BREEDING_RULES.name}", error)
                 return
             self.add(str(level), BreedingShinyLevel(level=level, days_exceeded=days))

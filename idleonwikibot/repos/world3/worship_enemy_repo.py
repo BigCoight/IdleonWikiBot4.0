@@ -50,4 +50,4 @@ class WorshipEnemyRepo(Repository[WorshipEnemy]):
             for size, name in enumerate(screen.sizes, start=1):
                 self.add(f"size {size}", WorshipEnemy(kind="size", number=size, name=name, health=rule.run(size, 0)))
         except RuleRefused as error:
-            self.version.problem(f"{WORSHIP_MOB_RULES.name}: {error}")
+            self.refused(f"{WORSHIP_MOB_RULES.name}", error)

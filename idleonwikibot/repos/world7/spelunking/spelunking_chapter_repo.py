@@ -94,7 +94,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
                 try:
                     chapter = _with_reads(chapter, read)
                 except RuleRefused as error:
-                    self.version.problem(f"{LORE_PAGE_READ.name}, chapter {index}: {error}")
+                    self.refused(f"{LORE_PAGE_READ.name}, chapter {index}", error)
             self.add(str(names[index]["name"]), chapter)
 
     def _check_names(self, names: list[str]) -> None:

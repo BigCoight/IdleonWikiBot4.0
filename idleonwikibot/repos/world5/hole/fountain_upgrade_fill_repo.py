@@ -5,16 +5,29 @@ from __future__ import annotations
 from functools import partial
 from typing import Any
 
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.run_rule import (
+    ReadsSave,
+    RuleRefused,
+    player_state,
+    player_states,
+    run_rule,
+)
 from idleonwikibot.facts.world5.hole.fountain_fills import FOUNTAIN_FILLS
 from idleonwikibot.facts.world7.table_rules import FOUNTAIN_RULES
-from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world5.hole.fountain_upgrade_fill import FountainUpgradeFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import Place
-from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+from idleonwikibot.repos.screen_fill import FORMATTING, Fitted, fitted, number_part
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 
+#: The ``Holes2`` branches a fill reads that are the player's own state, each with what the screen shows.
+STATE = player_states({
+    "FountainBar_REQ": "what the fountain's bar needs",
+    "Fount_RoyalChance": "the fountain's royal chance",
+    "Fount_LuckyCoinChance": "the fountain's lucky coin chance",
+    "Fount_DuckMulti": "the fountain's duck multiplier",
+    "Fount_DuckChance": "the fountain's duck chance",
+})
 
 class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
     """One row per Fountain upgrade the screen fills ``$`` for, keyed ``water:index``.
@@ -40,10 +53,10 @@ class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
         for key, expression in fills.dollar.items():
             water, index = (int(one) for one in key.split(":"))
             try:
-                found = fit_level_curve(partial(_run, number_part(expression), rules, per, (water, index)))
-            except (RuleRefused, ArithmeticError):
-                found = None
-            self.add(key, FountainUpgradeFill(water=water, index=index, curve=found))
+                one = fitted(self, f"upgrade {key}", partial(_run, number_part(expression), rules, per, (water, index)))
+            except ArithmeticError:
+                one = Fitted(None, None, ())
+            self.add(key, FountainUpgradeFill(water=water, index=index, curve=one.curve, shows=one.shows))
 
 
 def _run(expression: str, rules: Any, per: dict[tuple[int, int], float], target: tuple[int, int], level: int) -> float:
@@ -52,11 +65,17 @@ def _run(expression: str, rules: Any, per: dict[tuple[int, int], float], target:
     Raises:
         RuleRefused: The expression reads the fountain's state, or returns no number.
     """
-    bindings: dict[str, Any] = {**FORMATTING, "Holes(...)": lambda *_: 0}
+    bindings: dict[str, Any] = {
+        **FORMATTING,
+        "Holes(...)": lambda *_: 0,
+        **player_state("the fountain's own save and screen figures", "Holes", "this"),
+    }
 
     def holes2(name: Any, t: Any = 0, i: Any = 0, *_: Any) -> Any:
         if name == "Fountain_BonTOT":
             return per.get(target, 0) * level if (int(t), int(i)) == target else 0
+        if name in STATE:
+            raise STATE[name].refuse(f"Holes2({name!r})")
         if name not in rules:
             raise RuleRefused(f"Holes2({name!r}) reads the fountain's state")
         return rules[name].run(t, i, bindings=bindings)
@@ -64,5 +83,5 @@ def _run(expression: str, rules: Any, per: dict[tuple[int, int], float], target:
     bindings["Holes2(...)"] = holes2
     value = run_rule(expression, bindings=bindings)
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise RuleRefused(f"the fill is {value!r}, not a number")
+        raise ReadsSave(f"the fill is {value!r}, not a number")
     return float(value)

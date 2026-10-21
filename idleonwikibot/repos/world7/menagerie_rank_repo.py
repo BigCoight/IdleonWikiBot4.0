@@ -59,7 +59,7 @@ class MenagerieRankRepo(Repository[MenagerieRank]):
                 if (one.shells, one.unlocks, one.boosts) == last:
                     return
         except RuleRefused as error:
-            self.version.problem(f"Menagerie ranks: {error}")
+            self.refused("Menagerie ranks", error)
 
     def calculator(self) -> tuple[tuple[str, str], ...]:
         """A rank's numbers as formulas of the rank ``L``, from the game's rules: the

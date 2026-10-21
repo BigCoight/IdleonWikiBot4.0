@@ -20,7 +20,16 @@ entry of a list by an upgrade's level is read by :func:`list_entry`.
 from __future__ import annotations
 
 import re
-from typing import Any
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
+
+from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic.run_rule import ReadsSave, RuleRefused
+from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
+
+if TYPE_CHECKING:
+    from idleonwikibot.repos.base import Repository
 
 #: The multiplier's formatting, around the value: a whole expression only.
 MULTIPLIER = re.compile(r'^\w+\.replace\(""\+\w+\._customBlock_NotateNumber\((?P<value>.*),"MultiplierInfo"\),"#",""\)$')
@@ -107,3 +116,30 @@ def list_entry(piece: str) -> dict[str, Any] | None:
         "next": found.group("next") is not None,
         "replace": (found.group("old"), found.group("new")) if found.group("old") is not None else None,
     }
+
+
+@dataclass(frozen=True)
+class Fitted:
+    """What one fill gives: its curve, or what the screen shows instead, and the new-account reads it made."""
+
+    curve: LevelCurve | None
+    #: What the screen shows where the fill reads the player's own state (a :class:`ReadsSave`).
+    shows: str | None
+    #: The save reads it took at a new account's value (``Spelunk[52]``).
+    filled: tuple[str, ...]
+
+
+def fitted(repo: Repository[Any], what: str, value_at: Callable[[int], float]) -> Fitted:
+    """The curve ``value_at`` lies on as the level rises; a broken read is reported as ``what``.
+
+    A :class:`ReadsSave` is the row's own answer and is kept as what the screen
+    shows; any other refusal is reported through ``Repository.refused``.
+    """
+    with new_account.recording() as filled:
+        try:
+            return Fitted(fit_level_curve(value_at), None, tuple(filled))
+        except ReadsSave as error:
+            return Fitted(None, error.shows, tuple(filled))
+        except RuleRefused as error:
+            repo.refused(what, error)
+            return Fitted(None, None, tuple(filled))

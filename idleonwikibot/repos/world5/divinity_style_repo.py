@@ -25,6 +25,6 @@ class DivinityStyleRepo(Repository[DivinityStyle]):
                 if rules is not None and LEVEL in rules:
                     row = row.model_copy(update={"level_required": round(rules[LEVEL].run(index))})
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"DivStyle row {index}: {error}")
+                self.refused(f"DivStyle row {index}", error)
                 continue
             self.add(str(row.name), row)

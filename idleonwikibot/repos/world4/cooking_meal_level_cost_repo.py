@@ -82,13 +82,13 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
         try:
             most = self.highest_level(rules)
         except (RuleRefused, IndexError, OverflowError) as error:
-            self.version.problem(f"{COOKING_RULES.name}: {MOST}: {error}")
+            self.refused(f"{COOKING_RULES.name}: {MOST}", error)
             return
         for level in range(0, most):
             bindings = {**NO_REDUCTIONS, "Meals": [[level]]}
             try:
                 cost = rules[RULE].run(0, 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{COOKING_RULES.name}: {error}")
+                self.refused(f"{COOKING_RULES.name}", error)
                 return
             self.add(str(level), CookingMealLevelCost(level=level, cost=cost))
