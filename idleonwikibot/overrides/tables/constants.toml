@@ -7,1493 +7,1443 @@
 # - `game-claim`: the build holds the value. `check` is `module:function`, a
 #   callable that refuses when a build contradicts the number.
 # - `wiki-choice`: the game has no ceiling or name for it; the wiki picked it.
+# - `bot-parameter`: a bound, step or probe of the bot's own search, not a value of the game.
 # - `pending`: listed so the guard is exact today. Each is to be read from the
 #   game or declared; the list only shrinks.
 #
 # WRITTEN BY CODE: no. `write_registry` in `core/tools/checks/constants_scan.py`
 # adds new numbers as `pending` and keeps every entry as typed.
 
-
 [[constant]]
 key = "idleonwikibot.repos.arcade.arcade_bonus_cost_repo:FULL_STAMP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.arcade.arcade_bonus_cost_repo:NO_STAMP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.arcade.arcade_level_step_repo:FIRST"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CARD_CHANCE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CARD_VALUE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:COINS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CREDIT1"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:CREDIT2"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:DAMAGE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:HEALTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_enemy_repo:ITEM_CHANCE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:BASE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:BONUS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:DESC"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:INCREMENT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:LEVEL_TEXT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:MAX_LEVEL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:NAME"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_item_repo:RARITY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_party_drop_facts:SIZES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:BACKGROUND"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:PASS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:SCORES"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:UNREACHABLE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:VIEW"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:VIEW_WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.dungeons.dungeon_room_repo:WAZAM"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.boss_detail_repo:DEFENCE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.boss_detail_repo:EXP"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.boss_detail_repo:FIRST_DAMAGE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.boss_detail_repo:HEALTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.boss_detail_repo:KEYS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.drop_table_repo:CHANCE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.drop_table_repo:ITEM"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.drop_table_repo:QUANTITY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.drop_table_repo:QUEST"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.enemy.map_scene_repo:TRANSITION_WIDTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.equinox.equinox_bar_facts:LEVELS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.card_drop_chance_repo:DUNGEON_CHANCE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.item.card_drop_chance_repo:POOL_CARDS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.item.card_drop_chance_repo:POOL_CHANCES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.item.equipment_set_member_repo:BONUS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.equipment_set_member_repo:DETAIL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.item.equipment_set_member_repo:EFFECT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.equipment_set_member_repo:TOOLS_NEEDED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.equipment_set_member_repo:WEAPONS_NEEDED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.obol_stack_repo:ONE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.obol_stack_repo:SCALE"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.item.obol_stack_repo:THREE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.storage_order_repo:ORDERED_GROUPS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.trapping_trap_box_repo:EXPERIENCE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.trapping_trap_box_repo:KIND"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.item.trapping_trap_box_repo:MULTIPLIER"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.item.trapping_trap_box_repo:QTY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.item.trapping_trap_box_repo:SHINY"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.item.trapping_trap_box_repo:TIME"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.achievement_repo:PER_WORLD"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.ballot_bonus_repo:WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.card_pack_card_repo:PASS_PROBE"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.character_slot_repo:NEVER"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.companion_food_facts:MOST_BOXES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.compass_upgrade_fill_repo:LEVEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.darts_wind_facts:HITS_RUN"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.death_note_monster_repo:FIRST_WORLD"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.drop_count_facts:CHANCES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.drop_count_facts:DROP_RATES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.drop_count_facts:KILLS"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.drop_count_facts:SCAN"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.equipment_set_repo:ARMOUR"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.equipment_set_repo:META"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.equipment_set_repo:META_WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.equipment_set_repo:TOOLS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.equipment_set_repo:WEAPONS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.event_shop_upgrade_repo:WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.giant_monster_chance_repo:SPAWNED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.giant_monster_chance_repo:TITANS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.guild_icon_repo:COLOURS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.guild_icon_repo:FIRST"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.guild_icon_repo:LAST"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.guild_icon_repo:SHAPE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_prime_facts:MOST_KILLS"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:CYCLE_SEARCHED"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:FAR"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:PLACES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_room_upgrade_facts:STEPS_CHECKED_AT"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:CHECKED_AT"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:DESCRIPTION"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:DROPS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:EXAMPLE_PURCHASES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:PRICE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:QUANTITY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:REWARD"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.killroy_skull_shop_repo:TIER_SEARCHED_TO"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_exit_repo:NEAR"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_exit_repo:NO_REQUIREMENT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:CROWD"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:DRAWN_BELOW"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:LABEL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_UNLOCK_ONLY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_WIDTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.repos.misc.map_portal_repo:MapPortalRepo"
+note = "layout: the repository records a problem when a build's list or row does not have this width"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_X"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:LABEL_Y"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.map_portal_repo:PORTALS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.meritocracy_bonus_repo:WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.obol_rule_repo:ACHIEVEMENT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.obol_slot_repo:FAMILY"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.obol_slot_repo:PERSONAL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.pen_pals_bonus_repo:SCORE_STEP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.rando_list_repo:MATCH_THRESHOLD"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.star_sign_repo:UI_COST"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.star_sign_repo:UI_INDEX"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.star_sign_repo:UI_PREVIOUS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.star_sign_repo:UI_X"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.star_sign_repo:UI_Y"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.stat_bonus_repo:LEAST_SOURCES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.misc.talent_library_vip_repo:BOOKS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.talent_library_vip_repo:FIRST_TALENT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.task_repo:DESCRIPTION"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.task_repo:FULL_WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.task_repo:LEVEL_TEXT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.task_repo:NAME"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.task_repo:POINTS_BASE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.task_repo:SECOND_LINE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:DECIMAL_DISPLAY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:DESCRIPTION"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:KEY_QUANTITY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:NAME"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:SCALING"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:SCORE_LINE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.misc.tome_line_repo:TOTAL_VALUE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.misc.tournament_division_repo:NAMES"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.npc.main_quest_repo:LISTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.npc.npc_repo:REQUIREMENT_WIDTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.npc.quest_name_repo:DIALOGUE_INDEX"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.npc.quest_name_repo:DIFFICULTY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.npc.quest_name_repo:NPC"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.npc.quest_name_repo:TITLE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.overrides:BLANK"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.server.tournament_shop_item_repo:COMPANION_ID"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.talent.birthday_gift_drop_facts:DRAW"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.talent.talent_tree_repo:PER_CLASS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.talent.talent_tree_repo:PER_SPECIAL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.talent.talent_tree_repo:SPECIAL_TABS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:FIRST_TASK"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.weeklyboss.weekly_boss_repo:LAST_TASK"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world1.skilling_node_repo:MORE_ITEMS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:COST_GROWTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:DESCRIPTION"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:INGREDIENTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:LIQUID_SHOP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:NAME"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:QUANTITIES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:SCALING"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:VIALS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:X1"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_bubble_repo:X2"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo:PURCHASES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_vial_repo:NAME"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.alchemy_vial_repo:VIALS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.fishing_pool_repo:CARD"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.fishing_pool_repo:CARD_CHANCE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.fishing_pool_repo:DAMAGE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.fishing_pool_repo:EFFICIENCY"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.fishing_pool_repo:EXP"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.fishing_pool_repo:FISH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_box_cap_repo:BONUSES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:INVESTMENT_OFFSET"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:KEY_OFFSET"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:MAX_LEVEL_COLUMN"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_box_upgrade_repo:UPGRADES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_order_repo:ORDERS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_order_repo:PART_WIDTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.repos.world2.post_office_order_repo:PostOfficeOrderRepo"
+note = "layout: the repository records a problem when a build's list or row does not have this width"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_order_repo:REWARDS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_reward_repo:MOST_SHIPMENTS"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_reward_repo:THROWN_BACK"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world2.post_office_streak_facts:STREAKS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world3.construction_building_repo:COST_COLUMNS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world3.construction_building_repo:QUANTITY_OFFSET"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.construction_cog_boost_area_repo:PAIR"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.refinery_cost_repo:NAME_COLUMN"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.refinery_cost_repo:OFFSET"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.refinery_cost_repo:SLOTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world3.worship_prayer_repo:MAX_LEVEL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.worship_prayer_repo:ZONE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.worship_trial_repo:FLAGS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world3.worship_trial_repo:NODES"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_egg_rarity_facts:RARITIES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_heart_facts:HEARTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_heart_facts:MOST_BREEDABILITY"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_heart_facts:MOST_MULTI"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_heart_facts:PET"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_heart_facts:WORLD"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_infinite_territory_repo:CYCLES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_infinite_territory_repo:X1"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_pet_stat_repo:WORLD_GROUPS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.breeding_shiny_level_facts:BEFORE_MENAGERIE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_kitchen_facts:FIRE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_kitchen_facts:KITCHENS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_kitchen_facts:LUCK"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_kitchen_facts:SPEED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_meal_level_cost_repo:CAUSTICOLUMN"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_recipe_repo:REQUIREMENT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.cooking_recipe_repo:SLOTS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world4.lab_bonus_repo:LAB_WIDTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world4.lab_chip_repo:FIRST_REQUIREMENT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world4.lab_chip_repo:REQUIREMENTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.lab_jewel_repo:COST_PAIRS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.lab_jewel_repo:FIRST_COST"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world4.rift_bonus_repo:STRIDE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world4.rift_level_repo:MOST_LEVELS"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:PLEASED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:PLEASED_SLOT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:SLOTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:TIERS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.divinity_offering_cost_repo:TIER_SLOT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_fertilizer_repo:LEVELS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_import_repo:COST_EXPONENT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_import_repo:COST_MANTISSA"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_mutation_repo:MARK_POSITIONS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_seashell_rank_facts:RANKS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:ACORN_IMPORT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:CHECKED_AT"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:LOG_IMPORT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:NEAR"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:RAT_IMPORT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SHOP_SIZE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.gaming_shop_upgrade_repo:SNAIL_IMPORT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.cove_upgrade_repo:PER_PAGE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.den_amplifier_repo:PAIR"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:DESCRIPTION"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:FIELDS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:GROWS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:NOTE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.gambit_bonus_repo:VALUE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.jar_collectible_repo:FIELDS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:APPROVE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:CHECK"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:FIELDS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:NPC"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:REJECT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:SCALED"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.justice_case_repo:TEXT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.monument_reward_repo:EACH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.hole.monument_unlock_repo:EACH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.msa_bonus_facts:FAR"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_island_repo:ARTIFACTS"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_island_repo:MAP_X"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_island_repo:MAP_Y"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_ship_frame_facts:LEVELS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:CAPTAIN"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:SHIP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world5.sailing_slot_cost_facts:SLOTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world6.beanstalk_food_repo:TIERS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world6.sneaking_upgrade_repo:NAME_COLUMN"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world6.sneaking_upgrade_repo:NEEDS_COLUMN"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.bubba_bonus_repo:FIRST_BONUS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.button_press_repo:PRESSES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.button_press_repo:PRESSES_MADE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_fill_repo:FIRST_LEVEL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_fill_repo:FIT_TO"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_fill_repo:PAGE_LENGTH"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_fill_repo:SAVE_LENGTH"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:PAGE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:SCURGE_PAGE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo:SENTINEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.coral_reef_fill_facts:TRIED"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.coral_reef_fish_repo:NO_MAP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:FIRST_SHRINE"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.dancing_coral_upgrade_repo:SHRINE_NAME"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.legend_talent_fill_repo:PER_LEVEL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.menagerie_rules:BOOSTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.menagerie_rules:MISSIONS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.menagerie_rules:RANKS_SEARCHED"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.menagerie_rules:UNLOCKS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.minehead_upgrade_fill_repo:MOST_LISTED"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.orion_bonus_repo:ORION_BONUS_ROWS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.orion_bonus_repo:PANEL"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.orion_upgrade_repo:POPPY_STARTS_AT"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.outpost_command_rank_facts:KINDS_LOOKED_FOR"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.outpost_command_rank_facts:RANKS_RUN"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.repos.world7.poppy_bonus_repo:POPPY_BONUS_ROWS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.research_lens_fill_repo:KALEIDOSCOPE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo:PAGES_COLUMN"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo:PLACES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.spelunking.spelunking_haul_repo:SLOTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.sushi_upgrade_fills_repo:LEVEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:MAXIMUM"
-kind = "pending"
-
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 [[constant]]
 key = "idleonwikibot.repos.world7.tome_epilogue_bonus_repo:THRESHOLD"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.area:PICTURE"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.bonus_ballot:FIRST_OFFERED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.bonuses:DIVINITY_HALF"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.bonuses:MEASUREMENT_HALF"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.bonuses:MONUMENT_HALF"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.boss:CYCLES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.breeding_tables:DNA"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.breeding_tables:MEAL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.layers:CAVERNS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.layers:MOST_LAYER"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.caverns.monuments:AMP_MAX"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.monuments:AMP_SCORE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.villagers:MOST_LEVEL"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.caverns.workshop:COVE_PAGE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.workshop:FOUNTAIN_CURRENCIES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.workshop:MAJIKS_MADE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.caverns.workshop:MOST_SCHEMATICS"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.clamworks:PROMOTIONS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.colosseum:PER_ROW"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.companion:NOT_FOR_SALE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.cooking:MASTERY_POINTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.coral_reef:ANEMONE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.coral_reef:PILLAR"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.dungeon:NO_CARD"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.equinox:NIGHTMARES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.events.page:SHOP_PAGE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.farming:EXOTIC_HALF"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.forging:EXAMPLE_BARS"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.gaming:BOG_LOG_CARDS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.gaming:UNBUYABLE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.gemshop:UNLIMITED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.grimoire:NO_HIGHEST_LEVEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.guilds:WEEKLY_GP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.islands:MOST"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.islands:SHIMMERS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.jelly_operator:FRAMES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.jelly_operator:NO_LIMIT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.jelly_operator:TIERED_MOST"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.killroy:PLACES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.lab_rotation:CHIP_ONE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.lab_rotation:CHIP_TWO"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.lab_rotation:JEWEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.laboratory:BOARD_MARGIN"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.laboratory:BOARD_STEP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.leaderboards:GRAPH_FROM"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.minehead:CLOUD"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.minehead:EMPORIUM"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.minehead:SUPER_BIT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.multi_meritocracy:FIRST_BONUS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.obols:ROW_HEIGHT"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.pet_mart:BUNDLE_CENTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.pet_mart:GRAPH_FROM"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.portal_requirements:LOCKED_PORTAL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.royal_armory:ARMORY_NO_LIMIT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.royal_armory:MARBLE_ROW"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.royal_guardian:FLOORED_BELOW"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.sailing:CAPTAIN_SCALE"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.sailing:CAPTAIN_TIERS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:FLOORED_BELOW"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.sailing:LOOT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:SHIPS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:SPEED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:TIER_BASE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:TIER_STEP"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:TOP_TIER_FLOOR"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sailing:UPGRADES"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.spelunking.shop:LOCKED"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.spelunking.shop:SHOP_TEXT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.summoning:NO_HIGHEST_LEVEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.sushi_station:SUSHI_NO_LIMIT"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.tasks:TASKS_PER_WORLD"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.tasks:UNLOCKS_FOR_TABS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.tesseract:NO_HIGHEST_LEVEL"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.tournament:LEAST_SHOWN"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.tournament:PET_COUNTS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.tournament:TOTAL_POWERS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.trapping:DAY"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.trapping:DAYS_FROM"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.trapping:HOUR"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.trapping:SECONDS_PER_MINUTE"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.windwalker:COMPASS_COLUMNS"
 kind = "pending"
-
 [[constant]]
 key = "idleonwikibot.subjects.windwalker:OWN_PICTURES"
-kind = "pending"
-
+kind = "bot-parameter"
+note = "a bound, step or probe of the bot's own search, not a value of the game"
 [[constant]]
 key = "idleonwikibot.subjects.windwalker:UNBOUNDED"
 kind = "pending"

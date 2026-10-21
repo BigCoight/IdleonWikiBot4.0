@@ -7,6 +7,7 @@ it is declared in ``overrides/tables/constants.toml``.
 A declaration is a *game-claim* (the build holds the value; the entry names the
 check, ``module:function``, that refuses when a build contradicts it), a
 *wiki-choice* (the game has no ceiling or name; the wiki picked it), or
+*bot-parameter* (a bound, step or probe of the bot's own search, not a value of the game), or
 *pending* (listed so the guard is exact today; each is meant to be read from the
 game or declared, and the list only shrinks).
 """
@@ -19,7 +20,7 @@ from pathlib import Path
 from idleonwikibot import paths
 
 ROOTS = ("subjects", "repos")
-KINDS = ("game-claim", "wiki-choice", "pending")
+KINDS = ("game-claim", "wiki-choice", "bot-parameter", "pending")
 
 _COLLECTIONS = {"tuple", "list", "set", "frozenset"}
 
