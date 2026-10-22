@@ -171,39 +171,39 @@ text = "World 7 Bonus... I wonder what it will be..."
 why = "the island's last bonus is announced and not given yet"
 
 [[row]]
-repository = "GamingSuperbitRepo"
+repository = "GamingSuperbit"
 kind = "placeholder"
 text = "Adds a new bonus to slab when W7 Skill 3 comes out"
 why = "a stand-in line the game shows for a superbit it does not give"
 
 [[row]]
-repository = "GamingSuperbitRepo"
+repository = "GamingSuperbit"
 kind = "placeholder"
 text = "Aint no way I'm lettin' ya buy this here upgrade, no way no how."
 why = "a stand-in line the game shows for a superbit it does not give"
 
 [[row]]
-repository = "GamingSuperbitRepo"
+repository = "GamingSuperbit"
 kind = "placeholder"
 text = "Yea, what he said."
 why = "a stand-in line the game shows for a superbit it does not give"
 
 [[row]]
-repository = "GuildBonusRepo"
+repository = "GuildBonus"
 key = "Wait A Minute"
 kind = "placeholder"
 text = "+{% Nothing Yet"
 why = "its own text says it gives nothing yet"
 
 [[row]]
-repository = "GuildBonusRepo"
+repository = "GuildBonus"
 key = "Anotha One"
 kind = "not applied"
 text = "+{% chance for 2x EXP when claiming AFK"
 why = "no call in the code asks for it, so the text is a claim the game does not keep"
 
 [[row]]
-repository = "GuildBonusRepo"
+repository = "GuildBonus"
 key = "Bonus GP for small guilds"
 kind = "not applied"
 text = "+}% GP earned if your guild has ] members or less..."

@@ -142,7 +142,7 @@ curve = "bonusCurve"
 
 
 [[system]]
-repository = "CompassUpgradeRepo"
+repository = "CompassUpgrade"
 page = "Compass"
 curve = "bonusCurve"
 dollar = "dollarCurve"
@@ -194,7 +194,7 @@ page = "Summoning"
 curve = "bonusCurve"
 
 [[system]]
-repository = "SushiRepo"
+repository = "Sushi"
 page = "Sushi Station"
 fixed = "unlockBonus"
 
@@ -205,14 +205,14 @@ case = "title"
 curve = "bonusCurve"
 
 [[system]]
-repository = "GamingSuperbitRepo"
+repository = "GamingSuperbit"
 page = "Gaming"
 # The wiki's names for the screen's pages; which page a bit is on is the game's layout.
 pages = ["Superbits", "Duperbits", "Zuperbits"]
 pages_from = "GamingSuperbitPlaceRepo"
 
 [[system]]
-repository = "PostOfficeBoxUpgradeRepo"
+repository = "PostOfficeBox"
 page = "Post Office"
 curve = "bonuses[].bonusCurve"
 
@@ -253,7 +253,7 @@ repository = "EventShopUpgradeRepo"
 page = "Event Shop"
 
 [[system]]
-repository = "JarCollectibleRepo"
+repository = "JarCollectible"
 page = "The Caverns/Underground Overgrowth"
 case = "title"
 curve = "bonusCurve"
@@ -277,7 +277,7 @@ curve = "bonusCurve"
 # other kinds are named alone.
 
 [[system]]
-repository = "StatueRepo"
+repository = "Statue"
 page = "Statues"
 name = "{name} Statue"
 
@@ -306,7 +306,7 @@ curve = "bonusCurve"
 dollar = "dollarCurve"
 
 [[system]]
-repository = "GamingPaletteRepo"
+repository = "GamingPalette"
 page = "Gaming"
 curve = "bonusCurve"
 
@@ -328,7 +328,7 @@ name = "{monumentName} Monument"
 curve = "bonusCurve"
 
 [[system]]
-repository = "JadeEmporiumUpgradeRepo"
+repository = "JadeEmporiumUpgrade"
 page = "Sneaking"
 
 [[system]]
@@ -348,7 +348,7 @@ page = "Farming"
 curve = "bonusCurve"
 
 [[system]]
-repository = "MineheadOpponentRepo"
+repository = "MineheadOpponent"
 page = "Minehead"
 fixed = "bonusAmount"
 
@@ -414,7 +414,7 @@ curve = "bonusCurve"
 dollar = "dollarCurve"
 
 [[system]]
-repository = "GuildBonusRepo"
+repository = "GuildBonus"
 page = "Guild Bonuses"
 curve = "bonusCurve"
 
@@ -518,7 +518,7 @@ name = "Bell Bonus"
 curve = "bonusCurve"
 
 [[system]]
-repository = "OrbletMarketUpgradeRepo"
+repository = "OrbletMarketUpgrade"
 page = "Orblet"
 curve = "bonusCurve"
 

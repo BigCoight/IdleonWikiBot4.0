@@ -56,7 +56,7 @@ hide = ["Order"]
 [readable.ClamworksPromotionRepo]
 name = "Promotion {index}"
 
-[readable.ClamworksScurgeUpgradeRepo]
+[readable.ClamworksScurgeUpgrade]
 name = "{name}"
 
 [readable.CompanionRepo]
@@ -70,9 +70,6 @@ name = "{shrine}"
 
 [readable.GemShopItemRepo]
 name = "{shopName}"
-
-[readable.JadeEmporiumOrderRepo]
-name = ["{upgrade}", "Upgrade {upgradeIndex}"]
 
 [readable.MenagerieJellyPanelRepo]
 hide = ["Position"]
@@ -89,8 +86,8 @@ hide = ["Width", "Height", "Position"]
 [readable.SpelunkingChapterRepo]
 hide = ["Index"]
 
-[readable.StatueFlairRepo]
-name = { from = "StatueRepo", key = "statue", format = "{name} Statue" }
+[readable.Statue]
+name = "{name} Statue"
 
 [readable.TalentBookRepo]
 name = "{name}"
@@ -98,5 +95,5 @@ name = "{name}"
 [readable.CoralReefUpgradeRepo]
 name = "Upgrade {_key}"
 
-[readable.GamingSuperbitRepo]
+[readable.GamingSuperbit]
 name = "{name}"

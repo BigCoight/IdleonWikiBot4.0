@@ -48,16 +48,16 @@ def test_the_rows_only_an_inline_rule_reads_are_grants(cut: Callable[..., Versio
         return [str(one.key) for one in found.grants if one.repository == repository]
 
     assert keys("Alchemy Bubble Slots", "BribeRepo") == ["Changing the Code"]
-    assert keys("Shrine EXP When Moved", "JadeEmporiumUpgradeRepo") == ["Shrine Collective Bargaining Agreement"]
+    assert keys("Shrine EXP When Moved", "JadeEmporiumUpgrade") == ["Shrine Collective Bargaining Agreement"]
     assert keys("Shrine EXP Away From Its Map", "LegendTalentRepo") == ["Shrine World Order Bill"]
     assert keys("Crafted Item Stats", "BribeRepo") == ["Godlier Creation"]
-    assert keys("Worship Tower Defence Starting Points", "PostOfficeBoxUpgradeRepo") == ["Crate of the Creator"]
+    assert keys("Worship Tower Defence Starting Points", "PostOfficeBox") == ["Crate of the Creator"]
     assert keys("Cog Inventory Slots", "BribeRepo") == ["Taxidermied Cog Pouches"]
     assert keys("Minimum Book Level", "BribeRepo") == ["Library Double Agent"]
     assert keys("Printer Sample Size", "TaskShopUpgradeRepo") == ["2:4"]
     assert keys("Daily Coral", "ClamworksPromotionRepo") == ["5"]
     assert keys("Artifact Chance", "FractalIslandBonusFacts") == ["3"]
-    assert len(keys("Worship Totem HP", "GamingSuperbitRepo")) == 2
+    assert len(keys("Worship Totem HP", "GamingSuperbit")) == 2
     assert keys("Cooking Speed", "GemShopItemRepo") == keys("Cooking Fire Speed", "GemShopItemRepo") != []
     # The daily ribbons: their count, each one's rank-up chance, and the ranks added on top.
     assert keys("Daily Ribbons", "LegendTalentRepo") == ["Blue Ribbon Certification"]

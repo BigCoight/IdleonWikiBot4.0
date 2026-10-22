@@ -117,7 +117,9 @@ def test_a_capture_holds_everything_the_four_comparisons_read(tmp_path: Path) ->
     ]
     # Read under today's folder, wherever the capture filed it.
     assert version.read(Artefact.DATA) == {
-        key_of("JadeEmporiumUpgradeRepo"): {"row": {"cost": 1}}
+        key_of("JadeEmporiumUpgradeRepo"): {"row": {"cost": 1}},
+        # Joined from its source, as a capture before the combined repository reads.
+        key_of("JadeEmporiumUpgrade"): {"row": {"cost": 1}},
     }
 
 

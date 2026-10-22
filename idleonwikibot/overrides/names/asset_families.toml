@@ -55,7 +55,7 @@ note = "built next to a read of TowerInfo; 30 files, three of them spare"
 
 [[family]]
 prefix = "NjJupg"
-repo = "JadeEmporiumUpgradeRepo"
+repo = "JadeEmporiumUpgrade"
 offset = 0
 evidence = "code"
 note = "built next to a read of JadeUpg; 51 files, the last one spare"

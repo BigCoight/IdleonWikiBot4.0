@@ -181,6 +181,7 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         "MonsterRepo",
         "NpcRepo",
         "SpecificItemRepo",
+        "Sushi",  # a combined repository takes its primary model's style
         "SushiRepo",
         # Where each talent book drops is not a value a player tracks across builds;
         # the highest book level is (the maintainer, 2026-10-21).
@@ -664,6 +665,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "MenagerieJellyRepo",
         "MenagerieMissionRepo",
         "MenagerieUnlockRepo",
+        "MineheadOpponent",
         "MineheadOpponentRepo",
         "MonumentRepo",
         "NamedBonusRepo",
@@ -672,6 +674,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "ResearchGridBonusRepo",
         "ResearchMagnifierRepo",
         "SpelunkingToolRepo",
+        "Statue",
         "StatueRepo",
         "TalentDetailRepo",
         "TalentRepo",

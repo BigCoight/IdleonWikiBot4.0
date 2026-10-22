@@ -51,7 +51,7 @@ from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts
 from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
-from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
+from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
@@ -211,11 +211,13 @@ def _opening(upgrade: SneakingUpgrade) -> dict[str, Any]:
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
-    jade = {
-        said(one.name): said(one.bonus)
-        for _key, one in source.repo(JadeEmporiumUpgradeRepo).items()
-    }
-    jade_index = {said(one.name): at for at, (_key, one) in enumerate(source.repo(JadeEmporiumUpgradeRepo).items())}
+    upgrades = source.repo(JadeEmporiumUpgrade)
+    jade = {said(one.name): said(one.bonus) for _key, one in upgrades.items()}
+    jade_index = {said(one.name): at for at, (_key, one) in enumerate(upgrades.items())}
+    shop = sorted(
+        (slot for one in upgrades.as_list if (slot := upgrades.part(one, JadeEmporiumOrderRepo)) is not None),
+        key=lambda slot: slot.position,
+    )
     items = source.repo(SneakingItemRepo).items()
     gear = dict(items)
     rules = source.repo(published(SNEAKING_CHARM_RULE)).row()
@@ -264,8 +266,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "price": slot.price,
                 **_unlocks(source, jade_index.get(said(slot.upgrade))),
             }
-            for slot in source.repo(JadeEmporiumOrderRepo).as_list
-            if slot.upgrade is not None
+            for slot in shop
         ],
         "hats": [
             {"id": key, "name": said(one.name), "drops": drops.get(key, [])}

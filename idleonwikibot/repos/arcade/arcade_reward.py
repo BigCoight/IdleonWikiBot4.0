@@ -1,0 +1,15 @@
+"""ArcadeReward: each reward of each bucket, in the bucket's draw order, with the reward table's listing."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.arcade.arcade_bucket_draw import ArcadeBucketDraw
+from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
+from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
+from idleonwikibot.repos.combined import Combined, Join
+
+
+class ArcadeReward(Combined[ArcadeBucketDraw]):
+    """Each reward of each bucket, in the bucket's draw order, with the reward table's listing."""
+
+    primary = ArcadeBucketDrawRepo
+    joins = (Join(ArcadeRewardRepo, drop=("tier", "id", "amount"), rename={"chance": "reward_chance"}),)

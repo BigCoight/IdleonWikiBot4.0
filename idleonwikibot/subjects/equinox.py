@@ -25,7 +25,7 @@ from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
-from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
+from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 
 #: The first challenge the game draws as a nightmare, counted from 1.
@@ -68,7 +68,7 @@ class Equinox(Subject):
         """The name of the Gaming super bit whose owning raises the most levels."""
         if not one.max_super_bit:
             return None
-        bits = self.source.repo(GamingSuperbitRepo).as_list
+        bits = self.source.repo(GamingSuperbit).as_list
         index = one.max_super_bit[0]
         return said(bits[index].name) if index < len(bits) else None
 

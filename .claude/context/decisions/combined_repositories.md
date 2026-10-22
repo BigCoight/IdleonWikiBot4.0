@@ -25,3 +25,11 @@ that describe one thing.
    and its shop place), and a system's one-row rules or fill tables. Each
    group is listed with its rows and key map; merging waits for the
    maintainer's go per group.
+6. **The audit's groups are combined** (go on 2026-10-22): the 15 join
+   candidates of the audit on 1.24, the 3 unsure groups after they are shown
+   on real rows, and one system repository per system holding two or more
+   one-row rules or fill tables. Groups left apart: one game table's
+   positions shared by different things (Menagerie boosts, unlocks and
+   missions; Sneaking floors and twins; Bubba's lists; Spelunking tools and
+   amber; Research shapes and notes), and a row naming another
+   (an endless round's win bonus), which stays a reference field.

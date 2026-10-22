@@ -35,12 +35,12 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     STAMP,
 )
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import (
-    ArcadeBucketDrawRepo,
     panel_rounds_to,
 )
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.overrides import load
@@ -240,7 +240,7 @@ def arcade_buckets(source: Source) -> list[dict[str, Any]]:
     """Each bucket's rewards, in the order its code draws them."""
     tiers: dict[int, list[dict[str, Any]]] = {}
     names: dict[int, str | None] = {}
-    for one in source.repo(ArcadeBucketDrawRepo).as_list:
+    for one in source.repo(ArcadeReward).as_list:
         chance = float(one.chance)
         listed = None if one.listed is None else float(one.listed)
         row: dict[str, Any] = {

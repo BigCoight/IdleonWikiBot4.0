@@ -29,7 +29,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
+from idleonwikibot.repos.misc.guild_bonus import GuildBonus
 from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
 from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
 from idleonwikibot.repos.world3.guild_task_repo import GuildTaskRepo
@@ -91,11 +91,11 @@ def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
 
 
 def _bonuses(source: Source) -> list[dict[str, Any]]:
-    bonuses = source.repo(GuildBonusRepo).as_list
+    guild = source.repo(GuildBonus)
+    bonuses = guild.as_list
     names = [said(one.name) for one in bonuses]
-    screens = source.repo(GuildBonusScreenRepo)
     out: list[dict[str, Any]] = []
-    for index, one in enumerate(bonuses):
+    for one in bonuses:
         scaling = one.scaling
         out.append(
             {
@@ -112,7 +112,7 @@ def _bonuses(source: Source) -> list[dict[str, Any]]:
                 "needsLevel": one.req_level,
                 "baseCost": one.gp_base_cost,
                 "costIncrease": one.gp_increase,
-                **_screen(said(one.bonus), scaling, screens.get(str(index))),
+                **_screen(said(one.bonus), scaling, guild.part(one, GuildBonusScreenRepo)),
             }
         )
     return out

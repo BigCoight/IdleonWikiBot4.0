@@ -29,7 +29,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import ATOM_COST
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
-from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
+from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world3.atom_rules_facts import ONLY, AtomRulesFacts
 
@@ -48,7 +48,7 @@ def _said(text: object) -> str:
 
 
 def _compass(source: Source, number: int) -> Any:
-    return source.repo(CompassUpgradeRepo).as_list[number]
+    return source.repo(CompassUpgrade).as_list[number]
 
 
 def _opens(source: Source, one: AtomRuleSource) -> dict[str, Any]:

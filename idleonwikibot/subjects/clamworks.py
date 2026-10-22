@@ -38,13 +38,11 @@ from idleonwikibot.repos.published import published
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.clamworks_fill_repo import ClamworksFillRepo
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
-from idleonwikibot.repos.world7.clamworks_scurge_upgrade_repo import (
-    ClamworksScurgeUpgradeRepo,
-)
+from idleonwikibot.repos.world7.clamworks_scurge_upgrade import ClamworksScurgeUpgrade
+from idleonwikibot.repos.world7.clamworks_upgrade import ClamworksUpgrade
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import (
     GROWTH,
     PER_LEVEL,
-    ClamworksUpgradeRepo,
 )
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 
@@ -134,13 +132,12 @@ class Clamworks(Subject):
     def upgrade_rows(self) -> list[dict[str, Any]]:
         """Each upgrade with its marks as the Clamworks screen fills them."""
         out = []
-        fills = self.source.repo(ClamworksFillRepo).by_key
-        upgrades = self.source.repo(ClamworksUpgradeRepo)
+        upgrades = self.source.repo(ClamworksUpgrade)
         costs, values = upgrades.rules(CLAMWORKS_COST), upgrades.rules(CLAM_VALUE_RULES)
         costs, values = needs(costs, "the Clamworks cost rules"), needs(values, "the Clamworks value rules")
         for _key, one in upgrades.items():
             at, amount = int(one.index), float(one.bonus_per_level or 0)
-            fill = fills.get(f"{at}:0")
+            fill = upgrades.part(one, ClamworksFillRepo)
             dollar: dict[str, Any] | str | None = None
             if fill is not None:
                 dollar = _shown(fill)
@@ -162,10 +159,10 @@ class Clamworks(Subject):
         """Each Scurgeworks upgrade: ``}`` is one plus its bonus per level in hundredths, ``$`` as
         :data:`SELF_AFFLICTION` and the others fill it, a Scurge point's cost and the Scurge level it opens at."""
         out = []
-        fills = self.source.repo(ClamworksFillRepo).by_key
-        for _key, one in self.source.repo(ClamworksScurgeUpgradeRepo).items():
-            at, amount = int(one.index), float(one.bonus_per_level)
-            fill = fills.get(f"{at}:1")
+        scurge = self.source.repo(ClamworksScurgeUpgrade)
+        for _key, one in scurge.items():
+            amount = float(one.bonus_per_level)
+            fill = scurge.part(one, ClamworksFillRepo)
             dollar = _shown(fill) if fill is not None else None
             note = fill_note(fill.shows) if fill is not None else None
             out.append({

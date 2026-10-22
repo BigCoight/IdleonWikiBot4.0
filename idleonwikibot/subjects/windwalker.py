@@ -43,8 +43,9 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
+from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
-from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
+from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.published import published
@@ -74,7 +75,7 @@ def _lists(source: Source) -> dict[str, Any]:
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
     titans = source.repo(CompassTitanRepo).as_list
-    upgrades = source.repo(CompassUpgradeRepo).as_list
+    upgrades = source.repo(CompassUpgrade).as_list
     rando = source.repo(RandoListRepo)
     slayers = [one for one in upgrades if one.group == SLAYERS]
     lists = {number: _listing(rando, number) for number in range(len(rando.as_list))}
@@ -109,9 +110,9 @@ def _lists(source: Source) -> dict[str, Any]:
     for at, one in enumerate(upgrades):
         if not one.group:
             compass.append(_upgrade(source, one, at, "", items, lists))
-    fills = {int(one.index): one for one in source.repo(CompassUpgradeFillRepo).as_list}
+    upgraded = source.repo(CompassUpgrade)
     for row in compass:
-        row.update(_compass_fill(fills.get(int(row["index"]))))
+        row.update(_compass_fill(upgraded.part(upgraded.at(int(row["index"])), CompassUpgradeFillRepo)))
     return {"abominations": abominations, "compass": compass, "drops": _drops(source, rules, items)}
 
 
