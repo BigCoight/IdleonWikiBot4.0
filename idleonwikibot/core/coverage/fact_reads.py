@@ -18,12 +18,14 @@ from __future__ import annotations
 
 import bisect
 import re
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
 from typing import Any, SupportsIndex
 
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.facts import Fact, Record, read_facts
+from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.facts.registry import all_facts
 
 #: The longest slice counted as a read, in bytes. Long enough for the longest
@@ -145,13 +147,43 @@ def _kept(record: Any, into: set[str]) -> None:
         into.update(spellings(record))
 
 
+#: What one process tracing facts peaks at: its own parse and what the pass remembers.
+PER_WORKER = 2_400 * 2**20
+
+
 def trace_facts(
-    tree: Tree, source: bytes, facts: tuple[Fact[Any], ...] | None = None
+    tree: Tree, source: bytes, facts: tuple[Fact[Any], ...] | None = None, workers: int | None = 1
 ) -> FactReads:
     """Run every fact's reader over ``source``, noting what each one slices.
 
-    One pass, so the readers share the queries the facts pass shares.
+    One pass per process, so the readers share the queries the facts pass
+    shares. With ``workers`` other than ``1`` the facts are shared among
+    processes, every ``count``-th to one, each parsing the bundle itself.
     """
+    chosen = all_facts() if facts is None else facts
+    count = 1 if len(chosen) < 8 else worker_count(PER_WORKER, len(chosen), workers)
+    if count > 1:
+        reads = FactReads()
+        with ProcessPoolExecutor(count - 1) as pool:
+            jobs = [pool.submit(_trace_share, source, [one.name for one in chosen[at::count]]) for at in range(1, count)]
+            parts = [_trace(tree, source, chosen[::count]), *(job.result() for job in jobs)]
+        for part in parts:
+            reads.ranges.update(part.ranges)
+            reads.kept.update(part.kept)
+            reads.refused.update(part.refused)
+        return reads
+    return _trace(tree, source, chosen)
+
+
+def _trace_share(source: bytes, names: list[str]) -> FactReads:
+    """Trace the facts named on a parse of this process's own. Run in a worker."""
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.registry import fact_named
+
+    return _trace(parse(source), source, tuple(fact_named(name) for name in names))
+
+
+def _trace(tree: Tree, source: bytes, chosen: tuple[Fact[Any], ...]) -> FactReads:
     reads = FactReads()
     watched = _Watched(source)
     watched.reads = reads
@@ -167,7 +199,6 @@ def trace_facts(
 
         return replace(fact, read=read)
 
-    chosen = all_facts() if facts is None else facts
     records, reads.refused = read_facts(tree, watched, tuple(attributed(one) for one in chosen))
     for name, record in records.items():
         _kept(record, reads.kept.setdefault(name, set()))
