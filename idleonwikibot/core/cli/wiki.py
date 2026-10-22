@@ -22,6 +22,7 @@ what is left over for a person to judge.
 from __future__ import annotations
 
 import argparse
+import time
 from collections import Counter
 from difflib import unified_diff
 from pathlib import Path
@@ -42,7 +43,7 @@ from idleonwikibot.core.cli.resolve import (
     sections_for,
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
-from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
     needs_rederiving,
@@ -110,10 +111,27 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         action="store_true",
         help=(
             "Re-derive both builds even if a cached re-derivation is there. "
-            "The cache is keyed on the format and renderer versions, which are "
-            "assigned at merge -- so a branch that has changed a model but not "
-            "yet bumped the format is served pages built before that change, "
-            "with a line saying it read the cache. This is the way past it."
+            "The cache is keyed on the format and renderer versions and on the "
+            "code that derived it, so this is needed only where the archive's "
+            "inputs themselves are in doubt."
+        ),
+    )
+    patch.add_argument(
+        "--backfill",
+        action="store_true",
+        help=(
+            "Every consecutive pair of the archive in build order (from <old> to "
+            "<new> where given): compare each pair no stored change answers, store "
+            "it, then draw every build's page and the History from the stored changes."
+        ),
+    )
+    patch.add_argument(
+        "--redraw",
+        action="store_true",
+        help=(
+            "Draw every pair's page and the History from the stored changes alone, "
+            "comparing nothing: for a restructure (places, joins, labels, hidden "
+            "fields). Refuses a pair with no stored change or one stored by other code."
         ),
     )
     patch.add_argument(
@@ -280,13 +298,15 @@ def _names_for(label: str, sections_root: Path) -> Names:
         return UNRESOLVED
 
 
-def run_wiki_changes(args: argparse.Namespace) -> int:
-    archive = Archive(args.archive_root)
-    try:
-        old, new = archive.resolve_pair(args.old, args.new)
-    except (KeyError, ValueError) as error:
-        return fail(error)
+def _compare(
+    archive: Archive, old: ArchivedVersion, new: ArchivedVersion, args: argparse.Namespace
+) -> changelog_store.Stored:
+    """Compare a pair once and store it: the only step that reads both captures.
 
+    Raises:
+        CannotRederive: If either side cannot be re-derived from the archive.
+        ValueError: If the comparison holds no data comparison.
+    """
     mode = AT_THE_TIME
     why = needs_rederiving((old, new))
     if not args.at_the_time and (why is not None or args.rebuild):
@@ -297,35 +317,59 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         # whole pages.
         if why is not None:
             print(f"  {why}")
-        try:
-            old, new = rederive_pair(
-                archive,
-                (old, new),
-                progress=lambda step: print(f"  {step} ..."),
-                rebuild=args.rebuild,
-            )
-            mode = REDERIVED
-        except CannotRederive as error:
-            return fail(error)
-
+        old, new = rederive_pair(
+            archive,
+            (old, new),
+            progress=lambda step: print(f"  {step} ..."),
+            rebuild=args.rebuild,
+        )
+        mode = REDERIVED
     report = build_changelog(old, new, mode=mode)
-    root = folder_of(args.exported_root / new.label, Tree.CHANGES)
+    names = _names_for(new.label, args.sections_root)
+    return changelog_store.kept(report, names, changelog_store.root_of(args.exported_root))
+
+
+def _pictures_for(label: str, order: list[str], exported_root: Path) -> PictureIndex | None:
+    """The build's picture index, else the newest one written; ``None`` where none is."""
+    for one in [label, *reversed(order)]:
+        try:
+            index = PictureIndex.load(one, exported_root)
+        except MissingIndex:
+            continue
+        if one != label:
+            print(f"  {label} has no picture index; its rows' pictures are read from {one}'s")
+        return index
+    return None
+
+
+def _draw(stored: changelog_store.Stored, order: list[str], exported_root: Path) -> Path:
+    """Draw one build's page from its stored change into the build's changelog tree."""
+    root = folder_of(exported_root / stored.new, Tree.CHANGES)
     # **Cleared before writing, not swept afterwards.** The tree is named for
     # the newer build alone, so every comparison ending at this version writes
     # here whatever it compared; a page this run does not produce would
     # otherwise survive from the last one, in a directory the upload reads by
     # listing.
     cleared = changes.empty(root)
-    changes.write_pair(root, old.label, new.label, mode)
-    names = _names_for(new.label, args.sections_root)
-    try:
-        pictures = PictureIndex.load(new.label, args.exported_root)
-        stored = changelog_store.kept(report, names, changelog_store.root_of(args.exported_root))
-        built = changelog_store.draw(stored, pictures)
-    except (MissingIndex, ValueError) as error:
-        return fail(error)
+    changes.write_pair(root, stored.old, stored.new, stored.mode)
+    built = changelog_store.draw(stored, _pictures_for(stored.new, order, exported_root))
     path = changelog_page.write(root, built)
-    print(f"{old.label} -> {new.label}: {built.tables} tables -> {path}")
+    print(f"{stored.old} -> {stored.new}: {built.tables} tables -> {path}")
+    print(f"  compared using {stored.mode}")
+    if cleared:
+        print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
+    for name, why in built.held.items():
+        print(f"  HELD {name}: {why}")
+    for label in built.unchecked:
+        print(f"  NOT CHECKED {label} recorded no problems, so no repository could be held for it")
+    for one in built.undecided:
+        print(f"  UNDECIDED {one}: a chance or a rate number_templates.toml does not answer; published as written")
+    return root
+
+
+def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:
+    """The History slices and index, from every build page written up to ``new``."""
+    names = _names_for(new.label, args.sections_root)
     history, first = changelog_history.from_archive(archive, args.exported_root, new, names)
     if not args.offline:
         systems = [title for kind, title in history.pages if kind == changelog_history.SYSTEM]
@@ -344,17 +388,61 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     changelog_history.write(root / changelog_history.FOLDER, history, first)
     print(f"  History: {len(history.builds)} build page(s), {len(history.slices)} system(s), "
           f"{len(history.pages)} page(s) -> {root / changelog_history.FOLDER}")
-    print(f"  compared using {mode}")
-    if cleared:
-        print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
-    print(f"  {changelog_page.data_title(new.label)} and {changelog_page.page_title(new.label)}")
-    for name, why in built.held.items():
-        print(f"  HELD {name}: {why}")
-    for label in built.unchecked:
-        print(f"  NOT CHECKED {label} recorded no problems, so no repository could be held for it")
-    for one in built.undecided:
-        print(f"  UNDECIDED {one}: a chance or a rate number_templates.toml does not answer; published as written")
     return 0
+
+
+def run_wiki_changes(args: argparse.Namespace) -> int:
+    archive = Archive(args.archive_root)
+    if args.backfill or args.redraw:
+        return _run_backfill(archive, args)
+    try:
+        old, new = archive.resolve_pair(args.old, args.new)
+        stored = _compare(archive, old, new, args)
+    except (KeyError, ValueError, CannotRederive) as error:
+        return fail(error)
+    order = [entry.label for entry in archive.in_build_order()]
+    root = _draw(stored, order, args.exported_root)
+    if (code := _history(archive, new, root, args)) != 0:
+        return code
+    print(f"  {changelog_page.data_title(new.label)} and {changelog_page.page_title(new.label)}")
+    return 0
+
+
+def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
+    """Every consecutive pair of the archive: compare what no stored change answers, then draw all.
+
+    ``--redraw`` compares nothing: every pair must already be stored, and a
+    pair stored by other code is named and refused rather than drawn stale.
+    """
+    entries = archive.in_build_order()
+    order = [entry.label for entry in entries]
+    start = order.index(args.old) if args.old in order else 0
+    end = order.index(args.new) + 1 if args.new in order else len(order)
+    pairs = list(zip(entries[start:end - 1], entries[start + 1:end], strict=True))
+    store_root = changelog_store.root_of(args.exported_root)
+    stored: list[changelog_store.Stored] = []
+    for old_entry, new_entry in pairs:
+        old, new = archive.open(old_entry), archive.open(new_entry)
+        found = changelog_store.load(store_root, old.label, new.label)
+        why = changelog_store.stale(found)
+        if why is None and found is not None:
+            stored.append(found)
+            continue
+        if args.redraw:
+            return fail(f"{old.label} -> {new.label}: {why}; run --backfill to compare it")
+        print(f"{old.label} -> {new.label}: comparing ({why})")
+        began = time.monotonic()
+        try:
+            stored.append(_compare(archive, old, new, args))
+        except (ValueError, CannotRederive) as error:
+            return fail(f"{old.label} -> {new.label}: {error}")
+        print(f"  compared and stored in {time.monotonic() - began:.0f} s")
+    root = None
+    for one in stored:
+        root = _draw(one, order, args.exported_root)
+    if root is None:
+        return fail("no pair to draw")
+    return _history(archive, archive.by_label(stored[-1].new), root, args)
 
 
 def run_wiki_diff(args: argparse.Namespace) -> int:
