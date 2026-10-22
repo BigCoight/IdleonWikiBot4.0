@@ -34,6 +34,7 @@
 
 [ItemRepo]
 item = "{displayName}"
+renamed = "item"
 
 [DungeonKeychainBonusRepo]
 item = "{displayName}"
