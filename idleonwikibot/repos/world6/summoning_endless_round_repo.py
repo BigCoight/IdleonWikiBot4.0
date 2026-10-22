@@ -5,11 +5,18 @@ from __future__ import annotations
 from idleonwikibot.models.world6.summoning_endless_round import SummoningEndlessRound
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.entries import in_step
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The entries of `SummonEnemies` read at the round, and the one read at the
 #: modifier.
-BONUS, AMOUNT, MODIFIER, MODIFIERS = 9, 10, 11, 12
+BONUS, AMOUNT, MODIFIER, MODIFIERS = section_indexes(
+    "SummonEnemies",
+    "SummoningEndlessRoundBonus",
+    "SummoningEndlessRoundAmount",
+    "EndlessModifierID",
+    "SummoningEndlessRoundModifiers",
+)
 
 
 class SummoningEndlessRoundRepo(Repository[SummoningEndlessRound]):

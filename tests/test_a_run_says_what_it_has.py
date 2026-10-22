@@ -154,6 +154,8 @@ def _args(tmp_path: Path) -> argparse.Namespace:
         force=False,
         at_the_time=False,
         strict=False,
+        workers=1,
+        no_cache=True,
     )
 
 

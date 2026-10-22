@@ -220,8 +220,8 @@ def test_a_term_nobody_named_is_refused() -> None:
         readable(f"1+c.asNumber({OLA}[107])", {})
 
 
-def test_build_122_skull_shop_rows_16_and_17_apply_a_hundredth(extracted: Callable[[str], Version]) -> None:
-    repo = KillroySkullShopRepo.load(extracted("1.22"))
+def test_skull_shop_rows_16_and_17_apply_a_hundredth(cut: Callable[..., Version]) -> None:
+    repo = KillroySkullShopRepo.load(cut())
     masterclass = repo.require("16").bonus
     assert masterclass is not None
     assert (masterclass.base, masterclass.gain, masterclass.half) == (1, 1.3, 200)
@@ -238,8 +238,8 @@ def test_build_122_skull_shop_rows_16_and_17_apply_a_hundredth(extracted: Callab
     assert {one.place for one in exp.readers} == {"ResearchStuff.ResearchEXPmulti", "Spelunk.SpelunkingExpMulti"}
 
 
-def test_build_122_skull_shop_tiers_and_rewards(extracted: Callable[[str], Version]) -> None:
-    repo = KillroySkullShopRepo.load(extracted("1.22"))
+def test_skull_shop_tiers_and_rewards(cut: Callable[..., Version]) -> None:
+    repo = KillroySkullShopRepo.load(cut())
     assert [(one.offer, one.tier, one.unlocked_by, one.unlocked_at) for one in repo.as_list if one.offer in (9, 10, 15)] == [
         (9, 1, None, None),
         (10, 2, "KillroyXtra", 50),
@@ -258,8 +258,8 @@ def test_build_122_skull_shop_tiers_and_rewards(extracted: Callable[[str], Versi
     assert [one.price for one in repo.as_list] == [5, 9, 10, 3, 6, 4, 8, 1, 8, 5, 4, 9, 5, 6, 7, 15, 7, 6, 10, 12]
 
 
-def test_build_122_room_upgrades(extracted: Callable[[str], Version]) -> None:
-    rows = KillroyRoomUpgradeFacts.load(extracted("1.22")).as_list
+def test_room_upgrades(cut: Callable[..., Version]) -> None:
+    rows = KillroyRoomUpgradeFacts.load(cut()).as_list
     assert [(one.slot, one.runs_to_unlock, one.kind) for one in rows] == [
         (106, 0, "value"),
         (107, 2, "chance"),
@@ -277,8 +277,8 @@ def test_build_122_room_upgrades(extracted: Callable[[str], Version]) -> None:
     assert len(talents) == 36 and talents[:8] == [f"TalentPoint{n}" for n in (1, 2, 3, 4, 1, 2, 3, 6)]
 
 
-def test_build_122_lore_chances(extracted: Callable[[str], Version]) -> None:
-    chapters = SpelunkingChapterRepo.load(extracted("1.22")).as_list
+def test_lore_chances(cut: Callable[..., Version]) -> None:
+    chapters = SpelunkingChapterRepo.load(cut()).as_list
     no_escape = chapters[3]
     assert no_escape.thresholds == [100, 4000, 100000, 2500000]
     # The request's own example: the fourth bonus of Chapter 4 at 12.5%.
@@ -292,8 +292,8 @@ def test_build_122_lore_chances(extracted: Callable[[str], Version]) -> None:
             assert sum(one.read_chances[stack] for one in chapter.bonuses) == pytest.approx(1)
 
 
-def test_build_122_killroy_page_states_both_figures(extracted: Callable[[str], Version]) -> None:
-    published = json.loads(killroy.Killroy(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_killroy_page_states_both_figures(cut: Callable[..., Version]) -> None:
+    published = json.loads(killroy.Killroy(Source.for_version(build := cut()), build.version).page().text)
     page = {name: expanded(published["_tables"][name]) for name in ("shop", "rooms", "prime")}
     masterclass = page["shop"][16]["bonus"]
     assert masterclass["curve"] == "1 + 1.3 · L / (200 + L)"
@@ -310,18 +310,18 @@ def test_build_122_killroy_page_states_both_figures(extracted: Callable[[str], V
                                                       "damage": killroy.PRIME_DAMAGE_FORMULA}
 
 
-def test_build_122_chapter_rows_carry_their_read_chances(extracted: Callable[[str], Version]) -> None:
-    rows = spelunking_chapter_rows(Source.for_version(extracted("1.22")))
+def test_chapter_rows_carry_their_read_chances(cut: Callable[..., Version]) -> None:
+    rows = spelunking_chapter_rows(Source.for_version(cut()))
     fourth = next(one for one in rows if one["chapter"] == 4 and one["order"] == 4)
     assert fourth["thresholds"] == [100, 4000, 100000, 2500000]
     assert fourth["readChances"] == [0, 0, 0, 0.125]
     assert (fourth["leastPages"], fourth["tryChance"]) == (2500000, 0.125)
 
 
-def test_the_ball_offer_is_limited_to_fifty_a_week(extracted: Callable[[str], Version]) -> None:
+def test_the_ball_offer_is_limited_to_fifty_a_week(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.killroy import shop
 
-    rows = {row["offer"]: row for row in shop(Source.for_version(extracted("1.22")))}
+    rows = {row["offer"]: row for row in shop(Source.for_version(cut()))}
     assert rows[5]["weeklyLimit"] == 50
     assert rows[4]["weeklyLimit"] is None

@@ -1812,6 +1812,18 @@
   "title": "Module:Changelog/doc"
  },
  {
+  "file": "Module_History.lua",
+  "title": "Module:History"
+ },
+ {
+  "file": "Template_History_styles.css",
+  "title": "Template:History/styles.css"
+ },
+ {
+  "file": "Template_History.wiki",
+  "title": "Template:History"
+ },
+ {
   "file": "Template_PortalRequirementsTable_head.wiki",
   "title": "Template:PortalRequirementsTable/head"
  },

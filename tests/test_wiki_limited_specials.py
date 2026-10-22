@@ -24,8 +24,8 @@ def test_a_period_is_dated_and_its_text_broken_as_the_page_writes_it() -> None:
         "'''Base:''' 1,500<br/>'''Increment:''' 250<br/>'''Final:''' 2,750<br/>'''Total:''' 12,750")
 
 
-def test_each_period_is_a_section_under_its_heading(extracted: Callable[[str], Version]) -> None:
-    periods = json.loads(LimitedSpecials(Source.for_version(extracted("1.22")), "1.22").page().text)[
+def test_each_period_is_a_section_under_its_heading(cut: Callable[..., Version]) -> None:
+    periods = json.loads(LimitedSpecials(Source.for_version(build := cut()), build.version).page().text)[
         "_tables"]["periods"]
     # Module:LimitedSpecials draws a section per period, under its heading and banner.
     assert {"period", "heading", "banner"} <= set(periods["fields"])

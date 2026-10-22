@@ -10,8 +10,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.sailing import SailingShips
 
 
-def test_a_frame_names_its_level_and_what_else_it_waits_on(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(SailingShips(Source.for_version(extracted("1.23")), "1.23").page().text)
+def test_a_frame_names_its_level_and_what_else_it_waits_on(cut: Callable[..., Version]) -> None:
+    page = json.loads(SailingShips(Source.for_version(build := cut()), build.version).page().text)
     values = page["_tables"]["frames"]["values"]
     # Headings are levels alone, so no wikitext and no condition sits in the data's own heading.
     assert values["f_heads"] == ["1", "25", "50", "100", "200", "300", "400", "600"]

@@ -5,11 +5,12 @@ from __future__ import annotations
 from idleonwikibot.facts.world7.legend_talent_names import LEGEND_TALENT_NAMES
 from idleonwikibot.models.world7.legend_talent import LegendTalent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 
 #: The `Spelunky` entry listing the talents in the screen's order, by index.
-ORDER = 26
+ORDER = section_index("Spelunky", "LegendTalentOrder")
 
 
 class LegendTalentRepo(Repository[LegendTalent]):

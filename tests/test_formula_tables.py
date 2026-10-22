@@ -43,8 +43,8 @@ from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFa
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_liquid_shop(v122: Version) -> None:

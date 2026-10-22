@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.jar_collectible import JarCollectible
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
-COLLECTIBLES = 67
+COLLECTIBLES = section_index("HolesInfo", "JarCollectibleBonus")
 
 #: A collectible's fields are ``|``-separated, four of them.
 DELIMITER = "|"

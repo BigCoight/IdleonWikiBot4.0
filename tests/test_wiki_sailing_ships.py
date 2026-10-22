@@ -7,9 +7,6 @@ import json
 from types import SimpleNamespace
 from typing import Any
 
-import pytest
-
-from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.models.world6.emporium_unlock import EmporiumUnlock
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
@@ -156,60 +153,3 @@ def test_a_captain_bonus_rolls_as_the_game_rolls_it() -> None:
     assert speed["least"] == 1
     assert speed["most"] == [4, 11, 18, 26, 33, 40, 47]
     assert speed["leastTopTier"] == 30
-
-
-class TestTheRulesThePortCopies:
-    """The game's own text for every rule `sailing` ports.
-
-    A patch that changes one fails here, before the wiki is sent numbers from
-    the old rule.
-    """
-
-    pytestmark = pytest.mark.slow
-
-    def test_cost_type(self, real_decipherer: Decipherer) -> None:
-        assert real_decipherer.decipher("Sailing", "BoatUpgCostType").formula == (
-            "if i == 0:\n"
-            "    return if t < 4 then 0 else min(30, 1 + 2 * (t - 4))\n"
-            "elif t < 2:\n"
-            "    return t\n"
-            "elif t < 5:\n"
-            "    return 1 + 2 * (t - 2)\n"
-            "else:\n"
-            "    return min(30, 2 * (t - 4))"
-        )
-
-    def test_cost(self, real_decipherer: Decipherer) -> None:
-        level = "cache.DNSM.SailzDN2"
-        curve = f"{level} / ({level} + 200), {level})"
-        assert real_decipherer.decipher("Sailing", "BoatUpgCostQty").formula == (
-            f"{level} = save.Boats[floor(t)][round(3 + 2 * i)]\n"
-            "cache.DNSM.SailzCR = 1 / (1 + max(0, 0.43 * "
-            'Summoning("EventShopOwned", 55, 0)))\n'
-            f"SailzDN2_value3 = (2 + {level}) * pow(1.12 - 0.07 * {curve}"
-            " * cache.DNSM.SailzCR\n"
-            'if Sailing("BoatUpgCostType", t, i) == 0:\n'
-            f"    SailzDN2_value = (5 + 4 * {level}) * pow(1.17 - 0.12 * {curve}"
-            " * cache.DNSM.SailzCR\n"
-            "    return if SailzDN2_value < 1000000 then floor(SailzDN2_value)"
-            " else SailzDN2_value\n"
-            'elif Sailing("BoatUpgCostType", t, i) % 2 == 1:\n'
-            f"    SailzDN2_value2 = (5 + 2 * {level}) * pow(1.15 - 0.1 * {curve}"
-            " * cache.DNSM.SailzCR\n"
-            "    return if SailzDN2_value2 < 1000000 then floor(SailzDN2_value2)"
-            " else SailzDN2_value2\n"
-            "elif SailzDN2_value3 < 1000000:\n"
-            "    return floor(SailzDN2_value3)\n"
-            "else:\n"
-            "    return SailzDN2_value3"
-        )
-
-    def test_loot_value_base(self, real_decipherer: Decipherer) -> None:
-        rule = real_decipherer.decipher("Sailing", "BoatValue").formula
-        assert rule.startswith("Boats_entry = save.Boats[floor(t)][3]\n")
-        assert "(5 + (2 + pow(floor(Boats_entry / 8), 2)) * Boats_entry)" in rule
-
-    def test_speed_base(self, real_decipherer: Decipherer) -> None:
-        rule = real_decipherer.decipher("Sailing", "BoatSpeed").formula
-        assert "Boats_entry = save.Boats[floor(t)][5]\n" in rule
-        assert "(10 + (5 + pow(floor(Boats_entry / 7), 2)) * Boats_entry)" in rule

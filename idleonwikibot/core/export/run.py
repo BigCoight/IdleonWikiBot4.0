@@ -14,14 +14,22 @@ from __future__ import annotations
 import json
 import shutil
 from collections.abc import Callable
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.export.cache import ExportCache
 from idleonwikibot.core.export.find_index import build_index
-from idleonwikibot.core.export.json_export import export_repository
-from idleonwikibot.core.export.references import check_references
-from idleonwikibot.core.export.ts_export import export_typescript
+from idleonwikibot.core.export.parts import (
+    RepoResult,
+    build_one,
+    plan_of,
+    start_worker,
+    work,
+)
+from idleonwikibot.core.export.ts_export import TsPlan, write_typescript
+from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import folder_of
 from idleonwikibot.repos.registry import all_repositories, by_name
@@ -52,6 +60,9 @@ SOURCES = "sources.json"
 #: rather than looking like one exported before the file existed.
 PROBLEMS = "problems.json"
 
+#: What one export worker peaks at: measured on the largest build, rounded up.
+PER_WORKER = 2 * 1024**3
+
 #: Called with how many repositories are done, how many there are, and the name
 #: of the one just finished.
 Progress = Callable[[int, int, str], None]
@@ -75,6 +86,8 @@ class ExportSummary:
     #: What the search index took in (:func:`find_index.build_index`); empty
     #: for an export of one repository, which leaves the index as it was.
     index: dict[str, Any] = field(default_factory=dict)
+    #: Repositories copied from the last export because nothing they read changed.
+    reused: list[str] = field(default_factory=list)
 
     @property
     def rows(self) -> int:
@@ -88,6 +101,8 @@ def export_all(
     typescript: bool = True,
     progress: Progress | None = None,
     tolerant: bool = False,
+    workers: int = 1,
+    cache: Path | None = None,
 ) -> ExportSummary:
     """Build and write every repository this version has the sections for.
 
@@ -109,49 +124,128 @@ def export_all(
             raising. For a build years older than the repositories -- the
             sweep's -- where one table read differently must not cost the rest.
             A current build is exported strictly, so a fault is seen.
+        workers: How many processes build repositories. ``1`` builds in this
+            process. The files written are the same either way. A worker
+            builds from the registry, so a repository defined outside it needs ``1``.
+        cache: Where the last export of each repository is kept. A repository
+            whose inputs have not changed since is copied from there instead of
+            built, and named in :attr:`ExportSummary.reused`. Used only by a
+            full export.
     """
     classes = [by_name(only)] if only else list(all_repositories())
     total = len(classes)
     summary = ExportSummary(root=root)
-    built: list[Repository[Any]] = []
 
     if only is None:
         for folder in REPLACED:
             if folder != "ts" or typescript:
                 _remove(root / folder)
 
+    present: list[type[Repository[Any]]] = []
     for repo_class in classes:
         missing = repo_class(version).missing_section()
         if missing is not None:
             summary.absent.append(repo_class.__name__)
             summary.lacking[repo_class.__name__] = missing
-            continue
-        try:
-            repo = repo_class.load(version)
-            summary.files += len(export_repository(repo, root))
-        except Exception as error:  # noqa: BLE001 - see `tolerant`
-            if not tolerant:
-                raise
-            summary.failed[repo_class.__name__] = f"{type(error).__name__}: {error}"
-            continue
-        built.append(repo)
-        summary.built.append(
-            RepoExport(repo_class.__name__, len(repo), len(repo.by_key))
-        )
-        if progress is not None:
-            done = len(summary.built) + len(summary.absent) + len(summary.failed)
-            progress(done, total, repo_class.__name__)
+        else:
+            present.append(repo_class)
 
-    check_references(built)
+    names = [one.__name__ for one in present]
+    by_class = {one.__name__: one for one in present}
+    store = ExportCache(cache, version, typescript, by_class) if cache and only is None else None
+    results: dict[str, RepoResult] = {}
+    if store is not None:
+        for name in names:
+            found = store.resolve(name)
+            if found is not None:
+                results[name] = store.restore(name, found, root)
+                summary.reused.append(name)
+
+    def done(name: str) -> None:
+        if progress is not None:
+            progress(len(results) + len(summary.absent), total, name)
+
+    pending = [name for name in names if name not in results]
+    count = worker_count(PER_WORKER, len(pending), workers if workers > 0 else None)
+    if len(pending) > 1 and count > 1:
+        _in_workers(version, root, pending, typescript, tolerant, count, results, done)
+    else:
+        for name in pending:
+            results[name] = build_one(version, by_class[name], root, typescript, tolerant)
+            done(name)
+
+    built: list[type[Repository[Any]]] = []
+    plans: list[TsPlan] = []
+    for repo_class in present:
+        result = results[repo_class.__name__]
+        if result.failed is not None:
+            summary.failed[result.name] = result.failed
+            continue
+        if not result.recorded:
+            version.adopt(result.name, result.problems, result.outside)
+        summary.files += len(result.files)
+        built.append(repo_class)
+        summary.built.append(RepoExport(result.name, result.rows, result.keyed))
+        if typescript:
+            plans.append(plan_of(result))
+
     if typescript:
-        summary.files += len(export_typescript(built, root))
-    _write_sources(root, [type(repo) for repo in built], merge=only is not None)
+        summary.files += len(write_typescript(plans, root))
+    _write_sources(root, built, merge=only is not None)
     summary.files += 1
+    if store is not None:
+        _keep(store, results, names, root, summary.reused)
     if only is None:
         _write_problems(root, version)
         summary.index = build_index(version.version, version.directory, root)
         summary.files += 2
     return summary
+
+
+def _in_workers(
+    version: Version,
+    root: Path,
+    pending: list[str],
+    typescript: bool,
+    tolerant: bool,
+    count: int,
+    results: dict[str, RepoResult],
+    done: Callable[[str], None],
+) -> None:
+    """Build ``pending`` in ``count`` processes, each holding its own ``Version``."""
+    with ProcessPoolExecutor(
+        max_workers=count,
+        initializer=start_worker,
+        initargs=(version.version, str(version.sections_root), version.strict),
+    ) as pool:
+        futures = {
+            pool.submit(work, name, str(root), typescript, tolerant): name for name in pending
+        }
+        for future in as_completed(futures):
+            results[futures[future]] = future.result()
+            done(futures[future])
+
+
+def _keep(
+    store: ExportCache,
+    results: dict[str, RepoResult],
+    names: list[str],
+    root: Path,
+    reused: list[str],
+) -> None:
+    """Store every export built this run under the key of what it read."""
+    keys: dict[str, str] = {}
+
+    def key_of(name: str) -> str:
+        if name not in keys:
+            reads = results[name].reads
+            below = {one: key_of(one) for one in reads.get("repositories", []) if one in results}
+            keys[name] = store.key(name, reads, below)
+        return keys[name]
+
+    for name in names:
+        if name not in reused and results[name].failed is None:
+            store.store(results[name], key_of(name), root)
 
 
 def _write_problems(root: Path, version: Version) -> None:

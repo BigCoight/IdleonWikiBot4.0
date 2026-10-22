@@ -42,8 +42,8 @@ def test_a_line_built_another_way_is_refused() -> None:
         read(CHAIN.replace('Math.round(60+10*(' + ROW + '-4))', "g()"))
 
 
-def test_an_item_after_another_says_what_it_needs(extracted: Callable[[str], Version]) -> None:
-    subject = Dungeons(Source.for_version(extracted("1.22")), "1.22")
+def test_an_item_after_another_says_what_it_needs(cut: Callable[..., Version]) -> None:
+    subject = Dungeons(Source.for_version(build := cut()), build.version)
     talents = {row["name"]: row["unlock"] for row in subject.talents_rows()}
     assert talents["Supersource Talent"] is None
     assert talents["Dungeonic Damage Talent"] == (

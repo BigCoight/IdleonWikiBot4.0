@@ -44,8 +44,8 @@ def multiplier(formula: str, quantity: float) -> float:
     return float(eval(formula.replace("L", repr(quantity)), {"max": max, "log": math.log}))  # noqa: S307
 
 
-def test_build_122_multipliers(extracted: Callable[[str], Version]) -> None:
-    rows = measurement_rows(Source.for_version(extracted("1.22")))
+def test_multipliers(cut: Callable[..., Version]) -> None:
+    rows = measurement_rows(Source.for_version(cut()))
     assert all("multiFormula" in row for row in rows)
     tome = rows[0]["multiFormula"]  # Tome Score: x = score / 2500
     assert multiplier(tome, 2500 * 4) == pytest.approx(1 + 0.18 * 4)

@@ -4,11 +4,20 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import Sushi
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The six rows of `Research` that describe the sushi between them. Named in
 #: `overrides/names/section_indexes/`; two of the six on content alone.
-NAMES, CATEGORY, LABEL, BASE, DESCRIPTION, BONUS = 30, 33, 34, 35, 36, 37
+NAMES, CATEGORY, LABEL, BASE, DESCRIPTION, BONUS = section_indexes(
+    "Research",
+    "SushiNames",
+    "SushiCategory",
+    "SushiLabel",
+    "KnowledgeBonusSpecific",
+    "SushiUnlockBonus",
+    "SushiStuff",
+)
 
 
 class SushiRepo(Repository[Sushi]):

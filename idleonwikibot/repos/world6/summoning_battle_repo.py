@@ -4,11 +4,24 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.summoning_battle import SummoningBattle
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: The `SummonEnemies` sub-lists holding one value per opponent.
-ENEMY_ID, PICTURE_X_OFFSET, PICTURE_Y_OFFSET, _UNIT_LIST_VALUE, NAME, WIN_BONUS = range(6)
-WIN_BONUS_VALUE, DIFFICULTY = 7, 8
+ENEMY_ID, PICTURE_X_OFFSET, PICTURE_Y_OFFSET, _UNIT_LIST_VALUE, NAME, WIN_BONUS = (
+    section_indexes(
+        "SummonEnemies",
+        "SummoningStoneEnemyId",
+        "SummoningBattlePictureXOffset",
+        "SummoningBattlePictureYOffset",
+        "SummoningBattleUnitListValue",
+        "SummoningBattleName",
+        "SummoningBattleWinBonus",
+    )
+)
+WIN_BONUS_VALUE, DIFFICULTY = section_indexes(
+    "SummonEnemies", "SummoningBattleWinBonusValue", "SummoningBattleDifficulty"
+)
 
 #: The name the game gives a position that holds no opponent.
 NO_OPPONENT = "_"

@@ -41,7 +41,9 @@ COMMANDS = (
     "wiki-pages",
     "wiki-edit-once",
     "wiki-item-migrate",
+    "wiki-history-calls",
     "wiki-files",
+    "wiki-pictures",
     "wiki-animations",
     "unread-bonuses",
     "wiki-sailing-map",
@@ -96,6 +98,10 @@ READS_THE_EXPORT = (
     "wiki-changes",
     "wiki-diff",
     "wiki-upload",
+    # Reads the History index `wiki-changes` writes beside the changelog.
+    "wiki-history-calls",
+    # Writes the build's picture index, `exported/<version>/pictures.json`.
+    "wiki-pictures",
     # `logic --markdown` writes into `exported/<version>/logic/` and had no
     # `--exported-root` to say so -- a root it wrote under but could not be
     # pointed at. Rule 5: roots follow use.
@@ -264,7 +270,7 @@ class TestWithProposalsAndMarkdown:
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
         capsys: pytest.CaptureFixture[str],
-        extracted: Callable[..., Version],
+        newest: Callable[[], Version],
     ) -> None:
         from conftest import fake_overrides
 
@@ -297,7 +303,7 @@ class TestWithProposalsAndMarkdown:
         destination = tmp_path / "out"
         args = argparse.Namespace(
             bundle=bundle,
-            version=extracted("1.20d").version,
+            version=newest().version,
             with_proposals=True,
             colour=False,
             markdown=destination,

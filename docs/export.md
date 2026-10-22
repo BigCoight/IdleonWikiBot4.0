@@ -106,6 +106,16 @@ effect.length      // the readable form's length
 the readable form. **`===` against a literal does not**, because the value is an
 object: compare with `==`, with `String(text)`, or with `text.valueOf()`.
 
+## Workers and the export cache
+
+`export`, `extract` and `update` take `--workers N`. The default, 0, uses as many processes as the cores and the free memory allow; 1 does everything in the calling process.
+
+* **Export.** Repositories are built in a pool, each worker holding its own copy of the sections and building a repository's dependencies once. The files written are the same as a one-process export's (a test compares them).
+* **Extract.** The resource, map and behaviour pass runs in a second process beside the others. It reads only the bundle and the pak, and takes about a fifth of the run.
+* **Update.** When the build before the new one has to be rebuilt for the comparison (the usual case after a release), that rebuild starts in a second process as `update` begins instead of after the new build is archived.
+
+The export also keeps the last export of each repository in `generated/cache/export/<Repository>/<key>/`, the latest build's and the one before it. A repository is copied from there, and listed under "Repositories copied from the last export" in the update report, when the content of everything it read is unchanged: each section (`_manifest` included), each code fact it asked for, each repository it read (recursively), and every source file of the package that a build step can import (`core/store/fingerprint.py`). Any change in any of them rebuilds the repository. `--no-cache` ignores the cache.
+
 ## The format version
 
 `format_version`, in `pyproject.toml`, counts changes to the **shape** of the

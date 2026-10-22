@@ -15,6 +15,7 @@ game's formula for this list does not read.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -101,15 +102,48 @@ def findings(texts: Mapping[str, str | None], notes: Mapping[str, str | None], d
     return sorted(set(found), key=lambda one: (one.kind, one.notes_page, one.title, one.row))
 
 
-def check(wiki: Wiki) -> tuple[int, list[Finding]]:
-    """Read the lists, their notes and the live data: the pages that draw lists, and what repeats."""
+#: A stat named in a call of the template or of the module behind it.
+STAT_PARAMETER = re.compile(r"\bstat\s*=\s*([^|}\n]+)")
+
+
+def undrawn(texts: Mapping[str, str | None], data: Mapping[str, Any]) -> list[str]:
+    """The stats that hold bonuses, or that another stat includes, which no page draws.
+
+    A stat is drawn when a call on one of ``texts`` names it, or names a stat that includes it.
+    ``texts`` are the pages that embed a list template; a module call on another page is not seen.
+    """
+    stats = data.get("stats", {})
+    drawn: set[str] = set()
+    for text in texts.values():
+        queue = [one.strip() for found in STAT_PARAMETER.findall(text or "") for one in found.split(",")]
+        while queue:
+            stat = queue.pop()
+            if stat in drawn or stat not in stats:
+                continue
+            drawn.add(stat)
+            queue.extend(stats[stat].get("includes", []))
+    included = {one for entry in stats.values() for one in entry.get("includes", [])}
+    held = {name for name, entry in stats.items() if entry.get("bonuses")}
+    return sorted((held | included) - drawn)
+
+
+def check_all(wiki: Wiki) -> tuple[int, list[Finding], list[str]]:
+    """Read the lists, their notes and the live data: the pages that draw lists, what repeats, and the
+    stats with bonuses that no page draws."""
     titles = sorted({page for template in LIST_TEMPLATES for page in wiki.embedded_in(template)
                      if not page.startswith("User:")})
     texts = read_in_batches(wiki, titles)
     wanted = sorted({notes_page_of(page, call) for page, text in texts.items()
                      for call in note_calls(text or "", "BonusModifiers")[0]} - {""})
     notes = read_in_batches(wiki, wanted)
-    return len(titles), findings(texts, notes, json.loads(wiki.read(DATA) or "{}"))
+    data = json.loads(wiki.read(DATA) or "{}")
+    return len(titles), findings(texts, notes, data), undrawn(texts, data)
+
+
+def check(wiki: Wiki) -> tuple[int, list[Finding]]:
+    """Read the lists, their notes and the live data: the pages that draw lists, and what repeats."""
+    pages, found, _undrawn = check_all(wiki)
+    return pages, found
 
 
 def run(wiki: Wiki) -> int:

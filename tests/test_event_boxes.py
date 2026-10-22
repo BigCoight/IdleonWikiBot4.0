@@ -60,7 +60,7 @@ def test_a_box_raising_no_slot_has_no_counter() -> None:
 
 
 def test_every_edition_box_counts_in_slot_25_before_its_roll(
-    extracted: Callable[..., Version],
+    cut: Callable[..., Version],
 ) -> None:
     # The boxes the edition pages draw, each on the build that ran it.
     editions = {
@@ -73,7 +73,7 @@ def test_every_edition_box_counts_in_slot_25_before_its_roll(
         "1.22": "Quest109",
     }
     for label, box in editions.items():
-        rows = [row for row in EventBoxFacts.load(extracted(label)).as_list if row.box == box]
+        rows = [row for row in EventBoxFacts.load(cut(label)).as_list if row.box == box]
         assert rows, (label, box)
         assert {(row.counter.slot, row.counter.before_roll) for row in rows if row.counter} == {
             (25, True)

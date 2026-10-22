@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.clamworks_promotion import ClamworksPromotion
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_index
 from idleonwikibot.repos.places import Place
 
 #: Which entry of `Spelunky` holds the bonuses.
-SPELUNKY_ROW = 30
+SPELUNKY_ROW = section_index("Spelunky", "ClamworksPromotionSpelunkyRow")
 
 
 class ClamworksPromotionRepo(Repository[ClamworksPromotion]):

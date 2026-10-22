@@ -14,8 +14,8 @@ from idleonwikibot.subjects.masterclass_drops import MasterclassDrops
 
 
 @pytest.fixture(scope="module")
-def drops(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    page = json.loads(MasterclassDrops(Source.for_version(extracted("1.22")), "1.22").page().text)
+def drops(cut: Callable[..., Version]) -> dict[str, Any]:
+    page = json.loads(MasterclassDrops(Source.for_version(build := cut()), build.version).page().text)
     values: dict[str, Any] = page["_tables"]["drops"]["values"]
     return values
 

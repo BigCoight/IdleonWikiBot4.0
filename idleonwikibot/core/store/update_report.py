@@ -35,7 +35,7 @@ from idleonwikibot.core.diff.data import ExportDiff
 from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
-from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.repos.version import Version
 
@@ -60,8 +60,12 @@ class UpdateReport:
     previous: str | None
     #: Facts that refused, by name, and why.
     refused_facts: dict[str, str] = field(default_factory=dict)
+    #: Facts whose rule the game removed, by name, and why: not a break.
+    retired_facts: dict[str, str] = field(default_factory=dict)
     #: Repositories that raised while exporting, and the error.
     failed_repositories: dict[str, str] = field(default_factory=dict)
+    #: Repositories copied from the last export because nothing they read changed.
+    reused_repositories: list[str] = field(default_factory=list)
     #: Repositories with problems the previous build did not record, and those.
     new_problems: dict[str, list[str]] = field(default_factory=dict)
     #: Whether the previous build's problems were there to compare against.
@@ -107,18 +111,23 @@ def build_report(
     failed_repositories: dict[str, str],
     changelog: Changelog | None,
     no_changelog: str | None = None,
+    reused_repositories: list[str] | None = None,
 ) -> UpdateReport:
     """The report for ``label``, from what the update has just written."""
     report = UpdateReport(
         label=label,
         previous=lists.previous,
         failed_repositories=dict(failed_repositories),
+        reused_repositories=list(reused_repositories or []),
         no_changelog=no_changelog,
     )
     report.refused_facts = refused_facts(Version(label, sections_root))
     report.refused_facts.update(
         {name: why for name, why in lists.refused.items() if name not in report.refused_facts}
     )
+    report.retired_facts = {name: why for name, why in report.refused_facts.items() if why.startswith(RETIRED)}
+    for name in report.retired_facts:
+        del report.refused_facts[name]
     current = _problems(exported_root / label)
     held = _problems(exported_root / lists.previous) if lists.previous else None
     report.problems_compared = held is not None

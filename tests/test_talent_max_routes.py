@@ -48,8 +48,8 @@ def test_a_merit_outside_a_shop_test_is_refused() -> None:
         read(f"{MAX}[627]=5*({TASKS}+1);")
 
 
-def test_each_route_is_a_book_at_its_most(extracted: Callable[[str], Version]) -> None:
-    books = TalentBookRepo.load(extracted("1.22"))
+def test_each_route_is_a_book_at_its_most(cut: Callable[..., Version]) -> None:
+    books = TalentBookRepo.load(cut())
 
     def routes(talent: int) -> list[tuple[str, int | None, int | None]]:
         return [(one.name, one.low, one.high) for one in books.require(str(talent)).books

@@ -60,14 +60,14 @@ def test_a_charge_rule_of_another_shape_is_refused() -> None:
         read(source)
 
 
-def test_build_122_names_each_upgrades_currency(extracted: Callable[[str], Version]) -> None:
-    source = Source.for_version(extracted("1.22"))
-    arcane = json.loads(Tesseract(source, "1.22").page().text)["_tables"]["upgrades"]["rows"]
+def test_names_each_upgrades_currency(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut())
+    arcane = json.loads(Tesseract(source, source.version.version).page().text)["_tables"]["upgrades"]["rows"]
     assert arcane[0]["cost_name"] == "Singulon"
     # Slots the game holds for unwritten upgrades are left out; the rest keep their
     # index, their picture's number.
     assert all(one["text"] != tesseract.PLACEHOLDER for one in arcane)
     assert [one["image_file"] for one in arcane] == [f"ArcaneUpg{at}.png" for at in range(len(arcane))]
     assert arcane[7]["dollar_after"] == " (at most the Tenteyecle talent's chance)"
-    bones = json.loads(Grimoire(source, "1.22").page().text)["_tables"]["upgrades"]["rows"]
+    bones = json.loads(Grimoire(source, source.version.version).page().text)["_tables"]["upgrades"]["rows"]
     assert {one["cost_name"] for one in bones} == {"Femur", "Ribcage", "Cranium", "Bovinae"}

@@ -1,3 +1,5 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each talent the bot spells differently still exists in the build.
+#
 # Talents whose displayed name is not what title-casing the game's own gives.
 #
 # The game ships `FIST_OF_RAGE`, all capitals and underscored, and every name

@@ -116,20 +116,20 @@ def test_the_subject_is_declared_once() -> None:
     assert data_pages.declared().count(Tasks) == 1
 
 
-def test_build_122_has_the_board_the_wiki_shows(extracted: Callable[[str], Version]) -> None:
-    first = Tasks(Source.for_version(extracted("1.22")), "1.22")._worlds()[0]
+def test_has_the_board_the_wiki_shows(cut: Callable[..., Version]) -> None:
+    first = Tasks(Source.for_version(build := cut()), build.version)._worlds()[0]
     assert [task["name"] for task in first["tasks"]][0] == "Faceless Deathmachine"
     assert [tier["points"] for tier in first["tasks"][0]["tiers"]] == list(range(5, 15))
     hunter = first["tasks"][7]
     assert hunter["name"] == "Achievement Hunter"
     assert [tier["points"] for tier in hunter["tiers"]] == list(range(2, 11))
     assert len(first["dailies"]) == 28
-    tabs = json.loads(Tasks(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tabs"]
+    tabs = json.loads(Tasks(Source.for_version(build := cut()), build.version).page().text)["_tables"]["tabs"]
     assert [tab["unlocks"] for tab in expanded(tabs)] == [7, 22, 60, 90, 106, 119]
 
 
-def test_a_tasks_notes_are_named_by_world_task_and_tier(extracted: Callable[[str], Version]) -> None:
-    tables = json.loads(Tasks(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+def test_a_tasks_notes_are_named_by_world_task_and_tier(cut: Callable[..., Version]) -> None:
+    tables = json.loads(Tasks(Source.for_version(build := cut()), build.version).page().text)["_tables"]
     assert tables["task"]["notes"] == {"page": "Data:Tasks Notes", "template": "TasksNote",
                                        "keys": ["world_name", "list", "row"]}
     first = expanded(tables["task"])[0]

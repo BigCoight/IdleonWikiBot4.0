@@ -26,8 +26,8 @@ def test_a_reward_is_filled_as_the_game_s_screen_fills_it() -> None:
 
 
 @pytest.fixture(scope="module")
-def data(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    built: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
+def data(cut: Callable[..., Version]) -> dict[str, Any]:
+    built: dict[str, Any] = _payload(Source.for_version(build := cut()), build.version)
     return built
 
 
@@ -35,7 +35,7 @@ def boss(data: dict[str, Any], page: str) -> dict[str, Any]:
     return next(one for one in data["bosses"] if one["page"] == page)
 
 
-def test_build_122_draws_six_bosses_and_four_world_bosses(data: dict[str, Any]) -> None:
+def test_draws_six_bosses_and_four_world_bosses(data: dict[str, Any]) -> None:
     assert [one["page"] for one in data["bosses"]] == [
         "Amarok", "Efaunt", "Chizoar", "Massive Troll", "Kattlekruk", "Emperor"]
     assert sorted(one["name"] for one in data["worldBosses"]) == [

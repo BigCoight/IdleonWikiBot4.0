@@ -43,7 +43,6 @@ from idleonwikibot.repos.misc.event_shop_lineup_repo import EventShopLineupRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
 from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.events.boxes import box_table
 from idleonwikibot.subjects.events.uses import use_table
 from idleonwikibot.subjects.shared import chance_text
@@ -91,7 +90,7 @@ def _payload(source: Source) -> dict[str, Any]:
     not_drawn: list[str] = []
     rows: list[dict[str, Any]] = []
     for entry in editions():
-        edition = Source.for_version(Version(entry["build"], source.version.sections_root))
+        edition = Source.for_version(source.version.sibling(entry["build"]))
         rows.append(_edition(entry, edition, source, shown, not_drawn))
     return {
         "builds": {row["key"]: row["build"] for row in rows},

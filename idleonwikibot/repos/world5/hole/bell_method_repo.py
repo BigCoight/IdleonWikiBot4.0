@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.bell_method import BellMethod
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
 
 #: The base costs (``BellCosts``), the texts, and the multipliers
 #: (``BellMethodsQTY``), by position.
-BASE_COSTS, TEXTS, MULTIPLIERS = 42, 60, 61
+BASE_COSTS, TEXTS, MULTIPLIERS = section_indexes("HolesInfo", "BellCosts", "BellMethodTexts", "BellMethodsQTY")
 
 
 class BellMethodRepo(Repository[BellMethod]):

@@ -65,6 +65,7 @@ from idleonwikibot.core.store.rederived_cache import (
 )
 from idleonwikibot.core.store.rederived_follow import Heartbeat, follow
 from idleonwikibot.core.store.release import format_version, renderer_version
+from idleonwikibot.paths import CACHE_ROOT
 from idleonwikibot.repos.version import Version
 
 #: How long one re-derivation takes, in seconds. **Measured 2026-09-06** on
@@ -279,10 +280,15 @@ def _run_pipeline(
     pak = _archived_pak(archive, entry)
 
     progress(f"{entry.label}: extracting the archived bundle")
-    extract_bundle(source, name, sections_root, pak=pak)
+    extract_bundle(source, name, sections_root, pak=pak, workers=0)
 
     progress(f"{entry.label}: exporting")
-    export_all(Version(name, sections_root), exported_root / name)
+    export_all(
+        Version(name, sections_root),
+        exported_root / name,
+        workers=0,
+        cache=CACHE_ROOT / "export",
+    )
 
     progress(f"{entry.label}: deciphering logic")
     write_all(

@@ -105,8 +105,8 @@ class TestOnTheLatestBuild:
     """Pinned to 1.22, where the numbers in the decision record were measured."""
 
     @pytest.fixture
-    def source(self, extracted: Callable[[str], Version]) -> Source:
-        return Source.for_version(extracted("1.22"))
+    def source(self, cut: Callable[..., Version]) -> Source:
+        return Source.for_version(cut())
 
     def test_the_armory_is_drawn_in_research_43s_order(self, source: Source) -> None:
         order = [int(one) for one in source.version.section("Research")[SHELF_ORDER]]
@@ -205,9 +205,9 @@ class TestThePrices:
 
 
 def test_the_armorys_flat_opening_prices_are_applied(
-    extracted: Callable[[str], Version],
+    cut: Callable[..., Version],
 ) -> None:
-    rows = royal_armory.royal_armory_rows(Source.for_version(extracted("1.22")))
+    rows = royal_armory.royal_armory_rows(Source.for_version(cut()))
     by_name = {row["name"]: row for row in rows}
     assert by_name["Royal Talent Points I"]["firstCost"] == "2"
     assert by_name["Solo Militia Status"]["firstCost"] == "3"

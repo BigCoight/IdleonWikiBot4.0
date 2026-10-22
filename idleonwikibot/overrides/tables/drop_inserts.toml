@@ -1,3 +1,5 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each item is still an item of the build.
+#
 # Drops the game adds after the data tables have loaded.
 #
 # `DropTables` and `MonsterDrops` are shipped as data and extracted as data, but

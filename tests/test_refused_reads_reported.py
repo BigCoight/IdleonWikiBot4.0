@@ -85,11 +85,11 @@ class TestPlayerState:
 
 
 @pytest.mark.parametrize("repo", [SushiUpgradeFillsRepo, JellyUpgradeFillRepo, MineheadUpgradeFillRepo])
-@pytest.mark.parametrize("label", ["1.22", "1.23"])
+@pytest.mark.parametrize("nth", [0, -1])
 def test_a_doubled_upgrade_has_a_curve_and_a_doubler_the_game_names(
-    extracted: Callable[[str], Version], repo: type[Repository[Any]], label: str
+    cut: Callable[..., Version], repo: type[Repository[Any]], nth: int
 ) -> None:
-    version = extracted(label)
+    version = cut(nth)
     rows: list[Any] = repo.load(version).as_list
     doubled = [one for one in rows if one.doubled_by]
     assert all(one.curve is not None for one in doubled)

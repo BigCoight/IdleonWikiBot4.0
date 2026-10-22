@@ -1,3 +1,5 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update: the dice item is still an item of the build. The tiers are what the code fact reads.
+#
 # Which keychain tiers a Dungeon Loot Dice can give.
 #
 # The Flurbo Shop's keychain rows (`DungFlurboShop` rows 0 to 3) are read from

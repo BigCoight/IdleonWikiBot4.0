@@ -53,6 +53,7 @@ from idleonwikibot.paths import PACKAGE_ROOT
 #: holds.
 MAY_REDERIVE = {
     "core/store/rederive.py",
+    "core/store/rederive_early.py",
     "core/store/report.py",
     "core/store/sprites.py",
     "core/store/update.py",

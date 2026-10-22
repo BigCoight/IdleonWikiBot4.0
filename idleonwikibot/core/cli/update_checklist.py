@@ -130,8 +130,10 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     after_facts = set(now.section(FACTS_SECTION)) if now.has_section(FACTS_SECTION) else set()
     before_facts = set(then.section(FACTS_SECTION)) if then.has_section(FACTS_SECTION) else set()
     found.facts = update_day.fact_breaks(
-        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {}
+        report.refused_facts, before_facts, after_facts, update_day.fact_readers(map_) if map_ else {},
+        report.retired_facts,
     )
+    found.retired = dict(report.retired_facts)
     if map_ is None:
         found.skipped["2. pages reading each fact"] = "no reads are recorded; run wiki-data once"
 
@@ -156,6 +158,24 @@ def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:
     then = Version(found.previous, args.sections_root) if found.previous else None
     found.cost_pages = cost_checks.refused_pages(now)
     found.cost_rules = cost_checks.unread_rules(now, then)
+
+
+def _claims(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """The recorded claims about the game that this build contradicts."""
+    from idleonwikibot.core.wiki import override_claims
+
+    found.claims = override_claims.claims(Version(found.label, args.sections_root))
+
+
+def _ported(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """The rules ported by hand whose text in this build no longer holds what the port copies."""
+    from idleonwikibot.core.logic.report import Decipherer
+    from idleonwikibot.core.wiki import ported_rules
+
+    resolved = bundle_for(Archive(args.archive_root), found.label)
+    assert resolved.source is not None
+    decipherer = Decipherer(found.label, bundle=resolved.source.data, sections_root=args.sections_root)
+    found.claims += ported_rules.contradicted(decipherer)
 
 
 def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
@@ -203,7 +223,8 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
         if subject is not None and run.source is not None and old_text:
             found.notes += _notes(subject(run.source, run.label), wiki, old_text)
     _animations(args, found, wiki)
-    found.bonus_notes = [one.render() for one in bonus_notes_check.check(wiki)[1]]
+    _pages, repeats, found.undrawn_stats = bonus_notes_check.check_all(wiki)
+    found.bonus_notes = [one.render() for one in repeats]
 
 
 def _unpictured(args: argparse.Namespace, found: update_day.Findings) -> None:
@@ -289,6 +310,8 @@ def run(args: argparse.Namespace) -> int:
     args.changed_only = False
     steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
                                        ("2b-2c. cost rules", lambda: _costs(args, found)),
+                                       ("2d. claims about the game", lambda: _claims(args, found)),
+                                       ("2e. ported rules", lambda: _ported(args, found)),
                                        ("3b. unread bonus rows", lambda: _unread(args, found)),
                                        ("6c. rows with no picture", lambda: _unpictured(args, found)),
                                        ("3d. bonus text against effect", lambda: _text_effect(args, found))]

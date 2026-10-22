@@ -32,6 +32,8 @@ from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
     add_exported_root,
+    add_workers,
+    export_cache,
     fail,
 )
 from idleonwikibot.core.cli.progress import counter
@@ -69,6 +71,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     add_exported_root(export)
     add_common(export)
+    add_workers(export)
     add_archive_root(export)
     export.set_defaults(handler=run_export)
 
@@ -115,6 +118,8 @@ def run_export(args: argparse.Namespace) -> int:
         typescript=not args.no_typescript,
         progress=bar,
         tolerant=before_renumbering(resolved.label) and not args.strict,
+        workers=args.workers,
+        cache=export_cache(args),
     )
     print()
     print(f"{len(summary.built)} repositories -> {root}  ({summary.files} files)")

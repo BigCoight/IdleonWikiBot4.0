@@ -28,8 +28,8 @@ def test_every_named_bonus_has_evidence_and_a_source() -> None:
     assert len(pointed) == len(keys)
 
 
-def test_build_123_lumi_gains_lists_every_source(extracted: Callable[[str], Version]) -> None:
-    loader = Loader.for_version(extracted("1.23"))
+def test_lumi_gains_lists_every_source(cut: Callable[..., Version]) -> None:
+    loader = Loader.for_version(cut())
     assert len(loader.get(NamedBonusRepo).by_key) == len(load("named_bonuses")["bonus"])
     lumi = loader.get(StatBonusRepo).by_key["MenagerieStuff.LumiGainRate"]
     named = {grant.name for grant in lumi.grants if grant.repository == "NamedBonusRepo"}
@@ -54,7 +54,7 @@ LUMI_TERMS = {
 }
 
 
-def test_build_123_named_amounts_are_the_games(extracted: Callable[[str], Version]) -> None:
+def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     """The amount each named Lumi source's text states is what the game's Lumi rule gives for one of it."""
     import re
 
@@ -62,7 +62,7 @@ def test_build_123_named_amounts_are_the_games(extracted: Callable[[str], Versio
     from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
     from idleonwikibot.repos.world7.menagerie_rules import INPUTS, RANK, expression, run
 
-    loader = Loader.for_version(extracted("1.23"))
+    loader = Loader.for_version(cut())
     rules = loader.get(MenagerieBoostRepo).fact(MENAGERIE_RULES)
     assert rules is not None
     rate = expression(rules, "LumiGainRate")
@@ -93,23 +93,23 @@ def test_build_123_named_amounts_are_the_games(extracted: Callable[[str], Versio
         assert abs(effect - expected) < 1e-9, (key, effect, texts[key])
 
 
-def test_build_123_sailing_loot_value_is_a_stat_of_its_own(extracted: Callable[[str], Version]) -> None:
+def test_sailing_loot_value_is_a_stat_of_its_own(cut: Callable[..., Version]) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
 
     # 1.23 takes the captains' loot bonus out of the additive bracket: `BoatValue` multiplies it
     # beside `LootMulti`, which holds the rest, so the multiplier has a name of its own.
     assert stat_names()["Sailing.LootMulti"] == "Loot Value"
-    loot = Loader.for_version(extracted("1.23")).get(StatBonusRepo).by_key["Sailing.LootMulti"]
+    loot = Loader.for_version(cut()).get(StatBonusRepo).by_key["Sailing.LootMulti"]
     assert len(loot.grants) >= 10 and loot.unresolved == []
 
 
-def test_build_123_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
-    extracted: Callable[[str], Version],
+def test_the_anvil_and_the_bubble_cauldron_lists_read_town_skill_production(
+    cut: Callable[..., Version],
 ) -> None:
     from idleonwikibot.repos.misc.stat_bonus_repo import stat_names
 
     by_name = {name: rule for rule, name in stat_names().items()}
-    stats = Loader.for_version(extracted("1.23")).get(StatBonusRepo).by_key
+    stats = Loader.for_version(cut()).get(StatBonusRepo).by_key
     # The anvil's speed is `ProdSpdBonus * (1 + Town Skill Production / 100)`: a total with no game row of its own.
     anvil = stats[by_name["Anvil Production Speed"]]
     assert by_name["Anvil Production Speed"] == "AnvilProduceStats.ProductionSpeed"

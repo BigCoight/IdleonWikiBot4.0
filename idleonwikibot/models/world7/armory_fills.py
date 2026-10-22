@@ -120,6 +120,8 @@ class MarbleDrops(Model):
     map_span: int
     early: Numeric
     item_stem: str
+    #: A factor on the whole roll: 0.25 from 1.20c to 1.21, none (1) before and after.
+    scale: Numeric = 1
 
     def render(self) -> str:
         return f"{self.item_stem}<world>, worlds of {self.map_span} maps, early boost {self.early}"

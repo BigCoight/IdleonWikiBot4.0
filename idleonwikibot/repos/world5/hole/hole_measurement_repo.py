@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.world5.hole.hole_measurement import HoleMeasurement
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
 
 #: The paid-in resource, the multiplying stat, the stat names, the bonus text
 #: and the base bonus, by position.
-COST_RESOURCES, STATS, STAT_NAMES, BONUSES, BASE_BONUSES = 50, 52, 53, 54, 55
+COST_RESOURCES, STATS, STAT_NAMES, BONUSES, BASE_BONUSES = section_indexes("HolesInfo", "CanWeAffordMeasurement", "MeasurementBonusTOTAL", "MeasurementStatNames", "MeasurementBonuses", "MeasurementBaseBonus")
 
 #: The suffix that makes a base bonus approach its value instead of growing by
 #: it (``MeasurementBaseBonus``).

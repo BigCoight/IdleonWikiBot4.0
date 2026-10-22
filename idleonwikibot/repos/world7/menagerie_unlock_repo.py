@@ -9,6 +9,7 @@ from idleonwikibot.facts.world7.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.models.world7.menagerie import MenagerieUnlock
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world7.menagerie_rules import (
@@ -20,7 +21,9 @@ from idleonwikibot.repos.world7.menagerie_rules import (
 )
 
 #: The entries of `Research` holding the unlocks' texts and their hover texts.
-TEXTS, HOVERS = 56, 62
+TEXTS, HOVERS = section_indexes(
+    "Research", "MenagerieUnlockTexts", "MenagerieUnlockHovers"
+)
 #: The screen's ``?`` button, drawn after a text that has a hover text.
 HOVER_MARK = "膛"
 #: What the hover list holds for an unlock with none.
@@ -54,21 +57,33 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         hovers = section[HOVERS] if len(section) > HOVERS else []
         drop = self.fact(OMEGA_BALL_DROP)
         if drop is not None and f"OptionsListAccount[{drop.found}]" != OMEGA_COUNT:
-            self.version.problem(f"Omega Arcade Balls are counted in OptionsListAccount[{drop.found}], not {OMEGA_COUNT}")
+            self.version.problem(
+                f"Omega Arcade Balls are counted in OptionsListAccount[{drop.found}], not {OMEGA_COUNT}"
+            )
         for position, text in enumerate(section[TEXTS]):
             hover = hovers[position] if position < len(hovers) else NO_HOVER
             try:
                 rank = open_at(rules, UNLOCKS, position)
                 if rank is None:
                     raise ValueError("no rank opens it")
-                if ODDS_MARK in str(text) and drop is not None and position != drop.unlock:
-                    raise ValueError(f"its chance is the Omega Arcade Ball drop of unlock {drop.unlock}")
+                if (
+                    ODDS_MARK in str(text)
+                    and drop is not None
+                    and position != drop.unlock
+                ):
+                    raise ValueError(
+                        f"its chance is the Omega Arcade Ball drop of unlock {drop.unlock}"
+                    )
                 one = MenagerieUnlock(
-                    position=position, text=str(text).replace(HOVER_MARK, "").rstrip("_"),
+                    position=position,
+                    text=str(text).replace(HOVER_MARK, "").rstrip("_"),
                     hover=None if hover == NO_HOVER else hover,
-                    cost=round(run(rules, "Cost", UNLOCKS, position)), rank=rank,
-                    odds=1 / run(rules, "OmegaArcBallChance", UNLOCKS, bindings={OMEGA_COUNT: 0})
-                    if ODDS_MARK in str(text) else None,
+                    cost=round(run(rules, "Cost", UNLOCKS, position)),
+                    rank=rank,
+                    odds=1
+                    / run(rules, "OmegaArcBallChance", UNLOCKS, bindings={OMEGA_COUNT: 0})
+                    if ODDS_MARK in str(text)
+                    else None,
                 )
             except (ValueError, RuleRefused) as error:
                 self.refused(f"Menagerie unlock {position}", error)
@@ -82,7 +97,12 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         if rules is None or "ScurgeEXP_Req" not in rules.rules:
             return None
         try:
-            return level_formula(expression(rules, "ScurgeEXP_Req"), {SCURGE_LEVEL: "L"}, INPUTS, (UNLOCKS, 0))
+            return level_formula(
+                expression(rules, "ScurgeEXP_Req"),
+                {SCURGE_LEVEL: "L"},
+                INPUTS,
+                (UNLOCKS, 0),
+            )
         except (RuleRefused, KeyError) as error:
             self.refused("Menagerie Scurge EXP formula", error)
             return None
@@ -102,7 +122,12 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         if rules is None:
             return None
         try:
-            return level_formula(expression(rules, "OmegaArcBallChance"), {OMEGA_COUNT: "L"}, INPUTS, (UNLOCKS, 0))
+            return level_formula(
+                expression(rules, "OmegaArcBallChance"),
+                {OMEGA_COUNT: "L"},
+                INPUTS,
+                (UNLOCKS, 0),
+            )
         except (RuleRefused, KeyError) as error:
             self.refused("Menagerie Omega Arcade Ball chance formula", error)
             return None

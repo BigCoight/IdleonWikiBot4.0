@@ -43,8 +43,8 @@ def test_an_addition_of_another_kind_is_refused() -> None:
         read(f'3==t?Math.round({OWN}+m._customBlock_Thingies("Other",1)):Math.round({OWN})')
 
 
-def test_each_upgrade_publishes_its_most_after_each_cloud(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Equinox(Source.for_version(extracted("1.22")), "1.22").page().text)
+def test_each_upgrade_publishes_its_most_after_each_cloud(cut: Callable[..., Version]) -> None:
+    page = json.loads(Equinox(Source.for_version(build := cut()), build.version).page().text)
     rows = {row["name"]: row for row in page["_tables"]["upgrades"]["rows"]}
     scims = rows["Matching Scims"]
     assert scims["max_level"] == 8
@@ -56,8 +56,8 @@ def test_each_upgrade_publishes_its_most_after_each_cloud(extracted: Callable[[s
     assert rows["Equinox Dreams"]["max_clouds"] is None
 
 
-def test_a_dream_names_the_talent_its_cloud_opens(extracted: Callable[[str], Version]) -> None:
-    rows = Equinox(Source.for_version(extracted("1.22")), "1.22").challenges()
+def test_a_dream_names_the_talent_its_cloud_opens(cut: Callable[..., Version]) -> None:
+    rows = Equinox(Source.for_version(build := cut()), build.version).challenges()
     # Dream 5's reward is the game's "New Star Talent"; the talent's book route is that cloud.
     assert [(one["number"], one["reward"], one["talent"]) for one in rows if one["talent"]] == [
         (5, "New Star Talent", "Dreamer Damage")]

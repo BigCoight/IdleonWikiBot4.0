@@ -37,6 +37,8 @@ from idleonwikibot.core.wiki.sandbox_client import SandboxCalls
 #: How long a read may take. A wiki that is not answering is a reason to stop,
 #: not to wait.
 TIMEOUT = 30
+#: The post-expand include size past which the wiki stops expanding a page, in bytes.
+INCLUDE_CAP = 2_097_152
 
 #: How long a write may take. Longer, because a write is not the same request:
 #: a read asks for one page and a write hands one over, and the largest
@@ -421,6 +423,18 @@ class Wiki(FileCalls, SandboxCalls):
         if body.get("type") == "error":
             raise WikiError(f"{title}: {body.get('message', body)}")
         return str(body.get("print", "")) + str(body.get("return", ""))
+
+    def include_size(self, title: str, text: str) -> int:
+        """The post-expand include size ``text`` renders to as page ``title``, in
+        bytes, from the parser's limit report. The wiki stops expanding a page
+        at :data:`INCLUDE_CAP`. Saves nothing."""
+        body = self._call({
+            "action": "parse", "text": text, "title": title, "prop": "limitreportdata", "contentmodel": "wikitext",
+        }, post=True)
+        for one in body["parse"].get("limitreportdata", []):
+            if one.get("name") == "limitreport-postexpandincludesize":
+                return int(one["0"])
+        raise WikiError(f"{title}: the parser reported no include size")
 
     def log_in(self, username: str, password: str) -> None:
         """Log in with a bot password.

@@ -31,8 +31,8 @@ ODDS = [1, 0.2, 0.1, 0.05, 0.02, 0.01, 0.004, 0.001, 0.0005, 0.0003]
 
 
 @pytest.fixture(scope="module")
-def v122(extracted: Callable[..., Version]) -> Version:
-    return extracted("1.22")
+def v122(cut: Callable[..., Version]) -> Version:
+    return cut()
 
 
 def test_one_spice_gives_its_meal_and_the_one_its_index_names() -> None:

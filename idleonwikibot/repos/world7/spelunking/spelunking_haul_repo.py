@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.spelunking.haul import SpelunkingHaul
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import section_indexes
 from idleonwikibot.repos.places import Place
 
 #: Which entries of the ragged `Spelunky` array describe the drops. The game
 #: indexes all three by the same value -- the slot a player has chosen -- which
 #: is what says a name, a number and a colour belong to each other.
-NUMBERS, COLOURS, NAMES = 3, 4, 5
+NUMBERS, COLOURS, NAMES = section_indexes(
+    "Spelunky", "SpelunkingHaulNumbers", "SpelunkingHaulColours", "SpelunkingHaulNames"
+)
 
 #: How many slots a player fills. The game loops five when it draws them.
 SLOTS = 5

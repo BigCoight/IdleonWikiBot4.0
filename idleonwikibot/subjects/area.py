@@ -75,6 +75,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
             row["constellation"] = constellations[index]
         areas.append(row)
     names = worlds()
+    boxes = world_maps.boxes(source.version)
     return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "worlds": [
@@ -89,8 +90,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
             for world, file in world_maps.FILES.items()
         ],
         "nodes": {
-            "area": _glyph(world_maps.AREA),
-            "town": _glyph(world_maps.TOWN),
+            "area": _glyph(world_maps.AREA, boxes),
+            "town": _glyph(world_maps.TOWN, boxes),
             "constellation": {
                 "file": "Constellation %s.png",
                 "width": star_charts.FRAME,
@@ -101,8 +102,9 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     }
 
 
-def _glyph(glyph: world_maps.Glyph) -> dict[str, Any]:
-    return {"file": glyph.file, "width": glyph.box[2], "height": glyph.box[3]}
+def _glyph(glyph: world_maps.Glyph, boxes: dict[str, world_maps.Box]) -> dict[str, Any]:
+    _x, _y, width, height = boxes[glyph.character]
+    return {"file": glyph.file, "width": width, "height": height}
 
 
 def _constellation(key: str) -> str:
