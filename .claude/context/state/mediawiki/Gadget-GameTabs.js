@@ -139,7 +139,11 @@
 		panel.scrollIntoView();
 	}
 
+	// The hook remembers only its last firing, which may be a widget's own small piece of the
+	// page: every set on the page is set up, not only those inside $content. setUp skips a set
+	// already set up.
 	mw.hook( 'wikipage.content' ).add( function ( $content ) {
+		document.querySelectorAll( '.gt-tabs' ).forEach( setUp );
 		$content[ 0 ].querySelectorAll( '.gt-tabs' ).forEach( setUp );
 		follow();
 	} );

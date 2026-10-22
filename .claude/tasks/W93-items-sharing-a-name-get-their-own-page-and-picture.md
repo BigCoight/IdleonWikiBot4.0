@@ -19,6 +19,8 @@ The maintainer, 2026-10-22: the new Witch Hat page shows the wrong picture. 1.24
 - `ItemDisplay` links by name, so links to the new hat lead to the old hat's page.
 - The bot's picture index (`wiki-pictures`, `generated/exported/1.24/pictures.json`) matches `EquipmentHats145` to `Witch Hat.png` "by row name" without checking that the sprite is the same.
 
+- A second case, set up by the 1.24 update: `Halloween Pumpkin` is now the card page (`CardsY18`, with its drop table); the hat `EquipmentHats36`, item name "Halloween Pumpkin", moved to `Halloween Pumpkin (Hat)` and is pinned there. `{{ItemDisplay|Halloween Pumpkin}}` and the hat's picture still resolve by name, so they reach the card page and `Halloween Pumpkin.png`. `Halloween Grave` is a card page too (`CardsY25`); `Halloween Grave Card` and `Halloween Pumpkin Card` redirect to the card pages. The field must give `EquipmentHats36` the page `Halloween Pumpkin (Hat)` and `EquipmentHats145` the page `Witch Hat (Halloween 2026)`; an item whose name a card page or another kind of page holds is a shared name too.
+
 ## The work
 
 - An item whose display name another item also holds carries its own page and picture name in `Module:Item/data.json`. The infobox and `ItemDisplay` read them, falling back to the name for every other item. Which item keeps the plain name, and how the other's page is named (here "(Halloween 2026)"), is a rule drawn from the game: ask, shown on every shared name in 1.24, not only this one.
