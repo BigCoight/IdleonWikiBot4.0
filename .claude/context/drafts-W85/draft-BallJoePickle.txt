@@ -1,0 +1,5 @@
+{{ItemInfobox}}
+{{ItemSources}}
+{{ItemRecipe}}
+{{ItemSections}}
+{{ItemUsedIn}}

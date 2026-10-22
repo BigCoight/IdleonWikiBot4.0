@@ -89,6 +89,10 @@ class _locked:
             try:
                 LOCK.mkdir()
                 return
+            except PermissionError:
+                # Windows refuses to create a directory another thread or process is removing:
+                # the lock is still held for that instant.
+                time.sleep(0.05)
             except FileExistsError:
                 try:
                     if time.time() - LOCK.stat().st_mtime > STALE_LOCK:

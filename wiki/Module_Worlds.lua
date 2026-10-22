@@ -153,12 +153,35 @@ local function rows(area, notes, worshipNotes)
     return out
 end
 
+-- The characters each area's entrance waits for: a locked map's first exit
+-- (Module:PortalRequirements' `characters`) leads to its `characters_to`, or to
+-- its one exit. An exit back to the map itself leads nowhere and is no lock.
+local locked
+local function locks()
+    if locked then return locked end
+    locked = {}
+    for _, one in ipairs(T.rows('PortalRequirements', 'world')) do
+        local count = tonumber(one.characters)
+        local leads = {}
+        for _, lead in ipairs(one.leads or {}) do leads[#leads + 1] = lead end
+        local to = one.characters_to or (#leads == 1 and leads[1]) or nil
+        if count and count > 1 and to and to ~= one.area then locked[to] = count end
+    end
+    return locked
+end
+
 function p.area(frame)
     local asked = mw.text.trim(frame.args.Area or '')
     local found = Area.find(asked)
     local area = found and found.name or asked
     local notes, worshipNotes = loaded()
-    return frame:preprocess(table.concat(rows(area, notes, worshipNotes), '\n'))
+    local out = rows(area, notes, worshipNotes)
+    local count = locks()[area]
+    if count then
+        out[#out + 1] = "|-\n|colspan='3'|Portal Requirement must be met on the previous map with {{Numdisplay|" ..
+            count .. "}} characters to enter this map"
+    end
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 -- The notes that match no row of any area, and the lines the notes page could

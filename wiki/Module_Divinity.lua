@@ -7,6 +7,7 @@
 -- option.
 --
 -- An article draws a table with {{#invoke:Divinity|<table>}}. The tables: styles, offerings, links, blessings, divines (each god's links and blessing in one card).
+-- {{#invoke:Divinity|godRanks}} draws the bonuses God Rank scales as a list.
 
 local T = require('Module:GameTable')
 
@@ -125,4 +126,36 @@ layout.divines = {
     },
 }
 
-return T.subject('Divinity', layout)
+local p = T.subject('Divinity', layout)
+
+-- Every bonus the game scales by God Rank, one line each: where it comes from,
+-- then what each rank adds. A source the data names nowhere is Divinity's own.
+function p.godRanks(frame)
+    local out = {}
+    for _, one in ipairs(T.rows('Divinity', 'godRanks')) do
+        local per = (one.past or 0) > 0 and (' per God Rank above ' .. one.past) or ' per God Rank'
+        local says
+        if one.gods then
+            local gods = {}
+            for _, god in ipairs(one.gods) do gods[#gods + 1] = '[[' .. god .. ']]' end
+            says = '{1 + {{Numdisplay|' .. one.perRank .. '}}' .. per .. '}x higher Blessing bonus for ' ..
+                table.concat(gods, ', ')
+        elseif one.form == 'power' then
+            says = '{1 + its bonus}x ' .. one.stat .. per .. ', multiplied together'
+        elseif one.perRank then
+            says = '+{{Numdisplay|' .. one.perRank .. '}}% ' .. one.stat .. per
+        else
+            says = '+% ' .. one.stat .. per
+        end
+        local from = 'Innate'
+        if one.name then
+            from = one.system ~= one.name and ('[[' .. one.page .. '|' .. one.system .. ']]: ' .. one.name)
+                or ('[[' .. one.page .. '|' .. one.name .. ']]')
+        end
+        out[#out + 1] = '* ' .. from .. ' &ndash; ' .. says ..
+            (one.note and ('<br><small>' .. one.note .. '</small>') or '')
+    end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+return p

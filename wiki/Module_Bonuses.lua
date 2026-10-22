@@ -288,7 +288,12 @@ local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World
 local NOTED = 'Not yet read from the game'
 local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
     Account = 'Account Wide icon', [NOTED] = 'WikiIcon', [MECHANICS] = 'WikiIcon' }
-for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end
+-- The world icons are the game's pixels enlarged by whole pixels: drawn at their own size, they stay sharp.
+local NATIVE = {}
+for n = 1, 7 do
+    ICONS['World ' .. n] = 'World ' .. n .. ' Text Icon'
+    NATIVE['World ' .. n] = true
+end
 
 --- The columns with fixed widths: a family opening or closing leaves the table
 --- as wide as it was.
@@ -329,7 +334,8 @@ local function sectionRows(sections, title, width)
             toggles[#toggles + 1] = 'mw-customtoggle-' .. id
             one.line = ' class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id .. '"'
         end
-        local icon = section.icon and ('[[File:' .. section.icon .. '.png|24px|link=]] ') or ''
+        local icon = section.icon and
+            ('[[File:' .. section.icon .. '.png|' .. (NATIVE[section.label] and '' or '24px|') .. 'link=]] ') or ''
         out[#out + 1] = { raw = '|- class="' .. table.concat(toggles, ' ') .. '" style="cursor:pointer"\n' ..
             '| colspan="' .. width .. '" style="background-color:var(--base-1);font-weight:bold;' ..
             'text-align:left;padding:4px 10px" | ' .. icon .. section.label ..

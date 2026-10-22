@@ -20,6 +20,19 @@ bucket's own (``.35>this._DN3``, each item ``below`` a threshold, the last
 taking the rest up to the branch's ``upper`` bound) or a fresh one
 (``.08>c.randomFloat()``, each item at a ``chance`` of what is left).
 
+**Each bucket's draw** (``buckets``): a ball landing in bucket ``n`` runs the
+branch ``if ("a<n>" == this._TRIGGEREDtext)``, which draws once and walks a
+chain of thresholds, an ``if``/``else`` chain or a conditional chain::
+
+    this._DN3 = c.randomFloat(), .25 > this._DN3 ? (... "a7") : .31 > this._DN3 ? (... "a18") : ...
+
+Each reward named in the chain takes the draw from the threshold before it to
+its own (the last to 1), so its chance in that bucket is the code's, whatever
+the bucket's panel (``ArcadeRewardPossibilities``) says. A branch that only
+proceeds when a further condition holds (``.82 > this._DN3 && -1 == ...``) is
+read at its threshold. A bucket with no draw grants its reward outright, from
+0 to 1.
+
 What a branch does is read on its canonical tree: each grant is an assignment
 or a call a pattern matches.
 """
@@ -30,7 +43,7 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import matches, text_of
+from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
@@ -147,12 +160,115 @@ def _grant(before: list[Node]) -> dict[str, object]:
     return found
 
 
+#: A bucket's hit: ``"a4" == this._TRIGGEREDtext``, tested by an ``if`` (alone or last in its condition).
+HIT = (
+    "(binary_expression left: (string (string_fragment) @tier)"
+    ' right: (member_expression property: (property_identifier) @field) (#eq? @field "_TRIGGEREDtext")) @test'
+)
+#: A reward named: ``this._TRIGGEREDtext = "a7"``.
+NAMED = (
+    "(assignment_expression left: (member_expression property: (property_identifier) @field)"
+    ' right: (string (string_fragment) @id) (#eq? @field "_TRIGGEREDtext")) @named'
+)
+
+
+def _reward(said: str) -> bool:
+    return said[:1] == "a" and said[1:].isdigit()
+
+
+def _bare(node: Node | None) -> Node | None:
+    """``node`` without the parentheses, ``else`` or block of one statement around it."""
+    while node is not None and node.type in ("parenthesized_expression", "else_clause", "expression_statement")             and node.named_children:
+        node = node.named_children[0]
+    return node
+
+
+def _threshold(branch: Node) -> float | None:
+    """The draw a conditional or ``if`` takes its consequence below, or None."""
+    condition = _bare(branch.child_by_field_name("condition"))
+    if condition is not None and condition.type == "sequence_expression":
+        condition = _bare(condition.named_children[-1])
+    operator = condition.child_by_field_name("operator") if condition is not None else None
+    if condition is not None and operator is not None and text_of_bytes(operator) == "&&":
+        condition = _bare(condition.child_by_field_name("left"))
+    if condition is None:
+        return None
+    found = read_on(BELOW[0], canonical_of(condition), BELOW[1])
+    return float(found["at"]) if found else None
+
+
+def _first_draw(node: Node) -> Node | None:
+    """The first conditional or ``if`` under ``node``, in reading order, that draws."""
+    if node.type in ("ternary_expression", "if_statement") and _threshold(node) is not None:
+        return node
+    for child in node.named_children:
+        if (found := _first_draw(child)) is not None:
+            return found
+    return None
+
+
+def _last_named(node: Node | None, source: bytes) -> str | None:
+    """The last reward id ``node`` names: the one the player is shown."""
+    if node is None:
+        return None
+    named = [text_of(one["id"], source) for one in matches(node, NAMED)]
+    named = [one for one in named if _reward(one)]
+    return named[-1] if named else None
+
+
+def _draws(body: Node, source: bytes) -> list[dict[str, object]]:
+    """Each reward a bucket's branch grants, with the part of its draw it takes."""
+    branch = _first_draw(body)
+    if branch is None:
+        whole = _last_named(body, source)
+        return [{"reward": whole, "lower": 0.0, "upper": 1.0}] if whole else []
+    out: list[dict[str, object]] = []
+    lower = 0.0
+    while branch is not None and (upper := _threshold(branch)) is not None:
+        if (reward := _last_named(branch.child_by_field_name("consequence"), source)) is not None:
+            out.append({"reward": reward, "lower": lower, "upper": upper})
+        lower = upper
+        rest = _bare(branch.child_by_field_name("alternative"))
+        if rest is None:
+            break
+        if rest.type in ("ternary_expression", "if_statement") and _threshold(rest) is not None:
+            branch = rest
+            continue
+        if (reward := _last_named(rest, source)) is not None:
+            out.append({"reward": reward, "lower": lower, "upper": 1.0})
+        break
+    return out
+
+
+def _tested_by(test: Node) -> Node | None:
+    """The ``if`` whose condition ``test`` is, or None where something else tests it."""
+    at = test.parent
+    while at is not None and at.type in ("parenthesized_expression", "sequence_expression"):
+        if at.type == "sequence_expression" and at.named_children[-1] != test and _bare(at.named_children[-1]) != test:
+            return None
+        test, at = at, at.parent
+    return at if at is not None and at.type == "if_statement" and at.child_by_field_name("condition") == test else None
+
+
+def _buckets(event: Node, source: bytes) -> dict[str, list[dict[str, object]]]:
+    found: dict[str, list[dict[str, object]]] = {}
+    for one in matches(event, HIT):
+        said = text_of(one["tier"], source)
+        hit = _tested_by(one["test"])
+        if hit is not None and _reward(said) and said[1:] not in found:
+            body = hit.child_by_field_name("consequence")
+            if body is not None:
+                found[said[1:]] = _draws(body, source)
+    return {tier: draws for tier, draws in sorted(found.items(), key=lambda kv: int(kv[0])) if draws}
+
+
 def _portal_id(said: str) -> bool:
     return said[:1] == "d" and said[1:].isdigit()
 
 
 def read_arcade_grants(root: Node, source: bytes) -> Record:
-    """``{"grants": {"<reward id>": {"items", "slots", "currencies", "gems", "money", "placed", "portal"}}}``.
+    """``{"grants": {"<reward id>": {"items", "slots", "currencies", "gems", "money", "placed", "portal"}},
+    "buckets": {"<tier>": [{"reward", "lower", "upper"}]}}``.
 
     Raises:
         FactNotFound: If the grant event is not found once, or a reward id is
@@ -167,11 +283,7 @@ def read_arcade_grants(root: Node, source: bytes) -> Record:
     if len(events) != 1:
         raise FactNotFound(f"{GRANTS} is defined {len(events)} times, not once")
     grants: dict[str, dict[str, object]] = {}
-    for one in matches(
-        events[0],
-        "(assignment_expression left: (member_expression property: (property_identifier) @field)"
-        ' right: (string (string_fragment) @id) (#eq? @field "_TRIGGEREDtext")) @named',
-    ):
+    for one in matches(events[0], NAMED):
         reward = text_of(one["id"], source)
         if reward[:1] != "a" or not reward[1:].isdigit():
             continue
@@ -189,7 +301,8 @@ def read_arcade_grants(root: Node, source: bytes) -> Record:
             raise FactNotFound(f"reward {reward} hands out different items in different buckets")
     if not grants:
         raise FactNotFound(f"{GRANTS} names no reward it grants")
-    return {"grants": dict(sorted(grants.items(), key=lambda kv: int(kv[0][1:])))}
+    return {"grants": dict(sorted(grants.items(), key=lambda kv: int(kv[0][1:]))),
+            "buckets": _buckets(events[0], source)}
 
 
 class GrantedItem(Model):
@@ -216,10 +329,20 @@ class Grant(Model):
     gems: bool | None = None
 
 
+class Draw(Model):
+    """One reward of a bucket's draw: it is granted when the draw falls from ``lower`` to ``upper``."""
+
+    reward: str
+    lower: float
+    upper: float
+
+
 class ArcadeGrantsRecord(Model):
-    """The ``arcade_grants`` record: each reward's grant, by reward id."""
+    """The ``arcade_grants`` record: each reward's grant, by reward id, and each bucket's draw, by tier."""
 
     grants: dict[str, Grant]
+    #: None on a record read before the draws were.
+    buckets: dict[str, list[Draw]] | None = None
 
 
 ARCADE_GRANTS = Fact(

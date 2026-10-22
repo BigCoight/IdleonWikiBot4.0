@@ -89,6 +89,17 @@ def kill_time_notes(fact: KillTime, texts: Mapping[int, str]) -> dict[int, str]:
     return notes
 
 
+def panel_note(code: float, listed: float | None) -> str:
+    """The note for an Arcade reward whose bucket panel's chance is not what the bucket's code draws.
+
+    Both are fractions; ``listed`` is None where the panel does not list the reward.
+    """
+    draws = f"its code draws it at {code * 100:g}%"
+    if listed is None:
+        return f"The game's bucket panel does not list this reward; {draws}."
+    return f"The game's bucket panel shows {listed * 100:g}%; {draws}."
+
+
 def readout_note(shows: str) -> str:
     """The note for a screen's ``$`` that is the player's own figure, not a curve of the level."""
     return f"The game shows {shows} here."

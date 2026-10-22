@@ -37,6 +37,7 @@ from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
+from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.base import Repository
@@ -190,6 +191,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     bubbles: AlchemyBubbleRepo | None
     arcade_odds: ArcadeOddsRepo | None
     arcade_grants: ArcadeGrantFacts | None
+    arcade_draws: ArcadeBucketDrawRepo | None
     crossover: CrossoverRewardFacts | None
     nodes: SkillingNodeRepo | None
     critters: TrappingCritterRepo | None
@@ -507,7 +509,7 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     def _arcade(self, found: dict[str, list[ItemSource]]) -> None:
         if self.arcade_odds is not None and self.arcade_grants is not None:
-            rewards.arcade(self.arcade_odds, self.arcade_grants, found)
+            rewards.arcade(self.arcade_odds, self.arcade_grants, self.arcade_draws, found)
 
     def _crossover(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.crossover(self.crossover, found)

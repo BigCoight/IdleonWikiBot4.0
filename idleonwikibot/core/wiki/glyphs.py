@@ -55,6 +55,10 @@ class Glyph:
     file: str | None
     alt: str
     seen: str
+    #: Cut to what the glyph draws, without the font cell's margin.
+    trim: bool = False
+    #: Enlarged this many times, pixel by pixel.
+    scale: int = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,6 +116,11 @@ def _glyph(entry: dict[str, object]) -> Glyph:
         raise ValueError(f"{where}: give exactly one of text and file")
     if file is not None and not str(entry.get("alt", "")):
         raise ValueError(f"{where}: an icon needs alt text")
+    scale = entry.get("scale", 1)
+    if not isinstance(scale, int) or isinstance(scale, bool) or scale < 1:
+        raise ValueError(f"{where}: scale is a whole number from 1, not {scale!r}")
+    if file is None and ("scale" in entry or "trim" in entry):
+        raise ValueError(f"{where}: scale and trim shape an icon's file; a text glyph has none")
     character = str(entry["character"])
     if len(character) != 1:
         raise ValueError(f"{where}: one character, not {len(character)}")
@@ -122,6 +131,8 @@ def _glyph(entry: dict[str, object]) -> Glyph:
         file=None if file is None else str(file),
         alt=str(entry.get("alt", "")),
         seen=_seen(entry),
+        trim=bool(entry.get("trim", False)),
+        scale=scale,
     )
 
 
@@ -182,7 +193,7 @@ def pictures(images: ImageIndex, repo: FontGlyphRepo) -> list[Picture]:
             continue
         glyph = _glyph_of(repo, one.font, one.character)
         page = _page(images, glyph.page)
-        cut = page.crop((glyph.x, glyph.y, glyph.x + glyph.width, glyph.y + glyph.height))
+        cut = shaped(page.crop((glyph.x, glyph.y, glyph.x + glyph.width, glyph.y + glyph.height)), one)
         how = f"the character {one.character} (U+{ord(one.character):04X}) of font {one.font}"
         out.append(Picture(one.file, _png(cut), (glyph.page,), how, _SOURCE))
     for whole in rules().wholes:
@@ -191,6 +202,15 @@ def pictures(images: ImageIndex, repo: FontGlyphRepo) -> list[Picture]:
         how = f"the text {whole.text} written in font {whole.font}, composed as the screen draws it"
         out.append(Picture(whole.file, _png(compose(page, glyphs)), (glyphs[0].page,), how, _SOURCE))
     return out
+
+
+def shaped(cut: Image.Image, rule: Glyph) -> Image.Image:
+    """``cut`` trimmed to what it draws and enlarged by whole pixels, as ``rule`` asks."""
+    if rule.trim and (box := cut.getbbox()) is not None:
+        cut = cut.crop(box)
+    if rule.scale > 1:
+        cut = cut.resize((cut.width * rule.scale, cut.height * rule.scale), Image.Resampling.NEAREST)
+    return cut
 
 
 #: What every glyph picture's upload summary says it came from.

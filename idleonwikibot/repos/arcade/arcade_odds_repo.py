@@ -6,8 +6,8 @@ from typing import Any
 
 from idleonwikibot.facts.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
 from idleonwikibot.models.arcade.arcade_odds import ArcadeOdds
+from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
-from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.places import Place
 
@@ -101,7 +101,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
     """
     place = Place("Arcade")
 
-    rewards: ArcadeRewardRepo
+    draws: ArcadeBucketDrawRepo
     grants: ArcadeGrantFacts
 
     def build(self) -> None:
@@ -109,7 +109,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
         if ball is None:
             return
         tiers: dict[int, list[Any]] = {}
-        for one in self.rewards.as_list:
+        for one in self.draws.as_list:
             tiers.setdefault(int(one.tier), []).append(one)
         size = max(tiers) + 1
         grant = self.grants.by_key
@@ -117,12 +117,12 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
         spawn = [[0.0] * size for _ in range(size)]
         for tier, rewards in tiers.items():
             for one in rewards:
-                given = grant.get(str(one.id))
+                given = grant.get(str(one.reward))
                 portal = given.portal if given is not None else None
                 if portal:
                     for bucket, chance in gates[int(portal[1:])].items():
                         if bucket is not None:
-                            spawn[tier][bucket] += float(one.chance) / 100 * chance
+                            spawn[tier][bucket] += float(one.chance) * chance
         jackpot = ball.jackpot
         last = int(ball.edges[-1].bucket[1:])
         for gate, share in ((jackpot.gate, 1 - jackpot.other_gate_chance),
@@ -135,16 +135,16 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
         totals: dict[tuple[str, str | None], float] = {}
         for tier, rewards in tiers.items():
             for one in rewards:
-                given = grant.get(str(one.id))
+                given = grant.get(str(one.reward))
                 if given is not None and given.portal:
                     continue
-                chance = float(one.chance) / 100
+                chance = float(one.chance)
                 if given is not None and given.items:
                     for grant_item, share in zip(given.items, given.shares(chance), strict=True):
-                        named: tuple[str, str | None] = (str(one.id), grant_item.item)
+                        named: tuple[str, str | None] = (str(one.reward), grant_item.item)
                         totals[named] = totals.get(named, 0.0) + balls[tier] * chance * share
                 else:
-                    plain: tuple[str, str | None] = (str(one.id), None)
+                    plain: tuple[str, str | None] = (str(one.reward), None)
                     totals[plain] = totals.get(plain, 0.0) + balls[tier] * chance
         for (reward, item), per_launch in totals.items():
             self.add(f"{reward}:{item}" if item else reward, ArcadeOdds(reward=reward, item=item, per_launch=per_launch))
