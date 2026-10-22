@@ -66,6 +66,7 @@ FOLDER_OF: dict[str, str] = {
     "export_differences": "names",
     "item_routes": "names",
     "logic_ids": "names",
+    "rule_directions": "names",
     "logic_inputs": "names",
     "logic_kinds": "names",
     "logic_names": "names",
