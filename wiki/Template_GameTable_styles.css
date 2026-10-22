@@ -793,3 +793,9 @@
 .gt-section-lead {
 	padding: 8px 12px 4px;
 }
+
+/* A closed tab stays findable: the skin's [hidden] { display: none } would
+   take it from the browser's find, which hidden="until-found" lets in. */
+.gt-tabs .gt-tab-panel[hidden="until-found"] {
+	display: block;
+}
