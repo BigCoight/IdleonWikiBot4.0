@@ -12,6 +12,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Category:Pages with GameTable tabs",
+  "revid": 105328,
+  "summary": "Category that loads the GameTabs gadget",
+  "how": "created by the bot"
+ },
+ {
   "title": "Celebration Gown",
   "revid": 104819,
   "summary": "A page for an item new in the game",
@@ -69,6 +75,12 @@
   "title": "Luminous Menagerie",
   "revid": 104706,
   "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "MediaWiki:Gadget-GameTabs.js",
+  "revid": 105326,
+  "summary": "Tabs for GameTable: one panel at a time, links to a tab by its name, the browser's find opens a hidden tab, Show all",
   "how": "created by the bot"
  },
  {
@@ -360,6 +372,12 @@
   "how": "named in .claude/changes/W26-cards.md"
  },
  {
+  "title": "Module:GameTable/sandbox/Tabs",
+  "revid": 105329,
+  "summary": "GameTable draft: tabs",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gaming/doc",
   "revid": 103501,
   "summary": "What this module is, and where its help is",
@@ -390,9 +408,27 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemBox/sandbox",
+  "revid": 105282,
+  "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemDetails/sandbox",
   "revid": 104161,
   "summary": "Sandbox draft: item tooltip recipe, sources and card tiers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemRecipeTable/sandbox",
+  "revid": 105330,
+  "summary": "Item recipe draft: a section box holding Tree and Totals tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemSources/sandbox",
+  "revid": 105331,
+  "summary": "Item sources draft: the table in a section box",
   "how": "created by the bot"
  },
  {
@@ -525,6 +561,18 @@
   "title": "Module:Menagerie/doc",
   "revid": 104699,
   "summary": "Luminous Menagerie tables: documentation",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox",
+  "revid": 105403,
+  "summary": "Menagerie draft: the rank box from GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox/data.json",
+  "revid": 105402,
+  "summary": "Menagerie data draft: the rank table's box",
   "how": "created by the bot"
  },
  {
@@ -1044,6 +1092,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Infobox/styles.css",
+  "revid": 105283,
+  "summary": "Infobox look draft, in the frame of the section boxes and cards",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
@@ -1107,6 +1161,24 @@
   "title": "Template:TOC/styles/sandbox",
   "revid": 103694,
   "summary": "Draft: styles for a placed table of contents",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box",
+  "revid": 105344,
+  "summary": "Tab Box: opens a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box/End",
+  "revid": 105346,
+  "summary": "Tab Box: closes a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box/Tab",
+  "revid": 105345,
+  "summary": "Tab Box: one tab's panel",
   "how": "created by the bot"
  },
  {
@@ -1752,6 +1824,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Infobox Look",
+  "revid": 105284,
+  "summary": "Item infobox: today's beside the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Tabs",
+  "revid": 105332,
+  "summary": "Item page sections with tabs: the proposed look",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Item Used In",
   "revid": 103787,
   "summary": "Draft: entries written on an item page after its Used in cards",
@@ -1797,6 +1881,12 @@
   "title": "User:BigCoight/sandbox/Max Level/Divinity",
   "revid": 104921,
   "summary": "Max Level draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Menagerie Ranks",
+  "revid": 105404,
+  "summary": "Menagerie rank box: the proposed look",
   "how": "created by the bot"
  },
  {
@@ -2148,6 +2238,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Tab Box",
+  "revid": 105337,
+  "summary": "Tab Box draft: opens a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box/End",
+  "revid": 105339,
+  "summary": "Tab Box draft: closes a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box/Tab",
+  "revid": 105338,
+  "summary": "Tab Box draft: one tab's panel",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Tooltip Marks",
   "revid": 104159,
   "summary": "Item tooltip and ribbon text drafts",
@@ -2250,111 +2358,9 @@
   "how": "created by the bot"
  },
  {
-  "title": "Category:Pages with GameTable tabs",
-  "revid": 105328,
-  "summary": "Category that loads the GameTabs gadget",
-  "how": "created by the bot"
- },
- {
-  "title": "MediaWiki:Gadget-GameTabs.js",
-  "revid": 105326,
-  "summary": "Tabs for GameTable: one panel at a time, links to a tab by its name, the browser's find opens a hidden tab, Show all",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:GameTable/sandbox/Tabs",
-  "revid": 105329,
-  "summary": "GameTable draft: tabs",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:ItemBox/sandbox",
-  "revid": 105282,
-  "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:ItemRecipeTable/sandbox",
-  "revid": 105330,
-  "summary": "Item recipe draft: a section box holding Tree and Totals tabs",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:ItemSources/sandbox",
-  "revid": 105331,
-  "summary": "Item sources draft: the table in a section box",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Menagerie/sandbox",
-  "revid": 105403,
-  "summary": "Menagerie draft: the rank box from GameTable",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Menagerie/sandbox/data.json",
-  "revid": 105402,
-  "summary": "Menagerie data draft: the rank table's box",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Infobox/styles.css",
-  "revid": 105283,
-  "summary": "Infobox look draft, in the frame of the section boxes and cards",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Tab Box",
-  "revid": 105344,
-  "summary": "Tab Box: opens a set of tabs",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Tab Box/End",
-  "revid": 105346,
-  "summary": "Tab Box: closes a set of tabs",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Tab Box/Tab",
-  "revid": 105345,
-  "summary": "Tab Box: one tab's panel",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Infobox Look",
-  "revid": 105284,
-  "summary": "Item infobox: today's beside the proposed look",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Item Tabs",
-  "revid": 105332,
-  "summary": "Item page sections with tabs: the proposed look",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Menagerie Ranks",
-  "revid": 105404,
-  "summary": "Menagerie rank box: the proposed look",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Tab Box",
-  "revid": 105337,
-  "summary": "Tab Box draft: opens a set of tabs",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Tab Box/End",
-  "revid": 105339,
-  "summary": "Tab Box draft: closes a set of tabs",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Tab Box/Tab",
-  "revid": 105338,
-  "summary": "Tab Box draft: one tab's panel",
+  "title": "Witch Hat (Halloween 2026)",
+  "revid": 105545,
+  "summary": "The Witch Hat added in 1.24 for Halloween 2026",
   "how": "created by the bot"
  }
 ]
