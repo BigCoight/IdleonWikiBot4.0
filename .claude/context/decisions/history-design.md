@@ -53,7 +53,7 @@ Sandbox (all drawn by `Module:History/sandbox` from 1.21–1.23 data): `User:Big
 
 ## 3. Compacting: latest changes on a system's article, every build on its subpage
 
-Every system page has a History subpage (`<page>/History`, holding `{{History|page=<page>}}`), and its article shows only each table's latest change (§2). The room measurement below stays as the guard for an article whose latest changes alone would not fit: such an article draws its newest build only (the `subpage` mark).
+Every system page has a History subpage (`<page>/History`, holding `{{History|page=<page>}}`), and its article shows only each table's latest change (§2). The room measurement below remains in the prototype (`rooms`, the index's `subpage` mark) but the drawing no longer acts on it: an article showing latest changes only stayed far inside its room on every page measured. W84 keeps the measurement as a check at each update and, where an article's latest changes alone would pass its room, the rule for that case is the maintainer's to set.
 
 
 - **A system page's room** is the 2,097,152-byte include cap, less what the article renders without its History call, less a 50,000-byte margin. It is measured on the article the system is drawn on (an `action=parse` limit report, nothing saved).
