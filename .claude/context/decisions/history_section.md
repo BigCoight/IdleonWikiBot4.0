@@ -62,9 +62,9 @@ A field holding a list (drops, rewards, costs) on a changed row is drawn as Adde
 
 - **Why** (the maintainer, on Magni Pufferfin's 1.23 drops): a changed chance and a new drop drawn alike under numbered lines read as one change. Places and raw `1x10^-8` text break the rule that a line shows only what a player cares about, and the guide's chance rule.
 
-## 14. A footer starts below the infobox
+## 14. A footer sits beside the infobox
 
-`.cl-history { clear: both; }`: on the card page the footer's boxes ran under the floated infobox.
+`.cl-history { display: flow-root; }`: the footer sits to the left of a floated infobox, narrowed by it, as the cards' block does. On the card page its boxes first ran under the infobox; `clear: both` then pushed the whole footer below it, leaving its heading over an empty gap, which the maintainer refused ("this should float to the left").
 
 ## 15. An entity is its kind and its key, never its name
 

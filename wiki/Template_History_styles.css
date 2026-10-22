@@ -2,9 +2,10 @@
    a row's narrow fields flow several to a line, a group of fields keeps a line
    of its own, and narrow rows sit several to a line in the table's grid. */
 
-/* A footer starts below a page's floated infobox, at the page's full width. */
+/* A footer sits beside a page's floated infobox, to its left and narrowed by
+   it, never under it: its own block formatting context, as the cards' block. */
 .cl-history {
-	clear: both;
+	display: flow-root;
 }
 
 .cl-history .cl-row {

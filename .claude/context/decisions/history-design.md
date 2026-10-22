@@ -46,7 +46,7 @@ Sandbox (all drawn by `Module:History/sandbox` from 1.21–1.23 data): `User:Big
   - rows sit in a grid, several to a line where narrow; a row whose longest line, as read, passes 60 characters takes the full width;
   - inside a row, narrow fields flow several to a line, and a group of fields keeps its own line;
   - one column at 375 px, nothing scrolls sideways.
-- **The footer clears floats**, so it starts below a floated infobox.
+- **The footer sits beside a floated infobox**, to its left and narrowed by it (`display: flow-root`), never under it and never pushed below it.
 - **Each build ends with `Every change in <build>`**, linking `Changelog/<build>`.
 - **`Introduced: <build>`** (linked) or `Introduced: before 1.00` closes an entity's History. An entity that never changed shows its History with the Introduced line only. A page with nothing recorded shows no section.
 
