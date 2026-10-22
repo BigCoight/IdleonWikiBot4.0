@@ -98,3 +98,10 @@ Superseding the per-build links of decision 16: where a system's whole History d
 A system whose title redirects (`Deathnote` to `Death Note`, `Royal Armory` to `Royal_Guardian#The Royal Armory`) is filed under the article the redirect names, resolved by `wiki-changes` when it measures rooms; systems sharing an article, and an entity and a system sharing a title, are merged into the one footer, drawn at the article's foot. An article holds one call: a system's article that is also an entity's takes the entity's call. A redirect to a page that is not an article (`NPCs` to `Category:NPC`) leads nowhere and the system has no footer.
 
 - **Why** (the maintainer): "always the article foot"; "One history per page. Need to merge them."
+
+## 20. A system page shows each table's latest change; its subpage holds every build
+
+A system's article draws, for each changed table, only that table's most recent change, and links `<page>/History`, which draws every build. Every system page gets the subpage, replacing the room rule's subpage-only-where-it-does-not-fit (decision 17). Entity pages (items, enemies, NPCs) keep their full History in place. Two forms are on the sandbox for the maintainer's choice, on Spelunking, Gaming, Gem Shop and Sushi Station: each table under its own head naming the build (`Upgrade — 1.23`), or the latest changes grouped under their builds.
+
+- **Why** (the maintainer): "Last update on the main page for each table then a subpage for all changes going back. Unless it's an item, then they can have the full history."
+- **NPC pages get their full History too** (the maintainer): an `npc` kind, the rows of repositories keyed by the NPC's name (`NpcRepo`), declared on those repositories. The sandbox draws Wavey Wayne and Jelly (whose page also holds Jelly Operation's History, merged).
