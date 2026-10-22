@@ -3,6 +3,8 @@ and how a row reads."""
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from idleonwikibot.core.diff.changelog import ABSENT, FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.wiki import changelog_page as cp
@@ -272,3 +274,14 @@ def test_a_combined_repository_is_held_by_its_sources_problems() -> None:
     held = cp.held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
     assert "ClamworksUpgrade" in held
     assert "clamworks_fills" in held["ClamworksUpgrade"]
+
+
+def test_a_split_build_sends_its_contents_and_one_page_per_area(tmp_path: Path) -> None:
+    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    assert [title for title, _ in cp.written(tmp_path, "1.05")] == [cp.data_title("1.05"), cp.page_title("1.05")]
+    cp.split(tmp_path, ["World 7", "Items"])
+    sent = dict(cp.written(tmp_path, "1.05"))
+    assert sent[cp.page_title("1.05")].strip() == "{{#invoke:Changelog|build|1.05|areas=pages}}"
+    assert sent["Changelog/1.05/Areas/Items"].strip() == "{{#invoke:Changelog|build|1.05|area=Items}}"
+    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    assert len(cp.written(tmp_path, "1.05")) == 2

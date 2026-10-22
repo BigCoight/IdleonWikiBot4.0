@@ -67,3 +67,14 @@ A re-derived capture is served only while a fingerprint of the deriving code (mo
 ## 13. Old subpages are listed for deletion
 
 Once a build's nested page is live, `Changelog/<build>`'s per-repository subpages are listed for the maintainer to delete, each whose last editor is not the bot marked. No link is re-pointed: nothing outside `Changelog/` links to them (measured 2026-10-22: 0 of 861) (the maintainer, 2026-10-22).
+
+## 14. A build page too large for the include cap is split by area
+
+A build page whose render passes 1,500,000 bytes post-expand (`changelog_page.SPLIT_AT`, measured by `wiki-changes` with nothing saved) is drawn as one page per area, `Changelog/<build>/Areas/<area>` (`{{#invoke:Changelog|build|<build>|area=<area>}}`), and `Changelog/<build>` draws the contents and the new-on-this-build cards linking to them (`areas=pages`). Every row is kept (the maintainer, 2026-10-23).
+
+- Measured over the 56 pairs: only 1.05 passes (828,101 data bytes; its render stops at the 2,097,152-byte cap). The next largest renders 925,906 bytes (1.20).
+- **Why `Areas/`**: an area page at `Changelog/1.05/Items` would land on an old per-repository subpage of that name.
+
+## 15. A build with no published change has a page saying so
+
+16 of the 56 builds change nothing the changelog publishes (1.00b, 1.00c, 1.01a, 1.03a–c, 1.04a, 1.12a, 1.14a, 1.17a, 1.17b, 1.18a, 1.18c, 1.19b, 1.20a, 1.23b). Each gets `Changelog/<build>`, which says the build changed nothing the changelog publishes, so every archived build has a page (the maintainer, 2026-10-23).

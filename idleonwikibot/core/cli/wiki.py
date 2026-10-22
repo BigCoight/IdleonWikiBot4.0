@@ -353,8 +353,14 @@ def _pictures_for(label: str, order: list[str], exported_root: Path) -> PictureI
     return None
 
 
-def _draw(stored: changelog_store.Stored, order: list[str], exported_root: Path) -> Path:
-    """Draw one build's page from its stored change into the build's changelog tree."""
+def _draw(
+    stored: changelog_store.Stored, order: list[str], exported_root: Path, wiki: Wiki | None = None
+) -> Path:
+    """Draw one build's page from its stored change into the build's changelog tree.
+
+    With ``wiki``, the page's render is measured (nothing saved) and a page past
+    :data:`changelog_page.SPLIT_AT` is split by area.
+    """
     root = folder_of(exported_root / stored.new, Tree.CHANGES)
     # **Cleared before writing, not swept afterwards.** The tree is named for
     # the newer build alone, so every comparison ending at this version writes
@@ -366,6 +372,13 @@ def _draw(stored: changelog_store.Stored, order: list[str], exported_root: Path)
     built = changelog_store.draw(stored, _pictures_for(stored.new, order, exported_root))
     path = changelog_page.write(root, built)
     print(f"{stored.old} -> {stored.new}: {built.tables} tables -> {path}")
+    if wiki is not None:
+        size = changelog_page.rendered_size(wiki, stored.new, path.read_text(encoding="utf-8"))
+        print(f"  renders {size:,} bytes post-expand")
+        if size > changelog_page.SPLIT_AT:
+            areas = [area["name"] for area in built.page["areas"]]
+            changelog_page.split(root, areas)
+            print(f"  SPLIT by area: past {changelog_page.SPLIT_AT:,} bytes, drawn as {len(areas)} area pages")
     print(f"  compared using {stored.mode}")
     if cleared:
         print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
@@ -412,7 +425,7 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     except (KeyError, ValueError, CannotRederive) as error:
         return fail(error)
     order = [entry.label for entry in archive.in_build_order()]
-    root = _draw(stored, order, args.exported_root)
+    root = _draw(stored, order, args.exported_root, None if args.offline else Wiki(api_for(args.api)))
     if (code := _history(archive, new, root, args)) != 0:
         return code
     print(f"  {changelog_page.data_title(new.label)} and {changelog_page.page_title(new.label)}")
@@ -453,8 +466,9 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
             return fail(f"{old.label} -> {new.label}: {error}")
         print(f"  compared and stored in {time.monotonic() - began:.0f} s")
     root = None
+    wiki = None if args.offline else Wiki(api_for(args.api))
     for one in stored:
-        root = _draw(one, order, args.exported_root)
+        root = _draw(one, order, args.exported_root, wiki)
     if root is None:
         return fail("no pair to draw")
     return _history(archive, archive.by_label(stored[-1].new), root, args)

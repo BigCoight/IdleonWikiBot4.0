@@ -69,6 +69,7 @@ from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changes, curves, numbers
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
 from idleonwikibot.repos import overrides, places
@@ -113,6 +114,39 @@ def data_title(build: str) -> str:
 def page_text(build: str) -> str:
     """The build's page, whole: one module call."""
     return changes.hub_text(build)
+
+
+#: A build page whose render passes this many bytes is split by area (the
+#: maintainer, 2026-10-23): under the 2,097,152-byte include cap with room
+#: for the skin and an editor's additions.
+SPLIT_AT = 1_500_000
+
+#: Where a written changelog tree records the areas of a build split by area.
+SPLIT_FILE = "split.json"
+
+
+def area_title(build: str, area: str) -> str:
+    """One area's page of a split build: ``Changelog/1.05/Areas/World 7``."""
+    return f"{page_title(build)}/Areas/{area}"
+
+
+def split_text(build: str) -> str:
+    """A split build's page: its contents and new-on-this-build cards, linking to the area pages."""
+    return f"{{{{#invoke:{MODULE}|build|{build}|areas=pages}}}}\n"
+
+
+def area_text(build: str, area: str) -> str:
+    return f"{{{{#invoke:{MODULE}|build|{build}|area={area}}}}}\n"
+
+
+def rendered_size(wiki: Wiki, build: str, data: str) -> int:
+    """The build page's post-expand bytes with ``data`` as its data page. Saves nothing."""
+    return wiki.include_size(page_title(build), page_text(build), data_title(build), data, "json")
+
+
+def split(root: Path, areas: list[str]) -> None:
+    """Record that the tree's build is drawn one page per area."""
+    (root / SPLIT_FILE).write_text(json.dumps(areas, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 # ----------------------------------------------------------------------
@@ -749,8 +783,13 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
 
 
 def write(root: Path, built: Built) -> Path:
-    """The data page and the held repositories, into a changelog tree."""
+    """The data page and the held repositories, into a changelog tree.
+
+    A split an earlier run recorded is removed: whether this page splits is
+    measured again.
+    """
     root.mkdir(parents=True, exist_ok=True)
+    (root / SPLIT_FILE).unlink(missing_ok=True)
     (root / HELD_FILE).write_text(json.dumps(built.held, indent=1) + "\n", encoding="utf-8", newline="\n")
     path = root / DATA_FILE
     path.write_text(json.dumps(built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -758,11 +797,23 @@ def write(root: Path, built: Built) -> Path:
 
 
 def written(root: Path, build: str) -> list[tuple[str, str]]:
-    """What a changelog tree sends, in order: the data page, then the page drawing it."""
+    """What a changelog tree sends, in order: the data page, then the pages drawing it.
+
+    A build split by area (:data:`SPLIT_FILE`) sends its contents page and one
+    page per area.
+    """
     path = root / DATA_FILE
     if not path.is_file():
         return []
-    return [(data_title(build), path.read_text(encoding="utf-8")), (page_title(build), page_text(build))]
+    data = [(data_title(build), path.read_text(encoding="utf-8"))]
+    areas = root / SPLIT_FILE
+    if not areas.is_file():
+        return [*data, (page_title(build), page_text(build))]
+    return [
+        *data,
+        (page_title(build), split_text(build)),
+        *((area_title(build, one), area_text(build, one)) for one in json.loads(areas.read_text(encoding="utf-8"))),
+    ]
 
 
 def held_written(root: Path) -> dict[str, str]:

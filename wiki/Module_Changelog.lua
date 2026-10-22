@@ -321,16 +321,17 @@ local function arrivals(area, item, parent_arrived, found, level)
 end
 
 -- The contents at the top of the page: areas in newspaper columns, each a list
--- of its systems with their counts.
-local function contents(picker, index)
+-- of its systems with their counts. ``link`` turns an area and an anchor into
+-- a link target: the page itself, or the area's own page on a split build.
+local function contents(picker, index, link)
 	picker:addClass('cl-columns')
 	for _, area in ipairs(index) do
 		local block = picker:tag('div'):addClass('cl-column-area')
-		block:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
+		block:tag('div'):addClass('cl-group-head'):wikitext('[[' .. link(area.name, area.id) .. '|' .. area.name .. ']]')
 		for _, one in ipairs(area.systems) do
 			local line = block:tag('div'):addClass('cl-line')
 			local name = line:tag('span'):addClass('cl-line-name')
-			name:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+			name:wikitext('[[' .. link(area.name, one.id) .. '|' .. one.name .. ']]')
 			if one.arrived then
 				badge(name, 'NEW')
 			end
@@ -339,25 +340,51 @@ local function contents(picker, index)
 	end
 end
 
+-- A build's page. ``area=<name>`` draws that area alone (a split build's area
+-- page); ``areas=pages`` draws the contents and the new-on-this-build cards
+-- only, each linking to its area's page (``Changelog/<build>/Areas/<area>``). A build
+-- too large for one page under the include cap is split this way.
 function p.build(frame)
 	local build = mw.text.trim(frame.args[1] or '')
+	local only = mw.text.trim(frame.args.area or '')
+	local paged = mw.text.trim(frame.args.areas or '') == 'pages'
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
+	local function link(area, id)
+		return paged and ('Changelog/' .. build .. '/Areas/' .. area .. '#' .. id) or ('#' .. id)
+	end
 	local root = mw.html.create('div'):addClass('cl-page')
-	root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
+	if only ~= '' then
+		root:tag('p'):wikitext('What the game changed in ' .. only .. ' from ' .. data.old .. ' to ' .. data.new
+			.. '. Every area: [[Changelog/' .. build .. ']].')
+	else
+		root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
+	end
+	if count(data.areas) == 0 then
+		root:tag('p'):wikitext('This build changed nothing the changelog publishes.')
+	end
 	local news = root:tag('div'):addClass('cl-arrivals')
 	local picker = root:tag('div'):addClass('cl-picker')
 	local found = {}
 	local index = {}
+	local areas = {}
 	for _, area in ipairs(data.areas) do
+		if only == '' or area.name == only then
+			table.insert(areas, area)
+		end
+	end
+	for _, area in ipairs(areas) do
 		local id = anchor(area.name)
-		local box = root:tag('div'):addClass('cl-area mw-collapsible'):attr('id', id)
+		-- A contents-only page draws no area: its box is never shown.
+		local box = (paged and mw.html.create('div') or root:tag('div')):addClass('cl-area mw-collapsible'):attr('id', id)
 		local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 		local content = box:tag('div'):addClass('mw-collapsible-content')
 		local listed = { name = area.name, id = id, systems = {}, new = 0, changed = 0, removed = 0 }
 		local tables = 0
 		for _, system in ipairs(area.systems) do
 			local item = { node = system }
-			if system.name == area.name then
+			if paged then
+				-- The contents page counts the rows; the area pages draw them.
+			elseif system.name == area.name then
 				-- A system named as its area (Items, Cards) is the area itself.
 				for _, kid in ipairs(children(system)) do
 					draw(content, area.name, kid, kid.table and kid.table.name or kid.node.name, false, level_of(kid, true))
@@ -379,12 +406,14 @@ function p.build(frame)
 		local said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. tables_said(tables)
 		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(listed.new, listed.changed, listed.removed))
 	end
-	contents(picker, index)
+	if only == '' then
+		contents(picker, index, link)
+	end
 	if #found > 0 then
 		news:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')
 		for _, one in ipairs(found) do
 			local card = news:tag('div'):addClass('cl-card cl-card-arrived')
-			card:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+			card:wikitext('[[' .. link(one.area, one.id) .. '|' .. one.name .. ']]')
 			badge(card, one.said)
 			card:tag('div'):addClass('cl-count'):wikitext(one.area .. ' · ' .. counted(tally(one.item)))
 		end

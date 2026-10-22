@@ -449,13 +449,21 @@ class Wiki(FileCalls, SandboxCalls):
             raise WikiError(f"{title}: {body.get('message', body)}")
         return str(body.get("print", "")) + str(body.get("return", ""))
 
-    def include_size(self, title: str, text: str) -> int:
+    def include_size(
+        self, title: str, text: str, swapped: str = "", swapped_text: str = "", model: str = ""
+    ) -> int:
         """The post-expand include size ``text`` renders to as page ``title``, in
         bytes, from the parser's limit report. The wiki stops expanding a page
-        at :data:`INCLUDE_CAP`. Saves nothing."""
-        body = self._call({
+        at :data:`INCLUDE_CAP`. With ``swapped``, rendered as though that page's
+        text were ``swapped_text`` (TemplateSandbox, as :meth:`rendered_with`).
+        Saves nothing."""
+        query = {
             "action": "parse", "text": text, "title": title, "prop": "limitreportdata", "contentmodel": "wikitext",
-        }, post=True)
+        }
+        if swapped:
+            query |= {"templatesandboxtitle": swapped, "templatesandboxtext": swapped_text,
+                      "templatesandboxcontentmodel": model}
+        body = self._call(query, post=True)
         for one in body["parse"].get("limitreportdata", []):
             if one.get("name") == "limitreport-postexpandincludesize":
                 return int(one["0"])
