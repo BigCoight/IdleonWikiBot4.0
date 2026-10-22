@@ -292,3 +292,9 @@ def test_an_early_access_build_is_titled_ea() -> None:
     assert cp.data_title("2021-04-02") == "Module:Changelog/EA 2021-04-02/data.json"
     assert cp.page_text("O2.41").strip() == "{{#invoke:Changelog|build|EA2.41}}"
     assert cp.page_title("1.20d") == "Changelog/1.20d"
+
+
+def test_a_table_the_older_build_could_not_build_is_held_not_new() -> None:
+    problem = {"CardRepo": ["CardRepo: could not be built on this build: KeyError: 'x'"]}
+    held = cp.held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
+    assert "could not be built" in held["CardRepo"]

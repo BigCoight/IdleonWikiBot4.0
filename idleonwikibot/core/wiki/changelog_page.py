@@ -64,6 +64,7 @@ from idleonwikibot.core.diff.changelog import (
 from idleonwikibot.core.diff.data import ExportDiff, RepoDiff
 from idleonwikibot.core.diff.presentation import style_for, words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
+from idleonwikibot.core.export.parts import UNBUILT
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.store.archive import ArchivedVersion
@@ -83,7 +84,7 @@ MODULE = changes.MODULE
 #: A problem that means the repository's rows are not the game's: a code fact
 #: the extract stage could not read, a rule reading a value nothing binds, or
 #: any refused read a repository reported for a row.
-BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}")
+BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}|{UNBUILT}")
 
 #: A code fact a build could not read, named in a repository's problem.
 UNREAD_FACT = re.compile(r"(\w+) is not in _customblocks")
@@ -423,7 +424,11 @@ def held(
             found[name] = f"builds no rows on {new_label}"
             continue
         sides = [(new_label, new_problems)]
-        if old_rows.get(name):
+        # A table the older build could not build at all has no rows there, and
+        # is still not new: it is held, never drawn as arriving.
+        if old_rows.get(name) or any(
+            UNBUILT in one for repo in (name, *joined.get(name, ())) for one in old_problems.get(repo, ())
+        ):
             sides.insert(0, (old_label, old_problems))
         for label, problems in sides:
             own = [*problems.get(name, ()), *(one for source in joined.get(name, ()) for one in problems.get(source, ()))]

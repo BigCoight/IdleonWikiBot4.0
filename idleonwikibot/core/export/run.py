@@ -180,6 +180,7 @@ def export_all(
         result = results[repo_class.__name__]
         if result.failed is not None:
             summary.failed[result.name] = result.failed
+            version.adopt(result.name, result.problems, result.outside)
             continue
         if not result.recorded:
             version.adopt(result.name, result.problems, result.outside)
