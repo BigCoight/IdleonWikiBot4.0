@@ -90,28 +90,26 @@ local function table_title(one, system, whole)
 end
 
 -- A table the build brings, on a system page: one line linking to the build's
--- changelog, never its rows. ``named`` puts the build in the line, where no
--- build heading stands over it.
-local function arrived_table(parent, found, build, named)
+-- changelog, never its rows.
+local function arrived_table(parent, found, build)
 	local one = found.table
 	local new = count(one.new)
 	local line = parent:tag('div'):addClass('cl-col-head cl-history-arrived')
-	line:wikitext(table_title(one, found.system, found.whole) .. (named and (' — ' .. build) or '') .. ' ')
+	line:wikitext(table_title(one, found.system, found.whole) .. ' ')
 	badge(line, 'NEW TABLE')
 	line:tag('span'):addClass('cl-count'):wikitext('[[Changelog/' .. build .. '#' .. anchor(one.table) .. '|'
 		.. new .. (new == 1 and ' row' or ' rows') .. ' in the changelog]]')
 end
 
--- A table's rows as a fold: new first, then changed, then removed. ``build``,
--- where given, names the build in the head (a table's latest change).
-local function history_table(parent, found, folded, build)
+-- A table's rows as a fold: new first, then changed, then removed.
+local function history_table(parent, found, folded)
 	local one = found.table
 	local box = parent:tag('div'):addClass('cl-fold cl-table mw-collapsible')
 	if folded then
 		box:addClass('mw-collapsed')
 	end
 	local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
-	head:wikitext(table_title(one, found.system, found.whole) .. (build and (' — ' .. build) or '') .. ' ')
+	head:wikitext(table_title(one, found.system, found.whole) .. ' ')
 	head:tag('span'):addClass('cl-count'):wikitext(counted(count(one.new), count(one.changed), count(one.removed)))
 	local col = box:tag('div'):addClass('mw-collapsible-content')
 		:tag('div'):addClass('cl-cols cl-one'):tag('div'):addClass('cl-col')
@@ -174,7 +172,6 @@ function p.history(frame)
 	-- subpage, which draws every build; an entity's page draws every build.
 	local here = mw.title.getCurrentTitle()
 	local latest = kind == 'system' and (here.text == title or here.subpageText == title)
-	local layout = mw.text.trim(frame.args.latest or (parent and parent.args.latest) or 'table')
 	local held = false
 	if latest then
 		local seen, kept = {}, {}
@@ -194,17 +191,7 @@ function p.history(frame)
 	end
 	for _, build in ipairs(index.builds) do
 		local found = by_build[build]
-		if found and latest and layout == 'table' then
-			-- Each table under its own head, naming the build of its latest change.
-			for _, one in ipairs(found) do
-				if one.table.arrived and one.whole then
-					arrived_table(root, one, build, true)
-				else
-					history_table(root, one, not first, build)
-				end
-				first = false
-			end
-		elseif found then
+		if found then
 			local new, changed, removed = 0, 0, 0
 			for _, one in ipairs(found) do
 				new, changed, removed = new + count(one.table.new), changed + count(one.table.changed), removed + count(one.table.removed)
