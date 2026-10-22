@@ -14,6 +14,11 @@ class AtomRuleSource(Model):
     number: Count
     times: Count = 1
 
+    class Meta:
+        #: The code call a source reads (its block, bonus key, index and
+        #: multiplier) is the game's code, not a value a player reads.
+        hide = ("block", "bonus", "number", "times")
+
 
 class AtomRules(Model):
     """The first ``available`` atoms are open; each of ``opens`` opens the next.

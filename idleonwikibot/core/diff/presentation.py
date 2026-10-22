@@ -59,7 +59,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field, replace
 from functools import cache
-from typing import Any, get_args
+from typing import Any, get_args, get_origin
 
 from pydantic.alias_generators import to_camel
 
@@ -97,11 +97,11 @@ _WORDS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 DISPLAY_NAME = "displayName"
 
 #: The words that make a field bookkeeping rather than a value: where a row
-#: sits, what it is keyed or referenced by, where it came from. Read as whole
-#: words of the field's name (``map_index``, ``companion_id``), never as
-#: substrings.
+#: sits, what it is keyed or referenced by, where it came from, which of the
+#: game's code blocks computes it. Read as whole words of the field's name
+#: (``map_index``, ``companion_id``), never as substrings.
 INTERNAL_KINDS = frozenset({
-    "code", "id", "ids", "idx", "index", "internal", "key", "keys", "order",
+    "block", "code", "id", "ids", "idx", "index", "internal", "key", "keys", "order",
     "origin", "pos", "position", "ref", "reference", "references", "route",
     "routes", "row", "slot", "source", "sources",
 })
@@ -194,6 +194,10 @@ class RowStyle:
     #: repository's *keys* are in, and answers it for the row's heading; this
     #: says what the model is, and answers it for every place the model appears.
     drawn: SubjectKind | None = None
+    #: Set on the style of a field holding a mapping of models
+    #: (``dict[str, MaxLevelRule]``): its keys are names, not fields, and each
+    #: value is a row of the model, so the model's declarations reach the values.
+    by_key: bool = False
 
     def qualifier_of(self, row: Any) -> str:
         """Which one this is, where the model says a name is not enough.
@@ -275,6 +279,8 @@ class RowStyle:
         declares: an item's ``sources`` are `Source` rows, and it is `Source`
         that says which of its fields a changelog leaves out.
         """
+        if self.by_key:
+            return replace(self, by_key=False)
         return self.nested.get(key)
 
     def rank(self, key: str) -> int:
@@ -385,7 +391,10 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         order=tuple(keys.values()),
         hidden=frozenset(keys[name] for name in hidden if name in keys),
         nested={
-            keys[name]: style_of_model(held, title_of(held.__name__, held.__name__))
+            keys[name]: replace(
+                style_of_model(held, title_of(held.__name__, held.__name__)),
+                by_key=get_origin(one.model_fields[name].annotation) is dict,
+            )
             for one in kin
             for name, held in _held_models(one).items()
         },

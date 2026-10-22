@@ -777,6 +777,10 @@ def _fields_of(
         one = _one_value(
             words(key), _first_only(key, value, here), gone, limit, here.held(key)
         )
+        if one is not None and here.style is not None and here.style.by_key:
+            # A mapping's key names its entry (`Coral reef.max level`), so the
+            # entry is not collapsed into what it holds.
+            one = replace(one, named=True)
         if one is not None:
             found.append(one)
     return tuple(found)

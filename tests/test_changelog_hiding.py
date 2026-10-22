@@ -868,3 +868,23 @@ def test_the_rule_hides_and_a_model_shows() -> None:
     style = style_of_model(_Kept, "Kept")
     assert "index" in style.hidden
     assert "slotCount" not in style.hidden
+
+
+class _Rule(Model):
+    base: int
+    row: int
+
+    class Meta:
+        hide = ("row",)
+
+
+class _Rules(Model):
+    rules: dict[str, _Rule]
+
+
+def test_a_mapping_of_models_carries_the_models_hiding() -> None:
+    style = style_of_model(_Rules, "Rules")
+    inner = style.within("rules")
+    assert inner is not None and inner.by_key
+    value = inner.within("coral_reef.max_level")
+    assert value is not None and "row" in value.hidden and not value.by_key
