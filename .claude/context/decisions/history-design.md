@@ -29,6 +29,7 @@ Sandbox (all drawn by `Module:History/sandbox` from 1.21–1.23 data): `User:Big
 ## 2. What it draws
 
 - **Builds, newest first.** Each build that changed the page is a fold headed `<build>  N new · N changed · N removed`. The newest is open, older ones folded.
+- **A system's article shows each table's latest change only**, grouped under the builds they come from, and links `Full history: <page>/History`; the subpage draws every build. **An entity's page (item, enemy, NPC) draws every build.**
 - **Inside a build, each table is a fold**: open in the newest build, folded in older ones. It is headed by its place without the place's repeated words, as the changelog page names it:
   - on a system page, `Spelunking Lore › Chapter`;
   - on an entity page, `system › table` (`Enemies › Enemy`, `Pets › Companion`).
@@ -46,11 +47,14 @@ Sandbox (all drawn by `Module:History/sandbox` from 1.21–1.23 data): `User:Big
   - rows sit in a grid, several to a line where narrow; a row whose longest line, as read, passes 60 characters takes the full width;
   - inside a row, narrow fields flow several to a line, and a group of fields keeps its own line;
   - one column at 375 px, nothing scrolls sideways.
-- **The footer clears floats**, so it starts below a floated infobox.
+- **The footer sits beside a floated infobox**, to its left and narrowed by it (`display: flow-root`), never under it and never pushed below it.
 - **Each build ends with `Every change in <build>`**, linking `Changelog/<build>`.
 - **`Introduced: <build>`** (linked) or `Introduced: before 1.00` closes an entity's History. An entity that never changed shows its History with the Introduced line only. A page with nothing recorded shows no section.
 
-## 3. Compacting: the room rule and the History subpage
+## 3. Compacting: latest changes on a system's article, every build on its subpage
+
+Every system page has a History subpage (`<page>/History`, holding `{{History|page=<page>}}`), and its article shows only each table's latest change (§2). The room measurement below remains in the prototype (`rooms`, the index's `subpage` mark) but the drawing no longer acts on it: measured 2026-10-22, Spelunking with its latest changes renders 1,690,717 of 2,097,152 bytes post-expand. W84 keeps the measurement as a check at each update and, where an article's latest changes alone would pass its room, the rule for that case is the maintainer's to set.
+
 
 - **A system page's room** is the 2,097,152-byte include cap, less what the article renders without its History call, less a 50,000-byte margin. It is measured on the article the system is drawn on (an `action=parse` limit report, nothing saved).
 - **Each build in a slice carries its rendered size**: its data bytes × 5. The factor was measured on the sandbox: Spelunking 4.8, Alchemy 4.3.

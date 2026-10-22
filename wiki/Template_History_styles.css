@@ -2,9 +2,10 @@
    a row's narrow fields flow several to a line, a group of fields keeps a line
    of its own, and narrow rows sit several to a line in the table's grid. */
 
-/* A footer starts below a page's floated infobox, at the page's full width. */
+/* A footer sits beside a page's floated infobox, to its left and narrowed by
+   it, never under it: its own block formatting context, as the cards' block. */
 .cl-history {
-	clear: both;
+	display: flow-root;
 }
 
 .cl-history .cl-row {
@@ -38,4 +39,18 @@
 .cl-history-link,
 .cl-introduced {
 	margin: 8px 12px;
+}
+
+/* A field's label is the wiki's word, not the game's: a chip, as on GameTable's
+   cards, so it never reads as part of the text that follows it. */
+.cl-history .cl-label {
+	display: inline-block;
+	margin-right: 4px;
+	padding: 0 8px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-1);
+	font-size: 85%;
+	font-style: normal;
+	white-space: nowrap;
 }
