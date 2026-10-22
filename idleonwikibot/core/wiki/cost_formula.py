@@ -253,3 +253,54 @@ def total(formula: str, start: int, stop: int, inputs: Mapping[str, float] | Non
     for level in range(start, stop):
         summed += _value(tree, {**(inputs or {}), "L": level})
     return summed
+
+
+#: The gadget's operators as the wiki's formulas write them, and how tightly each binds.
+_WRITTEN_OPERATORS: dict[type[ast.operator], tuple[str, int]] = {
+    ast.Add: ("+", 1), ast.Sub: ("-", 1), ast.Mult: ("*", 2), ast.Div: ("/", 2),
+}
+
+
+def notation(formula: str, named: Mapping[str, str] | None = None, counter: str = "Level") -> str:
+    """A formula in the gadget's language written as the wiki writes formulas: ``floor(Rank / 3)``.
+
+    ``L`` is ``counter``; ``jsround`` of these whole-number sums is left out; a division by 1
+    is the number itself; ``sumlevels(0, L, f)`` is the sum of ``f`` over every count below,
+    ``f`` named by ``named`` (formula to words) where it is another output.
+
+    Raises:
+        ValueError: For a part of the formula it has no words for.
+    """
+    known = {ast.unparse(ast.parse(key, mode="eval").body): name for key, name in (named or {}).items()}
+    return _written(ast.parse(formula, mode="eval").body, 0, known, counter)
+
+
+def _written(node: ast.expr, binding: int, named: Mapping[str, str], counter: str) -> str:
+    def again(one: ast.expr, strength: int = 0) -> str:
+        return _written(one, strength, named, counter)
+
+    if isinstance(node, ast.Name):
+        return counter if node.id == "L" else node.id
+    if isinstance(node, ast.Constant):
+        return f"{node.value:g}" if isinstance(node.value, float) else str(node.value)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        name, args = node.func.id, node.args
+        if name == "floor":
+            inner = again(args[0])
+            return inner if inner == counter else f"floor({inner})"
+        if name == "jsround":
+            return again(args[0], binding)
+        if name == "sumlevels":
+            summed = named.get(ast.unparse(args[2]), again(args[2]))
+            return f"{summed}, summed over {counter}s {again(args[0])} to {counter} - 1"
+        return f"{name}({', '.join(again(one) for one in args)})"
+    if isinstance(node, ast.BinOp) and type(node.op) in _WRITTEN_OPERATORS:
+        if isinstance(node.op, ast.Div) and isinstance(node.right, ast.Constant) and node.right.value == 1:
+            return again(node.left, binding)
+        sign, strength = _WRITTEN_OPERATORS[type(node.op)]
+        # A sum or product reads the same however it is grouped; a difference or quotient does not.
+        grouped = (isinstance(node.op, ast.Add | ast.Mult) and type(node.right) is ast.BinOp
+                   and type(node.right.op) is type(node.op))
+        text = f"{again(node.left, strength)} {sign} {again(node.right, strength if grouped else strength + 1)}"
+        return f"({text})" if strength < binding else text
+    raise ValueError(f"no words for {ast.unparse(node)}")

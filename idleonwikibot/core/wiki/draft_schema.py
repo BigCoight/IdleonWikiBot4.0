@@ -208,6 +208,9 @@ KINDS: dict[str, Kind] = {one.name: one for one in (
         "amounts": _o("rows", "[label, field, rate field] lines at the chosen tier."),
     }),
     Kind("at_level"),
+    Kind("formula", {
+        "formula": _o("text", "The calculator formula: {field} from the row or the table's values, {box} the box."),
+    }),
 )}
 
 #: The table options a draft may set, as ``Table`` takes them. What only Python

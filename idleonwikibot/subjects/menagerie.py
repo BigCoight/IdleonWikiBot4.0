@@ -21,11 +21,12 @@ look is ``Module:Menagerie``'s, the wiki's own since its first version.
 
 from __future__ import annotations
 
-import ast
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.table import AtLevel
 from idleonwikibot.models.world7.menagerie import (
     MenagerieBoost,
     MenagerieJellyPanel,
@@ -50,52 +51,6 @@ BOOST_PICTURE = "Menagerie Boost {number}.png"
 
 #: What the rank box's formulas count, as a reader reads it.
 COUNTER = "Rank"
-#: The calculator's operators, as the wiki's formulas write them (the game's own
-#: code: ``floor``, ``min``, ``*``, ``/``), and how tightly each binds.
-OPERATORS: dict[type[ast.operator], tuple[str, int]] = {
-    ast.Add: ("+", 1), ast.Sub: ("-", 1), ast.Mult: ("*", 2), ast.Div: ("/", 2),
-}
-
-
-def notation(formula: str, named: dict[str, str] | None = None) -> str:
-    """A formula in the calculator's language written as the wiki writes formulas: ``floor(Rank / 3)``.
-
-    The counter ``L`` is ``Rank``; ``jsround`` of these whole-number sums is left out;
-    a division by 1 is the number itself; ``sumlevels(0, L, f)`` is the sum of
-    ``f`` over every rank below, ``f`` named by ``named`` where it is another output.
-    """
-    known = {ast.unparse(ast.parse(key, mode="eval").body): name for key, name in (named or {}).items()}
-    return _written(ast.parse(formula, mode="eval").body, 0, known)
-
-
-def _written(node: ast.expr, binding: int, named: dict[str, str] | None = None) -> str:
-    named = named or {}
-    if isinstance(node, ast.Name):
-        return COUNTER if node.id == "L" else node.id
-    if isinstance(node, ast.Constant):
-        return f"{node.value:g}" if isinstance(node.value, float) else str(node.value)
-    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-        name, args = node.func.id, node.args
-        if name == "floor":
-            inner = _written(args[0], 0, named)
-            return inner if inner == COUNTER else f"floor({inner})"
-        if name == "jsround":
-            return _written(args[0], binding, named)
-        if name == "sumlevels":
-            summed = named.get(ast.unparse(args[2]), _written(args[2], 0, named))
-            return f"{summed}, summed over Ranks {_written(args[0], 0, named)} to {COUNTER} - 1"
-        return f"{name}({', '.join(_written(one, 0, named) for one in args)})"
-    if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
-        if isinstance(node.op, ast.Div) and isinstance(node.right, ast.Constant) and node.right.value == 1:
-            return _written(node.left, binding, named)
-        sign, strength = OPERATORS[type(node.op)]
-        # A sum or product reads the same however it is grouped; a difference or quotient does not.
-        grouped = isinstance(node.op, ast.Add | ast.Mult) and type(node.right) is ast.BinOp and type(node.right.op) is type(node.op)
-        text = f"{_written(node.left, strength, named)} {sign} {_written(node.right, strength if grouped else strength + 1, named)}"
-        return f"({text})" if strength < binding else text
-    raise ValueError(f"the rank box cannot write {ast.unparse(node)}")
-
-
 class Menagerie(Subject):
     """The Luminous Menagerie's missions, unlocks, boosts and ranks. ``Module:Menagerie`` lays them out."""
 
@@ -111,7 +66,16 @@ class Menagerie(Subject):
         MenagerieBoostRepo, key="number", fields=("text", "per_level", "rank", "cost_formula", "first_cost"),
         files={"picture_file": BOOST_PICTURE},
     )
-    ranks = Table("rank_rows", key="rank", values="rank_values")
+    # The rank calculator, inside the table's box: until a rank is typed each line shows
+    # its formula in words.
+    ranks = Table(
+        "rank_rows", key="rank", values="rank_values",
+        at_level=AtLevel(
+            "menagerieRank", "Rank", "rank_outputs", least=0, inside=True, word=COUNTER,
+            intro="Type your Menagerie Rank. The lines below change to what they are at that rank.",
+            hint="Until a rank is typed, each line shows the game's formula.",
+        ),
+    )
     jellies = Table(
         MenagerieJellyRepo, key="colour",
         fields=("words", "unlock", "rank", "box_label", "box_outputs",
@@ -172,6 +136,11 @@ class Menagerie(Subject):
             })
         return rows
 
+    def rank_outputs(self) -> tuple[tuple[str, str], ...]:
+        """The rank box's lines: each the game's rule as a formula of the rank."""
+        repo: MenagerieRankRepo = self.source.repo(MenagerieRankRepo)
+        return repo.calculator()
+
     def rank_values(self) -> dict[str, str]:
         """The rank box's outputs, by the names the module reads: each the game's rule as a
         formula of the rank (``<name>``), and the same written for a reader (``<name>_note``),
@@ -183,5 +152,5 @@ class Menagerie(Subject):
         for label, formula in outputs:
             name = label.lower().replace(" ", "_")
             out[name] = formula
-            out[f"{name}_note"] = notation(formula, named)
+            out[f"{name}_note"] = notation(formula, named, COUNTER)
         return out

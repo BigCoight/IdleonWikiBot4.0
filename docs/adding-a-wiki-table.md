@@ -325,6 +325,18 @@ article's call to its table and arguments in `call_for(function, args, page)`
 checkout may not hold sets `on_request = True`: a run builds it only when
 `--only` names its page.
 
+## Sections and tabs
+
+A module puts a table in a folding box with `T.sectionStart` / `T.sectionEnd`
+(`lead = { label, value }` adds a chip line at its top), and shows two views of
+one thing as tabs with `T.tabs(frame, { tabs = { { name, id, body }, ... } })`.
+A tab's link is its name (`#Totals`); every panel stays in the page, so the
+browser's find reaches a closed one, and a reader without the script sees them
+stacked. An article writes the same with `{{Section Box}}` and `{{Tab Box}}`,
+`{{Tab Box/Tab}}`, `{{Tab Box/End}}` (`Module:GameTable/doc`, "Drawing tabs
+yourself"). The script is `MediaWiki:Gadget-GameTabs.js`; its source is
+`.claude/context/state/mediawiki/Gadget-GameTabs.js`.
+
 ## Checking
 
 - `pytest tests/test_subject_<subject>.py`: every declared column has a value

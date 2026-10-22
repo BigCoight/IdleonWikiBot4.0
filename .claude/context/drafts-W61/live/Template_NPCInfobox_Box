@@ -1,0 +1,80 @@
+<noinclude>
+The box [[Template:NPCInfobox]] draws, called by its Cargo query.
+Presentation only; safe to edit.
+
+The parameters are named for the '''NPCData''' columns, because
+<code>named args=yes</code> hands them over under those names. Renaming a
+column means renaming a source here.
+
+=== Where each line comes from ===
+* '''World''' — the game's, from the seven <code>RANDOlist</code> groupings.
+* '''Area''' and '''Type''' — the wiki's, published from the bot's override table so every page reads the same answer.
+* '''Total Quests''' and '''Dialogue Lines''' — counted from the game, so they cannot drift from the tables that list them.
+* '''Shown''' — when the game shows the NPC (a level, or some classes), read by [[Module:NPC]] from [[Module:NPC/data.json]]. Hidden for every other NPC.
+* '''Card''' — cards the game hands over at the first meeting (Bandit Bob's ten), read by [[Module:NPC]] from [[Module:NPC/data.json]]. Hidden for every other NPC.
+* '''Birth Weight, Starsign, Mother's Maiden Name''' — '''the running joke.''' Nothing in the game holds any of them; the bot rolls all three from the NPC's name so they never move. Not a record of anything.
+The note is '''not''' in the box. [[Template:npc]] did not put it there either
+— it rendered as prose beneath, which is what [[Template:NPCNote]] does.
+
+'''No value here is overridable yet.''' NPCNotes has world, area and type
+columns and this box does not read them: a lookup inside the infobox XML would
+have to survive being a Cargo strip marker inside a
+<code><nowiki>[[...]]</nowiki></code>, which is the one place strip markers
+reliably fail. Worth doing properly rather than half-doing; until then a wrong
+value is fixed in the bot.
+
+=== Search image and category ===
+The picture is the NPC's <code>''Name''.gif</code>, or
+<code>''Name'' (NPC).gif</code> where only that exists: the wiki's name for an
+NPC's file when the name is taken, as the item takes Dog Bone's.
+
+Sets the page's search thumbnail and summary through WikiSEO: that
+<code>.gif</code>, its location and its number of quests. Adds an article to
+[[:Category:NPC]]; a page in any other namespace, such as a sandbox, is left out.
+</noinclude><includeonly>{{TableNotes|note=NPCNote}}
+<templatestyles src="Template:Infobox/styles.css" /><infobox theme="npcinfo">
+	<title>
+		<default>{{{Name|{{PAGENAME}}}}}</default>
+	</title>
+	<image>
+		<default>[[File:{{#ifexist:File:{{{Name|{{PAGENAME}}}}}.gif|{{{Name|{{PAGENAME}}}}}|{{{Name|{{PAGENAME}}}}} (NPC)}}.gif]]</default>
+	</image>
+	<header>Information</header>
+	<data>
+		<label>World</label>
+		<default>{{#invoke:NPC|world|{{{Name|{{PAGENAME}}}}}|World|{{{World|}}}}}</default>
+	</data>
+	<data>
+		<label>Area</label>
+		<default>{{#invoke:NPC|area|{{{Name|{{PAGENAME}}}}}|MapLocation|{{{MapLocation|}}}}}</default>
+	</data>
+	<data>
+		<label>Type</label>
+		<default>{{#invoke:NPC|kind|{{{Name|{{PAGENAME}}}}}|NPCType|{{{NPCType|}}}}}</default>
+	</data>
+	<data source="QuestCount">
+		<label>Total Quests</label>
+	</data>
+	<data source="DialogueLines">
+		<label>Dialogue Lines</label>
+	</data>
+	<data>
+		<label>Shown</label>
+		<default>{{#invoke:NPC|appears|{{{Name|{{PAGENAME}}}}}}}</default>
+	</data>
+	<data>
+		<label>Card</label>
+		<default>{{#invoke:NPC|card|{{{Name|{{PAGENAME}}}}}}}</default>
+	</data>
+	<header>Misc</header>
+	<data source="BirthWeight">
+		<label>Birth Weight</label>
+		<format>{{{BirthWeight}}} Kg</format>
+	</data>
+	<data source="Starsign">
+		<label>Starsign</label>
+	</data>
+	<data source="MomsMaidenName">
+		<label>Mother's Maiden Name</label>
+	</data>
+</infobox>{{#ifeq:{{NAMESPACE}}||[[Category:NPC]]}}</includeonly>

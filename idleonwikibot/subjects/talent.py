@@ -7,9 +7,10 @@ import math
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.bonuses.text_effect import ALL_CHARACTERS, mismatches
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
-from idleonwikibot.core.wiki.effect_notes import kill_time_notes
+from idleonwikibot.core.wiki.effect_notes import kill_time_notes, mismatch_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.misc.talent_enhancement_thresholds import BLOCK
@@ -238,10 +239,17 @@ def _with_note(enhancement: dict[str, str], note: str | None) -> dict[str, str]:
 
 
 def _effect_notes(source: Source) -> dict[int, str]:
-    """Each talent whose enhancement's effect reaches more than its text names, with the generated note."""
+    """Each talent whose effect differs from its text, with the generated note: an enhancement
+    reaching more than its text names, or a talent said to work on all characters that the code
+    reads per character (:mod:`core.bonuses.text_effect`)."""
     fact = needs(source.repo(published(KILL_TIME)).row(), "the kill_time code fact")
     texts = {one.id: _talent_said(one.enhancement) for _key, one in source.repo(TalentRepo).items()}
-    return kill_time_notes(fact, texts)
+    notes = kill_time_notes(fact, texts)
+    for found in mismatches(source.repo(StatBonusRepo).as_list):
+        if found.repository == TalentRepo.__name__ and found.kind == ALL_CHARACTERS:
+            held = notes.get(int(found.key))
+            notes[int(found.key)] = f"{held} {mismatch_note(found)}" if held else mismatch_note(found)
+    return notes
 
 
 def _raised_by(source: Source) -> dict[int, dict[str, Any]]:

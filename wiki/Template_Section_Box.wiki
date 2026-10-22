@@ -10,6 +10,7 @@ Opens a collapsible section: its head (picture, name, count line, ▾/▸) is th
 ; image : a picture in the head (32 px tall)
 ; count : a short line after the name
 ; collapsed : <code>yes</code> to start closed
+; fit : the box is as wide as what it holds (a table, a set of tabs); <code>no</code> gives it the page's width. A card grid inside always takes the page's width.
 ; id : an anchor other than the name's
 ; heading : a heading level (2–6) to write a real heading above the section, for the page's contents
 Drawn by [[Module:GameTable]] (<code>sectionBox</code>), styled by [[Template:GameTable/styles.css]] (<code>gt-section</code>).

@@ -63,6 +63,7 @@ layout.blessings = {
             id = 'blessing',
             field = 'blessing_bonus',
             fill = { ['{'] = { kind = 'perLevel', field = 'blessing_curve' } },
+            under = { { kind = 'plain', field = 'blessing_note', small = true, italic = true } },
         },
         {
             kind = 'costs',
@@ -88,7 +89,7 @@ layout.divines = {
     max_level = 'blessing_max_level',
     wide = true,
     columns = {
-        { kind = 'picture', head = 'Name', id = 'name', field = 'name_file', link = { field = 'name' } },
+        { kind = 'picture', head = 'Name', id = 'name', field = 'name_file' },
         { kind = 'text', head = 'Major Link Bonus', id = 'major', field = 'granted_major' },
         {
             kind = 'text',
@@ -104,6 +105,7 @@ layout.divines = {
             id = 'blessing',
             field = 'blessing_bonus',
             fill = { ['{'] = { kind = 'perLevel', field = 'blessing_curve' } },
+            under = { { kind = 'plain', field = 'blessing_note', small = true, italic = true } },
         },
         {
             kind = 'costs',

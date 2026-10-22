@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | W87 — Merge repositories that belong together |
+| **Task** | W87 — One combined repository per thing, composed from the source repositories |
 | **Brief** | [`.claude/tasks/W87-merge-repositories-that-belong-together.md`](../tasks/W87-merge-repositories-that-belong-together.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
@@ -22,7 +22,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W87 — Merge repositories that belong together
+TASK: W87 — One combined repository per thing, composed from the source repositories
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W87-merge-repositories-that-belong-together.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

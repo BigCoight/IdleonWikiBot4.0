@@ -49,6 +49,7 @@ from typing import Any, ClassVar
 
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.columns import Picture
+from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
@@ -221,6 +222,10 @@ class Subject:
             out["notes"] = _notes(notes)
         if table.values:
             out["values"] = self._values(table, rows, _published)
+        # Its at-level box, which the module's layout draws as a declared table's.
+        if table.at_level and (box := self._at_level(table.at_level)):
+            out["atLevel"] = box
+            out["values"] = out.get("values", {}) | formula_values(box)
         out["rows"] = [self._data_row(table, row, at) for at, row in enumerate(rows, 1)]
         _publish_once(table, out)
         return out
@@ -336,7 +341,17 @@ class Subject:
         outputs = getattr(self, box.outputs)() if isinstance(box.outputs, str) else box.outputs
         if not outputs:
             return None
-        return {"name": box.name, "label": box.label, "least": box.least, "outputs": [list(one) for one in outputs]}
+        out: dict[str, Any] = {"name": box.name, "label": box.label, "least": box.least,
+                               "outputs": [list(one) for one in outputs]}
+        for option in ("page", "inside", "intro", "hint"):
+            if getattr(box, option):
+                out[option] = getattr(box, option)
+        if box.word:
+            # Each output's formula as a reader reads it, shown until a number is typed;
+            # an output another one sums is named, not written out again.
+            named = {formula: f"the {label}" for label, formula in outputs}
+            out["notes"] = [notation(formula, named, box.word) for _label, formula in outputs]
+        return out
 
     def notes_of(self, table: Table) -> Notes | None:
         if table.notes is False:

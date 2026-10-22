@@ -1,6 +1,7 @@
 local p = {}
 
 local Lookup = require('Module:ItemLookup')
+local T = require('Module:GameTable')
 
 -- What `{{ItemRecipeRow}}` is given as its first argument: it computes
 -- `(n/2)+5` pixels of left padding from it.
@@ -92,12 +93,22 @@ function p.render(frame)
         total[#total + 1] = '{{ItemRecipeTotalRow|' .. name .. '|' ..
             string.format('%g', sum[name]) .. '}}'
     end
-    -- What unlocks the recipe, above it (Module:Anvil's Recipe From).
+    -- What unlocks the recipe (Module:Anvil's Recipe From): the box's lead line.
     local from = require('Module:Anvil').recipeFrom(one.Name, true)
-    local unlock = from ~= '' and ("'''Recipe From:''' " .. from .. '\n') or ''
-    return frame:preprocess(unlock ..
-        '{{ItemRecipeTabs\n|recipe=\n' .. table.concat(recipe, '\n') ..
-        '\n|totals=\n' .. table.concat(total, '\n') .. '\n}}')
+    -- A list of rows, each an `{{ItemRecipeRow}}` or `{{ItemRecipeTotalRow}}`.
+    local function listed(rows)
+        return '{| class="wikitable"\n! style="width:80%;"|Item\n! Qty\n|-\n' ..
+            table.concat(rows, '\n') .. '\n|}'
+    end
+    -- One section box, Recipe (#Recipe), holding two tabs: the tree as the
+    -- anvil asks for it (#Tree) and the raw materials it comes to (#Totals).
+    -- As wide as its tables.
+    return frame:preprocess(T.sectionStart({ id = 'Recipe', name = 'Recipe', class = 'gt-section-fit',
+            lead = from ~= '' and { label = 'Recipe From', value = from } or nil }) ..
+        T.tabs(frame, { tabs = {
+            { name = 'Tree', body = listed(recipe) },
+            { name = 'Totals', body = listed(total) },
+        } }) .. T.sectionEnd())
 end
 
 return p

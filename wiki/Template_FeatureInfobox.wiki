@@ -1,4 +1,4 @@
-<includeonly><infobox>
+<includeonly><templatestyles src="Template:Infobox/styles.css" /><infobox>
   <title source="name"><default>{{PAGENAME}}</default></title>
   <image source="image"/>
   <group>

@@ -62,9 +62,9 @@ A field holding a list (drops, rewards, costs) on a changed row is drawn as Adde
 
 - **Why** (the maintainer, on Magni Pufferfin's 1.23 drops): a changed chance and a new drop drawn alike under numbered lines read as one change. Places and raw `1x10^-8` text break the rule that a line shows only what a player cares about, and the guide's chance rule.
 
-## 14. A footer starts below the infobox
+## 14. A footer sits beside the infobox
 
-`.cl-history { clear: both; }`: on the card page the footer's boxes ran under the floated infobox.
+`.cl-history { display: flow-root; }`: the footer sits to the left of a floated infobox, narrowed by it, as the cards' block does. On the card page its boxes first ran under the infobox; `clear: both` then pushed the whole footer below it, leaving its heading over an empty gap, which the maintainer refused ("this should float to the left").
 
 ## 15. An entity is its kind and its key, never its name
 
@@ -98,3 +98,16 @@ Superseding the per-build links of decision 16: where a system's whole History d
 A system whose title redirects (`Deathnote` to `Death Note`, `Royal Armory` to `Royal_Guardian#The Royal Armory`) is filed under the article the redirect names, resolved by `wiki-changes` when it measures rooms; systems sharing an article, and an entity and a system sharing a title, are merged into the one footer, drawn at the article's foot. An article holds one call: a system's article that is also an entity's takes the entity's call. A redirect to a page that is not an article (`NPCs` to `Category:NPC`) leads nowhere and the system has no footer.
 
 - **Why** (the maintainer): "always the article foot"; "One history per page. Need to merge them."
+
+## 20. A system page shows each table's latest change; its subpage holds every build
+
+A system's article draws, for each changed table, only that table's most recent change, and links `<page>/History`, which draws every build. Every system page gets the subpage, replacing the room rule's subpage-only-where-it-does-not-fit (decision 17). Entity pages (items, enemies, NPCs) keep their full History in place. **The latest changes are grouped under their builds** (1.23 → Upgrade; 1.22 → Knowledge Bonus, Sushi), chosen over each table under its own head naming its build, after both were drawn on the sandbox for Spelunking, Gaming, Gem Shop, Sushi Station, The Clamworks (a new table in 1.23), Sneaking (four tables in 1.23), Luminous Menagerie (a new system) and Arcade.
+
+- **Why** (the maintainer): "Last update on the main page for each table then a subpage for all changes going back. Unless it's an item, then they can have the full history."
+- **NPC pages get their full History too** (the maintainer): an `npc` kind, the rows of repositories keyed by the NPC's name (`NpcRepo`), declared on those repositories. The sandbox draws Wavey Wayne and Jelly (whose page also holds Jelly Operation's History, merged).
+
+## 21. A field's label is a chip
+
+A field's label (`Unlock description`) is drawn as a small rounded chip in the skin's colours, as GameTable's card chips are, and the game's text follows in its own type, so a label never reads as game text. In `Template:History/styles.css`.
+
+- **Why** (the maintainer, on Sushi Station's Bubba Grand Salmon): make the parameter "more distinguishable that it is indeed a parameter, and not game text".
