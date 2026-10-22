@@ -85,6 +85,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract.code_literals import matched_quietly
 from idleonwikibot.core.extract.facts import remembered
 from idleonwikibot.core.extract.locate import find_module_aliases
 
@@ -181,6 +182,12 @@ EVENT_TIMER = b"NONdummies"
 PUSH = b"push"
 GET_ATTRIBUTE = b"getGameAttribute"
 PROTOTYPE = b"prototype"
+
+#: ``<identifier>.prototype = ...``.
+PROTOTYPES = (
+    "(assignment_expression left: (member_expression object: (identifier) @owner"
+    ' property: (property_identifier) @name) (#eq? @name "prototype")) @set'
+)
 
 #: The attribute holding the map's terrain, and the slot of it the drawing
 #: reads. Slot 0 is written beside it and is not what names a picture.
@@ -1689,24 +1696,11 @@ def _walk_bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
         for alias, name in find_module_aliases(tree).items()
         if name.startswith(prefix) and name.removeprefix(prefix).isdigit()
     }
-    found: list[tuple[int, int, int]] = []
-    stack: list[Node] = [tree.root_node]
-    while stack:
-        node = stack.pop()
-        if node.type == "assignment_expression":
-            left = node.child_by_field_name("left")
-            if left is not None and left.type == "member_expression":
-                owner = left.child_by_field_name("object")
-                name = left.child_by_field_name("property")
-                if (
-                    owner is not None
-                    and name is not None
-                    and name.text == PROTOTYPE
-                    and owner.type == "identifier"
-                    and _text(owner) in aliases
-                ):
-                    found.append((aliases[_text(owner)], node.start_byte, node.end_byte))
-        stack.extend(node.children)
+    found = [
+        (aliases[_text(one["owner"])], one["set"].start_byte, one["set"].end_byte)
+        for one in matched_quietly(tree.root_node, PROTOTYPES)
+        if _text(one["owner"]) in aliases
+    ]
     return sorted(found)
 
 

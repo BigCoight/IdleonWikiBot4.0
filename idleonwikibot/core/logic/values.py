@@ -41,6 +41,7 @@ it would be worked out on the paths that never want it.
 from __future__ import annotations
 
 import re
+from functools import cache
 
 from idleonwikibot.core.logic.blocks import (
     Block,
@@ -272,6 +273,7 @@ def _operands_spelled(text: str, value: str) -> list[re.Match[str]]:
     ]
 
 
+@cache
 def _level_of(value: str) -> int:
     """The index in `_LEVELS` of the loosest operator outside every bracket."""
     for at, level in enumerate(_LEVELS):

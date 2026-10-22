@@ -24,13 +24,18 @@ from idleonwikibot.core.logic.report import Decipherer
 PAGES = "handlers"
 
 
-def write_handler_export(version: str, destination: Path, decipherer: Decipherer) -> list[Path]:
+def write_handler_export(
+    version: str, destination: Path, decipherer: Decipherer, workers: int | None = None
+) -> list[Path]:
     """Render every handler that reads the game's tables and write it out.
+
+    Args:
+        workers: Processes rendering at once; ``1`` renders every one here.
 
     Returns:
         The paths written: the index first, then each page, then the records.
     """
-    records = records_of_handlers(decipherer)
+    records = records_of_handlers(decipherer, workers)
     return write_handler_pages(version, destination, records)
 
 

@@ -80,20 +80,19 @@ def _parameter_names(node: Node) -> tuple[str, ...]:
 
 
 def find_definitions(tree: Tree) -> list[Definition]:
-    """Walk the whole tree collecting every ``owner.name = function`` assignment.
+    """Every ``owner.name = function`` assignment, in the code's order.
 
-    Uses an explicit stack rather than recursion: the bundle nests deeply enough
-    to blow Python's recursion limit.
+    Found by a query rather than a walk in Python: four times faster on the
+    bundle, and shared with the facts pass's other whole-bundle queries.
     """
-    found: list[Definition] = []
-    stack: list[Node] = [tree.root_node]
-    while stack:
-        node = stack.pop()
-        if node.type == "assignment_expression":
-            definition = _as_definition(node)
-            if definition is not None:
-                found.append(definition)
-        stack.extend(node.children)
+    # Imported here: code_literals builds on this module.
+    from idleonwikibot.core.extract.code_literals import matched_quietly
+
+    found = [
+        definition
+        for one in matched_quietly(tree.root_node, DEFINED)
+        if (definition := _as_definition(one["assignment"])) is not None
+    ]
     found.sort(key=lambda definition: definition.offset)
     return found
 
@@ -173,6 +172,18 @@ def _as_property_definition(node: Node) -> Definition | None:
     )
 
 
+#: ``<identifier>.__name__ = "<string>"``.
+NAMED = (
+    "(assignment_expression left: (member_expression object: (identifier) @object"
+    ' property: (property_identifier) @property) right: (string) @name (#eq? @property "__name__"))'
+)
+
+#: Every function assigned to a member: ``owner.name = function (...) {...}``.
+DEFINED = (
+    "(assignment_expression left: (member_expression) right: [(function_expression) (arrow_function)]) @assignment"
+)
+
+
 def find_module_aliases(tree: Tree) -> dict[str, str]:
     """Map each minified module object back to its Stencyl script name.
 
@@ -184,29 +195,13 @@ def find_module_aliases(tree: Tree) -> dict[str, str]:
     Returns:
         Alias to script name, e.g. ``{"G": "scripts.MonsterDefinitions"}``.
     """
+    # Imported here: code_literals builds on this module.
+    from idleonwikibot.core.extract.code_literals import matched_quietly
+
     aliases: dict[str, str] = {}
-    stack: list[Node] = [tree.root_node]
-    while stack:
-        node = stack.pop()
-        if node.type == "assignment_expression":
-            left = node.child_by_field_name("left")
-            right = node.child_by_field_name("right")
-            if (
-                left is not None
-                and right is not None
-                and right.type == "string"
-                and left.type == "member_expression"
-            ):
-                property_node = left.child_by_field_name("property")
-                object_node = left.child_by_field_name("object")
-                if (
-                    property_node is not None
-                    and object_node is not None
-                    and _node_text(property_node) == "__name__"
-                    and object_node.type == "identifier"
-                ):
-                    aliases[_node_text(object_node)] = _node_text(right).strip("\"'")
-        stack.extend(node.children)
+    # An alias the minifier reuses keeps the name it is given first in the code.
+    for one in sorted(matched_quietly(tree.root_node, NAMED), key=lambda one: one["object"].start_byte):
+        aliases.setdefault(_node_text(one["object"]), _node_text(one["name"]).strip("\"'"))
     return aliases
 
 

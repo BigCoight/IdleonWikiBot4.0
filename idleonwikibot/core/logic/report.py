@@ -180,6 +180,8 @@ class Decipherer:
                 ``store/rederive.py``) leaves it off, so an archived capture is
                 never affected by it.
         """
+        #: What it was built from, so a worker process can build its own.
+        self.version, self.sections_root, self.with_proposals = version, sections_root, with_proposals
         self.source = bundle if bundle is not None else load_bundle().data
         self.tree = parse(self.source)
         dispatch = dispatch_by_function(self.tree, self.source)

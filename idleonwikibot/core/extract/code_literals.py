@@ -25,19 +25,22 @@ writes it and reads it -- see :func:`behaviour_prototype`.
 
 from __future__ import annotations
 
+import json
+import os
 from bisect import bisect_right
 from collections.abc import Callable
 from functools import cache
 from typing import Any
 
-from tree_sitter import Node, Query, QueryCursor
+from tree_sitter import Node, Query, QueryCursor, QueryError
 
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator, parse_number, unescape
-from idleonwikibot.core.extract.facts import FactNotFound, remembered
+from idleonwikibot.core.extract.facts import FactNotFound, is_remembered, remembered
 from idleonwikibot.core.extract.locate import JAVASCRIPT, Definition
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.dispatch import scan
+from idleonwikibot.paths import GENERATED_ROOT
 
 #: A literal the game writes: a string, or a number.
 Literal = str | int | float
@@ -232,23 +235,110 @@ def matches(root: Node, pattern: str) -> list[dict[str, Node]]:
     match's first capture with another's second. Shared within a pass as
     :func:`query` is.
     """
-
-    def run() -> list[dict[str, Node]]:
-        return [
-            {name: nodes[0] for name, nodes in captures.items() if nodes}
-            for _pattern, captures in QueryCursor(_compiled(pattern)).matches(root)
-            if captures
-        ]
-
-    found = remembered(("matches", pattern, root.type, root.start_byte, root.end_byte), run)
+    found = matched_quietly(root, pattern)
     for one in found:
         for node in one.values():
             log(node, node.text.decode("utf-8", "replace") if node.text is not None else None)
     return [dict(one) for one in found]
 
 
+def matched_quietly(root: Node, pattern: str) -> list[dict[str, Node]]:
+    """:func:`matches` without logging what it found, for a helper whose
+    matches are not values a fact reads (a table of definitions, of aliases).
+    The list is shared: copy it before changing it."""
+    key = _matches_key(root, pattern)
+    if is_remembered(key) is False and _is_bundle(root):
+        _match_together(root, pattern)
+    return remembered(key, lambda: _matched(root, [pattern])[pattern])
+
+
+#: The patterns facts passes have asked of a whole bundle, kept between runs:
+#: the first such question in a pass runs every one of them as one query, one
+#: walk of the tree for all (38 patterns on 1.23: 5 s, where one at a time took 83 s).
+WHOLE_BUNDLE_QUERIES = GENERATED_ROOT / "cache" / "whole_bundle_queries.json"
+
+#: Every string literal's text: matched with the others, it is the string index.
+FRAGMENTS = "(string (string_fragment) @s)"
+
+#: The smallest tree read as a whole bundle; a pattern parsed to match is far smaller.
+_BUNDLE = 1_000_000
+
+
+def _is_bundle(root: Node) -> bool:
+    return root.parent is None and root.end_byte - root.start_byte > _BUNDLE
+
+
+def _matches_key(root: Node, pattern: str) -> tuple[Any, ...]:
+    return ("matches", pattern, root.type, root.start_byte, root.end_byte)
+
+
+def _matched(root: Node, patterns: list[str]) -> dict[str, list[dict[str, Node]]]:
+    """Each pattern's matches under ``root``, from one query holding them all, in
+    the order each gives alone."""
+    owner: list[str] = []
+    for pattern in patterns:
+        owner += [pattern] * _compiled(pattern).pattern_count
+    found: dict[str, list[dict[str, Node]]] = {pattern: [] for pattern in patterns}
+    query = _compiled(patterns[0]) if len(patterns) == 1 else Query(JAVASCRIPT, "\n".join(patterns))
+    for index, captures in QueryCursor(query).matches(root):
+        if captures:
+            found[owner[index]].append({name: nodes[0] for name, nodes in captures.items() if nodes})
+    return found
+
+
+def _match_together(root: Node, pattern: str) -> None:
+    """Match ``pattern`` and every pattern asked of a bundle before in one walk,
+    and remember each pattern's matches."""
+    try:
+        known = set(json.loads(WHOLE_BUNDLE_QUERIES.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        known = set()
+    if pattern not in known:
+        _keep_asked(known | {pattern})
+    wanted = [one for one in sorted(known | {pattern, FRAGMENTS}) if not is_remembered(_matches_key(root, one))]
+    try:
+        found = _matched(root, wanted)
+    except QueryError:
+        # A pattern kept from an older checkout that this grammar refuses.
+        found = {pattern: _matched(root, [pattern])[pattern]}
+    for one, matched in found.items():
+        remembered(_matches_key(root, one), _constant(matched))
+
+
+def _constant[T](value: T) -> Callable[[], T]:
+    return lambda: value
+
+
+def _keep_asked(patterns: set[str]) -> None:
+    """Write the patterns asked of a bundle, replacing the file whole."""
+    WHOLE_BUNDLE_QUERIES.parent.mkdir(parents=True, exist_ok=True)
+    temporary = WHOLE_BUNDLE_QUERIES.with_name(f"{WHOLE_BUNDLE_QUERIES.name}.{os.getpid()}")
+    temporary.write_text(json.dumps(sorted(patterns), indent=0), encoding="utf-8")
+    os.replace(temporary, WHOLE_BUNDLE_QUERIES)
+
+
+def _strings(root: Node) -> dict[str, list[Node]]:
+    """Every string literal under a bundle's root, by its text, in the code's order."""
+
+    def build() -> dict[str, list[Node]]:
+        by_text: dict[str, list[Node]] = {}
+        for one in matches(root, FRAGMENTS):
+            fragment = one["s"]
+            if fragment.parent is not None:
+                by_text.setdefault((fragment.text or b"").decode("utf-8", "replace"), []).append(fragment.parent)
+        return by_text
+
+    return remembered(("strings", root.start_byte, root.end_byte), build)
+
+
 def strings_equal_to(root: Node, value: str) -> list[Node]:
-    """Every string literal under ``root`` whose text is exactly ``value``."""
+    """Every string literal under ``root`` whose text is exactly ``value``.
+
+    Under a bundle's root in a pass, read from the index of its strings, in the
+    code's order.
+    """
+    if _is_bundle(root) and is_remembered(("strings", root.start_byte, root.end_byte)) is not None:
+        return list(_strings(root).get(value, []))
     escaped = value.replace("\\", "\\\\").replace('"', '\\"')
     captures = query(root, f'((string (string_fragment) @s) (#eq? @s "{escaped}"))')
     return [one.parent for one in captures.get("s", []) if one.parent is not None]

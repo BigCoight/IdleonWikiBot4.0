@@ -21,10 +21,12 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterator
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.repos.version import Version
 
 #: How a level read whole is spelt in place of an index.
@@ -145,17 +147,63 @@ class RecordingVersion(Version):
         return rows
 
 
-def record_reads(label: str, sections_root: Path | None = None) -> ColumnReads:
+#: What one process building repositories peaks at.
+PER_WORKER = 1_500 * 2**20
+
+
+def record_reads(label: str, sections_root: Path | None = None, workers: int | None = 1) -> ColumnReads:
     """Build every repository this build has the sections for, noting its reads.
 
     A repository that raises is recorded in :attr:`ColumnReads.failed` rather
     than stopping the rest: the export reports it as a failure in its own right.
+    With ``workers`` other than ``1`` the repositories are shared among
+    processes, every ``count``-th to one; a reading is noted against the
+    repository being built, so the reads are the same however they are shared.
     """
+    from idleonwikibot.repos.registry import all_repositories
+
+    names = [one.__name__ for one in all_repositories()]
+    count = worker_count(PER_WORKER, len(names), workers)
+    if count == 1:
+        return _record(label, sections_root, names)
+    reads = ColumnReads()
+    with ProcessPoolExecutor(count - 1) as pool:
+        jobs = [pool.submit(_record_share, label, sections_root, names[at::count]) for at in range(1, count)]
+        parts = [_plain(_record(label, sections_root, names[::count])), *(job.result() for job in jobs)]
+    for read, failed, rows in parts:
+        for section, levels in read.items():
+            for depth, indexes in levels.items():
+                for index, readers in indexes.items():
+                    reads.read[section][depth][index].update(readers)
+        reads.failed.update(failed)
+        reads.rows.update(rows)
+    return reads
+
+
+#: ``ColumnReads`` as plain values, to pass between processes.
+type _Plain = tuple[dict[str, dict[int, dict[str, set[str]]]], dict[str, str], dict[str, int]]
+
+
+def _plain(reads: ColumnReads) -> _Plain:
+    read = {
+        section: {depth: {index: set(readers) for index, readers in indexes.items()} for depth, indexes in levels.items()}
+        for section, levels in reads.read.items()
+    }
+    return read, dict(reads.failed), dict(reads.rows)
+
+
+def _record_share(label: str, sections_root: Path | None, names: list[str]) -> _Plain:
+    """Build the repositories named, noting their reads. Run in a worker."""
+    return _plain(_record(label, sections_root, names))
+
+
+def _record(label: str, sections_root: Path | None, names: list[str]) -> ColumnReads:
     from idleonwikibot.repos.base import Loader
     from idleonwikibot.repos.registry import all_repositories
 
+    wanted = set(names)
     version = RecordingVersion(label, sections_root)
-    for repo_class in all_repositories():
+    for repo_class in [one for one in all_repositories() if one.__name__ in wanted]:
         if repo_class(version).missing_section() is not None:
             continue
         try:

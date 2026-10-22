@@ -137,7 +137,7 @@ def extract_bundle(
         if beside is None:
             results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
         results += save_key_pass(extractor.tree, destination, indent)
-        results += facts_pass(extractor.tree, bundle.data, destination, indent)
+        results += facts_pass(extractor.tree, bundle.data, destination, indent, workers=workers or None)
         results += grant_pass(extractor.tree, destination, indent)
         results += server_pass(bundle.sha256, destination, indent, server_root)
         if beside is not None:

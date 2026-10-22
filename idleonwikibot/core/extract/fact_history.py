@@ -27,7 +27,7 @@ import json
 import re
 import sys
 from collections.abc import Callable, Iterable
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
 from functools import cache
 from pathlib import Path
@@ -35,6 +35,7 @@ from types import ModuleType
 from typing import Any
 
 from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.paths import GENERATED_ROOT, PACKAGE_ROOT
 
 #: Where each fact's history is written, one file per fact.
@@ -257,7 +258,13 @@ def wanted(
     return missing
 
 
-def read_build(label: str, sha: str, names: list[str]) -> tuple[str, str, dict[str, Any], dict[str, str]]:
+#: What one process reading a build peaks at: its parse and what the pass remembers (2.3 GB on 1.23).
+PER_WORKER = 2_400 * 2**20
+
+
+def read_build(
+    label: str, sha: str, names: list[str], archive_root: Path | None = None
+) -> tuple[str, str, dict[str, Any], dict[str, str]]:
     """Read ``names`` on one archived build: ``(label, sha, records, refusals)``.
 
     Run in a worker process: it parses the bundle, which no two builds share.
@@ -267,7 +274,7 @@ def read_build(label: str, sha: str, names: list[str]) -> tuple[str, str, dict[s
     from idleonwikibot.core.store.archive import Archive
     from idleonwikibot.facts.registry import fact_named
 
-    source = Archive().read_bundle(sha)
+    source = (Archive() if archive_root is None else Archive(archive_root)).read_bundle(sha)
     if is_early(source):
         source = normalise(source)
     records, refused = read_facts(parse(source), source, tuple(fact_named(one) for one in names))
@@ -278,23 +285,31 @@ def read_build(label: str, sha: str, names: list[str]) -> tuple[str, str, dict[s
 def update(
     facts: tuple[Fact[Any], ...],
     builds: list[tuple[str, str]],
-    workers: int,
+    workers: int | None,
     root: Path = HISTORY_ROOT,
     again: bool = False,
     count: Callable[[int, int, str], None] | None = None,
+    archive_root: Path | None = None,
 ) -> list[History]:
     """Bring every fact's history up to date with the builds, and save it.
 
     Args:
         builds: ``(label, bundle sha256)``, oldest first.
+        workers: Builds read at once; ``None`` as many as cores and memory allow.
         count: Called with ``(done, total, label)`` as each build is read.
+        archive_root: The archive the bundles are read from.
     """
     missing = wanted(facts, builds, root, again)
     results: dict[str, tuple[str, dict[str, Any], dict[str, str]]] = {}
     if missing:
-        with ProcessPoolExecutor(max_workers=workers) as pool:
-            jobs = [pool.submit(read_build, label, sha, missing[label]) for label, sha in builds if label in missing]
-            for done, job in enumerate(jobs, start=1):
+        reading = [(label, sha) for label, sha in builds if label in missing]
+        with ProcessPoolExecutor(worker_count(PER_WORKER, len(reading), workers)) as pool:
+            # Newest first: the newest bundles are the largest, and started last
+            # they would be read alone at the end.
+            jobs = [
+                pool.submit(read_build, label, sha, missing[label], archive_root) for label, sha in reversed(reading)
+            ]
+            for done, job in enumerate(as_completed(jobs), start=1):
                 label, sha, records, refused = job.result()
                 results[label] = (sha, records, refused)
                 print(f"  {label}: {len(records)} read, {len(refused)} refused", flush=True)

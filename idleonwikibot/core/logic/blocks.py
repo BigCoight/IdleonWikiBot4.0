@@ -128,6 +128,22 @@ def _substitute(text: str, name: str, replacement: str) -> str:
 
 def _split_top(text: str, separator: str) -> list[str]:
     """Split on ``separator`` only where it sits outside every bracket."""
+    if separator not in text:
+        return [text]
+    if not any(one in separator for one in "()[]"):
+        # Only the brackets and the separator move anything: jump between them.
+        found, depth, last = [], 0, 0
+        for one in re.finditer(rf"[()\[\]]|{re.escape(separator)}", text):
+            mark = one.group()
+            if mark in "([":
+                depth += 1
+            elif mark in ")]":
+                depth -= 1
+            elif depth == 0:
+                found.append(text[last : one.start()])
+                last = one.end()
+        found.append(text[last:])
+        return found
     parts, depth, last = [], 0, 0
     i = 0
     while i < len(text):
