@@ -57,7 +57,7 @@ from idleonwikibot.core.store.update_report import (
     build_report,
     write_report,
 )
-from idleonwikibot.core.wiki import changelog_page, changes
+from idleonwikibot.core.wiki import changelog_page, changelog_store, changes
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
@@ -388,7 +388,8 @@ def _wiki_pages(
     except MissingIndex:
         pictures = None
     try:
-        built = changelog_page.build(report, names, pictures)
+        stored = changelog_store.kept(report, names, changelog_store.root_of(exported_root))
+        built = changelog_store.draw(stored, pictures)
     except ValueError:
         return root, []
     return root, [changelog_page.write(root, built)]

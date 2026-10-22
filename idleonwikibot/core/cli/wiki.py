@@ -52,6 +52,7 @@ from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_change
 from idleonwikibot.core.wiki import (
     changelog_history,
     changelog_page,
+    changelog_store,
     changes,
     settle,
     upload,
@@ -319,7 +320,8 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     names = _names_for(new.label, args.sections_root)
     try:
         pictures = PictureIndex.load(new.label, args.exported_root)
-        built = changelog_page.build(report, names, pictures)
+        stored = changelog_store.kept(report, names, changelog_store.root_of(args.exported_root))
+        built = changelog_store.draw(stored, pictures)
     except (MissingIndex, ValueError) as error:
         return fail(error)
     path = changelog_page.write(root, built)

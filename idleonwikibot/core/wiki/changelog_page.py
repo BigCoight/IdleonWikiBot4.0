@@ -68,11 +68,9 @@ from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
-from idleonwikibot.facts.registry import absent_from
 from idleonwikibot.repos import overrides, places
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
@@ -740,41 +738,6 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
         key.rpartition("/")[2]: len(rows) if isinstance(rows, (dict, list)) else 0
         for key, rows in version.read(Artefact.DATA).items()
     }
-
-
-def build(report: Changelog, names: Names, pictures: PictureIndex | None = None) -> Built:
-    """The build's data page from a comparison of two captures.
-
-    Args:
-        pictures: The build's picture index, for each row's picture; ``None`` draws none.
-
-    Raises:
-        ValueError: If the comparison holds no data comparison to draw from.
-    """
-    diff = report.result(Artefact.DATA)
-    if not isinstance(diff, ExportDiff):
-        raise ValueError(f"{report.old.label} -> {report.new.label} has no data comparison: {diff}")
-    old, new = problems_of(report.old), problems_of(report.new)
-    touched = [one.name for one in diff.repos if one.touched]
-    old_rows = row_counts(report.old)
-    source = report.old.archive.read_bundle(report.old.entry.sha256) if report.old.has_bundle and report.old.archive else b""
-    held_back = held(
-        touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label,
-        old_lacks=lambda fact: bool(source) and absent_from(fact, source),
-    )
-    arrived = frozenset(name for name in touched if not old_rows.get(name))
-    built = data_page(
-        report.pages(value_limit=None, names=names),
-        diff,
-        held_back,
-        report.new.read(Artefact.DATA),
-        pictures,
-        arrived,
-        names,
-        places_with_rows(old_rows),
-    )
-    built.unchecked = [one.label for one, found in ((report.old, old), (report.new, new)) if found is None]
-    return built
 
 
 def write(root: Path, built: Built) -> Path:
