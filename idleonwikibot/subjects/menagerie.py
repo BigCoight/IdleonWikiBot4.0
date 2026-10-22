@@ -66,15 +66,14 @@ class Menagerie(Subject):
         MenagerieBoostRepo, key="number", fields=("text", "per_level", "rank", "cost_formula", "first_cost"),
         files={"picture_file": BOOST_PICTURE},
     )
-    # The rank calculator: a page field inside the table's box, so the table's Shells to
-    # Reach column reads it; until a rank is typed each line shows its formula in words.
+    # The rank calculator, inside the table's box: until a rank is typed each line shows
+    # its formula in words.
     ranks = Table(
         "rank_rows", key="rank", values="rank_values",
         at_level=AtLevel(
-            "menagerieRank", "Rank", "rank_outputs", least=0, page=True, inside=True, word=COUNTER,
-            intro="Type your Menagerie Rank. The lines below, and the table's Shells to Reach column, "
-                  "change to what they are at that rank.",
-            hint="Until a rank is typed, each line shows the game's formula and the table counts from rank 0.",
+            "menagerieRank", "Rank", "rank_outputs", least=0, inside=True, word=COUNTER,
+            intro="Type your Menagerie Rank. The lines below change to what they are at that rank.",
+            hint="Until a rank is typed, each line shows the game's formula.",
         ),
     )
     jellies = Table(

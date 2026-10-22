@@ -150,10 +150,7 @@ layout.ranks = {
     columns = {
         { kind = 'amount', head = 'Rank', id = 'rank', field = 'rank' },
         { kind = 'amount', head = 'Shells to Next Rank', id = 'shells', field = 'shells' },
-        -- The Shells spent reaching the rank, less those spent reaching the rank
-        -- typed in the table's box (the data page's atLevel, a page field inside it).
-        { kind = 'formula', head = 'Shells to Reach', id = 'total_shells', field = 'total_shells',
-            formula = 'max(0, {total_shells} - atlevel({box}, sumlevels(0, L, {shells_for_the_next_rank})))' },
+        { kind = 'amount', head = 'Shells to Reach', id = 'total_shells', field = 'total_shells' },
         {
             kind = 'text',
             head = 'Unlock Opened',

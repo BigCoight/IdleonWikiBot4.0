@@ -1,2192 +1,2210 @@
 [
  {
-  "how": "created by the bot",
+  "title": "Arcane Cultist/Enemies Drops",
   "revid": 103972,
   "summary": "Arcane Cultist: each monster's tachyon drop in Arcane Form, drawn from the game's data",
-  "title": "Arcane Cultist/Enemies Drops"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Burned Tunnel Card",
   "revid": 104821,
   "summary": "A page for an item new in the game",
-  "title": "Burned Tunnel Card"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Category:Pages with GameTable tabs",
   "revid": 105328,
   "summary": "Category that loads the GameTabs gadget",
-  "title": "Category:Pages with GameTable tabs"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Celebration Gown",
   "revid": 104819,
   "summary": "A page for an item new in the game",
-  "title": "Celebration Gown"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
-  "title": "Data:Event Pets Notes"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Data:Menagerie Notes",
   "revid": 104724,
   "summary": "Luminous Menagerie notes: what the Slow Roast Wiz boost's seconds mean",
-  "title": "Data:Menagerie Notes"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Data:Pack Mule Hard Items",
   "revid": 104525,
   "summary": "The items the Pack Mule Crafter lists up to tab 2, 3 and 4 are chosen without",
-  "title": "Data:Pack Mule Hard Items"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Data:Skilling Mechanics Notes",
   "revid": 104451,
   "summary": "Rows of the bonus lists that are no bonus to the list's stat, moved off Data:Skilling Bonus Notes",
-  "title": "Data:Skilling Mechanics Notes"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Data:Tournament Notes",
   "revid": 104414,
   "summary": "Notes page for the Tournament tables",
-  "title": "Data:Tournament Notes"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Death Bringer/Enemies Drops",
   "revid": 103971,
   "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
-  "title": "Death Bringer/Enemies Drops"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Friend Bonuses",
   "revid": 103974,
   "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
-  "title": "Friend Bonuses"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Help:Bot Data/Modules",
   "revid": 103330,
   "summary": "How to change how a table looks",
-  "title": "Help:Bot Data/Modules"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Luminous Menagerie",
   "revid": 104706,
   "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
-  "title": "Luminous Menagerie"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "MediaWiki:Gadget-GameTabs.js",
   "revid": 105326,
   "summary": "Tabs for GameTable: one panel at a time, links to a tab by its name, the browser's find opens a hidden tab, Show all",
-  "title": "MediaWiki:Gadget-GameTabs.js"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Alchemy/doc",
   "revid": 103684,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Alchemy/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Anvil/doc",
   "revid": 103470,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Anvil/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Arcade/doc",
   "revid": 103654,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Arcade/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:AtomCollider/doc",
   "revid": 103347,
   "summary": "What this module is, and where its help is",
-  "title": "Module:AtomCollider/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Beanstalk/doc",
   "revid": 103452,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Beanstalk/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:BigFish/doc",
   "revid": 103344,
   "summary": "What this module is, and where its help is",
-  "title": "Module:BigFish/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:BirthdayCard/doc",
   "revid": 103350,
   "summary": "What this module is, and where its help is",
-  "title": "Module:BirthdayCard/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:BonusBallot/doc",
   "revid": 103353,
   "summary": "What this module is, and where its help is",
-  "title": "Module:BonusBallot/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Bonuses/sandbox",
   "revid": 103810,
   "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
-  "title": "Module:Bonuses/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Bosses/doc",
   "revid": 103687,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Bosses/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Breeding/doc",
   "revid": 103331,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Breeding/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Breeding/sandbox",
   "revid": 103254,
   "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "Module:Breeding/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Breeding/sandbox/data.json",
   "revid": 103255,
   "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "Module:Breeding/sandbox/data.json"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Bubba/doc",
   "revid": 103356,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Bubba/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Button/doc",
   "revid": 103359,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Button/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:CardPack/doc",
   "revid": 103467,
   "summary": "What this module is, and where its help is",
-  "title": "Module:CardPack/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Caverns/doc",
   "revid": 103681,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Caverns/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Caverns/sandbox",
   "revid": 103914,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "Module:Caverns/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Caverns/sandbox/data.json",
   "revid": 104297,
   "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Caverns/sandbox/data.json"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Changelog",
   "revid": 105136,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:Changelog"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Changelog/1.23/data.json",
   "revid": 105139,
   "summary": "Generated from 1.23",
-  "title": "Module:Changelog/1.23/data.json"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Changelog/doc",
   "revid": 105137,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:Changelog/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Clamworks/doc",
   "revid": 103362,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Clamworks/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Classes/doc",
   "revid": 103365,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Classes/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Colosseum/doc",
   "revid": 103458,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Colosseum/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Companion/doc",
   "revid": 103714,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Companion/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Construction/doc",
   "revid": 103461,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Construction/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Cooking/doc",
   "revid": 103332,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Cooking/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Cooking/sandbox",
   "revid": 103256,
   "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "Module:Cooking/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Cooking/sandbox/data.json",
   "revid": 103257,
   "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "Module:Cooking/sandbox/data.json"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:CoralReef/doc",
   "revid": 103473,
   "summary": "What this module is, and where its help is",
-  "title": "Module:CoralReef/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Divinity/doc",
   "revid": 103449,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Divinity/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Dungeon/doc",
   "revid": 103368,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Dungeon/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:DungeonItems/doc",
   "revid": 103371,
   "summary": "What this module is, and where its help is",
-  "title": "Module:DungeonItems/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:DungeonItems/sandbox",
   "revid": 103998,
   "summary": "Draft of the next change: the achievement and world that unlock each item drawn from the data",
-  "title": "Module:DungeonItems/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Dungeons/doc",
   "revid": 103455,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Dungeons/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Equinox/doc",
   "revid": 103374,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Equinox/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Equinox/sandbox",
   "revid": 104012,
   "summary": "Draft of the next change: each upgrade's most levels drawn from the data",
-  "title": "Module:Equinox/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:EventPets",
   "revid": 103950,
   "summary": "Event pet gambles by event, drawn from the game's data",
-  "title": "Module:EventPets"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:EventPets/data.json",
   "revid": 103954,
   "summary": "Data: Event pet gambles by event, drawn from the game's data",
-  "title": "Module:EventPets/data.json"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:EventShop/doc",
   "revid": 103377,
   "summary": "What this module is, and where its help is",
-  "title": "Module:EventShop/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Farming/doc",
   "revid": 103666,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Farming/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Forging/doc",
   "revid": 103498,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Forging/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:FriendBonuses",
   "revid": 103949,
   "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
-  "title": "Module:FriendBonuses"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:FriendBonuses/data.json",
   "revid": 103953,
   "summary": "Data: Friend bonuses: their worth by account level and when each was offered, from the game's data",
-  "title": "Module:FriendBonuses/data.json"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Gallery/doc",
   "revid": 103380,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Gallery/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:GameTable/doc",
   "revid": 103329,
   "summary": "Every option of the game tables' layouts",
-  "title": "Module:GameTable/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "named in .claude/changes/W26-cards.md",
+  "title": "Module:GameTable/sandbox",
   "revid": 99571,
   "summary": "W19: candidate looks for Module:GameTable, sandbox",
-  "title": "Module:GameTable/sandbox"
+  "how": "named in .claude/changes/W26-cards.md"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:GameTable/sandbox/Tabs",
   "revid": 105329,
   "summary": "GameTable draft: tabs",
-  "title": "Module:GameTable/sandbox/Tabs"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Gaming/doc",
   "revid": 103501,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Gaming/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Grimoire/doc",
   "revid": 103383,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Grimoire/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Guilds/doc",
   "revid": 103476,
   "summary": "What this module is, and where its help is",
-  "title": "Module:Guilds/doc"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
-  "revid": 103386,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Islands/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 105282,
-  "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
-  "title": "Module:ItemBox/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104161,
-  "summary": "Sandbox draft: item tooltip recipe, sources and card tiers",
-  "title": "Module:ItemDetails/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 105330,
-  "summary": "Item recipe draft: a section box holding Tree and Totals tabs",
-  "title": "Module:ItemRecipeTable/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 105331,
-  "summary": "Item sources draft: the table in a section box",
-  "title": "Module:ItemSources/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103786,
-  "summary": "Draft: ItemUsedInRow calls on the item page drawn as cards after the game's",
-  "title": "Module:ItemUsedIn/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103504,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:JellyOperator/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103333,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Killroy/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103258,
-  "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "Module:Killroy/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103259,
-  "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "Module:Killroy/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104901,
-  "summary": "Lab Rotation: the chips, the jewels and the weekly roll, drawn from the game",
-  "title": "Module:Lab Rotation/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104902,
-  "summary": "Lab Rotation: draft reading the game's roll",
-  "title": "Module:Lab Rotation/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103479,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Laboratory/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104294,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Laboratory/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104295,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Laboratory/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104418,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:Leaderboards"
- },
- {
-  "how": "created by the bot",
-  "revid": 104417,
-  "summary": "Generated from 1.22",
-  "title": "Module:Leaderboards/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104419,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:Leaderboards/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103389,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:LegendTalents/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103392,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:LimitedSpecials/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103947,
-  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
-  "title": "Module:MasterclassDrops"
- },
- {
-  "how": "created by the bot",
-  "revid": 103951,
-  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
-  "title": "Module:MasterclassDrops/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104919,
-  "summary": "Max Level: what raises a max level past its base, from a subject's data page",
-  "title": "Module:Max Level"
- },
- {
-  "how": "created by the bot",
-  "revid": 103428,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Mechanics/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104698,
-  "summary": "Luminous Menagerie tables",
-  "title": "Module:Menagerie"
- },
- {
-  "how": "created by the bot",
-  "revid": 104697,
-  "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
-  "title": "Module:Menagerie/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104699,
-  "summary": "Luminous Menagerie tables: documentation",
-  "title": "Module:Menagerie/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103395,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Minehead/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103398,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Minigames/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103401,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:MultiMeritocracy/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104301,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:NPC/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104302,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:NPC/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103431,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Obols/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103404,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Orion/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104900,
-  "summary": "Pacific time as the game's day turns, for pages that show dates",
-  "title": "Module:Pacific Time"
- },
- {
-  "how": "created by the bot",
-  "revid": 104446,
-  "summary": "Lays out the Pack Mule Crafter lists",
-  "title": "Module:PackMule"
- },
- {
-  "how": "created by the bot",
-  "revid": 104445,
-  "summary": "Pack Mule Crafter lists: the recipes to craft, in order, and the materials they take",
-  "title": "Module:PackMule/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104447,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:PackMule/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104458,
-  "summary": "Draft: items drawn as the wiki draws items; the items to craft and the materials as cards",
-  "title": "Module:PackMule/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104492,
-  "summary": "Draft data for the sandbox module",
-  "title": "Module:PackMule/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104384,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:PetMart"
- },
- {
-  "how": "created by the bot",
-  "revid": 104382,
-  "summary": "Generated from 1.22",
-  "title": "Module:PetMart/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104385,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:PetMart/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104429,
-  "summary": "Draft: Pet Mart bundles table",
-  "title": "Module:PetMart/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103434,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Poppy/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103407,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:PortalRequirements/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103410,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:PostOffice/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104298,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:PostOffice/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104299,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:PostOffice/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103413,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:RandomEvents/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103437,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Research/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103657,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:RoyalArmory/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103440,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:RoyalGuardian/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103443,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:SailingShips/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103482,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:SaltLick/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103446,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:SetBonuses/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103948,
-  "summary": "Skeleton Key prizes, drawn from the game's data",
-  "title": "Module:SkeletonKey"
- },
- {
-  "how": "created by the bot",
-  "revid": 103952,
-  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
-  "title": "Module:SkeletonKey/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103660,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:SkillMastery/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103651,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Skilling/doc"
- },
- {
-  "how": "named in .claude/scratch/W26/update_sandbox.py",
-  "revid": 100286,
-  "summary": "W26: review sheet sandbox",
-  "title": "Module:Skilling/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104291,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Skilling/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103669,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Sneaking/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104428,
-  "summary": "Draft: upgrades under headings by when they open",
-  "title": "Module:Sneaking/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103678,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Spelunking/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103693,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:StarSigns/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103711,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Summoning/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103663,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:SushiStation/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103708,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Talent/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104286,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Talent/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104287,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Talent/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103969,
-  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
-  "title": "Module:TalentBookLibrary"
- },
- {
-  "how": "created by the bot",
-  "revid": 103970,
-  "summary": "Data: Talent Book Library's least and most level, from the game's data",
-  "title": "Module:TalentBookLibrary/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103705,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:TalentTab/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103464,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Tasks/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103416,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Tesseract/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103419,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:TheRift/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103690,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Tome/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103925,
-  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
-  "title": "Module:Tome/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104386,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:Tournament"
- },
- {
-  "how": "created by the bot",
-  "revid": 104383,
-  "summary": "Generated from 1.22",
-  "title": "Module:Tournament/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104387,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Module:Tournament/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103485,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Trapping/doc"
- },
- {
-  "how": "named in .claude/scratch/w39_sandbox.py",
-  "revid": 102935,
-  "summary": "Trap box tiers drawn as a sortable table (draft)",
-  "title": "Module:Trapping/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104903,
-  "summary": "Update Schedule: how often a page's server readings are taken, the newest and the next",
-  "title": "Module:Update Schedule"
- },
- {
-  "how": "created by the bot",
-  "revid": 103422,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:UpgradeVault/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103926,
-  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
-  "title": "Module:UpgradeVault/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104032,
-  "summary": "Vendors: a section per shop with a picker, from the game's data",
-  "title": "Module:Vendors"
- },
- {
-  "how": "created by the bot",
-  "revid": 104030,
-  "summary": "Generated from 1.22",
-  "title": "Module:Vendors/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 104033,
-  "summary": "Vendors module's documentation",
-  "title": "Module:Vendors/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103488,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:WeeklyBattles/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103491,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:WindWalker/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 103675,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Worlds/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104288,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Worlds/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104289,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Worlds/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103494,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:Worship/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104300,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Module:Worship/sandbox/data.json"
- },
- {
-  "how": "created by the bot",
-  "revid": 103425,
-  "summary": "What this module is, and where its help is",
-  "title": "Module:ZenithMarket/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 104392,
-  "summary": "Create Pet Mart",
-  "title": "Pet Mart"
- },
- {
-  "how": "created by the bot",
-  "revid": 104393,
-  "summary": "Create Pet Mart/History",
-  "title": "Pet Mart/History"
- },
- {
-  "how": "created by the bot",
-  "revid": 104114,
-  "summary": "Quests drawn from the NPC data, by map",
-  "title": "Quests/Shimmerfin Deep"
- },
- {
-  "how": "created by the bot",
-  "revid": 104514,
-  "summary": "Pack Mule Crafter Guide",
-  "title": "Tasks/Blunder Hills/Pack Mule Guide"
- },
- {
-  "how": "created by the bot",
-  "revid": 104515,
-  "summary": "Pack Mule Crafter Guide",
-  "title": "Tasks/Blunder Hills/Pack Mule Guide/Fewest Materials"
- },
- {
-  "how": "created by the bot",
-  "revid": 104516,
-  "summary": "Pack Mule Crafter Guide",
-  "title": "Tasks/Blunder Hills/Pack Mule Guide/Lowest Level First"
- },
- {
-  "how": "created by the bot",
-  "revid": 104529,
-  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
-  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 2"
- },
- {
-  "how": "created by the bot",
-  "revid": 104530,
-  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
-  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 3"
- },
- {
-  "how": "created by the bot",
-  "revid": 104531,
-  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
-  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 4"
- },
- {
-  "how": "created by the bot",
-  "revid": 103605,
-  "summary": "Draft: styles for the Justice cases (NPC picker, gain and loss colours, icons only on a narrow screen)",
-  "title": "Template:Caverns/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103915,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "Template:Caverns/sandbox/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 103624,
-  "summary": "Styles for the Justice monument's cases: NPC picker, sections, gain and loss colours, a narrow screen's layout",
-  "title": "Template:Caverns/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 105138,
-  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
-  "title": "Template:Changelog/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 103913,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "Template:GameTable/sandbox/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 105283,
-  "summary": "Infobox look draft, in the frame of the section boxes and cards",
-  "title": "Template:Infobox/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 103785,
-  "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
-  "title": "Template:ItemUsedInRow/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104285,
-  "summary": "Sandbox: draft module and data for review",
-  "title": "Template:NPCInfobox/Box/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103936,
-  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
-  "title": "Template:Section Box"
- },
- {
-  "how": "created by the bot",
-  "revid": 103938,
-  "summary": "Closes a Section Box",
-  "title": "Template:Section Box/End"
- },
- {
-  "how": "created by the bot",
-  "revid": 103940,
-  "summary": "Cards linking to a page's sections",
-  "title": "Template:Section Picker"
- },
- {
-  "how": "created by the bot",
-  "revid": 104190,
-  "summary": "Spelunking's bonus lists: EXP, Speed, Efficiency, POW Multi and Amber Multi",
-  "title": "Template:Skillingbonus/Spelunking"
- },
- {
-  "how": "created by the bot",
-  "revid": 103811,
-  "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
-  "title": "Template:Skillingbonus/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103772,
-  "summary": "A table of contents placed where the template is: beside the infobox, or floated left or right; width, limit, collapsed and title",
-  "title": "Template:TOC"
- },
- {
-  "how": "created by the bot",
-  "revid": 103695,
-  "summary": "Draft: a table of contents placed where the template is, beside the infobox or floated",
-  "title": "Template:TOC/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103771,
-  "summary": "Styles for Template:TOC: a placed table of contents, beside an infobox or floated",
-  "title": "Template:TOC/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 103694,
-  "summary": "Draft: styles for a placed table of contents",
-  "title": "Template:TOC/styles/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 105344,
-  "summary": "Tab Box: opens a set of tabs",
-  "title": "Template:Tab Box"
- },
- {
-  "how": "created by the bot",
-  "revid": 105346,
-  "summary": "Tab Box: closes a set of tabs",
-  "title": "Template:Tab Box/End"
- },
- {
-  "how": "created by the bot",
-  "revid": 105345,
-  "summary": "Tab Box: one tab's panel",
-  "title": "Template:Tab Box/Tab"
- },
- {
-  "how": "created by the bot",
-  "revid": 103927,
-  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
-  "title": "Template:TomeTable/row/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103928,
-  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
-  "title": "Template:TomeTable/sandbox"
- },
- {
-  "how": "created by the bot",
-  "revid": 104820,
-  "summary": "A page for an item new in the game",
-  "title": "Tome Immortal Nametag"
- },
- {
-  "how": "created by the bot",
-  "revid": 104394,
-  "summary": "Create Tournament",
-  "title": "Tournament"
- },
- {
-  "how": "created by the bot",
-  "revid": 104396,
-  "summary": "Redirect to Pet Mart",
-  "title": "Tournament Shop"
- },
- {
-  "how": "created by the bot",
-  "revid": 104422,
-  "summary": "Create the Tournament leaderboards page",
-  "title": "Tournament/Leaderboards"
- },
- {
-  "how": "created by the bot",
-  "revid": 104395,
-  "summary": "Create Tournament/Raids",
-  "title": "Tournament/Raids"
- },
- {
-  "how": "created by the bot",
-  "revid": 103964,
-  "summary": "Sandbox: module calls to check",
-  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key"
- },
- {
-  "how": "edit summaries",
-  "revid": 101474,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/As published today"
- },
- {
-  "how": "edit summaries",
-  "revid": 101485,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, collapsible"
- },
- {
-  "how": "edit summaries",
-  "revid": 101477,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, light headings"
- },
- {
-  "how": "edit summaries",
-  "revid": 101471,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system"
- },
- {
-  "how": "edit summaries",
-  "revid": 101478,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system, light headings"
- },
- {
-  "how": "edit summaries",
-  "revid": 101473,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/Icon grid for items"
- },
- {
-  "how": "edit summaries",
-  "revid": 101470,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/One row per formula term"
- },
- {
-  "how": "edit summaries",
-  "revid": 101472,
-  "summary": "Bonus list layouts for comparison",
-  "title": "User:BigCoight/sandbox/Bonus Layouts/Summary then detail"
- },
- {
-  "how": "created by the bot",
-  "revid": 104452,
-  "summary": "Bonus lists: review pages",
-  "title": "User:BigCoight/sandbox/Bonus Split/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104455,
-  "summary": "Bonus lists: review pages",
-  "title": "User:BigCoight/sandbox/Bonus Split/Lists"
- },
- {
-  "how": "created by the bot",
-  "revid": 104453,
-  "summary": "Bonus lists: review pages",
-  "title": "User:BigCoight/sandbox/Bonus Split/Skilling Bonus Notes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104454,
-  "summary": "Bonus lists: review pages",
-  "title": "User:BigCoight/sandbox/Bonus Split/Skilling Mechanics Notes"
- },
- {
-  "how": "named in .claude/archive/finished-tasks.md",
-  "revid": 99226,
-  "summary": "W13 sandbox: Breeding's mobs and upgrades beside their drafts",
-  "title": "User:BigCoight/sandbox/Breeding"
- },
- {
-  "how": "created by the bot",
-  "revid": 104836,
-  "summary": "Review of the pages the build 1.23 residue changes",
-  "title": "User:BigCoight/sandbox/Build 1.23 Residue/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104871,
-  "summary": "Review of the pages the build 1.23 residue changes",
-  "title": "User:BigCoight/sandbox/Build 1.23 Residue/Stacking Chips"
- },
- {
-  "how": "created by the bot",
-  "revid": 103264,
-  "summary": "Sandbox: how the calculators and per-level values work, with examples",
-  "title": "User:BigCoight/sandbox/Calculators"
- },
- {
-  "how": "created by the bot",
-  "revid": 104194,
-  "summary": "Card drop chances and source rows, before and after",
-  "title": "User:BigCoight/sandbox/Card Chances"
- },
- {
-  "how": "created by the bot",
-  "revid": 103339,
-  "summary": "Review page: monument reward cards, live and draft",
-  "title": "User:BigCoight/sandbox/Caverns Monument Rewards"
- },
- {
-  "how": "created by the bot",
-  "revid": 103639,
-  "summary": "Draft: Data:Caverns Notes without the merged-outcome notes on Justice cases 44 and 70",
-  "title": "User:BigCoight/sandbox/Caverns Notes"
- },
- {
-  "how": "created by the bot",
-  "revid": 105140,
-  "summary": "Changelog 1.23 drawn by Module:Changelog, for review",
-  "title": "User:BigCoight/sandbox/Changelog 1.23"
- },
- {
-  "how": "created by the bot",
-  "revid": 105259,
-  "summary": "Changelog: three contents layouts to compare",
-  "title": "User:BigCoight/sandbox/Changelog 1.23 Bars"
- },
- {
-  "how": "created by the bot",
-  "revid": 105258,
-  "summary": "Changelog: three contents layouts to compare",
-  "title": "User:BigCoight/sandbox/Changelog 1.23 Columns"
- },
- {
-  "how": "created by the bot",
-  "revid": 105260,
-  "summary": "Changelog: three contents layouts to compare",
-  "title": "User:BigCoight/sandbox/Changelog 1.23 Tiles"
- },
- {
-  "how": "named in .claude/archive/finished-tasks.md",
-  "revid": 99225,
-  "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
-  "title": "User:BigCoight/sandbox/Cooking"
- },
- {
-  "how": "created by the bot",
-  "revid": 104192,
-  "summary": "Cooking Mastery table drafts",
-  "title": "User:BigCoight/sandbox/Cooking Mastery"
- },
- {
-  "how": "created by the bot",
-  "revid": 102987,
-  "summary": "Changes made by declared tables, page by page",
-  "title": "User:BigCoight/sandbox/Declared Tables/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 102982,
-  "summary": "Preview of Divinity's declared tables",
-  "title": "User:BigCoight/sandbox/Divinity"
- },
- {
-  "how": "created by the bot",
-  "revid": 103963,
-  "summary": "Sandbox: module calls to check",
-  "title": "User:BigCoight/sandbox/Event Pets"
- },
- {
-  "how": "named in .claude/archive/finished-tasks.md",
-  "revid": 99126,
-  "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
-  "title": "User:BigCoight/sandbox/Farming"
- },
- {
-  "how": "created by the bot",
-  "revid": 103962,
-  "summary": "Sandbox: module calls to check",
-  "title": "User:BigCoight/sandbox/Friend Bonuses"
- },
- {
-  "how": "created by the bot",
-  "revid": 105159,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Blunder Hills"
- },
- {
-  "how": "created by the bot",
-  "revid": 105185,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Changes/Pages"
- },
- {
-  "how": "created by the bot",
-  "revid": 105160,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Coral Kid"
- },
- {
-  "how": "created by the bot",
-  "revid": 105161,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Farming"
- },
- {
-  "how": "created by the bot",
-  "revid": 105162,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Frostbite Tundra"
- },
- {
-  "how": "created by the bot",
-  "revid": 105163,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Hyperion Nebula"
- },
- {
-  "how": "created by the bot",
-  "revid": 105178,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/MediaWiki:Gadget-GameCalculator.js"
- },
- {
-  "how": "created by the bot",
-  "revid": 105179,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:Bonuses/data.json (laid out)"
- },
- {
-  "how": "created by the bot",
-  "revid": 105164,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:Caverns"
- },
- {
-  "how": "created by the bot",
-  "revid": 105180,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:Caverns/data.json (laid out)"
- },
- {
-  "how": "created by the bot",
-  "revid": 105165,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:CoralReef"
- },
- {
-  "how": "created by the bot",
-  "revid": 105181,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:CoralReef/data.json (laid out)"
- },
- {
-  "how": "created by the bot",
-  "revid": 105182,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:Farming/data.json (laid out)"
- },
- {
-  "how": "created by the bot",
-  "revid": 105166,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:GameTable"
- },
- {
-  "how": "created by the bot",
-  "revid": 105167,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:GameTable/doc"
- },
- {
-  "how": "created by the bot",
-  "revid": 105168,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:Max Level"
- },
- {
-  "how": "created by the bot",
-  "revid": 105169,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:PortalRequirements"
- },
- {
-  "how": "created by the bot",
-  "revid": 105183,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:PortalRequirements/data.json (laid out)"
- },
- {
-  "how": "created by the bot",
-  "revid": 105184,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Module:Summoning/data.json (laid out)"
- },
- {
-  "how": "created by the bot",
-  "revid": 105170,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Shimmerfin Deep"
- },
- {
-  "how": "created by the bot",
-  "revid": 105171,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Smolderin' Plateau"
- },
- {
-  "how": "created by the bot",
-  "revid": 105172,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Spirited Valley"
- },
- {
-  "how": "created by the bot",
-  "revid": 105173,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Summoning"
- },
- {
-  "how": "created by the bot",
-  "revid": 105174,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Template:PortalRequirementsTable/head"
- },
- {
-  "how": "created by the bot",
-  "revid": 105175,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Template:PortalRequirementsTable/row"
- },
- {
-  "how": "created by the bot",
-  "revid": 105176,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/The Beanstalk"
- },
- {
-  "how": "created by the bot",
-  "revid": 105177,
-  "summary": "Sandbox pass: Game Sections pages",
-  "title": "User:BigCoight/sandbox/Game Sections/Yum-Yum Desert"
- },
- {
-  "how": "created by the bot",
-  "revid": 103263,
-  "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "User:BigCoight/sandbox/GameTable doc"
- },
- {
-  "how": "named in .claude/archive/finished-tasks.md",
-  "revid": 99227,
-  "summary": "W13 sandbox: Gaming's Superbits and Palette beside drafts",
-  "title": "User:BigCoight/sandbox/Gaming"
- },
- {
-  "how": "named in .claude/context/state/wiki-table-sources.md",
-  "revid": 101523,
-  "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
-  "title": "User:BigCoight/sandbox/Gaming Bits"
- },
- {
-  "how": "created by the bot",
-  "revid": 104005,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104002,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Bonuses"
- },
- {
-  "how": "created by the bot",
-  "revid": 104001,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Imports"
- },
- {
-  "how": "created by the bot",
-  "revid": 104004,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Glimbo Bonuses"
- },
- {
-  "how": "created by the bot",
-  "revid": 104003,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses"
- },
- {
-  "how": "created by the bot",
-  "revid": 103262,
-  "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "User:BigCoight/sandbox/Help Game Tables"
- },
- {
-  "how": "created by the bot",
-  "revid": 105284,
-  "summary": "Item infobox: today's beside the proposed look",
-  "title": "User:BigCoight/sandbox/Infobox Look"
- },
- {
-  "how": "created by the bot",
-  "revid": 105332,
-  "summary": "Item page sections with tabs: the proposed look",
-  "title": "User:BigCoight/sandbox/Item Tabs"
- },
- {
-  "how": "created by the bot",
-  "revid": 103787,
-  "summary": "Draft: entries written on an item page after its Used in cards",
-  "title": "User:BigCoight/sandbox/Item Used In"
- },
- {
-  "how": "created by the bot",
-  "revid": 103607,
-  "summary": "Draft: Monument Of Justice tab",
-  "title": "User:BigCoight/sandbox/Justice Cases"
- },
- {
-  "how": "created by the bot",
-  "revid": 103610,
-  "summary": "Change list: Monument Of Justice tab text",
-  "title": "User:BigCoight/sandbox/Justice Cases/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104904,
-  "summary": "Lab Rotation draft",
-  "title": "User:BigCoight/sandbox/Lab Rotation"
- },
- {
-  "how": "created by the bot",
-  "revid": 104905,
-  "summary": "Lab Rotation draft: what changes",
-  "title": "User:BigCoight/sandbox/Lab Rotation/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104700,
-  "summary": "Luminous Menagerie: draft",
-  "title": "User:BigCoight/sandbox/Luminous Menagerie"
- },
- {
-  "how": "created by the bot",
-  "revid": 103961,
-  "summary": "Sandbox: module calls to check",
-  "title": "User:BigCoight/sandbox/Masterclass Drops"
- },
- {
-  "how": "created by the bot",
-  "revid": 104921,
-  "summary": "Max Level draft",
-  "title": "User:BigCoight/sandbox/Max Level/Divinity"
- },
- {
-  "how": "created by the bot",
-  "revid": 104044,
-  "summary": "Sandbox: the Caverns notes page as the change leaves it",
-  "title": "User:BigCoight/sandbox/Notes From The Game/Caverns Notes"
- },
- {
-  "how": "created by the bot",
-  "revid": 103931,
-  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
-  "title": "User:BigCoight/sandbox/Notes From The Game/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 103999,
-  "summary": "Sandbox: RNG items drawn by the draft module",
-  "title": "User:BigCoight/sandbox/Notes From The Game/Dungeon Items"
- },
- {
-  "how": "created by the bot",
-  "revid": 104013,
-  "summary": "Sandbox: dream upgrades drawn by the draft module",
-  "title": "User:BigCoight/sandbox/Notes From The Game/Equinox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103929,
-  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
-  "title": "User:BigCoight/sandbox/Notes From The Game/Tome"
- },
- {
-  "how": "created by the bot",
-  "revid": 103930,
-  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
-  "title": "User:BigCoight/sandbox/Notes From The Game/Upgrade Vault"
- },
- {
-  "how": "created by the bot",
-  "revid": 104303,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Beginner"
- },
- {
-  "how": "created by the bot",
-  "revid": 104309,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Catching"
- },
- {
-  "how": "created by the bot",
-  "revid": 104317,
-  "summary": "Sandbox: the notes sweep's changes, line by line",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104306,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Elemental Sorcerer"
- },
- {
-  "how": "created by the bot",
-  "revid": 104304,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Journeyman"
- },
- {
-  "how": "created by the bot",
-  "revid": 104311,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Killroy's Slaughterhouse"
- },
- {
-  "how": "created by the bot",
-  "revid": 104312,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Laboratory"
- },
- {
-  "how": "created by the bot",
-  "revid": 104305,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Maestro"
- },
- {
-  "how": "created by the bot",
-  "revid": 104310,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Mining"
- },
- {
-  "how": "created by the bot",
-  "revid": 104316,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/NPCs"
- },
- {
-  "how": "created by the bot",
-  "revid": 104313,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Post Office/calculator"
- },
- {
-  "how": "created by the bot",
-  "revid": 104307,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Special Talents"
- },
- {
-  "how": "created by the bot",
-  "revid": 104315,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/The Caverns/Glowshroom Tunnels"
- },
- {
-  "how": "created by the bot",
-  "revid": 104314,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/The Caverns/Shallow Caverns"
- },
- {
-  "how": "created by the bot",
-  "revid": 104308,
-  "summary": "Sandbox: review page calling the draft module",
-  "title": "User:BigCoight/sandbox/Notes Sweep/Worlds"
- },
- {
-  "how": "created by the bot",
-  "revid": 104486,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule"
- },
- {
-  "how": "created by the bot",
-  "revid": 104432,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Crafter Guide"
- },
- {
-  "how": "created by the bot",
-  "revid": 104494,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide"
- },
- {
-  "how": "created by the bot",
-  "revid": 104504,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide Totals"
- },
- {
-  "how": "created by the bot",
-  "revid": 104500,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Fewest Materials"
- },
- {
-  "how": "created by the bot",
-  "revid": 104495,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Items to Craft"
- },
- {
-  "how": "created by the bot",
-  "revid": 104501,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Lowest Level First"
- },
- {
-  "how": "created by the bot",
-  "revid": 104496,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Materials Needed"
- },
- {
-  "how": "created by the bot",
-  "revid": 104522,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 2"
- },
- {
-  "how": "created by the bot",
-  "revid": 104523,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 3"
- },
- {
-  "how": "created by the bot",
-  "revid": 104524,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 4"
- },
- {
-  "how": "created by the bot",
-  "revid": 104487,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule/Fewest Materials"
- },
- {
-  "how": "created by the bot",
-  "revid": 104488,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pack Mule/Lowest Level First"
- },
- {
-  "how": "created by the bot",
-  "revid": 104388,
-  "summary": "Sandbox draft: Pet Mart",
-  "title": "User:BigCoight/sandbox/Pet Mart"
- },
- {
-  "how": "created by the bot",
-  "revid": 104431,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Pet Mart Bundles"
- },
- {
-  "how": "created by the bot",
-  "revid": 104389,
-  "summary": "Sandbox draft: Pet Mart/History",
-  "title": "User:BigCoight/sandbox/Pet Mart/History"
- },
- {
-  "how": "named in .claude/context/state/look-mobile-css.md",
-  "revid": 99569,
-  "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
-  "title": "User:BigCoight/sandbox/Phone Rule/styles.css"
- },
- {
-  "how": "created by the bot",
-  "revid": 104096,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Blunder Hills"
- },
- {
-  "how": "created by the bot",
-  "revid": 104103,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104098,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Frostbite Tundra"
- },
- {
-  "how": "created by the bot",
-  "revid": 104099,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Hyperion Nebula"
- },
- {
-  "how": "created by the bot",
-  "revid": 104102,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Shimmerfin Deep"
- },
- {
-  "how": "created by the bot",
-  "revid": 104100,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Smolderin' Plateau"
- },
- {
-  "how": "created by the bot",
-  "revid": 104101,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Spirited Valley"
- },
- {
-  "how": "created by the bot",
-  "revid": 104097,
-  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
-  "title": "User:BigCoight/sandbox/Quests Subpages/Yum Yum Desert"
- },
- {
-  "how": "created by the bot",
-  "revid": 102984,
-  "summary": "Preview of Research's declared tables",
-  "title": "User:BigCoight/sandbox/Research"
- },
- {
-  "how": "created by the bot",
-  "revid": 103916,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "User:BigCoight/sandbox/Section Box"
- },
- {
-  "how": "created by the bot",
-  "revid": 103917,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "User:BigCoight/sandbox/Section Box/End"
- },
- {
-  "how": "created by the bot",
-  "revid": 103918,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "User:BigCoight/sandbox/Section Picker"
- },
- {
-  "how": "created by the bot",
-  "revid": 103919,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "title": "User:BigCoight/sandbox/Sections"
- },
- {
-  "how": "created by the bot",
-  "revid": 104430,
-  "summary": "Review draft",
-  "title": "User:BigCoight/sandbox/Sneaking Upgrades"
- },
- {
-  "how": "created by the bot",
-  "revid": 104193,
-  "summary": "Spelunking bonus list draft",
-  "title": "User:BigCoight/sandbox/Spelunking Bonuses"
- },
- {
-  "how": "created by the bot",
-  "revid": 103260,
-  "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "User:BigCoight/sandbox/Subject Modules"
- },
- {
-  "how": "created by the bot",
-  "revid": 103261,
-  "summary": "Sandbox draft: subject modules laying out their own tables",
-  "title": "User:BigCoight/sandbox/Subject Modules/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 103696,
-  "summary": "Draft: Royal Guardian with {{TOC/sandbox}}",
-  "title": "User:BigCoight/sandbox/TOC beside infobox"
- },
- {
-  "how": "created by the bot",
-  "revid": 103697,
-  "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=left}}",
-  "title": "User:BigCoight/sandbox/TOC float left"
- },
- {
-  "how": "created by the bot",
-  "revid": 103718,
-  "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=right|title=Royal Guardian's sections|width=220px}}",
-  "title": "User:BigCoight/sandbox/TOC float right"
- },
- {
-  "how": "created by the bot",
-  "revid": 105337,
-  "summary": "Tab Box draft: opens a set of tabs",
-  "title": "User:BigCoight/sandbox/Tab Box"
- },
- {
-  "how": "created by the bot",
-  "revid": 105339,
-  "summary": "Tab Box draft: closes a set of tabs",
-  "title": "User:BigCoight/sandbox/Tab Box/End"
- },
- {
-  "how": "created by the bot",
-  "revid": 105338,
-  "summary": "Tab Box draft: one tab's panel",
-  "title": "User:BigCoight/sandbox/Tab Box/Tab"
- },
- {
-  "how": "created by the bot",
-  "revid": 104159,
-  "summary": "Item tooltip and ribbon text drafts",
-  "title": "User:BigCoight/sandbox/Tooltip Marks"
- },
- {
-  "how": "created by the bot",
-  "revid": 104160,
-  "summary": "Changes of the item tooltip and ribbon text drafts",
-  "title": "User:BigCoight/sandbox/Tooltip Marks/Changes"
- },
- {
-  "how": "created by the bot",
-  "revid": 104390,
-  "summary": "Sandbox draft: Tournament",
-  "title": "User:BigCoight/sandbox/Tournament"
- },
- {
-  "how": "created by the bot",
-  "revid": 104420,
-  "summary": "Sandbox draft: Leaderboards page",
-  "title": "User:BigCoight/sandbox/Tournament/Leaderboards"
- },
- {
-  "how": "created by the bot",
-  "revid": 104391,
-  "summary": "Sandbox draft: Tournament/Raids",
-  "title": "User:BigCoight/sandbox/Tournament/Raids"
- },
- {
-  "how": "edit summaries",
-  "revid": 102936,
-  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
-  "title": "User:BigCoight/sandbox/Trap Data/Cardboard Traps"
- },
- {
-  "how": "edit summaries",
-  "revid": 102940,
-  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
-  "title": "User:BigCoight/sandbox/Trap Data/Changes"
- },
- {
-  "how": "edit summaries",
-  "revid": 102938,
-  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
-  "title": "User:BigCoight/sandbox/Trap Data/Forbidden Traps"
- },
- {
-  "how": "edit summaries",
-  "revid": 102937,
-  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
-  "title": "User:BigCoight/sandbox/Trap Data/Meaty Traps"
- },
- {
-  "how": "edit summaries",
-  "revid": 102939,
-  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
-  "title": "User:BigCoight/sandbox/Trap Data/Trapping"
- },
- {
-  "how": "created by the bot",
-  "revid": 104911,
-  "summary": "Update Schedule draft",
-  "title": "User:BigCoight/sandbox/Update Schedule"
- },
- {
-  "how": "named in .claude/context/state/W25-calculator-inventory.md",
-  "revid": 99441,
-  "summary": "W23: a page with three notes pages, drawn with the one notice",
-  "title": "User:BigCoight/sandbox/W23/Farming"
- },
- {
-  "how": "named in .claude/scratch/w23_modules.py",
-  "revid": 99407,
-  "summary": "W23: the data notice, drafted in the sandbox",
-  "title": "User:BigCoight/sandbox/W23/TableNotes"
- },
- {
-  "how": "edit summaries",
-  "revid": 101016,
-  "summary": "W24 draft for review (sandbox; no live page changes)",
-  "title": "User:BigCoight/sandbox/W24/Construction"
- },
- {
-  "how": "edit summaries",
-  "revid": 100455,
-  "summary": "W24 draft for review (sandbox; no live page changes)",
-  "title": "User:BigCoight/sandbox/W24/Cooking"
- },
- {
-  "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md",
-  "revid": 100404,
-  "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
-  "title": "User:BigCoight/sandbox/W24/Divinity"
- },
- {
-  "how": "created by the bot",
-  "revid": 102986,
-  "summary": "Preview of ZenithMarket's declared tables",
-  "title": "User:BigCoight/sandbox/ZenithMarket"
- },
- {
-  "how": "created by the bot",
+  "title": "Module:History/sandbox",
   "revid": 105269,
   "summary": "History footer: sandbox draft",
-  "title": "Module:History/sandbox"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Module:Islands/doc",
+  "revid": 103386,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemBox/sandbox",
+  "revid": 105282,
+  "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemDetails/sandbox",
+  "revid": 104161,
+  "summary": "Sandbox draft: item tooltip recipe, sources and card tiers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemRecipeTable/sandbox",
+  "revid": 105330,
+  "summary": "Item recipe draft: a section box holding Tree and Totals tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemSources/sandbox",
+  "revid": 105331,
+  "summary": "Item sources draft: the table in a section box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemUsedIn/sandbox",
+  "revid": 103786,
+  "summary": "Draft: ItemUsedInRow calls on the item page drawn as cards after the game's",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/doc",
+  "revid": 103504,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Killroy/doc",
+  "revid": 103333,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Killroy/sandbox",
+  "revid": 103258,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Killroy/sandbox/data.json",
+  "revid": 103259,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Lab Rotation/data.json",
+  "revid": 104901,
+  "summary": "Lab Rotation: the chips, the jewels and the weekly roll, drawn from the game",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Lab Rotation/sandbox",
+  "revid": 104902,
+  "summary": "Lab Rotation: draft reading the game's roll",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Laboratory/doc",
+  "revid": 103479,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Laboratory/sandbox",
+  "revid": 104294,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Laboratory/sandbox/data.json",
+  "revid": 104295,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards",
+  "revid": 104418,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards/data.json",
+  "revid": 104417,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards/doc",
+  "revid": 104419,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:LegendTalents/doc",
+  "revid": 103389,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:LimitedSpecials/doc",
+  "revid": 103392,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops",
+  "revid": 103947,
+  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops/data.json",
+  "revid": 103951,
+  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Max Level",
+  "revid": 104919,
+  "summary": "Max Level: what raises a max level past its base, from a subject's data page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Mechanics/doc",
+  "revid": 103428,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie",
+  "revid": 104698,
+  "summary": "Luminous Menagerie tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/data.json",
+  "revid": 104697,
+  "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/doc",
+  "revid": 104699,
+  "summary": "Luminous Menagerie tables: documentation",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox",
+  "revid": 105403,
+  "summary": "Menagerie draft: the rank box from GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox/data.json",
+  "revid": 105402,
+  "summary": "Menagerie data draft: the rank table's box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/doc",
+  "revid": 103395,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minigames/doc",
+  "revid": 103398,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MultiMeritocracy/doc",
+  "revid": 103401,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:NPC/sandbox",
+  "revid": 104301,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:NPC/sandbox/data.json",
+  "revid": 104302,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Obols/doc",
+  "revid": 103431,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Orion/doc",
+  "revid": 103404,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Pacific Time",
+  "revid": 104900,
+  "summary": "Pacific time as the game's day turns, for pages that show dates",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule",
+  "revid": 104446,
+  "summary": "Lays out the Pack Mule Crafter lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/data.json",
+  "revid": 104445,
+  "summary": "Pack Mule Crafter lists: the recipes to craft, in order, and the materials they take",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/doc",
+  "revid": 104447,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/sandbox",
+  "revid": 104458,
+  "summary": "Draft: items drawn as the wiki draws items; the items to craft and the materials as cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/sandbox/data.json",
+  "revid": 104492,
+  "summary": "Draft data for the sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart",
+  "revid": 104384,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/data.json",
+  "revid": 104382,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/doc",
+  "revid": 104385,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/sandbox",
+  "revid": 104429,
+  "summary": "Draft: Pet Mart bundles table",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Poppy/doc",
+  "revid": 103434,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PortalRequirements/doc",
+  "revid": 103407,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PostOffice/doc",
+  "revid": 103410,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PostOffice/sandbox",
+  "revid": 104298,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PostOffice/sandbox/data.json",
+  "revid": 104299,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:RandomEvents/doc",
+  "revid": 103413,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Research/doc",
+  "revid": 103437,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:RoyalArmory/doc",
+  "revid": 103657,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:RoyalGuardian/doc",
+  "revid": 103440,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SailingShips/doc",
+  "revid": 103443,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SaltLick/doc",
+  "revid": 103482,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SetBonuses/doc",
+  "revid": 103446,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkeletonKey",
+  "revid": 103948,
+  "summary": "Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkeletonKey/data.json",
+  "revid": 103952,
+  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkillMastery/doc",
+  "revid": 103660,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Skilling/doc",
+  "revid": 103651,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Skilling/sandbox",
+  "revid": 100286,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Skilling/sandbox/data.json",
+  "revid": 104291,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Sneaking/doc",
+  "revid": 103669,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Sneaking/sandbox",
+  "revid": 104428,
+  "summary": "Draft: upgrades under headings by when they open",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Spelunking/doc",
+  "revid": 103678,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:StarSigns/doc",
+  "revid": 103693,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Summoning/doc",
+  "revid": 103711,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SushiStation/doc",
+  "revid": 103663,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/doc",
+  "revid": 103708,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/sandbox",
+  "revid": 104286,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/sandbox/data.json",
+  "revid": 104287,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary",
+  "revid": 103969,
+  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary/data.json",
+  "revid": 103970,
+  "summary": "Data: Talent Book Library's least and most level, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentTab/doc",
+  "revid": 103705,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tasks/doc",
+  "revid": 103464,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tesseract/doc",
+  "revid": 103416,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TheRift/doc",
+  "revid": 103419,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tome/doc",
+  "revid": 103690,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tome/sandbox",
+  "revid": 103925,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament",
+  "revid": 104386,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament/data.json",
+  "revid": 104383,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament/doc",
+  "revid": 104387,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Trapping/doc",
+  "revid": 103485,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Trapping/sandbox",
+  "revid": 102935,
+  "summary": "Trap box tiers drawn as a sortable table (draft)",
+  "how": "named in .claude/scratch/w39_sandbox.py"
+ },
+ {
+  "title": "Module:Update Schedule",
+  "revid": 104903,
+  "summary": "Update Schedule: how often a page's server readings are taken, the newest and the next",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:UpgradeVault/doc",
+  "revid": 103422,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:UpgradeVault/sandbox",
+  "revid": 103926,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors",
+  "revid": 104032,
+  "summary": "Vendors: a section per shop with a picker, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/data.json",
+  "revid": 104030,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/doc",
+  "revid": 104033,
+  "summary": "Vendors module's documentation",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WeeklyBattles/doc",
+  "revid": 103488,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WindWalker/doc",
+  "revid": 103491,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/doc",
+  "revid": 103675,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox",
+  "revid": 104288,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox/data.json",
+  "revid": 104289,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worship/doc",
+  "revid": 103494,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worship/sandbox/data.json",
+  "revid": 104300,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ZenithMarket/doc",
+  "revid": 103425,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Pet Mart",
+  "revid": 104392,
+  "summary": "Create Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Pet Mart/History",
+  "revid": 104393,
+  "summary": "Create Pet Mart/History",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Quests/Shimmerfin Deep",
+  "revid": 104114,
+  "summary": "Quests drawn from the NPC data, by map",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide",
+  "revid": 104514,
+  "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Fewest Materials",
+  "revid": 104515,
+  "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Lowest Level First",
+  "revid": 104516,
+  "summary": "Pack Mule Crafter Guide",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 2",
+  "revid": 104529,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 3",
+  "revid": 104530,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 4",
+  "revid": 104531,
+  "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Caverns/sandbox",
+  "revid": 103605,
+  "summary": "Draft: styles for the Justice cases (NPC picker, gain and loss colours, icons only on a narrow screen)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Caverns/sandbox/styles.css",
+  "revid": 103915,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Caverns/styles.css",
+  "revid": 103624,
+  "summary": "Styles for the Justice monument's cases: NPC picker, sections, gain and loss colours, a narrow screen's layout",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Changelog/styles.css",
+  "revid": 105138,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:GameTable/sandbox/styles.css",
+  "revid": 103913,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:History/styles.css",
   "revid": 105277,
   "summary": "History footer: styles",
-  "title": "Template:History/styles.css"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "Template:Infobox/styles.css",
+  "revid": 105283,
+  "summary": "Infobox look draft, in the frame of the section boxes and cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:ItemUsedInRow/sandbox",
+  "revid": 103785,
+  "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:NPCInfobox/Box/sandbox",
+  "revid": 104285,
+  "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box",
+  "revid": 103936,
+  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box/End",
+  "revid": 103938,
+  "summary": "Closes a Section Box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Picker",
+  "revid": 103940,
+  "summary": "Cards linking to a page's sections",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Skillingbonus/Spelunking",
+  "revid": 104190,
+  "summary": "Spelunking's bonus lists: EXP, Speed, Efficiency, POW Multi and Amber Multi",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Skillingbonus/sandbox",
+  "revid": 103811,
+  "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC",
+  "revid": 103772,
+  "summary": "A table of contents placed where the template is: beside the infobox, or floated left or right; width, limit, collapsed and title",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC/sandbox",
+  "revid": 103695,
+  "summary": "Draft: a table of contents placed where the template is, beside the infobox or floated",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC/styles.css",
+  "revid": 103771,
+  "summary": "Styles for Template:TOC: a placed table of contents, beside an infobox or floated",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC/styles/sandbox",
+  "revid": 103694,
+  "summary": "Draft: styles for a placed table of contents",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box",
+  "revid": 105344,
+  "summary": "Tab Box: opens a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box/End",
+  "revid": 105346,
+  "summary": "Tab Box: closes a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box/Tab",
+  "revid": 105345,
+  "summary": "Tab Box: one tab's panel",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TomeTable/row/sandbox",
+  "revid": 103927,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TomeTable/sandbox",
+  "revid": 103928,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tome Immortal Nametag",
+  "revid": 104820,
+  "summary": "A page for an item new in the game",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament",
+  "revid": 104394,
+  "summary": "Create Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament Shop",
+  "revid": 104396,
+  "summary": "Redirect to Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament/Leaderboards",
+  "revid": 104422,
+  "summary": "Create the Tournament leaderboards page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament/Raids",
+  "revid": 104395,
+  "summary": "Create Tournament/Raids",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
+  "revid": 103964,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
+  "revid": 101474,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, collapsible",
+  "revid": 101485,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, light headings",
+  "revid": 101477,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system",
+  "revid": 101471,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system, light headings",
+  "revid": 101478,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Icon grid for items",
+  "revid": 101473,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/One row per formula term",
+  "revid": 101470,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Summary then detail",
+  "revid": 101472,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Changes",
+  "revid": 104452,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Lists",
+  "revid": 104455,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Skilling Bonus Notes",
+  "revid": 104453,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Skilling Mechanics Notes",
+  "revid": 104454,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Breeding",
+  "revid": 99226,
+  "summary": "W13 sandbox: Breeding's mobs and upgrades beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Build 1.23 Residue/Changes",
+  "revid": 104836,
+  "summary": "Review of the pages the build 1.23 residue changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Build 1.23 Residue/Stacking Chips",
+  "revid": 104871,
+  "summary": "Review of the pages the build 1.23 residue changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators",
+  "revid": 103264,
+  "summary": "Sandbox: how the calculators and per-level values work, with examples",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Chances",
+  "revid": 104194,
+  "summary": "Card drop chances and source rows, before and after",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Caverns Monument Rewards",
+  "revid": 103339,
+  "summary": "Review page: monument reward cards, live and draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Caverns Notes",
+  "revid": 103639,
+  "summary": "Draft: Data:Caverns Notes without the merged-outcome notes on Justice cases 44 and 70",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changelog 1.23",
+  "revid": 105140,
+  "summary": "Changelog 1.23 drawn by Module:Changelog, for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changelog 1.23 Bars",
+  "revid": 105259,
+  "summary": "Changelog: three contents layouts to compare",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changelog 1.23 Columns",
+  "revid": 105258,
+  "summary": "Changelog: three contents layouts to compare",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changelog 1.23 Tiles",
+  "revid": 105260,
+  "summary": "Changelog: three contents layouts to compare",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Cooking",
+  "revid": 99225,
+  "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Cooking Mastery",
+  "revid": 104192,
+  "summary": "Cooking Mastery table drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Declared Tables/Changes",
+  "revid": 102987,
+  "summary": "Changes made by declared tables, page by page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Divinity",
+  "revid": 102982,
+  "summary": "Preview of Divinity's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Event Pets",
+  "revid": 103963,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Farming",
+  "revid": 99126,
+  "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Friend Bonuses",
+  "revid": 103962,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Blunder Hills",
+  "revid": 105159,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Changes/Pages",
+  "revid": 105185,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Coral Kid",
+  "revid": 105160,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Farming",
+  "revid": 105161,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Frostbite Tundra",
+  "revid": 105162,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Hyperion Nebula",
+  "revid": 105163,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/MediaWiki:Gadget-GameCalculator.js",
+  "revid": 105178,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:Bonuses/data.json (laid out)",
+  "revid": 105179,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:Caverns",
+  "revid": 105164,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:Caverns/data.json (laid out)",
+  "revid": 105180,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:CoralReef",
+  "revid": 105165,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:CoralReef/data.json (laid out)",
+  "revid": 105181,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:Farming/data.json (laid out)",
+  "revid": 105182,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:GameTable",
+  "revid": 105166,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:GameTable/doc",
+  "revid": 105167,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:Max Level",
+  "revid": 105168,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:PortalRequirements",
+  "revid": 105169,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:PortalRequirements/data.json (laid out)",
+  "revid": 105183,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Module:Summoning/data.json (laid out)",
+  "revid": 105184,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Shimmerfin Deep",
+  "revid": 105170,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Smolderin' Plateau",
+  "revid": 105171,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Spirited Valley",
+  "revid": 105172,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Summoning",
+  "revid": 105173,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Template:PortalRequirementsTable/head",
+  "revid": 105174,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Template:PortalRequirementsTable/row",
+  "revid": 105175,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/The Beanstalk",
+  "revid": 105176,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Game Sections/Yum-Yum Desert",
+  "revid": 105177,
+  "summary": "Sandbox pass: Game Sections pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/GameTable doc",
+  "revid": 103263,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming",
+  "revid": 99227,
+  "summary": "W13 sandbox: Gaming's Superbits and Palette beside drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bits",
+  "revid": 101523,
+  "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
+  "how": "named in .claude/context/state/wiki-table-sources.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Changes",
+  "revid": 104005,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Bonuses",
+  "revid": 104002,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Imports",
+  "revid": 104001,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Glimbo Bonuses",
+  "revid": 104004,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses",
+  "revid": 104003,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Help Game Tables",
+  "revid": 103262,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Arcade",
   "revid": 105274,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Arcade"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Magmaspike",
   "revid": 105271,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Magmaspike"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Magni Pufferfin",
   "revid": 105270,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Magni Pufferfin"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Magni Pufferfin Card",
   "revid": 105273,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Magni Pufferfin Card"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Naming fields only/Magmaspike",
   "revid": 105272,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Naming fields only/Magmaspike"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Spelunking",
   "revid": 105275,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Spelunking"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Spelunking/History",
   "revid": 105299,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Spelunking/History"
+  "how": "created by the bot"
  },
  {
-  "how": "created by the bot",
+  "title": "User:BigCoight/sandbox/History/Talent Book Library",
   "revid": 105276,
   "summary": "History footer: sandbox draft",
-  "title": "User:BigCoight/sandbox/History/Talent Book Library"
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Infobox Look",
+  "revid": 105284,
+  "summary": "Item infobox: today's beside the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Tabs",
+  "revid": 105332,
+  "summary": "Item page sections with tabs: the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Used In",
+  "revid": 103787,
+  "summary": "Draft: entries written on an item page after its Used in cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Justice Cases",
+  "revid": 103607,
+  "summary": "Draft: Monument Of Justice tab",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Justice Cases/Changes",
+  "revid": 103610,
+  "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Lab Rotation",
+  "revid": 104904,
+  "summary": "Lab Rotation draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Lab Rotation/Changes",
+  "revid": 104905,
+  "summary": "Lab Rotation draft: what changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Luminous Menagerie",
+  "revid": 104700,
+  "summary": "Luminous Menagerie: draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Masterclass Drops",
+  "revid": 103961,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Max Level/Divinity",
+  "revid": 104921,
+  "summary": "Max Level draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Menagerie Ranks",
+  "revid": 105404,
+  "summary": "Menagerie rank box: the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Caverns Notes",
+  "revid": 104044,
+  "summary": "Sandbox: the Caverns notes page as the change leaves it",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Changes",
+  "revid": 103931,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Dungeon Items",
+  "revid": 103999,
+  "summary": "Sandbox: RNG items drawn by the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Equinox",
+  "revid": 104013,
+  "summary": "Sandbox: dream upgrades drawn by the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Tome",
+  "revid": 103929,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Upgrade Vault",
+  "revid": 103930,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Beginner",
+  "revid": 104303,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Catching",
+  "revid": 104309,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Changes",
+  "revid": 104317,
+  "summary": "Sandbox: the notes sweep's changes, line by line",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Elemental Sorcerer",
+  "revid": 104306,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Journeyman",
+  "revid": 104304,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Killroy's Slaughterhouse",
+  "revid": 104311,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Laboratory",
+  "revid": 104312,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Maestro",
+  "revid": 104305,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Mining",
+  "revid": 104310,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/NPCs",
+  "revid": 104316,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Post Office/calculator",
+  "revid": 104313,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Special Talents",
+  "revid": 104307,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/The Caverns/Glowshroom Tunnels",
+  "revid": 104315,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/The Caverns/Shallow Caverns",
+  "revid": 104314,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes Sweep/Worlds",
+  "revid": 104308,
+  "summary": "Sandbox: review page calling the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule",
+  "revid": 104486,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Crafter Guide",
+  "revid": 104432,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide",
+  "revid": 104494,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide Totals",
+  "revid": 104504,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Fewest Materials",
+  "revid": 104500,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Items to Craft",
+  "revid": 104495,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Lowest Level First",
+  "revid": 104501,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Materials Needed",
+  "revid": 104496,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 2",
+  "revid": 104522,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 3",
+  "revid": 104523,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule Guide/Up to Tab 4",
+  "revid": 104524,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule/Fewest Materials",
+  "revid": 104487,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pack Mule/Lowest Level First",
+  "revid": 104488,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart",
+  "revid": 104388,
+  "summary": "Sandbox draft: Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart Bundles",
+  "revid": 104431,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart/History",
+  "revid": 104389,
+  "summary": "Sandbox draft: Pet Mart/History",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
+  "revid": 99569,
+  "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
+  "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Blunder Hills",
+  "revid": 104096,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Changes",
+  "revid": 104103,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Frostbite Tundra",
+  "revid": 104098,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Hyperion Nebula",
+  "revid": 104099,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Shimmerfin Deep",
+  "revid": 104102,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Smolderin' Plateau",
+  "revid": 104100,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Spirited Valley",
+  "revid": 104101,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Yum Yum Desert",
+  "revid": 104097,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Research",
+  "revid": 102984,
+  "summary": "Preview of Research's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Box",
+  "revid": 103916,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Box/End",
+  "revid": 103917,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Picker",
+  "revid": 103918,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Sections",
+  "revid": 103919,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Sneaking Upgrades",
+  "revid": 104430,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Spelunking Bonuses",
+  "revid": 104193,
+  "summary": "Spelunking bonus list draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Subject Modules",
+  "revid": 103260,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Subject Modules/Changes",
+  "revid": 103261,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/TOC beside infobox",
+  "revid": 103696,
+  "summary": "Draft: Royal Guardian with {{TOC/sandbox}}",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/TOC float left",
+  "revid": 103697,
+  "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=left}}",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/TOC float right",
+  "revid": 103718,
+  "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=right|title=Royal Guardian's sections|width=220px}}",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box",
+  "revid": 105337,
+  "summary": "Tab Box draft: opens a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box/End",
+  "revid": 105339,
+  "summary": "Tab Box draft: closes a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box/Tab",
+  "revid": 105338,
+  "summary": "Tab Box draft: one tab's panel",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tooltip Marks",
+  "revid": 104159,
+  "summary": "Item tooltip and ribbon text drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tooltip Marks/Changes",
+  "revid": 104160,
+  "summary": "Changes of the item tooltip and ribbon text drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament",
+  "revid": 104390,
+  "summary": "Sandbox draft: Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament/Leaderboards",
+  "revid": 104420,
+  "summary": "Sandbox draft: Leaderboards page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament/Raids",
+  "revid": 104391,
+  "summary": "Sandbox draft: Tournament/Raids",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Trap Data/Cardboard Traps",
+  "revid": 102936,
+  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Trap Data/Changes",
+  "revid": 102940,
+  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Trap Data/Forbidden Traps",
+  "revid": 102938,
+  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Trap Data/Meaty Traps",
+  "revid": 102937,
+  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Trap Data/Trapping",
+  "revid": 102939,
+  "summary": "Trap Data drawn from the trap box tiers (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Update Schedule",
+  "revid": 104911,
+  "summary": "Update Schedule draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/Farming",
+  "revid": 99441,
+  "summary": "W23: a page with three notes pages, drawn with the one notice",
+  "how": "named in .claude/context/state/W25-calculator-inventory.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/TableNotes",
+  "revid": 99407,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "named in .claude/scratch/w23_modules.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Construction",
+  "revid": 101016,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Cooking",
+  "revid": 100455,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Divinity",
+  "revid": 100404,
+  "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
+  "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/ZenithMarket",
+  "revid": 102986,
+  "summary": "Preview of ZenithMarket's declared tables",
+  "how": "created by the bot"
  }
 ]

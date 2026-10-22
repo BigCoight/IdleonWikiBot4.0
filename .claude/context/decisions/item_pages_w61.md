@@ -74,3 +74,8 @@ Survey measured on the live wiki, 2026-10-21. Answers are the maintainer's.
     `Filler` (level 999) as padding: three such slots are left out.
 14. **`{{Section Box}}` fits its content by default** (`fit=no` for the page's width); a card
     grid in a fitted box takes the page's width. **`{{Tab Box}}`** gives editors the tabs.
+15. **The Menagerie's Shells to Reach column is fixed** (the maintainer, 2026-10-22: no
+    column driven by the box). Each rank shows the Shells spent reaching it from rank 0; the
+    rank box is GameTable's, inside the table's box, each formula on its own line in words
+    until a rank is typed. The library keeps `page`, `col.formula` and the inside box for
+    tables that want them.
