@@ -806,3 +806,15 @@
 	width: 100vw;
 	max-width: 100%;
 }
+/* Text written straight into a section box or a tab's panel (a tunnel's
+   description above its table) sits inside the border; a table stays flush. */
+.gt-section > .mw-collapsible-content > p,
+.gt-section > .mw-collapsible-content > ul,
+.gt-section > .mw-collapsible-content > ol,
+.gt-section > .mw-collapsible-content > dl,
+.gt-tab-panel > p,
+.gt-tab-panel > ul,
+.gt-tab-panel > ol,
+.gt-tab-panel > dl {
+	margin: 8px 12px;
+}
