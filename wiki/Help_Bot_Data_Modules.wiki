@@ -193,7 +193,7 @@ A module that builds its own groups calls <code>T.sections</code> ([[Module:Game
 == Example 12: tabs ==
 Two views of the same thing (a recipe's tree and its totals) read best as tabs: one shown at a time, each linked by its name (<code>#Totals</code>), and found by the browser's Ctrl+F even while closed. In an article:
 <pre>
-{{Section Box|name=Recipe}}
+{{Section Box|name=Recipe|fit=yes}}
 {{Tab Box|Tree|Totals}}
 {{Tab Box/Tab|Tree}}
 {| class="wikitable"
@@ -210,7 +210,7 @@ Two views of the same thing (a recipe's tree and its totals) read best as tabs: 
 {{Tab Box/End}}
 {{Section Box/End}}
 </pre>
-The {{tl|Section Box}} around it makes the set fold; leave it out for tabs alone. A module calls <code>T.tabs</code> ([[Module:GameTable/doc#Drawing tabs yourself]]). A reader can press '''Show all''' to see every tab as a section.
+The {{tl|Section Box}} around it makes the set fold, and <code>fit=yes</code> makes it as wide as its tables; leave the box out for tabs alone. A module calls <code>T.tabs</code> ([[Module:GameTable/doc#Drawing tabs yourself]]). A reader can press '''Show all''' to see every tab as a section.
 
 == When the bot changes the data ==
 A game update can rename or remove a field. A layout reading a field the data page no longer has shows a red line over the table:

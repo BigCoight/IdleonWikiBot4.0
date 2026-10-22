@@ -1221,14 +1221,15 @@ local function given(value)
     return value ~= '' and value or nil
 end
 
---- {{Section Box|name=|image=|count=|collapsed=|id=|heading=}} opens a
+--- {{Section Box|name=|image=|count=|collapsed=|id=|heading=|fit=}} opens a
 --- section; {{Section Box/End}} closes it. Whatever sits between is its
 --- content.
 function p.sectionBox(frame)
     local args = frame:getParent().args
     return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         p.sectionStart({ id = given(args.id), name = given(args.name) or given(args[1]), image = given(args.image),
-            count = given(args.count), collapsed = yes(args.collapsed), heading = given(args.heading) })
+            count = given(args.count), collapsed = yes(args.collapsed), heading = given(args.heading),
+            class = yes(args.fit) and 'gt-section-fit' or nil })
 end
 
 function p.sectionBoxEnd()
