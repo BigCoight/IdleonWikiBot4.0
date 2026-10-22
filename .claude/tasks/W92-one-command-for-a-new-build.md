@@ -36,6 +36,19 @@ The maintainer, 2026-10-22, after the 1.24 update day: "one command that gets th
 - `Archive.versions` finds the labels for any archive root, so no folder is named by hash.
 - After the steps run: remove the stray `exported/6a2fb3bbae93/`, and refresh `latest/` to 1.24 with the new command.
 
+## A crash: the run resumes
+
+- Steps run in order. A run record per build (a small file beside the build's export) notes each step finished and the code version that ran it.
+- A step writes to a temporary folder and moves it into place only when it finishes, as the export already does. A crash leaves the last good output, never half of one.
+- Running the command again skips the steps already done with the same code and starts at the first unfinished one. `--redo <step>` forces a step and every step after it that reads its output.
+
+## A mistake in the facts: the run goes on, and says so
+
+- A fact that fails or reads wrong does not stop the run. Its repository is held, as `HELD` and refused reads are today, never filled with a silent value; the later steps run on everything that did read.
+- The summary names every held repository and refused fact. The changelog marks those tables as held rather than leaving them out without a word.
+- `latest/` is refreshed only when the capture and the export are clean. A run with anything held says so and leaves `latest/` as it was, so its git history never records a half-read build as the patch.
+- After the fix merges, running the command again re-runs only the facts and every step after them; the fetch, archive and extraction are skipped.
+
 ## Open questions (ask, shown on 1.24)
 
 - The command's name.
@@ -45,4 +58,4 @@ The maintainer, 2026-10-22, after the 1.24 update day: "one command that gets th
 
 ## Acceptance
 
-One run on 1.24 from main reproduces every artefact listed above with no hand steps, and `latest/` matches 1.24. Tests cover the step list and the archive-root labels with invariants. **CHECK, DON'T RECALL.**
+One run on 1.24 from main reproduces every artefact listed above with no hand steps, and `latest/` matches 1.24. Tests cover the step list, resuming after a step fails part way, a held repository keeping `latest/` as it was, and the archive-root labels, all with invariants. **CHECK, DON'T RECALL.**
