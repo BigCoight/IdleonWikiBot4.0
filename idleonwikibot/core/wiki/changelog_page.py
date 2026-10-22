@@ -47,7 +47,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
@@ -142,6 +142,53 @@ def area_text(build: str, area: str) -> str:
 def rendered_size(wiki: Wiki, build: str, data: str) -> int:
     """The build page's post-expand bytes with ``data`` as its data page. Saves nothing."""
     return wiki.include_size(page_title(build), page_text(build), data_title(build), data, "json")
+
+
+#: Where the newest changelog tree keeps the list of every build's page, and its title.
+BUILDS_FILE = "builds.json"
+BUILDS_TITLE = f"Module:{MODULE}/builds.json"
+
+
+def _counted(node: Any, counts: dict[str, int]) -> None:
+    if isinstance(node, dict):
+        if "repository" in node:
+            counts["tables"] += 1
+            for side in ("new", "changed", "removed"):
+                counts[side] += len(node.get(side, []))
+            return
+        for value in node.values():
+            _counted(value, counts)
+    elif isinstance(node, list):
+        for value in node:
+            _counted(value, counts)
+
+
+def builds(exported_root: Path, order: Sequence[str]) -> dict[str, Any]:
+    """Every written build page in build order, with what it changed: ``Module:Changelog/builds.json``.
+
+    What ``Module:Changelog``'s ``index`` tabulates and ``links`` lists, so a
+    year page's box and the index of builds follow each run without an edit.
+    """
+    found = []
+    for label in order:
+        root = exported_root / label / "wikitext" / "changes"
+        path = root / DATA_FILE
+        if not path.is_file():
+            continue
+        page = json.loads(path.read_text(encoding="utf-8"))
+        counts = {"tables": 0, "new": 0, "changed": 0, "removed": 0}
+        _counted(page.get("areas", []), counts)
+        one = {"build": label, "old": page.get("old", ""), **counts}
+        if (root / SPLIT_FILE).is_file():
+            one["areas"] = json.loads((root / SPLIT_FILE).read_text(encoding="utf-8"))
+        found.append(one)
+    return {"_generated": {"from": found[-1]["build"] if found else ""}, "builds": found}
+
+
+def write_builds(root: Path, listed: Mapping[str, Any]) -> Path:
+    path = root / BUILDS_FILE
+    path.write_text(json.dumps(listed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return path
 
 
 def split(root: Path, areas: list[str]) -> None:
@@ -793,6 +840,7 @@ def write(root: Path, built: Built) -> Path:
     """
     root.mkdir(parents=True, exist_ok=True)
     (root / SPLIT_FILE).unlink(missing_ok=True)
+    (root / BUILDS_FILE).unlink(missing_ok=True)
     (root / HELD_FILE).write_text(json.dumps(built.held, indent=1) + "\n", encoding="utf-8", newline="\n")
     path = root / DATA_FILE
     path.write_text(json.dumps(built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -809,6 +857,8 @@ def written(root: Path, build: str) -> list[tuple[str, str]]:
     if not path.is_file():
         return []
     data = [(data_title(build), path.read_text(encoding="utf-8"))]
+    if (root / BUILDS_FILE).is_file():
+        data.append((BUILDS_TITLE, (root / BUILDS_FILE).read_text(encoding="utf-8")))
     areas = root / SPLIT_FILE
     if not areas.is_file():
         return [*data, (page_title(build), page_text(build))]

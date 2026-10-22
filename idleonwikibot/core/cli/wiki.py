@@ -392,7 +392,11 @@ def _draw(
 
 
 def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:
-    """The History slices and index, from every build page written up to ``new``."""
+    """The list of every build page and the History slices and index, from every
+    build page written up to ``new``."""
+    order = [entry.label for entry in archive.in_build_order()]
+    listed = changelog_page.write_builds(root, changelog_page.builds(args.exported_root, order))
+    print(f"  builds: {listed}")
     names = _names_for(new.label, args.sections_root)
     history, first = changelog_history.from_archive(archive, args.exported_root, new, names)
     if not args.offline:

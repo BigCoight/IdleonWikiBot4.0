@@ -422,6 +422,78 @@ function p.build(frame)
 	return styles .. frame:preprocess(tostring(root))
 end
 
+-- Every build page the bot has written, oldest first: Module:Changelog/builds.json.
+local function listed()
+	return mw.loadJsonData('Module:Changelog/builds.json').builds
+end
+
+-- The builds from ``first`` to ``last`` (both included, in build order); with no
+-- ``last``, to the newest, so a year still running grows with each build. A
+-- ``first`` the list holds only as a build compared with (the archive's first,
+-- 1.00) leads the range by name.
+local function between(first, last)
+	local found, inside = {}, first == ''
+	for _, one in ipairs(listed()) do
+		if not inside and one.old == first then
+			inside = true
+			table.insert(found, { build = first })
+		end
+		if one.build == first then
+			inside = true
+		end
+		if inside then
+			table.insert(found, one)
+		end
+		if one.build == last then
+			break
+		end
+	end
+	return found
+end
+
+-- A year page's box of build links, in Template:DetChangeLinksBox's look:
+-- {{#invoke:Changelog|links|1.05}} lists 1.05 and every build after it,
+-- {{#invoke:Changelog|links|1.00|1.04c}} a closed range.
+function p.links(frame)
+	local found = between(mw.text.trim(frame.args[1] or ''), mw.text.trim(frame.args[2] or ''))
+	local out = { '{{ChangelogHeader}}\n<div class="GenericFlex">' }
+	if #found > 0 then
+		table.insert(out, '<div class="GenericChild"><table class="wikitable patchnote">'
+			.. '<tr><th colspan="5">[[Changelog/All Builds|Detailed Changelog]]</th></tr>')
+		for at = 1, #found, 5 do
+			table.insert(out, '<tr>')
+			for i = at, at + 4 do
+				local one = found[i]
+				table.insert(out, '<td>' .. (one and ('•[[Changelog/' .. one.build .. '|' .. one.build .. ']]') or '') .. '</td>')
+			end
+			table.insert(out, '</tr>')
+		end
+		table.insert(out, '</table></div>')
+	end
+	table.insert(out, '<div class="GenericChild">__TOC__</div></div>')
+	return frame:preprocess(table.concat(out))
+end
+
+-- Every build's page, newest first, with what it changed: Changelog/All Builds.
+function p.index(frame)
+	local builds = listed()
+	local out = { '{| class="wikitable sortable"\n! Build !! Compared with !! New !! Changed !! Removed !! Tables' }
+	for at = #builds, 1, -1 do
+		local one = builds[at]
+		local name = '[[Changelog/' .. one.build .. '|' .. one.build .. ']]'
+		if one.areas then
+			name = name .. ' (by area)'
+		end
+		local cells = { name, one.old, one.new, one.changed, one.removed, one.tables }
+		if one.tables == 0 then
+			cells = { name, one.old, "colspan=\"4\" | ''changed nothing the changelog publishes''" }
+		end
+		table.insert(out, '|-\n| ' .. table.concat(cells, ' || '))
+	end
+	table.insert(out, '|}')
+	return frame:preprocess(table.concat(out, '\n'))
+end
+
 -- Shared with Module:History, which draws a page's history from the same rows.
 p.count, p.counted, p.rows, p.badge, p.anchor, p.STYLES = count, counted, rows, badge, anchor, STYLES
 
