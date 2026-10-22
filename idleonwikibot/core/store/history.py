@@ -153,7 +153,7 @@ def record(entry: VersionEntry, key: str, value: Any) -> dict[str, Any]:
         ValueError: If the capture has no version name, only its hash: a record filed
             under a hash belongs to no build, and every history read by build skips it.
     """
-    if not entry.label or entry.sha256.startswith(entry.label):
+    if not entry.label or entry.label in (entry.sha256, entry.sha256[:12]):
         raise ValueError(
             f"capture {entry.sha256[:12]} has no version name in overrides/archive/versions.toml; "
             "name it before its history is filed"
