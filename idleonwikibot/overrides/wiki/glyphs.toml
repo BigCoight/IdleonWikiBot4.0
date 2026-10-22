@@ -26,6 +26,11 @@
 #   file   the character is an icon: the wiki file its picture is uploaded as,
 #          a descriptive name in the wiki's Title Case ending `Text Icon.png`.
 #   alt    with `file`: what the icon means, for a reader who cannot see it.
+#   trim   with `file`: cut the picture to what the glyph draws, dropping the
+#          font cell's empty margin. Optional, false by default.
+#   scale  with `file`: a whole number the picture is enlarged by, each pixel
+#          made a square block (nearest neighbour), so a tiny icon stays sharp
+#          where a page draws it larger. Optional, 1 by default.
 #
 #   EVIDENCE for every entry: `seen`, the text it was read in and what the
 #   game draws there. Cut the glyph and look at it before writing an entry.
@@ -53,6 +58,7 @@
 "Royal Statues" = 652
 "Menagerie Costs" = 650
 "Tome" = 109
+"Codex Quests" = 492
 
 [[glyph]]
 font = 109
@@ -162,3 +168,66 @@ character = "잽"
 file = "Lumi Text Icon.png"
 alt = "Lumi"
 seen = "Luminous Menagerie's unlocks and boosts: 'COST;10@잽' -- the Lumi coin after a price"
+
+[[glyph]]
+font = 492
+character = '`'
+file = "World 1 Text Icon.png"
+alt = "World 1"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 1 icon beside a world's quests"
+
+[[glyph]]
+font = 492
+character = '"'
+file = "World 2 Text Icon.png"
+alt = "World 2"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 2 icon beside a world's quests"
+
+[[glyph]]
+font = 492
+character = '}'
+file = "World 3 Text Icon.png"
+alt = "World 3"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 3 icon beside a world's quests"
+
+[[glyph]]
+font = 492
+character = '^'
+file = "World 4 Text Icon.png"
+alt = "World 4"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 4 icon beside a world's quests"
+
+[[glyph]]
+font = 492
+character = '~'
+file = "World 5 Text Icon.png"
+alt = "World 5"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 5 icon beside a world's quests"
+
+[[glyph]]
+font = 492
+character = '>'
+file = "World 6 Text Icon.png"
+alt = "World 6"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 6 icon beside a world's quests"
+
+[[glyph]]
+font = 492
+character = '$'
+file = "World 7 Text Icon.png"
+alt = "World 7"
+trim = true
+scale = 3
+seen = "the Codex's quest list, drawn in font 492: the world 7 icon beside a world's quests"
