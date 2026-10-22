@@ -641,12 +641,6 @@
     "world": "Blunder Hills",
     "map": {"id": 28, "internalName": "ForestC", "name": "Tucked Away"}
   },
-  "Critter11:3": {
-    "enemy": "Critter11",
-    "scene": 3,
-    "world": "Blunder Hills",
-    "map": {"id": 0, "internalName": "GrasslandaTown", "name": "Blunder Hills"}
-  },
   "jarSand:31": {
     "enemy": "jarSand",
     "scene": 31,

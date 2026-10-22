@@ -1,0 +1,38 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "World 7",
+ "system": "Minehead",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Opponent",
+     "changed": [
+      {
+       "name": "Raspberryhead",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Brainhead",
+         "after": "Raspberryhead"
+        }
+       ]
+      }
+     ],
+     "table": "Minehead Opponent",
+     "place": [
+      "World 7",
+      "Minehead"
+     ],
+     "repository": "MineheadOpponent"
+    }
+   ],
+   "size": 1265
+  }
+ ]
+}

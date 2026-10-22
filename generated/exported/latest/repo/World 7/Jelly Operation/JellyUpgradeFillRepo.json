@@ -1,0 +1,37 @@
+{
+  "9": {"row": 9, "curve": null, "shows": "the slots the operation has left to buy", "doubledBy": null},
+  "10": {"row": 10, "curve": null, "shows": "the operation's EXP multiplier", "doubledBy": null},
+  "15": {
+    "row": 15,
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "doubledBy": "Jelly Operator Upgrade Doublers"
+  },
+  "17": {
+    "row": 17,
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "doubledBy": "Jelly Operator Upgrade Doublers"
+  },
+  "23": {"row": 23, "curve": null, "shows": "the operation's currency multiplier", "doubledBy": null},
+  "29": {
+    "row": 29,
+    "curve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "doubledBy": "Jelly Operator Upgrade Doublers"
+  },
+  "32": {"row": 32, "curve": null, "shows": "the operation's cell levels added up", "doubledBy": null},
+  "33": {"row": 33, "curve": null, "shows": "the operation's cell levels added up", "doubledBy": null},
+  "34": {
+    "row": 34,
+    "curve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "doubledBy": "Jelly Operator Upgrade Doublers"
+  },
+  "38": {
+    "row": 38,
+    "curve": null,
+    "shows": "the blood cells the operation gains a day",
+    "doubledBy": null
+  }
+}

@@ -251,7 +251,7 @@ export const initEventShopUpgradeRepo = () => {
             "index": 40,
             "name": new GameText("Glimbo_VIP_Pass"),
             "description": new GameText("Each_Glimbo_Trade_boosts_Vault_Max_LV_by_+2_not_+1"),
-            "price": 199
+            "price": 210
         }),
         new EventShopUpgradeBase(41, <EventShopUpgradeModel>{
             "index": 41,
@@ -342,6 +342,78 @@ export const initEventShopUpgradeRepo = () => {
             "name": new GameText("Boat_Discount"),
             "description": new GameText("All_sailing_boat_upgrades_are_30%_cheaper"),
             "price": 100
+        }),
+        new EventShopUpgradeBase(56, <EventShopUpgradeModel>{
+            "index": 56,
+            "name": new GameText("Big_Clot"),
+            "description": new GameText("Earn_2x_more_currency_from_World_7's_Jelly_Operator"),
+            "price": 30
+        }),
+        new EventShopUpgradeBase(57, <EventShopUpgradeModel>{
+            "index": 57,
+            "name": new GameText("Ivory_Locket"),
+            "description": new GameText("+3_Slot_Unlocks_for_Jelly_Operator"),
+            "price": 100
+        }),
+        new EventShopUpgradeBase(58, <EventShopUpgradeModel>{
+            "index": 58,
+            "name": new GameText("Meatmaxxing"),
+            "description": new GameText("3x_Fish_and_50%_cheaper_upgrades_for_Bubba!"),
+            "price": 250
+        }),
+        new EventShopUpgradeBase(59, <EventShopUpgradeModel>{
+            "index": 59,
+            "name": new GameText("Smol_Pouch"),
+            "description": new GameText("Get_+2_Inventory_slots_for_your_Items_Backpack"),
+            "price": 25
+        }),
+        new EventShopUpgradeBase(60, <EventShopUpgradeModel>{
+            "index": 60,
+            "name": new GameText("A_North_Star"),
+            "description": new GameText("+1_Black_Star_to_use_in_the_Gaming_Palette"),
+            "price": 60
+        }),
+        new EventShopUpgradeBase(61, <EventShopUpgradeModel>{
+            "index": 61,
+            "name": new GameText("Organic_Label"),
+            "description": new GameText("+5_uses,_doubles_your_choice_of_Exotic_Market_upgrade!"),
+            "price": 90
+        }),
+        new EventShopUpgradeBase(62, <EventShopUpgradeModel>{
+            "index": 62,
+            "name": new GameText("Extra_Lumi"),
+            "description": new GameText("+50%_Lumi_Gains_for_the_Menagerie_in_World_7"),
+            "price": 50
+        }),
+        new EventShopUpgradeBase(63, <EventShopUpgradeModel>{
+            "index": 63,
+            "name": new GameText("Menagerie_Shell"),
+            "description": new GameText("Instantly_get_+5_Shells_for_the_Luminous_Menagerie"),
+            "price": 250
+        }),
+        new EventShopUpgradeBase(64, <EventShopUpgradeModel>{
+            "index": 64,
+            "name": new GameText("Graduate_Thesis"),
+            "description": new GameText("Get_+1_Research_PTS"),
+            "price": 15
+        }),
+        new EventShopUpgradeBase(65, <EventShopUpgradeModel>{
+            "index": 65,
+            "name": new GameText("Gilded_Awnings"),
+            "description": new GameText("+25_Max_LV_for_most_of_the_Upgrade_Vault"),
+            "price": 120
+        }),
+        new EventShopUpgradeBase(66, <EventShopUpgradeModel>{
+            "index": 66,
+            "name": new GameText("Full_Kitchen_Simmer"),
+            "description": new GameText("10x_Max_Fuel_Capacity_for_the_Sushi_Station"),
+            "price": 190
+        }),
+        new EventShopUpgradeBase(67, <EventShopUpgradeModel>{
+            "index": 67,
+            "name": new GameText("Slot_of_Friendship"),
+            "description": new GameText("Adds_+1_more_slot_for_your_Friend_Bonuses"),
+            "price": 200
         })    
 ]
 }

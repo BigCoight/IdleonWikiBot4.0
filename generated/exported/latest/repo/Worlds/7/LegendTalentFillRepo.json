@@ -1,9 +1,0 @@
-{
-  "2": {
-    "index": 2,
-    "curve": {"kind": "add", "per": 1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""}
-  },
-  "33": {"index": 33, "curve": null},
-  "37": {"index": 37, "curve": null},
-  "39": {"index": 39, "curve": null}
-}

@@ -328,7 +328,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_EXP_Conversion_from_Talent"),
             "bonus": 12,
             "displayName": "Sandy Pot Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 1
         }),
         new CardBase(17, <CardModel>{
@@ -347,7 +347,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Total_Drop_Rate"),
             "bonus": 2,
             "displayName": "Mimic Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 2
         }),
         new CardBase(18, <CardModel>{
@@ -366,7 +366,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_To_not_consume_Food"),
             "bonus": 5,
             "displayName": "Crabcake Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 3
         }),
         new CardBase(19, <CardModel>{
@@ -385,7 +385,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{_Base_AGI"),
             "bonus": 5,
             "displayName": "Mafioso Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 4
         }),
         new CardBase(20, <CardModel>{
@@ -404,7 +404,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Total_Accuracy"),
             "bonus": 4,
             "displayName": "Sand Castle Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 5
         }),
         new CardBase(21, <CardModel>{
@@ -423,7 +423,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{_Weapon_Power"),
             "bonus": 1,
             "displayName": "Pincermin Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 6
         }),
         new CardBase(22, <CardModel>{
@@ -442,7 +442,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Critical_Damage"),
             "bonus": 3,
             "displayName": "Mashed Potato Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 7
         }),
         new CardBase(23, <CardModel>{
@@ -461,7 +461,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{_Base_STR"),
             "bonus": 5,
             "displayName": "Tyson Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 8
         }),
         new CardBase(24, <CardModel>{
@@ -480,7 +480,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Monster_EXP_While_Active"),
             "bonus": 8,
             "displayName": "Moonmoon Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 9
         }),
         new CardBase(25, <CardModel>{
@@ -499,7 +499,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Minimum_Damage"),
             "bonus": 2,
             "displayName": "Sand Giant Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 10
         }),
         new CardBase(26, <CardModel>{
@@ -518,7 +518,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Card_Drop_Chance"),
             "bonus": 8,
             "displayName": "Snelbie Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 11
         }),
         new CardBase(27, <CardModel>{
@@ -537,7 +537,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{_Base_LUK"),
             "bonus": 6,
             "displayName": "Dig Doug Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 12
         }),
         new CardBase(28, <CardModel>{
@@ -556,7 +556,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_EXP_from_monsters"),
             "bonus": 2,
             "displayName": "Crystal Crabal Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 13
         }),
         new CardBase(29, <CardModel>{
@@ -575,7 +575,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%_Money_from_Monsters"),
             "bonus": 1,
             "displayName": "Bandit Bob Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 14
         }),
         new CardBase(30, <CardModel>{
@@ -594,7 +594,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%"),
             "bonus": 3,
             "displayName": "Green Mushroom Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 15
         }),
         new CardBase(31, <CardModel>{
@@ -613,7 +613,7 @@ export const initCardRepo = () => {
             "effect": new GameText("+{%"),
             "bonus": 3,
             "displayName": "Green Mushroom Card",
-            "category": "Yum Yum Desert",
+            "category": "Yum-Yum Desert",
             "order": 16
         }),
         new CardBase(32, <CardModel>{
@@ -5685,7 +5685,7 @@ export const initCardRepo = () => {
             "tierRequirement": 3,
             "effect": new GameText("+{_Star_Talent_Pts_(Passive)"),
             "bonus": 4,
-            "displayName": "Falloween Pumpkin Card",
+            "displayName": "Halloween Pumpkin Card",
             "category": "Event",
             "order": 19
         }),
@@ -5806,19 +5806,19 @@ export const initCardRepo = () => {
         new CardBase(305, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 3,
+                "per": 1,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
                 "round": ""
             },
-            "monster": "Blank",
-            "id": "A0",
-            "tierRequirement": 10,
-            "effect": new GameText("+{%_Base_HP"),
-            "bonus": 3,
-            "displayName": "Green Mushroom Card",
+            "monster": "fallEvent2",
+            "id": "Y25",
+            "tierRequirement": 5,
+            "effect": new GameText("+{%_Total_Damage_(Passive)"),
+            "bonus": 1,
+            "displayName": "Halloween Grave Card",
             "category": "Event",
             "order": 26
         }),

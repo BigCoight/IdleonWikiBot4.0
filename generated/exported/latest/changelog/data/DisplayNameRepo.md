@@ -1,42 +1,64 @@
-# Display Name — Misc
+# Display Name — Plumbing/Text
 
-1.22 → 1.23. *8 added, 2 changed.*
+1.23b → 1.24. *12 added, 5 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-|  | **Chapter Seven 'Burning Crusade'  (item:Spelunking6)** | | |
-| | Display name | Chapter Seven 'FILLER' | Chapter Seven 'Burning Crusade' |
-| **new** | **Celebration Gown  (item:EquipmentGown9)** | | |
+|  | **Engineer Helmet  (item:EquipmentHats73)** | | |
+| | Display name | Real Civil Engineer Helmet | Engineer Helmet |
+|  | **Halloween Treat  (item:Quest79)** | | |
+| | Display name | Falloween Treat | Halloween Treat |
+| **new** | **Spooky Scary Nametag  (item:EquipmentNametag44)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | EquipmentGown9 |
+| | Internal name | -- | EquipmentNametag44 |
 | | Decided by | -- | game |
-| **new** | **Singularity Spiral  (item:CKsing)** | | |
+| **new** | **Spooky Scary Nametag  (item:EquipmentNametagReplica44)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | CKsing |
+| | Internal name | -- | EquipmentNametagReplica44 |
 | | Decided by | -- | game |
-|  | **Medallion  (item:WWcoin)** | | |
-| | Display name | Commemorative Coin | Medallion |
-| **new** | **Omega Arcade Ball  (item:ArcBallOmega)** | | |
+| **new** | **Witch Hat  (item:EquipmentHats145)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | ArcBallOmega |
+| | Internal name | -- | EquipmentHats145 |
 | | Decided by | -- | game |
-| **new** | **Tome Immortal Nametag  (item:EquipmentNametagReplica43)** | | |
+| **new** | **Stiltmole Mask  (item:EquipmentHats146)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | EquipmentNametagReplica43 |
+| | Internal name | -- | EquipmentHats146 |
 | | Decided by | -- | game |
-| **new** | **Burned Tunnel  (monster:Spelunking6)** | | |
+| **new** | **Warlock Hat  (item:EquipmentHats147)** | | |
+| | Namespace | -- | item |
+| | Internal name | -- | EquipmentHats147 |
+| | Decided by | -- | game |
+| **new** | **Bronze Tournament Conehead  (item:EquipmentHats148)** | | |
+| | Namespace | -- | item |
+| | Internal name | -- | EquipmentHats148 |
+| | Decided by | -- | game |
+| **new** | **Silver Tournament Conehead  (item:EquipmentHats149)** | | |
+| | Namespace | -- | item |
+| | Internal name | -- | EquipmentHats149 |
+| | Decided by | -- | game |
+| **new** | **Gold Tournament Conehead  (item:EquipmentHats150)** | | |
+| | Namespace | -- | item |
+| | Internal name | -- | EquipmentHats150 |
+| | Decided by | -- | game |
+| **new** | **Guppy  (monster:w7c3)** | | |
 | | Namespace | -- | monster |
-| | Internal name | -- | Spelunking6 |
+| | Internal name | -- | w7c3 |
 | | Decided by | -- | game |
-| **new** | **Burned Tunnel  (monster:SpelunkingCard6)** | | |
+|  | **Halloween Pumpkin  (monster:fallEvent1)** | | |
+| | Display name | Falloween Pumpkin | Halloween Pumpkin |
+| **new** | **Halloween Grave  (monster:fallEvent2)** | | |
 | | Namespace | -- | monster |
-| | Internal name | -- | SpelunkingCard6 |
+| | Internal name | -- | fallEvent2 |
 | | Decided by | -- | game |
-| **new** | **Burned Tunnel Card  (card:F51)** | | |
+|  | **Halloween Pumpkin Card  (card:Y18)** | | |
+| | Display name | Falloween Pumpkin Card | Halloween Pumpkin Card |
+|  | **Halloween Pumpkin Card  (item:CardsY18)** | | |
+| | Display name | Falloween Pumpkin Card | Halloween Pumpkin Card |
+| **new** | **Halloween Grave Card  (card:Y25)** | | |
 | | Namespace | -- | card |
-| | Internal name | -- | F51 |
+| | Internal name | -- | Y25 |
 | | Decided by | -- | card |
-| **new** | **Burned Tunnel Card  (item:CardsF51)** | | |
+| **new** | **Halloween Grave Card  (item:CardsY25)** | | |
 | | Namespace | -- | item |
-| | Internal name | -- | CardsF51 |
+| | Internal name | -- | CardsY25 |
 | | Decided by | -- | card |

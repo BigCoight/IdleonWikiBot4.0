@@ -1,6 +1,40 @@
 {
  "AchievementRepo": [
-  "RegAchieves has 490 rows, more than the 6 known worlds account for (420). A world may need adding to overrides/tables/worlds.toml."
+  "AchievementRepo: duplicate key 'Valley Visitor'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key \"Scorin' the Ladies\"; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Effervess Enthusiess'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key \"That's MY Crown\"; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Leet Lanterns'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key \"Lil' Overgrowth\"; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Major Overgrowth'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Unreal Overgrowth'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Doctor Repellant'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Cob Enjoyer'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Science Undergrad'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Science Graduate'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Science Post Doc'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Crop Flooding'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Legumulucky'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Big Time Land Owner'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Ceramic Sneaking'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Top Floor Sneaking'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Untying Extraordinaire'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Lucky Stealy'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Yellow Belt'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Straw Hat Stacking'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Best Bloomie'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Regalis My Beloved'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'This, is, Summoning!'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Summoning CM'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Summoning IM'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Summoning GM'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Penta Defence'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Spectre Stars'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Beanstacker Trainee'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Big Big Hampter'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Ghost Buster'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'Beanstacker Prodigy'; keeping the first in the keyed view, both in the ordered one",
+  "AchievementRepo: duplicate key 'W6 is Donezo'; keeping the first in the keyed view, both in the ordered one"
  ],
  "AlchemyBubbleRepo": [
   "AlchemyBubbleRepo: duplicate key 'Liquid Shop: TALENT POINT'; keeping the first in the keyed view, both in the ordered one"
@@ -9,39 +43,20 @@
   "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one",
   "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one"
  ],
- "BreedingInfiniteTerritoryRepo": [
-  "BreedingInfiniteTerritoryRepo: pet_arena_rules is not in _customblocks; the extract stage could not read it from this build's code"
- ],
  "BreedingPetStatRepo": [
   "PetStats holds 1 group(s) past the 8 worlds -- 30 row(s) of a different width, left unread. See reports/questions-for-the-developer.md."
  ],
- "ClamworksClassExpFacts": [
-  "ClamworksClassExpFacts: clamworks_class_exp is not in _customblocks; the extract stage could not read it from this build's code"
- ],
  "ClamworksUpgradeRepo": [
-  "Spelunky[27], [28] and [29] hold 18, 18 and 9 values; only the first 9 are read together",
-  "ClamworksUpgradeRepo: clamworks_names is not in _customblocks; the extract stage could not read it from this build's code"
+  "Spelunky[27], [28] and [29] hold 18, 18 and 9 values; only the first 9 are read together"
  ],
  "CompanionRepo": [
   "CompanionDB row 160 repeats the name 'slimeB'; the later row wins and the earlier one's pool is not kept"
- ],
- "CookingMealLevelCostRepo": [
-  "cooking_rules: CookingMealMaxLVlol: `MenagerieStuff(\"UnlockOwned\",20,0)` is not bound"
- ],
- "CoralKidUpgradeRepo": [
-  "CoralKidUpgradeRepo: coral_rules is not in _customblocks; the extract stage could not read it from this build's code"
- ],
- "CoralRulesFacts": [
-  "CoralRulesFacts: coral_rules is not in _customblocks; the extract stage could not read it from this build's code"
  ],
  "DungeonFlurboShopRepo": [
   "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
   "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
   "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
   "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one"
- ],
- "GamingSuperbitRepo": [
-  "GamingSuperbitRepo: duplicate key 'The Immortal Snail now has +10 Max LV'; keeping the first in the keyed view, both in the ordered one"
  ],
  "GemShopItemRepo": [
   "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
@@ -80,6 +95,20 @@
   "NinjaInfo[24] names JadeUpg row 54, which JadeUpg has not got",
   "NinjaInfo[24] names JadeUpg row 55, which JadeUpg has not got"
  ],
+ "JadeEmporiumUpgrade": [
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '48' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '49' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '50' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '51' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '52' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '53' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '54' matches no JadeEmporiumUpgradeRepo row",
+  "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '55' matches no JadeEmporiumUpgradeRepo row"
+ ],
+ "JellyUpgradeFillRepo": [
+  "JellyUpgradeFillRepo: read Spelunk[53] as a new account's value",
+  "JellyUpgradeFillRepo: read Companions(...) as a new account's value"
+ ],
  "MapExitRepo": [
   "Slamabam Straightaway: requirement 0 (500 kills) is on no exit's portal",
   "Deepwater Docks: requirement 0 (30 kills) is on no exit's portal",
@@ -105,11 +134,9 @@
  "MapRepo": [
   "MapRepo: duplicate key 'PlayerSelect'; keeping the first in the keyed view, both in the ordered one"
  ],
- "ResearchGridFillsFacts": [
-  "ResearchGridFillsFacts: research_grid_fills is not in _customblocks; the extract stage could not read it from this build's code"
- ],
- "SailingShipFrameFacts": [
-  "sailing_rules: `MenagerieStuff(\"UnlockOwned\",13,0)` is not bound"
+ "MineheadUpgradeFillRepo": [
+  "MineheadUpgradeFillRepo: read Spelunk[51] as a new account's value",
+  "MineheadUpgradeFillRepo: read Companions(...) as a new account's value"
  ],
  "SpecificItemRepo": [
   "SpecificItemRepo: 5 item(s) of type 'NothingERROR' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
@@ -124,11 +151,7 @@
  "StatBonusRepo": [
   "stat_formulas: RunCodeOfTypeXforThingY.AllTalentLVz was not read: guarded by .5<c.asNumber(a.engine.getGameAttribute(\"SkillLevels\")[0|c.asNumber(t.split(\"...",
   "stat_formulas: TotalStats.calcEtcBonuses was not read: guarded by 1==m._customBlock_Gallery(\"PremHatBonusesSystemON\",0,0)&&1==m._customBlock_Ga...",
-  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")",
-  "stat_names.toml names 1 rule(s) that are not stats: Sailing.CaptainEXPgain"
- ],
- "StatueFlairRepo": [
-  "StatueFlairRepo: `MenagerieStuff(\"UnlockOwned\",17,0)` is not bound"
+  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")"
  ],
  "SummoningStoneRepo": [
   "Summoning stone 7: fight 16 is w7b11, which is in DeathNoteMobs and fields no opponent",
@@ -136,6 +159,10 @@
  ],
  "SummoningUpgradeRepo": [
   "SummoningUpgradeRepo: duplicate key 'Another Slot'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "SushiUpgradeFillsRepo": [
+  "SushiUpgradeFillsRepo: read Spelunk[52] as a new account's value",
+  "SushiUpgradeFillsRepo: read Companions(...) as a new account's value"
  ],
  "TalentRepo": [
   "Attack move 'FROM DOWNTOWN' matches no talent in TalentIconNames, so it appears only in ActiveTalentRepo"
@@ -162,11 +189,5 @@
   "readouts.toml says Spelunky[25] carries '$' 3 time(s) and it is now 5; the reading may not reach the new ones",
   "readouts.toml says Spelunky[27] carries '}' 4 time(s) and it is now 10; the reading may not reach the new ones",
   "readouts.toml says Spelunky[27] carries '$' 5 time(s) and it is now 10; the reading may not reach the new ones"
- ],
- "TinyCogBonusFacts": [
-  "TinyCogBonusFacts: tiny_cog_roll is not in _customblocks; the extract stage could not read it from this build's code"
- ],
- "TinyCogRollFacts": [
-  "TinyCogRollFacts: tiny_cog_roll is not in _customblocks; the extract stage could not read it from this build's code"
  ]
 }

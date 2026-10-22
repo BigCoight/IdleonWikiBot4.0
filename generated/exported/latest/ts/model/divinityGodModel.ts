@@ -24,5 +24,7 @@ export interface DivinityGodModel {
     passiveCurve?: LevelCurveModel,
     blessingCurve?: LevelCurveModel,
     blessingCurrency?: string,
-    blessingMaxLevel?: number
+    blessingMaxLevel?: number,
+    blessingScaleLow?: number,
+    blessingScaleHigh?: number
 }

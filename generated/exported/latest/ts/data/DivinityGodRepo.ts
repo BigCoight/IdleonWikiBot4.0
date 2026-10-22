@@ -47,7 +47,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Bits",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(1, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -88,7 +90,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Treasure",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(2, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -129,7 +133,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Bits",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": 0.1,
+            "blessingScaleHigh": 1.8
         }),
         new DivinityGodBase(3, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -170,7 +176,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Coins",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(4, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -211,7 +219,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Bits",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(5, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -252,7 +262,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Atoms",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(6, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -293,7 +305,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Coins",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(7, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -334,7 +348,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Atoms",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(8, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -375,7 +391,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Bits",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         }),
         new DivinityGodBase(9, <DivinityGodModel>{
             "bonusCurve": undefined,
@@ -416,7 +434,9 @@ export const initDivinityGodRepo = () => {
                 "round": ""
             },
             "blessingCurrency": "Atoms",
-            "blessingMaxLevel": 100
+            "blessingMaxLevel": 100,
+            "blessingScaleLow": undefined,
+            "blessingScaleHigh": undefined
         })    
 ]
 }

@@ -1,0 +1,15 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "Talents",
+ "system": "Talent Book",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [],
+   "size": 10
+  }
+ ]
+}

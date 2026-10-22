@@ -1,0 +1,58 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "Cards",
+ "system": "Cards",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Halloween Pumpkin Card}}",
+       "key": "Y18",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Falloween Pumpkin Card",
+         "after": "Halloween Pumpkin Card"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Halloween Grave Card}}",
+       "key": "Y25",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Total Damage (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 2725
+  }
+ ]
+}

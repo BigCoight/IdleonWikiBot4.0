@@ -430,7 +430,7 @@ if cache.DNSM.EmperorBon is not set or t == -1:
     cache.DNSM.EmperorBon.push(0)
     for r in range(floor(save.OptionsListAccount[369 = Emperor kills])):
         cache.DNSM.Stuff6q = r - 48 * floor(r / 48)
-        cache.DNSM.EmperorBon[floor(CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)])] += CustomLists.EmperorBon[1][floor(CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)])]
+        cache.DNSM.EmperorBon[floor(CustomLists.EmperorBon[2 = EmperorBonusOrder][floor(cache.DNSM.Stuff6q)])] += CustomLists.EmperorBon[1 = EmperorBonusValues][floor(CustomLists.EmperorBon[2 = EmperorBonusOrder][floor(cache.DNSM.Stuff6q)])]
 return floor(
     cache.DNSM.EmperorBon[floor(t)]
     * (
@@ -467,6 +467,7 @@ round(
     + 8 * Thingies("Have_bon_f", 0, 0)
     + 15 * Thingies("Have_bon_x", 0, 0)
     + 19 * Thingies("Have_bon_y", 0, 0)
+    + 2 * Summoning("EventShopOwned", 59, 0)
 )
 ```
 
@@ -529,7 +530,7 @@ else:
 
 ```python
 round(min(20, 2 + (Companions(44 = Spearfish)
-  + (2 * Companions(30 = Mr Pig) + Summoning("EventShopOwned", 22, 0)))))
+  + (2 * Companions(30 = Mr Pig) + Summoning("EventShopOwned", 22, 0) + Summoning("EventShopOwned", 67, 0)))))
 ```
 
 **Uses:** `Companions`, `Summoning`  
@@ -873,7 +874,7 @@ if e:
     r = []
     e = cache.DNSM
     cache.DNSM.LoreEpiBon = r
-    for r in range(len(CustomLists.Spelunky[20])):
+    for r in range(len(CustomLists.Spelunky[20 = TomeEpilogueBonusTexts])):
         if save.Spelunk[13][2] > r:
             cache.DNSM.LoreEpiBon.push(
                 (
@@ -883,7 +884,7 @@ if e:
                         + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
                     ) / 100
                 )
-                * str(CustomLists.Spelunky[21][r]).split("|")[0]
+                * str(CustomLists.Spelunky[21 = TomeEpilogueBonusNumbers][r]).split("|")[0]
                 * max(
                     0,
                     pow(
@@ -891,7 +892,7 @@ if e:
                             max(
                                 0,
                                 save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
-                                - str(CustomLists.Spelunky[21][r]).split("|")[1]
+                                - str(CustomLists.Spelunky[21 = TomeEpilogueBonusNumbers][r]).split("|")[1]
                             ) / 100
                         ), 0.7
                     )
@@ -902,7 +903,7 @@ if e:
                                 max(
                                     0,
                                     save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
-                                    - str(CustomLists.Spelunky[21][r]).split("|")[1]
+                                    - str(CustomLists.Spelunky[21 = TomeEpilogueBonusNumbers][r]).split("|")[1]
                                 ) / 100
                             ), 0.7
                         )

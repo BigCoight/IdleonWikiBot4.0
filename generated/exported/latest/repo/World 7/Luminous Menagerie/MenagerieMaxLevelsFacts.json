@@ -1,0 +1,26 @@
+{
+  "menagerie_max_levels": {
+    "rules": {
+      "CoralReef.MaxLevel": {
+        "base": 12,
+        "sources": [
+          {"block": "MenagerieStuff", "bonus": "UnlockOwned", "number": 9, "times": 3, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": 3
+      },
+      "Breeding.ShinyLevel": {
+        "base": 20,
+        "sources": [
+          {"block": "MenagerieStuff", "bonus": "UnlockOwned", "number": 11, "times": 10, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      }
+    },
+    "vault": null,
+    "towers": []
+  }
+}

@@ -9093,6 +9093,53 @@
     },
     "boss": null
   },
+  "w7c3": {
+    "internalName": "w7c3",
+    "displayName": "Guppy",
+    "details": {
+      "internalName": "w7c3",
+      "name": "Guppy",
+      "afkType": "FIGHTING",
+      "monsterFace": 113,
+      "monsterOffsetX": 34,
+      "monsterOffsetY": 49,
+      "heightOfMonster": 94,
+      "monsterMoving": 1,
+      "movingFrame": 9,
+      "deathFrame": 19,
+      "respawnTime": 45,
+      "monsterHpTotal": 2000000000000000084841274748035923968,
+      "type": "Monster",
+      "specialType": "_",
+      "expGiven": 35000000000000,
+      "expType": 0,
+      "defence": 2500000,
+      "moveSpeed": 3,
+      "damages": [600000, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "w7c3",
+      "drops": [
+        {"item": "COIN", "chance": 0.5, "quantity": 5000000000, "kind": "Coin", "questLink": null},
+        {"item": "Grasslands2", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "CardsJ22", "chance": 1e-07, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "Coral6", "chance": 4e-09, "quantity": 1, "kind": "Item", "questLink": null},
+        {
+          "item": "SmithingRecipes7",
+          "chance": 8e-07,
+          "quantity": 0,
+          "kind": "Recipe",
+          "questLink": null
+        },
+        {"item": "DropTable34", "chance": 0.001, "quantity": 1, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Guppy"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
   "w7e1": {
     "internalName": "w7e1",
     "displayName": "Whallamus",
@@ -11985,10 +12032,10 @@
   },
   "fallEvent1": {
     "internalName": "fallEvent1",
-    "displayName": "Falloween Pumpkin",
+    "displayName": "Halloween Pumpkin",
     "details": {
       "internalName": "fallEvent1",
-      "name": "Falloween Pumpkin",
+      "name": "Halloween Pumpkin",
       "afkType": "FIGHTING",
       "monsterFace": 4,
       "monsterOffsetX": 42,
@@ -12022,7 +12069,7 @@
         {"item": "EquipmentHats31", "chance": 0.0007, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "EquipmentHats32", "chance": 0.0007, "quantity": 1, "kind": "Item", "questLink": null}
       ],
-      "displayName": "Falloween Pumpkin"
+      "displayName": "Halloween Pumpkin"
     },
     "mapData": null,
     "navigation": null,
@@ -12258,6 +12305,51 @@
         {"item": "EquipmentHats80", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null}
       ],
       "displayName": "IdleOn 5th Anniversary"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "fallEvent2": {
+    "internalName": "fallEvent2",
+    "displayName": "Halloween Grave",
+    "details": {
+      "internalName": "fallEvent2",
+      "name": "Halloween Grave",
+      "afkType": "FIGHTING",
+      "monsterFace": 4,
+      "monsterOffsetX": 42,
+      "monsterOffsetY": 28,
+      "heightOfMonster": 85,
+      "monsterMoving": 1,
+      "movingFrame": 4,
+      "deathFrame": 13,
+      "respawnTime": 86400,
+      "monsterHpTotal": 750000,
+      "type": "Monster",
+      "specialType": "a",
+      "expGiven": 12000,
+      "expType": 0,
+      "defence": 600,
+      "moveSpeed": 3,
+      "damages": [1000, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "fallEvent2",
+      "drops": [
+        {"item": "COIN", "chance": 0.5, "quantity": 69, "kind": "Coin", "questLink": null},
+        {"item": "CardsY2", "chance": 0, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "PremiumGem", "chance": 0.2, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats145", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats146", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats85", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats87", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats88", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats86", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats36", "chance": 0.0005, "quantity": 1, "kind": "Item", "questLink": null}
+      ],
+      "displayName": "Halloween Grave"
     },
     "mapData": null,
     "navigation": null,

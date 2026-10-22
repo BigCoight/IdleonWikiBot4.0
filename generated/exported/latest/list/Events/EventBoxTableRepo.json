@@ -707,7 +707,7 @@
     "refused": null,
     "milestones": [
       {
-        "items": ["EquipmentNametag9"],
+        "items": ["EquipmentHats145"],
         "amount": {"quantity": 1, "low": null, "high": null},
         "start": 500,
         "to": 599,
@@ -722,15 +722,15 @@
         "byCount": [
           {
             "counts": [
-              {"start": 1, "after": null, "to": 400}
+              {"start": 1, "after": null, "to": 250}
             ],
-            "amount": {"quantity": null, "low": 8, "high": 10}
+            "amount": {"quantity": null, "low": 15, "high": 20}
           },
           {
             "counts": [
-              {"start": 401, "after": null, "to": 499}
+              {"start": 251, "after": null, "to": 499}
             ],
-            "amount": {"quantity": null, "low": 3, "high": 5}
+            "amount": {"quantity": null, "low": 4, "high": 6}
           },
           {
             "counts": [
@@ -819,14 +819,8 @@
         "byCount": []
       },
       {
-        "items": ["EquipmentHats31"],
-        "chance": 0.0007070707070706382,
-        "amount": {"quantity": 1, "low": null, "high": null},
-        "byCount": []
-      },
-      {
-        "items": ["EquipmentHats32"],
-        "chance": 0.0007070707070707817,
+        "items": ["EquipmentHats146"],
+        "chance": 0.0010101010101009526,
         "amount": {"quantity": 1, "low": null, "high": null},
         "byCount": []
       },
@@ -837,26 +831,50 @@
         "byCount": []
       },
       {
-        "items": ["EquipmentHats86", "EquipmentHats87", "EquipmentHats88"],
-        "chance": 0.0030303030303030017,
+        "items": ["EquipmentHats87"],
+        "chance": 0.0010101010101010962,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["EquipmentHats86"],
+        "chance": 0.0010101010101009526,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["EquipmentHats88"],
+        "chance": 0.0010101010101010962,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["EquipmentHats36"],
+        "chance": 0.0005050505050504763,
+        "amount": {"quantity": 1, "low": null, "high": null},
+        "byCount": []
+      },
+      {
+        "items": ["CardsY25"],
+        "chance": 0.10151515151515149,
         "amount": {"quantity": 1, "low": null, "high": null},
         "byCount": []
       },
       {
         "items": ["ExpBalloon1"],
-        "chance": 0.14202020202020205,
+        "chance": 0.10101010101010101,
         "amount": {"quantity": 1, "low": null, "high": null},
         "byCount": []
       },
       {
         "items": ["ExpBalloon2"],
-        "chance": 0.06060606060606061,
+        "chance": 0.010101010101010102,
         "amount": {"quantity": 1, "low": null, "high": null},
         "byCount": []
       },
       {
         "items": ["ExpBalloon3"],
-        "chance": 0.020202020202020204,
+        "chance": 0.010101010101010102,
         "amount": {"quantity": 1, "low": null, "high": null},
         "byCount": []
       },

@@ -1,0 +1,32 @@
+[
+  {
+    "prayerSlotLevels": [
+      1,
+      60,
+      85,
+      110,
+      150,
+      170,
+      200,
+      250,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "sizes": ["Zoomo", "Normo", "Largo", "Gigao"],
+    "skullCap": 16,
+    "soulPrefix": "Soul",
+    "soulFrom": 1,
+    "towerFrom": 9
+  }
+]

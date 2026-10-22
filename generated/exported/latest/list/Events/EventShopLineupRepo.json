@@ -1,14 +1,14 @@
 [
-  {"position": 0, "upgradeIndex": 10, "upgrade": "Storage Chest"},
-  {"position": 1, "upgradeIndex": 7, "upgrade": "Gilded Vote Button"},
-  {"position": 2, "upgradeIndex": 53, "upgrade": "Dough Roller"},
-  {"position": 3, "upgradeIndex": 30, "upgrade": "King of the Rack"},
-  {"position": 4, "upgradeIndex": 19, "upgrade": "Smiley Statue"},
-  {"position": 5, "upgradeIndex": 13, "upgrade": "Ribbon Connoisseur"},
-  {"position": 6, "upgradeIndex": 55, "upgrade": "Boat Discount"},
-  {"position": 7, "upgradeIndex": 37, "upgrade": "Rift Guy Sticker"},
-  {"position": 8, "upgradeIndex": 51, "upgrade": "Elegant Ribbons"},
-  {"position": 9, "upgradeIndex": 43, "upgrade": "Magnate Exotica"},
-  {"position": 10, "upgradeIndex": 54, "upgrade": "Bejeweled Ladle"},
-  {"position": 11, "upgradeIndex": 52, "upgrade": "Fishmaxxing"}
+  {"position": 0, "upgradeIndex": 56, "upgrade": "Big Clot"},
+  {"position": 1, "upgradeIndex": 59, "upgrade": "Smol Pouch"},
+  {"position": 2, "upgradeIndex": 62, "upgrade": "Extra Lumi"},
+  {"position": 3, "upgradeIndex": 64, "upgrade": "Graduate Thesis"},
+  {"position": 4, "upgradeIndex": 57, "upgrade": "Ivory Locket"},
+  {"position": 5, "upgradeIndex": 60, "upgrade": "A North Star"},
+  {"position": 6, "upgradeIndex": 61, "upgrade": "Organic Label"},
+  {"position": 7, "upgradeIndex": 65, "upgrade": "Gilded Awnings"},
+  {"position": 8, "upgradeIndex": 40, "upgrade": "Glimbo VIP Pass"},
+  {"position": 9, "upgradeIndex": 63, "upgrade": "Menagerie Shell"},
+  {"position": 10, "upgradeIndex": 66, "upgrade": "Full Kitchen Simmer"},
+  {"position": 11, "upgradeIndex": 67, "upgrade": "Slot of Friendship"}
 ]

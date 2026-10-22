@@ -1,0 +1,92 @@
+[
+  {
+    "index": 0,
+    "name": "PEARL VALUE",
+    "description": "Pearls you find are worth $ instead of just 1",
+    "bonusPerLevel": 1,
+    "costGrowth": 1.2,
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 1,
+    "name": "CLAM COMRADES",
+    "description": "Increases the total number of clams on the map to $",
+    "bonusPerLevel": 1,
+    "costGrowth": 5,
+    "curve": null,
+    "shows": null,
+    "formula": "floor(min(25, 2 + L))"
+  },
+  {
+    "index": 2,
+    "name": "LUCKY DAY",
+    "description": "Pearls have a $% chance to be worth 10x when picked up!",
+    "bonusPerLevel": 3,
+    "costGrowth": 1.5,
+    "curve": {"kind": "cheaper", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 3,
+    "name": "MULTI-SCALPING",
+    "description": "Boosts pearl value based on your Multikill! Currently gives }x",
+    "bonusPerLevel": 1,
+    "costGrowth": 1.4,
+    "curve": null,
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 4,
+    "name": "FRUGALITY",
+    "description": "All upgrades are $% cheaper",
+    "bonusPerLevel": 12,
+    "costGrowth": 1.15,
+    "curve": {"kind": "cheaper", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 5,
+    "name": "PURE PEARLS",
+    "description": "Clams now drop pure pearls! These are worth $x more than normal!",
+    "bonusPerLevel": 50,
+    "costGrowth": 1.5,
+    "curve": {"kind": "add", "per": 50, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 6,
+    "name": "ENCYSTATION UP",
+    "description": "Boosts the drop rate of pearls by }x",
+    "bonusPerLevel": 10,
+    "costGrowth": 1.35,
+    "curve": null,
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 7,
+    "name": "SHINIER PEARLS",
+    "description": "Increases the value of all pearls found by }x",
+    "bonusPerLevel": 10,
+    "costGrowth": 1.25,
+    "curve": null,
+    "shows": null,
+    "formula": null
+  },
+  {
+    "index": 8,
+    "name": "ANTI INFLATION",
+    "description": "All upgrades are }x cheaper",
+    "bonusPerLevel": 16,
+    "costGrowth": 1.22,
+    "curve": null,
+    "shows": null,
+    "formula": null
+  }
+]

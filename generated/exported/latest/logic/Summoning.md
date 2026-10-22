@@ -1,6 +1,6 @@
 # Summoning
 
-70 rules, rewritten from the game bundle.
+71 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -73,6 +73,7 @@
 - [VaultUpgBonus](#vaultupgbonus)
 - [VaultUpgCost](#vaultupgcost)
 - [VaultUpgMaxLV](#vaultupgmaxlv)
+- [VaultUpgMaxLV_most](#vaultupgmaxlv_most)
 - [VaultUpgTotal](#vaultupgtotal)
 - [VaultUpgUNLOCKED](#vaultupgunlocked)
 - [WinBonus](#winbonus)
@@ -765,7 +766,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     )
     * Summoning("RooRESETbon", 0, 0)
     * (1 + Summoning("VaultUpgBonus", 45, 0) / 100)
-    * (1 + 3 * Breeding("PetArenaCrucBonus", "0", 7, 0))
+    * (1 + 3 * Breeding("PetArenaCrucBonus", "0", 7 = 4X POPPY FISH GAINS, 0))
     * (1 + Holes("GambitBonuses", 8, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 20, 0) / 100)
     * (1 + Holes2("Fountain_BonTOT", 1, 18) / 100)
@@ -1683,30 +1684,42 @@ return if t < 33
 **Inputs:** `t`
 
 ```python
-bon_u_value = max(0, min(10, 10 * save.BundlesReceived.bon_u))
+bon_u_value = Summoning("VaultUpgMaxLV_most", t, 0)
+  + max(0, min(10, 10 * save.BundlesReceived.bon_u))
 UpgradeVault_entry = CustomLists.UpgradeVault[floor(t)][4]
-if str(t) in CustomLists.Research[26]:
-    return if CustomLists.Research[29][CustomLists.Research[26].indexOf(str(t))] == 1
+if str(t) in CustomLists.Research[26 = MineheadGlimboTradeVaultUpgrade]:
+    return if CustomLists.Research[29 = MineheadGlimboTradeVaultRaiseBoosted][CustomLists.Research[26 = MineheadGlimboTradeVaultUpgrade].indexOf(str(t))] == 1
         then round(
             UpgradeVault_entry + bon_u_value
-            + (1 + (ResearchStuff("Grid_Bonus", 169, 1)
-              + Summoning("EventShopOwned", 40, 0)))
-              * save.Research[12][CustomLists.Research[26].indexOf(str(t))]
+            + (1 + (ResearchStuff("Grid_Bonus", 169, 1) + Summoning("EventShopOwned", 40, 0)))
+              * save.Research[12][CustomLists.Research[26 = MineheadGlimboTradeVaultUpgrade].indexOf(str(t))]
         )
         else round(
             UpgradeVault_entry + bon_u_value
-            + save.Research[12][CustomLists.Research[26].indexOf(str(t))]
+            + save.Research[12][CustomLists.Research[26 = MineheadGlimboTradeVaultUpgrade].indexOf(str(t))]
         )
 elif UpgradeVault_entry >= 2:
     return round(UpgradeVault_entry + bon_u_value)
 else:
-    return UpgradeVault_entry
+    return round(UpgradeVault_entry + Summoning("VaultUpgMaxLV_most", t, 0))
 ```
 
 **Uses:** `ResearchStuff`, `Summoning`, `indexOf`  
 **Reads:** `BundlesReceived`, `CustomLists`, `Research`  
 
 **Engine residue:** `index-search`
+
+### VaultUpgMaxLV_most
+
+**Inputs:** `t`
+
+```python
+if str(t) in CustomLists.Research[63] then 25
+    * Summoning("EventShopOwned", 65, 0) else 0
+```
+
+**Uses:** `Summoning`  
+**Reads:** `CustomLists`  
 
 ### VaultUpgTotal
 
@@ -1755,15 +1768,16 @@ if e:
         cache.DNSM.SummWinBonus.push(0)
     for r in range(len(save.Summon[1])):
         if not str(save.Summon[1][r]).startswith("rift"):
-            cache.DNSM.SWinBonDN = CustomLists.SummonEnemies[0].indexOf(save.Summon[1][r])
+            cache.DNSM.SWinBonDN = CustomLists.SummonEnemies[0 = SummoningStoneEnemyId].indexOf(save.Summon[1][r])
             cache.DNSM.SWinBonDN2 = round(
-                CustomLists.SummonEnemies[5][floor(cache.DNSM.SWinBonDN)] - 1
+                CustomLists.SummonEnemies[5 = SummoningBattleWinBonus][floor(cache.DNSM.SWinBonDN)]
+                  - 1
             )
-            cache.DNSM.SummWinBonus[floor(cache.DNSM.SWinBonDN2)] += CustomLists.SummonEnemies[7][floor(cache.DNSM.SWinBonDN)]
+            cache.DNSM.SummWinBonus[floor(cache.DNSM.SWinBonDN2)] += CustomLists.SummonEnemies[7 = SummoningBattleWinBonusValue][floor(cache.DNSM.SWinBonDN)]
     for r in range(floor(save.OptionsListAccount[319])):
-        cache.DNSM.SWinBonDN2 = round(CustomLists.SummonEnemies[9][r
+        cache.DNSM.SWinBonDN2 = round(CustomLists.SummonEnemies[9 = SummoningEndlessRoundBonus][r
           - 40 * floor(r / 40)] - 1)
-        cache.DNSM.SummWinBonus[floor(cache.DNSM.SWinBonDN2)] += CustomLists.SummonEnemies[10][r
+        cache.DNSM.SummWinBonus[floor(cache.DNSM.SWinBonDN2)] += CustomLists.SummonEnemies[10 = SummoningEndlessRoundAmount][r
           - 40 * floor(r / 40)]
 if t == -1:
     return 0

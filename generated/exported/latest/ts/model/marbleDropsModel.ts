@@ -1,5 +1,6 @@
 export interface MarbleDropsModel {
     mapSpan: number,
     early: number,
-    itemStem: string
+    itemStem: string,
+    scale?: number
 }

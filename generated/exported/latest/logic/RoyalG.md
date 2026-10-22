@@ -892,8 +892,8 @@ else:
 if save.RoyalG[0][floor(t)] == 0 then 0
     else (1 + RoyalG("ArmoryUpgBonus", 45, 0) / 100)
     * (
-        CustomLists.Research[41][floor(t)]
-        + CustomLists.Research[42][floor(t)]
+        CustomLists.Research[41 = RoyalStatueBaseBonus][floor(t)]
+        + CustomLists.Research[42 = RoyalStatueBonusPerLevel][floor(t)]
         * max(0, save.RoyalG[0][floor(t)] - 1)
     )
 ```

@@ -35,7 +35,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(1, <TalentBooksModel>{
             "talent": 616,
@@ -63,7 +64,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 50
         }),
         new TalentBooksBase(2, <TalentBooksModel>{
             "talent": 617,
@@ -91,7 +93,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 150
         }),
         new TalentBooksBase(3, <TalentBooksModel>{
             "talent": 618,
@@ -185,7 +188,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "MonsterDropRepo"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(4, <TalentBooksModel>{
             "talent": 619,
@@ -213,7 +217,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(5, <TalentBooksModel>{
             "talent": 620,
@@ -241,7 +246,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 50
         }),
         new TalentBooksBase(6, <TalentBooksModel>{
             "talent": 621,
@@ -313,7 +319,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "liquid_shop_book_levels"
                 }
-            ]
+            ],
+            "maxLevel": 204
         }),
         new TalentBooksBase(7, <TalentBooksModel>{
             "talent": 622,
@@ -341,7 +348,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(8, <TalentBooksModel>{
             "talent": 623,
@@ -1515,160 +1523,6 @@ export const initTalentBookRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking0",
-                    "name": "Fearful Tunnel",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking1",
-                    "name": "Decaying Crevasse",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking2",
-                    "name": "Buried Church",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking3",
-                    "name": "One Way Opening",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking4",
-                    "name": "Plunder Cranny",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking5",
-                    "name": "Kelp Forest",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking6",
-                    "name": "Burned Tunnel",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 100,
-                    "high": 100,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
                     "reference": "Crystal0",
                     "name": "Crystal Carrot",
                     "namedBy": SourceNamedByEnum.Monster,
@@ -1821,7 +1675,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DropTableRepo"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(9, <TalentBooksModel>{
             "talent": 624,
@@ -2995,160 +2850,6 @@ export const initTalentBookRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking0",
-                    "name": "Fearful Tunnel",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking1",
-                    "name": "Decaying Crevasse",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking2",
-                    "name": "Buried Church",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking3",
-                    "name": "One Way Opening",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking4",
-                    "name": "Plunder Cranny",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking5",
-                    "name": "Kelp Forest",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
-                    "reference": "Spelunking6",
-                    "name": "Burned Tunnel",
-                    "namedBy": SourceNamedByEnum.Monster,
-                    "low": 50,
-                    "high": 50,
-                    "chance": 0,
-                    "table": "DropTable4",
-                    "cost": undefined,
-                    "giver": "",
-                    "more": "",
-                    "monsters": [],
-                    "meritShop": undefined,
-                    "meritRow": undefined,
-                    "perPurchase": undefined,
-                    "island": "",
-                    "phrase": "",
-                    "dream": undefined,
-                    "currency": "",
-                    "origin": "DropTableRepo"
-                },
-                {
-                    "kind": SourceKindEnum.Drop,
                     "reference": "Crystal0",
                     "name": "Crystal Carrot",
                     "namedBy": SourceNamedByEnum.Monster,
@@ -3301,7 +3002,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DropTableRepo"
                 }
-            ]
+            ],
+            "maxLevel": 50
         }),
         new TalentBooksBase(10, <TalentBooksModel>{
             "talent": 625,
@@ -3329,7 +3031,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 1
         }),
         new TalentBooksBase(11, <TalentBooksModel>{
             "talent": 626,
@@ -3357,7 +3060,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 40
         }),
         new TalentBooksBase(12, <TalentBooksModel>{
             "talent": 627,
@@ -3385,7 +3089,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 50
         }),
         new TalentBooksBase(13, <TalentBooksModel>{
             "talent": 628,
@@ -3416,7 +3121,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(14, <TalentBooksModel>{
             "talent": 629,
@@ -3447,7 +3153,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(15, <TalentBooksModel>{
             "talent": 630,
@@ -3475,7 +3182,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 50
         }),
         new TalentBooksBase(16, <TalentBooksModel>{
             "talent": 631,
@@ -3506,7 +3214,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(17, <TalentBooksModel>{
             "talent": 632,
@@ -3537,7 +3246,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(18, <TalentBooksModel>{
             "talent": 633,
@@ -3587,7 +3297,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
-            ]
+            ],
+            "maxLevel": 101
         }),
         new TalentBooksBase(19, <TalentBooksModel>{
             "talent": 634,
@@ -3615,7 +3326,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 50
         }),
         new TalentBooksBase(20, <TalentBooksModel>{
             "talent": 635,
@@ -3687,7 +3399,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(21, <TalentBooksModel>{
             "talent": 636,
@@ -3737,7 +3450,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
-            ]
+            ],
+            "maxLevel": 101
         }),
         new TalentBooksBase(22, <TalentBooksModel>{
             "talent": 637,
@@ -3787,7 +3501,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
-            ]
+            ],
+            "maxLevel": 101
         }),
         new TalentBooksBase(23, <TalentBooksModel>{
             "talent": 638,
@@ -3837,7 +3552,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
-            ]
+            ],
+            "maxLevel": 101
         }),
         new TalentBooksBase(24, <TalentBooksModel>{
             "talent": 639,
@@ -3887,7 +3603,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(25, <TalentBooksModel>{
             "talent": 640,
@@ -3937,7 +3654,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
-            ]
+            ],
+            "maxLevel": 101
         }),
         new TalentBooksBase(26, <TalentBooksModel>{
             "talent": 641,
@@ -3949,7 +3667,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 1% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -3965,7 +3683,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(27, <TalentBooksModel>{
             "talent": 642,
@@ -3977,7 +3696,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 10% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -3993,7 +3712,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(28, <TalentBooksModel>{
             "talent": 643,
@@ -4005,7 +3725,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 30% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -4021,7 +3741,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(29, <TalentBooksModel>{
             "talent": 644,
@@ -4033,7 +3754,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 75% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -4049,7 +3770,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(30, <TalentBooksModel>{
             "talent": 645,
@@ -4061,7 +3783,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 125% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -4077,7 +3799,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(31, <TalentBooksModel>{
             "talent": 646,
@@ -4089,7 +3812,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 500% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -4105,7 +3828,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(32, <TalentBooksModel>{
             "talent": 647,
@@ -4117,7 +3841,7 @@ export const initTalentBookRepo = () => {
                     "name": "Talent Book Library, VIP shelf at 1000% VIP membership",
                     "namedBy": SourceNamedByEnum.Row,
                     "low": undefined,
-                    "high": 230,
+                    "high": 240,
                     "chance": undefined,
                     "table": "",
                     "cost": undefined,
@@ -4133,7 +3857,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "library_book_max"
                 }
-            ]
+            ],
+            "maxLevel": 240
         }),
         new TalentBooksBase(33, <TalentBooksModel>{
             "talent": 649,
@@ -4161,7 +3886,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 200
         }),
         new TalentBooksBase(34, <TalentBooksModel>{
             "talent": 650,
@@ -4189,7 +3915,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 200
         }),
         new TalentBooksBase(35, <TalentBooksModel>{
             "talent": 651,
@@ -4217,7 +3944,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(36, <TalentBooksModel>{
             "talent": 652,
@@ -4245,7 +3973,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 300
         }),
         new TalentBooksBase(37, <TalentBooksModel>{
             "talent": 653,
@@ -4273,7 +4002,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 200
         }),
         new TalentBooksBase(38, <TalentBooksModel>{
             "talent": 654,
@@ -4301,7 +4031,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "NpcRepo"
                 }
-            ]
+            ],
+            "maxLevel": 150
         }),
         new TalentBooksBase(39, <TalentBooksModel>{
             "talent": 655,
@@ -4329,7 +4060,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "_grants"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(40, <TalentBooksModel>{
             "talent": 656,
@@ -4357,7 +4089,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 200
         }),
         new TalentBooksBase(41, <TalentBooksModel>{
             "talent": 657,
@@ -4473,7 +4206,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "MonsterDropRepo"
                 }
-            ]
+            ],
+            "maxLevel": 100
         }),
         new TalentBooksBase(42, <TalentBooksModel>{
             "talent": 658,
@@ -4501,7 +4235,8 @@ export const initTalentBookRepo = () => {
                     "currency": "",
                     "origin": "talent_max_routes"
                 }
-            ]
+            ],
+            "maxLevel": 200
         })    
 ]
 }

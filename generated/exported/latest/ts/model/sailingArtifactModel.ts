@@ -15,5 +15,8 @@ export interface SailingArtifactModel {
     omnipotentBonus?: string,
     omnipotentBonusQty?: number,
     transcendentBonus?: string,
-    transcendentBonusQty?: number
+    transcendentBonusQty?: number,
+    verisimilitudeBonus?: string,
+    verisimilitudeBonusQty?: number,
+    mainCap?: number
 }

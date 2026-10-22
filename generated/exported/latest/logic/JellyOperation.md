@@ -64,7 +64,7 @@ save.Research[7][14]
 **Inputs:** `t`
 
 ```python
-max(10, 120 - 20 * floor(t / 6))
+max(10, 120 - t / 6 * 20)
 ```
 
 ### BossHP
@@ -217,10 +217,11 @@ if JellyOperation("UpgradeQTY", 36, 0) == 1 then 1 else 0
     * JellyOperation("DPSmulti", 23, 0)
     * (1 + JellyOperation("UpgradeQTY", 26, 0) / 100)
     * (1 + JellyOperation("UpgradeQTY", 27, 0) / 100)
+    * (1 + Summoning("EventShopOwned", 56, 0))
     * (1 + AtomCollider("AtomBonuses", 15, 0) / 100)
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `JellyOperation`, `ResearchStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `JellyOperation`, `ResearchStuff`, `Summoning`, `Thingies`  
 
 ### DailyTries
 
@@ -277,7 +278,11 @@ if save.Research[7][13] != t or JellyOperation("FEVERunlocked", 0, 0) != 1:
     return 0
 elif t == 0:
     return save.PixelHelperActor[27].ActorEvents_741._GenINFO[240]
-elif t == 1 or t == 2 or t == 3:
+elif t == 1:
+    return 100
+elif t == 2:
+    return 300
+elif t == 3:
     return 100
 elif t == 4:
     return if i == 0 then 50 else 25
@@ -420,12 +425,13 @@ round(
         + JellyOperation("RoG_BonusQTY", 44, 0)
         + Thingies("Have_ban_j", 0, 0)
         + min(3, ceil(save.Spelunk[18][41] / 2))
+        + 3 * Summoning("EventShopOwned", 57, 0)
     )
     - len(save.Research[18])
 )
 ```
 
-**Uses:** `JellyOperation`, `Thingies`  
+**Uses:** `JellyOperation`, `Summoning`, `Thingies`  
 **Reads:** `Research`, `Spelunk`  
 
 ### SlotUnlocked

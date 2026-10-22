@@ -1,7 +1,7 @@
 {
   "drop": {
     "key": "drop",
-    "item": "Quest109",
+    "item": "Quest79",
     "itemFrom": "Event_BoxDrop",
     "place": "ActorEvents_1._event_KILL",
     "gates": [
@@ -14,13 +14,14 @@
       "12<c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])",
       "50>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[29])"
     ],
-    "oneIn": "Math.max(3,3+Math.round(2*Math.floor(c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])/25)+20*Math.floor(c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])/300)))",
+    "oneIn": "Math.max(3,3+Math.round(2*Math.floor(Math.min(1e4,c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0]))/25)+20*Math.floor(Math.min(1e4,c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0]))/200)))",
     "oneInAtLeast": 3,
     "oneInBase": 3,
     "oneInSteps": [
       {"times": 2, "perLevels": 25},
-      {"times": 20, "perLevels": 300}
+      {"times": 20, "perLevels": 200}
     ],
+    "oneInLevelCap": 10000,
     "levelAbove": 12,
     "caps": [
       {"slot": 29, "below": 50}
@@ -44,8 +45,8 @@
       },
       {
         "item": "Quest119",
-        "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[615]",
-        "sets": {"615": 1}
+        "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[605]",
+        "sets": {"605": 1}
       }
     ]
   }

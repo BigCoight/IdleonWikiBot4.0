@@ -1152,23 +1152,23 @@ export const initGemShopItemRepo = () => {
             "slot": 8
         }),
         new GemShopItemBase(88, <GemShopItemModel>{
-            "item": "Quest108",
-            "shopName": new GameText("STAMINA_BATTERY"),
-            "description": new GameText("FREEBIES!_GET_YOUR_FREEBIES_HERE!_I_think_they're_AA,_more_maybe_AAA,_but_who_cares_they're_basically_freeeeeee!!!!!"),
-            "cost": 1,
+            "item": "RibbonBig16",
+            "shopName": new GameText("LEGEND_TIER_RIBBON"),
+            "description": new GameText("30%_OFF!!!_Gives_you_a_random_ribbon_for_your_Ribbon_Shelf_in_World_4!_35%_chance_for_Tier_13,_30%_for_Tier_14,_20%_for_Tier_15,_10%_for_Tier_16,_and_5%_for_Tier_17!"),
+            "cost": 690,
             "purchaseIndex": 87,
-            "maxPurchases": 2,
-            "quantity": 1,
+            "maxPurchases": 20,
+            "quantity": 0,
             "costIncrement": 0,
             "tab": "Usables",
             "section": "Limited Specials",
             "slot": 1
         }),
         new GemShopItemBase(89, <GemShopItemModel>{
-            "item": "EquipmentNametag13",
-            "shopName": new GameText("TIMELESS_NAMETAG"),
-            "description": new GameText("40%_Damage_Multi_nametag!_Great_for_the_gallery_and_oh_so_very_rare,_good_luck_finding_these_elsewhere!"),
-            "cost": 2950,
+            "item": "EquipmentNametag12",
+            "shopName": new GameText("MEGAFEATHER_NAMETAG"),
+            "description": new GameText("Equip_this_nametag_to_make_your_nameplate_under_your_character_look_cooler!_Also_comes_with_a_nifty_1.20x_Damage_Multi!"),
+            "cost": 1900,
             "purchaseIndex": 88,
             "maxPurchases": 1,
             "quantity": 1,
@@ -1178,33 +1178,33 @@ export const initGemShopItemRepo = () => {
             "slot": 2
         }),
         new GemShopItemBase(90, <GemShopItemModel>{
-            "item": "Quest115",
-            "shopName": new GameText("RESEARCH_PAPERS"),
-            "description": new GameText("30%_OFF_NORMAL_PRICE!_Use_these_to_instantly_get_2_hours_of_Research_gains!_That_includes_research_EXP,_Minehead_currency,_and_even_Sushi_Bucks!"),
-            "cost": 270,
+            "item": "GemQ19",
+            "shopName": new GameText("6_STAR_CARDIFIER"),
+            "description": new GameText("FREEBIE!!_Use_this_on_a_5_star_card_to_upgrade_it_to_6_stars!_You_get_to_choose_which_card_gets_upgraded,_use_in_the_Codex."),
+            "cost": 1,
             "purchaseIndex": 89,
-            "maxPurchases": 50,
-            "quantity": 1,
+            "maxPurchases": 1,
+            "quantity": 0,
             "costIncrement": 0,
             "tab": "Usables",
             "section": "Limited Specials",
             "slot": 3
         }),
         new GemShopItemBase(91, <GemShopItemModel>{
-            "item": "EquipmentHats35",
-            "shopName": new GameText("DIAMOND_HORNS"),
-            "description": new GameText("It_used_to_be_the_most_expensive_item_in_the_gemshop..._it_still_is,_but_it_used_to_be_as_well..._NOTE:This_item_has_no_special_stats,_it's_just_for_looks."),
-            "cost": 3000,
+            "item": "GemQ19",
+            "shopName": new GameText("6_STAR_CARDIFIER"),
+            "description": new GameText("Use_this_on_a_5_star_card_to_upgrade_it_to_6_stars!_You_get_to_choose_which_card_gets_upgraded,_no_randomness_involved!_Use_these_in_Codex."),
+            "cost": 880,
             "purchaseIndex": 90,
-            "maxPurchases": 1,
-            "quantity": 1,
+            "maxPurchases": 5,
+            "quantity": 0,
             "costIncrement": 0,
             "tab": "Usables",
             "section": "Limited Specials",
             "slot": 4
         }),
         new GemShopItemBase(92, <GemShopItemModel>{
-            "item": "EquipmentRings31",
+            "item": "Blank",
             "shopName": new GameText("WORLD_3_KILL_RING"),
             "description": new GameText("All_kills_in_World_3_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_4_faster!"),
             "cost": 590,
@@ -1217,7 +1217,7 @@ export const initGemShopItemRepo = () => {
             "slot": 5
         }),
         new GemShopItemBase(93, <GemShopItemModel>{
-            "item": "EquipmentRings32",
+            "item": "Blank",
             "shopName": new GameText("WORLD_4_KILL_RING"),
             "description": new GameText("All_kills_in_World_4_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_5_faster!"),
             "cost": 685,
@@ -1230,7 +1230,7 @@ export const initGemShopItemRepo = () => {
             "slot": 6
         }),
         new GemShopItemBase(94, <GemShopItemModel>{
-            "item": "EquipmentRings34",
+            "item": "Blank",
             "shopName": new GameText("WORLD_5_KILL_RING"),
             "description": new GameText("All_kills_in_World_5_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_6_faster!"),
             "cost": 810,
@@ -1243,7 +1243,7 @@ export const initGemShopItemRepo = () => {
             "slot": 7
         }),
         new GemShopItemBase(95, <GemShopItemModel>{
-            "item": "EquipmentRings37",
+            "item": "Blank",
             "shopName": new GameText("WORLD_6_KILLS_RING"),
             "description": new GameText("All_kills_in_World_6_count_1.30x_more_for_opening_portals_to_the_next_map._Helps_you_get_to_World_7_faster!"),
             "cost": 925,

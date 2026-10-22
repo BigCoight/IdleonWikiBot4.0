@@ -1,0 +1,82 @@
+{
+  "0:0": {
+    "key": "0:0",
+    "place": 0,
+    "page": 0,
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "0:1": {
+    "key": "0:1",
+    "place": 0,
+    "page": 1,
+    "curve": null,
+    "shows": "the players on the map",
+    "formula": null
+  },
+  "1:0": {
+    "key": "1:0",
+    "place": 1,
+    "page": 0,
+    "curve": null,
+    "shows": null,
+    "formula": "floor(min(25, 2 + L))"
+  },
+  "2:0": {
+    "key": "2:0",
+    "place": 2,
+    "page": 0,
+    "curve": {"kind": "cheaper", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "2:1": {
+    "key": "2:1",
+    "place": 2,
+    "page": 1,
+    "curve": {"kind": "power", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "3:1": {
+    "key": "3:1",
+    "place": 3,
+    "page": 1,
+    "curve": {"kind": "cheaper", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "4:0": {
+    "key": "4:0",
+    "place": 4,
+    "page": 0,
+    "curve": {"kind": "cheaper", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "5:0": {
+    "key": "5:0",
+    "place": 5,
+    "page": 0,
+    "curve": {"kind": "add", "per": 50, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "6:1": {
+    "key": "6:1",
+    "place": 6,
+    "page": 1,
+    "curve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 75, "x2": 25, "round": ""},
+    "shows": null,
+    "formula": null
+  },
+  "7:1": {
+    "key": "7:1",
+    "place": 7,
+    "page": 1,
+    "curve": null,
+    "shows": "the players on the map",
+    "formula": null
+  }
+}

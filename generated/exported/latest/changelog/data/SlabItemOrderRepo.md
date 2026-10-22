@@ -1,21 +1,33 @@
-# Slab Item Order — Worlds/5
+# Slab Item Order — World 5/The Slab
 
-1.22 → 1.23. *5 added, 1813 changed.*
+1.23b → 1.24. *4 added, 1538 changed.*
 
-**1812 rows changed only in `Order`.** It rose by 5 on 740, by 1 on 622, by 3 on 317, by 4 on 114 and by 2 on 19.
+**1530 rows changed only in `Order`.** It rose by 4 on 1182 and by 3 on 348.
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-| **new** | **Chapter Seven 'Burning Crusade'  (Spelunking6)** | | |
-| | Order | -- | 114 |
-| **new** | **Tome Immortal Nametag  (EquipmentNametagReplica43)** | | |
-| | Order | -- | 737 |
-| **new** | **Celebration Gown  (EquipmentGown9)** | | |
-| | Order | -- | 757 |
-| **new** | **Gem to W7  (Crystal6)** | | |
-| | Order | -- | 1075 |
-| **new** | **Singularity Spiral  (CKsing)** | | |
-| | Order | -- | 1190 |
-|  | **Medallion  (WWcoin)** | | |
-| | Order | 1742 | 1747 |
-| | Display name | Commemorative Coin | Medallion |
+|  | **Engineer Helmet  (EquipmentHats73)** | | |
+| | Display name | Real Civil Engineer Helmet | Engineer Helmet |
+| **new** | **Witch Hat  (EquipmentHats145)** | | |
+| | Order | -- | 394 |
+| **new** | **Stiltmole Mask  (EquipmentHats146)** | | |
+| | Order | -- | 395 |
+|  | **Deathbringer Hood of Death  (EquipmentHats112)** | | |
+| | Order | 394 | 396 |
+|  | **Windwalker Hood  (EquipmentHats118)** | | |
+| | Order | 395 | 397 |
+|  | **Arcanist Crown  (EquipmentHats122)** | | |
+| | Order | 396 | 398 |
+|  | **Seal Team Skipper Hat  (EquipmentHats127)** | | |
+| | Order | 397 | 399 |
+|  | **Time Traveler Top Hat  (EquipmentHats132)** | | |
+| | Order | 398 | 400 |
+|  | **Legion Commander Bicorne  (EquipmentHats140)** | | |
+| | Order | 399 | 401 |
+| **new** | **Warlock Hat  (EquipmentHats147)** | | |
+| | Order | -- | 402 |
+| **new** | **Spooky Scary Nametag  (EquipmentNametag44)** | | |
+| | Order | -- | 751 |
+|  | **Halloween Treat  (Quest79)** | | |
+| | Order | 989 | 993 |
+| | Display name | Falloween Treat | Halloween Treat |

@@ -1,0 +1,152 @@
+{
+  "spelunking": {
+    "characterSlots": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      11,
+      11,
+      12,
+      12,
+      12
+    ],
+    "runBonusTexts": [
+      "$% Stamina Returned",
+      "NA",
+      "Stamina Shield Active",
+      "$% Bonus Amber",
+      "$x Total POW",
+      "$ Booms Left",
+      "$% Chance for 2x Amber",
+      "Shadower Mach $",
+      "NA",
+      "5x Grand Discoveries",
+      "$",
+      "NA",
+      "$x Extra Amber"
+    ],
+    "shopUpgrade": "Auto Button",
+    "gemPurchase": "SUPER AUTO MODE",
+    "maxTier": 4,
+    "tutorialSteps": 15,
+    "fullClearOption": 538,
+    "updateMs": 10,
+    "stepBase": 1,
+    "extraStepEvery": 4,
+    "actsBelow": -35,
+    "afterElixir": -15,
+    "afterHole": 130,
+    "spotTries": 25,
+    "gridCells": 144,
+    "reachList": 10,
+    "costList": 12,
+    "elixirs": [
+      {
+        "elixir": 1,
+        "when": "inactive",
+        "source": null,
+        "notWhile": null,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 2,
+        "when": "flag",
+        "source": "new_depth",
+        "notWhile": null,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 3,
+        "when": "inactive",
+        "source": null,
+        "notWhile": null,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 4,
+        "when": "stamina",
+        "source": null,
+        "notWhile": null,
+        "fraction": 0.6,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 5,
+        "when": "decayed",
+        "source": "failed_pow",
+        "notWhile": null,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": 5,
+        "decayPercent": 20
+      },
+      {
+        "elixir": 6,
+        "when": "flag",
+        "source": "new_depth_chance",
+        "notWhile": null,
+        "fraction": null,
+        "chance": 0.007,
+        "cells": 144,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 7,
+        "when": "always",
+        "source": null,
+        "notWhile": null,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 8,
+        "when": "always",
+        "source": null,
+        "notWhile": null,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      },
+      {
+        "elixir": 9,
+        "when": "flag",
+        "source": "new_depth",
+        "notWhile": 6,
+        "fraction": null,
+        "chance": null,
+        "cells": null,
+        "decayBase": null,
+        "decayPercent": null
+      }
+    ]
+  }
+}

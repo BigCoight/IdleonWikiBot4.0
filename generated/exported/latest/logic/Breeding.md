@@ -220,10 +220,10 @@ floor(
     * (
         1
         + (
-            Breeding("PetArenaCrucBonus", "0", 0, 0)
-            + Breeding("PetArenaCrucBonus", "0", 6, 0)
-            + Breeding("PetArenaCrucBonus", "0", 11, 0)
-            + Breeding("PetArenaCrucBonus", "0", 13, 0)
+            Breeding("PetArenaCrucBonus", "0", 0 = 1.25X GREY DNA FROM TRASHING, 0)
+            + Breeding("PetArenaCrucBonus", "0", 6 = 1.25X GREY DNA FROM TRASHING, 0)
+            + Breeding("PetArenaCrucBonus", "0", 11 = 1.25X GREY DNA FROM TRASHING, 0)
+            + Breeding("PetArenaCrucBonus", "0", 13 = 1.25X GREY DNA FROM TRASHING, 0)
         ) / 4
     )
 )

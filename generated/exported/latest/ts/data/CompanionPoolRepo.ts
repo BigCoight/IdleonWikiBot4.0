@@ -111,6 +111,7 @@ export const initCompanionPoolRepo = () => {
                 56,
                 57,
                 109,
+                116,
                 126,
                 128,
                 132,
@@ -162,7 +163,8 @@ export const initCompanionPoolRepo = () => {
                 174,
                 175,
                 176,
-                177
+                177,
+                178
             ],
             "bands": []
         })    

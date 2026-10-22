@@ -862,11 +862,9 @@ export const initMapLayoutRepo = () => {
                     "typeName": "NPCs",
                     "spriteId": 84,
                     "spriteName": "NPCs",
-                    "animations": [
-                        "Bort"
-                    ],
-                    "x": 254,
-                    "y": 273,
+                    "animations": [],
+                    "x": 258,
+                    "y": 269,
                     "layer": 5,
                     "orderInLayer": 1,
                     "angle": 0,
@@ -921,10 +919,10 @@ export const initMapLayoutRepo = () => {
                     "spriteId": 673,
                     "spriteName": "Scenery3",
                     "animations": [
-                        "Event_cardo"
+                        "Wheelz"
                     ],
                     "x": 386,
-                    "y": 191,
+                    "y": 203,
                     "layer": 4,
                     "orderInLayer": 12,
                     "angle": 0,
@@ -1069,17 +1067,6 @@ export const initMapLayoutRepo = () => {
                     "typeName": "OriginDummyPixel",
                     "x": 0,
                     "y": 0,
-                    "settings": [
-                        2,
-                        1,
-                        0
-                    ]
-                },
-                "Scenery3 at 188,71": {
-                    "typeId": 672,
-                    "typeName": "Scenery3",
-                    "x": 188,
-                    "y": 71,
                     "settings": [
                         2,
                         1,
@@ -6878,7 +6865,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -6904,7 +6894,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -6930,7 +6923,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -18384,7 +18380,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21142,7 +21141,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21197,7 +21199,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21223,7 +21228,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21249,7 +21257,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21535,7 +21546,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21561,7 +21575,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -21587,7 +21604,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -24991,7 +25011,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -25017,7 +25040,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -25043,7 +25069,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -25069,7 +25098,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -25095,7 +25127,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -25121,7 +25156,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -30817,7 +30855,10 @@ export const initMapLayoutRepo = () => {
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",

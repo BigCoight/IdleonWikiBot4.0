@@ -1249,7 +1249,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.1919191919191919,
             "quantity": undefined,
@@ -1262,7 +1263,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.016835016835016835,
             "quantity": 25,
@@ -1275,7 +1277,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.016835016835016835,
             "quantity": 25,
@@ -1288,7 +1291,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.016835016835016835,
             "quantity": 25,
@@ -1301,7 +1305,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.06060606060606061,
             "quantity": 5,
@@ -1314,7 +1319,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.1414141414141414,
             "quantity": undefined,
@@ -1327,7 +1333,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.050505050505050504,
             "quantity": undefined,
@@ -1340,7 +1347,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.04040404040404041,
             "quantity": undefined,
@@ -1353,7 +1361,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.010101010101010102,
             "quantity": undefined,
@@ -1366,7 +1375,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.005050505050505051,
             "quantity": undefined,
@@ -1379,7 +1389,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.09595959595959595,
             "quantity": 1,
@@ -1392,7 +1403,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.04040404040404041,
             "quantity": 1,
@@ -1405,7 +1417,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.0010101010101009526,
             "quantity": 1,
@@ -1418,7 +1431,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.0010101010101010962,
             "quantity": 1,
@@ -1431,7 +1445,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.0010101010101009526,
             "quantity": 1,
@@ -1444,7 +1459,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.0010101010101010962,
             "quantity": 1,
@@ -1461,7 +1477,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": 0.0007070707070706382,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(106, <TimelySourceModel>{
@@ -1474,7 +1490,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": 0.0007070707070707817,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(107, <TimelySourceModel>{
@@ -1483,7 +1499,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.0010101010101009526,
             "quantity": 1,
@@ -1496,9 +1513,10 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
-            "chance": 0.0010101010101010006,
+            "chance": 0.0010101010101009526,
             "quantity": 1,
             "available": true,
             "runtime": false
@@ -1509,9 +1527,10 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
-            "chance": 0.0010101010101010006,
+            "chance": 0.0010101010101010962,
             "quantity": 1,
             "available": true,
             "runtime": false
@@ -1522,9 +1541,10 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
-            "chance": 0.0010101010101010006,
+            "chance": 0.0010101010101010962,
             "quantity": 1,
             "available": true,
             "runtime": false
@@ -1535,9 +1555,10 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
-            "chance": 0.14202020202020205,
+            "chance": 0.10101010101010101,
             "quantity": 1,
             "available": true,
             "runtime": false
@@ -1548,9 +1569,10 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
-            "chance": 0.06060606060606061,
+            "chance": 0.010101010101010102,
             "quantity": 1,
             "available": true,
             "runtime": false
@@ -1561,9 +1583,10 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
-            "chance": 0.020202020202020204,
+            "chance": 0.010101010101010102,
             "quantity": 1,
             "available": true,
             "runtime": false
@@ -1574,7 +1597,8 @@ export const initTimelySourceRepo = () => {
             "reference": "Quest79",
             "name": "",
             "when": [
-                "Falloween 2023"
+                "Falloween 2023",
+                "Halloween 2026"
             ],
             "chance": 0.08080808080808081,
             "quantity": 1,
@@ -1591,7 +1615,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(116, <TimelySourceModel>{
@@ -4336,7 +4360,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": 0.32918,
             "quantity": 2500,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(318, <TimelySourceModel>{
@@ -4350,7 +4374,7 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": 0.2205,
             "quantity": 12,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(319, <TimelySourceModel>{
@@ -4984,9 +5008,10 @@ export const initTimelySourceRepo = () => {
             "name": "",
             "when": [
                 "Summer Break 2026",
-                "Cropfall 2026"
+                "Cropfall 2026",
+                "Halloween 2026"
             ],
-            "chance": 0.02561,
+            "chance": 0.08002000000000001,
             "quantity": 2,
             "available": true,
             "runtime": false
@@ -5040,10 +5065,101 @@ export const initTimelySourceRepo = () => {
             ],
             "chance": 0.01318,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
         new TimelySourceBase(372, <TimelySourceModel>{
+            "item": "EquipmentHats146",
+            "kind": SourceKindEnum.EventBox,
+            "reference": "Quest79",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": 0.0010101010101009526,
+            "quantity": 1,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(373, <TimelySourceModel>{
+            "item": "EquipmentHats36",
+            "kind": SourceKindEnum.EventBox,
+            "reference": "Quest79",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": 0.0005050505050504763,
+            "quantity": 1,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(374, <TimelySourceModel>{
+            "item": "CardsY25",
+            "kind": SourceKindEnum.EventBox,
+            "reference": "Quest79",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": 0.10151515151515149,
+            "quantity": 1,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(375, <TimelySourceModel>{
+            "item": "EquipmentHats145",
+            "kind": SourceKindEnum.EventBox,
+            "reference": "Quest79",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": undefined,
+            "quantity": 1,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(376, <TimelySourceModel>{
+            "item": "EquipmentNametag44",
+            "kind": SourceKindEnum.EventMinigame,
+            "reference": "",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": 0.0151,
+            "quantity": 1,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(377, <TimelySourceModel>{
+            "item": "Quest115",
+            "kind": SourceKindEnum.EventMinigame,
+            "reference": "",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": 0.0151,
+            "quantity": 10,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(378, <TimelySourceModel>{
+            "item": "EquipmentNametag9",
+            "kind": SourceKindEnum.EventMinigame,
+            "reference": "",
+            "name": "",
+            "when": [
+                "Halloween 2026"
+            ],
+            "chance": 0.02706,
+            "quantity": 1,
+            "available": true,
+            "runtime": false
+        }),
+        new TimelySourceBase(379, <TimelySourceModel>{
             "item": "PremiumGem",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5054,7 +5170,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(373, <TimelySourceModel>{
+        new TimelySourceBase(380, <TimelySourceModel>{
             "item": "Pearl1",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5065,7 +5181,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(374, <TimelySourceModel>{
+        new TimelySourceBase(381, <TimelySourceModel>{
             "item": "Pearl2",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5076,7 +5192,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(375, <TimelySourceModel>{
+        new TimelySourceBase(382, <TimelySourceModel>{
             "item": "Pearl3",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5087,7 +5203,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(376, <TimelySourceModel>{
+        new TimelySourceBase(383, <TimelySourceModel>{
             "item": "Timecandy1",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5098,7 +5214,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(377, <TimelySourceModel>{
+        new TimelySourceBase(384, <TimelySourceModel>{
             "item": "Timecandy2",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5109,7 +5225,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(378, <TimelySourceModel>{
+        new TimelySourceBase(385, <TimelySourceModel>{
             "item": "Timecandy3",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5120,7 +5236,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(379, <TimelySourceModel>{
+        new TimelySourceBase(386, <TimelySourceModel>{
             "item": "Timecandy4",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5131,7 +5247,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(380, <TimelySourceModel>{
+        new TimelySourceBase(387, <TimelySourceModel>{
             "item": "Timecandy5",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5142,7 +5258,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(381, <TimelySourceModel>{
+        new TimelySourceBase(388, <TimelySourceModel>{
             "item": "Pearl4",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5153,7 +5269,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(382, <TimelySourceModel>{
+        new TimelySourceBase(389, <TimelySourceModel>{
             "item": "Pearl5",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5164,7 +5280,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(383, <TimelySourceModel>{
+        new TimelySourceBase(390, <TimelySourceModel>{
             "item": "ResetCompleted",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5175,7 +5291,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(384, <TimelySourceModel>{
+        new TimelySourceBase(391, <TimelySourceModel>{
             "item": "ResetCompletedS",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5186,7 +5302,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(385, <TimelySourceModel>{
+        new TimelySourceBase(392, <TimelySourceModel>{
             "item": "ResetBox",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5197,7 +5313,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(386, <TimelySourceModel>{
+        new TimelySourceBase(393, <TimelySourceModel>{
             "item": "ClassSwap",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5208,7 +5324,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(387, <TimelySourceModel>{
+        new TimelySourceBase(394, <TimelySourceModel>{
             "item": "EquipmentHats56",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5219,7 +5335,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(388, <TimelySourceModel>{
+        new TimelySourceBase(395, <TimelySourceModel>{
             "item": "EquipmentHats32",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5230,7 +5346,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(389, <TimelySourceModel>{
+        new TimelySourceBase(396, <TimelySourceModel>{
             "item": "EquipmentHats38",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5241,7 +5357,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(390, <TimelySourceModel>{
+        new TimelySourceBase(397, <TimelySourceModel>{
             "item": "FoodEvent2",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5252,7 +5368,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(391, <TimelySourceModel>{
+        new TimelySourceBase(398, <TimelySourceModel>{
             "item": "FoodEvent4",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5263,7 +5379,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(392, <TimelySourceModel>{
+        new TimelySourceBase(399, <TimelySourceModel>{
             "item": "FoodG1",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5274,7 +5390,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(393, <TimelySourceModel>{
+        new TimelySourceBase(400, <TimelySourceModel>{
             "item": "FoodG2",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5285,7 +5401,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(394, <TimelySourceModel>{
+        new TimelySourceBase(401, <TimelySourceModel>{
             "item": "FoodG3",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5296,7 +5412,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(395, <TimelySourceModel>{
+        new TimelySourceBase(402, <TimelySourceModel>{
             "item": "FoodG4",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5307,7 +5423,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(396, <TimelySourceModel>{
+        new TimelySourceBase(403, <TimelySourceModel>{
             "item": "FoodG5",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5318,7 +5434,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(397, <TimelySourceModel>{
+        new TimelySourceBase(404, <TimelySourceModel>{
             "item": "CardsY0",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5329,7 +5445,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(398, <TimelySourceModel>{
+        new TimelySourceBase(405, <TimelySourceModel>{
             "item": "CardsY1",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5340,7 +5456,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(399, <TimelySourceModel>{
+        new TimelySourceBase(406, <TimelySourceModel>{
             "item": "CardsY2",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5351,7 +5467,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(400, <TimelySourceModel>{
+        new TimelySourceBase(407, <TimelySourceModel>{
             "item": "CardsY3",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5362,7 +5478,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(401, <TimelySourceModel>{
+        new TimelySourceBase(408, <TimelySourceModel>{
             "item": "CardsY4",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5373,7 +5489,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(402, <TimelySourceModel>{
+        new TimelySourceBase(409, <TimelySourceModel>{
             "item": "CardsY5",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5384,7 +5500,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(403, <TimelySourceModel>{
+        new TimelySourceBase(410, <TimelySourceModel>{
             "item": "CardsY16",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5395,7 +5511,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(404, <TimelySourceModel>{
+        new TimelySourceBase(411, <TimelySourceModel>{
             "item": "CardsY17",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5406,7 +5522,7 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(405, <TimelySourceModel>{
+        new TimelySourceBase(412, <TimelySourceModel>{
             "item": "EquipmentNametag5",
             "kind": SourceKindEnum.EventBox,
             "reference": "Quest75",
@@ -5417,13 +5533,13 @@ export const initTimelySourceRepo = () => {
             "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(406, <TimelySourceModel>{
+        new TimelySourceBase(413, <TimelySourceModel>{
             "item": "EquipmentCape0",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "RANDOM CAPE",
             "when": [
-                "2022-07-12",
+                "2022-07-11",
                 "2023-01-30",
                 "2023-09-16",
                 "2024-03-01",
@@ -5434,13 +5550,13 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": true
         }),
-        new TimelySourceBase(407, <TimelySourceModel>{
+        new TimelySourceBase(414, <TimelySourceModel>{
             "item": "EquipmentKeychain20",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "DAMAGE NAMETAG",
             "when": [
-                "2022-07-12",
+                "2022-07-11",
                 "2024-06-08"
             ],
             "chance": undefined,
@@ -5448,18 +5564,18 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(408, <TimelySourceModel>{
+        new TimelySourceBase(415, <TimelySourceModel>{
             "item": "Timecandy9",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "COSMIC TIME CANDY",
             "when": [
-                "2022-07-12",
+                "2022-07-11",
                 "2023-01-10",
-                "2023-02-11",
+                "2023-02-10",
                 "2023-03-03",
-                "2023-04-29",
-                "2023-07-01",
+                "2023-04-28",
+                "2023-06-30",
                 "2023-09-16",
                 "2024-02-16",
                 "2024-03-15",
@@ -5482,7 +5598,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(409, <TimelySourceModel>{
+        new TimelySourceBase(416, <TimelySourceModel>{
             "item": "GemP19",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5496,7 +5612,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": true
         }),
-        new TimelySourceBase(410, <TimelySourceModel>{
+        new TimelySourceBase(417, <TimelySourceModel>{
             "item": "EquipmentKeychain26",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5510,7 +5626,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(411, <TimelySourceModel>{
+        new TimelySourceBase(418, <TimelySourceModel>{
             "item": "EquipmentRings33",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5524,7 +5640,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(412, <TimelySourceModel>{
+        new TimelySourceBase(419, <TimelySourceModel>{
             "item": "EquipmentRings31",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5535,14 +5651,14 @@ export const initTimelySourceRepo = () => {
                 "2024-02-16",
                 "2024-03-15",
                 "2024-06-08",
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(413, <TimelySourceModel>{
+        new TimelySourceBase(420, <TimelySourceModel>{
             "item": "EquipmentRings32",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5550,26 +5666,26 @@ export const initTimelySourceRepo = () => {
             "when": [
                 "2023-01-10",
                 "2023-02-23",
-                "2023-04-01",
-                "2023-07-01",
+                "2023-03-31",
+                "2023-06-30",
                 "2024-02-16",
                 "2024-05-10",
                 "2025-04-22",
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(414, <TimelySourceModel>{
+        new TimelySourceBase(421, <TimelySourceModel>{
             "item": "EquipmentPendant28",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "CRESCENT MOON PENDANT",
             "when": [
                 "2023-01-10",
-                "2023-04-29",
+                "2023-04-28",
                 "2023-08-06",
                 "2024-02-16",
                 "2024-11-28"
@@ -5579,21 +5695,21 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(415, <TimelySourceModel>{
+        new TimelySourceBase(422, <TimelySourceModel>{
             "item": "ObolHyper0",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "RANDOM HYPER OBOL",
             "when": [
                 "2023-01-30",
-                "2023-02-11"
+                "2023-02-10"
             ],
             "chance": undefined,
             "quantity": undefined,
             "available": false,
             "runtime": true
         }),
-        new TimelySourceBase(416, <TimelySourceModel>{
+        new TimelySourceBase(423, <TimelySourceModel>{
             "item": "Timecandy6",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5603,7 +5719,7 @@ export const initTimelySourceRepo = () => {
                 "2024-03-01",
                 "2024-11-07",
                 "2025-02-15",
-                "2025-05-30",
+                "2025-05-29",
                 "2026-03-29"
             ],
             "chance": undefined,
@@ -5611,26 +5727,26 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(417, <TimelySourceModel>{
+        new TimelySourceBase(424, <TimelySourceModel>{
             "item": "Timecandy5",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "FREEBIE CANDY",
             "when": [
-                "2023-02-11"
+                "2023-02-10"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(418, <TimelySourceModel>{
+        new TimelySourceBase(425, <TimelySourceModel>{
             "item": "Quest40",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "RESEARCH PAPERS",
             "when": [
-                "2023-02-11",
+                "2023-02-10",
                 "2023-02-23",
                 "2026-02-26"
             ],
@@ -5639,14 +5755,14 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(419, <TimelySourceModel>{
+        new TimelySourceBase(426, <TimelySourceModel>{
             "item": "EquipmentHats81",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "SIEGE CAPTAIN HAT",
             "when": [
-                "2023-02-11",
-                "2023-07-01",
+                "2023-02-10",
+                "2023-06-30",
                 "2024-11-28",
                 "2025-11-29"
             ],
@@ -5655,13 +5771,13 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(420, <TimelySourceModel>{
+        new TimelySourceBase(427, <TimelySourceModel>{
             "item": "EquipmentHats80",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "CORGI HAT",
             "when": [
-                "2023-02-11",
+                "2023-02-10",
                 "2024-03-15"
             ],
             "chance": undefined,
@@ -5669,27 +5785,27 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(421, <TimelySourceModel>{
+        new TimelySourceBase(428, <TimelySourceModel>{
             "item": "EquipmentHats33",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "PAPER BAG HAT",
             "when": [
-                "2023-02-11"
+                "2023-02-10"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(422, <TimelySourceModel>{
+        new TimelySourceBase(429, <TimelySourceModel>{
             "item": "Pearl6",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "DIVINITY PEARL",
             "when": [
                 "2023-02-23",
-                "2023-04-01",
+                "2023-03-31",
                 "2024-11-07"
             ],
             "chance": undefined,
@@ -5697,7 +5813,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(423, <TimelySourceModel>{
+        new TimelySourceBase(430, <TimelySourceModel>{
             "item": "EquipmentHats82",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5714,7 +5830,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(424, <TimelySourceModel>{
+        new TimelySourceBase(431, <TimelySourceModel>{
             "item": "EquipmentKeychain11",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5729,7 +5845,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(425, <TimelySourceModel>{
+        new TimelySourceBase(432, <TimelySourceModel>{
             "item": "CardPack5",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5742,14 +5858,14 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(426, <TimelySourceModel>{
+        new TimelySourceBase(433, <TimelySourceModel>{
             "item": "CardPack6",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "SMOLDERIN CARD PACK",
             "when": [
                 "2023-03-03",
-                "2023-07-01",
+                "2023-06-30",
                 "2024-11-28"
             ],
             "chance": undefined,
@@ -5757,14 +5873,14 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(427, <TimelySourceModel>{
+        new TimelySourceBase(434, <TimelySourceModel>{
             "item": "EquipmentRingsChat9",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "HONK CHAT RING",
             "when": [
                 "2023-03-03",
-                "2023-04-29",
+                "2023-04-28",
                 "2024-11-28"
             ],
             "chance": undefined,
@@ -5772,13 +5888,13 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(428, <TimelySourceModel>{
+        new TimelySourceBase(435, <TimelySourceModel>{
             "item": "Pearl5",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "HOLY PEARL",
             "when": [
-                "2023-04-01",
+                "2023-03-31",
                 "2023-08-06"
             ],
             "chance": undefined,
@@ -5786,14 +5902,14 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(429, <TimelySourceModel>{
+        new TimelySourceBase(436, <TimelySourceModel>{
             "item": "GemP25",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "RANDOM HYPER OBOL",
             "when": [
-                "2023-04-01",
-                "2023-07-01",
+                "2023-03-31",
+                "2023-06-30",
                 "2023-09-16",
                 "2024-02-16",
                 "2024-05-10",
@@ -5809,58 +5925,58 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": true
         }),
-        new TimelySourceBase(430, <TimelySourceModel>{
+        new TimelySourceBase(437, <TimelySourceModel>{
             "item": "Quest72",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "BOTTLED WIND",
             "when": [
-                "2023-04-01"
+                "2023-03-31"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(431, <TimelySourceModel>{
+        new TimelySourceBase(438, <TimelySourceModel>{
             "item": "GemP16",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "DUNGEON DICE",
             "when": [
-                "2023-04-01"
+                "2023-03-31"
             ],
             "chance": undefined,
             "quantity": 5,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(432, <TimelySourceModel>{
+        new TimelySourceBase(439, <TimelySourceModel>{
             "item": "EquipmentHats34",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "PURPLE PARASITE",
             "when": [
-                "2023-04-01"
+                "2023-03-31"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(433, <TimelySourceModel>{
+        new TimelySourceBase(440, <TimelySourceModel>{
             "item": "ClassSwapB",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "ELITE CLASS SWAP",
             "when": [
-                "2023-04-29",
+                "2023-04-28",
                 "2023-09-16",
                 "2024-03-15",
                 "2024-06-20",
                 "2024-11-07",
                 "2025-02-15",
-                "2025-05-30",
+                "2025-05-29",
                 "2025-06-23"
             ],
             "chance": undefined,
@@ -5868,13 +5984,13 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(434, <TimelySourceModel>{
+        new TimelySourceBase(441, <TimelySourceModel>{
             "item": "ExpBalloon3",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "LARGE EXP BALLOON",
             "when": [
-                "2023-04-29",
+                "2023-04-28",
                 "2023-09-16"
             ],
             "chance": undefined,
@@ -5882,13 +5998,13 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(435, <TimelySourceModel>{
+        new TimelySourceBase(442, <TimelySourceModel>{
             "item": "GemQ17",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "4 STAR CARDIFIER",
             "when": [
-                "2023-04-29",
+                "2023-04-28",
                 "2024-03-15"
             ],
             "chance": undefined,
@@ -5896,13 +6012,13 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(436, <TimelySourceModel>{
+        new TimelySourceBase(443, <TimelySourceModel>{
             "item": "EquipmentRingsChat3",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "MONEY TALKS CHAT RING",
             "when": [
-                "2023-04-29",
+                "2023-04-28",
                 "2024-03-01",
                 "2025-07-06"
             ],
@@ -5911,33 +6027,33 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(437, <TimelySourceModel>{
+        new TimelySourceBase(444, <TimelySourceModel>{
             "item": "EquipmentKeychain22",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "MOB RESPAWN KEYCHAIN",
             "when": [
-                "2023-07-01"
+                "2023-06-30"
             ],
             "chance": undefined,
             "quantity": undefined,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(438, <TimelySourceModel>{
+        new TimelySourceBase(445, <TimelySourceModel>{
             "item": "Ht",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "HAT PREMIUMIFIER",
             "when": [
-                "2023-07-01"
+                "2023-06-30"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(439, <TimelySourceModel>{
+        new TimelySourceBase(446, <TimelySourceModel>{
             "item": "Island1",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5950,21 +6066,21 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(440, <TimelySourceModel>{
+        new TimelySourceBase(447, <TimelySourceModel>{
             "item": "GemP12",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "FREE BALLS",
             "when": [
                 "2023-08-06",
-                "2025-05-30"
+                "2025-05-29"
             ],
             "chance": undefined,
             "quantity": undefined,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(441, <TimelySourceModel>{
+        new TimelySourceBase(448, <TimelySourceModel>{
             "item": "EquipmentRingsChat5",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5977,7 +6093,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(442, <TimelySourceModel>{
+        new TimelySourceBase(449, <TimelySourceModel>{
             "item": "EquipmentHats49",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -5990,7 +6106,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(443, <TimelySourceModel>{
+        new TimelySourceBase(450, <TimelySourceModel>{
             "item": "Quest79",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6003,7 +6119,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(444, <TimelySourceModel>{
+        new TimelySourceBase(451, <TimelySourceModel>{
             "item": "GemP13",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6011,14 +6127,14 @@ export const initTimelySourceRepo = () => {
             "when": [
                 "2023-10-21",
                 "2024-03-01",
-                "2025-05-30"
+                "2025-05-29"
             ],
             "chance": undefined,
             "quantity": undefined,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(445, <TimelySourceModel>{
+        new TimelySourceBase(452, <TimelySourceModel>{
             "item": "EquipmentHats89",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6031,7 +6147,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(446, <TimelySourceModel>{
+        new TimelySourceBase(453, <TimelySourceModel>{
             "item": "Quest77",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6047,7 +6163,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(447, <TimelySourceModel>{
+        new TimelySourceBase(454, <TimelySourceModel>{
             "item": "Quest76",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6060,7 +6176,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(448, <TimelySourceModel>{
+        new TimelySourceBase(455, <TimelySourceModel>{
             "item": "EquipmentRings34",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6071,14 +6187,14 @@ export const initTimelySourceRepo = () => {
                 "2024-11-14",
                 "2025-01-19",
                 "2025-04-22",
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(449, <TimelySourceModel>{
+        new TimelySourceBase(456, <TimelySourceModel>{
             "item": "EquipmentNametag3",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6089,14 +6205,14 @@ export const initTimelySourceRepo = () => {
                 "2024-11-14",
                 "2025-11-06",
                 "2026-02-20",
-                "2026-06-16"
+                "2026-06-15"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(450, <TimelySourceModel>{
+        new TimelySourceBase(457, <TimelySourceModel>{
             "item": "GemP11",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6109,7 +6225,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(451, <TimelySourceModel>{
+        new TimelySourceBase(458, <TimelySourceModel>{
             "item": "GemP35",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6129,7 +6245,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(452, <TimelySourceModel>{
+        new TimelySourceBase(459, <TimelySourceModel>{
             "item": "EquipmentPendant31",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6147,7 +6263,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(453, <TimelySourceModel>{
+        new TimelySourceBase(460, <TimelySourceModel>{
             "item": "GemP36",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6162,7 +6278,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(454, <TimelySourceModel>{
+        new TimelySourceBase(461, <TimelySourceModel>{
             "item": "EquipmentNametag12",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6170,14 +6286,15 @@ export const initTimelySourceRepo = () => {
             "when": [
                 "2024-06-08",
                 "2025-11-06",
-                "2026-03-17"
+                "2026-03-17",
+                "2026-10-21"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": false,
+            "available": true,
             "runtime": false
         }),
-        new TimelySourceBase(455, <TimelySourceModel>{
+        new TimelySourceBase(462, <TimelySourceModel>{
             "item": "CardPack7",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6191,7 +6308,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(456, <TimelySourceModel>{
+        new TimelySourceBase(463, <TimelySourceModel>{
             "item": "Quest88",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6204,7 +6321,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(457, <TimelySourceModel>{
+        new TimelySourceBase(464, <TimelySourceModel>{
             "item": "Quest49",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6218,7 +6335,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(458, <TimelySourceModel>{
+        new TimelySourceBase(465, <TimelySourceModel>{
             "item": "CardPack4",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6231,7 +6348,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(459, <TimelySourceModel>{
+        new TimelySourceBase(466, <TimelySourceModel>{
             "item": "GemP37",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6244,7 +6361,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(460, <TimelySourceModel>{
+        new TimelySourceBase(467, <TimelySourceModel>{
             "item": "Quest90",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6254,14 +6371,14 @@ export const initTimelySourceRepo = () => {
                 "2024-11-28",
                 "2025-03-12",
                 "2026-04-24",
-                "2026-06-16"
+                "2026-06-15"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(461, <TimelySourceModel>{
+        new TimelySourceBase(468, <TimelySourceModel>{
             "item": "EquipmentHats112",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6276,7 +6393,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(462, <TimelySourceModel>{
+        new TimelySourceBase(469, <TimelySourceModel>{
             "item": "EquipmentPendant33",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6292,7 +6409,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(463, <TimelySourceModel>{
+        new TimelySourceBase(470, <TimelySourceModel>{
             "item": "EquipmentCape9",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6306,7 +6423,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(464, <TimelySourceModel>{
+        new TimelySourceBase(471, <TimelySourceModel>{
             "item": "EquipmentCape10",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6319,7 +6436,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(465, <TimelySourceModel>{
+        new TimelySourceBase(472, <TimelySourceModel>{
             "item": "EquipmentHats118",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6328,14 +6445,14 @@ export const initTimelySourceRepo = () => {
                 "2025-04-22",
                 "2025-07-06",
                 "2025-11-29",
-                "2026-06-16"
+                "2026-06-15"
             ],
             "chance": undefined,
             "quantity": 1,
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(466, <TimelySourceModel>{
+        new TimelySourceBase(473, <TimelySourceModel>{
             "item": "Quest96",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6348,24 +6465,24 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(467, <TimelySourceModel>{
+        new TimelySourceBase(474, <TimelySourceModel>{
             "item": "EquipmentRings37",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "WORLD 6 KILLS RING",
             "when": [
-                "2025-05-30",
+                "2025-05-29",
                 "2025-11-23",
                 "2026-02-20",
                 "2026-08-25",
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(468, <TimelySourceModel>{
+        new TimelySourceBase(475, <TimelySourceModel>{
             "item": "ClassSwapC",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6378,7 +6495,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(469, <TimelySourceModel>{
+        new TimelySourceBase(476, <TimelySourceModel>{
             "item": "EquipmentStatues30",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6392,7 +6509,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(470, <TimelySourceModel>{
+        new TimelySourceBase(477, <TimelySourceModel>{
             "item": "EquipmentHats122",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6408,7 +6525,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(471, <TimelySourceModel>{
+        new TimelySourceBase(478, <TimelySourceModel>{
             "item": "Quest101",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6421,21 +6538,21 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(472, <TimelySourceModel>{
+        new TimelySourceBase(479, <TimelySourceModel>{
             "item": "Quest108",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "STAMINA BATTERY",
             "when": [
                 "2025-11-06",
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(473, <TimelySourceModel>{
+        new TimelySourceBase(480, <TimelySourceModel>{
             "item": "EquipmentPendant6",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6448,7 +6565,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(474, <TimelySourceModel>{
+        new TimelySourceBase(481, <TimelySourceModel>{
             "item": "EquipmentHats35",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6456,14 +6573,14 @@ export const initTimelySourceRepo = () => {
             "when": [
                 "2025-11-23",
                 "2026-06-21",
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(475, <TimelySourceModel>{
+        new TimelySourceBase(482, <TimelySourceModel>{
             "item": "EquipmentHats40",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6476,7 +6593,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(476, <TimelySourceModel>{
+        new TimelySourceBase(483, <TimelySourceModel>{
             "item": "EquipmentHats55",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6489,7 +6606,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(477, <TimelySourceModel>{
+        new TimelySourceBase(484, <TimelySourceModel>{
             "item": "EquipmentHats75",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6502,22 +6619,22 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(478, <TimelySourceModel>{
+        new TimelySourceBase(485, <TimelySourceModel>{
             "item": "Quest115",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "RESEARCH PAPERS",
             "when": [
                 "2026-02-20",
-                "2026-06-16",
-                "1.23"
+                "2026-06-15",
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(479, <TimelySourceModel>{
+        new TimelySourceBase(486, <TimelySourceModel>{
             "item": "EquipmentCape8",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6530,7 +6647,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(480, <TimelySourceModel>{
+        new TimelySourceBase(487, <TimelySourceModel>{
             "item": "EquipmentNametag10",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6543,7 +6660,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(481, <TimelySourceModel>{
+        new TimelySourceBase(488, <TimelySourceModel>{
             "item": "EquipmentHats46",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6556,7 +6673,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(482, <TimelySourceModel>{
+        new TimelySourceBase(489, <TimelySourceModel>{
             "item": "EquipmentHats103",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6569,7 +6686,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(483, <TimelySourceModel>{
+        new TimelySourceBase(490, <TimelySourceModel>{
             "item": "EquipmentHats115",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6582,7 +6699,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(484, <TimelySourceModel>{
+        new TimelySourceBase(491, <TimelySourceModel>{
             "item": "EquipmentNametag11",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6595,7 +6712,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(485, <TimelySourceModel>{
+        new TimelySourceBase(492, <TimelySourceModel>{
             "item": "Quest117",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6608,7 +6725,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(486, <TimelySourceModel>{
+        new TimelySourceBase(493, <TimelySourceModel>{
             "item": "EquipmentNametag19",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6621,7 +6738,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(487, <TimelySourceModel>{
+        new TimelySourceBase(494, <TimelySourceModel>{
             "item": "EquipmentNametag5",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6634,7 +6751,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(488, <TimelySourceModel>{
+        new TimelySourceBase(495, <TimelySourceModel>{
             "item": "InvStorageZ",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6647,7 +6764,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(489, <TimelySourceModel>{
+        new TimelySourceBase(496, <TimelySourceModel>{
             "item": "EquipmentNametag8",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6660,7 +6777,7 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(490, <TimelySourceModel>{
+        new TimelySourceBase(497, <TimelySourceModel>{
             "item": "EquipmentHats140",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
@@ -6673,17 +6790,17 @@ export const initTimelySourceRepo = () => {
             "available": false,
             "runtime": false
         }),
-        new TimelySourceBase(491, <TimelySourceModel>{
+        new TimelySourceBase(498, <TimelySourceModel>{
             "item": "EquipmentNametag13",
             "kind": SourceKindEnum.LimitedSpecial,
             "reference": "",
             "name": "TIMELESS NAMETAG",
             "when": [
-                "1.23"
+                "2026-10-16"
             ],
             "chance": undefined,
             "quantity": 1,
-            "available": true,
+            "available": false,
             "runtime": false
         })    
 ]

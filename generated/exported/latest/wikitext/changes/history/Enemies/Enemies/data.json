@@ -1,0 +1,209 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "Enemies",
+ "system": "Enemies",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Enemy",
+     "changed": [
+      {
+       "name": "{{MonsterDisplay|Halloween Pumpkin}}",
+       "key": "fallEvent1",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Falloween Pumpkin",
+         "after": "Halloween Pumpkin"
+        },
+        {
+         "label": "Name",
+         "before": "Falloween Pumpkin",
+         "after": "Halloween Pumpkin"
+        },
+        {
+         "label": "Drops",
+         "inside": [
+          {
+           "label": "Display name",
+           "before": "Falloween Pumpkin",
+           "after": "Halloween Pumpkin"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Guppy}}",
+       "key": "w7c3",
+       "fields": [
+        {
+         "label": "Afk type",
+         "after": "FIGHTING"
+        },
+        {
+         "label": "Respawn time",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Monster hp total",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "Monster"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|35000000000000}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Move speed",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Damages",
+         "after": "{{Numdisplay|600000}}"
+        },
+        {
+         "label": "Drops",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Coindisplay|5000000000}} ({{Chancedisplay|0.5}})"
+          },
+          {
+           "label": "2",
+           "after": "{{ItemDisplay|Frog Leg}} ({{Chancedisplay|0.01}})"
+          },
+          {
+           "label": "3",
+           "after": "{{ItemDisplay|Magni Pufferfin Card}} ({{Chancedisplay|0.0000001}})"
+          },
+          {
+           "label": "4",
+           "after": "{{ItemDisplay|Gilded Coral}} ({{Chancedisplay|0.000000004}})"
+          },
+          {
+           "label": "5",
+           "after": "{{ItemDisplay|Prehistoric Battlehair}} Recipe ({{Chancedisplay|0.0000008}})"
+          },
+          {
+           "label": "6",
+           "after": "DropTable34 ({{Chancedisplay|0.001}})"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Halloween Grave}}",
+       "key": "fallEvent2",
+       "fields": [
+        {
+         "label": "Afk type",
+         "after": "FIGHTING"
+        },
+        {
+         "label": "Respawn time",
+         "after": "{{Numdisplay|86400}}"
+        },
+        {
+         "label": "Monster hp total",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Type",
+         "after": "Monster"
+        },
+        {
+         "label": "Special type",
+         "after": "a"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|12000}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Move speed",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Damages",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Drops",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Coindisplay|69}} ({{Chancedisplay|0.5}})"
+          },
+          {
+           "label": "2",
+           "after": "{{ItemDisplay|Meaning of Giftmas Card}}"
+          },
+          {
+           "label": "3",
+           "after": "{{ItemDisplay|Gem}} ({{Chancedisplay|0.2}})"
+          },
+          {
+           "label": "4",
+           "after": "{{ItemDisplay|Witch Hat (Halloween 2026)}} ({{Chancedisplay|0.001}})"
+          },
+          {
+           "label": "5",
+           "after": "{{ItemDisplay|Stiltmole Mask}} ({{Chancedisplay|0.001}})"
+          },
+          {
+           "label": "6",
+           "after": "{{ItemDisplay|Bedsheet with Holes}} ({{Chancedisplay|0.001}})"
+          },
+          {
+           "label": "7",
+           "after": "{{ItemDisplay|Glublin Mask}} ({{Chancedisplay|0.001}})"
+          },
+          {
+           "label": "8",
+           "after": "{{ItemDisplay|Bloque Mask}} ({{Chancedisplay|0.001}})"
+          },
+          {
+           "label": "9",
+           "after": "{{ItemDisplay|Carrotman Mask}} ({{Chancedisplay|0.001}})"
+          },
+          {
+           "label": "10",
+           "after": "{{ItemDisplay|Halloween Pumpkin (Hat)}} ({{Chancedisplay|0.0005}})"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Enemy",
+     "place": [
+      "Enemies",
+      "Enemies"
+     ],
+     "repository": "EnemyRepo"
+    }
+   ],
+   "size": 14880
+  }
+ ]
+}

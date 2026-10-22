@@ -10,132 +10,151 @@ export const initEventMinigamePrizeFacts = () => {
         new EventMinigamePrizeBase(0, <EventMinigamePrizeModel>{
             "index": 0,
             "minigame": 0,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 0,
             "test": "0==this._GenINFO[146]",
             "row": undefined,
             "accountSlots": {
-                "310": 10,
-                "324": 10
+                "310": 15
             },
             "items": [
                 {
-                    "item": "EquipmentNametag30",
+                    "item": "EquipmentNametag44",
                     "quantity": 1
+                },
+                {
+                    "item": "Quest115",
+                    "quantity": 10
                 }
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "1.510%",
+            "chance": 0.0151
         }),
         new EventMinigamePrizeBase(1, <EventMinigamePrizeModel>{
             "index": 1,
             "minigame": 0,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 1,
             "test": "1==this._GenINFO[146]",
             "row": undefined,
             "accountSlots": {
-                "310": 4,
-                "324": 4,
-                "74": 500
+                "310": 9
             },
-            "items": [],
+            "items": [
+                {
+                    "item": "EquipmentNametag9",
+                    "quantity": 1
+                },
+                {
+                    "item": "Quest115",
+                    "quantity": 5
+                }
+            ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "2.706%",
+            "chance": 0.02706
         }),
         new EventMinigamePrizeBase(2, <EventMinigamePrizeModel>{
             "index": 2,
             "minigame": 0,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 2,
             "test": "2==this._GenINFO[146]",
             "row": undefined,
             "accountSlots": {
-                "310": 3,
-                "324": 2
+                "310": 6
             },
             "items": [
                 {
-                    "item": "GemP37",
-                    "quantity": 30
+                    "item": "Quest115",
+                    "quantity": 3
+                },
+                {
+                    "item": "Quest120",
+                    "quantity": 2
                 }
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "8.002%",
+            "chance": 0.08002000000000001
         }),
         new EventMinigamePrizeBase(3, <EventMinigamePrizeModel>{
             "index": 3,
             "minigame": 0,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 3,
             "test": "3==this._GenINFO[146]",
             "row": undefined,
             "accountSlots": {
-                "310": 2,
-                "324": 1,
-                "74": 150
+                "310": 4
             },
-            "items": [],
+            "items": [
+                {
+                    "item": "Quest115",
+                    "quantity": 2
+                },
+                {
+                    "item": "Quest120",
+                    "quantity": 1
+                }
+            ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "13.004%",
+            "chance": 0.13004
         }),
         new EventMinigamePrizeBase(4, <EventMinigamePrizeModel>{
             "index": 4,
             "minigame": 0,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 4,
             "test": "4==this._GenINFO[146]",
             "row": undefined,
             "accountSlots": {
-                "310": 1
+                "310": 2
             },
             "items": [
                 {
-                    "item": "GemP37",
-                    "quantity": 5
+                    "item": "Quest115",
+                    "quantity": 1
                 }
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "24.000%",
+            "chance": 0.24
         }),
         new EventMinigamePrizeBase(5, <EventMinigamePrizeModel>{
             "index": 5,
             "minigame": 0,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 5,
             "test": undefined,
             "row": undefined,
             "accountSlots": {
-                "310": 1,
-                "74": 30
+                "310": 1
             },
             "items": [],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "50.778%",
+            "chance": 0.50778
         }),
         new EventMinigamePrizeBase(6, <EventMinigamePrizeModel>{
             "index": 6,
@@ -541,7 +560,7 @@ export const initEventMinigamePrizeFacts = () => {
         new EventMinigamePrizeBase(24, <EventMinigamePrizeModel>{
             "index": 24,
             "minigame": 4,
-            "live": true,
+            "live": false,
             "method": "_customEvent_OwlStuffz",
             "trigger": "l",
             "tier": 0,
@@ -559,13 +578,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "1.318%",
-            "chance": 0.01318
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(25, <EventMinigamePrizeModel>{
             "index": 25,
             "minigame": 4,
-            "live": true,
+            "live": false,
             "method": "_customEvent_OwlStuffz",
             "trigger": "l",
             "tier": 1,
@@ -583,13 +602,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "2.561%",
-            "chance": 0.02561
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(26, <EventMinigamePrizeModel>{
             "index": 26,
             "minigame": 4,
-            "live": true,
+            "live": false,
             "method": "_customEvent_OwlStuffz",
             "trigger": "l",
             "tier": 2,
@@ -607,13 +626,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "8.992%",
-            "chance": 0.08992000000000001
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(27, <EventMinigamePrizeModel>{
             "index": 27,
             "minigame": 4,
-            "live": true,
+            "live": false,
             "method": "_customEvent_OwlStuffz",
             "trigger": "l",
             "tier": 3,
@@ -630,13 +649,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "22.050%",
-            "chance": 0.2205
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(28, <EventMinigamePrizeModel>{
             "index": 28,
             "minigame": 4,
-            "live": true,
+            "live": false,
             "method": "_customEvent_OwlStuffz",
             "trigger": "l",
             "tier": 4,
@@ -653,13 +672,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "32.918%",
-            "chance": 0.32918
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(29, <EventMinigamePrizeModel>{
             "index": 29,
             "minigame": 4,
-            "live": true,
+            "live": false,
             "method": "_customEvent_OwlStuffz",
             "trigger": "l",
             "tier": 5,
@@ -676,8 +695,8 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "32.161%",
-            "chance": 0.32161
+            "chanceShown": undefined,
+            "chance": undefined
         })    
 ]
 }

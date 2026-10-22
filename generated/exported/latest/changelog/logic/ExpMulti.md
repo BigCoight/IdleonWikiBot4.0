@@ -1,11 +1,11 @@
 # ExpMulti
 
-1.22 → 1.23. *1 changed.*
+1.23b → 1.24. *1 changed.*
 
 ### `ExpMulti`
 
-*the change could not be isolated to a term, so the rule is shown whole.*
-
+- **Retuned** a constant, 20 becomes 0.2: the factor is ×21 → ×1.2 when `Breeding("PetArenaCrucBonus", "0", 15 = 1.20 X CLASS EXP, 0)` is on, a nerf; the game's text: "1.20X CLASS EXP", which the code now matches, in the branch for `e == 0`, `t.ExpGainLUK5`
+  <br>`20  ->  0.2`
 
 <details><summary>the whole rule</summary>
 
@@ -14,20 +14,11 @@
             * (1 + Companions(33 = Chippy))
             * (1 + 4 * Companions(160 = Glunko The Massive))
             * (1 + Companions(32 = Whale))
-            <b>* (1 + 20 * Breeding(&quot;PetArenaCrucBonus&quot;, &quot;0&quot;, 15, 0))</b>
-            <b>* (1 + MenagerieStuff(&quot;BoostQTY&quot;, 23, 0) / 100)</b>
+            * (1 + <i>0.2</i> * Breeding(&quot;PetArenaCrucBonus&quot;, &quot;0&quot;, 15 = 1.20X CLASS EXP, 0))
+            * (1 + MenagerieStuff(&quot;BoostQTY&quot;, 23, 0) / 100)
             * (1 + 0.4 * Companions(168 = Crystal Glunko))
             * (1 + Companions(34 = Bunny))
-            * (1 + Companions(145 = Eggroll))
-… 49 unchanged lines
-            pow(1.03, len(save.Spelunk[6]))
-            * GamingStatType(&quot;SuperBitType&quot;, 24, 0)
-            * (1 + Summoning2(&quot;MeritocBonusz&quot;, 27, 0) / 100)
-            <s>* (1 + max(0, 5 * (save.OptionsListAccount[464] - 8)) / 100)</s>
-        )
-    t = cache.DNSM
-    t.ExpGainLUK6 = 2
-… 94 unchanged lines
+… 150 unchanged lines
 </pre>
 
 </details>

@@ -183,7 +183,7 @@
     "effect": "+{% EXP Conversion from Talent",
     "bonus": 12,
     "displayName": "Sandy Pot Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 1
   },
   "B2": {
@@ -194,7 +194,7 @@
     "effect": "+{% Total Drop Rate",
     "bonus": 2,
     "displayName": "Mimic Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 2
   },
   "B3": {
@@ -205,7 +205,7 @@
     "effect": "+{% To not consume Food",
     "bonus": 5,
     "displayName": "Crabcake Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 3
   },
   "B4": {
@@ -216,7 +216,7 @@
     "effect": "+{ Base AGI",
     "bonus": 5,
     "displayName": "Mafioso Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 4
   },
   "B5": {
@@ -227,7 +227,7 @@
     "effect": "+{% Total Accuracy",
     "bonus": 4,
     "displayName": "Sand Castle Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 5
   },
   "B6": {
@@ -238,7 +238,7 @@
     "effect": "+{ Weapon Power",
     "bonus": 1,
     "displayName": "Pincermin Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 6
   },
   "B7": {
@@ -249,7 +249,7 @@
     "effect": "+{% Critical Damage",
     "bonus": 3,
     "displayName": "Mashed Potato Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 7
   },
   "B8": {
@@ -260,7 +260,7 @@
     "effect": "+{ Base STR",
     "bonus": 5,
     "displayName": "Tyson Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 8
   },
   "B9": {
@@ -271,7 +271,7 @@
     "effect": "+{% Monster EXP While Active",
     "bonus": 8,
     "displayName": "Moonmoon Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 9
   },
   "B10": {
@@ -282,7 +282,7 @@
     "effect": "+{% Minimum Damage",
     "bonus": 2,
     "displayName": "Sand Giant Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 10
   },
   "B11": {
@@ -293,7 +293,7 @@
     "effect": "+{% Card Drop Chance",
     "bonus": 8,
     "displayName": "Snelbie Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 11
   },
   "B12": {
@@ -304,7 +304,7 @@
     "effect": "+{ Base LUK",
     "bonus": 6,
     "displayName": "Dig Doug Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 12
   },
   "B13": {
@@ -315,7 +315,7 @@
     "effect": "+{% EXP from monsters",
     "bonus": 2,
     "displayName": "Crystal Crabal Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 13
   },
   "B14": {
@@ -326,7 +326,7 @@
     "effect": "+{% Money from Monsters",
     "bonus": 1,
     "displayName": "Bandit Bob Card",
-    "category": "Yum Yum Desert",
+    "category": "Yum-Yum Desert",
     "order": 14
   },
   "C1": {
@@ -2943,7 +2943,7 @@
     "tierRequirement": 3,
     "effect": "+{ Star Talent Pts (Passive)",
     "bonus": 4,
-    "displayName": "Falloween Pumpkin Card",
+    "displayName": "Halloween Pumpkin Card",
     "category": "Event",
     "order": 19
   },
@@ -3012,5 +3012,16 @@
     "displayName": "IdleOn 5th Anniversary Card",
     "category": "Event",
     "order": 25
+  },
+  "Y25": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "monster": "fallEvent2",
+    "id": "Y25",
+    "tierRequirement": 5,
+    "effect": "+{% Total Damage (Passive)",
+    "bonus": 1,
+    "displayName": "Halloween Grave Card",
+    "category": "Event",
+    "order": 26
   }
 }

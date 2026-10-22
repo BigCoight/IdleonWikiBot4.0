@@ -13,6 +13,7 @@ export interface EventBoxDropModel {
     oneInAtLeast?: number,
     oneInBase?: number,
     oneInSteps?: EventBoxLevelStepModel[],
+    oneInLevelCap?: number,
     levelAbove?: number,
     caps?: EventBoxSlotCapModel[],
     onDrop?: Record<string, number>,

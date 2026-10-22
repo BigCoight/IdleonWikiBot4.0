@@ -1,11 +1,9 @@
 {
- "label": "1.23",
- "previous": "1.22",
+ "label": "1.24",
+ "previous": "1.23b",
  "compared": [
   "sections",
-  "columns",
-  "rules",
-  "handlers"
+  "rules"
  ],
  "sections": [
   {
@@ -447,7 +445,7 @@
   },
   {
    "name": "TournyRewards",
-   "rows": 5,
+   "rows": 6,
    "width": null,
    "handlers": [
     "ActorEvents_741._event_8"
@@ -553,7 +551,7 @@
   },
   {
    "name": "GemPopupBundleMessages",
-   "rows": 61,
+   "rows": 62,
    "width": null,
    "handlers": [],
    "rules": [],
@@ -577,16 +575,8 @@
   },
   {
    "name": "ImgInstCards",
-   "rows": 68,
+   "rows": 69,
    "width": 3,
-   "handlers": [],
-   "rules": [],
-   "new": false
-  },
-  {
-   "name": "MapMulticharReq",
-   "rows": 10,
-   "width": null,
    "handlers": [],
    "rules": [],
    "new": false
@@ -1001,7 +991,8 @@
     "ActorEvents_510.init"
    ],
    "repositories": [
-    "ArcadeBonusRepo"
+    "ArcadeBonusRepo",
+    "ArcadeLevelStepRepo"
    ],
    "new": false
   },
@@ -1178,6 +1169,17 @@
  ],
  "unnamed": [
   {
+   "repository": "MainQuestRepo",
+   "model": "MainQuestLine",
+   "field": "blue_marker_from",
+   "index": null,
+   "rows": 58,
+   "sections": [
+    "MainQuests"
+   ],
+   "new": false
+  },
+  {
    "repository": "DungeonJobRepo",
    "model": "DungeonJob",
    "field": "unread_column_2",
@@ -1189,50 +1191,6 @@
    "new": false
   },
   {
-   "repository": "CompassTitanRepo",
-   "model": "CompassTitan",
-   "field": "unused_resistance_1",
-   "index": null,
-   "rows": 35,
-   "sections": [
-    "Titans"
-   ],
-   "new": false
-  },
-  {
-   "repository": "CompassTitanRepo",
-   "model": "CompassTitan",
-   "field": "unused_resistance_2",
-   "index": null,
-   "rows": 35,
-   "sections": [
-    "Titans"
-   ],
-   "new": false
-  },
-  {
-   "repository": "CompassTitanRepo",
-   "model": "CompassTitan",
-   "field": "unused_resistance_3",
-   "index": null,
-   "rows": 35,
-   "sections": [
-    "Titans"
-   ],
-   "new": false
-  },
-  {
-   "repository": "CompassTitanRepo",
-   "model": "CompassTitan",
-   "field": "unused_resistance_4",
-   "index": null,
-   "rows": 35,
-   "sections": [
-    "Titans"
-   ],
-   "new": false
-  },
-  {
    "repository": "TrappingCritterRepo",
    "model": "TrappingCritter",
    "field": "unread_column_3",
@@ -1240,50 +1198,6 @@
    "rows": 11,
    "sections": [
     "TrappingInfo"
-   ],
-   "new": false
-  },
-  {
-   "repository": "CompassUpgradeRepo",
-   "model": "CompassUpgrade",
-   "field": "unread_column_6",
-   "index": null,
-   "rows": 173,
-   "sections": [
-    "CompassUpg"
-   ],
-   "new": false
-  },
-  {
-   "repository": "GrimoireUpgradeRepo",
-   "model": "GrimoireUpgrade",
-   "field": "unread_column_7",
-   "index": null,
-   "rows": 55,
-   "sections": [
-    "GrimoireUpg"
-   ],
-   "new": false
-  },
-  {
-   "repository": "GrimoireUpgradeRepo",
-   "model": "GrimoireUpgrade",
-   "field": "unread_column_8",
-   "index": null,
-   "rows": 55,
-   "sections": [
-    "GrimoireUpg"
-   ],
-   "new": false
-  },
-  {
-   "repository": "MainQuestRepo",
-   "model": "MainQuestLine",
-   "field": "blue_marker_from",
-   "index": null,
-   "rows": 58,
-   "sections": [
-    "MainQuests"
    ],
    "new": false
   },
@@ -1344,6 +1258,15 @@
    "new": false
   },
   {
+   "repository": "JarCollectible",
+   "model": "JarCollectibleRow",
+   "field": "unread_value_2",
+   "index": null,
+   "rows": 40,
+   "sections": [],
+   "new": false
+  },
+  {
    "repository": "JarCollectibleRepo",
    "model": "JarCollectible",
    "field": "unread_value_2",
@@ -1366,6 +1289,70 @@
    "new": false
   },
   {
+   "repository": "CompassTitanRepo",
+   "model": "CompassTitan",
+   "field": "unused_resistance_1",
+   "index": null,
+   "rows": 35,
+   "sections": [
+    "Titans"
+   ],
+   "new": false
+  },
+  {
+   "repository": "CompassTitanRepo",
+   "model": "CompassTitan",
+   "field": "unused_resistance_2",
+   "index": null,
+   "rows": 35,
+   "sections": [
+    "Titans"
+   ],
+   "new": false
+  },
+  {
+   "repository": "CompassTitanRepo",
+   "model": "CompassTitan",
+   "field": "unused_resistance_3",
+   "index": null,
+   "rows": 35,
+   "sections": [
+    "Titans"
+   ],
+   "new": false
+  },
+  {
+   "repository": "CompassTitanRepo",
+   "model": "CompassTitan",
+   "field": "unused_resistance_4",
+   "index": null,
+   "rows": 35,
+   "sections": [
+    "Titans"
+   ],
+   "new": false
+  },
+  {
+   "repository": "CompassUpgrade",
+   "model": "CompassUpgradeRow",
+   "field": "unread_column_6",
+   "index": null,
+   "rows": 173,
+   "sections": [],
+   "new": false
+  },
+  {
+   "repository": "CompassUpgradeRepo",
+   "model": "CompassUpgrade",
+   "field": "unread_column_6",
+   "index": null,
+   "rows": 173,
+   "sections": [
+    "CompassUpg"
+   ],
+   "new": false
+  },
+  {
    "repository": "ExoticMarketUpgradeRepo",
    "model": "ExoticMarketUpgrade",
    "field": "unread_column_5",
@@ -1373,6 +1360,28 @@
    "rows": 80,
    "sections": [
     "MarketExoticInfo"
+   ],
+   "new": false
+  },
+  {
+   "repository": "GrimoireUpgradeRepo",
+   "model": "GrimoireUpgrade",
+   "field": "unread_column_7",
+   "index": null,
+   "rows": 55,
+   "sections": [
+    "GrimoireUpg"
+   ],
+   "new": false
+  },
+  {
+   "repository": "GrimoireUpgradeRepo",
+   "model": "GrimoireUpgrade",
+   "field": "unread_column_8",
+   "index": null,
+   "rows": 55,
+   "sections": [
+    "GrimoireUpg"
    ],
    "new": false
   },
@@ -1406,7 +1415,8 @@
    "rows": 50,
    "sections": [
     "LegendTalents",
-    "Spelunky"
+    "Spelunky",
+    "_customblocks"
    ],
    "new": false
   },
@@ -1474,7 +1484,17 @@
    "handlers": [
     "ActorEvents_741.init"
    ],
-   "new": true
+   "new": false
+  },
+  {
+   "kind": "chain",
+   "literals": 44,
+   "sample": "1.2>this._DN1?0:32.2>this._DN1?5:33.6>this._DN1?6:63.2>this._DN1?5:64.3>this._DN1?6:85.4>this._DN1?5:87.1>this._DN1?6:114.7>this._DN1?5:116.1>this._DN1?6:137.9>...",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_670._event_Events"
+   ],
+   "new": false
   },
   {
    "kind": "packed",
@@ -1495,26 +1515,6 @@
    "handlers": [
     "ActorEvents_741._customEvent_RG_Stuff",
     "ActorEvents_741._event_13"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 32,
-   "sample": "10.5>this._DN1?6:32.9>this._DN1?4:60.5>this._DN1?3:63>this._DN1?0:87.5>this._DN1?3:109.2>this._DN1?4:128.4>this._DN1?6:176.8>this._DN1?4:183.6>this._DN1?1:219.1...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_670._event_Events"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 24,
-   "sample": "14.6>this._DN1?6:65.1>this._DN1?5:103.3>this._DN1?6:150.2>this._DN1?5:194.4>this._DN1?6:244.9>this._DN1?5:274.3>this._DN1?6:302.7>this._DN1?4:313>this._DN1?3:31...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_670._event_Events"
    ],
    "new": false
   },
@@ -1596,7 +1596,7 @@
    "handlers": [
     "ActorEvents_741._event_3"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1636,7 +1636,7 @@
    "handlers": [
     "ActorEvents_358.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -1646,7 +1646,7 @@
    "handlers": [
     "ActorEvents_577.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -1676,7 +1676,7 @@
    "handlers": [
     "ActorEvents_481._customEvent_WorkbenchStuff2"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1686,7 +1686,7 @@
    "handlers": [
     "ActorEvents_741._event_Minehead"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1696,7 +1696,7 @@
    "handlers": [
     "ActorEvents_741._customEvent_MineheadStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -1716,7 +1716,7 @@
    "handlers": [
     "Design_23_23_EveryScene.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -1756,7 +1756,7 @@
    "handlers": [
     "ActorEvents_623._customEvent_FarmingStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1766,17 +1766,17 @@
    "handlers": [
     "ActorEvents_623.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
    "literals": 12,
-   "sample": "\"10 7 53 30 19 13 55 37 51 43 54 52\"",
+   "sample": "\"56 59 62 64 57 60 61 65 40 63 66 67\"",
    "rules": [],
    "handlers": [
     "ActorEvents_670.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1839,7 +1839,7 @@
    "handlers": [
     "ActorEvents_623.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -1882,14 +1882,14 @@
    "new": false
   },
   {
-   "kind": "packed",
+   "kind": "chain",
    "literals": 10,
-   "sample": "\"0 5 10 25 50 100 250 500 1000 9999\"",
-   "rules": [
-    "MenagerieStuff.ScurgeUpg_LvREQ"
+   "sample": "51.7>this._DN1?0:75.2>this._DN1?1:188.1>this._DN1?3:314.1>this._DN1?2:339.3>this._DN1?1:0",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_670._event_Events"
    ],
-   "handlers": [],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1899,7 +1899,7 @@
    "handlers": [
     "ActorEvents_510.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1929,7 +1929,7 @@
    "handlers": [
     "ActorEvents_670._event_6"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -1979,7 +1979,17 @@
    "handlers": [
     "ActorEvents_124._customBlock_MonsterKill"
    ],
-   "new": true
+   "new": false
+  },
+  {
+   "kind": "chain",
+   "literals": 8,
+   "sample": ".35>this._DummyNumber?13:.65>this._DummyNumber?14:.85>this._DummyNumber?15:.95>this._DummyNumber?16:17",
+   "rules": [],
+   "handlers": [
+    "SceneEvents_46._customEvent_MakePurchase"
+   ],
+   "new": false
   },
   {
    "kind": "chain",
@@ -2009,7 +2019,7 @@
     "totalcointypes.totalcointypes"
    ],
    "handlers": [],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2019,7 +2029,7 @@
    "handlers": [
     "ActorEvents_481._event_DungHHandRift"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2029,7 +2039,7 @@
    "handlers": [
     "SceneEvents_115.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2039,7 +2049,7 @@
    "handlers": [
     "ActorEvents_481._event_DungHHandRift"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2079,7 +2089,7 @@
    "handlers": [
     "SceneEvents_74.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2089,7 +2099,7 @@
    "handlers": [
     "ActorEvents_623._event_13"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2099,7 +2109,7 @@
    "handlers": [
     "ActorEvents_713._customEvent_SpelunkStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2109,7 +2119,7 @@
    "handlers": [
     "ActorEvents_741._event_12"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2129,7 +2139,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2141,7 +2151,7 @@
     "ActorEvents_672._event_Drawing",
     "ActorEvents_672.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2151,7 +2161,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2171,7 +2181,7 @@
    "handlers": [
     "ActorEvents_577.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2181,7 +2191,7 @@
    "handlers": [
     "ActorEvents_741._customEvent_MineheadStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2192,7 +2202,7 @@
     "ActorEvents_672._event_Click",
     "ActorEvents_672._event_Drawing"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2202,7 +2212,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2212,7 +2222,7 @@
    "handlers": [
     "ActorEvents_713._customEvent_SpelunkStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2222,7 +2232,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2242,7 +2252,7 @@
    "handlers": [
     "ActorEvents_670._event_GrimoireVault"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2252,7 +2262,7 @@
    "handlers": [
     "ActorEvents_741._event_pressed"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -2262,7 +2272,7 @@
    "handlers": [
     "ActorEvents_741._event_Jelly"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2292,7 +2302,7 @@
     "GiveItem.GiveItem"
    ],
    "handlers": [],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2302,7 +2312,7 @@
    "handlers": [
     "ActorEvents_44._customEvent_ItemPickupInTheFirstPlace"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2362,7 +2372,7 @@
    "handlers": [
     "ActorEvents_203._customEvent_AFKclaim"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2372,7 +2382,7 @@
    "handlers": [
     "ActorEvents_232._event_5"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2382,7 +2392,7 @@
    "handlers": [
     "ActorEvents_167.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2392,7 +2402,7 @@
    "handlers": [
     "ActorEvents_167.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2402,7 +2412,7 @@
    "handlers": [
     "ActorEvents_167.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2434,7 +2444,7 @@
    "handlers": [
     "ActorEvents_232._event_5"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2544,7 +2554,7 @@
    "handlers": [
     "ActorEvents_481.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2574,7 +2584,7 @@
    "handlers": [
     "ActorEvents_670._customEvent_CavernStuffz"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2594,7 +2604,7 @@
    "handlers": [
     "ActorEvents_713._event_10"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2634,7 +2644,7 @@
    "handlers": [
     "SceneEvents_46._customEvent_MakePurchase"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2664,7 +2674,7 @@
    "handlers": [
     "Design_23_23_EveryScene.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2694,7 +2704,7 @@
    "handlers": [
     "SceneEvents_46._customEvent_MakePurchase"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2704,7 +2714,7 @@
    "handlers": [
     "ActorEvents_623._event_10"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2744,7 +2754,7 @@
    "handlers": [
     "ActorEvents_670._event_GrimoireVault"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "chain",
@@ -2814,7 +2824,7 @@
    "handlers": [
     "ActorEvents_713._event_11"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2854,7 +2864,7 @@
    "handlers": [
     "ActorEvents_713._customEvent_SpelunkStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2874,7 +2884,7 @@
    "handlers": [
     "ActorEvents_670._event_villagers"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2894,7 +2904,7 @@
    "handlers": [
     "ActorEvents_713._customEvent_SpelunkStuff"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2904,7 +2914,7 @@
    "handlers": [
     "ActorEvents_713._customEvent_Bubbathings"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2944,7 +2954,7 @@
    "handlers": [
     "ActorEvents_713._event_8"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2955,7 +2965,7 @@
     "ActorEvents_116._event_MenuDrawing2",
     "ActorEvents_713._event_"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -2986,7 +2996,7 @@
     "ActorEvents_670._customEvent_HoleStuffz",
     "ActorEvents_670._event_caverns617"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -3008,7 +3018,7 @@
    "handlers": [
     "ActorEvents_670._event_caverns617"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "packed",
@@ -3028,7 +3038,7 @@
    "handlers": [
     "ActorEvents_741.init"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3041,7 +3051,7 @@
     "ActorEvents_670._event_Hole",
     "ActorEvents_670._event_caverns03"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3051,7 +3061,7 @@
    "handlers": [
     "ActorEvents_741._event_3"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3061,7 +3071,7 @@
    "handlers": [
     "ActorEvents_741._event_Minehead"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3071,17 +3081,7 @@
    "handlers": [
     "ActorEvents_670._event_GrimoireVault"
    ],
-   "new": true
-  },
-  {
-   "kind": "array",
-   "literals": 4,
-   "sample": "[\"25\",\"15\",\"10\",\"3\"]",
-   "rules": [
-    "MenagerieStuff.ConstBuildBONUSES"
-   ],
-   "handlers": [],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3091,7 +3091,7 @@
    "handlers": [
     "ActorEvents_670._event_GrimoireVault"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3116,7 +3116,7 @@
     "ActorEvents_670._event_9",
     "ActorEvents_670._event_caverns03"
    ],
-   "new": true
+   "new": false
   },
   {
    "kind": "array",
@@ -3228,27 +3228,7 @@
     "ActorEvents_312._event_3",
     "ActorEvents_670._event_GrimoireVault"
    ],
-   "new": true
-  },
-  {
-   "kind": "constant",
-   "literals": 1,
-   "sample": "1",
-   "rules": [
-    "MenagerieStuff.ClickerCheapenerAoE"
-   ],
-   "handlers": [],
-   "new": true
-  },
-  {
-   "kind": "constant",
-   "literals": 1,
-   "sample": "250",
-   "rules": [
-    "MenagerieStuff.TotalOrbs"
-   ],
-   "handlers": [],
-   "new": true
+   "new": false
   },
   {
    "kind": "constant",
@@ -3261,16 +3241,11 @@
    "new": false
   }
  ],
- "read_by_facts": 100,
+ "read_by_facts": 105,
  "positions": 24,
  "not_data": 25,
  "refused": {
-  "clamworks_class_exp": "piece 1 (holes: above, per) matches nothing; holes not found: above, per; nearest at byte 4243090 (31% alike): `DNSM.h.AlchVials.h[\"7classexp\"] / 100 + 1`; differs: `max(0, (OptionsListAccount[464] - $above) * $per)` where the code has `DNSM.h.AlchVials.h[\"7classexp\"]`",
-  "clamworks_names": "piece 1 (holes: names, by) matches nothing; holes not found: none; nearest at byte 10905518 (75% alike): `\"\" + (\"\" + OptionsListAccount[476]).split(\";\")[r]`; differs: `this._DRI` where the code has `r`",
-  "coral_rules": "cost: piece 1 (holes: special, special_growth, position, base, growth) matches nothing; holes not found: special, base; nearest at byte 10908037 (83% alike): `(t == 10 || t == 11) ? pow((t - 6) * 2 + 5, t - 6) * pow(1.85, OptionsListAccount[round(t - 6 + 616)]) : pow((t - 6) * 2 + 7, t - 6) * pow(1.13, OptionsListAcco`; differs: `$_ == $special` where the code has `t == 10 || t == 11`; `427` where the code has nothing; `$base` where the code has nothing; `427` where the code has nothing",
-  "pet_arena_rules": "the arena's enemy health is computed in 2 places, not one",
-  "research_grid_fills": "piece 2 (holes: talents, raising) matches nothing; holes not found: raising; nearest at byte 10915593 (53% alike): `engine.contains([\"2\", \"13\", \"3\", \"18\", \"5\"], \"\" + t) ? DNSM.h.LgdTalDN = floor(ResearchStuff(\"Grid_Bonus\", 130, 1) + DNSM.h.LgdTalDN) : engine.contains([\"9\", \"2`; differs: `floor(ResearchStuff(\"Grid_Bonus\", $raising, 1) + $_)` where the code has `DNSM.h.LgdTalDN = floor(ResearchStuff(\"Grid_Bonus\", 130, 1) + DNSM.h.LgdTalDN)`",
-  "tiny_cog_roll": "piece 2 (holes: climbs, climbChance) matches only where hole climbs holds `_` is not a number"
+  "clamworks_class_exp": "retired in 1.23: the game removed this rule (piece 1 (holes: above, per) matches nothing; holes not found: above, per; nearest at byte 4246435 (31% alike): `DNSM.h.AlchVials.h[\"7classexp\"] / 100 + 1`; differs: `max(0, (OptionsListAccount[464] - $above) * $per)` where the code has `DNSM.h.AlchVials.h[\"7classexp\"]`)"
  },
  "failed": {}
 }

@@ -17,19 +17,23 @@ export const initLegendTalentFillRepo = () => {
                 "x1": 0,
                 "x2": 0,
                 "round": ""
-            }
+            },
+            "shows": undefined
         }),
         new LegendTalentFillBase(1, <LegendTalentFillModel>{
             "index": 33,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the player's own totals"
         }),
         new LegendTalentFillBase(2, <LegendTalentFillModel>{
             "index": 37,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the player's own totals"
         }),
         new LegendTalentFillBase(3, <LegendTalentFillModel>{
             "index": 39,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the player's own totals"
         })    
 ]
 }

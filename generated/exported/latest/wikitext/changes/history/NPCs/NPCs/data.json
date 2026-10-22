@@ -1,0 +1,76 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "NPCs",
+ "system": "NPCs",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_:1",
+       "key": "Lava_Flame2:ActorEvents_670._event_:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though...",
+         "after": "More Item space, nice. Re enter town for those to take effect."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox"
+        },
+        {
+         "label": "Text",
+         "after": "BOO! Happy Halloween! Open 500 more Treats, and you're guaranteed the new Purle Witch Hat!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox"
+        },
+        {
+         "label": "Text",
+         "after": "That's 500 treats opened! Here's your Witch Hat!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 6100
+  }
+ ]
+}

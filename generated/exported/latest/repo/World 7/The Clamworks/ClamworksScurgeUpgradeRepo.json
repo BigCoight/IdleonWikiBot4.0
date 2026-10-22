@@ -1,0 +1,74 @@
+{
+  "0": {
+    "index": 0,
+    "name": "RECKONING",
+    "description": "Active clam kills give +$ @  Scurge EXP, with each Scurge Lv earning green pearls!",
+    "bonusPerLevel": 1,
+    "cost": 1,
+    "levelRequired": 0
+  },
+  "1": {
+    "index": 1,
+    "name": "PEARL INFECTION",
+    "description": "Increases the value of all pearls found by }x",
+    "bonusPerLevel": 50,
+    "cost": 1,
+    "levelRequired": 5
+  },
+  "2": {
+    "index": 2,
+    "name": "SELF AFFLICTION",
+    "description": "Reduce your DMG by $x, and get }x more Scurge EXP! (Hold down to reset)",
+    "bonusPerLevel": 200,
+    "cost": 1,
+    "levelRequired": 10
+  },
+  "3": {
+    "index": 3,
+    "name": "COST DISSOLVING",
+    "description": "All pearl upgrades are $% cheaper",
+    "bonusPerLevel": 25,
+    "cost": 1,
+    "levelRequired": 25
+  },
+  "4": {
+    "index": 4,
+    "name": "EVEN BETTER",
+    "description": "Boost Scurge EXP gain by }x",
+    "bonusPerLevel": 150,
+    "cost": 1,
+    "levelRequired": 50
+  },
+  "5": {
+    "index": 5,
+    "name": "CROSS CULTING",
+    "description": "Each Upgrade LV on this page lowers cost of the pearl upgrade in the same slot by }x",
+    "bonusPerLevel": 10,
+    "cost": 1,
+    "levelRequired": 100
+  },
+  "6": {
+    "index": 6,
+    "name": "GRAVESTART",
+    "description": "Start with $% Scurge EXP instead of 0% every time you level up",
+    "bonusPerLevel": 1,
+    "cost": 1,
+    "levelRequired": 250
+  },
+  "7": {
+    "index": 7,
+    "name": "SWARMING",
+    "description": "Get a }x Scurge EXP multi for each real player in the map! @ Total Bonus:$x",
+    "bonusPerLevel": 10,
+    "cost": 1,
+    "levelRequired": 500
+  },
+  "8": {
+    "index": 8,
+    "name": "TRUE SCURGE",
+    "description": "Each Scurge LV gives a }x multiplier to Pearl Value",
+    "bonusPerLevel": 10,
+    "cost": 1,
+    "levelRequired": 1000
+  }
+}

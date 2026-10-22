@@ -1,0 +1,56 @@
+{
+  "0:w7a1": {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 1000000,
+    "raidDay": 123,
+    "shopDay": 246,
+    "taken": "2026-10-22T04:26:51Z"
+  },
+  "1:w7a1": {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 1000000,
+    "raidDay": 123,
+    "shopDay": 246,
+    "taken": "2026-10-22T04:26:51Z"
+  },
+  "1:w7e1": {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 1000000,
+    "raidDay": 123,
+    "shopDay": 246,
+    "taken": "2026-10-22T04:26:51Z"
+  },
+  "2:w7a1": {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 1000000,
+    "raidDay": 123,
+    "shopDay": 246,
+    "taken": "2026-10-22T04:26:51Z"
+  },
+  "2:w7e1": {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 1000000,
+    "raidDay": 123,
+    "shopDay": 246,
+    "taken": "2026-10-22T04:26:51Z"
+  },
+  "2:w7c3": {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 1000000,
+    "raidDay": 123,
+    "shopDay": 246,
+    "taken": "2026-10-22T04:26:51Z"
+  }
+}

@@ -3181,6 +3181,24 @@
     ],
     "displayName": "Dreadnaught Captain"
   },
+  "w7c3": {
+    "monster": "w7c3",
+    "drops": [
+      {"item": "COIN", "chance": 0.5, "quantity": 5000000000, "kind": "Coin", "questLink": null},
+      {"item": "Grasslands2", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "CardsJ22", "chance": 1e-07, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "Coral6", "chance": 4e-09, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SmithingRecipes7",
+        "chance": 8e-07,
+        "quantity": 0,
+        "kind": "Recipe",
+        "questLink": null
+      },
+      {"item": "DropTable34", "chance": 0.001, "quantity": 1, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Guppy"
+  },
   "w7d1": {
     "monster": "w7d1",
     "drops": [
@@ -3816,7 +3834,7 @@
       {"item": "EquipmentHats31", "chance": 0.0007, "quantity": 1, "kind": "Item", "questLink": null},
       {"item": "EquipmentHats32", "chance": 0.0007, "quantity": 1, "kind": "Item", "questLink": null}
     ],
-    "displayName": "Falloween Pumpkin"
+    "displayName": "Halloween Pumpkin"
   },
   "anni4Event1": {
     "monster": "anni4Event1",
@@ -3907,6 +3925,22 @@
       {"item": "EquipmentHats80", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null}
     ],
     "displayName": "IdleOn 5th Anniversary"
+  },
+  "fallEvent2": {
+    "monster": "fallEvent2",
+    "drops": [
+      {"item": "COIN", "chance": 0.5, "quantity": 69, "kind": "Coin", "questLink": null},
+      {"item": "CardsY2", "chance": 0, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "PremiumGem", "chance": 0.2, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats145", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats146", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats85", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats87", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats88", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats86", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats36", "chance": 0.0005, "quantity": 1, "kind": "Item", "questLink": null}
+    ],
+    "displayName": "Halloween Grave"
   },
   "Copper": {
     "monster": "Copper",

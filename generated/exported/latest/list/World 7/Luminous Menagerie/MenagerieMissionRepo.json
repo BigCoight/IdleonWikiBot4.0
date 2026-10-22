@@ -1,0 +1,233 @@
+[
+  {
+    "position": 0,
+    "text": "Reach a Total Account LV of {",
+    "base": 4000,
+    "step": 2000,
+    "unit": "Account LV"
+  },
+  {
+    "position": 1,
+    "text": "Reach Sneaking Mastery {",
+    "base": 1,
+    "step": 1,
+    "unit": "Sneaking Mastery"
+  },
+  {
+    "position": 2,
+    "text": "Achieve { Total Spelunking Depths",
+    "base": 500,
+    "step": 500,
+    "unit": "Total Depths, including Manic"
+  },
+  {
+    "position": 3,
+    "text": "Discover { different Farming Crop types",
+    "base": 200,
+    "step": 25,
+    "unit": "Crops Discovered"
+  },
+  {
+    "position": 4,
+    "text": "Achieve { Endless Summoning victories",
+    "base": 50,
+    "step": 50,
+    "unit": "Victories"
+  },
+  {
+    "position": 5,
+    "text": "Reach { total Best Waves in Worship",
+    "base": 500,
+    "step": 200,
+    "unit": "Best Waves"
+  },
+  {
+    "position": 6,
+    "text": "Reach a God Rank of { in Divinity",
+    "base": 5,
+    "step": 5,
+    "unit": "God Ranks"
+  },
+  {
+    "position": 7,
+    "text": "Level up your Turkey Meal to Lv.{",
+    "base": 100,
+    "step": 10,
+    "unit": "Turkey Meal LVs"
+  },
+  {
+    "position": 8,
+    "text": "Reach Worker Class Lv.{ in The Clamworks",
+    "base": 3,
+    "step": 1,
+    "unit": "Worker Class"
+  },
+  {
+    "position": 9,
+    "text": "Defeat { Mr. Minehead Depth Charge opponents",
+    "base": 9,
+    "step": 3,
+    "unit": "Minehead wins"
+  },
+  {
+    "position": 10,
+    "text": "Cook up { different Sushi Types",
+    "base": 40,
+    "step": 5,
+    "unit": "Sushi Types Cooked"
+  },
+  {
+    "position": 11,
+    "text": "Remove { obstructions in Jelly Operator",
+    "base": 14,
+    "step": 4,
+    "unit": "Successful Operations"
+  },
+  {
+    "position": 12,
+    "text": "Earn { total Opals from The Hole",
+    "base": 400,
+    "step": 50,
+    "unit": "Opals Earned"
+  },
+  {
+    "position": 13,
+    "text": "Make { Glimbo Trades",
+    "base": 1000,
+    "step": 200,
+    "unit": "Glimbo Trades"
+  },
+  {
+    "position": 14,
+    "text": "Press the giant green Button { times in W7",
+    "base": 150,
+    "step": 25,
+    "unit": "Button Presses"
+  },
+  {
+    "position": 15,
+    "text": "Find { Farming Stickers",
+    "base": 80,
+    "step": 10,
+    "unit": "Farming Stickers"
+  },
+  {
+    "position": 16,
+    "text": "Achieve a Tome Score of {",
+    "base": 35000,
+    "step": 5000,
+    "unit": "Tome Score"
+  },
+  {
+    "position": 17,
+    "text": "Collect { of the Rat King's Crowns in Gaming",
+    "base": 60,
+    "step": 5,
+    "unit": "Rat King Crowns"
+  },
+  {
+    "position": 18,
+    "text": "Find { total Artifact findings in Sailing",
+    "base": 210,
+    "step": 15,
+    "unit": "Artifact Findings"
+  },
+  {
+    "position": 19,
+    "text": "Find { unique items as shown in The Slab",
+    "base": 1700,
+    "step": 50,
+    "unit": "Slab Items"
+  },
+  {
+    "position": 20,
+    "text": "Take a Copper 3d Printer Sample of $",
+    "base": 10,
+    "step": 2,
+    "unit": "Copper Sample Digits"
+  },
+  {
+    "position": 21,
+    "text": "Greenstack { different items",
+    "base": 250,
+    "step": 30,
+    "unit": "Greenstacks"
+  },
+  {
+    "position": 22,
+    "text": "Reach Showdown { in the Emperors Castle",
+    "base": 100,
+    "step": 25,
+    "unit": "Emperor Showdown"
+  },
+  {
+    "position": 23,
+    "text": "Work through { layers across all Resource Caverns",
+    "base": 60,
+    "step": 20,
+    "unit": "Cavern Layer Removals"
+  },
+  {
+    "position": 24,
+    "text": "Own at least $ Gaming Bits",
+    "base": 80,
+    "step": 10,
+    "unit": "Gaming Bits owned"
+  },
+  {
+    "position": 25,
+    "text": "Collect { Orion's Fractal Megafeathers",
+    "base": 20,
+    "step": 5,
+    "unit": "Fractal Megafeathers"
+  },
+  {
+    "position": 26,
+    "text": "Collect { Poppy's Eclectic Megafish",
+    "base": 6,
+    "step": 3,
+    "unit": "Eclectic Megafish"
+  },
+  {
+    "position": 27,
+    "text": "Collect { of Bubba's Chromatic Megaflesh",
+    "base": 1,
+    "step": 2,
+    "unit": "Chromatic Megaflesh"
+  },
+  {
+    "position": 28,
+    "text": "Achieve a total Palette LV of {",
+    "base": 1500,
+    "step": 150,
+    "unit": "Palette LVs"
+  },
+  {
+    "position": 29,
+    "text": "Defeat { Summoning Bosses",
+    "base": 25,
+    "step": 5,
+    "unit": "Summoning Boss Kills"
+  },
+  {
+    "position": 30,
+    "text": "Achieve { Deathnote PTS for the Bosses Page",
+    "base": 25,
+    "step": 15,
+    "unit": "Deathnote Boss PTS"
+  },
+  {
+    "position": 31,
+    "text": "Achieve a total Sigil LV of {",
+    "base": 80,
+    "step": 10,
+    "unit": "Sigil LVs"
+  },
+  {
+    "position": 32,
+    "text": "Achieve { total Killroy Prime kills",
+    "base": 150000,
+    "step": 50000,
+    "unit": "total Killroy Prime kills"
+  }
+]

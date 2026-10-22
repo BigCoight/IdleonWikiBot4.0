@@ -1,0 +1,15 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "World 1",
+ "system": "Statue Flair",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [],
+   "size": 10
+  }
+ ]
+}

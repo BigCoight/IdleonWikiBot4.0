@@ -160,7 +160,7 @@ else:
                 + cache.DNSM.StarSigns.DefPct
                 + GetBuffBonuses(124, 1)
                 + CardSetBonuses(0 = {% EXP if below Lv 50, "4")
-                + FlurboShop(6 = Milkyway Candies|Talent)
+                + FlurboShop(6 = Milkyway Candies Talent)
                 + chipBonuses("def")
                 + GetSetBonus("AMAROK_SET", "Bonus", 0, 0)
             ) / 100

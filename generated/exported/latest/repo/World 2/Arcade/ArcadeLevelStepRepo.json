@@ -1,0 +1,4 @@
+{
+  "101": {"level": 101, "price": 5, "currency": 324, "multiplier": 2, "withCompanions": 4},
+  "102": {"level": 102, "price": 2, "currency": 625, "multiplier": 6, "withCompanions": 12}
+}

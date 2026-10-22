@@ -1679,7 +1679,7 @@ export const initSlabItemOrderRepo = () => {
         new SlabItemBase(334, <SlabItemModel>{
             "order": 334,
             "internalName": "EquipmentHats73",
-            "displayName": "Real Civil Engineer Helmet"
+            "displayName": "Engineer Helmet"
         }),
         new SlabItemBase(335, <SlabItemModel>{
             "order": 335,
@@ -1978,7691 +1978,7706 @@ export const initSlabItemOrderRepo = () => {
         }),
         new SlabItemBase(394, <SlabItemModel>{
             "order": 394,
-            "internalName": "EquipmentHats112",
-            "displayName": "Deathbringer Hood of Death"
+            "internalName": "EquipmentHats145",
+            "displayName": "Witch Hat"
         }),
         new SlabItemBase(395, <SlabItemModel>{
             "order": 395,
-            "internalName": "EquipmentHats118",
-            "displayName": "Windwalker Hood"
+            "internalName": "EquipmentHats146",
+            "displayName": "Stiltmole Mask"
         }),
         new SlabItemBase(396, <SlabItemModel>{
             "order": 396,
-            "internalName": "EquipmentHats122",
-            "displayName": "Arcanist Crown"
+            "internalName": "EquipmentHats112",
+            "displayName": "Deathbringer Hood of Death"
         }),
         new SlabItemBase(397, <SlabItemModel>{
             "order": 397,
-            "internalName": "EquipmentHats127",
-            "displayName": "Seal Team Skipper Hat"
+            "internalName": "EquipmentHats118",
+            "displayName": "Windwalker Hood"
         }),
         new SlabItemBase(398, <SlabItemModel>{
             "order": 398,
-            "internalName": "EquipmentHats132",
-            "displayName": "Time Traveler Top Hat"
+            "internalName": "EquipmentHats122",
+            "displayName": "Arcanist Crown"
         }),
         new SlabItemBase(399, <SlabItemModel>{
             "order": 399,
-            "internalName": "EquipmentHats140",
-            "displayName": "Legion Commander Bicorne"
+            "internalName": "EquipmentHats127",
+            "displayName": "Seal Team Skipper Hat"
         }),
         new SlabItemBase(400, <SlabItemModel>{
             "order": 400,
-            "internalName": "EquipmentHats90",
-            "displayName": "Straw Hat"
+            "internalName": "EquipmentHats132",
+            "displayName": "Time Traveler Top Hat"
         }),
         new SlabItemBase(401, <SlabItemModel>{
             "order": 401,
-            "internalName": "EquipmentHats91",
-            "displayName": "Wig Bandana"
+            "internalName": "EquipmentHats140",
+            "displayName": "Legion Commander Bicorne"
         }),
         new SlabItemBase(402, <SlabItemModel>{
             "order": 402,
-            "internalName": "EquipmentHats92",
-            "displayName": "Funky Hat"
+            "internalName": "EquipmentHats147",
+            "displayName": "Warlock Hat"
         }),
         new SlabItemBase(403, <SlabItemModel>{
             "order": 403,
-            "internalName": "EquipmentHats93",
-            "displayName": "Reinforced Headband"
+            "internalName": "EquipmentHats90",
+            "displayName": "Straw Hat"
         }),
         new SlabItemBase(404, <SlabItemModel>{
             "order": 404,
-            "internalName": "EquipmentHats94",
-            "displayName": "Shogun Helmet"
+            "internalName": "EquipmentHats91",
+            "displayName": "Wig Bandana"
         }),
         new SlabItemBase(405, <SlabItemModel>{
             "order": 405,
-            "internalName": "EquipmentHats95",
-            "displayName": "Gilded Headband"
+            "internalName": "EquipmentHats92",
+            "displayName": "Funky Hat"
         }),
         new SlabItemBase(406, <SlabItemModel>{
             "order": 406,
-            "internalName": "EquipmentHats96",
-            "displayName": "Bamboo Hat"
+            "internalName": "EquipmentHats93",
+            "displayName": "Reinforced Headband"
         }),
         new SlabItemBase(407, <SlabItemModel>{
             "order": 407,
-            "internalName": "EquipmentHats97",
-            "displayName": "Festive Beast Mask"
+            "internalName": "EquipmentHats94",
+            "displayName": "Shogun Helmet"
         }),
         new SlabItemBase(408, <SlabItemModel>{
             "order": 408,
-            "internalName": "EquipmentHats98",
-            "displayName": "Heiress Headdress"
+            "internalName": "EquipmentHats95",
+            "displayName": "Gilded Headband"
         }),
         new SlabItemBase(409, <SlabItemModel>{
             "order": 409,
-            "internalName": "EquipmentHats99",
-            "displayName": "Spirited Mane"
+            "internalName": "EquipmentHats96",
+            "displayName": "Bamboo Hat"
         }),
         new SlabItemBase(410, <SlabItemModel>{
             "order": 410,
-            "internalName": "EquipmentHats100",
-            "displayName": "Fiery Mane"
+            "internalName": "EquipmentHats97",
+            "displayName": "Festive Beast Mask"
         }),
         new SlabItemBase(411, <SlabItemModel>{
             "order": 411,
-            "internalName": "EquipmentHats101",
-            "displayName": "Guardian Mane"
+            "internalName": "EquipmentHats98",
+            "displayName": "Heiress Headdress"
         }),
         new SlabItemBase(412, <SlabItemModel>{
             "order": 412,
-            "internalName": "EquipmentHats102",
-            "displayName": "Fanned Blossomage"
+            "internalName": "EquipmentHats99",
+            "displayName": "Spirited Mane"
         }),
         new SlabItemBase(413, <SlabItemModel>{
             "order": 413,
-            "internalName": "EquipmentHats103",
-            "displayName": "Dainty Brim"
+            "internalName": "EquipmentHats100",
+            "displayName": "Fiery Mane"
         }),
         new SlabItemBase(414, <SlabItemModel>{
             "order": 414,
-            "internalName": "EquipmentHats104",
-            "displayName": "Charcoal Hat"
+            "internalName": "EquipmentHats101",
+            "displayName": "Guardian Mane"
         }),
         new SlabItemBase(415, <SlabItemModel>{
             "order": 415,
-            "internalName": "EquipmentPunching1",
-            "displayName": "Boxing Gloves"
+            "internalName": "EquipmentHats102",
+            "displayName": "Fanned Blossomage"
         }),
         new SlabItemBase(416, <SlabItemModel>{
             "order": 416,
-            "internalName": "EquipmentPunching2",
-            "displayName": "The Stingers"
+            "internalName": "EquipmentHats103",
+            "displayName": "Dainty Brim"
         }),
         new SlabItemBase(417, <SlabItemModel>{
             "order": 417,
-            "internalName": "EquipmentPunching3",
-            "displayName": "Bandage Wraps"
+            "internalName": "EquipmentHats104",
+            "displayName": "Charcoal Hat"
         }),
         new SlabItemBase(418, <SlabItemModel>{
             "order": 418,
-            "internalName": "EquipmentPunching4",
-            "displayName": "Uninflated Glove"
+            "internalName": "EquipmentPunching1",
+            "displayName": "Boxing Gloves"
         }),
         new SlabItemBase(419, <SlabItemModel>{
             "order": 419,
-            "internalName": "EquipmentPunching5",
-            "displayName": "Eclectic Ordeal"
+            "internalName": "EquipmentPunching2",
+            "displayName": "The Stingers"
         }),
         new SlabItemBase(420, <SlabItemModel>{
             "order": 420,
-            "internalName": "EquipmentPunching6",
-            "displayName": "Knuckle Sabers"
+            "internalName": "EquipmentPunching3",
+            "displayName": "Bandage Wraps"
         }),
         new SlabItemBase(421, <SlabItemModel>{
             "order": 421,
-            "internalName": "EquipmentPunching7",
-            "displayName": "Diabolical Gauntlet"
+            "internalName": "EquipmentPunching4",
+            "displayName": "Uninflated Glove"
         }),
         new SlabItemBase(422, <SlabItemModel>{
             "order": 422,
-            "internalName": "EquipmentPunching8",
-            "displayName": "Molten Core Knucklers"
+            "internalName": "EquipmentPunching5",
+            "displayName": "Eclectic Ordeal"
         }),
         new SlabItemBase(423, <SlabItemModel>{
             "order": 423,
-            "internalName": "EquipmentPunching9",
-            "displayName": "Crackled Skull Destroyer"
+            "internalName": "EquipmentPunching6",
+            "displayName": "Knuckle Sabers"
         }),
         new SlabItemBase(424, <SlabItemModel>{
             "order": 424,
-            "internalName": "EquipmentPunching10",
-            "displayName": "Pentastud Slapper"
+            "internalName": "EquipmentPunching7",
+            "displayName": "Diabolical Gauntlet"
         }),
         new SlabItemBase(425, <SlabItemModel>{
             "order": 425,
-            "internalName": "EquipmentPunching11",
-            "displayName": "Mittens of the Gods"
+            "internalName": "EquipmentPunching8",
+            "displayName": "Molten Core Knucklers"
         }),
         new SlabItemBase(426, <SlabItemModel>{
             "order": 426,
-            "internalName": "EquipmentPunching12",
-            "displayName": "Talon of the Hawk"
+            "internalName": "EquipmentPunching9",
+            "displayName": "Crackled Skull Destroyer"
         }),
         new SlabItemBase(427, <SlabItemModel>{
             "order": 427,
-            "internalName": "TestObj1",
-            "displayName": "Wooden Spear"
+            "internalName": "EquipmentPunching10",
+            "displayName": "Pentastud Slapper"
         }),
         new SlabItemBase(428, <SlabItemModel>{
             "order": 428,
-            "internalName": "TestObj7",
-            "displayName": "Steel Axe"
+            "internalName": "EquipmentPunching11",
+            "displayName": "Mittens of the Gods"
         }),
         new SlabItemBase(429, <SlabItemModel>{
             "order": 429,
-            "internalName": "TestObj3",
-            "displayName": "Royal Bayonet"
+            "internalName": "EquipmentPunching12",
+            "displayName": "Talon of the Hawk"
         }),
         new SlabItemBase(430, <SlabItemModel>{
             "order": 430,
-            "internalName": "EquipmentSword1",
-            "displayName": "Enforced Slasher"
+            "internalName": "TestObj1",
+            "displayName": "Wooden Spear"
         }),
         new SlabItemBase(431, <SlabItemModel>{
             "order": 431,
-            "internalName": "EquipmentSword2",
-            "displayName": "The Ice Breaker"
+            "internalName": "TestObj7",
+            "displayName": "Steel Axe"
         }),
         new SlabItemBase(432, <SlabItemModel>{
             "order": 432,
-            "internalName": "EquipmentSword3",
-            "displayName": "Deuscythe"
+            "internalName": "TestObj3",
+            "displayName": "Royal Bayonet"
         }),
         new SlabItemBase(433, <SlabItemModel>{
             "order": 433,
-            "internalName": "EquipmentSword4",
-            "displayName": "Slimsharp Fin"
+            "internalName": "EquipmentSword1",
+            "displayName": "Enforced Slasher"
         }),
         new SlabItemBase(434, <SlabItemModel>{
             "order": 434,
-            "internalName": "EquipmentSword5",
-            "displayName": "Diabolical Flesh Ripper"
+            "internalName": "EquipmentSword2",
+            "displayName": "The Ice Breaker"
         }),
         new SlabItemBase(435, <SlabItemModel>{
             "order": 435,
-            "internalName": "EquipmentSword6",
-            "displayName": "Magma Maul"
+            "internalName": "EquipmentSword3",
+            "displayName": "Deuscythe"
         }),
         new SlabItemBase(436, <SlabItemModel>{
             "order": 436,
-            "internalName": "EquipmentSword7",
-            "displayName": "Skull Lance"
+            "internalName": "EquipmentSword4",
+            "displayName": "Slimsharp Fin"
         }),
         new SlabItemBase(437, <SlabItemModel>{
             "order": 437,
-            "internalName": "EquipmentSword8",
-            "displayName": "Elegant Spear"
+            "internalName": "EquipmentSword5",
+            "displayName": "Diabolical Flesh Ripper"
         }),
         new SlabItemBase(438, <SlabItemModel>{
             "order": 438,
-            "internalName": "EquipmentSword9",
-            "displayName": "Massive Godbreaker"
+            "internalName": "EquipmentSword6",
+            "displayName": "Magma Maul"
         }),
         new SlabItemBase(439, <SlabItemModel>{
             "order": 439,
-            "internalName": "EquipmentSword10",
-            "displayName": "Sabertoothed Gorehacker"
+            "internalName": "EquipmentSword7",
+            "displayName": "Skull Lance"
         }),
         new SlabItemBase(440, <SlabItemModel>{
             "order": 440,
-            "internalName": "EquipmentBows1",
-            "displayName": "Wooden Bow"
+            "internalName": "EquipmentSword8",
+            "displayName": "Elegant Spear"
         }),
         new SlabItemBase(441, <SlabItemModel>{
             "order": 441,
-            "internalName": "EquipmentBows3",
-            "displayName": "Birch Longbow"
+            "internalName": "EquipmentSword9",
+            "displayName": "Massive Godbreaker"
         }),
         new SlabItemBase(442, <SlabItemModel>{
             "order": 442,
-            "internalName": "EquipmentBows4",
-            "displayName": "Carrot Launcher"
+            "internalName": "EquipmentSword10",
+            "displayName": "Sabertoothed Gorehacker"
         }),
         new SlabItemBase(443, <SlabItemModel>{
             "order": 443,
-            "internalName": "EquipmentBows5",
-            "displayName": "Spiked Menace"
+            "internalName": "EquipmentBows1",
+            "displayName": "Wooden Bow"
         }),
         new SlabItemBase(444, <SlabItemModel>{
             "order": 444,
-            "internalName": "EquipmentBows6",
-            "displayName": "Pharaoh Bow"
+            "internalName": "EquipmentBows3",
+            "displayName": "Birch Longbow"
         }),
         new SlabItemBase(445, <SlabItemModel>{
             "order": 445,
-            "internalName": "EquipmentBows7",
-            "displayName": "Blizzard Bow"
+            "internalName": "EquipmentBows4",
+            "displayName": "Carrot Launcher"
         }),
         new SlabItemBase(446, <SlabItemModel>{
             "order": 446,
-            "internalName": "EquipmentBows8",
-            "displayName": "Blackhole Bow"
+            "internalName": "EquipmentBows5",
+            "displayName": "Spiked Menace"
         }),
         new SlabItemBase(447, <SlabItemModel>{
             "order": 447,
-            "internalName": "EquipmentBows9",
-            "displayName": "Shardsure Leif"
+            "internalName": "EquipmentBows6",
+            "displayName": "Pharaoh Bow"
         }),
         new SlabItemBase(448, <SlabItemModel>{
             "order": 448,
-            "internalName": "EquipmentBows10",
-            "displayName": "Diabolical Continuit"
+            "internalName": "EquipmentBows7",
+            "displayName": "Blizzard Bow"
         }),
         new SlabItemBase(449, <SlabItemModel>{
             "order": 449,
-            "internalName": "EquipmentBows11",
-            "displayName": "Sediment Core Grunkler"
+            "internalName": "EquipmentBows8",
+            "displayName": "Blackhole Bow"
         }),
         new SlabItemBase(450, <SlabItemModel>{
             "order": 450,
-            "internalName": "EquipmentBows12",
-            "displayName": "Spine Tingler Sniper"
+            "internalName": "EquipmentBows9",
+            "displayName": "Shardsure Leif"
         }),
         new SlabItemBase(451, <SlabItemModel>{
             "order": 451,
-            "internalName": "EquipmentBows13",
-            "displayName": "Pristine Longbow"
+            "internalName": "EquipmentBows10",
+            "displayName": "Diabolical Continuit"
         }),
         new SlabItemBase(452, <SlabItemModel>{
             "order": 452,
-            "internalName": "EquipmentBows14",
-            "displayName": "Doublestring Godshooter"
+            "internalName": "EquipmentBows11",
+            "displayName": "Sediment Core Grunkler"
         }),
         new SlabItemBase(453, <SlabItemModel>{
             "order": 453,
-            "internalName": "EquipmentBows15",
-            "displayName": "Raptor Shardslinger"
+            "internalName": "EquipmentBows12",
+            "displayName": "Spine Tingler Sniper"
         }),
         new SlabItemBase(454, <SlabItemModel>{
             "order": 454,
-            "internalName": "EquipmentWands1",
-            "displayName": "Gnarled Wand"
+            "internalName": "EquipmentBows13",
+            "displayName": "Pristine Longbow"
         }),
         new SlabItemBase(455, <SlabItemModel>{
             "order": 455,
-            "internalName": "EquipmentWands2",
-            "displayName": "Quarterstaff"
+            "internalName": "EquipmentBows14",
+            "displayName": "Doublestring Godshooter"
         }),
         new SlabItemBase(456, <SlabItemModel>{
             "order": 456,
-            "internalName": "EquipmentWands5",
-            "displayName": "Starlight"
+            "internalName": "EquipmentBows15",
+            "displayName": "Raptor Shardslinger"
         }),
         new SlabItemBase(457, <SlabItemModel>{
             "order": 457,
-            "internalName": "EquipmentWands6",
-            "displayName": "Crows Nest"
+            "internalName": "EquipmentWands1",
+            "displayName": "Gnarled Wand"
         }),
         new SlabItemBase(458, <SlabItemModel>{
             "order": 458,
-            "internalName": "EquipmentWands3",
-            "displayName": "Spriggly Storm"
+            "internalName": "EquipmentWands2",
+            "displayName": "Quarterstaff"
         }),
         new SlabItemBase(459, <SlabItemModel>{
             "order": 459,
-            "internalName": "EquipmentWands7",
-            "displayName": "Grey Gatsby"
+            "internalName": "EquipmentWands5",
+            "displayName": "Starlight"
         }),
         new SlabItemBase(460, <SlabItemModel>{
             "order": 460,
-            "internalName": "EquipmentWands8",
-            "displayName": "Skullslip Hallow"
+            "internalName": "EquipmentWands6",
+            "displayName": "Crows Nest"
         }),
         new SlabItemBase(461, <SlabItemModel>{
             "order": 461,
-            "internalName": "EquipmentWands9",
-            "displayName": "Diabolical Opticule"
+            "internalName": "EquipmentWands3",
+            "displayName": "Spriggly Storm"
         }),
         new SlabItemBase(462, <SlabItemModel>{
             "order": 462,
-            "internalName": "EquipmentWands10",
-            "displayName": "Cattle Core Soothsayer Staff"
+            "internalName": "EquipmentWands7",
+            "displayName": "Grey Gatsby"
         }),
         new SlabItemBase(463, <SlabItemModel>{
             "order": 463,
-            "internalName": "EquipmentWands11",
-            "displayName": "Staff of the Undead Plague"
+            "internalName": "EquipmentWands8",
+            "displayName": "Skullslip Hallow"
         }),
         new SlabItemBase(464, <SlabItemModel>{
             "order": 464,
-            "internalName": "EquipmentWands12",
-            "displayName": "Sparky Marble Staff"
+            "internalName": "EquipmentWands9",
+            "displayName": "Diabolical Opticule"
         }),
         new SlabItemBase(465, <SlabItemModel>{
             "order": 465,
-            "internalName": "EquipmentWands13",
-            "displayName": "Magnifique Godcaster"
+            "internalName": "EquipmentWands10",
+            "displayName": "Cattle Core Soothsayer Staff"
         }),
         new SlabItemBase(466, <SlabItemModel>{
             "order": 466,
-            "internalName": "EquipmentWands14",
-            "displayName": "Beastly Orblauncher"
+            "internalName": "EquipmentWands11",
+            "displayName": "Staff of the Undead Plague"
         }),
         new SlabItemBase(467, <SlabItemModel>{
             "order": 467,
-            "internalName": "EquipmentShirts1",
-            "displayName": "Orange Tee"
+            "internalName": "EquipmentWands12",
+            "displayName": "Sparky Marble Staff"
         }),
         new SlabItemBase(468, <SlabItemModel>{
             "order": 468,
-            "internalName": "EquipmentShirts17",
-            "displayName": "MCR Tshirt"
+            "internalName": "EquipmentWands13",
+            "displayName": "Magnifique Godcaster"
         }),
         new SlabItemBase(469, <SlabItemModel>{
             "order": 469,
-            "internalName": "EquipmentShirts19",
-            "displayName": "Planktop"
+            "internalName": "EquipmentWands14",
+            "displayName": "Beastly Orblauncher"
         }),
         new SlabItemBase(470, <SlabItemModel>{
             "order": 470,
-            "internalName": "EquipmentShirts20",
-            "displayName": "Hide Shirt"
+            "internalName": "EquipmentShirts1",
+            "displayName": "Orange Tee"
         }),
         new SlabItemBase(471, <SlabItemModel>{
             "order": 471,
-            "internalName": "EquipmentShirts24",
-            "displayName": "Green Tee"
+            "internalName": "EquipmentShirts17",
+            "displayName": "MCR Tshirt"
         }),
         new SlabItemBase(472, <SlabItemModel>{
             "order": 472,
-            "internalName": "EquipmentShirts25",
-            "displayName": "Purple Tee"
+            "internalName": "EquipmentShirts19",
+            "displayName": "Planktop"
         }),
         new SlabItemBase(473, <SlabItemModel>{
             "order": 473,
-            "internalName": "EquipmentShirts2",
-            "displayName": "Blue Tee"
+            "internalName": "EquipmentShirts20",
+            "displayName": "Hide Shirt"
         }),
         new SlabItemBase(474, <SlabItemModel>{
             "order": 474,
-            "internalName": "EquipmentShirts16",
-            "displayName": "Spore Tee"
+            "internalName": "EquipmentShirts24",
+            "displayName": "Green Tee"
         }),
         new SlabItemBase(475, <SlabItemModel>{
             "order": 475,
-            "internalName": "EquipmentShirts3",
-            "displayName": "Black Tee"
+            "internalName": "EquipmentShirts25",
+            "displayName": "Purple Tee"
         }),
         new SlabItemBase(476, <SlabItemModel>{
             "order": 476,
-            "internalName": "EquipmentShirts21",
-            "displayName": "Tattered Cloth"
+            "internalName": "EquipmentShirts2",
+            "displayName": "Blue Tee"
         }),
         new SlabItemBase(477, <SlabItemModel>{
             "order": 477,
-            "internalName": "EquipmentShirts10",
-            "displayName": "Fur Shirt"
+            "internalName": "EquipmentShirts16",
+            "displayName": "Spore Tee"
         }),
         new SlabItemBase(478, <SlabItemModel>{
             "order": 478,
-            "internalName": "EquipmentShirts11",
-            "displayName": "Copper Platebody"
+            "internalName": "EquipmentShirts3",
+            "displayName": "Black Tee"
         }),
         new SlabItemBase(479, <SlabItemModel>{
             "order": 479,
-            "internalName": "EquipmentShirts12",
-            "displayName": "Iron Platebody"
+            "internalName": "EquipmentShirts21",
+            "displayName": "Tattered Cloth"
         }),
         new SlabItemBase(480, <SlabItemModel>{
             "order": 480,
-            "internalName": "EquipmentShirts13",
-            "displayName": "Gold Platebody"
+            "internalName": "EquipmentShirts10",
+            "displayName": "Fur Shirt"
         }),
         new SlabItemBase(481, <SlabItemModel>{
             "order": 481,
-            "internalName": "EquipmentShirts18",
-            "displayName": "Amarok Bodyplate"
+            "internalName": "EquipmentShirts11",
+            "displayName": "Copper Platebody"
         }),
         new SlabItemBase(482, <SlabItemModel>{
             "order": 482,
-            "internalName": "EquipmentShirts14",
-            "displayName": "Platinum Platbody"
+            "internalName": "EquipmentShirts12",
+            "displayName": "Iron Platebody"
         }),
         new SlabItemBase(483, <SlabItemModel>{
             "order": 483,
-            "internalName": "EquipmentShirts40",
-            "displayName": "Mining Overalls"
+            "internalName": "EquipmentShirts13",
+            "displayName": "Gold Platebody"
         }),
         new SlabItemBase(484, <SlabItemModel>{
             "order": 484,
-            "internalName": "EquipmentShirts5",
-            "displayName": "Studded Hide"
+            "internalName": "EquipmentShirts18",
+            "displayName": "Amarok Bodyplate"
         }),
         new SlabItemBase(485, <SlabItemModel>{
             "order": 485,
-            "internalName": "EquipmentShirts23",
-            "displayName": "Feral Leathering"
+            "internalName": "EquipmentShirts14",
+            "displayName": "Platinum Platbody"
         }),
         new SlabItemBase(486, <SlabItemModel>{
             "order": 486,
-            "internalName": "EquipmentShirts22",
-            "displayName": "Furled Robes"
+            "internalName": "EquipmentShirts40",
+            "displayName": "Mining Overalls"
         }),
         new SlabItemBase(487, <SlabItemModel>{
             "order": 487,
-            "internalName": "EquipmentShirts15",
-            "displayName": "Dementia Body"
+            "internalName": "EquipmentShirts5",
+            "displayName": "Studded Hide"
         }),
         new SlabItemBase(488, <SlabItemModel>{
             "order": 488,
-            "internalName": "EquipmentShirts26",
-            "displayName": "Efaunt Ribcage"
+            "internalName": "EquipmentShirts23",
+            "displayName": "Feral Leathering"
         }),
         new SlabItemBase(489, <SlabItemModel>{
             "order": 489,
-            "internalName": "EquipmentShirts27",
-            "displayName": "Void Imperium Platebody"
+            "internalName": "EquipmentShirts22",
+            "displayName": "Furled Robes"
         }),
         new SlabItemBase(490, <SlabItemModel>{
             "order": 490,
-            "internalName": "EquipmentShirts31",
-            "displayName": "Member Hoodie"
+            "internalName": "EquipmentShirts15",
+            "displayName": "Dementia Body"
         }),
         new SlabItemBase(491, <SlabItemModel>{
             "order": 491,
-            "internalName": "EquipmentShirts28",
-            "displayName": "Damascus Plates"
+            "internalName": "EquipmentShirts26",
+            "displayName": "Efaunt Ribcage"
         }),
         new SlabItemBase(492, <SlabItemModel>{
             "order": 492,
-            "internalName": "EquipmentShirts29",
-            "displayName": "Evergreen Wraps"
+            "internalName": "EquipmentShirts27",
+            "displayName": "Void Imperium Platebody"
         }),
         new SlabItemBase(493, <SlabItemModel>{
             "order": 493,
-            "internalName": "EquipmentShirts30",
-            "displayName": "Elegantine Robes"
+            "internalName": "EquipmentShirts31",
+            "displayName": "Member Hoodie"
         }),
         new SlabItemBase(494, <SlabItemModel>{
             "order": 494,
-            "internalName": "EquipmentShirts6",
-            "displayName": "Chizoar Bodyplate"
+            "internalName": "EquipmentShirts28",
+            "displayName": "Damascus Plates"
         }),
         new SlabItemBase(495, <SlabItemModel>{
             "order": 495,
-            "internalName": "EquipmentShirts32",
-            "displayName": "Lustre Chestplate"
+            "internalName": "EquipmentShirts29",
+            "displayName": "Evergreen Wraps"
         }),
         new SlabItemBase(496, <SlabItemModel>{
             "order": 496,
-            "internalName": "EquipmentShirts33",
-            "displayName": "Diabolical Abdomen"
+            "internalName": "EquipmentShirts30",
+            "displayName": "Elegantine Robes"
         }),
         new SlabItemBase(497, <SlabItemModel>{
             "order": 497,
-            "internalName": "EquipmentShirts34",
-            "displayName": "Trollish Garb"
+            "internalName": "EquipmentShirts6",
+            "displayName": "Chizoar Bodyplate"
         }),
         new SlabItemBase(498, <SlabItemModel>{
             "order": 498,
-            "internalName": "EquipmentShirts35",
-            "displayName": "Magma Core Wavemaille"
+            "internalName": "EquipmentShirts32",
+            "displayName": "Lustre Chestplate"
         }),
         new SlabItemBase(499, <SlabItemModel>{
             "order": 499,
-            "internalName": "EquipmentShirts36",
-            "displayName": "Serrated Chest of the Divine"
+            "internalName": "EquipmentShirts33",
+            "displayName": "Diabolical Abdomen"
         }),
         new SlabItemBase(500, <SlabItemModel>{
             "order": 500,
-            "internalName": "EquipmentShirts37",
-            "displayName": "Marbiglass Tunic"
+            "internalName": "EquipmentShirts34",
+            "displayName": "Trollish Garb"
         }),
         new SlabItemBase(501, <SlabItemModel>{
             "order": 501,
-            "internalName": "EquipmentShirts38",
-            "displayName": "Robe of the Gods"
+            "internalName": "EquipmentShirts35",
+            "displayName": "Magma Core Wavemaille"
         }),
         new SlabItemBase(502, <SlabItemModel>{
             "order": 502,
-            "internalName": "EquipmentShirts39",
-            "displayName": "Emperor Sokutai Ho"
+            "internalName": "EquipmentShirts36",
+            "displayName": "Serrated Chest of the Divine"
         }),
         new SlabItemBase(503, <SlabItemModel>{
             "order": 503,
-            "internalName": "EquipmentShirts41",
-            "displayName": "Prehistoric Parka"
+            "internalName": "EquipmentShirts37",
+            "displayName": "Marbiglass Tunic"
         }),
         new SlabItemBase(504, <SlabItemModel>{
             "order": 504,
-            "internalName": "EquipmentPants1",
-            "displayName": "Torn Jeans"
+            "internalName": "EquipmentShirts38",
+            "displayName": "Robe of the Gods"
         }),
         new SlabItemBase(505, <SlabItemModel>{
             "order": 505,
-            "internalName": "EquipmentPants2",
-            "displayName": "Copper Platelegs"
+            "internalName": "EquipmentShirts39",
+            "displayName": "Emperor Sokutai Ho"
         }),
         new SlabItemBase(506, <SlabItemModel>{
             "order": 506,
-            "internalName": "EquipmentPants3",
-            "displayName": "Iron Platelegs"
+            "internalName": "EquipmentShirts41",
+            "displayName": "Prehistoric Parka"
         }),
         new SlabItemBase(507, <SlabItemModel>{
             "order": 507,
-            "internalName": "EquipmentPants4",
-            "displayName": "Gold Platelegs"
+            "internalName": "EquipmentPants1",
+            "displayName": "Torn Jeans"
         }),
         new SlabItemBase(508, <SlabItemModel>{
             "order": 508,
-            "internalName": "EquipmentPants17",
-            "displayName": "Amarok Hinds"
+            "internalName": "EquipmentPants2",
+            "displayName": "Copper Platelegs"
         }),
         new SlabItemBase(509, <SlabItemModel>{
             "order": 509,
-            "internalName": "EquipmentPants5",
-            "displayName": "Platinum Shins"
+            "internalName": "EquipmentPants3",
+            "displayName": "Iron Platelegs"
         }),
         new SlabItemBase(510, <SlabItemModel>{
             "order": 510,
-            "internalName": "EquipmentPants6",
-            "displayName": "Dementia Shins"
+            "internalName": "EquipmentPants4",
+            "displayName": "Gold Platelegs"
         }),
         new SlabItemBase(511, <SlabItemModel>{
             "order": 511,
-            "internalName": "EquipmentPants20",
-            "displayName": "Efaunt Hipilium"
+            "internalName": "EquipmentPants17",
+            "displayName": "Amarok Hinds"
         }),
         new SlabItemBase(512, <SlabItemModel>{
             "order": 512,
-            "internalName": "EquipmentPants21",
-            "displayName": "Void Imperium Shardshins"
+            "internalName": "EquipmentPants5",
+            "displayName": "Platinum Shins"
         }),
         new SlabItemBase(513, <SlabItemModel>{
             "order": 513,
-            "internalName": "EquipmentPants10",
-            "displayName": "Give Up On Life Pants"
+            "internalName": "EquipmentPants6",
+            "displayName": "Dementia Shins"
         }),
         new SlabItemBase(514, <SlabItemModel>{
             "order": 514,
-            "internalName": "EquipmentPants15",
-            "displayName": "Bleached Designer Wode Patch Pants"
+            "internalName": "EquipmentPants20",
+            "displayName": "Efaunt Hipilium"
         }),
         new SlabItemBase(515, <SlabItemModel>{
             "order": 515,
-            "internalName": "EquipmentPants16",
-            "displayName": "Adam's Leaf"
+            "internalName": "EquipmentPants21",
+            "displayName": "Void Imperium Shardshins"
         }),
         new SlabItemBase(516, <SlabItemModel>{
             "order": 516,
-            "internalName": "EquipmentPants18",
-            "displayName": "Dirty Coal Miner Baggy Soot Pants"
+            "internalName": "EquipmentPants10",
+            "displayName": "Give Up On Life Pants"
         }),
         new SlabItemBase(517, <SlabItemModel>{
             "order": 517,
-            "internalName": "EquipmentPants19",
-            "displayName": "Trimmed Rune Platelegs"
+            "internalName": "EquipmentPants15",
+            "displayName": "Bleached Designer Wode Patch Pants"
         }),
         new SlabItemBase(518, <SlabItemModel>{
             "order": 518,
-            "internalName": "EquipmentPants22",
-            "displayName": "Fishing Overalls"
+            "internalName": "EquipmentPants16",
+            "displayName": "Adam's Leaf"
         }),
         new SlabItemBase(519, <SlabItemModel>{
             "order": 519,
-            "internalName": "EquipmentPants23",
-            "displayName": "Bandito Pantaloon"
+            "internalName": "EquipmentPants18",
+            "displayName": "Dirty Coal Miner Baggy Soot Pants"
         }),
         new SlabItemBase(520, <SlabItemModel>{
             "order": 520,
-            "internalName": "EquipmentPants9",
-            "displayName": "Chizoar Scaled Leggings"
+            "internalName": "EquipmentPants19",
+            "displayName": "Trimmed Rune Platelegs"
         }),
         new SlabItemBase(521, <SlabItemModel>{
             "order": 521,
-            "internalName": "EquipmentPants24",
-            "displayName": "Lustre Scales"
+            "internalName": "EquipmentPants22",
+            "displayName": "Fishing Overalls"
         }),
         new SlabItemBase(522, <SlabItemModel>{
             "order": 522,
-            "internalName": "EquipmentPants25",
-            "displayName": "Diabolical Trimed Leg Guards"
+            "internalName": "EquipmentPants23",
+            "displayName": "Bandito Pantaloon"
         }),
         new SlabItemBase(523, <SlabItemModel>{
             "order": 523,
-            "internalName": "EquipmentPants8",
-            "displayName": "Twisted Scales"
+            "internalName": "EquipmentPants9",
+            "displayName": "Chizoar Scaled Leggings"
         }),
         new SlabItemBase(524, <SlabItemModel>{
             "order": 524,
-            "internalName": "EquipmentPants26",
-            "displayName": "Magma Core Battleskirt"
+            "internalName": "EquipmentPants24",
+            "displayName": "Lustre Scales"
         }),
         new SlabItemBase(525, <SlabItemModel>{
             "order": 525,
-            "internalName": "EquipmentPants27",
-            "displayName": "Spiked Leggings of the Divine"
+            "internalName": "EquipmentPants25",
+            "displayName": "Diabolical Trimed Leg Guards"
         }),
         new SlabItemBase(526, <SlabItemModel>{
             "order": 526,
-            "internalName": "EquipmentPants29",
-            "displayName": "Marbiglass Legplates"
+            "internalName": "EquipmentPants8",
+            "displayName": "Twisted Scales"
         }),
         new SlabItemBase(527, <SlabItemModel>{
             "order": 527,
-            "internalName": "EquipmentPants30",
-            "displayName": "Tatters of the Gods"
+            "internalName": "EquipmentPants26",
+            "displayName": "Magma Core Battleskirt"
         }),
         new SlabItemBase(528, <SlabItemModel>{
             "order": 528,
-            "internalName": "EquipmentPants31",
-            "displayName": "Emperor Zubon"
+            "internalName": "EquipmentPants27",
+            "displayName": "Spiked Leggings of the Divine"
         }),
         new SlabItemBase(529, <SlabItemModel>{
             "order": 529,
-            "internalName": "EquipmentPants32",
-            "displayName": "Prehistoric Pantaloons"
+            "internalName": "EquipmentPants29",
+            "displayName": "Marbiglass Legplates"
         }),
         new SlabItemBase(530, <SlabItemModel>{
             "order": 530,
-            "internalName": "EquipmentShoes1",
-            "displayName": "Copper Boots"
+            "internalName": "EquipmentPants30",
+            "displayName": "Tatters of the Gods"
         }),
         new SlabItemBase(531, <SlabItemModel>{
             "order": 531,
-            "internalName": "EquipmentShoes9",
-            "displayName": "Flip Flops"
+            "internalName": "EquipmentPants31",
+            "displayName": "Emperor Zubon"
         }),
         new SlabItemBase(532, <SlabItemModel>{
             "order": 532,
-            "internalName": "EquipmentShoes15",
-            "displayName": "Iron Boots"
+            "internalName": "EquipmentPants32",
+            "displayName": "Prehistoric Pantaloons"
         }),
         new SlabItemBase(533, <SlabItemModel>{
             "order": 533,
-            "internalName": "EquipmentShoes3",
-            "displayName": "Gold Boots"
+            "internalName": "EquipmentShoes1",
+            "displayName": "Copper Boots"
         }),
         new SlabItemBase(534, <SlabItemModel>{
             "order": 534,
-            "internalName": "EquipmentShoes20",
-            "displayName": "Amarok Paws"
+            "internalName": "EquipmentShoes9",
+            "displayName": "Flip Flops"
         }),
         new SlabItemBase(535, <SlabItemModel>{
             "order": 535,
-            "internalName": "EquipmentShoes4",
-            "displayName": "Platinum Boots"
+            "internalName": "EquipmentShoes15",
+            "displayName": "Iron Boots"
         }),
         new SlabItemBase(536, <SlabItemModel>{
             "order": 536,
-            "internalName": "EquipmentShoes5",
-            "displayName": "Dementia Boots"
+            "internalName": "EquipmentShoes3",
+            "displayName": "Gold Boots"
         }),
         new SlabItemBase(537, <SlabItemModel>{
             "order": 537,
-            "internalName": "EquipmentShoes21",
-            "displayName": "Efaunts Broken Ankles"
+            "internalName": "EquipmentShoes20",
+            "displayName": "Amarok Paws"
         }),
         new SlabItemBase(538, <SlabItemModel>{
             "order": 538,
-            "internalName": "EquipmentShoes22",
-            "displayName": "Void Imperium Kicks"
+            "internalName": "EquipmentShoes4",
+            "displayName": "Platinum Boots"
         }),
         new SlabItemBase(539, <SlabItemModel>{
             "order": 539,
-            "internalName": "EquipmentShoes7",
-            "displayName": "Goo Galoshes"
+            "internalName": "EquipmentShoes5",
+            "displayName": "Dementia Boots"
         }),
         new SlabItemBase(540, <SlabItemModel>{
             "order": 540,
-            "internalName": "EquipmentShoes16",
-            "displayName": "Cavern Trekkers"
+            "internalName": "EquipmentShoes21",
+            "displayName": "Efaunts Broken Ankles"
         }),
         new SlabItemBase(541, <SlabItemModel>{
             "order": 541,
-            "internalName": "EquipmentShoes17",
-            "displayName": "Logger Heels"
+            "internalName": "EquipmentShoes22",
+            "displayName": "Void Imperium Kicks"
         }),
         new SlabItemBase(542, <SlabItemModel>{
             "order": 542,
-            "internalName": "EquipmentShoes18",
-            "displayName": "Angler Boots"
+            "internalName": "EquipmentShoes7",
+            "displayName": "Goo Galoshes"
         }),
         new SlabItemBase(543, <SlabItemModel>{
             "order": 543,
-            "internalName": "EquipmentShoes19",
-            "displayName": "Bandito Boots"
+            "internalName": "EquipmentShoes16",
+            "displayName": "Cavern Trekkers"
         }),
         new SlabItemBase(544, <SlabItemModel>{
             "order": 544,
-            "internalName": "EquipmentShoes2",
-            "displayName": "Eyern Boots"
+            "internalName": "EquipmentShoes17",
+            "displayName": "Logger Heels"
         }),
         new SlabItemBase(545, <SlabItemModel>{
             "order": 545,
-            "internalName": "EquipmentShoes14",
-            "displayName": "Cauldrunners"
+            "internalName": "EquipmentShoes18",
+            "displayName": "Angler Boots"
         }),
         new SlabItemBase(546, <SlabItemModel>{
             "order": 546,
-            "internalName": "EquipmentShoes23",
-            "displayName": "Chizoar Walkers"
+            "internalName": "EquipmentShoes19",
+            "displayName": "Bandito Boots"
         }),
         new SlabItemBase(547, <SlabItemModel>{
             "order": 547,
-            "internalName": "EquipmentShoes26",
-            "displayName": "Rough Rockers"
+            "internalName": "EquipmentShoes2",
+            "displayName": "Eyern Boots"
         }),
         new SlabItemBase(548, <SlabItemModel>{
             "order": 548,
-            "internalName": "EquipmentShoes27",
-            "displayName": "Fiberous Footings"
+            "internalName": "EquipmentShoes14",
+            "displayName": "Cauldrunners"
         }),
         new SlabItemBase(549, <SlabItemModel>{
             "order": 549,
-            "internalName": "EquipmentShoes28",
-            "displayName": "Deep Sea Galoshes"
+            "internalName": "EquipmentShoes23",
+            "displayName": "Chizoar Walkers"
         }),
         new SlabItemBase(550, <SlabItemModel>{
             "order": 550,
-            "internalName": "EquipmentShoes29",
-            "displayName": "Spaggy Westerados"
+            "internalName": "EquipmentShoes26",
+            "displayName": "Rough Rockers"
         }),
         new SlabItemBase(551, <SlabItemModel>{
             "order": 551,
-            "internalName": "EquipmentShoes30",
-            "displayName": "Cooking Clogs"
+            "internalName": "EquipmentShoes27",
+            "displayName": "Fiberous Footings"
         }),
         new SlabItemBase(552, <SlabItemModel>{
             "order": 552,
-            "internalName": "EquipmentShoes31",
-            "displayName": "Chef Hat Shoes"
+            "internalName": "EquipmentShoes28",
+            "displayName": "Deep Sea Galoshes"
         }),
         new SlabItemBase(553, <SlabItemModel>{
             "order": 553,
-            "internalName": "EquipmentShoes32",
-            "displayName": "Laboratory Scrubs"
+            "internalName": "EquipmentShoes29",
+            "displayName": "Spaggy Westerados"
         }),
         new SlabItemBase(554, <SlabItemModel>{
             "order": 554,
-            "internalName": "EquipmentShoes33",
-            "displayName": "Sheek Scrubs"
+            "internalName": "EquipmentShoes30",
+            "displayName": "Cooking Clogs"
         }),
         new SlabItemBase(555, <SlabItemModel>{
             "order": 555,
-            "internalName": "EquipmentShoes39",
-            "displayName": "Divvy Slippers"
+            "internalName": "EquipmentShoes31",
+            "displayName": "Chef Hat Shoes"
         }),
         new SlabItemBase(556, <SlabItemModel>{
             "order": 556,
-            "internalName": "EquipmentShoes24",
-            "displayName": "Lustre Shieldshoe"
+            "internalName": "EquipmentShoes32",
+            "displayName": "Laboratory Scrubs"
         }),
         new SlabItemBase(557, <SlabItemModel>{
             "order": 557,
-            "internalName": "EquipmentShoes25",
-            "displayName": "Diabolical Toe Tips"
+            "internalName": "EquipmentShoes33",
+            "displayName": "Sheek Scrubs"
         }),
         new SlabItemBase(558, <SlabItemModel>{
             "order": 558,
-            "internalName": "EquipmentShoes34",
-            "displayName": "Soles of the Troll"
+            "internalName": "EquipmentShoes39",
+            "displayName": "Divvy Slippers"
         }),
         new SlabItemBase(559, <SlabItemModel>{
             "order": 559,
-            "internalName": "EquipmentShoes35",
-            "displayName": "Magma Core Lavarunners"
+            "internalName": "EquipmentShoes24",
+            "displayName": "Lustre Shieldshoe"
         }),
         new SlabItemBase(560, <SlabItemModel>{
             "order": 560,
-            "internalName": "EquipmentShoes36",
-            "displayName": "Devious Slippers of the Divine"
+            "internalName": "EquipmentShoes25",
+            "displayName": "Diabolical Toe Tips"
         }),
         new SlabItemBase(561, <SlabItemModel>{
             "order": 561,
-            "internalName": "EquipmentShoes37",
-            "displayName": "Marbiglass Soles"
+            "internalName": "EquipmentShoes34",
+            "displayName": "Soles of the Troll"
         }),
         new SlabItemBase(562, <SlabItemModel>{
             "order": 562,
-            "internalName": "EquipmentShoes38",
-            "displayName": "Drip of the Gods"
+            "internalName": "EquipmentShoes35",
+            "displayName": "Magma Core Lavarunners"
         }),
         new SlabItemBase(563, <SlabItemModel>{
             "order": 563,
-            "internalName": "EquipmentShoes40",
-            "displayName": "Emperor Geta"
+            "internalName": "EquipmentShoes36",
+            "displayName": "Devious Slippers of the Divine"
         }),
         new SlabItemBase(564, <SlabItemModel>{
             "order": 564,
-            "internalName": "EquipmentShoes41",
-            "displayName": "Prehistoric Bracers"
+            "internalName": "EquipmentShoes37",
+            "displayName": "Marbiglass Soles"
         }),
         new SlabItemBase(565, <SlabItemModel>{
             "order": 565,
-            "internalName": "EquipmentPendant9",
-            "displayName": "Little Wooden Katana"
+            "internalName": "EquipmentShoes38",
+            "displayName": "Drip of the Gods"
         }),
         new SlabItemBase(566, <SlabItemModel>{
             "order": 566,
-            "internalName": "EquipmentPendant32",
-            "displayName": "Slimy Necklace"
+            "internalName": "EquipmentShoes40",
+            "displayName": "Emperor Geta"
         }),
         new SlabItemBase(567, <SlabItemModel>{
             "order": 567,
-            "internalName": "EquipmentPendant10",
-            "displayName": "Sleek Shank"
+            "internalName": "EquipmentShoes41",
+            "displayName": "Prehistoric Bracers"
         }),
         new SlabItemBase(568, <SlabItemModel>{
             "order": 568,
-            "internalName": "EquipmentPendant11",
-            "displayName": "Carrot Horror"
+            "internalName": "EquipmentPendant9",
+            "displayName": "Little Wooden Katana"
         }),
         new SlabItemBase(569, <SlabItemModel>{
             "order": 569,
-            "internalName": "EquipmentPendant12",
-            "displayName": "Tarantulight"
+            "internalName": "EquipmentPendant32",
+            "displayName": "Slimy Necklace"
         }),
         new SlabItemBase(570, <SlabItemModel>{
             "order": 570,
-            "internalName": "EquipmentPendant14",
-            "displayName": "Fuscismatia"
+            "internalName": "EquipmentPendant10",
+            "displayName": "Sleek Shank"
         }),
         new SlabItemBase(571, <SlabItemModel>{
             "order": 571,
-            "internalName": "EquipmentPendant16",
-            "displayName": "Strung Bludgeon"
+            "internalName": "EquipmentPendant11",
+            "displayName": "Carrot Horror"
         }),
         new SlabItemBase(572, <SlabItemModel>{
             "order": 572,
-            "internalName": "EquipmentPendant17",
-            "displayName": "Chaotic Amarok Pendant"
+            "internalName": "EquipmentPendant12",
+            "displayName": "Tarantulight"
         }),
         new SlabItemBase(573, <SlabItemModel>{
             "order": 573,
-            "internalName": "EquipmentPendant18",
-            "displayName": "Strung Steamy"
+            "internalName": "EquipmentPendant14",
+            "displayName": "Fuscismatia"
         }),
         new SlabItemBase(574, <SlabItemModel>{
             "order": 574,
-            "internalName": "EquipmentPendant19",
-            "displayName": "Cedar Pendant"
+            "internalName": "EquipmentPendant16",
+            "displayName": "Strung Bludgeon"
         }),
         new SlabItemBase(575, <SlabItemModel>{
             "order": 575,
-            "internalName": "EquipmentPendant34",
-            "displayName": "Charred Pendant"
+            "internalName": "EquipmentPendant17",
+            "displayName": "Chaotic Amarok Pendant"
         }),
         new SlabItemBase(576, <SlabItemModel>{
             "order": 576,
-            "internalName": "EquipmentPendant20",
-            "displayName": "Fishhead Pendant"
+            "internalName": "EquipmentPendant18",
+            "displayName": "Strung Steamy"
         }),
         new SlabItemBase(577, <SlabItemModel>{
             "order": 577,
-            "internalName": "EquipmentPendant21",
-            "displayName": "Deathly Cluster Pendant"
+            "internalName": "EquipmentPendant19",
+            "displayName": "Cedar Pendant"
         }),
         new SlabItemBase(578, <SlabItemModel>{
             "order": 578,
-            "internalName": "EquipmentPendant22",
-            "displayName": "Hallowed Tail Pendant"
+            "internalName": "EquipmentPendant34",
+            "displayName": "Charred Pendant"
         }),
         new SlabItemBase(579, <SlabItemModel>{
             "order": 579,
-            "internalName": "EquipmentPendant23",
-            "displayName": "Persephones Bouquet"
+            "internalName": "EquipmentPendant20",
+            "displayName": "Fishhead Pendant"
         }),
         new SlabItemBase(580, <SlabItemModel>{
             "order": 580,
-            "internalName": "EquipmentPendant24",
-            "displayName": "Chizoars Blankie"
+            "internalName": "EquipmentPendant21",
+            "displayName": "Deathly Cluster Pendant"
         }),
         new SlabItemBase(581, <SlabItemModel>{
             "order": 581,
-            "internalName": "EquipmentPendant25",
-            "displayName": "Chizoars Caustic Scarf"
+            "internalName": "EquipmentPendant22",
+            "displayName": "Hallowed Tail Pendant"
         }),
         new SlabItemBase(582, <SlabItemModel>{
             "order": 582,
-            "internalName": "EquipmentPendant26",
-            "displayName": "Polished Bludgeon"
+            "internalName": "EquipmentPendant23",
+            "displayName": "Persephones Bouquet"
         }),
         new SlabItemBase(583, <SlabItemModel>{
             "order": 583,
-            "internalName": "EquipmentPendant27",
-            "displayName": "Skullfish Pendant"
+            "internalName": "EquipmentPendant24",
+            "displayName": "Chizoars Blankie"
         }),
         new SlabItemBase(584, <SlabItemModel>{
             "order": 584,
-            "internalName": "EquipmentPendant36",
-            "displayName": "Butterfly Pendant"
+            "internalName": "EquipmentPendant25",
+            "displayName": "Chizoars Caustic Scarf"
         }),
         new SlabItemBase(585, <SlabItemModel>{
             "order": 585,
-            "internalName": "EquipmentPendant28",
-            "displayName": "Crescent Moon Pendant"
+            "internalName": "EquipmentPendant26",
+            "displayName": "Polished Bludgeon"
         }),
         new SlabItemBase(586, <SlabItemModel>{
             "order": 586,
-            "internalName": "EquipmentPendant31",
-            "displayName": "Deathbloom Flower Pendant"
+            "internalName": "EquipmentPendant27",
+            "displayName": "Skullfish Pendant"
         }),
         new SlabItemBase(587, <SlabItemModel>{
             "order": 587,
-            "internalName": "EquipmentPendant29",
-            "displayName": "Strung Tooth of the Divine"
+            "internalName": "EquipmentPendant36",
+            "displayName": "Butterfly Pendant"
         }),
         new SlabItemBase(588, <SlabItemModel>{
             "order": 588,
-            "internalName": "EquipmentPendant30",
-            "displayName": "The Divine Scarf"
+            "internalName": "EquipmentPendant28",
+            "displayName": "Crescent Moon Pendant"
         }),
         new SlabItemBase(589, <SlabItemModel>{
             "order": 589,
-            "internalName": "EquipmentPendant33",
-            "displayName": "Emerald Bling Pendant"
+            "internalName": "EquipmentPendant31",
+            "displayName": "Deathbloom Flower Pendant"
         }),
         new SlabItemBase(590, <SlabItemModel>{
             "order": 590,
-            "internalName": "EquipmentPendant35",
-            "displayName": "Bramble of the Emperor"
+            "internalName": "EquipmentPendant29",
+            "displayName": "Strung Tooth of the Divine"
         }),
         new SlabItemBase(591, <SlabItemModel>{
             "order": 591,
-            "internalName": "EquipmentRings2",
-            "displayName": "Copper Band"
+            "internalName": "EquipmentPendant30",
+            "displayName": "The Divine Scarf"
         }),
         new SlabItemBase(592, <SlabItemModel>{
             "order": 592,
-            "internalName": "EquipmentRings3",
-            "displayName": "Steel Band"
+            "internalName": "EquipmentPendant33",
+            "displayName": "Emerald Bling Pendant"
         }),
         new SlabItemBase(593, <SlabItemModel>{
             "order": 593,
-            "internalName": "EquipmentRings6",
-            "displayName": "Death Wish"
+            "internalName": "EquipmentPendant35",
+            "displayName": "Bramble of the Emperor"
         }),
         new SlabItemBase(594, <SlabItemModel>{
             "order": 594,
-            "internalName": "EquipmentRings7",
-            "displayName": "Pugilist Demise"
+            "internalName": "EquipmentRings2",
+            "displayName": "Copper Band"
         }),
         new SlabItemBase(595, <SlabItemModel>{
             "order": 595,
-            "internalName": "EquipmentRings11",
-            "displayName": "Defenders Dignity"
+            "internalName": "EquipmentRings3",
+            "displayName": "Steel Band"
         }),
         new SlabItemBase(596, <SlabItemModel>{
             "order": 596,
-            "internalName": "EquipmentRings12",
-            "displayName": "Frisbee Ring"
+            "internalName": "EquipmentRings6",
+            "displayName": "Death Wish"
         }),
         new SlabItemBase(597, <SlabItemModel>{
             "order": 597,
-            "internalName": "EquipmentRings13",
-            "displayName": "Silver Stopwatch"
+            "internalName": "EquipmentRings7",
+            "displayName": "Pugilist Demise"
         }),
         new SlabItemBase(598, <SlabItemModel>{
             "order": 598,
-            "internalName": "EquipmentRings14",
-            "displayName": "Dooble Goopi"
+            "internalName": "EquipmentRings11",
+            "displayName": "Defenders Dignity"
         }),
         new SlabItemBase(599, <SlabItemModel>{
             "order": 599,
-            "internalName": "EquipmentRings15",
-            "displayName": "Sanic Ring"
+            "internalName": "EquipmentRings12",
+            "displayName": "Frisbee Ring"
         }),
         new SlabItemBase(600, <SlabItemModel>{
             "order": 600,
-            "internalName": "EquipmentRings16",
-            "displayName": "Efaunt Trunculus"
+            "internalName": "EquipmentRings13",
+            "displayName": "Silver Stopwatch"
         }),
         new SlabItemBase(601, <SlabItemModel>{
             "order": 601,
-            "internalName": "EquipmentRings21",
-            "displayName": "Elf Twist Ring"
+            "internalName": "EquipmentRings14",
+            "displayName": "Dooble Goopi"
         }),
         new SlabItemBase(602, <SlabItemModel>{
             "order": 602,
-            "internalName": "EquipmentRings20",
-            "displayName": "Rex Ring"
+            "internalName": "EquipmentRings15",
+            "displayName": "Sanic Ring"
         }),
         new SlabItemBase(603, <SlabItemModel>{
             "order": 603,
-            "internalName": "EquipmentRings19",
-            "displayName": "Bejeweled Ring"
+            "internalName": "EquipmentRings16",
+            "displayName": "Efaunt Trunculus"
         }),
         new SlabItemBase(604, <SlabItemModel>{
             "order": 604,
-            "internalName": "EquipmentRings38",
-            "displayName": "Starstrut Ring"
+            "internalName": "EquipmentRings21",
+            "displayName": "Elf Twist Ring"
         }),
         new SlabItemBase(605, <SlabItemModel>{
             "order": 605,
-            "internalName": "EquipmentRingsFishing1",
-            "displayName": "Shallow Watering"
+            "internalName": "EquipmentRings20",
+            "displayName": "Rex Ring"
         }),
         new SlabItemBase(606, <SlabItemModel>{
             "order": 606,
-            "internalName": "EquipmentRingsFishing2",
-            "displayName": "Oceanic Ring"
+            "internalName": "EquipmentRings19",
+            "displayName": "Bejeweled Ring"
         }),
         new SlabItemBase(607, <SlabItemModel>{
             "order": 607,
-            "internalName": "EquipmentRingsFishing3",
-            "displayName": "Deepwater Trench Ring"
+            "internalName": "EquipmentRings38",
+            "displayName": "Starstrut Ring"
         }),
         new SlabItemBase(608, <SlabItemModel>{
             "order": 608,
-            "internalName": "EquipmentRings22",
-            "displayName": "Tenacity Ring"
+            "internalName": "EquipmentRingsFishing1",
+            "displayName": "Shallow Watering"
         }),
         new SlabItemBase(609, <SlabItemModel>{
             "order": 609,
-            "internalName": "EquipmentRings18",
-            "displayName": "The Emperor's Opal"
+            "internalName": "EquipmentRingsFishing2",
+            "displayName": "Oceanic Ring"
         }),
         new SlabItemBase(610, <SlabItemModel>{
             "order": 610,
-            "internalName": "EquipmentRings36",
-            "displayName": "Demented Emperor Opal"
+            "internalName": "EquipmentRingsFishing3",
+            "displayName": "Deepwater Trench Ring"
         }),
         new SlabItemBase(611, <SlabItemModel>{
             "order": 611,
-            "internalName": "EquipmentRings23",
-            "displayName": "Neutron Ice Ring"
+            "internalName": "EquipmentRings22",
+            "displayName": "Tenacity Ring"
         }),
         new SlabItemBase(612, <SlabItemModel>{
             "order": 612,
-            "internalName": "EquipmentRings24",
-            "displayName": "Lab Ring"
+            "internalName": "EquipmentRings18",
+            "displayName": "The Emperor's Opal"
         }),
         new SlabItemBase(613, <SlabItemModel>{
             "order": 613,
-            "internalName": "EquipmentRings25",
-            "displayName": "Chef Ring"
+            "internalName": "EquipmentRings36",
+            "displayName": "Demented Emperor Opal"
         }),
         new SlabItemBase(614, <SlabItemModel>{
             "order": 614,
-            "internalName": "EquipmentRings26",
-            "displayName": "Serrated Rex Ring"
+            "internalName": "EquipmentRings23",
+            "displayName": "Neutron Ice Ring"
         }),
         new SlabItemBase(615, <SlabItemModel>{
             "order": 615,
-            "internalName": "EquipmentRings27",
-            "displayName": "Protectors Pride"
+            "internalName": "EquipmentRings24",
+            "displayName": "Lab Ring"
         }),
         new SlabItemBase(616, <SlabItemModel>{
             "order": 616,
-            "internalName": "EquipmentRings28",
-            "displayName": "Midnight Stopwatch"
+            "internalName": "EquipmentRings25",
+            "displayName": "Chef Ring"
         }),
         new SlabItemBase(617, <SlabItemModel>{
             "order": 617,
-            "internalName": "EquipmentRings29",
-            "displayName": "Dawn Stopwatch"
+            "internalName": "EquipmentRings26",
+            "displayName": "Serrated Rex Ring"
         }),
         new SlabItemBase(618, <SlabItemModel>{
             "order": 618,
-            "internalName": "EquipmentRings35",
-            "displayName": "Zero Point Stopwatch"
+            "internalName": "EquipmentRings27",
+            "displayName": "Protectors Pride"
         }),
         new SlabItemBase(619, <SlabItemModel>{
             "order": 619,
-            "internalName": "EquipmentRings30",
-            "displayName": "Souped Lab Ring"
+            "internalName": "EquipmentRings28",
+            "displayName": "Midnight Stopwatch"
         }),
         new SlabItemBase(620, <SlabItemModel>{
             "order": 620,
-            "internalName": "EquipmentRings33",
-            "displayName": "Dune Killer Ring"
+            "internalName": "EquipmentRings29",
+            "displayName": "Dawn Stopwatch"
         }),
         new SlabItemBase(621, <SlabItemModel>{
             "order": 621,
-            "internalName": "EquipmentRings31",
-            "displayName": "Tundra Killer Ring"
+            "internalName": "EquipmentRings35",
+            "displayName": "Zero Point Stopwatch"
         }),
         new SlabItemBase(622, <SlabItemModel>{
             "order": 622,
-            "internalName": "EquipmentRings32",
-            "displayName": "Nebula Killer Ring"
+            "internalName": "EquipmentRings30",
+            "displayName": "Souped Lab Ring"
         }),
         new SlabItemBase(623, <SlabItemModel>{
             "order": 623,
-            "internalName": "EquipmentRings34",
-            "displayName": "Magma Killer Ring"
+            "internalName": "EquipmentRings33",
+            "displayName": "Dune Killer Ring"
         }),
         new SlabItemBase(624, <SlabItemModel>{
             "order": 624,
-            "internalName": "EquipmentRings37",
-            "displayName": "Spirit Killer Ring"
+            "internalName": "EquipmentRings31",
+            "displayName": "Tundra Killer Ring"
         }),
         new SlabItemBase(625, <SlabItemModel>{
             "order": 625,
-            "internalName": "EquipmentRingsChat10",
-            "displayName": "Meteorite Ring"
+            "internalName": "EquipmentRings32",
+            "displayName": "Nebula Killer Ring"
         }),
         new SlabItemBase(626, <SlabItemModel>{
             "order": 626,
-            "internalName": "EquipmentRingsChat1",
-            "displayName": "Love Ring"
+            "internalName": "EquipmentRings34",
+            "displayName": "Magma Killer Ring"
         }),
         new SlabItemBase(627, <SlabItemModel>{
             "order": 627,
-            "internalName": "EquipmentRingsChat2",
-            "displayName": "Leafy Ring"
+            "internalName": "EquipmentRings37",
+            "displayName": "Spirit Killer Ring"
         }),
         new SlabItemBase(628, <SlabItemModel>{
             "order": 628,
-            "internalName": "EquipmentRingsChat3",
-            "displayName": "Wealth Ring"
+            "internalName": "EquipmentRingsChat10",
+            "displayName": "Meteorite Ring"
         }),
         new SlabItemBase(629, <SlabItemModel>{
             "order": 629,
-            "internalName": "EquipmentRingsChat4",
-            "displayName": "Bob Ring"
+            "internalName": "EquipmentRingsChat1",
+            "displayName": "Love Ring"
         }),
         new SlabItemBase(630, <SlabItemModel>{
             "order": 630,
-            "internalName": "EquipmentRingsChat5",
-            "displayName": "Bubble Ring"
+            "internalName": "EquipmentRingsChat2",
+            "displayName": "Leafy Ring"
         }),
         new SlabItemBase(631, <SlabItemModel>{
             "order": 631,
-            "internalName": "EquipmentRingsChat11",
-            "displayName": "Equinox Ring"
+            "internalName": "EquipmentRingsChat3",
+            "displayName": "Wealth Ring"
         }),
         new SlabItemBase(632, <SlabItemModel>{
             "order": 632,
-            "internalName": "EquipmentRingsChat9",
-            "displayName": "HONK Ring"
+            "internalName": "EquipmentRingsChat4",
+            "displayName": "Bob Ring"
         }),
         new SlabItemBase(633, <SlabItemModel>{
             "order": 633,
-            "internalName": "EquipmentRingsChat6",
-            "displayName": "Cthulu's Ring"
+            "internalName": "EquipmentRingsChat5",
+            "displayName": "Bubble Ring"
         }),
         new SlabItemBase(634, <SlabItemModel>{
             "order": 634,
-            "internalName": "EquipmentCape3",
-            "displayName": "Radiant Amarok Backstabber"
+            "internalName": "EquipmentRingsChat11",
+            "displayName": "Equinox Ring"
         }),
         new SlabItemBase(635, <SlabItemModel>{
             "order": 635,
-            "internalName": "EquipmentCape4",
-            "displayName": "Gilded Efaunt Dislodged Tusks"
+            "internalName": "EquipmentRingsChat9",
+            "displayName": "HONK Ring"
         }),
         new SlabItemBase(636, <SlabItemModel>{
             "order": 636,
-            "internalName": "EquipmentCape5",
-            "displayName": "Blighted Chizoar Shard Cape"
+            "internalName": "EquipmentRingsChat6",
+            "displayName": "Cthulu's Ring"
         }),
         new SlabItemBase(637, <SlabItemModel>{
             "order": 637,
-            "internalName": "EquipmentCape6",
-            "displayName": "Cascading Scaled Cape of Krieg"
+            "internalName": "EquipmentCape3",
+            "displayName": "Radiant Amarok Backstabber"
         }),
         new SlabItemBase(638, <SlabItemModel>{
             "order": 638,
-            "internalName": "EquipmentCape13",
-            "displayName": "Eternal Flames of The Divine"
+            "internalName": "EquipmentCape4",
+            "displayName": "Gilded Efaunt Dislodged Tusks"
         }),
         new SlabItemBase(639, <SlabItemModel>{
             "order": 639,
-            "internalName": "EquipmentCape17",
-            "displayName": "Gilded Emperor Wings"
+            "internalName": "EquipmentCape5",
+            "displayName": "Blighted Chizoar Shard Cape"
         }),
         new SlabItemBase(640, <SlabItemModel>{
             "order": 640,
-            "internalName": "EquipmentCape0",
-            "displayName": "Angel Wings"
+            "internalName": "EquipmentCape6",
+            "displayName": "Cascading Scaled Cape of Krieg"
         }),
         new SlabItemBase(641, <SlabItemModel>{
             "order": 641,
-            "internalName": "EquipmentCape2",
-            "displayName": "Easter Egg Backpack"
+            "internalName": "EquipmentCape13",
+            "displayName": "Eternal Flames of The Divine"
         }),
         new SlabItemBase(642, <SlabItemModel>{
             "order": 642,
-            "internalName": "EquipmentCape7",
-            "displayName": "Molten Cloak"
+            "internalName": "EquipmentCape17",
+            "displayName": "Gilded Emperor Wings"
         }),
         new SlabItemBase(643, <SlabItemModel>{
             "order": 643,
-            "internalName": "EquipmentCape8",
-            "displayName": "Giant Rose"
+            "internalName": "EquipmentCape0",
+            "displayName": "Angel Wings"
         }),
         new SlabItemBase(644, <SlabItemModel>{
             "order": 644,
-            "internalName": "EquipmentCape9",
-            "displayName": "Giant Violet"
+            "internalName": "EquipmentCape2",
+            "displayName": "Easter Egg Backpack"
         }),
         new SlabItemBase(645, <SlabItemModel>{
             "order": 645,
-            "internalName": "EquipmentCape10",
-            "displayName": "Giant Starflower"
+            "internalName": "EquipmentCape7",
+            "displayName": "Molten Cloak"
         }),
         new SlabItemBase(646, <SlabItemModel>{
             "order": 646,
-            "internalName": "EquipmentCape11",
-            "displayName": "Riftwalker Wings"
+            "internalName": "EquipmentCape8",
+            "displayName": "Giant Rose"
         }),
         new SlabItemBase(647, <SlabItemModel>{
             "order": 647,
-            "internalName": "EquipmentCape12",
-            "displayName": "Blooming Vine"
+            "internalName": "EquipmentCape9",
+            "displayName": "Giant Violet"
         }),
         new SlabItemBase(648, <SlabItemModel>{
             "order": 648,
-            "internalName": "EquipmentCape14",
-            "displayName": "Phoenix Wings"
+            "internalName": "EquipmentCape10",
+            "displayName": "Giant Starflower"
         }),
         new SlabItemBase(649, <SlabItemModel>{
             "order": 649,
-            "internalName": "EquipmentCape15",
-            "displayName": "Giant Nightshade"
+            "internalName": "EquipmentCape11",
+            "displayName": "Riftwalker Wings"
         }),
         new SlabItemBase(650, <SlabItemModel>{
             "order": 650,
-            "internalName": "EquipmentCape16",
-            "displayName": "Timeless Watch"
+            "internalName": "EquipmentCape12",
+            "displayName": "Blooming Vine"
         }),
         new SlabItemBase(651, <SlabItemModel>{
             "order": 651,
-            "internalName": "EquipmentCape18",
-            "displayName": "Chains of the Gilded Vaultguard"
+            "internalName": "EquipmentCape14",
+            "displayName": "Phoenix Wings"
         }),
         new SlabItemBase(652, <SlabItemModel>{
             "order": 652,
-            "internalName": "EquipmentCape19",
-            "displayName": "Dragonroll Mantlepiece"
+            "internalName": "EquipmentCape15",
+            "displayName": "Giant Nightshade"
         }),
         new SlabItemBase(653, <SlabItemModel>{
             "order": 653,
-            "internalName": "EquipmentCape20",
-            "displayName": "Beeg Egg"
+            "internalName": "EquipmentCape16",
+            "displayName": "Timeless Watch"
         }),
         new SlabItemBase(654, <SlabItemModel>{
             "order": 654,
-            "internalName": "EquipmentCape21",
-            "displayName": "Crystal Crescent"
+            "internalName": "EquipmentCape18",
+            "displayName": "Chains of the Gilded Vaultguard"
         }),
         new SlabItemBase(655, <SlabItemModel>{
             "order": 655,
-            "internalName": "EquipmentCape22",
-            "displayName": "Bladed Rucksack"
+            "internalName": "EquipmentCape19",
+            "displayName": "Dragonroll Mantlepiece"
         }),
         new SlabItemBase(656, <SlabItemModel>{
             "order": 656,
-            "internalName": "EquipmentKeychain0",
-            "displayName": "Simple Key Chain"
+            "internalName": "EquipmentCape20",
+            "displayName": "Beeg Egg"
         }),
         new SlabItemBase(657, <SlabItemModel>{
             "order": 657,
-            "internalName": "EquipmentKeychain1",
-            "displayName": "Leafy Chain"
+            "internalName": "EquipmentCape21",
+            "displayName": "Crystal Crescent"
         }),
         new SlabItemBase(658, <SlabItemModel>{
             "order": 658,
-            "internalName": "EquipmentKeychain2",
-            "displayName": "Red Sneaker Chain"
+            "internalName": "EquipmentCape22",
+            "displayName": "Bladed Rucksack"
         }),
         new SlabItemBase(659, <SlabItemModel>{
             "order": 659,
-            "internalName": "EquipmentKeychain3",
-            "displayName": "Wartooth Chain"
+            "internalName": "EquipmentKeychain0",
+            "displayName": "Simple Key Chain"
         }),
         new SlabItemBase(660, <SlabItemModel>{
             "order": 660,
-            "internalName": "EquipmentKeychain4",
-            "displayName": "8 Ball Chain"
+            "internalName": "EquipmentKeychain1",
+            "displayName": "Leafy Chain"
         }),
         new SlabItemBase(661, <SlabItemModel>{
             "order": 661,
-            "internalName": "EquipmentKeychain5",
-            "displayName": "Piggy Chain"
+            "internalName": "EquipmentKeychain2",
+            "displayName": "Red Sneaker Chain"
         }),
         new SlabItemBase(662, <SlabItemModel>{
             "order": 662,
-            "internalName": "EquipmentKeychain6",
-            "displayName": "Dumbphone Chain"
+            "internalName": "EquipmentKeychain3",
+            "displayName": "Wartooth Chain"
         }),
         new SlabItemBase(663, <SlabItemModel>{
             "order": 663,
-            "internalName": "EquipmentKeychain7",
-            "displayName": "Horn Chain"
+            "internalName": "EquipmentKeychain4",
+            "displayName": "8 Ball Chain"
         }),
         new SlabItemBase(664, <SlabItemModel>{
             "order": 664,
-            "internalName": "EquipmentKeychain8",
-            "displayName": "Rustic Key Chain"
+            "internalName": "EquipmentKeychain5",
+            "displayName": "Piggy Chain"
         }),
         new SlabItemBase(665, <SlabItemModel>{
             "order": 665,
-            "internalName": "EquipmentKeychain9",
-            "displayName": "Taco Chain"
+            "internalName": "EquipmentKeychain6",
+            "displayName": "Dumbphone Chain"
         }),
         new SlabItemBase(666, <SlabItemModel>{
             "order": 666,
-            "internalName": "EquipmentKeychain10",
-            "displayName": "Cactus Chain"
+            "internalName": "EquipmentKeychain7",
+            "displayName": "Horn Chain"
         }),
         new SlabItemBase(667, <SlabItemModel>{
             "order": 667,
-            "internalName": "EquipmentKeychain11",
-            "displayName": "Relic Chain"
+            "internalName": "EquipmentKeychain8",
+            "displayName": "Rustic Key Chain"
         }),
         new SlabItemBase(668, <SlabItemModel>{
             "order": 668,
-            "internalName": "EquipmentKeychain12",
-            "displayName": "Balloon Dog Chain"
+            "internalName": "EquipmentKeychain9",
+            "displayName": "Taco Chain"
         }),
         new SlabItemBase(669, <SlabItemModel>{
             "order": 669,
-            "internalName": "EquipmentKeychain13",
-            "displayName": "Frozen Tart Chain"
+            "internalName": "EquipmentKeychain10",
+            "displayName": "Cactus Chain"
         }),
         new SlabItemBase(670, <SlabItemModel>{
             "order": 670,
-            "internalName": "EquipmentKeychain14",
-            "displayName": "Whatamelon Chain"
+            "internalName": "EquipmentKeychain11",
+            "displayName": "Relic Chain"
         }),
         new SlabItemBase(671, <SlabItemModel>{
             "order": 671,
-            "internalName": "EquipmentKeychain15",
-            "displayName": "9 Ball Chain"
+            "internalName": "EquipmentKeychain12",
+            "displayName": "Balloon Dog Chain"
         }),
         new SlabItemBase(672, <SlabItemModel>{
             "order": 672,
-            "internalName": "EquipmentKeychain16",
-            "displayName": "Pincer Hand Chain"
+            "internalName": "EquipmentKeychain13",
+            "displayName": "Frozen Tart Chain"
         }),
         new SlabItemBase(673, <SlabItemModel>{
             "order": 673,
-            "internalName": "EquipmentKeychain17",
-            "displayName": "Gilded Key Chain"
+            "internalName": "EquipmentKeychain14",
+            "displayName": "Whatamelon Chain"
         }),
         new SlabItemBase(674, <SlabItemModel>{
             "order": 674,
-            "internalName": "EquipmentKeychain18",
-            "displayName": "Sushi Chain"
+            "internalName": "EquipmentKeychain15",
+            "displayName": "9 Ball Chain"
         }),
         new SlabItemBase(675, <SlabItemModel>{
             "order": 675,
-            "internalName": "EquipmentKeychain19",
-            "displayName": "Time Candy Chain"
+            "internalName": "EquipmentKeychain16",
+            "displayName": "Pincer Hand Chain"
         }),
         new SlabItemBase(676, <SlabItemModel>{
             "order": 676,
-            "internalName": "EquipmentKeychain20",
-            "displayName": "Star Blobulyte Galaxy Chain"
+            "internalName": "EquipmentKeychain17",
+            "displayName": "Gilded Key Chain"
         }),
         new SlabItemBase(677, <SlabItemModel>{
             "order": 677,
-            "internalName": "EquipmentKeychain21",
-            "displayName": "Mmm Donut Chain"
+            "internalName": "EquipmentKeychain18",
+            "displayName": "Sushi Chain"
         }),
         new SlabItemBase(678, <SlabItemModel>{
             "order": 678,
-            "internalName": "EquipmentKeychain22",
-            "displayName": "Negative 7 Chain"
+            "internalName": "EquipmentKeychain19",
+            "displayName": "Time Candy Chain"
         }),
         new SlabItemBase(679, <SlabItemModel>{
             "order": 679,
-            "internalName": "EquipmentKeychain23",
-            "displayName": "Diamond Honker Chain"
+            "internalName": "EquipmentKeychain20",
+            "displayName": "Star Blobulyte Galaxy Chain"
         }),
         new SlabItemBase(680, <SlabItemModel>{
             "order": 680,
-            "internalName": "EquipmentKeychain24",
-            "displayName": "BobGoldPickle Chain"
+            "internalName": "EquipmentKeychain21",
+            "displayName": "Mmm Donut Chain"
         }),
         new SlabItemBase(681, <SlabItemModel>{
             "order": 681,
-            "internalName": "EquipmentKeychain25",
-            "displayName": "Eye Owe Ess Chain"
+            "internalName": "EquipmentKeychain22",
+            "displayName": "Negative 7 Chain"
         }),
         new SlabItemBase(682, <SlabItemModel>{
             "order": 682,
-            "internalName": "EquipmentKeychain26",
-            "displayName": "Key to Desert Chain"
+            "internalName": "EquipmentKeychain23",
+            "displayName": "Diamond Honker Chain"
         }),
         new SlabItemBase(683, <SlabItemModel>{
             "order": 683,
-            "internalName": "EquipmentKeychain27",
-            "displayName": "Key to Mountains Chain"
+            "internalName": "EquipmentKeychain24",
+            "displayName": "BobGoldPickle Chain"
         }),
         new SlabItemBase(684, <SlabItemModel>{
             "order": 684,
-            "internalName": "EquipmentKeychain28",
-            "displayName": "Key to Purgatory Chain"
+            "internalName": "EquipmentKeychain25",
+            "displayName": "Eye Owe Ess Chain"
         }),
         new SlabItemBase(685, <SlabItemModel>{
             "order": 685,
-            "internalName": "EquipmentKeychain29",
-            "displayName": "Spiritlord Horn Chain"
+            "internalName": "EquipmentKeychain26",
+            "displayName": "Key to Desert Chain"
         }),
         new SlabItemBase(686, <SlabItemModel>{
             "order": 686,
-            "internalName": "Trophy1",
-            "displayName": "King of Food"
+            "internalName": "EquipmentKeychain27",
+            "displayName": "Key to Mountains Chain"
         }),
         new SlabItemBase(687, <SlabItemModel>{
             "order": 687,
-            "internalName": "Trophy2",
-            "displayName": "Lucky Lad"
+            "internalName": "EquipmentKeychain28",
+            "displayName": "Key to Purgatory Chain"
         }),
         new SlabItemBase(688, <SlabItemModel>{
             "order": 688,
-            "internalName": "Trophy3",
-            "displayName": "Club Member"
+            "internalName": "EquipmentKeychain29",
+            "displayName": "Spiritlord Horn Chain"
         }),
         new SlabItemBase(689, <SlabItemModel>{
             "order": 689,
-            "internalName": "Trophy5",
-            "displayName": "Dice Dynamo"
+            "internalName": "Trophy1",
+            "displayName": "King of Food"
         }),
         new SlabItemBase(690, <SlabItemModel>{
             "order": 690,
-            "internalName": "Trophy6",
-            "displayName": "Blunder Hero"
+            "internalName": "Trophy2",
+            "displayName": "Lucky Lad"
         }),
         new SlabItemBase(691, <SlabItemModel>{
             "order": 691,
-            "internalName": "Trophy7",
-            "displayName": "Original Gamer"
+            "internalName": "Trophy3",
+            "displayName": "Club Member"
         }),
         new SlabItemBase(692, <SlabItemModel>{
             "order": 692,
-            "internalName": "Trophy8",
-            "displayName": "Trailblazer"
+            "internalName": "Trophy5",
+            "displayName": "Dice Dynamo"
         }),
         new SlabItemBase(693, <SlabItemModel>{
             "order": 693,
-            "internalName": "Trophy9",
-            "displayName": "Ultra Unboxer"
+            "internalName": "Trophy6",
+            "displayName": "Blunder Hero"
         }),
         new SlabItemBase(694, <SlabItemModel>{
             "order": 694,
-            "internalName": "Trophy10",
-            "displayName": "Critter Baron"
+            "internalName": "Trophy7",
+            "displayName": "Original Gamer"
         }),
         new SlabItemBase(695, <SlabItemModel>{
             "order": 695,
-            "internalName": "Trophy11",
-            "displayName": "YumYum Sheriff"
+            "internalName": "Trophy8",
+            "displayName": "Trailblazer"
         }),
         new SlabItemBase(696, <SlabItemModel>{
             "order": 696,
-            "internalName": "Trophy12",
-            "displayName": "Megalodon"
+            "internalName": "Trophy9",
+            "displayName": "Ultra Unboxer"
         }),
         new SlabItemBase(697, <SlabItemModel>{
             "order": 697,
-            "internalName": "Trophy13",
-            "displayName": "Club Maestro"
+            "internalName": "Trophy10",
+            "displayName": "Critter Baron"
         }),
         new SlabItemBase(698, <SlabItemModel>{
             "order": 698,
-            "internalName": "Trophy14",
-            "displayName": "Beach Bro"
+            "internalName": "Trophy11",
+            "displayName": "YumYum Sheriff"
         }),
         new SlabItemBase(699, <SlabItemModel>{
             "order": 699,
-            "internalName": "Trophy15",
-            "displayName": "Frost Prince"
+            "internalName": "Trophy12",
+            "displayName": "Megalodon"
         }),
         new SlabItemBase(700, <SlabItemModel>{
             "order": 700,
-            "internalName": "Trophy16",
-            "displayName": "Idle Skiller"
+            "internalName": "Trophy13",
+            "displayName": "Club Maestro"
         }),
         new SlabItemBase(701, <SlabItemModel>{
             "order": 701,
-            "internalName": "Trophy17",
-            "displayName": "One of the Divine"
+            "internalName": "Trophy14",
+            "displayName": "Beach Bro"
         }),
         new SlabItemBase(702, <SlabItemModel>{
             "order": 702,
-            "internalName": "Trophy18",
-            "displayName": "Master of Nothing"
+            "internalName": "Trophy15",
+            "displayName": "Frost Prince"
         }),
         new SlabItemBase(703, <SlabItemModel>{
             "order": 703,
-            "internalName": "Trophy19",
-            "displayName": "Nebula Royal"
+            "internalName": "Trophy16",
+            "displayName": "Idle Skiller"
         }),
         new SlabItemBase(704, <SlabItemModel>{
             "order": 704,
-            "internalName": "Trophy20",
-            "displayName": "Luckier Lad"
+            "internalName": "Trophy17",
+            "displayName": "One of the Divine"
         }),
         new SlabItemBase(705, <SlabItemModel>{
             "order": 705,
-            "internalName": "Trophy21",
-            "displayName": "Baller"
+            "internalName": "Trophy18",
+            "displayName": "Master of Nothing"
         }),
         new SlabItemBase(706, <SlabItemModel>{
             "order": 706,
-            "internalName": "Trophy22",
-            "displayName": "Gladiator"
+            "internalName": "Trophy19",
+            "displayName": "Nebula Royal"
         }),
         new SlabItemBase(707, <SlabItemModel>{
             "order": 707,
-            "internalName": "Trophy23",
-            "displayName": "Heroic Spirit"
+            "internalName": "Trophy20",
+            "displayName": "Luckier Lad"
         }),
         new SlabItemBase(708, <SlabItemModel>{
             "order": 708,
-            "internalName": "Trophy24",
-            "displayName": "Nine Dart Finish"
+            "internalName": "Trophy21",
+            "displayName": "Baller"
         }),
         new SlabItemBase(709, <SlabItemModel>{
             "order": 709,
-            "internalName": "Trophy25",
-            "displayName": "Luckiest Lad"
+            "internalName": "Trophy22",
+            "displayName": "Gladiator"
         }),
         new SlabItemBase(710, <SlabItemModel>{
             "order": 710,
-            "internalName": "EquipmentNametag1",
-            "displayName": "Riftwalker Nametag"
+            "internalName": "Trophy23",
+            "displayName": "Heroic Spirit"
         }),
         new SlabItemBase(711, <SlabItemModel>{
             "order": 711,
-            "internalName": "EquipmentNametag3",
-            "displayName": "Balling Nametag"
+            "internalName": "Trophy24",
+            "displayName": "Nine Dart Finish"
         }),
         new SlabItemBase(712, <SlabItemModel>{
             "order": 712,
-            "internalName": "EquipmentNametag4",
-            "displayName": "Vman Nametag"
+            "internalName": "Trophy25",
+            "displayName": "Luckiest Lad"
         }),
         new SlabItemBase(713, <SlabItemModel>{
             "order": 713,
-            "internalName": "EquipmentNametag5",
-            "displayName": "Spring Flowers Nametag"
+            "internalName": "EquipmentNametag1",
+            "displayName": "Riftwalker Nametag"
         }),
         new SlabItemBase(714, <SlabItemModel>{
             "order": 714,
-            "internalName": "EquipmentNametag6b",
-            "displayName": "Trash Tuna Nametag"
+            "internalName": "EquipmentNametag3",
+            "displayName": "Balling Nametag"
         }),
         new SlabItemBase(715, <SlabItemModel>{
             "order": 715,
-            "internalName": "EquipmentNametag7",
-            "displayName": "Island Adventurer Nametag"
+            "internalName": "EquipmentNametag4",
+            "displayName": "Vman Nametag"
         }),
         new SlabItemBase(716, <SlabItemModel>{
             "order": 716,
-            "internalName": "EquipmentNametag8",
-            "displayName": "Summer Shovel Nametag"
+            "internalName": "EquipmentNametag5",
+            "displayName": "Spring Flowers Nametag"
         }),
         new SlabItemBase(717, <SlabItemModel>{
             "order": 717,
-            "internalName": "EquipmentNametag9",
-            "displayName": "Falloween Nametag"
+            "internalName": "EquipmentNametag6b",
+            "displayName": "Trash Tuna Nametag"
         }),
         new SlabItemBase(718, <SlabItemModel>{
             "order": 718,
-            "internalName": "EquipmentNametag10",
-            "displayName": "3rd Anniversary IdleOn Nametag"
+            "internalName": "EquipmentNametag7",
+            "displayName": "Island Adventurer Nametag"
         }),
         new SlabItemBase(719, <SlabItemModel>{
             "order": 719,
-            "internalName": "EquipmentNametag11",
-            "displayName": "Nightshade Nametag"
+            "internalName": "EquipmentNametag8",
+            "displayName": "Summer Shovel Nametag"
         }),
         new SlabItemBase(720, <SlabItemModel>{
             "order": 720,
-            "internalName": "EquipmentNametag12",
-            "displayName": "Megafeather Nametag"
+            "internalName": "EquipmentNametag9",
+            "displayName": "Falloween Nametag"
         }),
         new SlabItemBase(721, <SlabItemModel>{
             "order": 721,
-            "internalName": "EquipmentNametag13",
-            "displayName": "Timeless Nametag"
+            "internalName": "EquipmentNametag10",
+            "displayName": "3rd Anniversary IdleOn Nametag"
         }),
         new SlabItemBase(722, <SlabItemModel>{
             "order": 722,
-            "internalName": "EquipmentNametag14",
-            "displayName": "Snowflake Nametag"
+            "internalName": "EquipmentNametag11",
+            "displayName": "Nightshade Nametag"
         }),
         new SlabItemBase(723, <SlabItemModel>{
             "order": 723,
-            "internalName": "EquipmentNametag15",
-            "displayName": "Frostyman Nametag"
+            "internalName": "EquipmentNametag12",
+            "displayName": "Megafeather Nametag"
         }),
         new SlabItemBase(724, <SlabItemModel>{
             "order": 724,
-            "internalName": "EquipmentNametag16",
-            "displayName": "Lovely Day Nametag"
+            "internalName": "EquipmentNametag13",
+            "displayName": "Timeless Nametag"
         }),
         new SlabItemBase(725, <SlabItemModel>{
             "order": 725,
-            "internalName": "EquipmentNametag17",
-            "displayName": "Spectacular 4th Year Nametag"
+            "internalName": "EquipmentNametag14",
+            "displayName": "Snowflake Nametag"
         }),
         new SlabItemBase(726, <SlabItemModel>{
             "order": 726,
-            "internalName": "EquipmentNametag18",
-            "displayName": "4th Anniversary IdleOn Nametag"
+            "internalName": "EquipmentNametag15",
+            "displayName": "Frostyman Nametag"
         }),
         new SlabItemBase(727, <SlabItemModel>{
             "order": 727,
-            "internalName": "EquipmentNametag19",
-            "displayName": "Aethermoon Nametag"
+            "internalName": "EquipmentNametag16",
+            "displayName": "Lovely Day Nametag"
         }),
         new SlabItemBase(728, <SlabItemModel>{
             "order": 728,
-            "internalName": "EquipmentNametag20",
-            "displayName": "Deadbones Nametag"
+            "internalName": "EquipmentNametag17",
+            "displayName": "Spectacular 4th Year Nametag"
         }),
         new SlabItemBase(729, <SlabItemModel>{
             "order": 729,
-            "internalName": "EquipmentNametag21",
-            "displayName": "Treasure Nametag"
+            "internalName": "EquipmentNametag18",
+            "displayName": "4th Anniversary IdleOn Nametag"
         }),
         new SlabItemBase(730, <SlabItemModel>{
             "order": 730,
-            "internalName": "EquipmentNametag22",
-            "displayName": "Tome Apprentice Nametag"
+            "internalName": "EquipmentNametag19",
+            "displayName": "Aethermoon Nametag"
         }),
         new SlabItemBase(731, <SlabItemModel>{
             "order": 731,
-            "internalName": "EquipmentNametag23",
-            "displayName": "Tome Journeyman Nametag"
+            "internalName": "EquipmentNametag20",
+            "displayName": "Deadbones Nametag"
         }),
         new SlabItemBase(732, <SlabItemModel>{
             "order": 732,
-            "internalName": "EquipmentNametag24",
-            "displayName": "Tome Expert Nametag"
+            "internalName": "EquipmentNametag21",
+            "displayName": "Treasure Nametag"
         }),
         new SlabItemBase(733, <SlabItemModel>{
             "order": 733,
-            "internalName": "EquipmentNametag25",
-            "displayName": "Tome Elite Nametag"
+            "internalName": "EquipmentNametag22",
+            "displayName": "Tome Apprentice Nametag"
         }),
         new SlabItemBase(734, <SlabItemModel>{
             "order": 734,
-            "internalName": "EquipmentNametag26",
-            "displayName": "Tome Pro Nametag"
+            "internalName": "EquipmentNametag23",
+            "displayName": "Tome Journeyman Nametag"
         }),
         new SlabItemBase(735, <SlabItemModel>{
             "order": 735,
-            "internalName": "EquipmentNametag27",
-            "displayName": "Tome Master Nametag"
+            "internalName": "EquipmentNametag24",
+            "displayName": "Tome Expert Nametag"
         }),
         new SlabItemBase(736, <SlabItemModel>{
             "order": 736,
-            "internalName": "EquipmentNametag28",
-            "displayName": "Tome Legend Nametag"
+            "internalName": "EquipmentNametag25",
+            "displayName": "Tome Elite Nametag"
         }),
         new SlabItemBase(737, <SlabItemModel>{
             "order": 737,
-            "internalName": "EquipmentNametagReplica43",
-            "displayName": "Tome Immortal Nametag"
+            "internalName": "EquipmentNametag26",
+            "displayName": "Tome Pro Nametag"
         }),
         new SlabItemBase(738, <SlabItemModel>{
             "order": 738,
-            "internalName": "EquipmentNametag29",
-            "displayName": "Reliquarium Nametag"
+            "internalName": "EquipmentNametag27",
+            "displayName": "Tome Master Nametag"
         }),
         new SlabItemBase(739, <SlabItemModel>{
             "order": 739,
-            "internalName": "EquipmentNametag30",
-            "displayName": "Cropfall Nametag"
+            "internalName": "EquipmentNametag28",
+            "displayName": "Tome Legend Nametag"
         }),
         new SlabItemBase(740, <SlabItemModel>{
             "order": 740,
-            "internalName": "EquipmentNametag31",
-            "displayName": "Gingerbread Nametag"
+            "internalName": "EquipmentNametag29",
+            "displayName": "Reliquarium Nametag"
         }),
         new SlabItemBase(741, <SlabItemModel>{
             "order": 741,
-            "internalName": "EquipmentNametag32",
-            "displayName": "Sweet Chocolate Nametag"
+            "internalName": "EquipmentNametag30",
+            "displayName": "Cropfall Nametag"
         }),
         new SlabItemBase(742, <SlabItemModel>{
             "order": 742,
-            "internalName": "EquipmentNametag33",
-            "displayName": "Pot of Gold Nametag"
+            "internalName": "EquipmentNametag31",
+            "displayName": "Gingerbread Nametag"
         }),
         new SlabItemBase(743, <SlabItemModel>{
             "order": 743,
-            "internalName": "EquipmentNametag34",
-            "displayName": "Emerald Nametag"
+            "internalName": "EquipmentNametag32",
+            "displayName": "Sweet Chocolate Nametag"
         }),
         new SlabItemBase(744, <SlabItemModel>{
             "order": 744,
-            "internalName": "EquipmentNametag35",
-            "displayName": "5th Anniversary IdleOn Nametag"
+            "internalName": "EquipmentNametag33",
+            "displayName": "Pot of Gold Nametag"
         }),
         new SlabItemBase(745, <SlabItemModel>{
             "order": 745,
-            "internalName": "EquipmentNametag36",
-            "displayName": "Wonderful 5th Year Nametag"
+            "internalName": "EquipmentNametag34",
+            "displayName": "Emerald Nametag"
         }),
         new SlabItemBase(746, <SlabItemModel>{
             "order": 746,
-            "internalName": "EquipmentNametag37",
-            "displayName": "Grand Egg Nametag"
+            "internalName": "EquipmentNametag35",
+            "displayName": "5th Anniversary IdleOn Nametag"
         }),
         new SlabItemBase(747, <SlabItemModel>{
             "order": 747,
-            "internalName": "EquipmentNametag41",
-            "displayName": "All That Glitters Nametag"
+            "internalName": "EquipmentNametag36",
+            "displayName": "Wonderful 5th Year Nametag"
         }),
         new SlabItemBase(748, <SlabItemModel>{
             "order": 748,
-            "internalName": "EquipmentNametag42",
-            "displayName": "Singed Nametag"
+            "internalName": "EquipmentNametag37",
+            "displayName": "Grand Egg Nametag"
         }),
         new SlabItemBase(749, <SlabItemModel>{
             "order": 749,
-            "internalName": "EquipmentGown1",
-            "displayName": "Cobalt Robe"
+            "internalName": "EquipmentNametag41",
+            "displayName": "All That Glitters Nametag"
         }),
         new SlabItemBase(750, <SlabItemModel>{
             "order": 750,
-            "internalName": "EquipmentGown2",
-            "displayName": "Abyssal Robe"
+            "internalName": "EquipmentNametag42",
+            "displayName": "Singed Nametag"
         }),
         new SlabItemBase(751, <SlabItemModel>{
             "order": 751,
-            "internalName": "EquipmentGown3",
-            "displayName": "Evergreen Robe"
+            "internalName": "EquipmentNametag44",
+            "displayName": "Spooky Scary Nametag"
         }),
         new SlabItemBase(752, <SlabItemModel>{
             "order": 752,
-            "internalName": "EquipmentGown4",
-            "displayName": "Silkshard Robe"
+            "internalName": "EquipmentGown1",
+            "displayName": "Cobalt Robe"
         }),
         new SlabItemBase(753, <SlabItemModel>{
             "order": 753,
-            "internalName": "EquipmentGown5",
-            "displayName": "Corsair Uniform"
+            "internalName": "EquipmentGown2",
+            "displayName": "Abyssal Robe"
         }),
         new SlabItemBase(754, <SlabItemModel>{
             "order": 754,
-            "internalName": "EquipmentGown6",
-            "displayName": "Bulwark Armor"
+            "internalName": "EquipmentGown3",
+            "displayName": "Evergreen Robe"
         }),
         new SlabItemBase(755, <SlabItemModel>{
             "order": 755,
-            "internalName": "EquipmentGown7",
-            "displayName": "Time Traveler Outfit"
+            "internalName": "EquipmentGown4",
+            "displayName": "Silkshard Robe"
         }),
         new SlabItemBase(756, <SlabItemModel>{
             "order": 756,
-            "internalName": "EquipmentGown8",
-            "displayName": "Arctic Furcoat"
+            "internalName": "EquipmentGown5",
+            "displayName": "Corsair Uniform"
         }),
         new SlabItemBase(757, <SlabItemModel>{
             "order": 757,
-            "internalName": "EquipmentGown9",
-            "displayName": "Celebration Gown"
+            "internalName": "EquipmentGown6",
+            "displayName": "Bulwark Armor"
         }),
         new SlabItemBase(758, <SlabItemModel>{
             "order": 758,
-            "internalName": "EquipmentTools1",
-            "displayName": "Junk Pickaxe"
+            "internalName": "EquipmentGown7",
+            "displayName": "Time Traveler Outfit"
         }),
         new SlabItemBase(759, <SlabItemModel>{
             "order": 759,
-            "internalName": "EquipmentTools2",
-            "displayName": "Copper Pickaxe"
+            "internalName": "EquipmentGown8",
+            "displayName": "Arctic Furcoat"
         }),
         new SlabItemBase(760, <SlabItemModel>{
             "order": 760,
-            "internalName": "EquipmentTools3",
-            "displayName": "Iron Pickaxe"
+            "internalName": "EquipmentGown9",
+            "displayName": "Celebration Gown"
         }),
         new SlabItemBase(761, <SlabItemModel>{
             "order": 761,
-            "internalName": "EquipmentTools5",
-            "displayName": "Gold Pickaxe"
+            "internalName": "EquipmentTools1",
+            "displayName": "Junk Pickaxe"
         }),
         new SlabItemBase(762, <SlabItemModel>{
             "order": 762,
-            "internalName": "EquipmentTools6",
-            "displayName": "Platinum Pickaxe"
+            "internalName": "EquipmentTools2",
+            "displayName": "Copper Pickaxe"
         }),
         new SlabItemBase(763, <SlabItemModel>{
             "order": 763,
-            "internalName": "EquipmentTools7",
-            "displayName": "Dementia Pickaxe"
+            "internalName": "EquipmentTools3",
+            "displayName": "Iron Pickaxe"
         }),
         new SlabItemBase(764, <SlabItemModel>{
             "order": 764,
-            "internalName": "EquipmentTools11",
-            "displayName": "Void Imperium Pik"
+            "internalName": "EquipmentTools5",
+            "displayName": "Gold Pickaxe"
         }),
         new SlabItemBase(765, <SlabItemModel>{
             "order": 765,
-            "internalName": "EquipmentTools8",
-            "displayName": "Lustre Pickaxe"
+            "internalName": "EquipmentTools6",
+            "displayName": "Platinum Pickaxe"
         }),
         new SlabItemBase(766, <SlabItemModel>{
             "order": 766,
-            "internalName": "EquipmentTools12",
-            "displayName": "Starfire Pickaxe"
+            "internalName": "EquipmentTools7",
+            "displayName": "Dementia Pickaxe"
         }),
         new SlabItemBase(767, <SlabItemModel>{
             "order": 767,
-            "internalName": "EquipmentTools9",
-            "displayName": "Dreadlo Pickolo"
+            "internalName": "EquipmentTools11",
+            "displayName": "Void Imperium Pik"
         }),
         new SlabItemBase(768, <SlabItemModel>{
             "order": 768,
-            "internalName": "EquipmentTools14",
-            "displayName": "Marbiglass Pickaxe"
+            "internalName": "EquipmentTools8",
+            "displayName": "Lustre Pickaxe"
         }),
         new SlabItemBase(769, <SlabItemModel>{
             "order": 769,
-            "internalName": "EquipmentTools15",
-            "displayName": "Destroyer of the Mollo Gomme"
+            "internalName": "EquipmentTools12",
+            "displayName": "Starfire Pickaxe"
         }),
         new SlabItemBase(770, <SlabItemModel>{
             "order": 770,
-            "internalName": "EquipmentTools10",
-            "displayName": "Poopy Pickaxe"
+            "internalName": "EquipmentTools9",
+            "displayName": "Dreadlo Pickolo"
         }),
         new SlabItemBase(771, <SlabItemModel>{
             "order": 771,
-            "internalName": "EquipmentTools13",
-            "displayName": "Skewered Snek"
+            "internalName": "EquipmentTools14",
+            "displayName": "Marbiglass Pickaxe"
         }),
         new SlabItemBase(772, <SlabItemModel>{
             "order": 772,
-            "internalName": "EquipmentTools16",
-            "displayName": "Prehistoric Pickaxe"
+            "internalName": "EquipmentTools15",
+            "displayName": "Destroyer of the Mollo Gomme"
         }),
         new SlabItemBase(773, <SlabItemModel>{
             "order": 773,
-            "internalName": "EquipmentToolsHatchet0",
-            "displayName": "Old Hatchet"
+            "internalName": "EquipmentTools10",
+            "displayName": "Poopy Pickaxe"
         }),
         new SlabItemBase(774, <SlabItemModel>{
             "order": 774,
-            "internalName": "EquipmentToolsHatchet3",
-            "displayName": "Copper Chopper"
+            "internalName": "EquipmentTools13",
+            "displayName": "Skewered Snek"
         }),
         new SlabItemBase(775, <SlabItemModel>{
             "order": 775,
-            "internalName": "EquipmentToolsHatchet1",
-            "displayName": "Iron Hatchet"
+            "internalName": "EquipmentTools16",
+            "displayName": "Prehistoric Pickaxe"
         }),
         new SlabItemBase(776, <SlabItemModel>{
             "order": 776,
-            "internalName": "EquipmentToolsHatchet2b",
-            "displayName": "Stinky Axe"
+            "internalName": "EquipmentToolsHatchet0",
+            "displayName": "Old Hatchet"
         }),
         new SlabItemBase(777, <SlabItemModel>{
             "order": 777,
-            "internalName": "EquipmentToolsHatchet2",
-            "displayName": "Golden Axe"
+            "internalName": "EquipmentToolsHatchet3",
+            "displayName": "Copper Chopper"
         }),
         new SlabItemBase(778, <SlabItemModel>{
             "order": 778,
-            "internalName": "EquipmentToolsHatchet4",
-            "displayName": "Plat Hatchet"
+            "internalName": "EquipmentToolsHatchet1",
+            "displayName": "Iron Hatchet"
         }),
         new SlabItemBase(779, <SlabItemModel>{
             "order": 779,
-            "internalName": "EquipmentToolsHatchet5",
-            "displayName": "Dementia Dicer"
+            "internalName": "EquipmentToolsHatchet2b",
+            "displayName": "Stinky Axe"
         }),
         new SlabItemBase(780, <SlabItemModel>{
             "order": 780,
-            "internalName": "EquipmentToolsHatchet7",
-            "displayName": "Void Imperium Axe"
+            "internalName": "EquipmentToolsHatchet2",
+            "displayName": "Golden Axe"
         }),
         new SlabItemBase(781, <SlabItemModel>{
             "order": 781,
-            "internalName": "EquipmentToolsHatchet6",
-            "displayName": "Lustre Logger"
+            "internalName": "EquipmentToolsHatchet4",
+            "displayName": "Plat Hatchet"
         }),
         new SlabItemBase(782, <SlabItemModel>{
             "order": 782,
-            "internalName": "EquipmentToolsHatchet8",
-            "displayName": "Starfire Hatchet"
+            "internalName": "EquipmentToolsHatchet5",
+            "displayName": "Dementia Dicer"
         }),
         new SlabItemBase(783, <SlabItemModel>{
             "order": 783,
-            "internalName": "EquipmentToolsHatchet9",
-            "displayName": "Dreadlo Hatchet"
+            "internalName": "EquipmentToolsHatchet7",
+            "displayName": "Void Imperium Axe"
         }),
         new SlabItemBase(784, <SlabItemModel>{
             "order": 784,
-            "internalName": "EquipmentToolsHatchet12",
-            "displayName": "Marbiglass Hatchet"
+            "internalName": "EquipmentToolsHatchet6",
+            "displayName": "Lustre Logger"
         }),
         new SlabItemBase(785, <SlabItemModel>{
             "order": 785,
-            "internalName": "EquipmentToolsHatchet10",
-            "displayName": "Annihilator of the Yggdrasil"
+            "internalName": "EquipmentToolsHatchet8",
+            "displayName": "Starfire Hatchet"
         }),
         new SlabItemBase(786, <SlabItemModel>{
             "order": 786,
-            "internalName": "EquipmentToolsHatchet11",
-            "displayName": "Grumbie the Hatchet Hammer"
+            "internalName": "EquipmentToolsHatchet9",
+            "displayName": "Dreadlo Hatchet"
         }),
         new SlabItemBase(787, <SlabItemModel>{
             "order": 787,
-            "internalName": "EquipmentToolsHatchet13",
-            "displayName": "Prehistoric Choppah"
+            "internalName": "EquipmentToolsHatchet12",
+            "displayName": "Marbiglass Hatchet"
         }),
         new SlabItemBase(788, <SlabItemModel>{
             "order": 788,
-            "internalName": "FishingRod2",
-            "displayName": "Copper Fish Rod"
+            "internalName": "EquipmentToolsHatchet10",
+            "displayName": "Annihilator of the Yggdrasil"
         }),
         new SlabItemBase(789, <SlabItemModel>{
             "order": 789,
-            "internalName": "FishingRod3",
-            "displayName": "Iron Fishing Rod"
+            "internalName": "EquipmentToolsHatchet11",
+            "displayName": "Grumbie the Hatchet Hammer"
         }),
         new SlabItemBase(790, <SlabItemModel>{
             "order": 790,
-            "internalName": "FishingRod4",
-            "displayName": "Gold Fishing Rod"
+            "internalName": "EquipmentToolsHatchet13",
+            "displayName": "Prehistoric Choppah"
         }),
         new SlabItemBase(791, <SlabItemModel>{
             "order": 791,
-            "internalName": "FishingRod5",
-            "displayName": "Plat Fishing Rod"
+            "internalName": "FishingRod2",
+            "displayName": "Copper Fish Rod"
         }),
         new SlabItemBase(792, <SlabItemModel>{
             "order": 792,
-            "internalName": "FishingRod6",
-            "displayName": "Dementia Rod for Fishing"
+            "internalName": "FishingRod3",
+            "displayName": "Iron Fishing Rod"
         }),
         new SlabItemBase(793, <SlabItemModel>{
             "order": 793,
-            "internalName": "FishingRod7",
-            "displayName": "Void Imperium Rod"
+            "internalName": "FishingRod4",
+            "displayName": "Gold Fishing Rod"
         }),
         new SlabItemBase(794, <SlabItemModel>{
             "order": 794,
-            "internalName": "FishingRod8",
-            "displayName": "Lustre Rod"
+            "internalName": "FishingRod5",
+            "displayName": "Plat Fishing Rod"
         }),
         new SlabItemBase(795, <SlabItemModel>{
             "order": 795,
-            "internalName": "FishingRod9",
-            "displayName": "Starfire Rod"
+            "internalName": "FishingRod6",
+            "displayName": "Dementia Rod for Fishing"
         }),
         new SlabItemBase(796, <SlabItemModel>{
             "order": 796,
-            "internalName": "FishingRod10",
-            "displayName": "Dreadlo Rod"
+            "internalName": "FishingRod7",
+            "displayName": "Void Imperium Rod"
         }),
         new SlabItemBase(797, <SlabItemModel>{
             "order": 797,
-            "internalName": "FishingRod11",
-            "displayName": "Marbiglass Rod"
+            "internalName": "FishingRod8",
+            "displayName": "Lustre Rod"
         }),
         new SlabItemBase(798, <SlabItemModel>{
             "order": 798,
-            "internalName": "FishingRod12",
-            "displayName": "Angler of the Iliunne"
+            "internalName": "FishingRod9",
+            "displayName": "Starfire Rod"
         }),
         new SlabItemBase(799, <SlabItemModel>{
             "order": 799,
-            "internalName": "FishingRod13",
-            "displayName": "Prehistoric Rod"
+            "internalName": "FishingRod10",
+            "displayName": "Dreadlo Rod"
         }),
         new SlabItemBase(800, <SlabItemModel>{
             "order": 800,
-            "internalName": "CatchingNet2",
-            "displayName": "Copper Netted Net"
+            "internalName": "FishingRod11",
+            "displayName": "Marbiglass Rod"
         }),
         new SlabItemBase(801, <SlabItemModel>{
             "order": 801,
-            "internalName": "CatchingNet3",
-            "displayName": "Reinforced Net"
+            "internalName": "FishingRod12",
+            "displayName": "Angler of the Iliunne"
         }),
         new SlabItemBase(802, <SlabItemModel>{
             "order": 802,
-            "internalName": "CatchingNet4",
-            "displayName": "Golden Net"
+            "internalName": "FishingRod13",
+            "displayName": "Prehistoric Rod"
         }),
         new SlabItemBase(803, <SlabItemModel>{
             "order": 803,
-            "internalName": "CatchingNet5",
-            "displayName": "Platinet"
+            "internalName": "CatchingNet2",
+            "displayName": "Copper Netted Net"
         }),
         new SlabItemBase(804, <SlabItemModel>{
             "order": 804,
-            "internalName": "CatchingNet6",
-            "displayName": "Dementia Net"
+            "internalName": "CatchingNet3",
+            "displayName": "Reinforced Net"
         }),
         new SlabItemBase(805, <SlabItemModel>{
             "order": 805,
-            "internalName": "CatchingNet7",
-            "displayName": "Void Imperium Net"
+            "internalName": "CatchingNet4",
+            "displayName": "Golden Net"
         }),
         new SlabItemBase(806, <SlabItemModel>{
             "order": 806,
-            "internalName": "CatchingNet8",
-            "displayName": "Lustre Netting"
+            "internalName": "CatchingNet5",
+            "displayName": "Platinet"
         }),
         new SlabItemBase(807, <SlabItemModel>{
             "order": 807,
-            "internalName": "CatchingNet9",
-            "displayName": "Starfire Trim Netting"
+            "internalName": "CatchingNet6",
+            "displayName": "Dementia Net"
         }),
         new SlabItemBase(808, <SlabItemModel>{
             "order": 808,
-            "internalName": "CatchingNet10",
-            "displayName": "Dreadlo Matted Netting"
+            "internalName": "CatchingNet7",
+            "displayName": "Void Imperium Net"
         }),
         new SlabItemBase(809, <SlabItemModel>{
             "order": 809,
-            "internalName": "CatchingNet11",
-            "displayName": "Marbiglass Netting"
+            "internalName": "CatchingNet8",
+            "displayName": "Lustre Netting"
         }),
         new SlabItemBase(810, <SlabItemModel>{
             "order": 810,
-            "internalName": "CatchingNet12",
-            "displayName": "Wrangler of the Qoxzul"
+            "internalName": "CatchingNet9",
+            "displayName": "Starfire Trim Netting"
         }),
         new SlabItemBase(811, <SlabItemModel>{
             "order": 811,
-            "internalName": "CatchingNet13",
-            "displayName": "Prehistoric Netting"
+            "internalName": "CatchingNet10",
+            "displayName": "Dreadlo Matted Netting"
         }),
         new SlabItemBase(812, <SlabItemModel>{
             "order": 812,
-            "internalName": "TrapBoxSet1",
-            "displayName": "Cardboard Traps"
+            "internalName": "CatchingNet11",
+            "displayName": "Marbiglass Netting"
         }),
         new SlabItemBase(813, <SlabItemModel>{
             "order": 813,
-            "internalName": "TrapBoxSet2",
-            "displayName": "Silkskin Traps"
+            "internalName": "CatchingNet12",
+            "displayName": "Wrangler of the Qoxzul"
         }),
         new SlabItemBase(814, <SlabItemModel>{
             "order": 814,
-            "internalName": "TrapBoxSet3",
-            "displayName": "Wooden Traps"
+            "internalName": "CatchingNet13",
+            "displayName": "Prehistoric Netting"
         }),
         new SlabItemBase(815, <SlabItemModel>{
             "order": 815,
-            "internalName": "TrapBoxSet4",
-            "displayName": "Natural Traps"
+            "internalName": "TrapBoxSet1",
+            "displayName": "Cardboard Traps"
         }),
         new SlabItemBase(816, <SlabItemModel>{
             "order": 816,
-            "internalName": "TrapBoxSet5",
-            "displayName": "Steel Traps"
+            "internalName": "TrapBoxSet2",
+            "displayName": "Silkskin Traps"
         }),
         new SlabItemBase(817, <SlabItemModel>{
             "order": 817,
-            "internalName": "TrapBoxSet6",
-            "displayName": "Meaty Traps"
+            "internalName": "TrapBoxSet3",
+            "displayName": "Wooden Traps"
         }),
         new SlabItemBase(818, <SlabItemModel>{
             "order": 818,
-            "internalName": "TrapBoxSet7",
-            "displayName": "Royal Traps"
+            "internalName": "TrapBoxSet4",
+            "displayName": "Natural Traps"
         }),
         new SlabItemBase(819, <SlabItemModel>{
             "order": 819,
-            "internalName": "TrapBoxSet8",
-            "displayName": "Egalitarian Traps"
+            "internalName": "TrapBoxSet5",
+            "displayName": "Steel Traps"
         }),
         new SlabItemBase(820, <SlabItemModel>{
             "order": 820,
-            "internalName": "TrapBoxSet9",
-            "displayName": "Forbidden Traps"
+            "internalName": "TrapBoxSet6",
+            "displayName": "Meaty Traps"
         }),
         new SlabItemBase(821, <SlabItemModel>{
             "order": 821,
-            "internalName": "TrapBoxSet10",
-            "displayName": "Containment of the Zrgyios"
+            "internalName": "TrapBoxSet7",
+            "displayName": "Royal Traps"
         }),
         new SlabItemBase(822, <SlabItemModel>{
             "order": 822,
-            "internalName": "TrapBoxSet11",
-            "displayName": "Prehistoric Traps"
+            "internalName": "TrapBoxSet8",
+            "displayName": "Egalitarian Traps"
         }),
         new SlabItemBase(823, <SlabItemModel>{
             "order": 823,
-            "internalName": "WorshipSkull1",
-            "displayName": "Wax Skull"
+            "internalName": "TrapBoxSet9",
+            "displayName": "Forbidden Traps"
         }),
         new SlabItemBase(824, <SlabItemModel>{
             "order": 824,
-            "internalName": "WorshipSkull2",
-            "displayName": "Ceramic Skull"
+            "internalName": "TrapBoxSet10",
+            "displayName": "Containment of the Zrgyios"
         }),
         new SlabItemBase(825, <SlabItemModel>{
             "order": 825,
-            "internalName": "WorshipSkull3",
-            "displayName": "Horned Skull"
+            "internalName": "TrapBoxSet11",
+            "displayName": "Prehistoric Traps"
         }),
         new SlabItemBase(826, <SlabItemModel>{
             "order": 826,
-            "internalName": "WorshipSkull4",
-            "displayName": "Prickle Skull"
+            "internalName": "WorshipSkull1",
+            "displayName": "Wax Skull"
         }),
         new SlabItemBase(827, <SlabItemModel>{
             "order": 827,
-            "internalName": "WorshipSkull5",
-            "displayName": "Manifested Skull"
+            "internalName": "WorshipSkull2",
+            "displayName": "Ceramic Skull"
         }),
         new SlabItemBase(828, <SlabItemModel>{
             "order": 828,
-            "internalName": "WorshipSkull6",
-            "displayName": "Glauss Skull"
+            "internalName": "WorshipSkull3",
+            "displayName": "Horned Skull"
         }),
         new SlabItemBase(829, <SlabItemModel>{
             "order": 829,
-            "internalName": "WorshipSkull7",
-            "displayName": "Luciferian Skull"
+            "internalName": "WorshipSkull4",
+            "displayName": "Prickle Skull"
         }),
         new SlabItemBase(830, <SlabItemModel>{
             "order": 830,
-            "internalName": "WorshipSkull8",
-            "displayName": "Slush Skull"
+            "internalName": "WorshipSkull5",
+            "displayName": "Manifested Skull"
         }),
         new SlabItemBase(831, <SlabItemModel>{
             "order": 831,
-            "internalName": "WorshipSkull9",
-            "displayName": "Dreadnaught Skull"
+            "internalName": "WorshipSkull6",
+            "displayName": "Glauss Skull"
         }),
         new SlabItemBase(832, <SlabItemModel>{
             "order": 832,
-            "internalName": "WorshipSkull10",
-            "displayName": "Cultist Skull"
+            "internalName": "WorshipSkull7",
+            "displayName": "Luciferian Skull"
         }),
         new SlabItemBase(833, <SlabItemModel>{
             "order": 833,
-            "internalName": "WorshipSkull11",
-            "displayName": "Crystal Skull of Esquire Vnoze"
+            "internalName": "WorshipSkull8",
+            "displayName": "Slush Skull"
         }),
         new SlabItemBase(834, <SlabItemModel>{
             "order": 834,
-            "internalName": "WorshipSkull12",
-            "displayName": "Prehistoric Skull"
+            "internalName": "WorshipSkull9",
+            "displayName": "Dreadnaught Skull"
         }),
         new SlabItemBase(835, <SlabItemModel>{
             "order": 835,
-            "internalName": "DNAgun0",
-            "displayName": "Sappy DNA Splicer"
+            "internalName": "WorshipSkull10",
+            "displayName": "Cultist Skull"
         }),
         new SlabItemBase(836, <SlabItemModel>{
             "order": 836,
-            "internalName": "DNAgun1",
-            "displayName": "Bolstered DNA Splicer"
+            "internalName": "WorshipSkull11",
+            "displayName": "Crystal Skull of Esquire Vnoze"
         }),
         new SlabItemBase(837, <SlabItemModel>{
             "order": 837,
-            "internalName": "DNAgun2",
-            "displayName": "Double Barreled DNA Splicer"
+            "internalName": "WorshipSkull12",
+            "displayName": "Prehistoric Skull"
         }),
         new SlabItemBase(838, <SlabItemModel>{
             "order": 838,
-            "internalName": "DNAgun3",
-            "displayName": "Ergonomic DNA Splicer"
+            "internalName": "DNAgun0",
+            "displayName": "Sappy DNA Splicer"
         }),
         new SlabItemBase(839, <SlabItemModel>{
             "order": 839,
-            "internalName": "FoodHealth1",
-            "displayName": "Nomwich"
+            "internalName": "DNAgun1",
+            "displayName": "Bolstered DNA Splicer"
         }),
         new SlabItemBase(840, <SlabItemModel>{
             "order": 840,
-            "internalName": "FoodHealth3",
-            "displayName": "Hot Dog"
+            "internalName": "DNAgun2",
+            "displayName": "Double Barreled DNA Splicer"
         }),
         new SlabItemBase(841, <SlabItemModel>{
             "order": 841,
-            "internalName": "FoodHealth2",
-            "displayName": "Cheezy Pizza"
+            "internalName": "DNAgun3",
+            "displayName": "Ergonomic DNA Splicer"
         }),
         new SlabItemBase(842, <SlabItemModel>{
             "order": 842,
-            "internalName": "Peanut",
-            "displayName": "Peanut"
+            "internalName": "FoodHealth1",
+            "displayName": "Nomwich"
         }),
         new SlabItemBase(843, <SlabItemModel>{
             "order": 843,
-            "internalName": "FoodHealth5",
-            "displayName": "Cranberry Jam"
+            "internalName": "FoodHealth3",
+            "displayName": "Hot Dog"
         }),
         new SlabItemBase(844, <SlabItemModel>{
             "order": 844,
-            "internalName": "FoodEvent8",
-            "displayName": "Milk Choco"
+            "internalName": "FoodHealth2",
+            "displayName": "Cheezy Pizza"
         }),
         new SlabItemBase(845, <SlabItemModel>{
             "order": 845,
-            "internalName": "Meatloaf",
-            "displayName": "Magic Meatloaf"
+            "internalName": "Peanut",
+            "displayName": "Peanut"
         }),
         new SlabItemBase(846, <SlabItemModel>{
             "order": 846,
-            "internalName": "FoodHealth4",
-            "displayName": "Saucy Weiner"
+            "internalName": "FoodHealth5",
+            "displayName": "Cranberry Jam"
         }),
         new SlabItemBase(847, <SlabItemModel>{
             "order": 847,
-            "internalName": "FoodHealth6",
-            "displayName": "Kebab Sticks"
+            "internalName": "FoodEvent8",
+            "displayName": "Milk Choco"
         }),
         new SlabItemBase(848, <SlabItemModel>{
             "order": 848,
-            "internalName": "FoodHealth7",
-            "displayName": "Meat Pie"
+            "internalName": "Meatloaf",
+            "displayName": "Magic Meatloaf"
         }),
         new SlabItemBase(849, <SlabItemModel>{
             "order": 849,
-            "internalName": "FoodHealth10",
-            "displayName": "Mountain Bread"
+            "internalName": "FoodHealth4",
+            "displayName": "Saucy Weiner"
         }),
         new SlabItemBase(850, <SlabItemModel>{
             "order": 850,
-            "internalName": "FoodHealth9",
-            "displayName": "Yeti Ham"
+            "internalName": "FoodHealth6",
+            "displayName": "Kebab Sticks"
         }),
         new SlabItemBase(851, <SlabItemModel>{
             "order": 851,
-            "internalName": "FoodHealth11",
-            "displayName": "Sheepie Dairy"
+            "internalName": "FoodHealth7",
+            "displayName": "Meat Pie"
         }),
         new SlabItemBase(852, <SlabItemModel>{
             "order": 852,
-            "internalName": "FoodHealth13",
-            "displayName": "Cupcake"
+            "internalName": "FoodHealth10",
+            "displayName": "Mountain Bread"
         }),
         new SlabItemBase(853, <SlabItemModel>{
             "order": 853,
-            "internalName": "FoodHealth12",
-            "displayName": "Spicy Space Ribs"
+            "internalName": "FoodHealth9",
+            "displayName": "Yeti Ham"
         }),
         new SlabItemBase(854, <SlabItemModel>{
             "order": 854,
-            "internalName": "FoodHealth14",
-            "displayName": "Lemon Slice"
+            "internalName": "FoodHealth11",
+            "displayName": "Sheepie Dairy"
         }),
         new SlabItemBase(855, <SlabItemModel>{
             "order": 855,
-            "internalName": "FoodHealth15",
-            "displayName": "Grilled Cheese Nomwich"
+            "internalName": "FoodHealth13",
+            "displayName": "Cupcake"
         }),
         new SlabItemBase(856, <SlabItemModel>{
             "order": 856,
-            "internalName": "FoodHealth16",
-            "displayName": "Raw Nigiri"
+            "internalName": "FoodHealth12",
+            "displayName": "Spicy Space Ribs"
         }),
         new SlabItemBase(857, <SlabItemModel>{
             "order": 857,
-            "internalName": "FoodHealth17",
-            "displayName": "Dumpling"
+            "internalName": "FoodHealth14",
+            "displayName": "Lemon Slice"
         }),
         new SlabItemBase(858, <SlabItemModel>{
             "order": 858,
-            "internalName": "FoodHealth18",
-            "displayName": "Saltwater Taffy"
+            "internalName": "FoodHealth15",
+            "displayName": "Grilled Cheese Nomwich"
         }),
         new SlabItemBase(859, <SlabItemModel>{
             "order": 859,
-            "internalName": "FoodHealth19",
-            "displayName": "Sugar Cookie"
+            "internalName": "FoodHealth16",
+            "displayName": "Raw Nigiri"
         }),
         new SlabItemBase(860, <SlabItemModel>{
             "order": 860,
-            "internalName": "FoodPotOr1",
-            "displayName": "Small Strength Potion"
+            "internalName": "FoodHealth17",
+            "displayName": "Dumpling"
         }),
         new SlabItemBase(861, <SlabItemModel>{
             "order": 861,
-            "internalName": "FoodPotOr2",
-            "displayName": "Average Strength Potion"
+            "internalName": "FoodHealth18",
+            "displayName": "Saltwater Taffy"
         }),
         new SlabItemBase(862, <SlabItemModel>{
             "order": 862,
-            "internalName": "FoodPotOr3",
-            "displayName": "Decent Strength Potion"
+            "internalName": "FoodHealth19",
+            "displayName": "Sugar Cookie"
         }),
         new SlabItemBase(863, <SlabItemModel>{
             "order": 863,
-            "internalName": "FoodPotOr4",
-            "displayName": "Potent Strength Potion"
+            "internalName": "FoodPotOr1",
+            "displayName": "Small Strength Potion"
         }),
         new SlabItemBase(864, <SlabItemModel>{
             "order": 864,
-            "internalName": "FoodPotRe1",
-            "displayName": "Small Life Potion"
+            "internalName": "FoodPotOr2",
+            "displayName": "Average Strength Potion"
         }),
         new SlabItemBase(865, <SlabItemModel>{
             "order": 865,
-            "internalName": "FoodPotRe2",
-            "displayName": "Average Life Potion"
+            "internalName": "FoodPotOr3",
+            "displayName": "Decent Strength Potion"
         }),
         new SlabItemBase(866, <SlabItemModel>{
             "order": 866,
-            "internalName": "FoodPotRe3",
-            "displayName": "Decent Life Potion"
+            "internalName": "FoodPotOr4",
+            "displayName": "Potent Strength Potion"
         }),
         new SlabItemBase(867, <SlabItemModel>{
             "order": 867,
-            "internalName": "FoodPotRe4",
-            "displayName": "Potent Life Potion"
+            "internalName": "FoodPotRe1",
+            "displayName": "Small Life Potion"
         }),
         new SlabItemBase(868, <SlabItemModel>{
             "order": 868,
-            "internalName": "FoodPotGr1",
-            "displayName": "Small Speed Potion"
+            "internalName": "FoodPotRe2",
+            "displayName": "Average Life Potion"
         }),
         new SlabItemBase(869, <SlabItemModel>{
             "order": 869,
-            "internalName": "FoodPotGr2",
-            "displayName": "Average Speed Potion"
+            "internalName": "FoodPotRe3",
+            "displayName": "Decent Life Potion"
         }),
         new SlabItemBase(870, <SlabItemModel>{
             "order": 870,
-            "internalName": "FoodPotGr3",
-            "displayName": "Decent Speed Potion"
+            "internalName": "FoodPotRe4",
+            "displayName": "Potent Life Potion"
         }),
         new SlabItemBase(871, <SlabItemModel>{
             "order": 871,
-            "internalName": "FoodPotGr4",
-            "displayName": "Potent Speed Potion"
+            "internalName": "FoodPotGr1",
+            "displayName": "Small Speed Potion"
         }),
         new SlabItemBase(872, <SlabItemModel>{
             "order": 872,
-            "internalName": "FoodEvent7",
-            "displayName": "Minto Choco"
+            "internalName": "FoodPotGr2",
+            "displayName": "Average Speed Potion"
         }),
         new SlabItemBase(873, <SlabItemModel>{
             "order": 873,
-            "internalName": "FoodPotMana1",
-            "displayName": "Small Mana Potion"
+            "internalName": "FoodPotGr3",
+            "displayName": "Decent Speed Potion"
         }),
         new SlabItemBase(874, <SlabItemModel>{
             "order": 874,
-            "internalName": "FoodPotMana2",
-            "displayName": "Average Mana Potion"
+            "internalName": "FoodPotGr4",
+            "displayName": "Potent Speed Potion"
         }),
         new SlabItemBase(875, <SlabItemModel>{
             "order": 875,
-            "internalName": "FoodPotMana3",
-            "displayName": "Decent Mana Potion"
+            "internalName": "FoodEvent7",
+            "displayName": "Minto Choco"
         }),
         new SlabItemBase(876, <SlabItemModel>{
             "order": 876,
-            "internalName": "FoodPotMana4",
-            "displayName": "Potent Mana Potion"
+            "internalName": "FoodPotMana1",
+            "displayName": "Small Mana Potion"
         }),
         new SlabItemBase(877, <SlabItemModel>{
             "order": 877,
-            "internalName": "FoodPotYe1",
-            "displayName": "Small EXP Potion"
+            "internalName": "FoodPotMana2",
+            "displayName": "Average Mana Potion"
         }),
         new SlabItemBase(878, <SlabItemModel>{
             "order": 878,
-            "internalName": "FoodPotYe2",
-            "displayName": "Average EXP Potion"
+            "internalName": "FoodPotMana3",
+            "displayName": "Decent Mana Potion"
         }),
         new SlabItemBase(879, <SlabItemModel>{
             "order": 879,
-            "internalName": "FoodPotYe3",
-            "displayName": "Decent EXP Potion"
+            "internalName": "FoodPotMana4",
+            "displayName": "Potent Mana Potion"
         }),
         new SlabItemBase(880, <SlabItemModel>{
             "order": 880,
-            "internalName": "FoodPotYe4",
-            "displayName": "Potent EXP Potion"
+            "internalName": "FoodPotYe1",
+            "displayName": "Small EXP Potion"
         }),
         new SlabItemBase(881, <SlabItemModel>{
             "order": 881,
-            "internalName": "FoodPotYe5",
-            "displayName": "Quotient EXP Potion"
+            "internalName": "FoodPotYe2",
+            "displayName": "Average EXP Potion"
         }),
         new SlabItemBase(882, <SlabItemModel>{
             "order": 882,
-            "internalName": "FoodEvent6",
-            "displayName": "Lemony Choco"
+            "internalName": "FoodPotYe3",
+            "displayName": "Decent EXP Potion"
         }),
         new SlabItemBase(883, <SlabItemModel>{
             "order": 883,
-            "internalName": "Pearl3",
-            "displayName": "Shiny Pearl"
+            "internalName": "FoodPotYe4",
+            "displayName": "Potent EXP Potion"
         }),
         new SlabItemBase(884, <SlabItemModel>{
             "order": 884,
-            "internalName": "FoodMining1",
-            "displayName": "Icing Ironbite"
+            "internalName": "FoodPotYe5",
+            "displayName": "Quotient EXP Potion"
         }),
         new SlabItemBase(885, <SlabItemModel>{
             "order": 885,
-            "internalName": "FoodEvent1",
-            "displayName": "Giftybread Man"
+            "internalName": "FoodEvent6",
+            "displayName": "Lemony Choco"
         }),
         new SlabItemBase(886, <SlabItemModel>{
             "order": 886,
-            "internalName": "Pearl2",
-            "displayName": "Stained Pearl"
+            "internalName": "Pearl3",
+            "displayName": "Shiny Pearl"
         }),
         new SlabItemBase(887, <SlabItemModel>{
             "order": 887,
-            "internalName": "FoodChoppin1",
-            "displayName": "Saucy Logfries"
+            "internalName": "FoodMining1",
+            "displayName": "Icing Ironbite"
         }),
         new SlabItemBase(888, <SlabItemModel>{
             "order": 888,
-            "internalName": "FoodEvent2",
-            "displayName": "Chogg Nog"
+            "internalName": "FoodEvent1",
+            "displayName": "Giftybread Man"
         }),
         new SlabItemBase(889, <SlabItemModel>{
             "order": 889,
-            "internalName": "FoodFish1",
-            "displayName": "Slurpin Herm"
+            "internalName": "Pearl2",
+            "displayName": "Stained Pearl"
         }),
         new SlabItemBase(890, <SlabItemModel>{
             "order": 890,
-            "internalName": "FoodEvent3",
-            "displayName": "Candy Canes"
+            "internalName": "FoodChoppin1",
+            "displayName": "Saucy Logfries"
         }),
         new SlabItemBase(891, <SlabItemModel>{
             "order": 891,
-            "internalName": "Pearl1",
-            "displayName": "Aqua Pearl"
+            "internalName": "FoodEvent2",
+            "displayName": "Chogg Nog"
         }),
         new SlabItemBase(892, <SlabItemModel>{
             "order": 892,
-            "internalName": "FoodCatch1",
-            "displayName": "Buttered Toasted Butter"
+            "internalName": "FoodFish1",
+            "displayName": "Slurpin Herm"
         }),
         new SlabItemBase(893, <SlabItemModel>{
             "order": 893,
-            "internalName": "FoodEvent4",
-            "displayName": "Mistleberries"
+            "internalName": "FoodEvent3",
+            "displayName": "Candy Canes"
         }),
         new SlabItemBase(894, <SlabItemModel>{
             "order": 894,
-            "internalName": "FoodTrapping1",
-            "displayName": "Critter Numnums"
+            "internalName": "Pearl1",
+            "displayName": "Aqua Pearl"
         }),
         new SlabItemBase(895, <SlabItemModel>{
             "order": 895,
-            "internalName": "FoodWorship1",
-            "displayName": "Soulble Gum"
+            "internalName": "FoodCatch1",
+            "displayName": "Buttered Toasted Butter"
         }),
         new SlabItemBase(896, <SlabItemModel>{
             "order": 896,
-            "internalName": "Bullet",
-            "displayName": "Bullet"
+            "internalName": "FoodEvent4",
+            "displayName": "Mistleberries"
         }),
         new SlabItemBase(897, <SlabItemModel>{
             "order": 897,
-            "internalName": "BulletB",
-            "displayName": "FMJ Bullet"
+            "internalName": "FoodTrapping1",
+            "displayName": "Critter Numnums"
         }),
         new SlabItemBase(898, <SlabItemModel>{
             "order": 898,
-            "internalName": "Bullet3",
-            "displayName": "Coldseeker Bullet"
+            "internalName": "FoodWorship1",
+            "displayName": "Soulble Gum"
         }),
         new SlabItemBase(899, <SlabItemModel>{
             "order": 899,
-            "internalName": "MidnightCookie",
-            "displayName": "Midnight Cookie"
+            "internalName": "Bullet",
+            "displayName": "Bullet"
         }),
         new SlabItemBase(900, <SlabItemModel>{
             "order": 900,
-            "internalName": "FoodEvent5",
-            "displayName": "Cherry Choco"
+            "internalName": "BulletB",
+            "displayName": "FMJ Bullet"
         }),
         new SlabItemBase(901, <SlabItemModel>{
             "order": 901,
-            "internalName": "PeanutG",
-            "displayName": "Golden Peanut"
+            "internalName": "Bullet3",
+            "displayName": "Coldseeker Bullet"
         }),
         new SlabItemBase(902, <SlabItemModel>{
             "order": 902,
-            "internalName": "FoodG1",
-            "displayName": "Golden Jam"
+            "internalName": "MidnightCookie",
+            "displayName": "Midnight Cookie"
         }),
         new SlabItemBase(903, <SlabItemModel>{
             "order": 903,
-            "internalName": "FoodG2",
-            "displayName": "Golden Kebabs"
+            "internalName": "FoodEvent5",
+            "displayName": "Cherry Choco"
         }),
         new SlabItemBase(904, <SlabItemModel>{
             "order": 904,
-            "internalName": "FoodG3",
-            "displayName": "Golden Meat Pie"
+            "internalName": "PeanutG",
+            "displayName": "Golden Peanut"
         }),
         new SlabItemBase(905, <SlabItemModel>{
             "order": 905,
-            "internalName": "FoodG4",
-            "displayName": "Golden Nomwich"
+            "internalName": "FoodG1",
+            "displayName": "Golden Jam"
         }),
         new SlabItemBase(906, <SlabItemModel>{
             "order": 906,
-            "internalName": "FoodG5",
-            "displayName": "Golden Ham"
+            "internalName": "FoodG2",
+            "displayName": "Golden Kebabs"
         }),
         new SlabItemBase(907, <SlabItemModel>{
             "order": 907,
-            "internalName": "FoodG6",
-            "displayName": "Golden Bread"
+            "internalName": "FoodG3",
+            "displayName": "Golden Meat Pie"
         }),
         new SlabItemBase(908, <SlabItemModel>{
             "order": 908,
-            "internalName": "FoodG7",
-            "displayName": "Golden Ribs"
+            "internalName": "FoodG4",
+            "displayName": "Golden Nomwich"
         }),
         new SlabItemBase(909, <SlabItemModel>{
             "order": 909,
-            "internalName": "FoodG8",
-            "displayName": "Golden Cheese"
+            "internalName": "FoodG5",
+            "displayName": "Golden Ham"
         }),
         new SlabItemBase(910, <SlabItemModel>{
             "order": 910,
-            "internalName": "FoodG9",
-            "displayName": "Golden Grilled Cheese Nomwich"
+            "internalName": "FoodG6",
+            "displayName": "Golden Bread"
         }),
         new SlabItemBase(911, <SlabItemModel>{
             "order": 911,
-            "internalName": "FoodG10",
-            "displayName": "Golden Hampter Gummy Candy"
+            "internalName": "FoodG7",
+            "displayName": "Golden Ribs"
         }),
         new SlabItemBase(912, <SlabItemModel>{
             "order": 912,
-            "internalName": "FoodG11",
-            "displayName": "Golden Nigiri"
+            "internalName": "FoodG8",
+            "displayName": "Golden Cheese"
         }),
         new SlabItemBase(913, <SlabItemModel>{
             "order": 913,
-            "internalName": "FoodG12",
-            "displayName": "Golden Dumpling"
+            "internalName": "FoodG9",
+            "displayName": "Golden Grilled Cheese Nomwich"
         }),
         new SlabItemBase(914, <SlabItemModel>{
             "order": 914,
-            "internalName": "FoodG13",
-            "displayName": "Golden Cake"
+            "internalName": "FoodG10",
+            "displayName": "Golden Hampter Gummy Candy"
         }),
         new SlabItemBase(915, <SlabItemModel>{
             "order": 915,
-            "internalName": "FoodG14",
-            "displayName": "Golden Saltwater Taffy"
+            "internalName": "FoodG11",
+            "displayName": "Golden Nigiri"
         }),
         new SlabItemBase(916, <SlabItemModel>{
             "order": 916,
-            "internalName": "FoodG15",
-            "displayName": "Golden Sugar Cookie"
+            "internalName": "FoodG12",
+            "displayName": "Golden Dumpling"
         }),
         new SlabItemBase(917, <SlabItemModel>{
             "order": 917,
-            "internalName": "ButterBar",
-            "displayName": "Butter Bar"
+            "internalName": "FoodG13",
+            "displayName": "Golden Cake"
         }),
         new SlabItemBase(918, <SlabItemModel>{
             "order": 918,
-            "internalName": "rtt0",
-            "displayName": "Bottled Town Teleport"
+            "internalName": "FoodG14",
+            "displayName": "Golden Saltwater Taffy"
         }),
         new SlabItemBase(919, <SlabItemModel>{
             "order": 919,
-            "internalName": "ResetFrag",
-            "displayName": "Talent Point Reset Fragment"
+            "internalName": "FoodG15",
+            "displayName": "Golden Sugar Cookie"
         }),
         new SlabItemBase(920, <SlabItemModel>{
             "order": 920,
-            "internalName": "ResetCompleted",
-            "displayName": "Talent Point Reset Potion"
+            "internalName": "ButterBar",
+            "displayName": "Butter Bar"
         }),
         new SlabItemBase(921, <SlabItemModel>{
             "order": 921,
-            "internalName": "ResetCompletedS",
-            "displayName": "Star Talent Reset Potion"
+            "internalName": "rtt0",
+            "displayName": "Bottled Town Teleport"
         }),
         new SlabItemBase(922, <SlabItemModel>{
             "order": 922,
-            "internalName": "ClassSwap",
-            "displayName": "Sub Class Swap Token"
+            "internalName": "ResetFrag",
+            "displayName": "Talent Point Reset Fragment"
         }),
         new SlabItemBase(923, <SlabItemModel>{
             "order": 923,
-            "internalName": "ClassSwapB",
-            "displayName": "Elite Class Swap Token"
+            "internalName": "ResetCompleted",
+            "displayName": "Talent Point Reset Potion"
         }),
         new SlabItemBase(924, <SlabItemModel>{
             "order": 924,
-            "internalName": "ClassSwapC",
-            "displayName": "Complete Class Redo Token"
+            "internalName": "ResetCompletedS",
+            "displayName": "Star Talent Reset Potion"
         }),
         new SlabItemBase(925, <SlabItemModel>{
             "order": 925,
-            "internalName": "ResetBox",
-            "displayName": "Post Office Box Reseto Magnifico"
+            "internalName": "ClassSwap",
+            "displayName": "Sub Class Swap Token"
         }),
         new SlabItemBase(926, <SlabItemModel>{
             "order": 926,
-            "internalName": "Key1",
-            "displayName": "Forest Villa Key"
+            "internalName": "ClassSwapB",
+            "displayName": "Elite Class Swap Token"
         }),
         new SlabItemBase(927, <SlabItemModel>{
             "order": 927,
-            "internalName": "Key2",
-            "displayName": "Efaunt's Tomb Key"
+            "internalName": "ClassSwapC",
+            "displayName": "Complete Class Redo Token"
         }),
         new SlabItemBase(928, <SlabItemModel>{
             "order": 928,
-            "internalName": "Key3",
-            "displayName": "Chizoar's Cavern Key"
+            "internalName": "ResetBox",
+            "displayName": "Post Office Box Reseto Magnifico"
         }),
         new SlabItemBase(929, <SlabItemModel>{
             "order": 929,
-            "internalName": "Key4",
-            "displayName": "Troll's Enclave Key"
+            "internalName": "Key1",
+            "displayName": "Forest Villa Key"
         }),
         new SlabItemBase(930, <SlabItemModel>{
             "order": 930,
-            "internalName": "Key5",
-            "displayName": "Kruk's Volcano Key"
+            "internalName": "Key2",
+            "displayName": "Efaunt's Tomb Key"
         }),
         new SlabItemBase(931, <SlabItemModel>{
             "order": 931,
-            "internalName": "TixCol",
-            "displayName": "Colosseum Ticket"
+            "internalName": "Key3",
+            "displayName": "Chizoar's Cavern Key"
         }),
         new SlabItemBase(932, <SlabItemModel>{
             "order": 932,
-            "internalName": "SilverPen",
-            "displayName": "Silver Pen"
+            "internalName": "Key4",
+            "displayName": "Troll's Enclave Key"
         }),
         new SlabItemBase(933, <SlabItemModel>{
             "order": 933,
-            "internalName": "PremiumGem",
-            "displayName": "Gem"
+            "internalName": "Key5",
+            "displayName": "Kruk's Volcano Key"
         }),
         new SlabItemBase(934, <SlabItemModel>{
             "order": 934,
-            "internalName": "TalentPoint1",
-            "displayName": "Talent Point Tab 1"
+            "internalName": "TixCol",
+            "displayName": "Colosseum Ticket"
         }),
         new SlabItemBase(935, <SlabItemModel>{
             "order": 935,
-            "internalName": "TalentPoint2",
-            "displayName": "Talent Point Tab 2"
+            "internalName": "SilverPen",
+            "displayName": "Silver Pen"
         }),
         new SlabItemBase(936, <SlabItemModel>{
             "order": 936,
-            "internalName": "TalentPoint3",
-            "displayName": "Talent Point Tab 3"
+            "internalName": "PremiumGem",
+            "displayName": "Gem"
         }),
         new SlabItemBase(937, <SlabItemModel>{
             "order": 937,
-            "internalName": "TalentPoint4",
-            "displayName": "Talent Point Tab 4"
+            "internalName": "TalentPoint1",
+            "displayName": "Talent Point Tab 1"
         }),
         new SlabItemBase(938, <SlabItemModel>{
             "order": 938,
-            "internalName": "TalentPoint5",
-            "displayName": "Talent Point Tab 5"
+            "internalName": "TalentPoint2",
+            "displayName": "Talent Point Tab 2"
         }),
         new SlabItemBase(939, <SlabItemModel>{
             "order": 939,
-            "internalName": "TalentPoint6",
-            "displayName": "Talent Point Special Tab"
+            "internalName": "TalentPoint3",
+            "displayName": "Talent Point Tab 3"
         }),
         new SlabItemBase(940, <SlabItemModel>{
             "order": 940,
-            "internalName": "Gfoodcoupon",
-            "displayName": "Gold Food Coupon"
+            "internalName": "TalentPoint4",
+            "displayName": "Talent Point Tab 4"
         }),
         new SlabItemBase(941, <SlabItemModel>{
             "order": 941,
-            "internalName": "ItemsCoupon1",
-            "displayName": "Resource Coupon"
+            "internalName": "TalentPoint5",
+            "displayName": "Talent Point Tab 5"
         }),
         new SlabItemBase(942, <SlabItemModel>{
             "order": 942,
-            "internalName": "ItemsCoupon2",
-            "displayName": "Really Really Resource Coupon"
+            "internalName": "TalentPoint6",
+            "displayName": "Talent Point Special Tab"
         }),
         new SlabItemBase(943, <SlabItemModel>{
             "order": 943,
-            "internalName": "ExpBalloon1",
-            "displayName": "Small Experience Balloon"
+            "internalName": "Gfoodcoupon",
+            "displayName": "Gold Food Coupon"
         }),
         new SlabItemBase(944, <SlabItemModel>{
             "order": 944,
-            "internalName": "ExpBalloon2",
-            "displayName": "Medium Experience Balloon"
+            "internalName": "ItemsCoupon1",
+            "displayName": "Resource Coupon"
         }),
         new SlabItemBase(945, <SlabItemModel>{
             "order": 945,
-            "internalName": "ExpBalloon3",
-            "displayName": "Large Experience Balloon"
+            "internalName": "ItemsCoupon2",
+            "displayName": "Really Really Resource Coupon"
         }),
         new SlabItemBase(946, <SlabItemModel>{
             "order": 946,
-            "internalName": "Pearl4",
-            "displayName": "Black Pearl"
+            "internalName": "ExpBalloon1",
+            "displayName": "Small Experience Balloon"
         }),
         new SlabItemBase(947, <SlabItemModel>{
             "order": 947,
-            "internalName": "Pearl6",
-            "displayName": "Divinity Pearl"
+            "internalName": "ExpBalloon2",
+            "displayName": "Medium Experience Balloon"
         }),
         new SlabItemBase(948, <SlabItemModel>{
             "order": 948,
-            "internalName": "Pearl5",
-            "displayName": "Holy Pearl"
+            "internalName": "ExpBalloon3",
+            "displayName": "Large Experience Balloon"
         }),
         new SlabItemBase(949, <SlabItemModel>{
             "order": 949,
-            "internalName": "Quest30",
-            "displayName": "Giftmas Box"
+            "internalName": "Pearl4",
+            "displayName": "Black Pearl"
         }),
         new SlabItemBase(950, <SlabItemModel>{
             "order": 950,
-            "internalName": "Quest35",
-            "displayName": "Googley Eyes"
+            "internalName": "Pearl6",
+            "displayName": "Divinity Pearl"
         }),
         new SlabItemBase(951, <SlabItemModel>{
             "order": 951,
-            "internalName": "Quest36",
-            "displayName": "Dootjat Eye"
+            "internalName": "Pearl5",
+            "displayName": "Holy Pearl"
         }),
         new SlabItemBase(952, <SlabItemModel>{
             "order": 952,
-            "internalName": "Quest38",
-            "displayName": "Guild Giftbox"
+            "internalName": "Quest30",
+            "displayName": "Giftmas Box"
         }),
         new SlabItemBase(953, <SlabItemModel>{
             "order": 953,
-            "internalName": "Quest39",
-            "displayName": "Lovey Dovey Letter"
+            "internalName": "Quest35",
+            "displayName": "Googley Eyes"
         }),
         new SlabItemBase(954, <SlabItemModel>{
             "order": 954,
-            "internalName": "Quest40",
-            "displayName": "Choco Box"
+            "internalName": "Quest36",
+            "displayName": "Dootjat Eye"
         }),
         new SlabItemBase(955, <SlabItemModel>{
             "order": 955,
-            "internalName": "Quest42",
-            "displayName": "Egg Capsule"
+            "internalName": "Quest38",
+            "displayName": "Guild Giftbox"
         }),
         new SlabItemBase(956, <SlabItemModel>{
             "order": 956,
-            "internalName": "Quest43",
-            "displayName": "Gummy Bunny"
+            "internalName": "Quest39",
+            "displayName": "Lovey Dovey Letter"
         }),
         new SlabItemBase(957, <SlabItemModel>{
             "order": 957,
-            "internalName": "Quest44",
-            "displayName": "Goldegg Capsule"
+            "internalName": "Quest40",
+            "displayName": "Choco Box"
         }),
         new SlabItemBase(958, <SlabItemModel>{
             "order": 958,
-            "internalName": "Quest49",
-            "displayName": "Summer Cooler"
+            "internalName": "Quest42",
+            "displayName": "Egg Capsule"
         }),
         new SlabItemBase(959, <SlabItemModel>{
             "order": 959,
-            "internalName": "Quest50",
-            "displayName": "Beach Oyster"
+            "internalName": "Quest43",
+            "displayName": "Gummy Bunny"
         }),
         new SlabItemBase(960, <SlabItemModel>{
             "order": 960,
-            "internalName": "Quest70",
-            "displayName": "Phone Box"
+            "internalName": "Quest44",
+            "displayName": "Goldegg Capsule"
         }),
         new SlabItemBase(961, <SlabItemModel>{
             "order": 961,
-            "internalName": "Quest71",
-            "displayName": "Gem Envelope"
+            "internalName": "Quest49",
+            "displayName": "Summer Cooler"
         }),
         new SlabItemBase(962, <SlabItemModel>{
             "order": 962,
-            "internalName": "Quest72",
-            "displayName": "Bottled Wind"
+            "internalName": "Quest50",
+            "displayName": "Beach Oyster"
         }),
         new SlabItemBase(963, <SlabItemModel>{
             "order": 963,
-            "internalName": "Quest73",
-            "displayName": "Gaming Fertilizer"
+            "internalName": "Quest70",
+            "displayName": "Phone Box"
         }),
         new SlabItemBase(964, <SlabItemModel>{
             "order": 964,
-            "internalName": "Quest90",
-            "displayName": "Blinding Lantern"
+            "internalName": "Quest71",
+            "displayName": "Gem Envelope"
         }),
         new SlabItemBase(965, <SlabItemModel>{
             "order": 965,
-            "internalName": "Quest94",
-            "displayName": "Temple Torch"
+            "internalName": "Quest72",
+            "displayName": "Bottled Wind"
         }),
         new SlabItemBase(966, <SlabItemModel>{
             "order": 966,
-            "internalName": "HoleGshape0",
-            "displayName": "Gooey Triangle"
+            "internalName": "Quest73",
+            "displayName": "Gaming Fertilizer"
         }),
         new SlabItemBase(967, <SlabItemModel>{
             "order": 967,
-            "internalName": "HoleGshape1",
-            "displayName": "Gooey Square"
+            "internalName": "Quest90",
+            "displayName": "Blinding Lantern"
         }),
         new SlabItemBase(968, <SlabItemModel>{
             "order": 968,
-            "internalName": "HoleGshape2",
-            "displayName": "Gooey Pentagon"
+            "internalName": "Quest94",
+            "displayName": "Temple Torch"
         }),
         new SlabItemBase(969, <SlabItemModel>{
             "order": 969,
-            "internalName": "HoleGshape3",
-            "displayName": "Gooey Hexagon"
+            "internalName": "HoleGshape0",
+            "displayName": "Gooey Triangle"
         }),
         new SlabItemBase(970, <SlabItemModel>{
             "order": 970,
-            "internalName": "HoleGshape4",
-            "displayName": "Gooey Heptagon"
+            "internalName": "HoleGshape1",
+            "displayName": "Gooey Square"
         }),
         new SlabItemBase(971, <SlabItemModel>{
             "order": 971,
-            "internalName": "HoleGshape5",
-            "displayName": "Gooey Nonagon"
+            "internalName": "HoleGshape2",
+            "displayName": "Gooey Pentagon"
         }),
         new SlabItemBase(972, <SlabItemModel>{
             "order": 972,
-            "internalName": "HoleGshape6",
-            "displayName": "Quartz Prismagon"
+            "internalName": "HoleGshape3",
+            "displayName": "Gooey Hexagon"
         }),
         new SlabItemBase(973, <SlabItemModel>{
             "order": 973,
-            "internalName": "HoleGshape7",
-            "displayName": "Quartz Cubigon"
+            "internalName": "HoleGshape4",
+            "displayName": "Gooey Heptagon"
         }),
         new SlabItemBase(974, <SlabItemModel>{
             "order": 974,
-            "internalName": "HoleGshape8",
-            "displayName": "Quartz Pointagon"
+            "internalName": "HoleGshape5",
+            "displayName": "Gooey Nonagon"
         }),
         new SlabItemBase(975, <SlabItemModel>{
             "order": 975,
-            "internalName": "HoleGshape9",
-            "displayName": "Quartz Octergon"
+            "internalName": "HoleGshape6",
+            "displayName": "Quartz Prismagon"
         }),
         new SlabItemBase(976, <SlabItemModel>{
             "order": 976,
-            "internalName": "HoleGshape10",
-            "displayName": "Quartz Nullagon"
+            "internalName": "HoleGshape7",
+            "displayName": "Quartz Cubigon"
         }),
         new SlabItemBase(977, <SlabItemModel>{
             "order": 977,
-            "internalName": "HoleGshape11",
-            "displayName": "Quartz Brillagon"
+            "internalName": "HoleGshape8",
+            "displayName": "Quartz Pointagon"
         }),
         new SlabItemBase(978, <SlabItemModel>{
             "order": 978,
-            "internalName": "Quest75",
-            "displayName": "Spring Baggie"
+            "internalName": "HoleGshape9",
+            "displayName": "Quartz Octergon"
         }),
         new SlabItemBase(979, <SlabItemModel>{
             "order": 979,
-            "internalName": "Quest85",
-            "displayName": "Anniversary Box"
+            "internalName": "HoleGshape10",
+            "displayName": "Quartz Nullagon"
         }),
         new SlabItemBase(980, <SlabItemModel>{
             "order": 980,
-            "internalName": "Quest88",
-            "displayName": "Golden Oyster"
+            "internalName": "HoleGshape11",
+            "displayName": "Quartz Brillagon"
         }),
         new SlabItemBase(981, <SlabItemModel>{
             "order": 981,
-            "internalName": "Quest89",
-            "displayName": "Event Point"
+            "internalName": "Quest75",
+            "displayName": "Spring Baggie"
         }),
         new SlabItemBase(982, <SlabItemModel>{
             "order": 982,
-            "internalName": "Quest91",
-            "displayName": "Golden Gift"
+            "internalName": "Quest85",
+            "displayName": "Anniversary Box"
         }),
         new SlabItemBase(983, <SlabItemModel>{
             "order": 983,
-            "internalName": "Quest92",
-            "displayName": "Giftmas Present"
+            "internalName": "Quest88",
+            "displayName": "Golden Oyster"
         }),
         new SlabItemBase(984, <SlabItemModel>{
             "order": 984,
-            "internalName": "Quest109",
-            "displayName": "Cropfall Basket"
+            "internalName": "Quest89",
+            "displayName": "Event Point"
         }),
         new SlabItemBase(985, <SlabItemModel>{
             "order": 985,
-            "internalName": "Quest113",
-            "displayName": "Giftmas Gift"
+            "internalName": "Quest91",
+            "displayName": "Golden Gift"
         }),
         new SlabItemBase(986, <SlabItemModel>{
             "order": 986,
-            "internalName": "Quest117",
-            "displayName": "Edible Coin"
+            "internalName": "Quest92",
+            "displayName": "Giftmas Present"
         }),
         new SlabItemBase(987, <SlabItemModel>{
             "order": 987,
-            "internalName": "Quest120",
-            "displayName": "Skeleton Key"
+            "internalName": "Quest109",
+            "displayName": "Cropfall Basket"
         }),
         new SlabItemBase(988, <SlabItemModel>{
             "order": 988,
-            "internalName": "Quest76",
-            "displayName": "Silver Pocketwatch"
+            "internalName": "Quest113",
+            "displayName": "Giftmas Gift"
         }),
         new SlabItemBase(989, <SlabItemModel>{
             "order": 989,
-            "internalName": "Quest77",
-            "displayName": "Gold Pocketwatch"
+            "internalName": "Quest117",
+            "displayName": "Edible Coin"
         }),
         new SlabItemBase(990, <SlabItemModel>{
             "order": 990,
-            "internalName": "Quest79",
-            "displayName": "Falloween Treat"
+            "internalName": "Quest120",
+            "displayName": "Skeleton Key"
         }),
         new SlabItemBase(991, <SlabItemModel>{
             "order": 991,
-            "internalName": "Quest80",
-            "displayName": "Crop Transfer Ticket"
+            "internalName": "Quest76",
+            "displayName": "Silver Pocketwatch"
         }),
         new SlabItemBase(992, <SlabItemModel>{
             "order": 992,
-            "internalName": "Quest102",
-            "displayName": "Spirit Offering"
+            "internalName": "Quest77",
+            "displayName": "Gold Pocketwatch"
         }),
         new SlabItemBase(993, <SlabItemModel>{
             "order": 993,
-            "internalName": "Quest103",
-            "displayName": "Fishbowl"
+            "internalName": "Quest79",
+            "displayName": "Halloween Treat"
         }),
         new SlabItemBase(994, <SlabItemModel>{
             "order": 994,
-            "internalName": "GemP36",
-            "displayName": "Funny 2hr Fishy"
+            "internalName": "Quest80",
+            "displayName": "Crop Transfer Ticket"
         }),
         new SlabItemBase(995, <SlabItemModel>{
             "order": 995,
-            "internalName": "GemP30",
-            "displayName": "Sand of Time"
+            "internalName": "Quest102",
+            "displayName": "Spirit Offering"
         }),
         new SlabItemBase(996, <SlabItemModel>{
             "order": 996,
-            "internalName": "Quest81",
-            "displayName": "Compost Bag"
+            "internalName": "Quest103",
+            "displayName": "Fishbowl"
         }),
         new SlabItemBase(997, <SlabItemModel>{
             "order": 997,
-            "internalName": "Quest82",
-            "displayName": "Summoner Stone"
+            "internalName": "GemP36",
+            "displayName": "Funny 2hr Fishy"
         }),
         new SlabItemBase(998, <SlabItemModel>{
             "order": 998,
-            "internalName": "Quest95",
-            "displayName": "Winter Candle"
+            "internalName": "GemP30",
+            "displayName": "Sand of Time"
         }),
         new SlabItemBase(999, <SlabItemModel>{
             "order": 999,
-            "internalName": "Quest111",
-            "displayName": "Lucky Candle"
+            "internalName": "Quest81",
+            "displayName": "Compost Bag"
         }),
         new SlabItemBase(1000, <SlabItemModel>{
             "order": 1000,
-            "internalName": "Quest114",
-            "displayName": "Glimmerwick Candle"
+            "internalName": "Quest82",
+            "displayName": "Summoner Stone"
         }),
         new SlabItemBase(1001, <SlabItemModel>{
             "order": 1001,
-            "internalName": "Quest119",
-            "displayName": "Pet Bonus Token"
+            "internalName": "Quest95",
+            "displayName": "Winter Candle"
         }),
         new SlabItemBase(1002, <SlabItemModel>{
             "order": 1002,
-            "internalName": "Quest96",
-            "displayName": "Aethermoon"
+            "internalName": "Quest111",
+            "displayName": "Lucky Candle"
         }),
         new SlabItemBase(1003, <SlabItemModel>{
             "order": 1003,
-            "internalName": "Quest97",
-            "displayName": "Charred Bone"
+            "internalName": "Quest114",
+            "displayName": "Glimmerwick Candle"
         }),
         new SlabItemBase(1004, <SlabItemModel>{
             "order": 1004,
-            "internalName": "Quest101",
-            "displayName": "Arcane Rock"
+            "internalName": "Quest119",
+            "displayName": "Pet Bonus Token"
         }),
         new SlabItemBase(1005, <SlabItemModel>{
             "order": 1005,
-            "internalName": "Quest108",
-            "displayName": "Stamina Battery"
+            "internalName": "Quest96",
+            "displayName": "Aethermoon"
         }),
         new SlabItemBase(1006, <SlabItemModel>{
             "order": 1006,
-            "internalName": "Quest115",
-            "displayName": "Half Finished Research Papers"
+            "internalName": "Quest97",
+            "displayName": "Charred Bone"
         }),
         new SlabItemBase(1007, <SlabItemModel>{
             "order": 1007,
-            "internalName": "Timecandy1",
-            "displayName": "1 HR Time Candy"
+            "internalName": "Quest101",
+            "displayName": "Arcane Rock"
         }),
         new SlabItemBase(1008, <SlabItemModel>{
             "order": 1008,
-            "internalName": "Timecandy2",
-            "displayName": "2 HR Time Candy"
+            "internalName": "Quest108",
+            "displayName": "Stamina Battery"
         }),
         new SlabItemBase(1009, <SlabItemModel>{
             "order": 1009,
-            "internalName": "Timecandy3",
-            "displayName": "4 HR Time Candy"
+            "internalName": "Quest115",
+            "displayName": "Half Finished Research Papers"
         }),
         new SlabItemBase(1010, <SlabItemModel>{
             "order": 1010,
-            "internalName": "Timecandy4",
-            "displayName": "12 HR Time Candy"
+            "internalName": "Timecandy1",
+            "displayName": "1 HR Time Candy"
         }),
         new SlabItemBase(1011, <SlabItemModel>{
             "order": 1011,
-            "internalName": "Timecandy5",
-            "displayName": "24 HR Time Candy"
+            "internalName": "Timecandy2",
+            "displayName": "2 HR Time Candy"
         }),
         new SlabItemBase(1012, <SlabItemModel>{
             "order": 1012,
-            "internalName": "Timecandy6",
-            "displayName": "72 HR Time Candy"
+            "internalName": "Timecandy3",
+            "displayName": "4 HR Time Candy"
         }),
         new SlabItemBase(1013, <SlabItemModel>{
             "order": 1013,
-            "internalName": "Timecandy7",
-            "displayName": "Steamy Time Candy"
+            "internalName": "Timecandy4",
+            "displayName": "12 HR Time Candy"
         }),
         new SlabItemBase(1014, <SlabItemModel>{
             "order": 1014,
-            "internalName": "Timecandy8",
-            "displayName": "Spooky Time Candy"
+            "internalName": "Timecandy5",
+            "displayName": "24 HR Time Candy"
         }),
         new SlabItemBase(1015, <SlabItemModel>{
             "order": 1015,
-            "internalName": "Timecandy9",
-            "displayName": "Cosmic Time Candy"
+            "internalName": "Timecandy6",
+            "displayName": "72 HR Time Candy"
         }),
         new SlabItemBase(1016, <SlabItemModel>{
             "order": 1016,
-            "internalName": "Timecandy10",
-            "displayName": "Spirit Time Candy"
+            "internalName": "Timecandy7",
+            "displayName": "Steamy Time Candy"
         }),
         new SlabItemBase(1017, <SlabItemModel>{
             "order": 1017,
-            "internalName": "StoneWe",
-            "displayName": "Easter Weapon Stone"
+            "internalName": "Timecandy8",
+            "displayName": "Spooky Time Candy"
         }),
         new SlabItemBase(1018, <SlabItemModel>{
             "order": 1018,
-            "internalName": "StoneWeb",
-            "displayName": "Summer Weapon Stone"
+            "internalName": "Timecandy9",
+            "displayName": "Cosmic Time Candy"
         }),
         new SlabItemBase(1019, <SlabItemModel>{
             "order": 1019,
-            "internalName": "StoneW1",
-            "displayName": "Weapon Upgrade Stone I"
+            "internalName": "Timecandy10",
+            "displayName": "Spirit Time Candy"
         }),
         new SlabItemBase(1020, <SlabItemModel>{
             "order": 1020,
-            "internalName": "StoneW2",
-            "displayName": "Weapon Upgrade Stone II"
+            "internalName": "StoneWe",
+            "displayName": "Easter Weapon Stone"
         }),
         new SlabItemBase(1021, <SlabItemModel>{
             "order": 1021,
-            "internalName": "StoneW3",
-            "displayName": "Weapon Upgrade Stone III"
+            "internalName": "StoneWeb",
+            "displayName": "Summer Weapon Stone"
         }),
         new SlabItemBase(1022, <SlabItemModel>{
             "order": 1022,
-            "internalName": "StoneW3b",
-            "displayName": "Weapon Upgrade Stone C"
+            "internalName": "StoneW1",
+            "displayName": "Weapon Upgrade Stone I"
         }),
         new SlabItemBase(1023, <SlabItemModel>{
             "order": 1023,
-            "internalName": "StoneW6",
-            "displayName": "Warped Weapon Upgrade Stone"
+            "internalName": "StoneW2",
+            "displayName": "Weapon Upgrade Stone II"
         }),
         new SlabItemBase(1024, <SlabItemModel>{
             "order": 1024,
-            "internalName": "StoneW4",
-            "displayName": "Weapon Upgrade Stone IV"
+            "internalName": "StoneW3",
+            "displayName": "Weapon Upgrade Stone III"
         }),
         new SlabItemBase(1025, <SlabItemModel>{
             "order": 1025,
-            "internalName": "StoneW5",
-            "displayName": "Weapon Upgrade Stone V"
+            "internalName": "StoneW3b",
+            "displayName": "Weapon Upgrade Stone C"
         }),
         new SlabItemBase(1026, <SlabItemModel>{
             "order": 1026,
-            "internalName": "StoneW7",
-            "displayName": "Weapon Upgrade Stone SK"
+            "internalName": "StoneW6",
+            "displayName": "Warped Weapon Upgrade Stone"
         }),
         new SlabItemBase(1027, <SlabItemModel>{
             "order": 1027,
-            "internalName": "StoneW8",
-            "displayName": "Weapon Upgrade Stone VI"
+            "internalName": "StoneW4",
+            "displayName": "Weapon Upgrade Stone IV"
         }),
         new SlabItemBase(1028, <SlabItemModel>{
             "order": 1028,
-            "internalName": "StoneW9",
-            "displayName": "Weapon Upgrade Stone VII"
+            "internalName": "StoneW5",
+            "displayName": "Weapon Upgrade Stone V"
         }),
         new SlabItemBase(1029, <SlabItemModel>{
             "order": 1029,
-            "internalName": "StoneAe",
-            "displayName": "Easter Armor Stone"
+            "internalName": "StoneW7",
+            "displayName": "Weapon Upgrade Stone SK"
         }),
         new SlabItemBase(1030, <SlabItemModel>{
             "order": 1030,
-            "internalName": "StoneAeB",
-            "displayName": "Summer Armor Stone"
+            "internalName": "StoneW8",
+            "displayName": "Weapon Upgrade Stone VI"
         }),
         new SlabItemBase(1031, <SlabItemModel>{
             "order": 1031,
-            "internalName": "StoneA1",
-            "displayName": "Armor Upgrade Stone I"
+            "internalName": "StoneW9",
+            "displayName": "Weapon Upgrade Stone VII"
         }),
         new SlabItemBase(1032, <SlabItemModel>{
             "order": 1032,
-            "internalName": "StoneA1b",
-            "displayName": "Armor Upgrade Stone G"
+            "internalName": "StoneAe",
+            "displayName": "Easter Armor Stone"
         }),
         new SlabItemBase(1033, <SlabItemModel>{
             "order": 1033,
-            "internalName": "StoneA2",
-            "displayName": "Armor Upgrade Stone II"
+            "internalName": "StoneAeB",
+            "displayName": "Summer Armor Stone"
         }),
         new SlabItemBase(1034, <SlabItemModel>{
             "order": 1034,
-            "internalName": "StoneA2b",
-            "displayName": "Armor Upgrade Stone B"
+            "internalName": "StoneA1",
+            "displayName": "Armor Upgrade Stone I"
         }),
         new SlabItemBase(1035, <SlabItemModel>{
             "order": 1035,
-            "internalName": "StoneA3",
-            "displayName": "Armor Upgrade Stone III"
+            "internalName": "StoneA1b",
+            "displayName": "Armor Upgrade Stone G"
         }),
         new SlabItemBase(1036, <SlabItemModel>{
             "order": 1036,
-            "internalName": "StoneA3b",
-            "displayName": "Armor Upgrade Stone C"
+            "internalName": "StoneA2",
+            "displayName": "Armor Upgrade Stone II"
         }),
         new SlabItemBase(1037, <SlabItemModel>{
             "order": 1037,
-            "internalName": "StoneA4",
-            "displayName": "Armor Upgrade Stone IV"
+            "internalName": "StoneA2b",
+            "displayName": "Armor Upgrade Stone B"
         }),
         new SlabItemBase(1038, <SlabItemModel>{
             "order": 1038,
-            "internalName": "StoneA5",
-            "displayName": "Armor Upgrade Stone V"
+            "internalName": "StoneA3",
+            "displayName": "Armor Upgrade Stone III"
         }),
         new SlabItemBase(1039, <SlabItemModel>{
             "order": 1039,
-            "internalName": "StoneA6",
-            "displayName": "Armor Upgrade Stone SK"
+            "internalName": "StoneA3b",
+            "displayName": "Armor Upgrade Stone C"
         }),
         new SlabItemBase(1040, <SlabItemModel>{
             "order": 1040,
-            "internalName": "StoneA7",
-            "displayName": "Armor Upgrade Stone VI"
+            "internalName": "StoneA4",
+            "displayName": "Armor Upgrade Stone IV"
         }),
         new SlabItemBase(1041, <SlabItemModel>{
             "order": 1041,
-            "internalName": "StoneA8",
-            "displayName": "Armor Upgrade Stone VII"
+            "internalName": "StoneA5",
+            "displayName": "Armor Upgrade Stone V"
         }),
         new SlabItemBase(1042, <SlabItemModel>{
             "order": 1042,
-            "internalName": "StoneTe",
-            "displayName": "Easter Tool Upgrade Stone"
+            "internalName": "StoneA6",
+            "displayName": "Armor Upgrade Stone SK"
         }),
         new SlabItemBase(1043, <SlabItemModel>{
             "order": 1043,
-            "internalName": "StoneT1",
-            "displayName": "Tool Upgrade Stone I"
+            "internalName": "StoneA7",
+            "displayName": "Armor Upgrade Stone VI"
         }),
         new SlabItemBase(1044, <SlabItemModel>{
             "order": 1044,
-            "internalName": "StoneT1e",
-            "displayName": "Giftmas Tool Upgrade Stone"
+            "internalName": "StoneA8",
+            "displayName": "Armor Upgrade Stone VII"
         }),
         new SlabItemBase(1045, <SlabItemModel>{
             "order": 1045,
-            "internalName": "StoneT1eb",
-            "displayName": "Summer Tool Upgrade Stone"
+            "internalName": "StoneTe",
+            "displayName": "Easter Tool Upgrade Stone"
         }),
         new SlabItemBase(1046, <SlabItemModel>{
             "order": 1046,
-            "internalName": "StoneT2",
-            "displayName": "Tool Upgrade Stone II"
+            "internalName": "StoneT1",
+            "displayName": "Tool Upgrade Stone I"
         }),
         new SlabItemBase(1047, <SlabItemModel>{
             "order": 1047,
-            "internalName": "StoneT3",
-            "displayName": "Tool Upgrade Stone III"
+            "internalName": "StoneT1e",
+            "displayName": "Giftmas Tool Upgrade Stone"
         }),
         new SlabItemBase(1048, <SlabItemModel>{
             "order": 1048,
-            "internalName": "StoneT4",
-            "displayName": "Tool Upgrade Stone IV"
+            "internalName": "StoneT1eb",
+            "displayName": "Summer Tool Upgrade Stone"
         }),
         new SlabItemBase(1049, <SlabItemModel>{
             "order": 1049,
-            "internalName": "StoneT5",
-            "displayName": "Tool Upgrade Stone V"
+            "internalName": "StoneT2",
+            "displayName": "Tool Upgrade Stone II"
         }),
         new SlabItemBase(1050, <SlabItemModel>{
             "order": 1050,
-            "internalName": "StoneT6",
-            "displayName": "Tool Upgrade Stone SK"
+            "internalName": "StoneT3",
+            "displayName": "Tool Upgrade Stone III"
         }),
         new SlabItemBase(1051, <SlabItemModel>{
             "order": 1051,
-            "internalName": "StoneT7",
-            "displayName": "Tool Upgrade Stone VI"
+            "internalName": "StoneT4",
+            "displayName": "Tool Upgrade Stone IV"
         }),
         new SlabItemBase(1052, <SlabItemModel>{
             "order": 1052,
-            "internalName": "StoneT8",
-            "displayName": "Tool Upgrade Stone VII"
+            "internalName": "StoneT5",
+            "displayName": "Tool Upgrade Stone V"
         }),
         new SlabItemBase(1053, <SlabItemModel>{
             "order": 1053,
-            "internalName": "StoneHelm1",
-            "displayName": "Helmet Upgrade Stone I"
+            "internalName": "StoneT6",
+            "displayName": "Tool Upgrade Stone SK"
         }),
         new SlabItemBase(1054, <SlabItemModel>{
             "order": 1054,
-            "internalName": "StoneHelm6",
-            "displayName": "Warped Helmet Upgrade Stone"
+            "internalName": "StoneT7",
+            "displayName": "Tool Upgrade Stone VI"
         }),
         new SlabItemBase(1055, <SlabItemModel>{
             "order": 1055,
-            "internalName": "StoneHelm1b",
-            "displayName": "Giftmas Helmet Upgrade Stone"
+            "internalName": "StoneT8",
+            "displayName": "Tool Upgrade Stone VII"
         }),
         new SlabItemBase(1056, <SlabItemModel>{
             "order": 1056,
-            "internalName": "StoneHelm7",
-            "displayName": "Helmet Upgrade Stone SK"
+            "internalName": "StoneHelm1",
+            "displayName": "Helmet Upgrade Stone I"
         }),
         new SlabItemBase(1057, <SlabItemModel>{
             "order": 1057,
-            "internalName": "StoneZ1",
-            "displayName": "Mystery Upgrade Stone I"
+            "internalName": "StoneHelm6",
+            "displayName": "Warped Helmet Upgrade Stone"
         }),
         new SlabItemBase(1058, <SlabItemModel>{
             "order": 1058,
-            "internalName": "StoneZ2",
-            "displayName": "Mystery Upgrade Stone II"
+            "internalName": "StoneHelm1b",
+            "displayName": "Giftmas Helmet Upgrade Stone"
         }),
         new SlabItemBase(1059, <SlabItemModel>{
             "order": 1059,
-            "internalName": "StoneZ3",
-            "displayName": "Mystery Upgrade Stone III"
+            "internalName": "StoneHelm7",
+            "displayName": "Helmet Upgrade Stone SK"
         }),
         new SlabItemBase(1060, <SlabItemModel>{
             "order": 1060,
-            "internalName": "StoneZ4",
-            "displayName": "Mystery Upgrade Stone IV"
+            "internalName": "StoneZ1",
+            "displayName": "Mystery Upgrade Stone I"
         }),
         new SlabItemBase(1061, <SlabItemModel>{
             "order": 1061,
-            "internalName": "JobApplication",
-            "displayName": "Job Application"
+            "internalName": "StoneZ2",
+            "displayName": "Mystery Upgrade Stone II"
         }),
         new SlabItemBase(1062, <SlabItemModel>{
             "order": 1062,
-            "internalName": "SmithingHammerChisel",
-            "displayName": "Sculpting Tools"
+            "internalName": "StoneZ3",
+            "displayName": "Mystery Upgrade Stone III"
         }),
         new SlabItemBase(1063, <SlabItemModel>{
             "order": 1063,
-            "internalName": "SmithingHammerChisel2",
-            "displayName": "Guilding Tools"
+            "internalName": "StoneZ4",
+            "displayName": "Mystery Upgrade Stone IV"
         }),
         new SlabItemBase(1064, <SlabItemModel>{
             "order": 1064,
-            "internalName": "SmithingHammerChisel3",
-            "displayName": "Onyx Tools"
+            "internalName": "JobApplication",
+            "displayName": "Job Application"
         }),
         new SlabItemBase(1065, <SlabItemModel>{
             "order": 1065,
-            "internalName": "SmithingHammerChisel4",
-            "displayName": "Zenith Tools"
+            "internalName": "SmithingHammerChisel",
+            "displayName": "Sculpting Tools"
         }),
         new SlabItemBase(1066, <SlabItemModel>{
             "order": 1066,
-            "internalName": "BobJoePickle",
-            "displayName": "BobJoePickle"
+            "internalName": "SmithingHammerChisel2",
+            "displayName": "Guilding Tools"
         }),
         new SlabItemBase(1067, <SlabItemModel>{
             "order": 1067,
-            "internalName": "BallJoePickle",
-            "displayName": "BallJoePickle"
+            "internalName": "SmithingHammerChisel3",
+            "displayName": "Onyx Tools"
         }),
         new SlabItemBase(1068, <SlabItemModel>{
             "order": 1068,
-            "internalName": "BoneJoePickle",
-            "displayName": "BoneJoePickle"
+            "internalName": "SmithingHammerChisel4",
+            "displayName": "Zenith Tools"
         }),
         new SlabItemBase(1069, <SlabItemModel>{
             "order": 1069,
-            "internalName": "Quest1",
-            "displayName": "Mining Certificate"
+            "internalName": "BobJoePickle",
+            "displayName": "BobJoePickle"
         }),
         new SlabItemBase(1070, <SlabItemModel>{
             "order": 1070,
-            "internalName": "Crystal1",
-            "displayName": "Desert Topaz"
+            "internalName": "BallJoePickle",
+            "displayName": "BallJoePickle"
         }),
         new SlabItemBase(1071, <SlabItemModel>{
             "order": 1071,
-            "internalName": "Crystal2",
-            "displayName": "Glacier Quartz"
+            "internalName": "BoneJoePickle",
+            "displayName": "BoneJoePickle"
         }),
         new SlabItemBase(1072, <SlabItemModel>{
             "order": 1072,
-            "internalName": "Crystal3",
-            "displayName": "Galaxial Amethyst"
+            "internalName": "Quest1",
+            "displayName": "Mining Certificate"
         }),
         new SlabItemBase(1073, <SlabItemModel>{
             "order": 1073,
-            "internalName": "Crystal4",
-            "displayName": "Magma Geode"
+            "internalName": "Crystal1",
+            "displayName": "Desert Topaz"
         }),
         new SlabItemBase(1074, <SlabItemModel>{
             "order": 1074,
-            "internalName": "Crystal5",
-            "displayName": "Spirit Diamond"
+            "internalName": "Crystal2",
+            "displayName": "Glacier Quartz"
         }),
         new SlabItemBase(1075, <SlabItemModel>{
             "order": 1075,
-            "internalName": "Crystal6",
-            "displayName": "Gem to W7"
+            "internalName": "Crystal3",
+            "displayName": "Galaxial Amethyst"
         }),
         new SlabItemBase(1076, <SlabItemModel>{
             "order": 1076,
-            "internalName": "PeanutS",
-            "displayName": "Stone Peanut"
+            "internalName": "Crystal4",
+            "displayName": "Magma Geode"
         }),
         new SlabItemBase(1077, <SlabItemModel>{
             "order": 1077,
-            "internalName": "Quest3",
-            "displayName": "Ketchup Bottle"
+            "internalName": "Crystal5",
+            "displayName": "Spirit Diamond"
         }),
         new SlabItemBase(1078, <SlabItemModel>{
             "order": 1078,
-            "internalName": "Quest4",
-            "displayName": "Mustard Bottle"
+            "internalName": "Crystal6",
+            "displayName": "Gem to W7"
         }),
         new SlabItemBase(1079, <SlabItemModel>{
             "order": 1079,
-            "internalName": "Mayo",
-            "displayName": "Mayonnaise Bottle"
+            "internalName": "PeanutS",
+            "displayName": "Stone Peanut"
         }),
         new SlabItemBase(1080, <SlabItemModel>{
             "order": 1080,
-            "internalName": "Trash",
-            "displayName": "Broken Weapon"
+            "internalName": "Quest3",
+            "displayName": "Ketchup Bottle"
         }),
         new SlabItemBase(1081, <SlabItemModel>{
             "order": 1081,
-            "internalName": "Trash2",
-            "displayName": "Dried Paint Blob"
+            "internalName": "Quest4",
+            "displayName": "Mustard Bottle"
         }),
         new SlabItemBase(1082, <SlabItemModel>{
             "order": 1082,
-            "internalName": "Trash3",
-            "displayName": "Engraved Bullet"
+            "internalName": "Mayo",
+            "displayName": "Mayonnaise Bottle"
         }),
         new SlabItemBase(1083, <SlabItemModel>{
             "order": 1083,
-            "internalName": "Quest5",
-            "displayName": "Class Certificate"
+            "internalName": "Trash",
+            "displayName": "Broken Weapon"
         }),
         new SlabItemBase(1084, <SlabItemModel>{
             "order": 1084,
-            "internalName": "Quest6",
-            "displayName": "Scouting Report"
+            "internalName": "Trash2",
+            "displayName": "Dried Paint Blob"
         }),
         new SlabItemBase(1085, <SlabItemModel>{
             "order": 1085,
-            "internalName": "Quest7",
-            "displayName": "Strange Rock"
+            "internalName": "Trash3",
+            "displayName": "Engraved Bullet"
         }),
         new SlabItemBase(1086, <SlabItemModel>{
             "order": 1086,
-            "internalName": "Quest10",
-            "displayName": "Green Tea"
+            "internalName": "Quest5",
+            "displayName": "Class Certificate"
         }),
         new SlabItemBase(1087, <SlabItemModel>{
             "order": 1087,
-            "internalName": "Quest11",
-            "displayName": "Forest Villas Flyer Thingy"
+            "internalName": "Quest6",
+            "displayName": "Scouting Report"
         }),
         new SlabItemBase(1088, <SlabItemModel>{
             "order": 1088,
-            "internalName": "Quest12",
-            "displayName": "Wood Board Bone"
+            "internalName": "Quest7",
+            "displayName": "Strange Rock"
         }),
         new SlabItemBase(1089, <SlabItemModel>{
             "order": 1089,
-            "internalName": "Quest13",
-            "displayName": "Empty Box"
+            "internalName": "Quest10",
+            "displayName": "Green Tea"
         }),
         new SlabItemBase(1090, <SlabItemModel>{
             "order": 1090,
-            "internalName": "Quest14",
-            "displayName": "Employment Statistics"
+            "internalName": "Quest11",
+            "displayName": "Forest Villas Flyer Thingy"
         }),
         new SlabItemBase(1091, <SlabItemModel>{
             "order": 1091,
-            "internalName": "Quest15",
-            "displayName": "Red Frisbee"
+            "internalName": "Quest12",
+            "displayName": "Wood Board Bone"
         }),
         new SlabItemBase(1092, <SlabItemModel>{
             "order": 1092,
-            "internalName": "Quest16",
-            "displayName": "Broken Mic"
+            "internalName": "Quest13",
+            "displayName": "Empty Box"
         }),
         new SlabItemBase(1093, <SlabItemModel>{
             "order": 1093,
-            "internalName": "Quest18",
-            "displayName": "Loomi's Room Key"
+            "internalName": "Quest14",
+            "displayName": "Employment Statistics"
         }),
         new SlabItemBase(1094, <SlabItemModel>{
             "order": 1094,
-            "internalName": "Quest19",
-            "displayName": "Golden Dubloon"
+            "internalName": "Quest15",
+            "displayName": "Red Frisbee"
         }),
         new SlabItemBase(1095, <SlabItemModel>{
             "order": 1095,
-            "internalName": "Quest20",
-            "displayName": "Signed Arrest Warrant"
+            "internalName": "Quest16",
+            "displayName": "Broken Mic"
         }),
         new SlabItemBase(1096, <SlabItemModel>{
             "order": 1096,
-            "internalName": "Quest21",
-            "displayName": "Time Thingy"
+            "internalName": "Quest18",
+            "displayName": "Loomi's Room Key"
         }),
         new SlabItemBase(1097, <SlabItemModel>{
             "order": 1097,
-            "internalName": "Quest22",
-            "displayName": "Corporatube Sub"
+            "internalName": "Quest19",
+            "displayName": "Golden Dubloon"
         }),
         new SlabItemBase(1098, <SlabItemModel>{
             "order": 1098,
-            "internalName": "Quest23",
-            "displayName": "Instablab Follower"
+            "internalName": "Quest20",
+            "displayName": "Signed Arrest Warrant"
         }),
         new SlabItemBase(1099, <SlabItemModel>{
             "order": 1099,
-            "internalName": "Quest24",
-            "displayName": "Cloudsound Follower"
+            "internalName": "Quest21",
+            "displayName": "Time Thingy"
         }),
         new SlabItemBase(1100, <SlabItemModel>{
             "order": 1100,
-            "internalName": "Quest25",
-            "displayName": "Birthday Card"
+            "internalName": "Quest22",
+            "displayName": "Corporatube Sub"
         }),
         new SlabItemBase(1101, <SlabItemModel>{
             "order": 1101,
-            "internalName": "Quest26",
-            "displayName": "Pre Crime Box"
+            "internalName": "Quest23",
+            "displayName": "Instablab Follower"
         }),
         new SlabItemBase(1102, <SlabItemModel>{
             "order": 1102,
-            "internalName": "Quest27",
-            "displayName": "Bag o Nuts"
+            "internalName": "Quest24",
+            "displayName": "Cloudsound Follower"
         }),
         new SlabItemBase(1103, <SlabItemModel>{
             "order": 1103,
-            "internalName": "GoldricP1",
-            "displayName": "Casual Confidante"
+            "internalName": "Quest25",
+            "displayName": "Birthday Card"
         }),
         new SlabItemBase(1104, <SlabItemModel>{
             "order": 1104,
-            "internalName": "GoldricP2",
-            "displayName": "Triumphant Treason"
+            "internalName": "Quest26",
+            "displayName": "Pre Crime Box"
         }),
         new SlabItemBase(1105, <SlabItemModel>{
             "order": 1105,
-            "internalName": "GoldricP3",
-            "displayName": "Claiming Cashe"
+            "internalName": "Quest27",
+            "displayName": "Bag o Nuts"
         }),
         new SlabItemBase(1106, <SlabItemModel>{
             "order": 1106,
-            "internalName": "Cutter",
-            "displayName": "Bolt Cutters"
+            "internalName": "GoldricP1",
+            "displayName": "Casual Confidante"
         }),
         new SlabItemBase(1107, <SlabItemModel>{
             "order": 1107,
-            "internalName": "Quest32",
-            "displayName": "Monster Rating"
+            "internalName": "GoldricP2",
+            "displayName": "Triumphant Treason"
         }),
         new SlabItemBase(1108, <SlabItemModel>{
             "order": 1108,
-            "internalName": "Quest33",
-            "displayName": "Player Rating With Letter P"
+            "internalName": "GoldricP3",
+            "displayName": "Claiming Cashe"
         }),
         new SlabItemBase(1109, <SlabItemModel>{
             "order": 1109,
-            "internalName": "Quest34",
-            "displayName": "Player Rating With Letter S"
+            "internalName": "Cutter",
+            "displayName": "Bolt Cutters"
         }),
         new SlabItemBase(1110, <SlabItemModel>{
             "order": 1110,
-            "internalName": "Quest37",
-            "displayName": "Silver Antique"
+            "internalName": "Quest32",
+            "displayName": "Monster Rating"
         }),
         new SlabItemBase(1111, <SlabItemModel>{
             "order": 1111,
-            "internalName": "Quest41",
-            "displayName": "Flowies"
+            "internalName": "Quest33",
+            "displayName": "Player Rating With Letter P"
         }),
         new SlabItemBase(1112, <SlabItemModel>{
             "order": 1112,
-            "internalName": "Quest45",
-            "displayName": "Sesame Seed"
+            "internalName": "Quest34",
+            "displayName": "Player Rating With Letter S"
         }),
         new SlabItemBase(1113, <SlabItemModel>{
             "order": 1113,
-            "internalName": "Quest46",
-            "displayName": "The Bobber Challenge Scroll"
+            "internalName": "Quest37",
+            "displayName": "Silver Antique"
         }),
         new SlabItemBase(1114, <SlabItemModel>{
             "order": 1114,
-            "internalName": "Quest47",
-            "displayName": "Elderly Peanut"
+            "internalName": "Quest41",
+            "displayName": "Flowies"
         }),
         new SlabItemBase(1115, <SlabItemModel>{
             "order": 1115,
-            "internalName": "Quest48",
-            "displayName": "Pete the Peanut"
+            "internalName": "Quest45",
+            "displayName": "Sesame Seed"
         }),
         new SlabItemBase(1116, <SlabItemModel>{
             "order": 1116,
-            "internalName": "Quest28",
-            "displayName": "IOU one W7 Crystal"
+            "internalName": "Quest46",
+            "displayName": "The Bobber Challenge Scroll"
         }),
         new SlabItemBase(1117, <SlabItemModel>{
             "order": 1117,
-            "internalName": "Island1",
-            "displayName": "Bottle"
+            "internalName": "Quest47",
+            "displayName": "Elderly Peanut"
         }),
         new SlabItemBase(1118, <SlabItemModel>{
             "order": 1118,
-            "internalName": "Island0",
-            "displayName": "Garbage"
+            "internalName": "Quest48",
+            "displayName": "Pete the Peanut"
         }),
         new SlabItemBase(1119, <SlabItemModel>{
             "order": 1119,
-            "internalName": "Quest86",
-            "displayName": "Basketball"
+            "internalName": "Quest28",
+            "displayName": "IOU one W7 Crystal"
         }),
         new SlabItemBase(1120, <SlabItemModel>{
             "order": 1120,
-            "internalName": "Quest104",
-            "displayName": "Darts"
+            "internalName": "Island1",
+            "displayName": "Bottle"
         }),
         new SlabItemBase(1121, <SlabItemModel>{
             "order": 1121,
-            "internalName": "Quest87",
-            "displayName": "Secret Map"
+            "internalName": "Island0",
+            "displayName": "Garbage"
         }),
         new SlabItemBase(1122, <SlabItemModel>{
             "order": 1122,
-            "internalName": "Quest93",
-            "displayName": "Worship Floppy Disc"
+            "internalName": "Quest86",
+            "displayName": "Basketball"
         }),
         new SlabItemBase(1123, <SlabItemModel>{
             "order": 1123,
-            "internalName": "Quest98",
-            "displayName": "Charred Fragment"
+            "internalName": "Quest104",
+            "displayName": "Darts"
         }),
         new SlabItemBase(1124, <SlabItemModel>{
             "order": 1124,
-            "internalName": "Quest100",
-            "displayName": "Aether Fragment"
+            "internalName": "Quest87",
+            "displayName": "Secret Map"
         }),
         new SlabItemBase(1125, <SlabItemModel>{
             "order": 1125,
-            "internalName": "Quest107",
-            "displayName": "Arcane Fragment"
+            "internalName": "Quest93",
+            "displayName": "Worship Floppy Disc"
         }),
         new SlabItemBase(1126, <SlabItemModel>{
             "order": 1126,
-            "internalName": "ClamPearl0",
-            "displayName": "Clam Pearl"
+            "internalName": "Quest98",
+            "displayName": "Charred Fragment"
         }),
         new SlabItemBase(1127, <SlabItemModel>{
             "order": 1127,
-            "internalName": "ClamPearl1",
-            "displayName": "Pure Pearl"
+            "internalName": "Quest100",
+            "displayName": "Aether Fragment"
         }),
         new SlabItemBase(1128, <SlabItemModel>{
             "order": 1128,
-            "internalName": "Quest51",
-            "displayName": "Skull Coin"
+            "internalName": "Quest107",
+            "displayName": "Arcane Fragment"
         }),
         new SlabItemBase(1129, <SlabItemModel>{
             "order": 1129,
-            "internalName": "Quest52",
-            "displayName": "Coin"
+            "internalName": "ClamPearl0",
+            "displayName": "Clam Pearl"
         }),
         new SlabItemBase(1130, <SlabItemModel>{
             "order": 1130,
-            "internalName": "PalmTreeD",
-            "displayName": "Palm Tree Log"
+            "internalName": "ClamPearl1",
+            "displayName": "Pure Pearl"
         }),
         new SlabItemBase(1131, <SlabItemModel>{
             "order": 1131,
-            "internalName": "Quest53",
-            "displayName": "Meat Cube"
+            "internalName": "Quest51",
+            "displayName": "Skull Coin"
         }),
         new SlabItemBase(1132, <SlabItemModel>{
             "order": 1132,
-            "internalName": "Quest54",
-            "displayName": "Sand Pile"
+            "internalName": "Quest52",
+            "displayName": "Coin"
         }),
         new SlabItemBase(1133, <SlabItemModel>{
             "order": 1133,
-            "internalName": "Quest55",
-            "displayName": "Buried Treasure"
+            "internalName": "PalmTreeD",
+            "displayName": "Palm Tree Log"
         }),
         new SlabItemBase(1134, <SlabItemModel>{
             "order": 1134,
-            "internalName": "Quest56",
-            "displayName": "Dootophone"
+            "internalName": "Quest53",
+            "displayName": "Meat Cube"
         }),
         new SlabItemBase(1135, <SlabItemModel>{
             "order": 1135,
-            "internalName": "Quest57",
-            "displayName": "Damaged Cog"
+            "internalName": "Quest54",
+            "displayName": "Sand Pile"
         }),
         new SlabItemBase(1136, <SlabItemModel>{
             "order": 1136,
-            "internalName": "Quest58",
-            "displayName": "Refurbished Cog"
+            "internalName": "Quest55",
+            "displayName": "Buried Treasure"
         }),
         new SlabItemBase(1137, <SlabItemModel>{
             "order": 1137,
-            "internalName": "Quest59",
-            "displayName": "Shuvelle's Vote"
+            "internalName": "Quest56",
+            "displayName": "Dootophone"
         }),
         new SlabItemBase(1138, <SlabItemModel>{
             "order": 1138,
-            "internalName": "Quest60",
-            "displayName": "Yondergreens Vote"
+            "internalName": "Quest57",
+            "displayName": "Damaged Cog"
         }),
         new SlabItemBase(1139, <SlabItemModel>{
             "order": 1139,
-            "internalName": "Quest61",
-            "displayName": "Bill Brr's Vote"
+            "internalName": "Quest58",
+            "displayName": "Refurbished Cog"
         }),
         new SlabItemBase(1140, <SlabItemModel>{
             "order": 1140,
-            "internalName": "Quest62",
-            "displayName": "Signed Contract"
+            "internalName": "Quest59",
+            "displayName": "Shuvelle's Vote"
         }),
         new SlabItemBase(1141, <SlabItemModel>{
             "order": 1141,
-            "internalName": "Quest63",
-            "displayName": "Shovel"
+            "internalName": "Quest60",
+            "displayName": "Yondergreens Vote"
         }),
         new SlabItemBase(1142, <SlabItemModel>{
             "order": 1142,
-            "internalName": "Quest64",
-            "displayName": "2021 Giftmas Box"
+            "internalName": "Quest61",
+            "displayName": "Bill Brr's Vote"
         }),
         new SlabItemBase(1143, <SlabItemModel>{
             "order": 1143,
-            "internalName": "Quest65",
-            "displayName": "Pile of Processor Chips"
+            "internalName": "Quest62",
+            "displayName": "Signed Contract"
         }),
         new SlabItemBase(1144, <SlabItemModel>{
             "order": 1144,
-            "internalName": "Quest66",
-            "displayName": "Strung Jewels"
+            "internalName": "Quest63",
+            "displayName": "Shovel"
         }),
         new SlabItemBase(1145, <SlabItemModel>{
             "order": 1145,
-            "internalName": "Quest67",
-            "displayName": "Bottled World Town Teleport"
+            "internalName": "Quest64",
+            "displayName": "2021 Giftmas Box"
         }),
         new SlabItemBase(1146, <SlabItemModel>{
             "order": 1146,
-            "internalName": "Whetstone",
-            "displayName": "Anvil Reset Whetstone"
+            "internalName": "Quest65",
+            "displayName": "Pile of Processor Chips"
         }),
         new SlabItemBase(1147, <SlabItemModel>{
             "order": 1147,
-            "internalName": "Quest68",
-            "displayName": "Bucket of Slush"
+            "internalName": "Quest66",
+            "displayName": "Strung Jewels"
         }),
         new SlabItemBase(1148, <SlabItemModel>{
             "order": 1148,
-            "internalName": "Quest69",
-            "displayName": "Skull"
+            "internalName": "Quest67",
+            "displayName": "Bottled World Town Teleport"
         }),
         new SlabItemBase(1149, <SlabItemModel>{
             "order": 1149,
-            "internalName": "Quest74",
-            "displayName": "Rift Tear"
+            "internalName": "Whetstone",
+            "displayName": "Anvil Reset Whetstone"
         }),
         new SlabItemBase(1150, <SlabItemModel>{
             "order": 1150,
-            "internalName": "Quest78",
-            "displayName": "Equinox Mirror"
+            "internalName": "Quest68",
+            "displayName": "Bucket of Slush"
         }),
         new SlabItemBase(1151, <SlabItemModel>{
             "order": 1151,
-            "internalName": "Quest106",
-            "displayName": "Urie's Special Childhood Rock"
+            "internalName": "Quest69",
+            "displayName": "Skull"
         }),
         new SlabItemBase(1152, <SlabItemModel>{
             "order": 1152,
-            "internalName": "Quest83",
-            "displayName": "Blue Tome Pages"
+            "internalName": "Quest74",
+            "displayName": "Rift Tear"
         }),
         new SlabItemBase(1153, <SlabItemModel>{
             "order": 1153,
-            "internalName": "Quest84",
-            "displayName": "Red Tome Pages"
+            "internalName": "Quest78",
+            "displayName": "Equinox Mirror"
         }),
         new SlabItemBase(1154, <SlabItemModel>{
             "order": 1154,
-            "internalName": "Quest105",
-            "displayName": "Unstable Reliquarium"
+            "internalName": "Quest106",
+            "displayName": "Urie's Special Childhood Rock"
         }),
         new SlabItemBase(1155, <SlabItemModel>{
             "order": 1155,
-            "internalName": "CaveGoldPiece",
-            "displayName": "Strange Gold Piece"
+            "internalName": "Quest83",
+            "displayName": "Blue Tome Pages"
         }),
         new SlabItemBase(1156, <SlabItemModel>{
             "order": 1156,
-            "internalName": "Bone0",
-            "displayName": "Femur"
+            "internalName": "Quest84",
+            "displayName": "Red Tome Pages"
         }),
         new SlabItemBase(1157, <SlabItemModel>{
             "order": 1157,
-            "internalName": "Bone1",
-            "displayName": "Ribcage"
+            "internalName": "Quest105",
+            "displayName": "Unstable Reliquarium"
         }),
         new SlabItemBase(1158, <SlabItemModel>{
             "order": 1158,
-            "internalName": "Bone2",
-            "displayName": "Cranium"
+            "internalName": "CaveGoldPiece",
+            "displayName": "Strange Gold Piece"
         }),
         new SlabItemBase(1159, <SlabItemModel>{
             "order": 1159,
-            "internalName": "Bone3",
-            "displayName": "Bovinae"
+            "internalName": "Bone0",
+            "displayName": "Femur"
         }),
         new SlabItemBase(1160, <SlabItemModel>{
             "order": 1160,
-            "internalName": "Dust0",
-            "displayName": "Stardust"
+            "internalName": "Bone1",
+            "displayName": "Ribcage"
         }),
         new SlabItemBase(1161, <SlabItemModel>{
             "order": 1161,
-            "internalName": "Dust1",
-            "displayName": "Moondust"
+            "internalName": "Bone2",
+            "displayName": "Cranium"
         }),
         new SlabItemBase(1162, <SlabItemModel>{
             "order": 1162,
-            "internalName": "Dust2",
-            "displayName": "Solardust"
+            "internalName": "Bone3",
+            "displayName": "Bovinae"
         }),
         new SlabItemBase(1163, <SlabItemModel>{
             "order": 1163,
-            "internalName": "Dust3",
-            "displayName": "Cooldust"
+            "internalName": "Dust0",
+            "displayName": "Stardust"
         }),
         new SlabItemBase(1164, <SlabItemModel>{
             "order": 1164,
-            "internalName": "Dust4",
-            "displayName": "Novadust"
+            "internalName": "Dust1",
+            "displayName": "Moondust"
         }),
         new SlabItemBase(1165, <SlabItemModel>{
             "order": 1165,
-            "internalName": "Tach0",
-            "displayName": "Singulon"
+            "internalName": "Dust2",
+            "displayName": "Solardust"
         }),
         new SlabItemBase(1166, <SlabItemModel>{
             "order": 1166,
-            "internalName": "Tach1",
-            "displayName": "Doubulon"
+            "internalName": "Dust3",
+            "displayName": "Cooldust"
         }),
         new SlabItemBase(1167, <SlabItemModel>{
             "order": 1167,
-            "internalName": "Tach2",
-            "displayName": "Verdon"
+            "internalName": "Dust4",
+            "displayName": "Novadust"
         }),
         new SlabItemBase(1168, <SlabItemModel>{
             "order": 1168,
-            "internalName": "Tach3",
-            "displayName": "Bludon"
+            "internalName": "Tach0",
+            "displayName": "Singulon"
         }),
         new SlabItemBase(1169, <SlabItemModel>{
             "order": 1169,
-            "internalName": "Tach4",
-            "displayName": "Massivon"
+            "internalName": "Tach1",
+            "displayName": "Doubulon"
         }),
         new SlabItemBase(1170, <SlabItemModel>{
             "order": 1170,
-            "internalName": "Tach5",
-            "displayName": "Aurion"
+            "internalName": "Tach2",
+            "displayName": "Verdon"
         }),
         new SlabItemBase(1171, <SlabItemModel>{
             "order": 1171,
-            "internalName": "Quest99",
-            "displayName": "Prisma Bubble"
+            "internalName": "Tach3",
+            "displayName": "Bludon"
         }),
         new SlabItemBase(1172, <SlabItemModel>{
             "order": 1172,
-            "internalName": "RGshard0",
-            "displayName": "Leafy Marble"
+            "internalName": "Tach4",
+            "displayName": "Massivon"
         }),
         new SlabItemBase(1173, <SlabItemModel>{
             "order": 1173,
-            "internalName": "RGshard1",
-            "displayName": "Sandy Marble"
+            "internalName": "Tach5",
+            "displayName": "Aurion"
         }),
         new SlabItemBase(1174, <SlabItemModel>{
             "order": 1174,
-            "internalName": "RGshard2",
-            "displayName": "Frosty Marble"
+            "internalName": "Quest99",
+            "displayName": "Prisma Bubble"
         }),
         new SlabItemBase(1175, <SlabItemModel>{
             "order": 1175,
-            "internalName": "RGshard3",
-            "displayName": "Sparkly Marble"
+            "internalName": "RGshard0",
+            "displayName": "Leafy Marble"
         }),
         new SlabItemBase(1176, <SlabItemModel>{
             "order": 1176,
-            "internalName": "RGshard4",
-            "displayName": "Toasty Marble"
+            "internalName": "RGshard1",
+            "displayName": "Sandy Marble"
         }),
         new SlabItemBase(1177, <SlabItemModel>{
             "order": 1177,
-            "internalName": "RGshard5",
-            "displayName": "Wispy Marble"
+            "internalName": "RGshard2",
+            "displayName": "Frosty Marble"
         }),
         new SlabItemBase(1178, <SlabItemModel>{
             "order": 1178,
-            "internalName": "RGenh",
-            "displayName": "Parchment of Enchantment"
+            "internalName": "RGshard3",
+            "displayName": "Sparkly Marble"
         }),
         new SlabItemBase(1179, <SlabItemModel>{
             "order": 1179,
-            "internalName": "RGenhB",
-            "displayName": "Parchment of Cease and Desist"
+            "internalName": "RGshard4",
+            "displayName": "Toasty Marble"
         }),
         new SlabItemBase(1180, <SlabItemModel>{
             "order": 1180,
-            "internalName": "Coral1",
-            "displayName": "Vibrant Coral"
+            "internalName": "RGshard5",
+            "displayName": "Wispy Marble"
         }),
         new SlabItemBase(1181, <SlabItemModel>{
             "order": 1181,
-            "internalName": "Coral2",
-            "displayName": "Glowing Coral"
+            "internalName": "RGenh",
+            "displayName": "Parchment of Enchantment"
         }),
         new SlabItemBase(1182, <SlabItemModel>{
             "order": 1182,
-            "internalName": "Coral3",
-            "displayName": "Char Coral"
+            "internalName": "RGenhB",
+            "displayName": "Parchment of Cease and Desist"
         }),
         new SlabItemBase(1183, <SlabItemModel>{
             "order": 1183,
-            "internalName": "Coral4",
-            "displayName": "Neon Coral"
+            "internalName": "Coral1",
+            "displayName": "Vibrant Coral"
         }),
         new SlabItemBase(1184, <SlabItemModel>{
             "order": 1184,
-            "internalName": "Coral5",
-            "displayName": "Aegean Coral"
+            "internalName": "Coral2",
+            "displayName": "Glowing Coral"
         }),
         new SlabItemBase(1185, <SlabItemModel>{
             "order": 1185,
-            "internalName": "Coral6",
-            "displayName": "Gilded Coral"
+            "internalName": "Coral3",
+            "displayName": "Char Coral"
         }),
         new SlabItemBase(1186, <SlabItemModel>{
             "order": 1186,
-            "internalName": "Coral7",
-            "displayName": "Twisted Coral"
+            "internalName": "Coral4",
+            "displayName": "Neon Coral"
         }),
         new SlabItemBase(1187, <SlabItemModel>{
             "order": 1187,
-            "internalName": "Coral8",
-            "displayName": "Eternal Coral"
+            "internalName": "Coral5",
+            "displayName": "Aegean Coral"
         }),
         new SlabItemBase(1188, <SlabItemModel>{
             "order": 1188,
-            "internalName": "Quest110",
-            "displayName": "Zenith Cluster"
+            "internalName": "Coral6",
+            "displayName": "Gilded Coral"
         }),
         new SlabItemBase(1189, <SlabItemModel>{
             "order": 1189,
-            "internalName": "Orblet",
-            "displayName": "Orblet"
+            "internalName": "Coral7",
+            "displayName": "Twisted Coral"
         }),
         new SlabItemBase(1190, <SlabItemModel>{
             "order": 1190,
-            "internalName": "CKsing",
-            "displayName": "Singularity Spiral"
+            "internalName": "Coral8",
+            "displayName": "Eternal Coral"
         }),
         new SlabItemBase(1191, <SlabItemModel>{
             "order": 1191,
-            "internalName": "BadgeG1",
-            "displayName": "Blunderhills NPC Completion Token"
+            "internalName": "Quest110",
+            "displayName": "Zenith Cluster"
         }),
         new SlabItemBase(1192, <SlabItemModel>{
             "order": 1192,
-            "internalName": "BadgeG2",
-            "displayName": "Blunder Skills Completion Token"
+            "internalName": "Orblet",
+            "displayName": "Orblet"
         }),
         new SlabItemBase(1193, <SlabItemModel>{
             "order": 1193,
-            "internalName": "BadgeG3",
-            "displayName": "Blunderhills Misc Completion Token"
+            "internalName": "CKsing",
+            "displayName": "Singularity Spiral"
         }),
         new SlabItemBase(1194, <SlabItemModel>{
             "order": 1194,
-            "internalName": "BadgeD1",
-            "displayName": "Yumyum Desert NPC Completion Token"
+            "internalName": "BadgeG1",
+            "displayName": "Blunderhills NPC Completion Token"
         }),
         new SlabItemBase(1195, <SlabItemModel>{
             "order": 1195,
-            "internalName": "BadgeD2",
-            "displayName": "Yumyum Skills Completion Token"
+            "internalName": "BadgeG2",
+            "displayName": "Blunder Skills Completion Token"
         }),
         new SlabItemBase(1196, <SlabItemModel>{
             "order": 1196,
-            "internalName": "BadgeD3",
-            "displayName": "Yumyum Misc Completion Token"
+            "internalName": "BadgeG3",
+            "displayName": "Blunderhills Misc Completion Token"
         }),
         new SlabItemBase(1197, <SlabItemModel>{
             "order": 1197,
-            "internalName": "NPCtoken1",
-            "displayName": "Easy Blunderhills NPC Token"
+            "internalName": "BadgeD1",
+            "displayName": "Yumyum Desert NPC Completion Token"
         }),
         new SlabItemBase(1198, <SlabItemModel>{
             "order": 1198,
-            "internalName": "NPCtoken2",
-            "displayName": "Med Blunderhills NPC Token"
+            "internalName": "BadgeD2",
+            "displayName": "Yumyum Skills Completion Token"
         }),
         new SlabItemBase(1199, <SlabItemModel>{
             "order": 1199,
-            "internalName": "NPCtoken3",
-            "displayName": "Hard Blunderhills NPC Token"
+            "internalName": "BadgeD3",
+            "displayName": "Yumyum Misc Completion Token"
         }),
         new SlabItemBase(1200, <SlabItemModel>{
             "order": 1200,
-            "internalName": "NPCtoken5",
-            "displayName": "Woodsman Token"
+            "internalName": "NPCtoken1",
+            "displayName": "Easy Blunderhills NPC Token"
         }),
         new SlabItemBase(1201, <SlabItemModel>{
             "order": 1201,
-            "internalName": "NPCtoken6",
-            "displayName": "Glumlee Token"
+            "internalName": "NPCtoken2",
+            "displayName": "Med Blunderhills NPC Token"
         }),
         new SlabItemBase(1202, <SlabItemModel>{
             "order": 1202,
-            "internalName": "NPCtoken4",
-            "displayName": "Stiltzcho Token"
+            "internalName": "NPCtoken3",
+            "displayName": "Hard Blunderhills NPC Token"
         }),
         new SlabItemBase(1203, <SlabItemModel>{
             "order": 1203,
-            "internalName": "NPCtoken9",
-            "displayName": "Funguy Token"
+            "internalName": "NPCtoken5",
+            "displayName": "Woodsman Token"
         }),
         new SlabItemBase(1204, <SlabItemModel>{
             "order": 1204,
-            "internalName": "NPCtoken10",
-            "displayName": "Krunk Token"
+            "internalName": "NPCtoken6",
+            "displayName": "Glumlee Token"
         }),
         new SlabItemBase(1205, <SlabItemModel>{
             "order": 1205,
-            "internalName": "NPCtoken11",
-            "displayName": "Tiki Chief Token"
+            "internalName": "NPCtoken4",
+            "displayName": "Stiltzcho Token"
         }),
         new SlabItemBase(1206, <SlabItemModel>{
             "order": 1206,
-            "internalName": "NPCtoken13",
-            "displayName": "Dog Bone Token"
+            "internalName": "NPCtoken9",
+            "displayName": "Funguy Token"
         }),
         new SlabItemBase(1207, <SlabItemModel>{
             "order": 1207,
-            "internalName": "NPCtoken7",
-            "displayName": "Papua Piggea Token"
+            "internalName": "NPCtoken10",
+            "displayName": "Krunk Token"
         }),
         new SlabItemBase(1208, <SlabItemModel>{
             "order": 1208,
-            "internalName": "Quest9",
-            "displayName": "Picnic Token"
+            "internalName": "NPCtoken11",
+            "displayName": "Tiki Chief Token"
         }),
         new SlabItemBase(1209, <SlabItemModel>{
             "order": 1209,
-            "internalName": "NPCtoken15",
-            "displayName": "TP Pete Token"
+            "internalName": "NPCtoken13",
+            "displayName": "Dog Bone Token"
         }),
         new SlabItemBase(1210, <SlabItemModel>{
             "order": 1210,
-            "internalName": "NPCtoken12",
-            "displayName": "Sproutinald Token"
+            "internalName": "NPCtoken7",
+            "displayName": "Papua Piggea Token"
         }),
         new SlabItemBase(1211, <SlabItemModel>{
             "order": 1211,
-            "internalName": "NPCtoken14",
-            "displayName": "Dazey Token"
+            "internalName": "Quest9",
+            "displayName": "Picnic Token"
         }),
         new SlabItemBase(1212, <SlabItemModel>{
             "order": 1212,
-            "internalName": "NPCtoken16",
-            "displayName": "Bandit Bob Token"
+            "internalName": "NPCtoken15",
+            "displayName": "TP Pete Token"
         }),
         new SlabItemBase(1213, <SlabItemModel>{
             "order": 1213,
-            "internalName": "NPCtoken17",
-            "displayName": "Snake Jar Token"
+            "internalName": "NPCtoken12",
+            "displayName": "Sproutinald Token"
         }),
         new SlabItemBase(1214, <SlabItemModel>{
             "order": 1214,
-            "internalName": "NPCtoken18",
-            "displayName": "Whattso Token"
+            "internalName": "NPCtoken14",
+            "displayName": "Dazey Token"
         }),
         new SlabItemBase(1215, <SlabItemModel>{
             "order": 1215,
-            "internalName": "NPCtoken19",
-            "displayName": "Cowbo Jones Token"
+            "internalName": "NPCtoken16",
+            "displayName": "Bandit Bob Token"
         }),
         new SlabItemBase(1216, <SlabItemModel>{
             "order": 1216,
-            "internalName": "NPCtoken20",
-            "displayName": "Carpetiem Token"
+            "internalName": "NPCtoken17",
+            "displayName": "Snake Jar Token"
         }),
         new SlabItemBase(1217, <SlabItemModel>{
             "order": 1217,
-            "internalName": "NPCtoken21",
-            "displayName": "Goldric Token"
+            "internalName": "NPCtoken18",
+            "displayName": "Whattso Token"
         }),
         new SlabItemBase(1218, <SlabItemModel>{
             "order": 1218,
-            "internalName": "NPCtoken27",
-            "displayName": "Cattleprod Token"
+            "internalName": "NPCtoken19",
+            "displayName": "Cowbo Jones Token"
         }),
         new SlabItemBase(1219, <SlabItemModel>{
             "order": 1219,
-            "internalName": "NPCtoken22",
-            "displayName": "Fishpaste Token"
+            "internalName": "NPCtoken20",
+            "displayName": "Carpetiem Token"
         }),
         new SlabItemBase(1220, <SlabItemModel>{
             "order": 1220,
-            "internalName": "NPCtoken24",
-            "displayName": "Loominadi Token"
+            "internalName": "NPCtoken21",
+            "displayName": "Goldric Token"
         }),
         new SlabItemBase(1221, <SlabItemModel>{
             "order": 1221,
-            "internalName": "NPCtoken25",
-            "displayName": "Djonnut Token"
+            "internalName": "NPCtoken27",
+            "displayName": "Cattleprod Token"
         }),
         new SlabItemBase(1222, <SlabItemModel>{
             "order": 1222,
-            "internalName": "NPCtoken26",
-            "displayName": "Scubidew Token"
+            "internalName": "NPCtoken22",
+            "displayName": "Fishpaste Token"
         }),
         new SlabItemBase(1223, <SlabItemModel>{
             "order": 1223,
-            "internalName": "NPCtoken23",
-            "displayName": "Wellington Token"
+            "internalName": "NPCtoken24",
+            "displayName": "Loominadi Token"
         }),
         new SlabItemBase(1224, <SlabItemModel>{
             "order": 1224,
-            "internalName": "NPCtoken28",
-            "displayName": "Easy Yumyum Dez NPC Token"
+            "internalName": "NPCtoken25",
+            "displayName": "Djonnut Token"
         }),
         new SlabItemBase(1225, <SlabItemModel>{
             "order": 1225,
-            "internalName": "NPCtoken29",
-            "displayName": "Med Yumyum Dez NPC Token"
+            "internalName": "NPCtoken26",
+            "displayName": "Scubidew Token"
         }),
         new SlabItemBase(1226, <SlabItemModel>{
             "order": 1226,
-            "internalName": "NPCtoken30",
-            "displayName": "Hard Yumyum Dez NPC Token"
+            "internalName": "NPCtoken23",
+            "displayName": "Wellington Token"
         }),
         new SlabItemBase(1227, <SlabItemModel>{
             "order": 1227,
-            "internalName": "NPCtoken31",
-            "displayName": "Lonely Hunter Token"
+            "internalName": "NPCtoken28",
+            "displayName": "Easy Yumyum Dez NPC Token"
         }),
         new SlabItemBase(1228, <SlabItemModel>{
             "order": 1228,
-            "internalName": "NPCtoken32",
-            "displayName": "Hoggi Token"
+            "internalName": "NPCtoken29",
+            "displayName": "Med Yumyum Dez NPC Token"
         }),
         new SlabItemBase(1229, <SlabItemModel>{
             "order": 1229,
-            "internalName": "NPCtoken33",
-            "displayName": "Bellows Token"
+            "internalName": "NPCtoken30",
+            "displayName": "Hard Yumyum Dez NPC Token"
         }),
         new SlabItemBase(1230, <SlabItemModel>{
             "order": 1230,
-            "internalName": "NPCtoken34",
-            "displayName": "Snouts Token"
+            "internalName": "NPCtoken31",
+            "displayName": "Lonely Hunter Token"
         }),
         new SlabItemBase(1231, <SlabItemModel>{
             "order": 1231,
-            "internalName": "NPCtoken35",
-            "displayName": "Shuvelle Token"
+            "internalName": "NPCtoken32",
+            "displayName": "Hoggi Token"
         }),
         new SlabItemBase(1232, <SlabItemModel>{
             "order": 1232,
-            "internalName": "NPCtoken36",
-            "displayName": "Yondergreen Token"
+            "internalName": "NPCtoken33",
+            "displayName": "Bellows Token"
         }),
         new SlabItemBase(1233, <SlabItemModel>{
             "order": 1233,
-            "internalName": "NPCtoken37",
-            "displayName": "Bill Brr Token"
+            "internalName": "NPCtoken34",
+            "displayName": "Snouts Token"
         }),
         new SlabItemBase(1234, <SlabItemModel>{
             "order": 1234,
-            "internalName": "NPCtoken38",
-            "displayName": "Crystalswine Token"
+            "internalName": "NPCtoken35",
+            "displayName": "Shuvelle Token"
         }),
         new SlabItemBase(1235, <SlabItemModel>{
             "order": 1235,
-            "internalName": "NPCtoken39",
-            "displayName": "Easy FB Tundra NPC Token"
+            "internalName": "NPCtoken36",
+            "displayName": "Yondergreen Token"
         }),
         new SlabItemBase(1236, <SlabItemModel>{
             "order": 1236,
-            "internalName": "NPCtoken40",
-            "displayName": "Med FB Tundra NPC Token"
+            "internalName": "NPCtoken37",
+            "displayName": "Bill Brr Token"
         }),
         new SlabItemBase(1237, <SlabItemModel>{
             "order": 1237,
-            "internalName": "NPCtoken41",
-            "displayName": "Hard FB Tundra NPC Token"
+            "internalName": "NPCtoken38",
+            "displayName": "Crystalswine Token"
         }),
         new SlabItemBase(1238, <SlabItemModel>{
             "order": 1238,
-            "internalName": "BadgeI1",
-            "displayName": "Tundra NPC Completion Token"
+            "internalName": "NPCtoken39",
+            "displayName": "Easy FB Tundra NPC Token"
         }),
         new SlabItemBase(1239, <SlabItemModel>{
             "order": 1239,
-            "internalName": "BadgeI2",
-            "displayName": "Tundra Skills Completion Token"
+            "internalName": "NPCtoken40",
+            "displayName": "Med FB Tundra NPC Token"
         }),
         new SlabItemBase(1240, <SlabItemModel>{
             "order": 1240,
-            "internalName": "BadgeI3",
-            "displayName": "Tundra Misc Completion Token"
+            "internalName": "NPCtoken41",
+            "displayName": "Hard FB Tundra NPC Token"
         }),
         new SlabItemBase(1241, <SlabItemModel>{
             "order": 1241,
-            "internalName": "EquipmentStatues1",
-            "displayName": "Power Statue"
+            "internalName": "BadgeI1",
+            "displayName": "Tundra NPC Completion Token"
         }),
         new SlabItemBase(1242, <SlabItemModel>{
             "order": 1242,
-            "internalName": "EquipmentStatues2",
-            "displayName": "Speed Statue"
+            "internalName": "BadgeI2",
+            "displayName": "Tundra Skills Completion Token"
         }),
         new SlabItemBase(1243, <SlabItemModel>{
             "order": 1243,
-            "internalName": "EquipmentStatues3",
-            "displayName": "Mining Statue"
+            "internalName": "BadgeI3",
+            "displayName": "Tundra Misc Completion Token"
         }),
         new SlabItemBase(1244, <SlabItemModel>{
             "order": 1244,
-            "internalName": "EquipmentStatues4",
-            "displayName": "Feasty Statue"
+            "internalName": "EquipmentStatues1",
+            "displayName": "Power Statue"
         }),
         new SlabItemBase(1245, <SlabItemModel>{
             "order": 1245,
-            "internalName": "EquipmentStatues5",
-            "displayName": "Health Statue"
+            "internalName": "EquipmentStatues2",
+            "displayName": "Speed Statue"
         }),
         new SlabItemBase(1246, <SlabItemModel>{
             "order": 1246,
-            "internalName": "EquipmentStatues6",
-            "displayName": "Kachow Statue"
+            "internalName": "EquipmentStatues3",
+            "displayName": "Mining Statue"
         }),
         new SlabItemBase(1247, <SlabItemModel>{
             "order": 1247,
-            "internalName": "EquipmentStatues7",
-            "displayName": "Lumberbob Statue"
+            "internalName": "EquipmentStatues4",
+            "displayName": "Feasty Statue"
         }),
         new SlabItemBase(1248, <SlabItemModel>{
             "order": 1248,
-            "internalName": "EquipmentStatues8",
-            "displayName": "Thicc Skin Statue"
+            "internalName": "EquipmentStatues5",
+            "displayName": "Health Statue"
         }),
         new SlabItemBase(1249, <SlabItemModel>{
             "order": 1249,
-            "internalName": "EquipmentStatues9",
-            "displayName": "Oceanman Statue"
+            "internalName": "EquipmentStatues6",
+            "displayName": "Kachow Statue"
         }),
         new SlabItemBase(1250, <SlabItemModel>{
             "order": 1250,
-            "internalName": "EquipmentStatues10",
-            "displayName": "Ol Reliable Statue"
+            "internalName": "EquipmentStatues7",
+            "displayName": "Lumberbob Statue"
         }),
         new SlabItemBase(1251, <SlabItemModel>{
             "order": 1251,
-            "internalName": "EquipmentStatues11",
-            "displayName": "Exp Book Statue"
+            "internalName": "EquipmentStatues8",
+            "displayName": "Thicc Skin Statue"
         }),
         new SlabItemBase(1252, <SlabItemModel>{
             "order": 1252,
-            "internalName": "EquipmentStatues12",
-            "displayName": "Anvil Statue"
+            "internalName": "EquipmentStatues9",
+            "displayName": "Oceanman Statue"
         }),
         new SlabItemBase(1253, <SlabItemModel>{
             "order": 1253,
-            "internalName": "EquipmentStatues13",
-            "displayName": "Cauldron Statue"
+            "internalName": "EquipmentStatues10",
+            "displayName": "Ol Reliable Statue"
         }),
         new SlabItemBase(1254, <SlabItemModel>{
             "order": 1254,
-            "internalName": "EquipmentStatues14",
-            "displayName": "Beholder Statue"
+            "internalName": "EquipmentStatues11",
+            "displayName": "Exp Book Statue"
         }),
         new SlabItemBase(1255, <SlabItemModel>{
             "order": 1255,
-            "internalName": "EquipmentStatues15",
-            "displayName": "Bullseye Statue"
+            "internalName": "EquipmentStatues12",
+            "displayName": "Anvil Statue"
         }),
         new SlabItemBase(1256, <SlabItemModel>{
             "order": 1256,
-            "internalName": "EquipmentStatues16",
-            "displayName": "Box Statue"
+            "internalName": "EquipmentStatues13",
+            "displayName": "Cauldron Statue"
         }),
         new SlabItemBase(1257, <SlabItemModel>{
             "order": 1257,
-            "internalName": "EquipmentStatues17",
-            "displayName": "Twosoul Statue"
+            "internalName": "EquipmentStatues14",
+            "displayName": "Beholder Statue"
         }),
         new SlabItemBase(1258, <SlabItemModel>{
             "order": 1258,
-            "internalName": "EquipmentStatues18",
-            "displayName": "EhExPee Statue"
+            "internalName": "EquipmentStatues15",
+            "displayName": "Bullseye Statue"
         }),
         new SlabItemBase(1259, <SlabItemModel>{
             "order": 1259,
-            "internalName": "EquipmentStatues19",
-            "displayName": "Seesaw Statue"
+            "internalName": "EquipmentStatues16",
+            "displayName": "Box Statue"
         }),
         new SlabItemBase(1260, <SlabItemModel>{
             "order": 1260,
-            "internalName": "EquipmentStatues20",
-            "displayName": "Pecunia Statue"
+            "internalName": "EquipmentStatues17",
+            "displayName": "Twosoul Statue"
         }),
         new SlabItemBase(1261, <SlabItemModel>{
             "order": 1261,
-            "internalName": "EquipmentStatues21",
-            "displayName": "Mutton Statue"
+            "internalName": "EquipmentStatues18",
+            "displayName": "EhExPee Statue"
         }),
         new SlabItemBase(1262, <SlabItemModel>{
             "order": 1262,
-            "internalName": "EquipmentStatues22",
-            "displayName": "Egg Statue"
+            "internalName": "EquipmentStatues19",
+            "displayName": "Seesaw Statue"
         }),
         new SlabItemBase(1263, <SlabItemModel>{
             "order": 1263,
-            "internalName": "EquipmentStatues23",
-            "displayName": "Battleaxe Statue"
+            "internalName": "EquipmentStatues20",
+            "displayName": "Pecunia Statue"
         }),
         new SlabItemBase(1264, <SlabItemModel>{
             "order": 1264,
-            "internalName": "EquipmentStatues24",
-            "displayName": "Spiral Statue"
+            "internalName": "EquipmentStatues21",
+            "displayName": "Mutton Statue"
         }),
         new SlabItemBase(1265, <SlabItemModel>{
             "order": 1265,
-            "internalName": "EquipmentStatues25",
-            "displayName": "Boat Statue"
+            "internalName": "EquipmentStatues22",
+            "displayName": "Egg Statue"
         }),
         new SlabItemBase(1266, <SlabItemModel>{
             "order": 1266,
-            "internalName": "EquipmentStatues26",
-            "displayName": "Compost Statue"
+            "internalName": "EquipmentStatues23",
+            "displayName": "Battleaxe Statue"
         }),
         new SlabItemBase(1267, <SlabItemModel>{
             "order": 1267,
-            "internalName": "EquipmentStatues27",
-            "displayName": "Stealth Statue"
+            "internalName": "EquipmentStatues24",
+            "displayName": "Spiral Statue"
         }),
         new SlabItemBase(1268, <SlabItemModel>{
             "order": 1268,
-            "internalName": "EquipmentStatues28",
-            "displayName": "Essence Statue"
+            "internalName": "EquipmentStatues25",
+            "displayName": "Boat Statue"
         }),
         new SlabItemBase(1269, <SlabItemModel>{
             "order": 1269,
-            "internalName": "EquipmentStatues29",
-            "displayName": "Villager Statue"
+            "internalName": "EquipmentStatues26",
+            "displayName": "Compost Statue"
         }),
         new SlabItemBase(1270, <SlabItemModel>{
             "order": 1270,
-            "internalName": "EquipmentStatues30",
-            "displayName": "Dragon Warrior Statue"
+            "internalName": "EquipmentStatues27",
+            "displayName": "Stealth Statue"
         }),
         new SlabItemBase(1271, <SlabItemModel>{
             "order": 1271,
-            "internalName": "EquipmentStatues31",
-            "displayName": "Spelunky Statue"
+            "internalName": "EquipmentStatues28",
+            "displayName": "Essence Statue"
         }),
         new SlabItemBase(1272, <SlabItemModel>{
             "order": 1272,
-            "internalName": "EquipmentStatues32",
-            "displayName": "Reef Coral Statue"
+            "internalName": "EquipmentStatues29",
+            "displayName": "Villager Statue"
         }),
         new SlabItemBase(1273, <SlabItemModel>{
             "order": 1273,
-            "internalName": "EquipmentSmithingTabs2",
-            "displayName": "Anvil Tab 2"
+            "internalName": "EquipmentStatues30",
+            "displayName": "Dragon Warrior Statue"
         }),
         new SlabItemBase(1274, <SlabItemModel>{
             "order": 1274,
-            "internalName": "EquipmentSmithingTabs3",
-            "displayName": "Anvil Tab 3"
+            "internalName": "EquipmentStatues31",
+            "displayName": "Spelunky Statue"
         }),
         new SlabItemBase(1275, <SlabItemModel>{
             "order": 1275,
-            "internalName": "EquipmentSmithingTabs4",
-            "displayName": "Anvil Tab 4"
+            "internalName": "EquipmentStatues32",
+            "displayName": "Reef Coral Statue"
         }),
         new SlabItemBase(1276, <SlabItemModel>{
             "order": 1276,
-            "internalName": "EquipmentSmithingTabs5",
-            "displayName": "Anvil Tab 5"
+            "internalName": "EquipmentSmithingTabs2",
+            "displayName": "Anvil Tab 2"
         }),
         new SlabItemBase(1277, <SlabItemModel>{
             "order": 1277,
-            "internalName": "EquipmentSmithingTabs6",
-            "displayName": "Anvil Tab 6"
+            "internalName": "EquipmentSmithingTabs3",
+            "displayName": "Anvil Tab 3"
         }),
         new SlabItemBase(1278, <SlabItemModel>{
             "order": 1278,
-            "internalName": "EquipmentSmithingTabs7",
-            "displayName": "Anvil Tab 7"
+            "internalName": "EquipmentSmithingTabs4",
+            "displayName": "Anvil Tab 4"
         }),
         new SlabItemBase(1279, <SlabItemModel>{
             "order": 1279,
-            "internalName": "SmithingRecipes1",
-            "displayName": "Beginner Recipe"
+            "internalName": "EquipmentSmithingTabs5",
+            "displayName": "Anvil Tab 5"
         }),
         new SlabItemBase(1280, <SlabItemModel>{
             "order": 1280,
-            "internalName": "SmithingRecipes2",
-            "displayName": "Novice Recipe"
+            "internalName": "EquipmentSmithingTabs6",
+            "displayName": "Anvil Tab 6"
         }),
         new SlabItemBase(1281, <SlabItemModel>{
             "order": 1281,
-            "internalName": "SmithingRecipes3",
-            "displayName": "Apprentice Recipe"
+            "internalName": "EquipmentSmithingTabs7",
+            "displayName": "Anvil Tab 7"
         }),
         new SlabItemBase(1282, <SlabItemModel>{
             "order": 1282,
-            "internalName": "SmithingRecipes4",
-            "displayName": "Journeyman Recipe"
+            "internalName": "SmithingRecipes1",
+            "displayName": "Beginner Recipe"
         }),
         new SlabItemBase(1283, <SlabItemModel>{
             "order": 1283,
-            "internalName": "SmithingRecipes5",
-            "displayName": "Adept Recipe"
+            "internalName": "SmithingRecipes2",
+            "displayName": "Novice Recipe"
         }),
         new SlabItemBase(1284, <SlabItemModel>{
             "order": 1284,
-            "internalName": "SmithingRecipes6",
-            "displayName": "Master Recipe"
+            "internalName": "SmithingRecipes3",
+            "displayName": "Apprentice Recipe"
         }),
         new SlabItemBase(1285, <SlabItemModel>{
             "order": 1285,
-            "internalName": "SmithingRecipes7",
-            "displayName": "Virtuoso Recipe"
+            "internalName": "SmithingRecipes4",
+            "displayName": "Journeyman Recipe"
         }),
         new SlabItemBase(1286, <SlabItemModel>{
             "order": 1286,
-            "internalName": "TalentBook1",
-            "displayName": "Special Talent Book"
+            "internalName": "SmithingRecipes5",
+            "displayName": "Adept Recipe"
         }),
         new SlabItemBase(1287, <SlabItemModel>{
             "order": 1287,
-            "internalName": "TalentBook2",
-            "displayName": "Beginner Talent Book"
+            "internalName": "SmithingRecipes6",
+            "displayName": "Master Recipe"
         }),
         new SlabItemBase(1288, <SlabItemModel>{
             "order": 1288,
-            "internalName": "TalentBook3",
-            "displayName": "Warrior Talent Book"
+            "internalName": "SmithingRecipes7",
+            "displayName": "Virtuoso Recipe"
         }),
         new SlabItemBase(1289, <SlabItemModel>{
             "order": 1289,
-            "internalName": "TalentBook4",
-            "displayName": "Archer Talent Book"
+            "internalName": "TalentBook1",
+            "displayName": "Special Talent Book"
         }),
         new SlabItemBase(1290, <SlabItemModel>{
             "order": 1290,
-            "internalName": "TalentBook5",
-            "displayName": "Wizard Talent Book"
+            "internalName": "TalentBook2",
+            "displayName": "Beginner Talent Book"
         }),
         new SlabItemBase(1291, <SlabItemModel>{
             "order": 1291,
-            "internalName": "MaxCapBagT2",
-            "displayName": "Miniature Mining Pouch"
+            "internalName": "TalentBook3",
+            "displayName": "Warrior Talent Book"
         }),
         new SlabItemBase(1292, <SlabItemModel>{
             "order": 1292,
-            "internalName": "MaxCapBag1",
-            "displayName": "Cramped Mining Pouch"
+            "internalName": "TalentBook4",
+            "displayName": "Archer Talent Book"
         }),
         new SlabItemBase(1293, <SlabItemModel>{
             "order": 1293,
-            "internalName": "MaxCapBag2",
-            "displayName": "Small Mining Pouch"
+            "internalName": "TalentBook5",
+            "displayName": "Wizard Talent Book"
         }),
         new SlabItemBase(1294, <SlabItemModel>{
             "order": 1294,
-            "internalName": "MaxCapBag3",
-            "displayName": "Average Mining Pouch"
+            "internalName": "MaxCapBagT2",
+            "displayName": "Miniature Mining Pouch"
         }),
         new SlabItemBase(1295, <SlabItemModel>{
             "order": 1295,
-            "internalName": "MaxCapBag4",
-            "displayName": "Sizable Mining Pouch"
+            "internalName": "MaxCapBag1",
+            "displayName": "Cramped Mining Pouch"
         }),
         new SlabItemBase(1296, <SlabItemModel>{
             "order": 1296,
-            "internalName": "MaxCapBag5",
-            "displayName": "Big Mining Pouch"
+            "internalName": "MaxCapBag2",
+            "displayName": "Small Mining Pouch"
         }),
         new SlabItemBase(1297, <SlabItemModel>{
             "order": 1297,
-            "internalName": "MaxCapBagMi6",
-            "displayName": "Large Mining Pouch"
+            "internalName": "MaxCapBag3",
+            "displayName": "Average Mining Pouch"
         }),
         new SlabItemBase(1298, <SlabItemModel>{
             "order": 1298,
-            "internalName": "MaxCapBagMi7",
-            "displayName": "Massive Mining Pouch"
+            "internalName": "MaxCapBag4",
+            "displayName": "Sizable Mining Pouch"
         }),
         new SlabItemBase(1299, <SlabItemModel>{
             "order": 1299,
-            "internalName": "MaxCapBagMi8",
-            "displayName": "Volumetric Mining Pouch"
+            "internalName": "MaxCapBag5",
+            "displayName": "Big Mining Pouch"
         }),
         new SlabItemBase(1300, <SlabItemModel>{
             "order": 1300,
-            "internalName": "MaxCapBagMi9",
-            "displayName": "Colossal Mining Pouch"
+            "internalName": "MaxCapBagMi6",
+            "displayName": "Large Mining Pouch"
         }),
         new SlabItemBase(1301, <SlabItemModel>{
             "order": 1301,
-            "internalName": "MaxCapBagMi10",
-            "displayName": "Gargantuan Mining Pouch"
+            "internalName": "MaxCapBagMi7",
+            "displayName": "Massive Mining Pouch"
         }),
         new SlabItemBase(1302, <SlabItemModel>{
             "order": 1302,
-            "internalName": "MaxCapBagMi11",
-            "displayName": "Herculean Mining Pouch"
+            "internalName": "MaxCapBagMi8",
+            "displayName": "Volumetric Mining Pouch"
         }),
         new SlabItemBase(1303, <SlabItemModel>{
             "order": 1303,
-            "internalName": "MaxCapBagMi12",
-            "displayName": "Enormous Mining Pouch"
+            "internalName": "MaxCapBagMi9",
+            "displayName": "Colossal Mining Pouch"
         }),
         new SlabItemBase(1304, <SlabItemModel>{
             "order": 1304,
-            "internalName": "MaxCapBagT1",
-            "displayName": "Miniature Choppin Pouch"
+            "internalName": "MaxCapBagMi10",
+            "displayName": "Gargantuan Mining Pouch"
         }),
         new SlabItemBase(1305, <SlabItemModel>{
             "order": 1305,
-            "internalName": "MaxCapBag7",
-            "displayName": "Cramped Choppin Pouch"
+            "internalName": "MaxCapBagMi11",
+            "displayName": "Herculean Mining Pouch"
         }),
         new SlabItemBase(1306, <SlabItemModel>{
             "order": 1306,
-            "internalName": "MaxCapBag9",
-            "displayName": "Small Choppin Pouch"
+            "internalName": "MaxCapBagMi12",
+            "displayName": "Enormous Mining Pouch"
         }),
         new SlabItemBase(1307, <SlabItemModel>{
             "order": 1307,
-            "internalName": "MaxCapBagT3",
-            "displayName": "Average Choppin Pouch"
+            "internalName": "MaxCapBagT1",
+            "displayName": "Miniature Choppin Pouch"
         }),
         new SlabItemBase(1308, <SlabItemModel>{
             "order": 1308,
-            "internalName": "MaxCapBagT4",
-            "displayName": "Sizable Choppin Pouch"
+            "internalName": "MaxCapBag7",
+            "displayName": "Cramped Choppin Pouch"
         }),
         new SlabItemBase(1309, <SlabItemModel>{
             "order": 1309,
-            "internalName": "MaxCapBagT5",
-            "displayName": "Big Choppin Pouch"
+            "internalName": "MaxCapBag9",
+            "displayName": "Small Choppin Pouch"
         }),
         new SlabItemBase(1310, <SlabItemModel>{
             "order": 1310,
-            "internalName": "MaxCapBagT6",
-            "displayName": "Large Choppin Pouch"
+            "internalName": "MaxCapBagT3",
+            "displayName": "Average Choppin Pouch"
         }),
         new SlabItemBase(1311, <SlabItemModel>{
             "order": 1311,
-            "internalName": "MaxCapBagT7",
-            "displayName": "Massive Choppin Pouch"
+            "internalName": "MaxCapBagT4",
+            "displayName": "Sizable Choppin Pouch"
         }),
         new SlabItemBase(1312, <SlabItemModel>{
             "order": 1312,
-            "internalName": "MaxCapBagT8",
-            "displayName": "Volumetric Chopping Pouch"
+            "internalName": "MaxCapBagT5",
+            "displayName": "Big Choppin Pouch"
         }),
         new SlabItemBase(1313, <SlabItemModel>{
             "order": 1313,
-            "internalName": "MaxCapBagT9",
-            "displayName": "Colossal Chopping Pouch"
+            "internalName": "MaxCapBagT6",
+            "displayName": "Large Choppin Pouch"
         }),
         new SlabItemBase(1314, <SlabItemModel>{
             "order": 1314,
-            "internalName": "MaxCapBagT10",
-            "displayName": "Gargantuan Chopping Pouch"
+            "internalName": "MaxCapBagT7",
+            "displayName": "Massive Choppin Pouch"
         }),
         new SlabItemBase(1315, <SlabItemModel>{
             "order": 1315,
-            "internalName": "MaxCapBagT11",
-            "displayName": "Herculean Chopping Pouch"
+            "internalName": "MaxCapBagT8",
+            "displayName": "Volumetric Chopping Pouch"
         }),
         new SlabItemBase(1316, <SlabItemModel>{
             "order": 1316,
-            "internalName": "MaxCapBagT12",
-            "displayName": "Enormous Chopping Pouch"
+            "internalName": "MaxCapBagT9",
+            "displayName": "Colossal Chopping Pouch"
         }),
         new SlabItemBase(1317, <SlabItemModel>{
             "order": 1317,
-            "internalName": "MaxCapBag6",
-            "displayName": "Miniscule Food Pouch"
+            "internalName": "MaxCapBagT10",
+            "displayName": "Gargantuan Chopping Pouch"
         }),
         new SlabItemBase(1318, <SlabItemModel>{
             "order": 1318,
-            "internalName": "MaxCapBag8",
-            "displayName": "Cramped Food Pouch"
+            "internalName": "MaxCapBagT11",
+            "displayName": "Herculean Chopping Pouch"
         }),
         new SlabItemBase(1319, <SlabItemModel>{
             "order": 1319,
-            "internalName": "MaxCapBag10",
-            "displayName": "Small Food Pouch"
+            "internalName": "MaxCapBagT12",
+            "displayName": "Enormous Chopping Pouch"
         }),
         new SlabItemBase(1320, <SlabItemModel>{
             "order": 1320,
-            "internalName": "MaxCapBagF3",
-            "displayName": "Average Food Pouch"
+            "internalName": "MaxCapBag6",
+            "displayName": "Miniscule Food Pouch"
         }),
         new SlabItemBase(1321, <SlabItemModel>{
             "order": 1321,
-            "internalName": "MaxCapBagF4",
-            "displayName": "Sizable Food Pouch"
+            "internalName": "MaxCapBag8",
+            "displayName": "Cramped Food Pouch"
         }),
         new SlabItemBase(1322, <SlabItemModel>{
             "order": 1322,
-            "internalName": "MaxCapBagF5",
-            "displayName": "Big Food Pouch"
+            "internalName": "MaxCapBag10",
+            "displayName": "Small Food Pouch"
         }),
         new SlabItemBase(1323, <SlabItemModel>{
             "order": 1323,
-            "internalName": "MaxCapBagF6",
-            "displayName": "Large Food Pouch"
+            "internalName": "MaxCapBagF3",
+            "displayName": "Average Food Pouch"
         }),
         new SlabItemBase(1324, <SlabItemModel>{
             "order": 1324,
-            "internalName": "MaxCapBagF7",
-            "displayName": "Massive Food Pouch"
+            "internalName": "MaxCapBagF4",
+            "displayName": "Sizable Food Pouch"
         }),
         new SlabItemBase(1325, <SlabItemModel>{
             "order": 1325,
-            "internalName": "MaxCapBagF8",
-            "displayName": "Volumetric Food Pouch"
+            "internalName": "MaxCapBagF5",
+            "displayName": "Big Food Pouch"
         }),
         new SlabItemBase(1326, <SlabItemModel>{
             "order": 1326,
-            "internalName": "MaxCapBagF9",
-            "displayName": "Colossal Food Pouch"
+            "internalName": "MaxCapBagF6",
+            "displayName": "Large Food Pouch"
         }),
         new SlabItemBase(1327, <SlabItemModel>{
             "order": 1327,
-            "internalName": "MaxCapBagF10",
-            "displayName": "Gargantuan Food Pouch"
+            "internalName": "MaxCapBagF7",
+            "displayName": "Massive Food Pouch"
         }),
         new SlabItemBase(1328, <SlabItemModel>{
             "order": 1328,
-            "internalName": "MaxCapBagF11",
-            "displayName": "Herculean Food Pouch"
+            "internalName": "MaxCapBagF8",
+            "displayName": "Volumetric Food Pouch"
         }),
         new SlabItemBase(1329, <SlabItemModel>{
             "order": 1329,
-            "internalName": "MaxCapBagF12",
-            "displayName": "Enormous Food Pouch"
+            "internalName": "MaxCapBagF9",
+            "displayName": "Colossal Food Pouch"
         }),
         new SlabItemBase(1330, <SlabItemModel>{
             "order": 1330,
-            "internalName": "MaxCapBagM1",
-            "displayName": "Mini Materials Pouch"
+            "internalName": "MaxCapBagF10",
+            "displayName": "Gargantuan Food Pouch"
         }),
         new SlabItemBase(1331, <SlabItemModel>{
             "order": 1331,
-            "internalName": "MaxCapBagM2",
-            "displayName": "Cramped Material Pouch"
+            "internalName": "MaxCapBagF11",
+            "displayName": "Herculean Food Pouch"
         }),
         new SlabItemBase(1332, <SlabItemModel>{
             "order": 1332,
-            "internalName": "MaxCapBagM3",
-            "displayName": "Small Material Pouch"
+            "internalName": "MaxCapBagF12",
+            "displayName": "Enormous Food Pouch"
         }),
         new SlabItemBase(1333, <SlabItemModel>{
             "order": 1333,
-            "internalName": "MaxCapBagM4",
-            "displayName": "Average Material Pouch"
+            "internalName": "MaxCapBagM1",
+            "displayName": "Mini Materials Pouch"
         }),
         new SlabItemBase(1334, <SlabItemModel>{
             "order": 1334,
-            "internalName": "MaxCapBagM5",
-            "displayName": "Sizable Materials Pouch"
+            "internalName": "MaxCapBagM2",
+            "displayName": "Cramped Material Pouch"
         }),
         new SlabItemBase(1335, <SlabItemModel>{
             "order": 1335,
-            "internalName": "MaxCapBagM6",
-            "displayName": "Big Materials Pouch"
+            "internalName": "MaxCapBagM3",
+            "displayName": "Small Material Pouch"
         }),
         new SlabItemBase(1336, <SlabItemModel>{
             "order": 1336,
-            "internalName": "MaxCapBagM7",
-            "displayName": "Large Materials Pouch"
+            "internalName": "MaxCapBagM4",
+            "displayName": "Average Material Pouch"
         }),
         new SlabItemBase(1337, <SlabItemModel>{
             "order": 1337,
-            "internalName": "MaxCapBagM8",
-            "displayName": "Massive Materials Pouch"
+            "internalName": "MaxCapBagM5",
+            "displayName": "Sizable Materials Pouch"
         }),
         new SlabItemBase(1338, <SlabItemModel>{
             "order": 1338,
-            "internalName": "MaxCapBagM9",
-            "displayName": "Volumetric Matty Pouch"
+            "internalName": "MaxCapBagM6",
+            "displayName": "Big Materials Pouch"
         }),
         new SlabItemBase(1339, <SlabItemModel>{
             "order": 1339,
-            "internalName": "MaxCapBagM10",
-            "displayName": "Colossal Matty Pouch"
+            "internalName": "MaxCapBagM7",
+            "displayName": "Large Materials Pouch"
         }),
         new SlabItemBase(1340, <SlabItemModel>{
             "order": 1340,
-            "internalName": "MaxCapBagM11",
-            "displayName": "Gargantuan Matty Pouch"
+            "internalName": "MaxCapBagM8",
+            "displayName": "Massive Materials Pouch"
         }),
         new SlabItemBase(1341, <SlabItemModel>{
             "order": 1341,
-            "internalName": "MaxCapBagM12",
-            "displayName": "Herculean Matty Pouch"
+            "internalName": "MaxCapBagM9",
+            "displayName": "Volumetric Matty Pouch"
         }),
         new SlabItemBase(1342, <SlabItemModel>{
             "order": 1342,
-            "internalName": "MaxCapBagM13",
-            "displayName": "Enormous Matty Pouch"
+            "internalName": "MaxCapBagM10",
+            "displayName": "Colossal Matty Pouch"
         }),
         new SlabItemBase(1343, <SlabItemModel>{
             "order": 1343,
-            "internalName": "MaxCapBagFi1",
-            "displayName": "Cramped Fish Pouch"
+            "internalName": "MaxCapBagM11",
+            "displayName": "Gargantuan Matty Pouch"
         }),
         new SlabItemBase(1344, <SlabItemModel>{
             "order": 1344,
-            "internalName": "MaxCapBagFi2",
-            "displayName": "Small Fish Pouch"
+            "internalName": "MaxCapBagM12",
+            "displayName": "Herculean Matty Pouch"
         }),
         new SlabItemBase(1345, <SlabItemModel>{
             "order": 1345,
-            "internalName": "MaxCapBagFi3",
-            "displayName": "Average Fish Pouch"
+            "internalName": "MaxCapBagM13",
+            "displayName": "Enormous Matty Pouch"
         }),
         new SlabItemBase(1346, <SlabItemModel>{
             "order": 1346,
-            "internalName": "MaxCapBagFi4",
-            "displayName": "Sizable Fish Pouch"
+            "internalName": "MaxCapBagFi1",
+            "displayName": "Cramped Fish Pouch"
         }),
         new SlabItemBase(1347, <SlabItemModel>{
             "order": 1347,
-            "internalName": "MaxCapBagFi5",
-            "displayName": "Big Fish Pouch"
+            "internalName": "MaxCapBagFi2",
+            "displayName": "Small Fish Pouch"
         }),
         new SlabItemBase(1348, <SlabItemModel>{
             "order": 1348,
-            "internalName": "MaxCapBagFi6",
-            "displayName": "Large Fish Pouch"
+            "internalName": "MaxCapBagFi3",
+            "displayName": "Average Fish Pouch"
         }),
         new SlabItemBase(1349, <SlabItemModel>{
             "order": 1349,
-            "internalName": "MaxCapBagFi7",
-            "displayName": "Massive Fish Pouch"
+            "internalName": "MaxCapBagFi4",
+            "displayName": "Sizable Fish Pouch"
         }),
         new SlabItemBase(1350, <SlabItemModel>{
             "order": 1350,
-            "internalName": "MaxCapBagFi8",
-            "displayName": "Volumetric Fish Pouch"
+            "internalName": "MaxCapBagFi5",
+            "displayName": "Big Fish Pouch"
         }),
         new SlabItemBase(1351, <SlabItemModel>{
             "order": 1351,
-            "internalName": "MaxCapBagFi9",
-            "displayName": "Colossal Fish Pouch"
+            "internalName": "MaxCapBagFi6",
+            "displayName": "Large Fish Pouch"
         }),
         new SlabItemBase(1352, <SlabItemModel>{
             "order": 1352,
-            "internalName": "MaxCapBagFi10",
-            "displayName": "Gargantuan Fish Pouch"
+            "internalName": "MaxCapBagFi7",
+            "displayName": "Massive Fish Pouch"
         }),
         new SlabItemBase(1353, <SlabItemModel>{
             "order": 1353,
-            "internalName": "MaxCapBagFi11",
-            "displayName": "Herculean Fish Pouch"
+            "internalName": "MaxCapBagFi8",
+            "displayName": "Volumetric Fish Pouch"
         }),
         new SlabItemBase(1354, <SlabItemModel>{
             "order": 1354,
-            "internalName": "MaxCapBagFi12",
-            "displayName": "Enormous Fish Pouch"
+            "internalName": "MaxCapBagFi9",
+            "displayName": "Colossal Fish Pouch"
         }),
         new SlabItemBase(1355, <SlabItemModel>{
             "order": 1355,
-            "internalName": "MaxCapBagB1",
-            "displayName": "Cramped Bug Pouch"
+            "internalName": "MaxCapBagFi10",
+            "displayName": "Gargantuan Fish Pouch"
         }),
         new SlabItemBase(1356, <SlabItemModel>{
             "order": 1356,
-            "internalName": "MaxCapBagB2",
-            "displayName": "Small Bug Pouch"
+            "internalName": "MaxCapBagFi11",
+            "displayName": "Herculean Fish Pouch"
         }),
         new SlabItemBase(1357, <SlabItemModel>{
             "order": 1357,
-            "internalName": "MaxCapBagB3",
-            "displayName": "Average Bug Pouch"
+            "internalName": "MaxCapBagFi12",
+            "displayName": "Enormous Fish Pouch"
         }),
         new SlabItemBase(1358, <SlabItemModel>{
             "order": 1358,
-            "internalName": "MaxCapBagB4",
-            "displayName": "Sizable Bug Pouch"
+            "internalName": "MaxCapBagB1",
+            "displayName": "Cramped Bug Pouch"
         }),
         new SlabItemBase(1359, <SlabItemModel>{
             "order": 1359,
-            "internalName": "MaxCapBagB5",
-            "displayName": "Big Bug Pouch"
+            "internalName": "MaxCapBagB2",
+            "displayName": "Small Bug Pouch"
         }),
         new SlabItemBase(1360, <SlabItemModel>{
             "order": 1360,
-            "internalName": "MaxCapBagB6",
-            "displayName": "Large Bug Pouch"
+            "internalName": "MaxCapBagB3",
+            "displayName": "Average Bug Pouch"
         }),
         new SlabItemBase(1361, <SlabItemModel>{
             "order": 1361,
-            "internalName": "MaxCapBagB7",
-            "displayName": "Massive Bug Pouch"
+            "internalName": "MaxCapBagB4",
+            "displayName": "Sizable Bug Pouch"
         }),
         new SlabItemBase(1362, <SlabItemModel>{
             "order": 1362,
-            "internalName": "MaxCapBagB8",
-            "displayName": "Volumetric Bug Pouch"
+            "internalName": "MaxCapBagB5",
+            "displayName": "Big Bug Pouch"
         }),
         new SlabItemBase(1363, <SlabItemModel>{
             "order": 1363,
-            "internalName": "MaxCapBagB9",
-            "displayName": "Colossal Bug Pouch"
+            "internalName": "MaxCapBagB6",
+            "displayName": "Large Bug Pouch"
         }),
         new SlabItemBase(1364, <SlabItemModel>{
             "order": 1364,
-            "internalName": "MaxCapBagB10",
-            "displayName": "Gargantuan Bug Pouch"
+            "internalName": "MaxCapBagB7",
+            "displayName": "Massive Bug Pouch"
         }),
         new SlabItemBase(1365, <SlabItemModel>{
             "order": 1365,
-            "internalName": "MaxCapBagB11",
-            "displayName": "Herculean Bug Pouch"
+            "internalName": "MaxCapBagB8",
+            "displayName": "Volumetric Bug Pouch"
         }),
         new SlabItemBase(1366, <SlabItemModel>{
             "order": 1366,
-            "internalName": "MaxCapBagB12",
-            "displayName": "Enormous Bug Pouch"
+            "internalName": "MaxCapBagB9",
+            "displayName": "Colossal Bug Pouch"
         }),
         new SlabItemBase(1367, <SlabItemModel>{
             "order": 1367,
-            "internalName": "MaxCapBagTr1",
-            "displayName": "Small Critter Pouch"
+            "internalName": "MaxCapBagB10",
+            "displayName": "Gargantuan Bug Pouch"
         }),
         new SlabItemBase(1368, <SlabItemModel>{
             "order": 1368,
-            "internalName": "MaxCapBagTr3",
-            "displayName": "Sizable Critter Pouch"
+            "internalName": "MaxCapBagB11",
+            "displayName": "Herculean Bug Pouch"
         }),
         new SlabItemBase(1369, <SlabItemModel>{
             "order": 1369,
-            "internalName": "MaxCapBagTr4",
-            "displayName": "Big Critter Pouch"
+            "internalName": "MaxCapBagB12",
+            "displayName": "Enormous Bug Pouch"
         }),
         new SlabItemBase(1370, <SlabItemModel>{
             "order": 1370,
-            "internalName": "MaxCapBagTr5",
-            "displayName": "Large Critter Pouch"
+            "internalName": "MaxCapBagTr1",
+            "displayName": "Small Critter Pouch"
         }),
         new SlabItemBase(1371, <SlabItemModel>{
             "order": 1371,
-            "internalName": "MaxCapBagTr6",
-            "displayName": "Massive Critter Pouch"
+            "internalName": "MaxCapBagTr3",
+            "displayName": "Sizable Critter Pouch"
         }),
         new SlabItemBase(1372, <SlabItemModel>{
             "order": 1372,
-            "internalName": "MaxCapBagTr7",
-            "displayName": "Volumetric Critta Pouch"
+            "internalName": "MaxCapBagTr4",
+            "displayName": "Big Critter Pouch"
         }),
         new SlabItemBase(1373, <SlabItemModel>{
             "order": 1373,
-            "internalName": "MaxCapBagTr8",
-            "displayName": "Colossal Critta Pouch"
+            "internalName": "MaxCapBagTr5",
+            "displayName": "Large Critter Pouch"
         }),
         new SlabItemBase(1374, <SlabItemModel>{
             "order": 1374,
-            "internalName": "MaxCapBagTr9",
-            "displayName": "Gargantuan Critta Pouch"
+            "internalName": "MaxCapBagTr6",
+            "displayName": "Massive Critter Pouch"
         }),
         new SlabItemBase(1375, <SlabItemModel>{
             "order": 1375,
-            "internalName": "MaxCapBagTr10",
-            "displayName": "Herculean Critta Pouch"
+            "internalName": "MaxCapBagTr7",
+            "displayName": "Volumetric Critta Pouch"
         }),
         new SlabItemBase(1376, <SlabItemModel>{
             "order": 1376,
-            "internalName": "MaxCapBagTr11",
-            "displayName": "Enormous Critta Pouch"
+            "internalName": "MaxCapBagTr8",
+            "displayName": "Colossal Critta Pouch"
         }),
         new SlabItemBase(1377, <SlabItemModel>{
             "order": 1377,
-            "internalName": "MaxCapBagS1",
-            "displayName": "Small Soul Pouch"
+            "internalName": "MaxCapBagTr9",
+            "displayName": "Gargantuan Critta Pouch"
         }),
         new SlabItemBase(1378, <SlabItemModel>{
             "order": 1378,
-            "internalName": "MaxCapBagS3",
-            "displayName": "Sizable Soul Pouch"
+            "internalName": "MaxCapBagTr10",
+            "displayName": "Herculean Critta Pouch"
         }),
         new SlabItemBase(1379, <SlabItemModel>{
             "order": 1379,
-            "internalName": "MaxCapBagS4",
-            "displayName": "Big Soul Pouch"
+            "internalName": "MaxCapBagTr11",
+            "displayName": "Enormous Critta Pouch"
         }),
         new SlabItemBase(1380, <SlabItemModel>{
             "order": 1380,
-            "internalName": "MaxCapBagS5",
-            "displayName": "Large Soul Pouch"
+            "internalName": "MaxCapBagS1",
+            "displayName": "Small Soul Pouch"
         }),
         new SlabItemBase(1381, <SlabItemModel>{
             "order": 1381,
-            "internalName": "MaxCapBagS6",
-            "displayName": "Massive Soul Pouch"
+            "internalName": "MaxCapBagS3",
+            "displayName": "Sizable Soul Pouch"
         }),
         new SlabItemBase(1382, <SlabItemModel>{
             "order": 1382,
-            "internalName": "MaxCapBagS7",
-            "displayName": "Volumetric Soul Pouch"
+            "internalName": "MaxCapBagS4",
+            "displayName": "Big Soul Pouch"
         }),
         new SlabItemBase(1383, <SlabItemModel>{
             "order": 1383,
-            "internalName": "MaxCapBagS8",
-            "displayName": "Colossal Soul Pouch"
+            "internalName": "MaxCapBagS5",
+            "displayName": "Large Soul Pouch"
         }),
         new SlabItemBase(1384, <SlabItemModel>{
             "order": 1384,
-            "internalName": "MaxCapBagS9",
-            "displayName": "Gargantuan Soul Pouch"
+            "internalName": "MaxCapBagS6",
+            "displayName": "Massive Soul Pouch"
         }),
         new SlabItemBase(1385, <SlabItemModel>{
             "order": 1385,
-            "internalName": "MaxCapBagS10",
-            "displayName": "Herculean Soul Pouch"
+            "internalName": "MaxCapBagS7",
+            "displayName": "Volumetric Soul Pouch"
         }),
         new SlabItemBase(1386, <SlabItemModel>{
             "order": 1386,
-            "internalName": "MaxCapBagS11",
-            "displayName": "Enormous Soul Pouch"
+            "internalName": "MaxCapBagS8",
+            "displayName": "Colossal Soul Pouch"
         }),
         new SlabItemBase(1387, <SlabItemModel>{
             "order": 1387,
-            "internalName": "ObolBronze0",
-            "displayName": "Bronze STR Obol"
+            "internalName": "MaxCapBagS9",
+            "displayName": "Gargantuan Soul Pouch"
         }),
         new SlabItemBase(1388, <SlabItemModel>{
             "order": 1388,
-            "internalName": "ObolSilver0",
-            "displayName": "Silver STR Obol"
+            "internalName": "MaxCapBagS10",
+            "displayName": "Herculean Soul Pouch"
         }),
         new SlabItemBase(1389, <SlabItemModel>{
             "order": 1389,
-            "internalName": "ObolGold0",
-            "displayName": "Gold STR Obol"
+            "internalName": "MaxCapBagS11",
+            "displayName": "Enormous Soul Pouch"
         }),
         new SlabItemBase(1390, <SlabItemModel>{
             "order": 1390,
-            "internalName": "ObolPlatinum0",
-            "displayName": "Platinum STR Obol"
+            "internalName": "ObolBronze0",
+            "displayName": "Bronze STR Obol"
         }),
         new SlabItemBase(1391, <SlabItemModel>{
             "order": 1391,
-            "internalName": "ObolPink0",
-            "displayName": "Dementia STR Obol"
+            "internalName": "ObolSilver0",
+            "displayName": "Silver STR Obol"
         }),
         new SlabItemBase(1392, <SlabItemModel>{
             "order": 1392,
-            "internalName": "ObolBronze1",
-            "displayName": "Bronze AGI Obol"
+            "internalName": "ObolGold0",
+            "displayName": "Gold STR Obol"
         }),
         new SlabItemBase(1393, <SlabItemModel>{
             "order": 1393,
-            "internalName": "ObolSilver1",
-            "displayName": "Silver AGI Obol"
+            "internalName": "ObolPlatinum0",
+            "displayName": "Platinum STR Obol"
         }),
         new SlabItemBase(1394, <SlabItemModel>{
             "order": 1394,
-            "internalName": "ObolGold1",
-            "displayName": "Gold AGI Obol"
+            "internalName": "ObolPink0",
+            "displayName": "Dementia STR Obol"
         }),
         new SlabItemBase(1395, <SlabItemModel>{
             "order": 1395,
-            "internalName": "ObolPlatinum1",
-            "displayName": "Platinum AGI Obol"
+            "internalName": "ObolBronze1",
+            "displayName": "Bronze AGI Obol"
         }),
         new SlabItemBase(1396, <SlabItemModel>{
             "order": 1396,
-            "internalName": "ObolPink1",
-            "displayName": "Dementia AGI Obol"
+            "internalName": "ObolSilver1",
+            "displayName": "Silver AGI Obol"
         }),
         new SlabItemBase(1397, <SlabItemModel>{
             "order": 1397,
-            "internalName": "ObolBronze2",
-            "displayName": "Bronze WIS Obol"
+            "internalName": "ObolGold1",
+            "displayName": "Gold AGI Obol"
         }),
         new SlabItemBase(1398, <SlabItemModel>{
             "order": 1398,
-            "internalName": "ObolSilver2",
-            "displayName": "Silver WIS Obol"
+            "internalName": "ObolPlatinum1",
+            "displayName": "Platinum AGI Obol"
         }),
         new SlabItemBase(1399, <SlabItemModel>{
             "order": 1399,
-            "internalName": "ObolGold2",
-            "displayName": "Gold WIS Obol"
+            "internalName": "ObolPink1",
+            "displayName": "Dementia AGI Obol"
         }),
         new SlabItemBase(1400, <SlabItemModel>{
             "order": 1400,
-            "internalName": "ObolPlatinum2",
-            "displayName": "Platinum WIS Obol"
+            "internalName": "ObolBronze2",
+            "displayName": "Bronze WIS Obol"
         }),
         new SlabItemBase(1401, <SlabItemModel>{
             "order": 1401,
-            "internalName": "ObolPink2",
-            "displayName": "Dementia WIS Obol"
+            "internalName": "ObolSilver2",
+            "displayName": "Silver WIS Obol"
         }),
         new SlabItemBase(1402, <SlabItemModel>{
             "order": 1402,
-            "internalName": "ObolBronze3",
-            "displayName": "Bronze LUK Obol"
+            "internalName": "ObolGold2",
+            "displayName": "Gold WIS Obol"
         }),
         new SlabItemBase(1403, <SlabItemModel>{
             "order": 1403,
-            "internalName": "ObolSilver3",
-            "displayName": "Silver LUK Obol"
+            "internalName": "ObolPlatinum2",
+            "displayName": "Platinum WIS Obol"
         }),
         new SlabItemBase(1404, <SlabItemModel>{
             "order": 1404,
-            "internalName": "ObolGold3",
-            "displayName": "Gold LUK Obol"
+            "internalName": "ObolPink2",
+            "displayName": "Dementia WIS Obol"
         }),
         new SlabItemBase(1405, <SlabItemModel>{
             "order": 1405,
-            "internalName": "ObolPlatinum3",
-            "displayName": "Platinum LUK Obol"
+            "internalName": "ObolBronze3",
+            "displayName": "Bronze LUK Obol"
         }),
         new SlabItemBase(1406, <SlabItemModel>{
             "order": 1406,
-            "internalName": "ObolPink3",
-            "displayName": "Dementia LUK Obol"
+            "internalName": "ObolSilver3",
+            "displayName": "Silver LUK Obol"
         }),
         new SlabItemBase(1407, <SlabItemModel>{
             "order": 1407,
-            "internalName": "ObolBronzeDamage",
-            "displayName": "Bronze Obol of Puny Damage"
+            "internalName": "ObolGold3",
+            "displayName": "Gold LUK Obol"
         }),
         new SlabItemBase(1408, <SlabItemModel>{
             "order": 1408,
-            "internalName": "ObolSilverDamage",
-            "displayName": "Silver Obol of Little Damage"
+            "internalName": "ObolPlatinum3",
+            "displayName": "Platinum LUK Obol"
         }),
         new SlabItemBase(1409, <SlabItemModel>{
             "order": 1409,
-            "internalName": "ObolGoldDamage",
-            "displayName": "Golden Obol of Big Boy Damage"
+            "internalName": "ObolPink3",
+            "displayName": "Dementia LUK Obol"
         }),
         new SlabItemBase(1410, <SlabItemModel>{
             "order": 1410,
-            "internalName": "ObolPlatinumDamage",
-            "displayName": "Platinum Obol of Lethal Damage"
+            "internalName": "ObolBronzeDamage",
+            "displayName": "Bronze Obol of Puny Damage"
         }),
         new SlabItemBase(1411, <SlabItemModel>{
             "order": 1411,
-            "internalName": "ObolPinkDamage",
-            "displayName": "Dementia Obol of Infinite Damage"
+            "internalName": "ObolSilverDamage",
+            "displayName": "Silver Obol of Little Damage"
         }),
         new SlabItemBase(1412, <SlabItemModel>{
             "order": 1412,
-            "internalName": "ObolSilverMoney",
-            "displayName": "Silver Obol of Pocket Change"
+            "internalName": "ObolGoldDamage",
+            "displayName": "Golden Obol of Big Boy Damage"
         }),
         new SlabItemBase(1413, <SlabItemModel>{
             "order": 1413,
-            "internalName": "ObolGoldMoney",
-            "displayName": "Golden Obol of Plentiful Riches"
+            "internalName": "ObolPlatinumDamage",
+            "displayName": "Platinum Obol of Lethal Damage"
         }),
         new SlabItemBase(1414, <SlabItemModel>{
             "order": 1414,
-            "internalName": "ObolBronzeMining",
-            "displayName": "Bronze Obol of Small Swings"
+            "internalName": "ObolPinkDamage",
+            "displayName": "Dementia Obol of Infinite Damage"
         }),
         new SlabItemBase(1415, <SlabItemModel>{
             "order": 1415,
-            "internalName": "ObolSilverMining",
-            "displayName": "Silver Obol of Moderate Mining"
+            "internalName": "ObolSilverMoney",
+            "displayName": "Silver Obol of Pocket Change"
         }),
         new SlabItemBase(1416, <SlabItemModel>{
             "order": 1416,
-            "internalName": "ObolGoldMining",
-            "displayName": "Golden Obol of Diligent Digging"
+            "internalName": "ObolGoldMoney",
+            "displayName": "Golden Obol of Plentiful Riches"
         }),
         new SlabItemBase(1417, <SlabItemModel>{
             "order": 1417,
-            "internalName": "ObolPlatinumMining",
-            "displayName": "Platinum Obol of Dwarven Delving"
+            "internalName": "ObolBronzeMining",
+            "displayName": "Bronze Obol of Small Swings"
         }),
         new SlabItemBase(1418, <SlabItemModel>{
             "order": 1418,
-            "internalName": "ObolPinkMining",
-            "displayName": "Dementia Obol of Magisterial Metals"
+            "internalName": "ObolSilverMining",
+            "displayName": "Silver Obol of Moderate Mining"
         }),
         new SlabItemBase(1419, <SlabItemModel>{
             "order": 1419,
-            "internalName": "ObolBronzeChoppin",
-            "displayName": "Bronze Obol of Chippin Chops"
+            "internalName": "ObolGoldMining",
+            "displayName": "Golden Obol of Diligent Digging"
         }),
         new SlabItemBase(1420, <SlabItemModel>{
             "order": 1420,
-            "internalName": "ObolSilverChoppin",
-            "displayName": "Silver Obol of Big Bark"
+            "internalName": "ObolPlatinumMining",
+            "displayName": "Platinum Obol of Dwarven Delving"
         }),
         new SlabItemBase(1421, <SlabItemModel>{
             "order": 1421,
-            "internalName": "ObolGoldChoppin",
-            "displayName": "Golden Obol of Huge Hackin"
+            "internalName": "ObolPinkMining",
+            "displayName": "Dementia Obol of Magisterial Metals"
         }),
         new SlabItemBase(1422, <SlabItemModel>{
             "order": 1422,
-            "internalName": "ObolPlatinumChoppin",
-            "displayName": "Platinum Obol of Lumby Loggo"
+            "internalName": "ObolBronzeChoppin",
+            "displayName": "Bronze Obol of Chippin Chops"
         }),
         new SlabItemBase(1423, <SlabItemModel>{
             "order": 1423,
-            "internalName": "ObolPinkChoppin",
-            "displayName": "Dementia Obol of WOWOWOWWO"
+            "internalName": "ObolSilverChoppin",
+            "displayName": "Silver Obol of Big Bark"
         }),
         new SlabItemBase(1424, <SlabItemModel>{
             "order": 1424,
-            "internalName": "ObolBronzeFishing",
-            "displayName": "Bronze Obol of Finite Fish"
+            "internalName": "ObolGoldChoppin",
+            "displayName": "Golden Obol of Huge Hackin"
         }),
         new SlabItemBase(1425, <SlabItemModel>{
             "order": 1425,
-            "internalName": "ObolSilverFishing",
-            "displayName": "Silver Obol of Puny Pikes"
+            "internalName": "ObolPlatinumChoppin",
+            "displayName": "Platinum Obol of Lumby Loggo"
         }),
         new SlabItemBase(1426, <SlabItemModel>{
             "order": 1426,
-            "internalName": "ObolGoldFishing",
-            "displayName": "Golden Obol of Crazy Carp"
+            "internalName": "ObolPinkChoppin",
+            "displayName": "Dementia Obol of WOWOWOWWO"
         }),
         new SlabItemBase(1427, <SlabItemModel>{
             "order": 1427,
-            "internalName": "ObolPlatinumFishing",
-            "displayName": "Platinum Obol of Tremendous Trout"
+            "internalName": "ObolBronzeFishing",
+            "displayName": "Bronze Obol of Finite Fish"
         }),
         new SlabItemBase(1428, <SlabItemModel>{
             "order": 1428,
-            "internalName": "ObolPinkFishing",
-            "displayName": "Dementia Obol of Monument Marlins"
+            "internalName": "ObolSilverFishing",
+            "displayName": "Silver Obol of Puny Pikes"
         }),
         new SlabItemBase(1429, <SlabItemModel>{
             "order": 1429,
-            "internalName": "ObolBronzeCatching",
-            "displayName": "Bronze Obol of Few Flies"
+            "internalName": "ObolGoldFishing",
+            "displayName": "Golden Obol of Crazy Carp"
         }),
         new SlabItemBase(1430, <SlabItemModel>{
             "order": 1430,
-            "internalName": "ObolSilverCatching",
-            "displayName": "Silver Obol of Big Bugs"
+            "internalName": "ObolPlatinumFishing",
+            "displayName": "Platinum Obol of Tremendous Trout"
         }),
         new SlabItemBase(1431, <SlabItemModel>{
             "order": 1431,
-            "internalName": "ObolGoldCatching",
-            "displayName": "Golden Obol of Insane Insects"
+            "internalName": "ObolPinkFishing",
+            "displayName": "Dementia Obol of Monument Marlins"
         }),
         new SlabItemBase(1432, <SlabItemModel>{
             "order": 1432,
-            "internalName": "ObolPlatinumCatching",
-            "displayName": "Platinum Obol of Ample Anthropods"
+            "internalName": "ObolBronzeCatching",
+            "displayName": "Bronze Obol of Few Flies"
         }),
         new SlabItemBase(1433, <SlabItemModel>{
             "order": 1433,
-            "internalName": "ObolPinkCatching",
-            "displayName": "Dementia Obol of Colossal Crawlies"
+            "internalName": "ObolSilverCatching",
+            "displayName": "Silver Obol of Big Bugs"
         }),
         new SlabItemBase(1434, <SlabItemModel>{
             "order": 1434,
-            "internalName": "ObolSilverLuck",
-            "displayName": "Silver Obol of Double Sixes"
+            "internalName": "ObolGoldCatching",
+            "displayName": "Golden Obol of Insane Insects"
         }),
         new SlabItemBase(1435, <SlabItemModel>{
             "order": 1435,
-            "internalName": "ObolGoldLuck",
-            "displayName": "Golden Obol of Triple Sixes"
+            "internalName": "ObolPlatinumCatching",
+            "displayName": "Platinum Obol of Ample Anthropods"
         }),
         new SlabItemBase(1436, <SlabItemModel>{
             "order": 1436,
-            "internalName": "ObolPlatinumLuck",
-            "displayName": "Platinum Obol of Yahtzee Sixes"
+            "internalName": "ObolPinkCatching",
+            "displayName": "Dementia Obol of Colossal Crawlies"
         }),
         new SlabItemBase(1437, <SlabItemModel>{
             "order": 1437,
-            "internalName": "ObolPinkLuck",
-            "displayName": "Dementia Obol of Infinisixes"
+            "internalName": "ObolSilverLuck",
+            "displayName": "Silver Obol of Double Sixes"
         }),
         new SlabItemBase(1438, <SlabItemModel>{
             "order": 1438,
-            "internalName": "ObolBronzePop",
-            "displayName": "Bronze Obol of Pop"
+            "internalName": "ObolGoldLuck",
+            "displayName": "Golden Obol of Triple Sixes"
         }),
         new SlabItemBase(1439, <SlabItemModel>{
             "order": 1439,
-            "internalName": "ObolSilverPop",
-            "displayName": "Silver Obol of Pop Pop"
+            "internalName": "ObolPlatinumLuck",
+            "displayName": "Platinum Obol of Yahtzee Sixes"
         }),
         new SlabItemBase(1440, <SlabItemModel>{
             "order": 1440,
-            "internalName": "ObolGoldPop",
-            "displayName": "Golden Obol of Poppity Pop"
+            "internalName": "ObolPinkLuck",
+            "displayName": "Dementia Obol of Infinisixes"
         }),
         new SlabItemBase(1441, <SlabItemModel>{
             "order": 1441,
-            "internalName": "ObolPlatinumPop",
-            "displayName": "Platinum Obol of Poppity Poppy"
+            "internalName": "ObolBronzePop",
+            "displayName": "Bronze Obol of Pop"
         }),
         new SlabItemBase(1442, <SlabItemModel>{
             "order": 1442,
-            "internalName": "ObolPinkPop",
-            "displayName": "Dementia Obol of Pop Pop Pop Pop"
+            "internalName": "ObolSilverPop",
+            "displayName": "Silver Obol of Pop Pop"
         }),
         new SlabItemBase(1443, <SlabItemModel>{
             "order": 1443,
-            "internalName": "ObolBronzeKill",
-            "displayName": "Bronze Obol of Multikill"
+            "internalName": "ObolGoldPop",
+            "displayName": "Golden Obol of Poppity Pop"
         }),
         new SlabItemBase(1444, <SlabItemModel>{
             "order": 1444,
-            "internalName": "ObolSilverKill",
-            "displayName": "Silver Obol of Megakill"
+            "internalName": "ObolPlatinumPop",
+            "displayName": "Platinum Obol of Poppity Poppy"
         }),
         new SlabItemBase(1445, <SlabItemModel>{
             "order": 1445,
-            "internalName": "ObolGoldKill",
-            "displayName": "Golden Obol of Ultrakill"
+            "internalName": "ObolPinkPop",
+            "displayName": "Dementia Obol of Pop Pop Pop Pop"
         }),
         new SlabItemBase(1446, <SlabItemModel>{
             "order": 1446,
-            "internalName": "ObolPlatinumKill",
-            "displayName": "Platinum Obol of Killimanjaro"
+            "internalName": "ObolBronzeKill",
+            "displayName": "Bronze Obol of Multikill"
         }),
         new SlabItemBase(1447, <SlabItemModel>{
             "order": 1447,
-            "internalName": "ObolPinkKill",
-            "displayName": "Dementia Obol of Killionaire"
+            "internalName": "ObolSilverKill",
+            "displayName": "Silver Obol of Megakill"
         }),
         new SlabItemBase(1448, <SlabItemModel>{
             "order": 1448,
-            "internalName": "ObolBronzeEXP",
-            "displayName": "Bronze Obol of Experience"
+            "internalName": "ObolGoldKill",
+            "displayName": "Golden Obol of Ultrakill"
         }),
         new SlabItemBase(1449, <SlabItemModel>{
             "order": 1449,
-            "internalName": "ObolSilverEXP",
-            "displayName": "Silver Obol of Experience"
+            "internalName": "ObolPlatinumKill",
+            "displayName": "Platinum Obol of Killimanjaro"
         }),
         new SlabItemBase(1450, <SlabItemModel>{
             "order": 1450,
-            "internalName": "ObolGoldEXP",
-            "displayName": "Golden Obol of Experience"
+            "internalName": "ObolPinkKill",
+            "displayName": "Dementia Obol of Killionaire"
         }),
         new SlabItemBase(1451, <SlabItemModel>{
             "order": 1451,
-            "internalName": "ObolPlatinumEXP",
-            "displayName": "Platinum Obol of Experience"
+            "internalName": "ObolBronzeEXP",
+            "displayName": "Bronze Obol of Experience"
         }),
         new SlabItemBase(1452, <SlabItemModel>{
             "order": 1452,
-            "internalName": "ObolPinkEXP",
-            "displayName": "Dementia Obol of Experience"
+            "internalName": "ObolSilverEXP",
+            "displayName": "Silver Obol of Experience"
         }),
         new SlabItemBase(1453, <SlabItemModel>{
             "order": 1453,
-            "internalName": "ObolBronzeCard",
-            "displayName": "Bronze Obol of Cards"
+            "internalName": "ObolGoldEXP",
+            "displayName": "Golden Obol of Experience"
         }),
         new SlabItemBase(1454, <SlabItemModel>{
             "order": 1454,
-            "internalName": "ObolSilverCard",
-            "displayName": "Silver Obol of Cards"
+            "internalName": "ObolPlatinumEXP",
+            "displayName": "Platinum Obol of Experience"
         }),
         new SlabItemBase(1455, <SlabItemModel>{
             "order": 1455,
-            "internalName": "ObolGoldCard",
-            "displayName": "Golden Obol of Cards"
+            "internalName": "ObolPinkEXP",
+            "displayName": "Dementia Obol of Experience"
         }),
         new SlabItemBase(1456, <SlabItemModel>{
             "order": 1456,
-            "internalName": "ObolPlatinumCard",
-            "displayName": "Platinum Obol of Cards"
+            "internalName": "ObolBronzeCard",
+            "displayName": "Bronze Obol of Cards"
         }),
         new SlabItemBase(1457, <SlabItemModel>{
             "order": 1457,
-            "internalName": "ObolPinkCard",
-            "displayName": "Dementia Obol of Cards"
+            "internalName": "ObolSilverCard",
+            "displayName": "Silver Obol of Cards"
         }),
         new SlabItemBase(1458, <SlabItemModel>{
             "order": 1458,
-            "internalName": "ObolBronzeDef",
-            "displayName": "Bronze Obol of Defence"
+            "internalName": "ObolGoldCard",
+            "displayName": "Golden Obol of Cards"
         }),
         new SlabItemBase(1459, <SlabItemModel>{
             "order": 1459,
-            "internalName": "ObolSilverDef",
-            "displayName": "Silver Obol of Defence"
+            "internalName": "ObolPlatinumCard",
+            "displayName": "Platinum Obol of Cards"
         }),
         new SlabItemBase(1460, <SlabItemModel>{
             "order": 1460,
-            "internalName": "ObolGoldDef",
-            "displayName": "Golden Obol of Defence"
+            "internalName": "ObolPinkCard",
+            "displayName": "Dementia Obol of Cards"
         }),
         new SlabItemBase(1461, <SlabItemModel>{
             "order": 1461,
-            "internalName": "ObolPlatinumDef",
-            "displayName": "Platinum Obol of Defense with an S"
+            "internalName": "ObolBronzeDef",
+            "displayName": "Bronze Obol of Defence"
         }),
         new SlabItemBase(1462, <SlabItemModel>{
             "order": 1462,
-            "internalName": "ObolPinkDef",
-            "displayName": "Dementia Obol of Defence"
+            "internalName": "ObolSilverDef",
+            "displayName": "Silver Obol of Defence"
         }),
         new SlabItemBase(1463, <SlabItemModel>{
             "order": 1463,
-            "internalName": "ObolBronzeTrapping",
-            "displayName": "Bronze Obol of Trapping"
+            "internalName": "ObolGoldDef",
+            "displayName": "Golden Obol of Defence"
         }),
         new SlabItemBase(1464, <SlabItemModel>{
             "order": 1464,
-            "internalName": "ObolSilverTrapping",
-            "displayName": "Silver Obol of Trapping"
+            "internalName": "ObolPlatinumDef",
+            "displayName": "Platinum Obol of Defense with an S"
         }),
         new SlabItemBase(1465, <SlabItemModel>{
             "order": 1465,
-            "internalName": "ObolGoldTrapping",
-            "displayName": "Golden Obol of Trapping"
+            "internalName": "ObolPinkDef",
+            "displayName": "Dementia Obol of Defence"
         }),
         new SlabItemBase(1466, <SlabItemModel>{
             "order": 1466,
-            "internalName": "ObolPlatinumTrapping",
-            "displayName": "Platinum Obol of Trapping"
+            "internalName": "ObolBronzeTrapping",
+            "displayName": "Bronze Obol of Trapping"
         }),
         new SlabItemBase(1467, <SlabItemModel>{
             "order": 1467,
-            "internalName": "ObolPinkTrapping",
-            "displayName": "Dementia Obol of Trapping"
+            "internalName": "ObolSilverTrapping",
+            "displayName": "Silver Obol of Trapping"
         }),
         new SlabItemBase(1468, <SlabItemModel>{
             "order": 1468,
-            "internalName": "ObolBronzeCons",
-            "displayName": "Bronze Obol of Construction"
+            "internalName": "ObolGoldTrapping",
+            "displayName": "Golden Obol of Trapping"
         }),
         new SlabItemBase(1469, <SlabItemModel>{
             "order": 1469,
-            "internalName": "ObolSilverCons",
-            "displayName": "Silver Obol of Construction"
+            "internalName": "ObolPlatinumTrapping",
+            "displayName": "Platinum Obol of Trapping"
         }),
         new SlabItemBase(1470, <SlabItemModel>{
             "order": 1470,
-            "internalName": "ObolGoldCons",
-            "displayName": "Golden Obol of Construction"
+            "internalName": "ObolPinkTrapping",
+            "displayName": "Dementia Obol of Trapping"
         }),
         new SlabItemBase(1471, <SlabItemModel>{
             "order": 1471,
-            "internalName": "ObolPlatinumCons",
-            "displayName": "Platinum Obol of Construction"
+            "internalName": "ObolBronzeCons",
+            "displayName": "Bronze Obol of Construction"
         }),
         new SlabItemBase(1472, <SlabItemModel>{
             "order": 1472,
-            "internalName": "ObolPinkCons",
-            "displayName": "Dementia Obol of Construction"
+            "internalName": "ObolSilverCons",
+            "displayName": "Silver Obol of Construction"
         }),
         new SlabItemBase(1473, <SlabItemModel>{
             "order": 1473,
-            "internalName": "ObolBronzeWorship",
-            "displayName": "Bronze Obol of Worship"
+            "internalName": "ObolGoldCons",
+            "displayName": "Golden Obol of Construction"
         }),
         new SlabItemBase(1474, <SlabItemModel>{
             "order": 1474,
-            "internalName": "ObolSilverWorship",
-            "displayName": "Silver Obol of Worship"
+            "internalName": "ObolPlatinumCons",
+            "displayName": "Platinum Obol of Construction"
         }),
         new SlabItemBase(1475, <SlabItemModel>{
             "order": 1475,
-            "internalName": "ObolGoldWorship",
-            "displayName": "Golden Obol of Worship"
+            "internalName": "ObolPinkCons",
+            "displayName": "Dementia Obol of Construction"
         }),
         new SlabItemBase(1476, <SlabItemModel>{
             "order": 1476,
-            "internalName": "ObolPlatinumWorship",
-            "displayName": "Platinum Obol of Worship"
+            "internalName": "ObolBronzeWorship",
+            "displayName": "Bronze Obol of Worship"
         }),
         new SlabItemBase(1477, <SlabItemModel>{
             "order": 1477,
-            "internalName": "ObolPinkWorship",
-            "displayName": "Dementia Obol of Worship"
+            "internalName": "ObolSilverWorship",
+            "displayName": "Silver Obol of Worship"
         }),
         new SlabItemBase(1478, <SlabItemModel>{
             "order": 1478,
-            "internalName": "ObolFrog",
-            "displayName": "Grumpy Obol of the Grandfrogger"
+            "internalName": "ObolGoldWorship",
+            "displayName": "Golden Obol of Worship"
         }),
         new SlabItemBase(1479, <SlabItemModel>{
             "order": 1479,
-            "internalName": "ObolAmarokA",
-            "displayName": "Granite Obol of Amarok's Stare"
+            "internalName": "ObolPlatinumWorship",
+            "displayName": "Platinum Obol of Worship"
         }),
         new SlabItemBase(1480, <SlabItemModel>{
             "order": 1480,
-            "internalName": "ObolEfauntA",
-            "displayName": "Skeletal Obol of Efaunt's Gaze"
+            "internalName": "ObolPinkWorship",
+            "displayName": "Dementia Obol of Worship"
         }),
         new SlabItemBase(1481, <SlabItemModel>{
             "order": 1481,
-            "internalName": "ObolKnight",
-            "displayName": "Vigilant Obol of Ice Guard"
+            "internalName": "ObolFrog",
+            "displayName": "Grumpy Obol of the Grandfrogger"
         }),
         new SlabItemBase(1482, <SlabItemModel>{
             "order": 1482,
-            "internalName": "ObolSlush",
-            "displayName": "Slushy Obol of Much Dilapidation"
+            "internalName": "ObolAmarokA",
+            "displayName": "Granite Obol of Amarok's Stare"
         }),
         new SlabItemBase(1483, <SlabItemModel>{
             "order": 1483,
-            "internalName": "ObolChizoarA",
-            "displayName": "Frozen Obol of Chizoar's Rage"
+            "internalName": "ObolEfauntA",
+            "displayName": "Skeletal Obol of Efaunt's Gaze"
         }),
         new SlabItemBase(1484, <SlabItemModel>{
             "order": 1484,
-            "internalName": "ObolTroll",
-            "displayName": "Jagged Obol of Massive Trolling"
+            "internalName": "ObolKnight",
+            "displayName": "Vigilant Obol of Ice Guard"
         }),
         new SlabItemBase(1485, <SlabItemModel>{
             "order": 1485,
-            "internalName": "ObolLava",
-            "displayName": "Magma Obol of Big Time Domeo"
+            "internalName": "ObolSlush",
+            "displayName": "Slushy Obol of Much Dilapidation"
         }),
         new SlabItemBase(1486, <SlabItemModel>{
             "order": 1486,
-            "internalName": "ObolKruk",
-            "displayName": "Molten Obol of Dead Divine"
+            "internalName": "ObolChizoarA",
+            "displayName": "Frozen Obol of Chizoar's Rage"
         }),
         new SlabItemBase(1487, <SlabItemModel>{
             "order": 1487,
-            "internalName": "ObolEmp",
-            "displayName": "Gilded Obol of the Emperor"
+            "internalName": "ObolTroll",
+            "displayName": "Jagged Obol of Massive Trolling"
         }),
         new SlabItemBase(1488, <SlabItemModel>{
             "order": 1488,
-            "internalName": "ObolHyper0",
-            "displayName": "Hyper Obol of Lucky Rolls"
+            "internalName": "ObolLava",
+            "displayName": "Magma Obol of Big Time Domeo"
         }),
         new SlabItemBase(1489, <SlabItemModel>{
             "order": 1489,
-            "internalName": "ObolHyper1",
-            "displayName": "Hyper Obol of Stragiwisluk"
+            "internalName": "ObolKruk",
+            "displayName": "Molten Obol of Dead Divine"
         }),
         new SlabItemBase(1490, <SlabItemModel>{
             "order": 1490,
-            "internalName": "ObolHyper2",
-            "displayName": "Hyper Obol of Supa Damagio"
+            "internalName": "ObolEmp",
+            "displayName": "Gilded Obol of the Emperor"
         }),
         new SlabItemBase(1491, <SlabItemModel>{
             "order": 1491,
-            "internalName": "ObolHyper3",
-            "displayName": "Hyper Obol of Destruction"
+            "internalName": "ObolHyper0",
+            "displayName": "Hyper Obol of Lucky Rolls"
         }),
         new SlabItemBase(1492, <SlabItemModel>{
             "order": 1492,
-            "internalName": "ObolHyperB0",
-            "displayName": "Hyper Obol of Rare Drops"
+            "internalName": "ObolHyper1",
+            "displayName": "Hyper Obol of Stragiwisluk"
         }),
         new SlabItemBase(1493, <SlabItemModel>{
             "order": 1493,
-            "internalName": "ObolHyperB1",
-            "displayName": "Hyper Obol of All Statisticals"
+            "internalName": "ObolHyper2",
+            "displayName": "Hyper Obol of Supa Damagio"
         }),
         new SlabItemBase(1494, <SlabItemModel>{
             "order": 1494,
-            "internalName": "ObolHyperB2",
-            "displayName": "Hyper Obol of Mega Damagio"
+            "internalName": "ObolHyper3",
+            "displayName": "Hyper Obol of Destruction"
         }),
         new SlabItemBase(1495, <SlabItemModel>{
             "order": 1495,
-            "internalName": "ObolHyperB3",
-            "displayName": "Hyper Obol of Decimation"
+            "internalName": "ObolHyperB0",
+            "displayName": "Hyper Obol of Rare Drops"
         }),
         new SlabItemBase(1496, <SlabItemModel>{
             "order": 1496,
-            "internalName": "StampA1",
-            "displayName": "Sword Stamp"
+            "internalName": "ObolHyperB1",
+            "displayName": "Hyper Obol of All Statisticals"
         }),
         new SlabItemBase(1497, <SlabItemModel>{
             "order": 1497,
-            "internalName": "StampA2",
-            "displayName": "Heart Stamp"
+            "internalName": "ObolHyperB2",
+            "displayName": "Hyper Obol of Mega Damagio"
         }),
         new SlabItemBase(1498, <SlabItemModel>{
             "order": 1498,
-            "internalName": "StampA3",
-            "displayName": "Mana Stamp"
+            "internalName": "ObolHyperB3",
+            "displayName": "Hyper Obol of Decimation"
         }),
         new SlabItemBase(1499, <SlabItemModel>{
             "order": 1499,
-            "internalName": "StampA4",
-            "displayName": "Tomahawk Stamp"
+            "internalName": "StampA1",
+            "displayName": "Sword Stamp"
         }),
         new SlabItemBase(1500, <SlabItemModel>{
             "order": 1500,
-            "internalName": "StampA5",
-            "displayName": "Target Stamp"
+            "internalName": "StampA2",
+            "displayName": "Heart Stamp"
         }),
         new SlabItemBase(1501, <SlabItemModel>{
             "order": 1501,
-            "internalName": "StampA6",
-            "displayName": "Shield Stamp"
+            "internalName": "StampA3",
+            "displayName": "Mana Stamp"
         }),
         new SlabItemBase(1502, <SlabItemModel>{
             "order": 1502,
-            "internalName": "StampA7",
-            "displayName": "Longsword Stamp"
+            "internalName": "StampA4",
+            "displayName": "Tomahawk Stamp"
         }),
         new SlabItemBase(1503, <SlabItemModel>{
             "order": 1503,
-            "internalName": "StampA8",
-            "displayName": "Kapow Stamp"
+            "internalName": "StampA5",
+            "displayName": "Target Stamp"
         }),
         new SlabItemBase(1504, <SlabItemModel>{
             "order": 1504,
-            "internalName": "StampA9",
-            "displayName": "Fist Stamp"
+            "internalName": "StampA6",
+            "displayName": "Shield Stamp"
         }),
         new SlabItemBase(1505, <SlabItemModel>{
             "order": 1505,
-            "internalName": "StampA10",
-            "displayName": "Battleaxe Stamp"
+            "internalName": "StampA7",
+            "displayName": "Longsword Stamp"
         }),
         new SlabItemBase(1506, <SlabItemModel>{
             "order": 1506,
-            "internalName": "StampA11",
-            "displayName": "Agile Stamp"
+            "internalName": "StampA8",
+            "displayName": "Kapow Stamp"
         }),
         new SlabItemBase(1507, <SlabItemModel>{
             "order": 1507,
-            "internalName": "StampA12",
-            "displayName": "Vitality Stamp"
+            "internalName": "StampA9",
+            "displayName": "Fist Stamp"
         }),
         new SlabItemBase(1508, <SlabItemModel>{
             "order": 1508,
-            "internalName": "StampA13",
-            "displayName": "Book Stamp"
+            "internalName": "StampA10",
+            "displayName": "Battleaxe Stamp"
         }),
         new SlabItemBase(1509, <SlabItemModel>{
             "order": 1509,
-            "internalName": "StampA14",
-            "displayName": "Manamoar Stamp"
+            "internalName": "StampA11",
+            "displayName": "Agile Stamp"
         }),
         new SlabItemBase(1510, <SlabItemModel>{
             "order": 1510,
-            "internalName": "StampA15",
-            "displayName": "Clover Stamp"
+            "internalName": "StampA12",
+            "displayName": "Vitality Stamp"
         }),
         new SlabItemBase(1511, <SlabItemModel>{
             "order": 1511,
-            "internalName": "StampA16",
-            "displayName": "Scimitar Stamp"
+            "internalName": "StampA13",
+            "displayName": "Book Stamp"
         }),
         new SlabItemBase(1512, <SlabItemModel>{
             "order": 1512,
-            "internalName": "StampA17",
-            "displayName": "Bullseye Stamp"
+            "internalName": "StampA14",
+            "displayName": "Manamoar Stamp"
         }),
         new SlabItemBase(1513, <SlabItemModel>{
             "order": 1513,
-            "internalName": "StampA18",
-            "displayName": "Feather Stamp"
+            "internalName": "StampA15",
+            "displayName": "Clover Stamp"
         }),
         new SlabItemBase(1514, <SlabItemModel>{
             "order": 1514,
-            "internalName": "StampA19",
-            "displayName": "Polearm Stamp"
+            "internalName": "StampA16",
+            "displayName": "Scimitar Stamp"
         }),
         new SlabItemBase(1515, <SlabItemModel>{
             "order": 1515,
-            "internalName": "StampA20",
-            "displayName": "Violence Stamp"
+            "internalName": "StampA17",
+            "displayName": "Bullseye Stamp"
         }),
         new SlabItemBase(1516, <SlabItemModel>{
             "order": 1516,
-            "internalName": "StampA21",
-            "displayName": "Buckler Stamp"
+            "internalName": "StampA18",
+            "displayName": "Feather Stamp"
         }),
         new SlabItemBase(1517, <SlabItemModel>{
             "order": 1517,
-            "internalName": "StampA22",
-            "displayName": "Hermes Stamp"
+            "internalName": "StampA19",
+            "displayName": "Polearm Stamp"
         }),
         new SlabItemBase(1518, <SlabItemModel>{
             "order": 1518,
-            "internalName": "StampA23",
-            "displayName": "Sukka Foo"
+            "internalName": "StampA20",
+            "displayName": "Violence Stamp"
         }),
         new SlabItemBase(1519, <SlabItemModel>{
             "order": 1519,
-            "internalName": "StampA24",
-            "displayName": "Arcane Stamp"
+            "internalName": "StampA21",
+            "displayName": "Buckler Stamp"
         }),
         new SlabItemBase(1520, <SlabItemModel>{
             "order": 1520,
-            "internalName": "StampA25",
-            "displayName": "Avast Yar Stamp"
+            "internalName": "StampA22",
+            "displayName": "Hermes Stamp"
         }),
         new SlabItemBase(1521, <SlabItemModel>{
             "order": 1521,
-            "internalName": "StampA26",
-            "displayName": "Steve Sword"
+            "internalName": "StampA23",
+            "displayName": "Sukka Foo"
         }),
         new SlabItemBase(1522, <SlabItemModel>{
             "order": 1522,
-            "internalName": "StampA27",
-            "displayName": "Blover Stamp"
+            "internalName": "StampA24",
+            "displayName": "Arcane Stamp"
         }),
         new SlabItemBase(1523, <SlabItemModel>{
             "order": 1523,
-            "internalName": "StampA28",
-            "displayName": "Stat Graph Stamp"
+            "internalName": "StampA25",
+            "displayName": "Avast Yar Stamp"
         }),
         new SlabItemBase(1524, <SlabItemModel>{
             "order": 1524,
-            "internalName": "StampA29",
-            "displayName": "Gilded Axe Stamp"
+            "internalName": "StampA26",
+            "displayName": "Steve Sword"
         }),
         new SlabItemBase(1525, <SlabItemModel>{
             "order": 1525,
-            "internalName": "StampA30",
-            "displayName": "Diamond Axe Stamp"
+            "internalName": "StampA27",
+            "displayName": "Blover Stamp"
         }),
         new SlabItemBase(1526, <SlabItemModel>{
             "order": 1526,
-            "internalName": "StampA31",
-            "displayName": "Tripleshot Stamp"
+            "internalName": "StampA28",
+            "displayName": "Stat Graph Stamp"
         }),
         new SlabItemBase(1527, <SlabItemModel>{
             "order": 1527,
-            "internalName": "StampA32",
-            "displayName": "Blackheart Stamp"
+            "internalName": "StampA29",
+            "displayName": "Gilded Axe Stamp"
         }),
         new SlabItemBase(1528, <SlabItemModel>{
             "order": 1528,
-            "internalName": "StampA33",
-            "displayName": "Maxo Slappo Stamp"
+            "internalName": "StampA30",
+            "displayName": "Diamond Axe Stamp"
         }),
         new SlabItemBase(1529, <SlabItemModel>{
             "order": 1529,
-            "internalName": "StampA34",
-            "displayName": "Sashe Sidestamp"
+            "internalName": "StampA31",
+            "displayName": "Tripleshot Stamp"
         }),
         new SlabItemBase(1530, <SlabItemModel>{
             "order": 1530,
-            "internalName": "StampA35",
-            "displayName": "Intellectostampo"
+            "internalName": "StampA32",
+            "displayName": "Blackheart Stamp"
         }),
         new SlabItemBase(1531, <SlabItemModel>{
             "order": 1531,
-            "internalName": "StampA36",
-            "displayName": "Conjocharmo Stamp"
+            "internalName": "StampA33",
+            "displayName": "Maxo Slappo Stamp"
         }),
         new SlabItemBase(1532, <SlabItemModel>{
             "order": 1532,
-            "internalName": "StampA37",
-            "displayName": "Dementia Sword Stamp"
+            "internalName": "StampA34",
+            "displayName": "Sashe Sidestamp"
         }),
         new SlabItemBase(1533, <SlabItemModel>{
             "order": 1533,
-            "internalName": "StampA38",
-            "displayName": "Golden Sixes Stamp"
+            "internalName": "StampA35",
+            "displayName": "Intellectostampo"
         }),
         new SlabItemBase(1534, <SlabItemModel>{
             "order": 1534,
-            "internalName": "StampA39",
-            "displayName": "Stat Wallstreet Stamp"
+            "internalName": "StampA36",
+            "displayName": "Conjocharmo Stamp"
         }),
         new SlabItemBase(1535, <SlabItemModel>{
             "order": 1535,
-            "internalName": "StampA40",
-            "displayName": "Void Sword Stamp"
+            "internalName": "StampA37",
+            "displayName": "Dementia Sword Stamp"
         }),
         new SlabItemBase(1536, <SlabItemModel>{
             "order": 1536,
-            "internalName": "StampA41",
-            "displayName": "Void Axe Stamp"
+            "internalName": "StampA38",
+            "displayName": "Golden Sixes Stamp"
         }),
         new SlabItemBase(1537, <SlabItemModel>{
             "order": 1537,
-            "internalName": "StampA42",
-            "displayName": "Captalist Stats Stamp"
+            "internalName": "StampA39",
+            "displayName": "Stat Wallstreet Stamp"
         }),
         new SlabItemBase(1538, <SlabItemModel>{
             "order": 1538,
-            "internalName": "StampA43",
-            "displayName": "Splosion Stamp"
+            "internalName": "StampA40",
+            "displayName": "Void Sword Stamp"
         }),
         new SlabItemBase(1539, <SlabItemModel>{
             "order": 1539,
-            "internalName": "StampA44",
-            "displayName": "Gud EXP Stamp"
+            "internalName": "StampA41",
+            "displayName": "Void Axe Stamp"
         }),
         new SlabItemBase(1540, <SlabItemModel>{
             "order": 1540,
-            "internalName": "StampB1",
-            "displayName": "Pickaxe Stamp"
+            "internalName": "StampA42",
+            "displayName": "Captalist Stats Stamp"
         }),
         new SlabItemBase(1541, <SlabItemModel>{
             "order": 1541,
-            "internalName": "StampB2",
-            "displayName": "Hatchet Stamp"
+            "internalName": "StampA43",
+            "displayName": "Splosion Stamp"
         }),
         new SlabItemBase(1542, <SlabItemModel>{
             "order": 1542,
-            "internalName": "StampB3",
-            "displayName": "Anvil Zoomer Stamp"
+            "internalName": "StampA44",
+            "displayName": "Gud EXP Stamp"
         }),
         new SlabItemBase(1543, <SlabItemModel>{
             "order": 1543,
-            "internalName": "StampB4",
-            "displayName": "Lil' Mining Baggy Stamp"
+            "internalName": "StampB1",
+            "displayName": "Pickaxe Stamp"
         }),
         new SlabItemBase(1544, <SlabItemModel>{
             "order": 1544,
-            "internalName": "StampB5",
-            "displayName": "Twin Ores Stamp"
+            "internalName": "StampB2",
+            "displayName": "Hatchet Stamp"
         }),
         new SlabItemBase(1545, <SlabItemModel>{
             "order": 1545,
-            "internalName": "StampB6",
-            "displayName": "Choppin' Bag Stamp"
+            "internalName": "StampB3",
+            "displayName": "Anvil Zoomer Stamp"
         }),
         new SlabItemBase(1546, <SlabItemModel>{
             "order": 1546,
-            "internalName": "StampB7",
-            "displayName": "Duplogs Stamp"
+            "internalName": "StampB4",
+            "displayName": "Lil' Mining Baggy Stamp"
         }),
         new SlabItemBase(1547, <SlabItemModel>{
             "order": 1547,
-            "internalName": "StampB8",
-            "displayName": "Matty Bag Stamp"
+            "internalName": "StampB5",
+            "displayName": "Twin Ores Stamp"
         }),
         new SlabItemBase(1548, <SlabItemModel>{
             "order": 1548,
-            "internalName": "StampB9",
-            "displayName": "Smart Dirt Stamp"
+            "internalName": "StampB6",
+            "displayName": "Choppin' Bag Stamp"
         }),
         new SlabItemBase(1549, <SlabItemModel>{
             "order": 1549,
-            "internalName": "StampB10",
-            "displayName": "Cool Diggy Tool Stamp"
+            "internalName": "StampB7",
+            "displayName": "Duplogs Stamp"
         }),
         new SlabItemBase(1550, <SlabItemModel>{
             "order": 1550,
-            "internalName": "StampB11",
-            "displayName": "High IQ Lumber Stamp"
+            "internalName": "StampB8",
+            "displayName": "Matty Bag Stamp"
         }),
         new SlabItemBase(1551, <SlabItemModel>{
             "order": 1551,
-            "internalName": "StampB12",
-            "displayName": "Swag Swingy Tool Stamp"
+            "internalName": "StampB9",
+            "displayName": "Smart Dirt Stamp"
         }),
         new SlabItemBase(1552, <SlabItemModel>{
             "order": 1552,
-            "internalName": "StampB13",
-            "displayName": "Alch Go Brrr Stamp"
+            "internalName": "StampB10",
+            "displayName": "Cool Diggy Tool Stamp"
         }),
         new SlabItemBase(1553, <SlabItemModel>{
             "order": 1553,
-            "internalName": "StampB14",
-            "displayName": "Brainstew Stamps"
+            "internalName": "StampB11",
+            "displayName": "High IQ Lumber Stamp"
         }),
         new SlabItemBase(1554, <SlabItemModel>{
             "order": 1554,
-            "internalName": "StampB15",
-            "displayName": "Drippy Drop Stamp"
+            "internalName": "StampB12",
+            "displayName": "Swag Swingy Tool Stamp"
         }),
         new SlabItemBase(1555, <SlabItemModel>{
             "order": 1555,
-            "internalName": "StampB16",
-            "displayName": "Droplots Stamp"
+            "internalName": "StampB13",
+            "displayName": "Alch Go Brrr Stamp"
         }),
         new SlabItemBase(1556, <SlabItemModel>{
             "order": 1556,
-            "internalName": "StampB17",
-            "displayName": "Fishing Rod Stamp"
+            "internalName": "StampB14",
+            "displayName": "Brainstew Stamps"
         }),
         new SlabItemBase(1557, <SlabItemModel>{
             "order": 1557,
-            "internalName": "StampB18",
-            "displayName": "Fishhead Stamp"
+            "internalName": "StampB15",
+            "displayName": "Drippy Drop Stamp"
         }),
         new SlabItemBase(1558, <SlabItemModel>{
             "order": 1558,
-            "internalName": "StampB19",
-            "displayName": "Catch Net Stamp"
+            "internalName": "StampB16",
+            "displayName": "Droplots Stamp"
         }),
         new SlabItemBase(1559, <SlabItemModel>{
             "order": 1559,
-            "internalName": "StampB20",
-            "displayName": "Fly Intel Stamp"
+            "internalName": "StampB17",
+            "displayName": "Fishing Rod Stamp"
         }),
         new SlabItemBase(1560, <SlabItemModel>{
             "order": 1560,
-            "internalName": "StampB21",
-            "displayName": "Bag o Heads Stamp"
+            "internalName": "StampB18",
+            "displayName": "Fishhead Stamp"
         }),
         new SlabItemBase(1561, <SlabItemModel>{
             "order": 1561,
-            "internalName": "StampB22",
-            "displayName": "Holy Mackerel Stamp"
+            "internalName": "StampB19",
+            "displayName": "Catch Net Stamp"
         }),
         new SlabItemBase(1562, <SlabItemModel>{
             "order": 1562,
-            "internalName": "StampB23",
-            "displayName": "Bugsack Stamp"
+            "internalName": "StampB20",
+            "displayName": "Fly Intel Stamp"
         }),
         new SlabItemBase(1563, <SlabItemModel>{
             "order": 1563,
-            "internalName": "StampB24",
-            "displayName": "Buzz Buzz Stamp"
+            "internalName": "StampB21",
+            "displayName": "Bag o Heads Stamp"
         }),
         new SlabItemBase(1564, <SlabItemModel>{
             "order": 1564,
-            "internalName": "StampB25",
-            "displayName": "Hidey Box Stamp"
+            "internalName": "StampB22",
+            "displayName": "Holy Mackerel Stamp"
         }),
         new SlabItemBase(1565, <SlabItemModel>{
             "order": 1565,
-            "internalName": "StampB26",
-            "displayName": "Purp Froge Stamp"
+            "internalName": "StampB23",
+            "displayName": "Bugsack Stamp"
         }),
         new SlabItemBase(1566, <SlabItemModel>{
             "order": 1566,
-            "internalName": "StampB27",
-            "displayName": "Spikemouth Stamp"
+            "internalName": "StampB24",
+            "displayName": "Buzz Buzz Stamp"
         }),
         new SlabItemBase(1567, <SlabItemModel>{
             "order": 1567,
-            "internalName": "StampB28",
-            "displayName": "Shiny Crab Stamp"
+            "internalName": "StampB25",
+            "displayName": "Hidey Box Stamp"
         }),
         new SlabItemBase(1568, <SlabItemModel>{
             "order": 1568,
-            "internalName": "StampB29",
-            "displayName": "Gear Stamp"
+            "internalName": "StampB26",
+            "displayName": "Purp Froge Stamp"
         }),
         new SlabItemBase(1569, <SlabItemModel>{
             "order": 1569,
-            "internalName": "StampB30",
-            "displayName": "Stample Stamp"
+            "internalName": "StampB27",
+            "displayName": "Spikemouth Stamp"
         }),
         new SlabItemBase(1570, <SlabItemModel>{
             "order": 1570,
-            "internalName": "StampB31",
-            "displayName": "Saw Stamp"
+            "internalName": "StampB28",
+            "displayName": "Shiny Crab Stamp"
         }),
         new SlabItemBase(1571, <SlabItemModel>{
             "order": 1571,
-            "internalName": "StampB32",
-            "displayName": "Amplestample Stamp"
+            "internalName": "StampB29",
+            "displayName": "Gear Stamp"
         }),
         new SlabItemBase(1572, <SlabItemModel>{
             "order": 1572,
-            "internalName": "StampB33",
-            "displayName": "SpoOoky Stamp"
+            "internalName": "StampB30",
+            "displayName": "Stample Stamp"
         }),
         new SlabItemBase(1573, <SlabItemModel>{
             "order": 1573,
-            "internalName": "StampB34",
-            "displayName": "Flowin Stamp"
+            "internalName": "StampB31",
+            "displayName": "Saw Stamp"
         }),
         new SlabItemBase(1574, <SlabItemModel>{
             "order": 1574,
-            "internalName": "StampB35",
-            "displayName": "Prayday Stamp"
+            "internalName": "StampB32",
+            "displayName": "Amplestample Stamp"
         }),
         new SlabItemBase(1575, <SlabItemModel>{
             "order": 1575,
-            "internalName": "StampB36",
-            "displayName": "Banked Pts Stamp"
+            "internalName": "StampB33",
+            "displayName": "SpoOoky Stamp"
         }),
         new SlabItemBase(1576, <SlabItemModel>{
             "order": 1576,
-            "internalName": "StampB37",
-            "displayName": "Cooked Meal Stamp"
+            "internalName": "StampB34",
+            "displayName": "Flowin Stamp"
         }),
         new SlabItemBase(1577, <SlabItemModel>{
             "order": 1577,
-            "internalName": "StampB38",
-            "displayName": "Spice Stamp"
+            "internalName": "StampB35",
+            "displayName": "Prayday Stamp"
         }),
         new SlabItemBase(1578, <SlabItemModel>{
             "order": 1578,
-            "internalName": "StampB39",
-            "displayName": "Ladle Stamp"
+            "internalName": "StampB36",
+            "displayName": "Banked Pts Stamp"
         }),
         new SlabItemBase(1579, <SlabItemModel>{
             "order": 1579,
-            "internalName": "StampB40",
-            "displayName": "Nest Eggs Stamp"
+            "internalName": "StampB37",
+            "displayName": "Cooked Meal Stamp"
         }),
         new SlabItemBase(1580, <SlabItemModel>{
             "order": 1580,
-            "internalName": "StampB41",
-            "displayName": "Egg Stamp"
+            "internalName": "StampB38",
+            "displayName": "Spice Stamp"
         }),
         new SlabItemBase(1581, <SlabItemModel>{
             "order": 1581,
-            "internalName": "StampB42",
-            "displayName": "Lab Tube Stamp"
+            "internalName": "StampB39",
+            "displayName": "Ladle Stamp"
         }),
         new SlabItemBase(1582, <SlabItemModel>{
             "order": 1582,
-            "internalName": "StampB43",
-            "displayName": "Sailboat Stamp"
+            "internalName": "StampB40",
+            "displayName": "Nest Eggs Stamp"
         }),
         new SlabItemBase(1583, <SlabItemModel>{
             "order": 1583,
-            "internalName": "StampB44",
-            "displayName": "Gamejoy Stamp"
+            "internalName": "StampB41",
+            "displayName": "Egg Stamp"
         }),
         new SlabItemBase(1584, <SlabItemModel>{
             "order": 1584,
-            "internalName": "StampB45",
-            "displayName": "Divine Stamp"
+            "internalName": "StampB42",
+            "displayName": "Lab Tube Stamp"
         }),
         new SlabItemBase(1585, <SlabItemModel>{
             "order": 1585,
-            "internalName": "StampB46",
-            "displayName": "Multitool Stamp"
+            "internalName": "StampB43",
+            "displayName": "Sailboat Stamp"
         }),
         new SlabItemBase(1586, <SlabItemModel>{
             "order": 1586,
-            "internalName": "StampB47",
-            "displayName": "Skelefish Stamp"
+            "internalName": "StampB44",
+            "displayName": "Gamejoy Stamp"
         }),
         new SlabItemBase(1587, <SlabItemModel>{
             "order": 1587,
-            "internalName": "StampB48",
-            "displayName": "Crop Evo Stamp"
+            "internalName": "StampB45",
+            "displayName": "Divine Stamp"
         }),
         new SlabItemBase(1588, <SlabItemModel>{
             "order": 1588,
-            "internalName": "StampB49",
-            "displayName": "Sneaky Peeky Stamp"
+            "internalName": "StampB46",
+            "displayName": "Multitool Stamp"
         }),
         new SlabItemBase(1589, <SlabItemModel>{
             "order": 1589,
-            "internalName": "StampB50",
-            "displayName": "Jade Mint Stamp"
+            "internalName": "StampB47",
+            "displayName": "Skelefish Stamp"
         }),
         new SlabItemBase(1590, <SlabItemModel>{
             "order": 1590,
-            "internalName": "StampB51",
-            "displayName": "Summoner Stone Stamp"
+            "internalName": "StampB48",
+            "displayName": "Crop Evo Stamp"
         }),
         new SlabItemBase(1591, <SlabItemModel>{
             "order": 1591,
-            "internalName": "StampB52",
-            "displayName": "White Essence Stamp"
+            "internalName": "StampB49",
+            "displayName": "Sneaky Peeky Stamp"
         }),
         new SlabItemBase(1592, <SlabItemModel>{
             "order": 1592,
-            "internalName": "StampB53",
-            "displayName": "Triad Essence Stamp"
+            "internalName": "StampB50",
+            "displayName": "Jade Mint Stamp"
         }),
         new SlabItemBase(1593, <SlabItemModel>{
             "order": 1593,
-            "internalName": "StampB54",
-            "displayName": "Dark Triad Essence Stamp"
+            "internalName": "StampB51",
+            "displayName": "Summoner Stone Stamp"
         }),
         new SlabItemBase(1594, <SlabItemModel>{
             "order": 1594,
-            "internalName": "StampB55",
-            "displayName": "Amber Stamp"
+            "internalName": "StampB52",
+            "displayName": "White Essence Stamp"
         }),
         new SlabItemBase(1595, <SlabItemModel>{
             "order": 1595,
-            "internalName": "StampB56",
-            "displayName": "Little Rock Stamp"
+            "internalName": "StampB53",
+            "displayName": "Triad Essence Stamp"
         }),
         new SlabItemBase(1596, <SlabItemModel>{
             "order": 1596,
-            "internalName": "StampB57",
-            "displayName": "Hardhat Stamp"
+            "internalName": "StampB54",
+            "displayName": "Dark Triad Essence Stamp"
         }),
         new SlabItemBase(1597, <SlabItemModel>{
             "order": 1597,
-            "internalName": "StampC1",
-            "displayName": "Questin Stamp"
+            "internalName": "StampB55",
+            "displayName": "Amber Stamp"
         }),
         new SlabItemBase(1598, <SlabItemModel>{
             "order": 1598,
-            "internalName": "StampC2",
-            "displayName": "Mason Jar Stamp"
+            "internalName": "StampB56",
+            "displayName": "Little Rock Stamp"
         }),
         new SlabItemBase(1599, <SlabItemModel>{
             "order": 1599,
-            "internalName": "StampC3",
-            "displayName": "Crystallin"
+            "internalName": "StampB57",
+            "displayName": "Hardhat Stamp"
         }),
         new SlabItemBase(1600, <SlabItemModel>{
             "order": 1600,
-            "internalName": "StampC4",
-            "displayName": "Arcade Ball Stamp"
+            "internalName": "StampC1",
+            "displayName": "Questin Stamp"
         }),
         new SlabItemBase(1601, <SlabItemModel>{
             "order": 1601,
-            "internalName": "StampC5",
-            "displayName": "Gold Ball Stamp"
+            "internalName": "StampC2",
+            "displayName": "Mason Jar Stamp"
         }),
         new SlabItemBase(1602, <SlabItemModel>{
             "order": 1602,
-            "internalName": "StampC6",
-            "displayName": "Potion Stamp"
+            "internalName": "StampC3",
+            "displayName": "Crystallin"
         }),
         new SlabItemBase(1603, <SlabItemModel>{
             "order": 1603,
-            "internalName": "StampC7",
-            "displayName": "Golden Apple Stamp"
+            "internalName": "StampC4",
+            "displayName": "Arcade Ball Stamp"
         }),
         new SlabItemBase(1604, <SlabItemModel>{
             "order": 1604,
-            "internalName": "StampC8",
-            "displayName": "Ball Timer Stamp"
+            "internalName": "StampC5",
+            "displayName": "Gold Ball Stamp"
         }),
         new SlabItemBase(1605, <SlabItemModel>{
             "order": 1605,
-            "internalName": "StampC9",
-            "displayName": "Card Stamp"
+            "internalName": "StampC6",
+            "displayName": "Potion Stamp"
         }),
         new SlabItemBase(1606, <SlabItemModel>{
             "order": 1606,
-            "internalName": "StampC10",
-            "displayName": "Forge Stamp"
+            "internalName": "StampC7",
+            "displayName": "Golden Apple Stamp"
         }),
         new SlabItemBase(1607, <SlabItemModel>{
             "order": 1607,
-            "internalName": "StampC11",
-            "displayName": "Vendor Stamp"
+            "internalName": "StampC8",
+            "displayName": "Ball Timer Stamp"
         }),
         new SlabItemBase(1608, <SlabItemModel>{
             "order": 1608,
-            "internalName": "StampC12",
-            "displayName": "Sigil Stamp"
+            "internalName": "StampC9",
+            "displayName": "Card Stamp"
         }),
         new SlabItemBase(1609, <SlabItemModel>{
             "order": 1609,
-            "internalName": "StampC13",
-            "displayName": "Talent I Stamp"
+            "internalName": "StampC10",
+            "displayName": "Forge Stamp"
         }),
         new SlabItemBase(1610, <SlabItemModel>{
             "order": 1610,
-            "internalName": "StampC14",
-            "displayName": "Talent II Stamp"
+            "internalName": "StampC11",
+            "displayName": "Vendor Stamp"
         }),
         new SlabItemBase(1611, <SlabItemModel>{
             "order": 1611,
-            "internalName": "StampC15",
-            "displayName": "Talent III Stamp"
+            "internalName": "StampC12",
+            "displayName": "Sigil Stamp"
         }),
         new SlabItemBase(1612, <SlabItemModel>{
             "order": 1612,
-            "internalName": "StampC16",
-            "displayName": "Talent IV Stamp"
+            "internalName": "StampC13",
+            "displayName": "Talent I Stamp"
         }),
         new SlabItemBase(1613, <SlabItemModel>{
             "order": 1613,
-            "internalName": "StampC17",
-            "displayName": "Talent V Stamp"
+            "internalName": "StampC14",
+            "displayName": "Talent II Stamp"
         }),
         new SlabItemBase(1614, <SlabItemModel>{
             "order": 1614,
-            "internalName": "StampC18",
-            "displayName": "Talent S Stamp"
+            "internalName": "StampC15",
+            "displayName": "Talent III Stamp"
         }),
         new SlabItemBase(1615, <SlabItemModel>{
             "order": 1615,
-            "internalName": "StampC19",
-            "displayName": "Multikill Stamp"
+            "internalName": "StampC16",
+            "displayName": "Talent IV Stamp"
         }),
         new SlabItemBase(1616, <SlabItemModel>{
             "order": 1616,
-            "internalName": "StampC20",
-            "displayName": "Biblio Stamp"
+            "internalName": "StampC17",
+            "displayName": "Talent V Stamp"
         }),
         new SlabItemBase(1617, <SlabItemModel>{
             "order": 1617,
-            "internalName": "StampC21",
-            "displayName": "DNA Stamp"
+            "internalName": "StampC18",
+            "displayName": "Talent S Stamp"
         }),
         new SlabItemBase(1618, <SlabItemModel>{
             "order": 1618,
-            "internalName": "StampC22",
-            "displayName": "Refinery Stamp"
+            "internalName": "StampC19",
+            "displayName": "Multikill Stamp"
         }),
         new SlabItemBase(1619, <SlabItemModel>{
             "order": 1619,
-            "internalName": "StampC23",
-            "displayName": "Atomic Stamp"
+            "internalName": "StampC20",
+            "displayName": "Biblio Stamp"
         }),
         new SlabItemBase(1620, <SlabItemModel>{
             "order": 1620,
-            "internalName": "StampC24",
-            "displayName": "Cavern Resource Stamp"
+            "internalName": "StampC21",
+            "displayName": "DNA Stamp"
         }),
         new SlabItemBase(1621, <SlabItemModel>{
             "order": 1621,
-            "internalName": "StampC25",
-            "displayName": "Study Hall Stamp"
+            "internalName": "StampC22",
+            "displayName": "Refinery Stamp"
         }),
         new SlabItemBase(1622, <SlabItemModel>{
             "order": 1622,
-            "internalName": "StampC26",
-            "displayName": "Kruker Stamp"
+            "internalName": "StampC23",
+            "displayName": "Atomic Stamp"
         }),
         new SlabItemBase(1623, <SlabItemModel>{
             "order": 1623,
-            "internalName": "StampC27",
-            "displayName": "Corale Stamp"
+            "internalName": "StampC24",
+            "displayName": "Cavern Resource Stamp"
         }),
         new SlabItemBase(1624, <SlabItemModel>{
             "order": 1624,
-            "internalName": "InvBag1",
-            "displayName": "Inventory Bag A"
+            "internalName": "StampC25",
+            "displayName": "Study Hall Stamp"
         }),
         new SlabItemBase(1625, <SlabItemModel>{
             "order": 1625,
-            "internalName": "InvBag2",
-            "displayName": "Inventory Bag B"
+            "internalName": "StampC26",
+            "displayName": "Kruker Stamp"
         }),
         new SlabItemBase(1626, <SlabItemModel>{
             "order": 1626,
-            "internalName": "InvBag3",
-            "displayName": "Inventory Bag C"
+            "internalName": "StampC27",
+            "displayName": "Corale Stamp"
         }),
         new SlabItemBase(1627, <SlabItemModel>{
             "order": 1627,
-            "internalName": "InvBag4",
-            "displayName": "Inventory Bag D"
+            "internalName": "InvBag1",
+            "displayName": "Inventory Bag A"
         }),
         new SlabItemBase(1628, <SlabItemModel>{
             "order": 1628,
-            "internalName": "InvBag5",
-            "displayName": "Inventory Bag E"
+            "internalName": "InvBag2",
+            "displayName": "Inventory Bag B"
         }),
         new SlabItemBase(1629, <SlabItemModel>{
             "order": 1629,
-            "internalName": "InvBag6",
-            "displayName": "Inventory Bag F"
+            "internalName": "InvBag3",
+            "displayName": "Inventory Bag C"
         }),
         new SlabItemBase(1630, <SlabItemModel>{
             "order": 1630,
-            "internalName": "InvBag7",
-            "displayName": "Inventory Bag G"
+            "internalName": "InvBag4",
+            "displayName": "Inventory Bag D"
         }),
         new SlabItemBase(1631, <SlabItemModel>{
             "order": 1631,
-            "internalName": "InvBag8",
-            "displayName": "Inventory Bag H"
+            "internalName": "InvBag5",
+            "displayName": "Inventory Bag E"
         }),
         new SlabItemBase(1632, <SlabItemModel>{
             "order": 1632,
-            "internalName": "InvBag100",
-            "displayName": "Snakeskinventory Bag"
+            "internalName": "InvBag6",
+            "displayName": "Inventory Bag F"
         }),
         new SlabItemBase(1633, <SlabItemModel>{
             "order": 1633,
-            "internalName": "InvBag101",
-            "displayName": "Totally Normal and not fake Bag"
+            "internalName": "InvBag7",
+            "displayName": "Inventory Bag G"
         }),
         new SlabItemBase(1634, <SlabItemModel>{
             "order": 1634,
-            "internalName": "InvBag102",
-            "displayName": "Blunderbag"
+            "internalName": "InvBag8",
+            "displayName": "Inventory Bag H"
         }),
         new SlabItemBase(1635, <SlabItemModel>{
             "order": 1635,
-            "internalName": "InvBag103",
-            "displayName": "Sandy Satchel"
+            "internalName": "InvBag100",
+            "displayName": "Snakeskinventory Bag"
         }),
         new SlabItemBase(1636, <SlabItemModel>{
             "order": 1636,
-            "internalName": "InvBag104",
-            "displayName": "Bummo Bag"
+            "internalName": "InvBag101",
+            "displayName": "Totally Normal and not fake Bag"
         }),
         new SlabItemBase(1637, <SlabItemModel>{
             "order": 1637,
-            "internalName": "InvBag105",
-            "displayName": "Capitalist Case"
+            "internalName": "InvBag102",
+            "displayName": "Blunderbag"
         }),
         new SlabItemBase(1638, <SlabItemModel>{
             "order": 1638,
-            "internalName": "InvBag106",
-            "displayName": "Wealthy Wallet"
+            "internalName": "InvBag103",
+            "displayName": "Sandy Satchel"
         }),
         new SlabItemBase(1639, <SlabItemModel>{
             "order": 1639,
-            "internalName": "InvBag107",
-            "displayName": "Prosperous Pouch"
+            "internalName": "InvBag104",
+            "displayName": "Bummo Bag"
         }),
         new SlabItemBase(1640, <SlabItemModel>{
             "order": 1640,
-            "internalName": "InvBag108",
-            "displayName": "Sack of Success"
+            "internalName": "InvBag105",
+            "displayName": "Capitalist Case"
         }),
         new SlabItemBase(1641, <SlabItemModel>{
             "order": 1641,
-            "internalName": "InvBag113",
-            "displayName": "Treasure Totebag"
+            "internalName": "InvBag106",
+            "displayName": "Wealthy Wallet"
         }),
         new SlabItemBase(1642, <SlabItemModel>{
             "order": 1642,
-            "internalName": "InvBag114",
-            "displayName": "Rucksack of Riches"
+            "internalName": "InvBag107",
+            "displayName": "Prosperous Pouch"
         }),
         new SlabItemBase(1643, <SlabItemModel>{
             "order": 1643,
-            "internalName": "InvBag115",
-            "displayName": "Loot Luggage"
+            "internalName": "InvBag108",
+            "displayName": "Sack of Success"
         }),
         new SlabItemBase(1644, <SlabItemModel>{
             "order": 1644,
-            "internalName": "InvBag109",
-            "displayName": "Shivering Sack"
+            "internalName": "InvBag113",
+            "displayName": "Treasure Totebag"
         }),
         new SlabItemBase(1645, <SlabItemModel>{
             "order": 1645,
-            "internalName": "InvBag110",
-            "displayName": "Mamooth Hide Bag"
+            "internalName": "InvBag114",
+            "displayName": "Rucksack of Riches"
         }),
         new SlabItemBase(1646, <SlabItemModel>{
             "order": 1646,
-            "internalName": "InvBag111",
-            "displayName": "Peeper Pouch"
+            "internalName": "InvBag115",
+            "displayName": "Loot Luggage"
         }),
         new SlabItemBase(1647, <SlabItemModel>{
             "order": 1647,
-            "internalName": "InvBag112",
-            "displayName": "4th Anniversary Bag"
+            "internalName": "InvBag109",
+            "displayName": "Shivering Sack"
         }),
         new SlabItemBase(1648, <SlabItemModel>{
             "order": 1648,
-            "internalName": "InvStorage1",
-            "displayName": "Storage Chest 1"
+            "internalName": "InvBag110",
+            "displayName": "Mamooth Hide Bag"
         }),
         new SlabItemBase(1649, <SlabItemModel>{
             "order": 1649,
-            "internalName": "InvStorage2",
-            "displayName": "Storage Chest 2"
+            "internalName": "InvBag111",
+            "displayName": "Peeper Pouch"
         }),
         new SlabItemBase(1650, <SlabItemModel>{
             "order": 1650,
-            "internalName": "InvStorage3",
-            "displayName": "Storage Chest 3"
+            "internalName": "InvBag112",
+            "displayName": "4th Anniversary Bag"
         }),
         new SlabItemBase(1651, <SlabItemModel>{
             "order": 1651,
-            "internalName": "InvStorage4",
-            "displayName": "Storage Chest 4"
+            "internalName": "InvStorage1",
+            "displayName": "Storage Chest 1"
         }),
         new SlabItemBase(1652, <SlabItemModel>{
             "order": 1652,
-            "internalName": "InvStorage5",
-            "displayName": "Storage Chest 5"
+            "internalName": "InvStorage2",
+            "displayName": "Storage Chest 2"
         }),
         new SlabItemBase(1653, <SlabItemModel>{
             "order": 1653,
-            "internalName": "InvStorage6",
-            "displayName": "Storage Chest 6"
+            "internalName": "InvStorage3",
+            "displayName": "Storage Chest 3"
         }),
         new SlabItemBase(1654, <SlabItemModel>{
             "order": 1654,
-            "internalName": "InvStorage7",
-            "displayName": "Storage Chest 7"
+            "internalName": "InvStorage4",
+            "displayName": "Storage Chest 4"
         }),
         new SlabItemBase(1655, <SlabItemModel>{
             "order": 1655,
-            "internalName": "InvStorage8",
-            "displayName": "Storage Chest 8"
+            "internalName": "InvStorage5",
+            "displayName": "Storage Chest 5"
         }),
         new SlabItemBase(1656, <SlabItemModel>{
             "order": 1656,
-            "internalName": "InvStorage9",
-            "displayName": "Storage Chest 9"
+            "internalName": "InvStorage6",
+            "displayName": "Storage Chest 6"
         }),
         new SlabItemBase(1657, <SlabItemModel>{
             "order": 1657,
-            "internalName": "InvStorage10",
-            "displayName": "Storage Chest 10"
+            "internalName": "InvStorage7",
+            "displayName": "Storage Chest 7"
         }),
         new SlabItemBase(1658, <SlabItemModel>{
             "order": 1658,
-            "internalName": "InvStorage11",
-            "displayName": "Storage Chest 11"
+            "internalName": "InvStorage8",
+            "displayName": "Storage Chest 8"
         }),
         new SlabItemBase(1659, <SlabItemModel>{
             "order": 1659,
-            "internalName": "InvStorage12",
-            "displayName": "Storage Chest 12"
+            "internalName": "InvStorage9",
+            "displayName": "Storage Chest 9"
         }),
         new SlabItemBase(1660, <SlabItemModel>{
             "order": 1660,
-            "internalName": "InvStorage13",
-            "displayName": "Storage Chest 13"
+            "internalName": "InvStorage10",
+            "displayName": "Storage Chest 10"
         }),
         new SlabItemBase(1661, <SlabItemModel>{
             "order": 1661,
-            "internalName": "InvStorage14",
-            "displayName": "Storage Chest 14"
+            "internalName": "InvStorage11",
+            "displayName": "Storage Chest 11"
         }),
         new SlabItemBase(1662, <SlabItemModel>{
             "order": 1662,
-            "internalName": "InvStorage15",
-            "displayName": "Storage Chest 15"
+            "internalName": "InvStorage12",
+            "displayName": "Storage Chest 12"
         }),
         new SlabItemBase(1663, <SlabItemModel>{
             "order": 1663,
-            "internalName": "InvStorage16",
-            "displayName": "Storage Chest 16"
+            "internalName": "InvStorage13",
+            "displayName": "Storage Chest 13"
         }),
         new SlabItemBase(1664, <SlabItemModel>{
             "order": 1664,
-            "internalName": "InvStorage17",
-            "displayName": "Storage Chest 17"
+            "internalName": "InvStorage14",
+            "displayName": "Storage Chest 14"
         }),
         new SlabItemBase(1665, <SlabItemModel>{
             "order": 1665,
-            "internalName": "InvStorage18",
-            "displayName": "Storage Chest 18"
+            "internalName": "InvStorage15",
+            "displayName": "Storage Chest 15"
         }),
         new SlabItemBase(1666, <SlabItemModel>{
             "order": 1666,
-            "internalName": "InvStorage19",
-            "displayName": "Storage Chest 19"
+            "internalName": "InvStorage16",
+            "displayName": "Storage Chest 16"
         }),
         new SlabItemBase(1667, <SlabItemModel>{
             "order": 1667,
-            "internalName": "InvStorage20",
-            "displayName": "Storage Chest 20"
+            "internalName": "InvStorage17",
+            "displayName": "Storage Chest 17"
         }),
         new SlabItemBase(1668, <SlabItemModel>{
             "order": 1668,
-            "internalName": "InvStorage21",
-            "displayName": "Storage Chest 21"
+            "internalName": "InvStorage18",
+            "displayName": "Storage Chest 18"
         }),
         new SlabItemBase(1669, <SlabItemModel>{
             "order": 1669,
-            "internalName": "InvStorage22",
-            "displayName": "Storage Chest 22"
+            "internalName": "InvStorage19",
+            "displayName": "Storage Chest 19"
         }),
         new SlabItemBase(1670, <SlabItemModel>{
             "order": 1670,
-            "internalName": "InvStorage23",
-            "displayName": "Storage Chest 23"
+            "internalName": "InvStorage20",
+            "displayName": "Storage Chest 20"
         }),
         new SlabItemBase(1671, <SlabItemModel>{
             "order": 1671,
-            "internalName": "InvStorage24",
-            "displayName": "Storage Chest 24"
+            "internalName": "InvStorage21",
+            "displayName": "Storage Chest 21"
         }),
         new SlabItemBase(1672, <SlabItemModel>{
             "order": 1672,
-            "internalName": "InvStorage25",
-            "displayName": "Storage Chest 25"
+            "internalName": "InvStorage22",
+            "displayName": "Storage Chest 22"
         }),
         new SlabItemBase(1673, <SlabItemModel>{
             "order": 1673,
-            "internalName": "InvStorage26",
-            "displayName": "Storage Chest 26"
+            "internalName": "InvStorage23",
+            "displayName": "Storage Chest 23"
         }),
         new SlabItemBase(1674, <SlabItemModel>{
             "order": 1674,
-            "internalName": "InvStorage27",
-            "displayName": "Storage Chest 27"
+            "internalName": "InvStorage24",
+            "displayName": "Storage Chest 24"
         }),
         new SlabItemBase(1675, <SlabItemModel>{
             "order": 1675,
-            "internalName": "InvStorage28",
-            "displayName": "Storage Chest 28"
+            "internalName": "InvStorage25",
+            "displayName": "Storage Chest 25"
         }),
         new SlabItemBase(1676, <SlabItemModel>{
             "order": 1676,
-            "internalName": "InvStorage29",
-            "displayName": "Storage Chest 29"
+            "internalName": "InvStorage26",
+            "displayName": "Storage Chest 26"
         }),
         new SlabItemBase(1677, <SlabItemModel>{
             "order": 1677,
-            "internalName": "InvStorage30",
-            "displayName": "Storage Chest 30"
+            "internalName": "InvStorage27",
+            "displayName": "Storage Chest 27"
         }),
         new SlabItemBase(1678, <SlabItemModel>{
             "order": 1678,
-            "internalName": "InvStorageF",
-            "displayName": "Dank Paypay Chest"
+            "internalName": "InvStorage28",
+            "displayName": "Storage Chest 28"
         }),
         new SlabItemBase(1679, <SlabItemModel>{
             "order": 1679,
-            "internalName": "InvStorageS",
-            "displayName": "Gelatinous Chest"
+            "internalName": "InvStorage29",
+            "displayName": "Storage Chest 29"
         }),
         new SlabItemBase(1680, <SlabItemModel>{
             "order": 1680,
-            "internalName": "InvStorageC",
-            "displayName": "Cheesy Chest"
+            "internalName": "InvStorage30",
+            "displayName": "Storage Chest 30"
         }),
         new SlabItemBase(1681, <SlabItemModel>{
             "order": 1681,
-            "internalName": "InvStorageD",
-            "displayName": "Woodlin Chest"
+            "internalName": "InvStorageF",
+            "displayName": "Dank Paypay Chest"
         }),
         new SlabItemBase(1682, <SlabItemModel>{
             "order": 1682,
-            "internalName": "InvStorageN",
-            "displayName": "Ninja Chest"
+            "internalName": "InvStorageS",
+            "displayName": "Gelatinous Chest"
         }),
         new SlabItemBase(1683, <SlabItemModel>{
             "order": 1683,
-            "internalName": "InvStorageH",
-            "displayName": "Holiday Chest"
+            "internalName": "InvStorageC",
+            "displayName": "Cheesy Chest"
         }),
         new SlabItemBase(1684, <SlabItemModel>{
             "order": 1684,
-            "internalName": "InvStorageL",
-            "displayName": "Valenslime Chest"
+            "internalName": "InvStorageD",
+            "displayName": "Woodlin Chest"
         }),
         new SlabItemBase(1685, <SlabItemModel>{
             "order": 1685,
-            "internalName": "InvStorageZ",
-            "displayName": "Buried Treasure Chest"
+            "internalName": "InvStorageN",
+            "displayName": "Ninja Chest"
         }),
         new SlabItemBase(1686, <SlabItemModel>{
             "order": 1686,
-            "internalName": "Weight1",
-            "displayName": "Wormie Weight"
+            "internalName": "InvStorageH",
+            "displayName": "Holiday Chest"
         }),
         new SlabItemBase(1687, <SlabItemModel>{
             "order": 1687,
-            "internalName": "Weight2",
-            "displayName": "Iron Hook"
+            "internalName": "InvStorageL",
+            "displayName": "Valenslime Chest"
         }),
         new SlabItemBase(1688, <SlabItemModel>{
             "order": 1688,
-            "internalName": "Weight3",
-            "displayName": "Basic Bobber"
+            "internalName": "InvStorageZ",
+            "displayName": "Buried Treasure Chest"
         }),
         new SlabItemBase(1689, <SlabItemModel>{
             "order": 1689,
-            "internalName": "Weight4",
-            "displayName": "Dualhook Prongs"
+            "internalName": "Weight1",
+            "displayName": "Wormie Weight"
         }),
         new SlabItemBase(1690, <SlabItemModel>{
             "order": 1690,
-            "internalName": "Weight5",
-            "displayName": "One Pound of Steel"
+            "internalName": "Weight2",
+            "displayName": "Iron Hook"
         }),
         new SlabItemBase(1691, <SlabItemModel>{
             "order": 1691,
-            "internalName": "Weight6",
-            "displayName": "One Pound of Feathers"
+            "internalName": "Weight3",
+            "displayName": "Basic Bobber"
         }),
         new SlabItemBase(1692, <SlabItemModel>{
             "order": 1692,
-            "internalName": "Weight7",
-            "displayName": "Massless Unit for Physics Questions"
+            "internalName": "Weight4",
+            "displayName": "Dualhook Prongs"
         }),
         new SlabItemBase(1693, <SlabItemModel>{
             "order": 1693,
-            "internalName": "Weight8",
-            "displayName": "Literal Elephant"
+            "internalName": "Weight5",
+            "displayName": "One Pound of Steel"
         }),
         new SlabItemBase(1694, <SlabItemModel>{
             "order": 1694,
-            "internalName": "Weight9",
-            "displayName": "Valve Patented Circle Thingies"
+            "internalName": "Weight6",
+            "displayName": "One Pound of Feathers"
         }),
         new SlabItemBase(1695, <SlabItemModel>{
             "order": 1695,
-            "internalName": "Weight10",
-            "displayName": "Dynamite"
+            "internalName": "Weight7",
+            "displayName": "Massless Unit for Physics Questions"
         }),
         new SlabItemBase(1696, <SlabItemModel>{
             "order": 1696,
-            "internalName": "Weight11",
-            "displayName": "Not Dynamite"
+            "internalName": "Weight8",
+            "displayName": "Literal Elephant"
         }),
         new SlabItemBase(1697, <SlabItemModel>{
             "order": 1697,
-            "internalName": "Weight12",
-            "displayName": "Triple Threat"
+            "internalName": "Weight9",
+            "displayName": "Valve Patented Circle Thingies"
         }),
         new SlabItemBase(1698, <SlabItemModel>{
             "order": 1698,
-            "internalName": "Weight13",
-            "displayName": "Crash Box"
+            "internalName": "Weight10",
+            "displayName": "Dynamite"
         }),
         new SlabItemBase(1699, <SlabItemModel>{
             "order": 1699,
-            "internalName": "Weight14",
-            "displayName": "Fat Albert"
+            "internalName": "Weight11",
+            "displayName": "Not Dynamite"
         }),
         new SlabItemBase(1700, <SlabItemModel>{
             "order": 1700,
-            "internalName": "Line1",
-            "displayName": "Copper Twine"
+            "internalName": "Weight12",
+            "displayName": "Triple Threat"
         }),
         new SlabItemBase(1701, <SlabItemModel>{
             "order": 1701,
-            "internalName": "Line2",
-            "displayName": "Silver Twine"
+            "internalName": "Weight13",
+            "displayName": "Crash Box"
         }),
         new SlabItemBase(1702, <SlabItemModel>{
             "order": 1702,
-            "internalName": "Line3",
-            "displayName": "Gold Twine"
+            "internalName": "Weight14",
+            "displayName": "Fat Albert"
         }),
         new SlabItemBase(1703, <SlabItemModel>{
             "order": 1703,
-            "internalName": "Line4",
-            "displayName": "Platinum Twine"
+            "internalName": "Line1",
+            "displayName": "Copper Twine"
         }),
         new SlabItemBase(1704, <SlabItemModel>{
             "order": 1704,
-            "internalName": "Line5",
-            "displayName": "Leafy Vines"
+            "internalName": "Line2",
+            "displayName": "Silver Twine"
         }),
         new SlabItemBase(1705, <SlabItemModel>{
             "order": 1705,
-            "internalName": "Line6",
-            "displayName": "Fun Flags"
+            "internalName": "Line3",
+            "displayName": "Gold Twine"
         }),
         new SlabItemBase(1706, <SlabItemModel>{
             "order": 1706,
-            "internalName": "Line7",
-            "displayName": "Electrical Wiring"
+            "internalName": "Line4",
+            "displayName": "Platinum Twine"
         }),
         new SlabItemBase(1707, <SlabItemModel>{
             "order": 1707,
-            "internalName": "Line8",
-            "displayName": "Wiener Links"
+            "internalName": "Line5",
+            "displayName": "Leafy Vines"
         }),
         new SlabItemBase(1708, <SlabItemModel>{
             "order": 1708,
-            "internalName": "Line9",
-            "displayName": "Zeus Gon Fishin"
+            "internalName": "Line6",
+            "displayName": "Fun Flags"
         }),
         new SlabItemBase(1709, <SlabItemModel>{
             "order": 1709,
-            "internalName": "Line10",
-            "displayName": "Needledrop"
+            "internalName": "Line7",
+            "displayName": "Electrical Wiring"
         }),
         new SlabItemBase(1710, <SlabItemModel>{
             "order": 1710,
-            "internalName": "Line11",
-            "displayName": "Scripticus Spoons"
+            "internalName": "Line8",
+            "displayName": "Wiener Links"
         }),
         new SlabItemBase(1711, <SlabItemModel>{
             "order": 1711,
-            "internalName": "Line12",
-            "displayName": "Its a Boy Celebration"
+            "internalName": "Line9",
+            "displayName": "Zeus Gon Fishin"
         }),
         new SlabItemBase(1712, <SlabItemModel>{
             "order": 1712,
-            "internalName": "Line13",
-            "displayName": "Its a Girl Celebration"
+            "internalName": "Line10",
+            "displayName": "Needledrop"
         }),
         new SlabItemBase(1713, <SlabItemModel>{
             "order": 1713,
-            "internalName": "Line14",
-            "displayName": "Its Alright Celebration"
+            "internalName": "Line11",
+            "displayName": "Scripticus Spoons"
         }),
         new SlabItemBase(1714, <SlabItemModel>{
             "order": 1714,
-            "internalName": "Ladle",
-            "displayName": "Cooking Ladle"
+            "internalName": "Line12",
+            "displayName": "Its a Boy Celebration"
         }),
         new SlabItemBase(1715, <SlabItemModel>{
             "order": 1715,
-            "internalName": "PetEgg",
-            "displayName": "Mob Egg"
+            "internalName": "Line13",
+            "displayName": "Its a Girl Celebration"
         }),
         new SlabItemBase(1716, <SlabItemModel>{
             "order": 1716,
-            "internalName": "Genetic0",
-            "displayName": "Grassy Gene Spiral"
+            "internalName": "Line14",
+            "displayName": "Its Alright Celebration"
         }),
         new SlabItemBase(1717, <SlabItemModel>{
             "order": 1717,
-            "internalName": "Genetic1",
-            "displayName": "YumYumy Gene Spiral"
+            "internalName": "Ladle",
+            "displayName": "Cooking Ladle"
         }),
         new SlabItemBase(1718, <SlabItemModel>{
             "order": 1718,
-            "internalName": "Genetic2",
-            "displayName": "Tundric Gene Spiral"
+            "internalName": "PetEgg",
+            "displayName": "Mob Egg"
         }),
         new SlabItemBase(1719, <SlabItemModel>{
             "order": 1719,
-            "internalName": "Genetic3",
-            "displayName": "Nebulous Gene Spiral"
+            "internalName": "Genetic0",
+            "displayName": "Grassy Gene Spiral"
         }),
         new SlabItemBase(1720, <SlabItemModel>{
             "order": 1720,
-            "internalName": "CardPack1",
-            "displayName": "Newbie Card Pack"
+            "internalName": "Genetic1",
+            "displayName": "YumYumy Gene Spiral"
         }),
         new SlabItemBase(1721, <SlabItemModel>{
             "order": 1721,
-            "internalName": "CardPack2",
-            "displayName": "Ancient Card Pack"
+            "internalName": "Genetic2",
+            "displayName": "Tundric Gene Spiral"
         }),
         new SlabItemBase(1722, <SlabItemModel>{
             "order": 1722,
-            "internalName": "CardPack3",
-            "displayName": "Eternal Card Pack"
+            "internalName": "Genetic3",
+            "displayName": "Nebulous Gene Spiral"
         }),
         new SlabItemBase(1723, <SlabItemModel>{
             "order": 1723,
-            "internalName": "CardPack4",
-            "displayName": "Dungeon Card Pack"
+            "internalName": "CardPack1",
+            "displayName": "Newbie Card Pack"
         }),
         new SlabItemBase(1724, <SlabItemModel>{
             "order": 1724,
-            "internalName": "CardPack5",
-            "displayName": "Galaxy Card Pack"
+            "internalName": "CardPack2",
+            "displayName": "Ancient Card Pack"
         }),
         new SlabItemBase(1725, <SlabItemModel>{
             "order": 1725,
-            "internalName": "CardPack6",
-            "displayName": "Smolderin Card Pack"
+            "internalName": "CardPack3",
+            "displayName": "Eternal Card Pack"
         }),
         new SlabItemBase(1726, <SlabItemModel>{
             "order": 1726,
-            "internalName": "CardPack7",
-            "displayName": "Spirit Card Pack"
+            "internalName": "CardPack4",
+            "displayName": "Dungeon Card Pack"
         }),
         new SlabItemBase(1727, <SlabItemModel>{
             "order": 1727,
-            "internalName": "EquipmentBowsTempest0",
-            "displayName": "Tempest Bow of Dust"
+            "internalName": "CardPack5",
+            "displayName": "Galaxy Card Pack"
         }),
         new SlabItemBase(1728, <SlabItemModel>{
             "order": 1728,
-            "internalName": "EquipmentBowsTempest1",
-            "displayName": "Tempest Bow of Ice"
+            "internalName": "CardPack6",
+            "displayName": "Smolderin Card Pack"
         }),
         new SlabItemBase(1729, <SlabItemModel>{
             "order": 1729,
-            "internalName": "EquipmentBowsTempest2",
-            "displayName": "Tempest Bow of Fire"
+            "internalName": "CardPack7",
+            "displayName": "Spirit Card Pack"
         }),
         new SlabItemBase(1730, <SlabItemModel>{
             "order": 1730,
-            "internalName": "EquipmentBowsTempest3",
-            "displayName": "Tempest Bow of Wind"
+            "internalName": "EquipmentBowsTempest0",
+            "displayName": "Tempest Bow of Dust"
         }),
         new SlabItemBase(1731, <SlabItemModel>{
             "order": 1731,
-            "internalName": "EquipmentBowsTempest4",
-            "displayName": "Tempest Bow of Grass"
+            "internalName": "EquipmentBowsTempest1",
+            "displayName": "Tempest Bow of Ice"
         }),
         new SlabItemBase(1732, <SlabItemModel>{
             "order": 1732,
-            "internalName": "EquipmentRingsTempest0",
-            "displayName": "Tempest Ring of Leef"
+            "internalName": "EquipmentBowsTempest2",
+            "displayName": "Tempest Bow of Fire"
         }),
         new SlabItemBase(1733, <SlabItemModel>{
             "order": 1733,
-            "internalName": "EquipmentRingsTempest1",
-            "displayName": "Tempest Ring of Ice"
+            "internalName": "EquipmentBowsTempest3",
+            "displayName": "Tempest Bow of Wind"
         }),
         new SlabItemBase(1734, <SlabItemModel>{
             "order": 1734,
-            "internalName": "EquipmentRingsTempest2",
-            "displayName": "Tempest Ring of Lava"
+            "internalName": "EquipmentBowsTempest4",
+            "displayName": "Tempest Bow of Grass"
         }),
         new SlabItemBase(1735, <SlabItemModel>{
             "order": 1735,
-            "internalName": "EquipmentRingsTempest3",
-            "displayName": "Tempest Ring of Carbon"
+            "internalName": "EquipmentRingsTempest0",
+            "displayName": "Tempest Ring of Leef"
         }),
         new SlabItemBase(1736, <SlabItemModel>{
             "order": 1736,
-            "internalName": "EquipmentRingsTempest4",
-            "displayName": "Tempest Ring of Power"
+            "internalName": "EquipmentRingsTempest1",
+            "displayName": "Tempest Ring of Ice"
         }),
         new SlabItemBase(1737, <SlabItemModel>{
             "order": 1737,
-            "internalName": "EquipmentRingsTempest5",
-            "displayName": "Tempest Ring of Defense"
+            "internalName": "EquipmentRingsTempest2",
+            "displayName": "Tempest Ring of Lava"
         }),
         new SlabItemBase(1738, <SlabItemModel>{
             "order": 1738,
-            "internalName": "EquipmentRingsTempest6",
-            "displayName": "Tempest Ring of Gold"
+            "internalName": "EquipmentRingsTempest3",
+            "displayName": "Tempest Ring of Carbon"
         }),
         new SlabItemBase(1739, <SlabItemModel>{
             "order": 1739,
-            "internalName": "EquipmentRingsTempest7",
-            "displayName": "Tempest Ring of Death"
+            "internalName": "EquipmentRingsTempest4",
+            "displayName": "Tempest Ring of Power"
         }),
         new SlabItemBase(1740, <SlabItemModel>{
             "order": 1740,
-            "internalName": "EquipmentRingsTempest8",
-            "displayName": "Tempest Ring of Punchies"
+            "internalName": "EquipmentRingsTempest5",
+            "displayName": "Tempest Ring of Defense"
         }),
         new SlabItemBase(1741, <SlabItemModel>{
             "order": 1741,
-            "internalName": "StoneTempestB0",
-            "displayName": "Tempest Bow Stone 60 PCT"
+            "internalName": "EquipmentRingsTempest6",
+            "displayName": "Tempest Ring of Gold"
         }),
         new SlabItemBase(1742, <SlabItemModel>{
             "order": 1742,
-            "internalName": "StoneTempestB1",
-            "displayName": "Tempest Bow Stone 30 PCT"
+            "internalName": "EquipmentRingsTempest7",
+            "displayName": "Tempest Ring of Death"
         }),
         new SlabItemBase(1743, <SlabItemModel>{
             "order": 1743,
-            "internalName": "StoneTempestB2",
-            "displayName": "Tempest Bow Stone 10 PCT"
+            "internalName": "EquipmentRingsTempest8",
+            "displayName": "Tempest Ring of Punchies"
         }),
         new SlabItemBase(1744, <SlabItemModel>{
             "order": 1744,
-            "internalName": "StoneTempestR0",
-            "displayName": "Tempest Ring Stone 60 PCT"
+            "internalName": "StoneTempestB0",
+            "displayName": "Tempest Bow Stone 60 PCT"
         }),
         new SlabItemBase(1745, <SlabItemModel>{
             "order": 1745,
-            "internalName": "StoneTempestR1",
-            "displayName": "Tempest Ring Stone 30 PCT"
+            "internalName": "StoneTempestB1",
+            "displayName": "Tempest Bow Stone 30 PCT"
         }),
         new SlabItemBase(1746, <SlabItemModel>{
             "order": 1746,
-            "internalName": "StoneTempestR2",
-            "displayName": "Tempest Ring Stone 10 PCT"
+            "internalName": "StoneTempestB2",
+            "displayName": "Tempest Bow Stone 10 PCT"
         }),
         new SlabItemBase(1747, <SlabItemModel>{
             "order": 1747,
-            "internalName": "WWcoin",
-            "displayName": "Medallion"
+            "internalName": "StoneTempestR0",
+            "displayName": "Tempest Ring Stone 60 PCT"
         }),
         new SlabItemBase(1748, <SlabItemModel>{
             "order": 1748,
-            "internalName": "EquipmentWandsArc0",
-            "displayName": "Arcanist Staff"
+            "internalName": "StoneTempestR1",
+            "displayName": "Tempest Ring Stone 30 PCT"
         }),
         new SlabItemBase(1749, <SlabItemModel>{
             "order": 1749,
-            "internalName": "EquipmentRingsArc0",
-            "displayName": "Cultist Ring"
+            "internalName": "StoneTempestR2",
+            "displayName": "Tempest Ring Stone 10 PCT"
         }),
         new SlabItemBase(1750, <SlabItemModel>{
             "order": 1750,
-            "internalName": "DungCredits2",
-            "displayName": "Dungeon Credits Flurbo Edition"
+            "internalName": "WWcoin",
+            "displayName": "Medallion"
         }),
         new SlabItemBase(1751, <SlabItemModel>{
             "order": 1751,
-            "internalName": "Cash",
-            "displayName": "Cash"
+            "internalName": "EquipmentWandsArc0",
+            "displayName": "Arcanist Staff"
         }),
         new SlabItemBase(1752, <SlabItemModel>{
             "order": 1752,
-            "internalName": "XP",
-            "displayName": "Experience"
+            "internalName": "EquipmentRingsArc0",
+            "displayName": "Cultist Ring"
         }),
         new SlabItemBase(1753, <SlabItemModel>{
             "order": 1753,
-            "internalName": "XPskill",
-            "displayName": "Skill Experience"
+            "internalName": "DungCredits2",
+            "displayName": "Dungeon Credits Flurbo Edition"
         }),
         new SlabItemBase(1754, <SlabItemModel>{
             "order": 1754,
-            "internalName": "DungEnhancer0",
-            "displayName": "Weapon Enhancer"
+            "internalName": "Cash",
+            "displayName": "Cash"
         }),
         new SlabItemBase(1755, <SlabItemModel>{
             "order": 1755,
-            "internalName": "DungEnhancer1",
-            "displayName": "Armor Enhancer"
+            "internalName": "XP",
+            "displayName": "Experience"
         }),
         new SlabItemBase(1756, <SlabItemModel>{
             "order": 1756,
-            "internalName": "DungEnhancer2",
-            "displayName": "Jewelry Enhancer"
+            "internalName": "XPskill",
+            "displayName": "Skill Experience"
         }),
         new SlabItemBase(1757, <SlabItemModel>{
             "order": 1757,
-            "internalName": "DungRNG0",
-            "displayName": "Common RNG Item"
+            "internalName": "DungEnhancer0",
+            "displayName": "Weapon Enhancer"
         }),
         new SlabItemBase(1758, <SlabItemModel>{
             "order": 1758,
-            "internalName": "DungRNG1",
-            "displayName": "Uncommon RNG Item"
+            "internalName": "DungEnhancer1",
+            "displayName": "Armor Enhancer"
         }),
         new SlabItemBase(1759, <SlabItemModel>{
             "order": 1759,
-            "internalName": "DungRNG2",
-            "displayName": "Rare RNG Item"
+            "internalName": "DungEnhancer2",
+            "displayName": "Jewelry Enhancer"
         }),
         new SlabItemBase(1760, <SlabItemModel>{
             "order": 1760,
-            "internalName": "DungRNG3",
-            "displayName": "Epic RNG Item"
+            "internalName": "DungRNG0",
+            "displayName": "Common RNG Item"
         }),
         new SlabItemBase(1761, <SlabItemModel>{
             "order": 1761,
-            "internalName": "DungRNG4",
-            "displayName": "Legendary RNG Item"
+            "internalName": "DungRNG1",
+            "displayName": "Uncommon RNG Item"
         }),
         new SlabItemBase(1762, <SlabItemModel>{
             "order": 1762,
-            "internalName": "DungeonA1",
-            "displayName": "Poisoned Leg"
+            "internalName": "DungRNG2",
+            "displayName": "Rare RNG Item"
         }),
         new SlabItemBase(1763, <SlabItemModel>{
             "order": 1763,
-            "internalName": "DungeonA2",
-            "displayName": "Minced Bluebeef"
+            "internalName": "DungRNG3",
+            "displayName": "Epic RNG Item"
         }),
         new SlabItemBase(1764, <SlabItemModel>{
             "order": 1764,
-            "internalName": "DungeonA3",
-            "displayName": "Bloated Cyst"
+            "internalName": "DungRNG4",
+            "displayName": "Legendary RNG Item"
         }),
         new SlabItemBase(1765, <SlabItemModel>{
             "order": 1765,
-            "internalName": "DungeonA4",
-            "displayName": "Floppy Gizard"
+            "internalName": "DungeonA1",
+            "displayName": "Poisoned Leg"
         }),
         new SlabItemBase(1766, <SlabItemModel>{
             "order": 1766,
-            "internalName": "DungeonA5",
-            "displayName": "Molted Tail"
+            "internalName": "DungeonA2",
+            "displayName": "Minced Bluebeef"
         }),
         new SlabItemBase(1767, <SlabItemModel>{
             "order": 1767,
-            "internalName": "DungeonA6",
-            "displayName": "Decomposing Skull"
+            "internalName": "DungeonA3",
+            "displayName": "Bloated Cyst"
         }),
         new SlabItemBase(1768, <SlabItemModel>{
             "order": 1768,
-            "internalName": "DungeonA7",
-            "displayName": "Giant Frog Eye"
+            "internalName": "DungeonA4",
+            "displayName": "Floppy Gizard"
         }),
         new SlabItemBase(1769, <SlabItemModel>{
             "order": 1769,
-            "internalName": "DungeonA8",
-            "displayName": "Eldritch Ripcage"
+            "internalName": "DungeonA5",
+            "displayName": "Molted Tail"
         }),
         new SlabItemBase(1770, <SlabItemModel>{
             "order": 1770,
-            "internalName": "KeyFrag",
-            "displayName": "Keychain Fragment"
+            "internalName": "DungeonA6",
+            "displayName": "Decomposing Skull"
         }),
         new SlabItemBase(1771, <SlabItemModel>{
             "order": 1771,
-            "internalName": "DungCredits1",
-            "displayName": "Dungeon Credits"
+            "internalName": "DungeonA7",
+            "displayName": "Giant Frog Eye"
         }),
         new SlabItemBase(1772, <SlabItemModel>{
             "order": 1772,
-            "internalName": "LootDice",
-            "displayName": "Loot Dice"
+            "internalName": "DungeonA8",
+            "displayName": "Eldritch Ripcage"
         }),
         new SlabItemBase(1773, <SlabItemModel>{
             "order": 1773,
-            "internalName": "Tree7D",
-            "displayName": "Wispy Tree Log"
+            "internalName": "KeyFrag",
+            "displayName": "Keychain Fragment"
         }),
         new SlabItemBase(1774, <SlabItemModel>{
             "order": 1774,
-            "internalName": "PlatD",
-            "displayName": "Platinum Ore"
+            "internalName": "DungCredits1",
+            "displayName": "Dungeon Credits"
         }),
         new SlabItemBase(1775, <SlabItemModel>{
             "order": 1775,
-            "internalName": "Fish1D",
-            "displayName": "Goldfish"
+            "internalName": "LootDice",
+            "displayName": "Loot Dice"
         }),
         new SlabItemBase(1776, <SlabItemModel>{
             "order": 1776,
-            "internalName": "Fish3D",
-            "displayName": "Jellyfish"
+            "internalName": "Tree7D",
+            "displayName": "Wispy Tree Log"
         }),
         new SlabItemBase(1777, <SlabItemModel>{
             "order": 1777,
-            "internalName": "Cashb",
-            "displayName": "Ice Dollar"
+            "internalName": "PlatD",
+            "displayName": "Platinum Ore"
         }),
         new SlabItemBase(1778, <SlabItemModel>{
             "order": 1778,
-            "internalName": "Dung3Ice",
-            "displayName": "Basement Cube"
+            "internalName": "Fish1D",
+            "displayName": "Goldfish"
         }),
         new SlabItemBase(1779, <SlabItemModel>{
             "order": 1779,
-            "internalName": "FoodHealth1d",
-            "displayName": "Nomwich"
+            "internalName": "Fish3D",
+            "displayName": "Jellyfish"
         }),
         new SlabItemBase(1780, <SlabItemModel>{
             "order": 1780,
-            "internalName": "FoodHealth2d",
-            "displayName": "Hotdog"
+            "internalName": "Cashb",
+            "displayName": "Ice Dollar"
         }),
         new SlabItemBase(1781, <SlabItemModel>{
             "order": 1781,
-            "internalName": "FoodHealth3d",
-            "displayName": "Big Cake"
+            "internalName": "Dung3Ice",
+            "displayName": "Basement Cube"
         }),
         new SlabItemBase(1782, <SlabItemModel>{
             "order": 1782,
-            "internalName": "DungWeaponPunchA1",
-            "displayName": "Boxing Gloves I"
+            "internalName": "FoodHealth1d",
+            "displayName": "Nomwich"
         }),
         new SlabItemBase(1783, <SlabItemModel>{
             "order": 1783,
-            "internalName": "DungWeaponPunchA2",
-            "displayName": "Boxing Gloves II"
+            "internalName": "FoodHealth2d",
+            "displayName": "Hotdog"
         }),
         new SlabItemBase(1784, <SlabItemModel>{
             "order": 1784,
-            "internalName": "DungWeaponPunchA3",
-            "displayName": "Boxing Gloves III"
+            "internalName": "FoodHealth3d",
+            "displayName": "Big Cake"
         }),
         new SlabItemBase(1785, <SlabItemModel>{
             "order": 1785,
-            "internalName": "DungWeaponPunchA4",
-            "displayName": "Boxing Gloves IV"
+            "internalName": "DungWeaponPunchA1",
+            "displayName": "Boxing Gloves I"
         }),
         new SlabItemBase(1786, <SlabItemModel>{
             "order": 1786,
-            "internalName": "DungWeaponPunchA5",
-            "displayName": "Boxing Gloves V"
+            "internalName": "DungWeaponPunchA2",
+            "displayName": "Boxing Gloves II"
         }),
         new SlabItemBase(1787, <SlabItemModel>{
             "order": 1787,
-            "internalName": "DungWeaponPunchB1",
-            "displayName": "The Stingers I"
+            "internalName": "DungWeaponPunchA3",
+            "displayName": "Boxing Gloves III"
         }),
         new SlabItemBase(1788, <SlabItemModel>{
             "order": 1788,
-            "internalName": "DungWeaponPunchB2",
-            "displayName": "The Stingers II"
+            "internalName": "DungWeaponPunchA4",
+            "displayName": "Boxing Gloves IV"
         }),
         new SlabItemBase(1789, <SlabItemModel>{
             "order": 1789,
-            "internalName": "DungWeaponPunchB3",
-            "displayName": "The Stingers III"
+            "internalName": "DungWeaponPunchA5",
+            "displayName": "Boxing Gloves V"
         }),
         new SlabItemBase(1790, <SlabItemModel>{
             "order": 1790,
-            "internalName": "DungWeaponPunchB4",
-            "displayName": "The Stingers IV"
+            "internalName": "DungWeaponPunchB1",
+            "displayName": "The Stingers I"
         }),
         new SlabItemBase(1791, <SlabItemModel>{
             "order": 1791,
-            "internalName": "DungWeaponPunchB5",
-            "displayName": "The Stingers V"
+            "internalName": "DungWeaponPunchB2",
+            "displayName": "The Stingers II"
         }),
         new SlabItemBase(1792, <SlabItemModel>{
             "order": 1792,
-            "internalName": "DungWeaponPunchC1",
-            "displayName": "Bandage Wraps I"
+            "internalName": "DungWeaponPunchB3",
+            "displayName": "The Stingers III"
         }),
         new SlabItemBase(1793, <SlabItemModel>{
             "order": 1793,
-            "internalName": "DungWeaponPunchC2",
-            "displayName": "Bandage Wraps II"
+            "internalName": "DungWeaponPunchB4",
+            "displayName": "The Stingers IV"
         }),
         new SlabItemBase(1794, <SlabItemModel>{
             "order": 1794,
-            "internalName": "DungWeaponPunchC3",
-            "displayName": "Bandage Wraps III"
+            "internalName": "DungWeaponPunchB5",
+            "displayName": "The Stingers V"
         }),
         new SlabItemBase(1795, <SlabItemModel>{
             "order": 1795,
-            "internalName": "DungWeaponPunchC4",
-            "displayName": "Bandage Wraps IV"
+            "internalName": "DungWeaponPunchC1",
+            "displayName": "Bandage Wraps I"
         }),
         new SlabItemBase(1796, <SlabItemModel>{
             "order": 1796,
-            "internalName": "DungWeaponPunchC5",
-            "displayName": "Bandage Wraps V"
+            "internalName": "DungWeaponPunchC2",
+            "displayName": "Bandage Wraps II"
         }),
         new SlabItemBase(1797, <SlabItemModel>{
             "order": 1797,
-            "internalName": "DungWeaponPunchD1",
-            "displayName": "Uninflated Glove I"
+            "internalName": "DungWeaponPunchC3",
+            "displayName": "Bandage Wraps III"
         }),
         new SlabItemBase(1798, <SlabItemModel>{
             "order": 1798,
-            "internalName": "DungWeaponPunchD2",
-            "displayName": "Uninflated Glove II"
+            "internalName": "DungWeaponPunchC4",
+            "displayName": "Bandage Wraps IV"
         }),
         new SlabItemBase(1799, <SlabItemModel>{
             "order": 1799,
-            "internalName": "DungWeaponPunchD3",
-            "displayName": "Uninflated Glove III"
+            "internalName": "DungWeaponPunchC5",
+            "displayName": "Bandage Wraps V"
         }),
         new SlabItemBase(1800, <SlabItemModel>{
             "order": 1800,
-            "internalName": "DungWeaponPunchD4",
-            "displayName": "Uninflated Glove IV"
+            "internalName": "DungWeaponPunchD1",
+            "displayName": "Uninflated Glove I"
         }),
         new SlabItemBase(1801, <SlabItemModel>{
             "order": 1801,
-            "internalName": "DungWeaponPunchD5",
-            "displayName": "Uninflated Glove V"
+            "internalName": "DungWeaponPunchD2",
+            "displayName": "Uninflated Glove II"
         }),
         new SlabItemBase(1802, <SlabItemModel>{
             "order": 1802,
-            "internalName": "DungWeaponPunchE1",
-            "displayName": "Eclectic Ordeal I"
+            "internalName": "DungWeaponPunchD3",
+            "displayName": "Uninflated Glove III"
         }),
         new SlabItemBase(1803, <SlabItemModel>{
             "order": 1803,
-            "internalName": "DungWeaponPunchE2",
-            "displayName": "Eclectic Ordeal II"
+            "internalName": "DungWeaponPunchD4",
+            "displayName": "Uninflated Glove IV"
         }),
         new SlabItemBase(1804, <SlabItemModel>{
             "order": 1804,
-            "internalName": "DungWeaponPunchE3",
-            "displayName": "Eclectic Ordeal III"
+            "internalName": "DungWeaponPunchD5",
+            "displayName": "Uninflated Glove V"
         }),
         new SlabItemBase(1805, <SlabItemModel>{
             "order": 1805,
-            "internalName": "DungWeaponPunchE4",
-            "displayName": "Eclectic Ordeal IV"
+            "internalName": "DungWeaponPunchE1",
+            "displayName": "Eclectic Ordeal I"
         }),
         new SlabItemBase(1806, <SlabItemModel>{
             "order": 1806,
-            "internalName": "DungWeaponPunchE5",
-            "displayName": "Eclectic Ordeal V"
+            "internalName": "DungWeaponPunchE2",
+            "displayName": "Eclectic Ordeal II"
         }),
         new SlabItemBase(1807, <SlabItemModel>{
             "order": 1807,
-            "internalName": "DungWeaponPunchF1",
-            "displayName": "Eclectic Ordeal I"
+            "internalName": "DungWeaponPunchE3",
+            "displayName": "Eclectic Ordeal III"
         }),
         new SlabItemBase(1808, <SlabItemModel>{
             "order": 1808,
-            "internalName": "DungWeaponPunchF2",
-            "displayName": "Eclectic Ordeal II"
+            "internalName": "DungWeaponPunchE4",
+            "displayName": "Eclectic Ordeal IV"
         }),
         new SlabItemBase(1809, <SlabItemModel>{
             "order": 1809,
-            "internalName": "DungWeaponPunchF3",
-            "displayName": "Eclectic Ordeal III"
+            "internalName": "DungWeaponPunchE5",
+            "displayName": "Eclectic Ordeal V"
         }),
         new SlabItemBase(1810, <SlabItemModel>{
             "order": 1810,
-            "internalName": "DungWeaponPunchF4",
-            "displayName": "Eclectic Ordeal IV"
+            "internalName": "DungWeaponPunchF1",
+            "displayName": "Eclectic Ordeal I"
         }),
         new SlabItemBase(1811, <SlabItemModel>{
             "order": 1811,
-            "internalName": "DungWeaponPunchF5",
-            "displayName": "Eclectic Ordeal V"
+            "internalName": "DungWeaponPunchF2",
+            "displayName": "Eclectic Ordeal II"
         }),
         new SlabItemBase(1812, <SlabItemModel>{
             "order": 1812,
-            "internalName": "DungWeaponSwordA1",
-            "displayName": "Wooden Spear I"
+            "internalName": "DungWeaponPunchF3",
+            "displayName": "Eclectic Ordeal III"
         }),
         new SlabItemBase(1813, <SlabItemModel>{
             "order": 1813,
-            "internalName": "DungWeaponSwordA2",
-            "displayName": "Wooden Spear II"
+            "internalName": "DungWeaponPunchF4",
+            "displayName": "Eclectic Ordeal IV"
         }),
         new SlabItemBase(1814, <SlabItemModel>{
             "order": 1814,
-            "internalName": "DungWeaponSwordA3",
-            "displayName": "Wooden Spear III"
+            "internalName": "DungWeaponPunchF5",
+            "displayName": "Eclectic Ordeal V"
         }),
         new SlabItemBase(1815, <SlabItemModel>{
             "order": 1815,
-            "internalName": "DungWeaponSwordA4",
-            "displayName": "Wooden Spear IV"
+            "internalName": "DungWeaponSwordA1",
+            "displayName": "Wooden Spear I"
         }),
         new SlabItemBase(1816, <SlabItemModel>{
             "order": 1816,
-            "internalName": "DungWeaponSwordA5",
-            "displayName": "Wooden Spear V"
+            "internalName": "DungWeaponSwordA2",
+            "displayName": "Wooden Spear II"
         }),
         new SlabItemBase(1817, <SlabItemModel>{
             "order": 1817,
-            "internalName": "DungWeaponSwordB1",
-            "displayName": "Steel Axe I"
+            "internalName": "DungWeaponSwordA3",
+            "displayName": "Wooden Spear III"
         }),
         new SlabItemBase(1818, <SlabItemModel>{
             "order": 1818,
-            "internalName": "DungWeaponSwordB2",
-            "displayName": "Steel Axe II"
+            "internalName": "DungWeaponSwordA4",
+            "displayName": "Wooden Spear IV"
         }),
         new SlabItemBase(1819, <SlabItemModel>{
             "order": 1819,
-            "internalName": "DungWeaponSwordB3",
-            "displayName": "Steel Axe III"
+            "internalName": "DungWeaponSwordA5",
+            "displayName": "Wooden Spear V"
         }),
         new SlabItemBase(1820, <SlabItemModel>{
             "order": 1820,
-            "internalName": "DungWeaponSwordB4",
-            "displayName": "Steel Axe IV"
+            "internalName": "DungWeaponSwordB1",
+            "displayName": "Steel Axe I"
         }),
         new SlabItemBase(1821, <SlabItemModel>{
             "order": 1821,
-            "internalName": "DungWeaponSwordB5",
-            "displayName": "Steel Axe V"
+            "internalName": "DungWeaponSwordB2",
+            "displayName": "Steel Axe II"
         }),
         new SlabItemBase(1822, <SlabItemModel>{
             "order": 1822,
-            "internalName": "DungWeaponSwordC1",
-            "displayName": "Royal Bayonet I"
+            "internalName": "DungWeaponSwordB3",
+            "displayName": "Steel Axe III"
         }),
         new SlabItemBase(1823, <SlabItemModel>{
             "order": 1823,
-            "internalName": "DungWeaponSwordC2",
-            "displayName": "Royal Bayonet II"
+            "internalName": "DungWeaponSwordB4",
+            "displayName": "Steel Axe IV"
         }),
         new SlabItemBase(1824, <SlabItemModel>{
             "order": 1824,
-            "internalName": "DungWeaponSwordC3",
-            "displayName": "Royal Bayonet III"
+            "internalName": "DungWeaponSwordB5",
+            "displayName": "Steel Axe V"
         }),
         new SlabItemBase(1825, <SlabItemModel>{
             "order": 1825,
-            "internalName": "DungWeaponSwordC4",
-            "displayName": "Royal Bayonet IV"
+            "internalName": "DungWeaponSwordC1",
+            "displayName": "Royal Bayonet I"
         }),
         new SlabItemBase(1826, <SlabItemModel>{
             "order": 1826,
-            "internalName": "DungWeaponSwordC5",
-            "displayName": "Royal Bayonet V"
+            "internalName": "DungWeaponSwordC2",
+            "displayName": "Royal Bayonet II"
         }),
         new SlabItemBase(1827, <SlabItemModel>{
             "order": 1827,
-            "internalName": "DungWeaponSwordD1",
-            "displayName": "Enforced Slasher I"
+            "internalName": "DungWeaponSwordC3",
+            "displayName": "Royal Bayonet III"
         }),
         new SlabItemBase(1828, <SlabItemModel>{
             "order": 1828,
-            "internalName": "DungWeaponSwordD2",
-            "displayName": "Enforced Slasher II"
+            "internalName": "DungWeaponSwordC4",
+            "displayName": "Royal Bayonet IV"
         }),
         new SlabItemBase(1829, <SlabItemModel>{
             "order": 1829,
-            "internalName": "DungWeaponSwordD3",
-            "displayName": "Enforced Slasher III"
+            "internalName": "DungWeaponSwordC5",
+            "displayName": "Royal Bayonet V"
         }),
         new SlabItemBase(1830, <SlabItemModel>{
             "order": 1830,
-            "internalName": "DungWeaponSwordD4",
-            "displayName": "Enforced Slasher IV"
+            "internalName": "DungWeaponSwordD1",
+            "displayName": "Enforced Slasher I"
         }),
         new SlabItemBase(1831, <SlabItemModel>{
             "order": 1831,
-            "internalName": "DungWeaponSwordD5",
-            "displayName": "Enforced Slasher V"
+            "internalName": "DungWeaponSwordD2",
+            "displayName": "Enforced Slasher II"
         }),
         new SlabItemBase(1832, <SlabItemModel>{
             "order": 1832,
-            "internalName": "DungWeaponSwordE1",
-            "displayName": "The Ice Breaker I"
+            "internalName": "DungWeaponSwordD3",
+            "displayName": "Enforced Slasher III"
         }),
         new SlabItemBase(1833, <SlabItemModel>{
             "order": 1833,
-            "internalName": "DungWeaponSwordE2",
-            "displayName": "The Ice Breaker II"
+            "internalName": "DungWeaponSwordD4",
+            "displayName": "Enforced Slasher IV"
         }),
         new SlabItemBase(1834, <SlabItemModel>{
             "order": 1834,
-            "internalName": "DungWeaponSwordE3",
-            "displayName": "The Ice Breaker III"
+            "internalName": "DungWeaponSwordD5",
+            "displayName": "Enforced Slasher V"
         }),
         new SlabItemBase(1835, <SlabItemModel>{
             "order": 1835,
-            "internalName": "DungWeaponSwordE4",
-            "displayName": "The Ice Breaker IV"
+            "internalName": "DungWeaponSwordE1",
+            "displayName": "The Ice Breaker I"
         }),
         new SlabItemBase(1836, <SlabItemModel>{
             "order": 1836,
-            "internalName": "DungWeaponSwordE5",
-            "displayName": "The Ice Breaker V"
+            "internalName": "DungWeaponSwordE2",
+            "displayName": "The Ice Breaker II"
         }),
         new SlabItemBase(1837, <SlabItemModel>{
             "order": 1837,
-            "internalName": "DungWeaponSwordF1",
-            "displayName": "Deuscythe I"
+            "internalName": "DungWeaponSwordE3",
+            "displayName": "The Ice Breaker III"
         }),
         new SlabItemBase(1838, <SlabItemModel>{
             "order": 1838,
-            "internalName": "DungWeaponSwordF2",
-            "displayName": "Deuscythe II"
+            "internalName": "DungWeaponSwordE4",
+            "displayName": "The Ice Breaker IV"
         }),
         new SlabItemBase(1839, <SlabItemModel>{
             "order": 1839,
-            "internalName": "DungWeaponSwordF3",
-            "displayName": "Deuscythe III"
+            "internalName": "DungWeaponSwordE5",
+            "displayName": "The Ice Breaker V"
         }),
         new SlabItemBase(1840, <SlabItemModel>{
             "order": 1840,
-            "internalName": "DungWeaponSwordF4",
-            "displayName": "Deuscythe IV"
+            "internalName": "DungWeaponSwordF1",
+            "displayName": "Deuscythe I"
         }),
         new SlabItemBase(1841, <SlabItemModel>{
             "order": 1841,
-            "internalName": "DungWeaponSwordF5",
-            "displayName": "Deuscythe V"
+            "internalName": "DungWeaponSwordF2",
+            "displayName": "Deuscythe II"
         }),
         new SlabItemBase(1842, <SlabItemModel>{
             "order": 1842,
-            "internalName": "DungWeaponBowA1",
-            "displayName": "Wooden Bow I"
+            "internalName": "DungWeaponSwordF3",
+            "displayName": "Deuscythe III"
         }),
         new SlabItemBase(1843, <SlabItemModel>{
             "order": 1843,
-            "internalName": "DungWeaponBowA2",
-            "displayName": "Wooden Bow II"
+            "internalName": "DungWeaponSwordF4",
+            "displayName": "Deuscythe IV"
         }),
         new SlabItemBase(1844, <SlabItemModel>{
             "order": 1844,
-            "internalName": "DungWeaponBowA3",
-            "displayName": "Wooden Bow III"
+            "internalName": "DungWeaponSwordF5",
+            "displayName": "Deuscythe V"
         }),
         new SlabItemBase(1845, <SlabItemModel>{
             "order": 1845,
-            "internalName": "DungWeaponBowA4",
-            "displayName": "Wooden Bow IV"
+            "internalName": "DungWeaponBowA1",
+            "displayName": "Wooden Bow I"
         }),
         new SlabItemBase(1846, <SlabItemModel>{
             "order": 1846,
-            "internalName": "DungWeaponBowA5",
-            "displayName": "Wooden Bow V"
+            "internalName": "DungWeaponBowA2",
+            "displayName": "Wooden Bow II"
         }),
         new SlabItemBase(1847, <SlabItemModel>{
             "order": 1847,
-            "internalName": "DungWeaponBowB1",
-            "displayName": "Birch Longbow I"
+            "internalName": "DungWeaponBowA3",
+            "displayName": "Wooden Bow III"
         }),
         new SlabItemBase(1848, <SlabItemModel>{
             "order": 1848,
-            "internalName": "DungWeaponBowB2",
-            "displayName": "Birch Longbow II"
+            "internalName": "DungWeaponBowA4",
+            "displayName": "Wooden Bow IV"
         }),
         new SlabItemBase(1849, <SlabItemModel>{
             "order": 1849,
-            "internalName": "DungWeaponBowB3",
-            "displayName": "Birch Longbow III"
+            "internalName": "DungWeaponBowA5",
+            "displayName": "Wooden Bow V"
         }),
         new SlabItemBase(1850, <SlabItemModel>{
             "order": 1850,
-            "internalName": "DungWeaponBowB4",
-            "displayName": "Birch Longbow IV"
+            "internalName": "DungWeaponBowB1",
+            "displayName": "Birch Longbow I"
         }),
         new SlabItemBase(1851, <SlabItemModel>{
             "order": 1851,
-            "internalName": "DungWeaponBowB5",
-            "displayName": "Birch Longbow V"
+            "internalName": "DungWeaponBowB2",
+            "displayName": "Birch Longbow II"
         }),
         new SlabItemBase(1852, <SlabItemModel>{
             "order": 1852,
-            "internalName": "DungWeaponBowC1",
-            "displayName": "Spiked Menace I"
+            "internalName": "DungWeaponBowB3",
+            "displayName": "Birch Longbow III"
         }),
         new SlabItemBase(1853, <SlabItemModel>{
             "order": 1853,
-            "internalName": "DungWeaponBowC2",
-            "displayName": "Spiked Menace II"
+            "internalName": "DungWeaponBowB4",
+            "displayName": "Birch Longbow IV"
         }),
         new SlabItemBase(1854, <SlabItemModel>{
             "order": 1854,
-            "internalName": "DungWeaponBowC3",
-            "displayName": "Spiked Menace III"
+            "internalName": "DungWeaponBowB5",
+            "displayName": "Birch Longbow V"
         }),
         new SlabItemBase(1855, <SlabItemModel>{
             "order": 1855,
-            "internalName": "DungWeaponBowC4",
-            "displayName": "Spiked Menace IV"
+            "internalName": "DungWeaponBowC1",
+            "displayName": "Spiked Menace I"
         }),
         new SlabItemBase(1856, <SlabItemModel>{
             "order": 1856,
-            "internalName": "DungWeaponBowC5",
-            "displayName": "Spiked Menace V"
+            "internalName": "DungWeaponBowC2",
+            "displayName": "Spiked Menace II"
         }),
         new SlabItemBase(1857, <SlabItemModel>{
             "order": 1857,
-            "internalName": "DungWeaponBowD1",
-            "displayName": "Pharoah Bow I"
+            "internalName": "DungWeaponBowC3",
+            "displayName": "Spiked Menace III"
         }),
         new SlabItemBase(1858, <SlabItemModel>{
             "order": 1858,
-            "internalName": "DungWeaponBowD2",
-            "displayName": "Pharoah Bow II"
+            "internalName": "DungWeaponBowC4",
+            "displayName": "Spiked Menace IV"
         }),
         new SlabItemBase(1859, <SlabItemModel>{
             "order": 1859,
-            "internalName": "DungWeaponBowD3",
-            "displayName": "Pharoah Bow III"
+            "internalName": "DungWeaponBowC5",
+            "displayName": "Spiked Menace V"
         }),
         new SlabItemBase(1860, <SlabItemModel>{
             "order": 1860,
-            "internalName": "DungWeaponBowD4",
-            "displayName": "Pharoah Bow IV"
+            "internalName": "DungWeaponBowD1",
+            "displayName": "Pharoah Bow I"
         }),
         new SlabItemBase(1861, <SlabItemModel>{
             "order": 1861,
-            "internalName": "DungWeaponBowD5",
-            "displayName": "Pharoah Bow V"
+            "internalName": "DungWeaponBowD2",
+            "displayName": "Pharoah Bow II"
         }),
         new SlabItemBase(1862, <SlabItemModel>{
             "order": 1862,
-            "internalName": "DungWeaponBowE1",
-            "displayName": "Blizzard Bow I"
+            "internalName": "DungWeaponBowD3",
+            "displayName": "Pharoah Bow III"
         }),
         new SlabItemBase(1863, <SlabItemModel>{
             "order": 1863,
-            "internalName": "DungWeaponBowE2",
-            "displayName": "Blizzard Bow II"
+            "internalName": "DungWeaponBowD4",
+            "displayName": "Pharoah Bow IV"
         }),
         new SlabItemBase(1864, <SlabItemModel>{
             "order": 1864,
-            "internalName": "DungWeaponBowE3",
-            "displayName": "Blizzard Bow III"
+            "internalName": "DungWeaponBowD5",
+            "displayName": "Pharoah Bow V"
         }),
         new SlabItemBase(1865, <SlabItemModel>{
             "order": 1865,
-            "internalName": "DungWeaponBowE4",
-            "displayName": "Blizzard Bow IV"
+            "internalName": "DungWeaponBowE1",
+            "displayName": "Blizzard Bow I"
         }),
         new SlabItemBase(1866, <SlabItemModel>{
             "order": 1866,
-            "internalName": "DungWeaponBowE5",
-            "displayName": "Blizzard Bow V"
+            "internalName": "DungWeaponBowE2",
+            "displayName": "Blizzard Bow II"
         }),
         new SlabItemBase(1867, <SlabItemModel>{
             "order": 1867,
-            "internalName": "DungWeaponBowF1",
-            "displayName": "Blackhole Bow I"
+            "internalName": "DungWeaponBowE3",
+            "displayName": "Blizzard Bow III"
         }),
         new SlabItemBase(1868, <SlabItemModel>{
             "order": 1868,
-            "internalName": "DungWeaponBowF2",
-            "displayName": "Blackhole Bow II"
+            "internalName": "DungWeaponBowE4",
+            "displayName": "Blizzard Bow IV"
         }),
         new SlabItemBase(1869, <SlabItemModel>{
             "order": 1869,
-            "internalName": "DungWeaponBowF3",
-            "displayName": "Blackhole Bow III"
+            "internalName": "DungWeaponBowE5",
+            "displayName": "Blizzard Bow V"
         }),
         new SlabItemBase(1870, <SlabItemModel>{
             "order": 1870,
-            "internalName": "DungWeaponBowF4",
-            "displayName": "Blackhole Bow IV"
+            "internalName": "DungWeaponBowF1",
+            "displayName": "Blackhole Bow I"
         }),
         new SlabItemBase(1871, <SlabItemModel>{
             "order": 1871,
-            "internalName": "DungWeaponBowF5",
-            "displayName": "Blackhole Bow V"
+            "internalName": "DungWeaponBowF2",
+            "displayName": "Blackhole Bow II"
         }),
         new SlabItemBase(1872, <SlabItemModel>{
             "order": 1872,
-            "internalName": "DungWeaponWandA1",
-            "displayName": "Gnarled Wand I"
+            "internalName": "DungWeaponBowF3",
+            "displayName": "Blackhole Bow III"
         }),
         new SlabItemBase(1873, <SlabItemModel>{
             "order": 1873,
-            "internalName": "DungWeaponWandA2",
-            "displayName": "Gnarled Wand II"
+            "internalName": "DungWeaponBowF4",
+            "displayName": "Blackhole Bow IV"
         }),
         new SlabItemBase(1874, <SlabItemModel>{
             "order": 1874,
-            "internalName": "DungWeaponWandA3",
-            "displayName": "Gnarled Wand III"
+            "internalName": "DungWeaponBowF5",
+            "displayName": "Blackhole Bow V"
         }),
         new SlabItemBase(1875, <SlabItemModel>{
             "order": 1875,
-            "internalName": "DungWeaponWandA4",
-            "displayName": "Gnarled Wand IV"
+            "internalName": "DungWeaponWandA1",
+            "displayName": "Gnarled Wand I"
         }),
         new SlabItemBase(1876, <SlabItemModel>{
             "order": 1876,
-            "internalName": "DungWeaponWandA5",
-            "displayName": "Gnarled Wand V"
+            "internalName": "DungWeaponWandA2",
+            "displayName": "Gnarled Wand II"
         }),
         new SlabItemBase(1877, <SlabItemModel>{
             "order": 1877,
-            "internalName": "DungWeaponWandB1",
-            "displayName": "Quarterstaff I"
+            "internalName": "DungWeaponWandA3",
+            "displayName": "Gnarled Wand III"
         }),
         new SlabItemBase(1878, <SlabItemModel>{
             "order": 1878,
-            "internalName": "DungWeaponWandB2",
-            "displayName": "Quarterstaff II"
+            "internalName": "DungWeaponWandA4",
+            "displayName": "Gnarled Wand IV"
         }),
         new SlabItemBase(1879, <SlabItemModel>{
             "order": 1879,
-            "internalName": "DungWeaponWandB3",
-            "displayName": "Quarterstaff III"
+            "internalName": "DungWeaponWandA5",
+            "displayName": "Gnarled Wand V"
         }),
         new SlabItemBase(1880, <SlabItemModel>{
             "order": 1880,
-            "internalName": "DungWeaponWandB4",
-            "displayName": "Quarterstaff IV"
+            "internalName": "DungWeaponWandB1",
+            "displayName": "Quarterstaff I"
         }),
         new SlabItemBase(1881, <SlabItemModel>{
             "order": 1881,
-            "internalName": "DungWeaponWandB5",
-            "displayName": "Quarterstaff V"
+            "internalName": "DungWeaponWandB2",
+            "displayName": "Quarterstaff II"
         }),
         new SlabItemBase(1882, <SlabItemModel>{
             "order": 1882,
-            "internalName": "DungWeaponWandC1",
-            "displayName": "Starlight I"
+            "internalName": "DungWeaponWandB3",
+            "displayName": "Quarterstaff III"
         }),
         new SlabItemBase(1883, <SlabItemModel>{
             "order": 1883,
-            "internalName": "DungWeaponWandC2",
-            "displayName": "Starlight II"
+            "internalName": "DungWeaponWandB4",
+            "displayName": "Quarterstaff IV"
         }),
         new SlabItemBase(1884, <SlabItemModel>{
             "order": 1884,
-            "internalName": "DungWeaponWandC3",
-            "displayName": "Starlight III"
+            "internalName": "DungWeaponWandB5",
+            "displayName": "Quarterstaff V"
         }),
         new SlabItemBase(1885, <SlabItemModel>{
             "order": 1885,
-            "internalName": "DungWeaponWandC4",
-            "displayName": "Starlight IV"
+            "internalName": "DungWeaponWandC1",
+            "displayName": "Starlight I"
         }),
         new SlabItemBase(1886, <SlabItemModel>{
             "order": 1886,
-            "internalName": "DungWeaponWandC5",
-            "displayName": "Starlight V"
+            "internalName": "DungWeaponWandC2",
+            "displayName": "Starlight II"
         }),
         new SlabItemBase(1887, <SlabItemModel>{
             "order": 1887,
-            "internalName": "DungWeaponWandD1",
-            "displayName": "Crows Nest I"
+            "internalName": "DungWeaponWandC3",
+            "displayName": "Starlight III"
         }),
         new SlabItemBase(1888, <SlabItemModel>{
             "order": 1888,
-            "internalName": "DungWeaponWandD2",
-            "displayName": "Crows Nest II"
+            "internalName": "DungWeaponWandC4",
+            "displayName": "Starlight IV"
         }),
         new SlabItemBase(1889, <SlabItemModel>{
             "order": 1889,
-            "internalName": "DungWeaponWandD3",
-            "displayName": "Crows Nest III"
+            "internalName": "DungWeaponWandC5",
+            "displayName": "Starlight V"
         }),
         new SlabItemBase(1890, <SlabItemModel>{
             "order": 1890,
-            "internalName": "DungWeaponWandD4",
-            "displayName": "Crows Nest IV"
+            "internalName": "DungWeaponWandD1",
+            "displayName": "Crows Nest I"
         }),
         new SlabItemBase(1891, <SlabItemModel>{
             "order": 1891,
-            "internalName": "DungWeaponWandD5",
-            "displayName": "Crows Nest V"
+            "internalName": "DungWeaponWandD2",
+            "displayName": "Crows Nest II"
         }),
         new SlabItemBase(1892, <SlabItemModel>{
             "order": 1892,
-            "internalName": "DungWeaponWandE1",
-            "displayName": "Spriggly Storm I"
+            "internalName": "DungWeaponWandD3",
+            "displayName": "Crows Nest III"
         }),
         new SlabItemBase(1893, <SlabItemModel>{
             "order": 1893,
-            "internalName": "DungWeaponWandE2",
-            "displayName": "Spriggly Storm II"
+            "internalName": "DungWeaponWandD4",
+            "displayName": "Crows Nest IV"
         }),
         new SlabItemBase(1894, <SlabItemModel>{
             "order": 1894,
-            "internalName": "DungWeaponWandE3",
-            "displayName": "Spriggly Storm III"
+            "internalName": "DungWeaponWandD5",
+            "displayName": "Crows Nest V"
         }),
         new SlabItemBase(1895, <SlabItemModel>{
             "order": 1895,
-            "internalName": "DungWeaponWandE4",
-            "displayName": "Spriggly Storm IV"
+            "internalName": "DungWeaponWandE1",
+            "displayName": "Spriggly Storm I"
         }),
         new SlabItemBase(1896, <SlabItemModel>{
             "order": 1896,
-            "internalName": "DungWeaponWandE5",
-            "displayName": "Spriggly Storm V"
+            "internalName": "DungWeaponWandE2",
+            "displayName": "Spriggly Storm II"
         }),
         new SlabItemBase(1897, <SlabItemModel>{
             "order": 1897,
-            "internalName": "DungWeaponWandF1",
-            "displayName": "Grey Gatsby I"
+            "internalName": "DungWeaponWandE3",
+            "displayName": "Spriggly Storm III"
         }),
         new SlabItemBase(1898, <SlabItemModel>{
             "order": 1898,
-            "internalName": "DungWeaponWandF2",
-            "displayName": "Grey Gatsby II"
+            "internalName": "DungWeaponWandE4",
+            "displayName": "Spriggly Storm IV"
         }),
         new SlabItemBase(1899, <SlabItemModel>{
             "order": 1899,
-            "internalName": "DungWeaponWandF3",
-            "displayName": "Grey Gatsby III"
+            "internalName": "DungWeaponWandE5",
+            "displayName": "Spriggly Storm V"
         }),
         new SlabItemBase(1900, <SlabItemModel>{
             "order": 1900,
-            "internalName": "DungWeaponWandF4",
-            "displayName": "Grey Gatsby IV"
+            "internalName": "DungWeaponWandF1",
+            "displayName": "Grey Gatsby I"
         }),
         new SlabItemBase(1901, <SlabItemModel>{
             "order": 1901,
-            "internalName": "DungWeaponWandF5",
-            "displayName": "Grey Gatsby V"
+            "internalName": "DungWeaponWandF2",
+            "displayName": "Grey Gatsby II"
         }),
         new SlabItemBase(1902, <SlabItemModel>{
             "order": 1902,
-            "internalName": "DungEquipmentHats0",
-            "displayName": "Field Brim"
+            "internalName": "DungWeaponWandF3",
+            "displayName": "Grey Gatsby III"
         }),
         new SlabItemBase(1903, <SlabItemModel>{
             "order": 1903,
-            "internalName": "DungEquipmentHats1",
-            "displayName": "Grassy Brim"
+            "internalName": "DungWeaponWandF4",
+            "displayName": "Grey Gatsby IV"
         }),
         new SlabItemBase(1904, <SlabItemModel>{
             "order": 1904,
-            "internalName": "DungEquipmentHats2",
-            "displayName": "Winter Brim"
+            "internalName": "DungWeaponWandF5",
+            "displayName": "Grey Gatsby V"
         }),
         new SlabItemBase(1905, <SlabItemModel>{
             "order": 1905,
-            "internalName": "DungEquipmentHats3",
-            "displayName": "Maize Brim"
+            "internalName": "DungEquipmentHats0",
+            "displayName": "Field Brim"
         }),
         new SlabItemBase(1906, <SlabItemModel>{
             "order": 1906,
-            "internalName": "DungEquipmentHats4",
-            "displayName": "The Crow Perch"
+            "internalName": "DungEquipmentHats1",
+            "displayName": "Grassy Brim"
         }),
         new SlabItemBase(1907, <SlabItemModel>{
             "order": 1907,
-            "internalName": "DungEquipmentShirt0",
-            "displayName": "White Tee"
+            "internalName": "DungEquipmentHats2",
+            "displayName": "Winter Brim"
         }),
         new SlabItemBase(1908, <SlabItemModel>{
             "order": 1908,
-            "internalName": "DungEquipmentShirt1",
-            "displayName": "Green Shirt"
+            "internalName": "DungEquipmentHats3",
+            "displayName": "Maize Brim"
         }),
         new SlabItemBase(1909, <SlabItemModel>{
             "order": 1909,
-            "internalName": "DungEquipmentShirt2",
-            "displayName": "Blue Stripe Tee"
+            "internalName": "DungEquipmentHats4",
+            "displayName": "The Crow Perch"
         }),
         new SlabItemBase(1910, <SlabItemModel>{
             "order": 1910,
-            "internalName": "DungEquipmentShirt3",
-            "displayName": "Purple Diagonal Striped Shirt"
+            "internalName": "DungEquipmentShirt0",
+            "displayName": "White Tee"
         }),
         new SlabItemBase(1911, <SlabItemModel>{
             "order": 1911,
-            "internalName": "DungEquipmentShirt4",
-            "displayName": "Solar Shirt"
+            "internalName": "DungEquipmentShirt1",
+            "displayName": "Green Shirt"
         }),
         new SlabItemBase(1912, <SlabItemModel>{
             "order": 1912,
-            "internalName": "DungEquipmentPants0",
-            "displayName": "Boring Jeans"
+            "internalName": "DungEquipmentShirt2",
+            "displayName": "Blue Stripe Tee"
         }),
         new SlabItemBase(1913, <SlabItemModel>{
             "order": 1913,
-            "internalName": "DungEquipmentPants1",
-            "displayName": "Camo Jeans"
+            "internalName": "DungEquipmentShirt3",
+            "displayName": "Purple Diagonal Striped Shirt"
         }),
         new SlabItemBase(1914, <SlabItemModel>{
             "order": 1914,
-            "internalName": "DungEquipmentPants2",
-            "displayName": "Sandblasted Jeans"
+            "internalName": "DungEquipmentShirt4",
+            "displayName": "Solar Shirt"
         }),
         new SlabItemBase(1915, <SlabItemModel>{
             "order": 1915,
-            "internalName": "DungEquipmentPants3",
-            "displayName": "Royale Jeans"
+            "internalName": "DungEquipmentPants0",
+            "displayName": "Boring Jeans"
         }),
         new SlabItemBase(1916, <SlabItemModel>{
             "order": 1916,
-            "internalName": "DungEquipmentPants4",
-            "displayName": "Pop Lock and Drop Jeans"
+            "internalName": "DungEquipmentPants1",
+            "displayName": "Camo Jeans"
         }),
         new SlabItemBase(1917, <SlabItemModel>{
             "order": 1917,
-            "internalName": "DungEquipmentShoes0",
-            "displayName": "Dull Flops"
+            "internalName": "DungEquipmentPants2",
+            "displayName": "Sandblasted Jeans"
         }),
         new SlabItemBase(1918, <SlabItemModel>{
             "order": 1918,
-            "internalName": "DungEquipmentShoes1",
-            "displayName": "Flap Flops"
+            "internalName": "DungEquipmentPants3",
+            "displayName": "Royale Jeans"
         }),
         new SlabItemBase(1919, <SlabItemModel>{
             "order": 1919,
-            "internalName": "DungEquipmentShoes2",
-            "displayName": "Floop Floops"
+            "internalName": "DungEquipmentPants4",
+            "displayName": "Pop Lock and Drop Jeans"
         }),
         new SlabItemBase(1920, <SlabItemModel>{
             "order": 1920,
-            "internalName": "DungEquipmentShoes3",
-            "displayName": "Fluppo Wuppos"
+            "internalName": "DungEquipmentShoes0",
+            "displayName": "Dull Flops"
         }),
         new SlabItemBase(1921, <SlabItemModel>{
             "order": 1921,
-            "internalName": "DungEquipmentShoes4",
-            "displayName": "Flipper Snapper Slipper Floppers"
+            "internalName": "DungEquipmentShoes1",
+            "displayName": "Flap Flops"
         }),
         new SlabItemBase(1922, <SlabItemModel>{
             "order": 1922,
-            "internalName": "DungEquipmentPendant0",
-            "displayName": "Quartz Pendant"
+            "internalName": "DungEquipmentShoes2",
+            "displayName": "Floop Floops"
         }),
         new SlabItemBase(1923, <SlabItemModel>{
             "order": 1923,
-            "internalName": "DungEquipmentPendant1",
-            "displayName": "Shruck Stone Pendant"
+            "internalName": "DungEquipmentShoes3",
+            "displayName": "Fluppo Wuppos"
         }),
         new SlabItemBase(1924, <SlabItemModel>{
             "order": 1924,
-            "internalName": "DungEquipmentPendant2",
-            "displayName": "Skydive Pendant"
+            "internalName": "DungEquipmentShoes4",
+            "displayName": "Flipper Snapper Slipper Floppers"
         }),
         new SlabItemBase(1925, <SlabItemModel>{
             "order": 1925,
-            "internalName": "DungEquipmentPendant3",
-            "displayName": "Maegatia Pendant"
+            "internalName": "DungEquipmentPendant0",
+            "displayName": "Quartz Pendant"
         }),
         new SlabItemBase(1926, <SlabItemModel>{
             "order": 1926,
-            "internalName": "DungEquipmentPendant4",
-            "displayName": "Lava Diamond Double Pendant"
+            "internalName": "DungEquipmentPendant1",
+            "displayName": "Shruck Stone Pendant"
         }),
         new SlabItemBase(1927, <SlabItemModel>{
             "order": 1927,
-            "internalName": "DungEquipmentRings0",
-            "displayName": "Silver Ring"
+            "internalName": "DungEquipmentPendant2",
+            "displayName": "Skydive Pendant"
         }),
         new SlabItemBase(1928, <SlabItemModel>{
             "order": 1928,
-            "internalName": "DungEquipmentRings1",
-            "displayName": "Booger Ring"
+            "internalName": "DungEquipmentPendant3",
+            "displayName": "Maegatia Pendant"
         }),
         new SlabItemBase(1929, <SlabItemModel>{
             "order": 1929,
-            "internalName": "DungEquipmentRings2",
-            "displayName": "Cold Fusion Rock Ring"
+            "internalName": "DungEquipmentPendant4",
+            "displayName": "Lava Diamond Double Pendant"
         }),
         new SlabItemBase(1930, <SlabItemModel>{
             "order": 1930,
-            "internalName": "DungEquipmentRings3",
-            "displayName": "Creeper Peeper Ring"
+            "internalName": "DungEquipmentRings0",
+            "displayName": "Silver Ring"
         }),
         new SlabItemBase(1931, <SlabItemModel>{
             "order": 1931,
+            "internalName": "DungEquipmentRings1",
+            "displayName": "Booger Ring"
+        }),
+        new SlabItemBase(1932, <SlabItemModel>{
+            "order": 1932,
+            "internalName": "DungEquipmentRings2",
+            "displayName": "Cold Fusion Rock Ring"
+        }),
+        new SlabItemBase(1933, <SlabItemModel>{
+            "order": 1933,
+            "internalName": "DungEquipmentRings3",
+            "displayName": "Creeper Peeper Ring"
+        }),
+        new SlabItemBase(1934, <SlabItemModel>{
+            "order": 1934,
             "internalName": "DungEquipmentRings4",
             "displayName": "Jewels of the Setting Sun"
         })    

@@ -4,5 +4,6 @@ export interface CompassUpgradeFillModel {
     index: number,
     bonus?: LevelCurveModel,
     dollar?: LevelCurveModel,
-    dollarReadsSave?: boolean
+    dollarReadsSave?: boolean,
+    shows?: string
 }

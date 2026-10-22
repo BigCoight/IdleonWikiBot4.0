@@ -1,0 +1,16 @@
+{
+  "kills": {
+    "skips": [
+      {"talent": 362, "chance": 0.5, "afk": "Pets", "seconds": 3}
+    ],
+    "spends": {
+      "Pets": [
+        "Territory[i][0]",
+        "OptionsListAccount[87]",
+        "Breeding[round(this._DN2 + 13)][this._DN3]",
+        "Breeding[round(this._DN2 + 22)][this._DN3]"
+      ]
+    },
+    "callers": ["ActorEvents_1._event_KILL"]
+  }
+}

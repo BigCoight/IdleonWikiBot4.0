@@ -18,22 +18,26 @@ export const initFountainUpgradeFillRepo = () => {
                 "x1": 50,
                 "x2": 100,
                 "round": ""
-            }
+            },
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(1, <FountainUpgradeFillModel>{
             "water": 0,
             "index": 9,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "what the fountain's bar needs"
         }),
         new FountainUpgradeFillBase(2, <FountainUpgradeFillModel>{
             "water": 0,
             "index": 10,
-            "curve": undefined
+            "curve": undefined,
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(3, <FountainUpgradeFillModel>{
             "water": 0,
             "index": 11,
-            "curve": undefined
+            "curve": undefined,
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(4, <FountainUpgradeFillModel>{
             "water": 0,
@@ -46,17 +50,20 @@ export const initFountainUpgradeFillRepo = () => {
                 "x1": 0,
                 "x2": 0,
                 "round": ""
-            }
+            },
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(5, <FountainUpgradeFillModel>{
             "water": 0,
             "index": 19,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's own save and screen figures"
         }),
         new FountainUpgradeFillBase(6, <FountainUpgradeFillModel>{
             "water": 1,
             "index": 8,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's royal chance"
         }),
         new FountainUpgradeFillBase(7, <FountainUpgradeFillModel>{
             "water": 1,
@@ -69,7 +76,8 @@ export const initFountainUpgradeFillRepo = () => {
                 "x1": 0,
                 "x2": 0,
                 "round": ""
-            }
+            },
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(8, <FountainUpgradeFillModel>{
             "water": 1,
@@ -82,32 +90,38 @@ export const initFountainUpgradeFillRepo = () => {
                 "x1": 0,
                 "x2": 0,
                 "round": ""
-            }
+            },
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(9, <FountainUpgradeFillModel>{
             "water": 1,
             "index": 19,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's own save and screen figures"
         }),
         new FountainUpgradeFillBase(10, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 2,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's own save and screen figures"
         }),
         new FountainUpgradeFillBase(11, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 3,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's own save and screen figures"
         }),
         new FountainUpgradeFillBase(12, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 4,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's own save and screen figures"
         }),
         new FountainUpgradeFillBase(13, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 8,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's lucky coin chance"
         }),
         new FountainUpgradeFillBase(14, <FountainUpgradeFillModel>{
             "water": 2,
@@ -120,17 +134,20 @@ export const initFountainUpgradeFillRepo = () => {
                 "x1": 0,
                 "x2": 0,
                 "round": ""
-            }
+            },
+            "shows": undefined
         }),
         new FountainUpgradeFillBase(15, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 11,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's duck multiplier"
         }),
         new FountainUpgradeFillBase(16, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 12,
-            "curve": undefined
+            "curve": undefined,
+            "shows": "the fountain's duck chance"
         })    
 ]
 }

@@ -10,7 +10,7 @@ export const initTesseractRulesRepo = () => {
             "prismaBase": 1000,
             "prismaGrowth": 1.27,
             "prismaMultBase": 2,
-            "prismaMultCap": 4,
+            "prismaMultCap": 5,
             "chargeStart": 200,
             "chargeFloor": 50,
             "chargeBonusCap": 100,

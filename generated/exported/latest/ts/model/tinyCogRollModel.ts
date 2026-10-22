@@ -3,7 +3,9 @@ export interface TinyCogRollModel {
     gridBonus: number,
     jellyBonus: number,
     climbs: number,
+    climbUnlock?: number,
     climbChance: number,
     kinds: number,
-    tierCap: number
+    tierCap: number,
+    capUnlock?: number
 }

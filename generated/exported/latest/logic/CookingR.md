@@ -236,8 +236,8 @@ return 10
     * (1 + save.Cooking[floor(t)][6] / 10)
     * (1 + Sailing("ArtifactBonus", 13, 0) / 100)
     * (
-        9 * Breeding("PetArenaCrucBonus", "0", 5, 0)
-        + 20 * Breeding("PetArenaCrucBonus", "0", 12, 0) + 1
+        9 * Breeding("PetArenaCrucBonus", "0", 5 = 10X COOKING SPEED, 0)
+        + 20 * Breeding("PetArenaCrucBonus", "0", 12 = 20X COOKING SPEED, 0) + 1
     )
     * (1 + Minehead("Button_Bonuses", 7, 0) / 100)
     * (1 + ArcadeBonus(28 = }x Cooking Speed) / 100)

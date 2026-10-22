@@ -832,8 +832,8 @@ return if save.OptionsListAccount[478] < 8 then 2
     * (1 + SushiStuff("RoG_BonusQTY", 20, 0) / 100)
     * (1 + Thingies("ClamWorkBonus", 11, 0))
     * (
-        30 * Breeding("PetArenaCrucBonus", "0", 3, 0)
-        + 50 * Breeding("PetArenaCrucBonus", "0", 8, 0) + 1
+        30 * Breeding("PetArenaCrucBonus", "0", 3 = 1.30X TOTAL SPELUNKING POW, 0)
+        + 50 * Breeding("PetArenaCrucBonus", "0", 8 = 1.50X TOTAL SPELUNKING POW, 0) + 1
     )
     * (1 + MenagerieStuff("BoostQTY", 22, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 38, 0) / 100)
@@ -1231,11 +1231,11 @@ max(
     * (
         1
         + (
-            RandomEvent("KillroyBonuses", 5, 0)
-            + ArcadeBonus(56 = +{% Spelunk XP multi)
+            ArcadeBonus(56 = +{% Spelunk XP multi)
             + Spelunk("ShopUpgBonus", 59, 0)
         ) / 100
     )
+    * max(1, RandomEvent("KillroyBonuses", 5, 0))
     * SkillStats("AllSkillxpMULTI")
     * (
         1

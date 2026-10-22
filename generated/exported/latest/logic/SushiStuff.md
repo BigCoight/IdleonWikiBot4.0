@@ -256,6 +256,7 @@ min(
 ```python
 (200 + SushiStuff("KnowledgeBonusTOT", 3, 0))
     * (1 + min(1, save.BundlesReceived.bon_v))
+    * (1 + 9 * Summoning("EventShopOwned", 66, 0))
     * (
         1
         + (
@@ -272,7 +273,7 @@ min(
     * (1 + save.Sushi[2][5] / 100)
 ```
 
-**Uses:** `SushiStuff`  
+**Uses:** `Summoning`, `SushiStuff`  
 **Reads:** `BundlesReceived`, `Sushi`  
 
 ### FuelCost
@@ -338,7 +339,7 @@ else:
 ```python
 max(
     0,
-    CustomLists.Research[35 = KnowledgeBonusSpecific][floor(CustomLists.Research[33][floor(t)])]
+    CustomLists.Research[35 = KnowledgeBonusSpecific][floor(CustomLists.Research[33 = SushiCategory][floor(t)])]
     * save.Sushi[7][floor(t)]
     * min(2, 1 + save.Sushi[5][floor(t)]) * (1 + t / 30)
 )
@@ -356,11 +357,11 @@ if cache.DNSM.KNWLG_sushtot is not set or i == -1:
     n = []
     cache.DNSM.KNWLG_sushtot = n
     i = 0
-    while i < len(CustomLists.Research[34]):
+    while i < len(CustomLists.Research[34 = SushiLabel]):
         i += 1
         cache.DNSM.KNWLG_sushtot.push(0)
     for n in range(round(SushiStuff("MaxTier", 0, 0) + 1)):
-        cache.DNSM.KNWLG_sushtot[floor(CustomLists.Research[33][n])] += SushiStuff("KnowledgeBonusSpecific", n, 0)
+        cache.DNSM.KNWLG_sushtot[floor(CustomLists.Research[33 = SushiCategory][n])] += SushiStuff("KnowledgeBonusSpecific", n, 0)
 return cache.DNSM.KNWLG_sushtot[floor(t)]
 ```
 

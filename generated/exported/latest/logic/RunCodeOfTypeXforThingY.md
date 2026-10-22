@@ -181,13 +181,13 @@ if RoyalG("ArmoryUpgBonus", 56, 0) >= 1 then 1 else 0
 **Inputs:** `t`
 
 ```python
-HolesInfo_entry = str(CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
-if t in str(HolesInfo_entry.split("|")[2]):
+JusticeCases_entry = str(CustomLists.HolesInfo[62 = JusticeCases][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
+if t in str(JusticeCases_entry.split("|")[2]):
     cache.DNSM.JusticeAcceptzDN = 0
-    for index in range(len(str(HolesInfo_entry.split("|")[2]).split("."))):
-        if t in str(str(HolesInfo_entry.split("|")[2]).split(".")[index]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(HolesInfo_entry.split("|")[2]).split(".")[index]), t, "")
-            if t in str(HolesInfo_entry.split("|")[4]):
+    for index in range(len(str(JusticeCases_entry.split("|")[2]).split("."))):
+        if t in str(str(JusticeCases_entry.split("|")[2]).split(".")[index]):
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(JusticeCases_entry.split("|")[2]).split(".")[index]), t, "")
+            if t in str(JusticeCases_entry.split("|")[4]):
                 cache.DNSM.JusticeAcceptzDN = round(
                     cache.DNSM.JusticeAcceptzDN
                     * ceil((save.PixelHelperActor[25].ActorEvents_670._GenINFO[131] + 1)
@@ -215,13 +215,13 @@ return 0
 **Inputs:** `t`
 
 ```python
-HolesInfo_entry = str(CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
-if t in str(HolesInfo_entry.split("|")[3]):
+JusticeCases_entry = str(CustomLists.HolesInfo[62 = JusticeCases][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
+if t in str(JusticeCases_entry.split("|")[3]):
     cache.DNSM.JusticeAcceptzDN = 0
-    for index in range(len(str(HolesInfo_entry.split("|")[3]).split("."))):
-        if t in str(str(HolesInfo_entry.split("|")[3]).split(".")[index]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(HolesInfo_entry.split("|")[3]).split(".")[index]), t, "")
-            if t in str(HolesInfo_entry.split("|")[4]):
+    for index in range(len(str(JusticeCases_entry.split("|")[3]).split("."))):
+        if t in str(str(JusticeCases_entry.split("|")[3]).split(".")[index]):
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(JusticeCases_entry.split("|")[3]).split(".")[index]), t, "")
+            if t in str(JusticeCases_entry.split("|")[4]):
                 cache.DNSM.JusticeAcceptzDN = round(
                     cache.DNSM.JusticeAcceptzDN
                     * ceil((save.PixelHelperActor[25].ActorEvents_670._GenINFO[131] + 1)

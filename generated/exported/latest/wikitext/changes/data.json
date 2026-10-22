@@ -1,0 +1,1794 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "old": "1.23b",
+ "new": "1.24",
+ "areas": [
+  {
+   "name": "World 1",
+   "systems": [
+    {
+     "name": "Anvil",
+     "tables": [
+      {
+       "name": "Recipe Source",
+       "changed": [
+        {
+         "name": "6:0",
+         "key": "6:0",
+         "fields": [
+          {
+           "label": "Sources 14",
+           "inside": [
+            {
+             "label": "Kind",
+             "after": "Monster"
+            },
+            {
+             "label": "Reference",
+             "after": "w7c3"
+            },
+            {
+             "label": "Chance",
+             "after": "8x10^-7"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "table": "Anvil Recipe Source",
+       "place": [
+        "World 1",
+        "Anvil"
+       ],
+       "repository": "AnvilRecipeSourceRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "World 2",
+   "systems": [
+    {
+     "name": "Killroy",
+     "subsystems": [
+      {
+       "name": "Skull Shop",
+       "tables": [
+        {
+         "name": "Shop",
+         "changed": [
+          {
+           "name": "17",
+           "key": "17",
+           "fields": [
+            {
+             "label": "Bonus",
+             "inside": [
+              {
+               "label": "Disagrees",
+               "before": "True",
+               "after": "False"
+              },
+              {
+               "label": "Readers",
+               "inside": [
+                {
+                 "label": "1",
+                 "inside": [
+                  {
+                   "label": "Cap applied",
+                   "before": "{{Numdisplay|1.018}}",
+                   "after": "{{Numdisplay|1.8}}"
+                  },
+                  {
+                   "label": "Example applied",
+                   "before": "{{Numdisplay|1.0132}}",
+                   "after": "{{Numdisplay|1.32}}"
+                  },
+                  {
+                   "label": "Reading",
+                   "before": "Disagrees",
+                   "after": "Agrees"
+                  },
+                  {
+                   "label": "Term",
+                   "before": "1 + v / 100",
+                   "after": "max(1, v)"
+                  }
+                 ]
+                },
+                {
+                 "label": "2",
+                 "inside": [
+                  {
+                   "label": "Cap applied",
+                   "before": "{{Numdisplay|0.018000000000000002}}",
+                   "after": "{{Numdisplay|1.8}}"
+                  },
+                  {
+                   "label": "Example applied",
+                   "before": "{{Numdisplay|0.0132}}",
+                   "after": "{{Numdisplay|1.32}}"
+                  },
+                  {
+                   "label": "Reading",
+                   "before": "Disagrees",
+                   "after": "Agrees"
+                  },
+                  {
+                   "label": "Sum",
+                   "before": "percent",
+                   "after": "none"
+                  },
+                  {
+                   "label": "Term",
+                   "before": "v",
+                   "after": "max(1, v)"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "table": "Killroy Skull Shop",
+         "place": [
+          "World 2",
+          "Killroy",
+          "Skull Shop"
+         ],
+         "repository": "KillroySkullShopRepo"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "World 7",
+   "systems": [
+    {
+     "name": "Luminous Menagerie",
+     "tables": [
+      {
+       "name": "Unlock",
+       "changed": [
+        {
+         "name": "Unlock the Pink Jellyfish within the Menagerie",
+         "key": "3",
+         "picture": "Menagerie Unlock 4.png",
+         "fields": [
+          {
+           "label": "Text",
+           "before": "Unlock the Purple Jellyfish within the Menagerie",
+           "after": "Unlock the Pink Jellyfish within the Menagerie"
+          }
+         ]
+        }
+       ],
+       "table": "Menagerie Unlock",
+       "place": [
+        "World 7",
+        "Luminous Menagerie"
+       ],
+       "repository": "MenagerieUnlockRepo"
+      }
+     ]
+    },
+    {
+     "name": "Minehead",
+     "tables": [
+      {
+       "name": "Opponent",
+       "changed": [
+        {
+         "name": "Raspberryhead",
+         "key": "21",
+         "fields": [
+          {
+           "label": "Name",
+           "before": "Brainhead",
+           "after": "Raspberryhead"
+          }
+         ]
+        }
+       ],
+       "table": "Minehead Opponent",
+       "place": [
+        "World 7",
+        "Minehead"
+       ],
+       "repository": "MineheadOpponent"
+      }
+     ]
+    },
+    {
+     "name": "Sushi Station",
+     "tables": [
+      {
+       "name": "Upgrade",
+       "changed": [
+        {
+         "name": "Superior Sushi Skillz",
+         "key": "Superior Sushi Skillz",
+         "picture": "SushiUpg6.png",
+         "fields": [
+          {
+           "label": "Max level",
+           "before": "{{Numdisplay|35}}",
+           "after": "{{Numdisplay|45}}"
+          }
+         ]
+        }
+       ],
+       "table": "Sushi Station Upgrade",
+       "place": [
+        "World 7",
+        "Sushi Station"
+       ],
+       "repository": "SushiStationUpgradeRepo"
+      }
+     ]
+    },
+    {
+     "name": "Tesseract",
+     "tables": [
+      {
+       "name": "Rules",
+       "changed": [
+        {
+         "name": "tesseract",
+         "key": "tesseract",
+         "picture": "Tesseract.png",
+         "fields": [
+          {
+           "label": "Prisma mult cap",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|5}}"
+          }
+         ]
+        }
+       ],
+       "table": "Tesseract Rules",
+       "place": [
+        "World 7",
+        "Tesseract"
+       ],
+       "repository": "TesseractRulesRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Items",
+   "systems": [
+    {
+     "name": "Items",
+     "tables": [
+      {
+       "name": "Item",
+       "changed": [
+        {
+         "name": "{{ItemDisplay|Engineer Helmet}}",
+         "key": "EquipmentHats73",
+         "fields": [
+          {
+           "label": "Display name",
+           "before": "Real Civil Engineer Helmet",
+           "after": "Engineer Helmet"
+          },
+          {
+           "label": "Misc1",
+           "before": "100% Fellow Engineer",
+           "after": "100% Orange"
+          }
+         ]
+        }
+       ],
+       "table": "Item",
+       "place": [
+        "Items",
+        "Items"
+       ],
+       "repository": "ItemRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cards",
+   "systems": [
+    {
+     "name": "Cards",
+     "tables": [
+      {
+       "name": "Card",
+       "changed": [
+        {
+         "name": "{{ItemDisplay|Halloween Pumpkin Card}}",
+         "key": "Y18",
+         "fields": [
+          {
+           "label": "Display name",
+           "before": "Falloween Pumpkin Card",
+           "after": "Halloween Pumpkin Card"
+          }
+         ]
+        }
+       ],
+       "new": [
+        {
+         "name": "{{ItemDisplay|Halloween Grave Card}}",
+         "key": "Y25",
+         "fields": [
+          {
+           "label": "Tier requirement",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Effect",
+           "after": "+{1 per level}% Total Damage (Passive)"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ],
+       "table": "Card",
+       "place": [
+        "Cards",
+        "Cards"
+       ],
+       "repository": "CardRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Enemies",
+   "systems": [
+    {
+     "name": "Enemies",
+     "tables": [
+      {
+       "name": "Enemy",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Halloween Pumpkin}}",
+         "key": "fallEvent1",
+         "fields": [
+          {
+           "label": "Display name",
+           "before": "Falloween Pumpkin",
+           "after": "Halloween Pumpkin"
+          },
+          {
+           "label": "Name",
+           "before": "Falloween Pumpkin",
+           "after": "Halloween Pumpkin"
+          },
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Display name",
+             "before": "Falloween Pumpkin",
+             "after": "Halloween Pumpkin"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "new": [
+        {
+         "name": "{{MonsterDisplay|Guppy}}",
+         "key": "w7c3",
+         "fields": [
+          {
+           "label": "Afk type",
+           "after": "FIGHTING"
+          },
+          {
+           "label": "Respawn time",
+           "after": "{{Numdisplay|45}}"
+          },
+          {
+           "label": "Monster hp total",
+           "after": "{{Numdisplay|2000000000000000000000000000000000000}}"
+          },
+          {
+           "label": "Type",
+           "after": "Monster"
+          },
+          {
+           "label": "Exp given",
+           "after": "{{Numdisplay|35000000000000}}"
+          },
+          {
+           "label": "Defence",
+           "after": "{{Numdisplay|2500000}}"
+          },
+          {
+           "label": "Move speed",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Damages",
+           "after": "{{Numdisplay|600000}}"
+          },
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "1",
+             "after": "{{Coindisplay|5000000000}} ({{Chancedisplay|0.5}})"
+            },
+            {
+             "label": "2",
+             "after": "{{ItemDisplay|Frog Leg}} ({{Chancedisplay|0.01}})"
+            },
+            {
+             "label": "3",
+             "after": "{{ItemDisplay|Magni Pufferfin Card}} ({{Chancedisplay|0.0000001}})"
+            },
+            {
+             "label": "4",
+             "after": "{{ItemDisplay|Gilded Coral}} ({{Chancedisplay|0.000000004}})"
+            },
+            {
+             "label": "5",
+             "after": "{{ItemDisplay|Prehistoric Battlehair}} Recipe ({{Chancedisplay|0.0000008}})"
+            },
+            {
+             "label": "6",
+             "after": "DropTable34 ({{Chancedisplay|0.001}})"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Halloween Grave}}",
+         "key": "fallEvent2",
+         "fields": [
+          {
+           "label": "Afk type",
+           "after": "FIGHTING"
+          },
+          {
+           "label": "Respawn time",
+           "after": "{{Numdisplay|86400}}"
+          },
+          {
+           "label": "Monster hp total",
+           "after": "{{Numdisplay|750000}}"
+          },
+          {
+           "label": "Type",
+           "after": "Monster"
+          },
+          {
+           "label": "Special type",
+           "after": "a"
+          },
+          {
+           "label": "Exp given",
+           "after": "{{Numdisplay|12000}}"
+          },
+          {
+           "label": "Defence",
+           "after": "{{Numdisplay|600}}"
+          },
+          {
+           "label": "Move speed",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Damages",
+           "after": "{{Numdisplay|1000}}"
+          },
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "1",
+             "after": "{{Coindisplay|69}} ({{Chancedisplay|0.5}})"
+            },
+            {
+             "label": "2",
+             "after": "{{ItemDisplay|Meaning of Giftmas Card}}"
+            },
+            {
+             "label": "3",
+             "after": "{{ItemDisplay|Gem}} ({{Chancedisplay|0.2}})"
+            },
+            {
+             "label": "4",
+             "after": "{{ItemDisplay|Witch Hat (Halloween 2026)}} ({{Chancedisplay|0.001}})"
+            },
+            {
+             "label": "5",
+             "after": "{{ItemDisplay|Stiltmole Mask}} ({{Chancedisplay|0.001}})"
+            },
+            {
+             "label": "6",
+             "after": "{{ItemDisplay|Bedsheet with Holes}} ({{Chancedisplay|0.001}})"
+            },
+            {
+             "label": "7",
+             "after": "{{ItemDisplay|Glublin Mask}} ({{Chancedisplay|0.001}})"
+            },
+            {
+             "label": "8",
+             "after": "{{ItemDisplay|Bloque Mask}} ({{Chancedisplay|0.001}})"
+            },
+            {
+             "label": "9",
+             "after": "{{ItemDisplay|Carrotman Mask}} ({{Chancedisplay|0.001}})"
+            },
+            {
+             "label": "10",
+             "after": "{{ItemDisplay|Halloween Pumpkin (Hat)}} ({{Chancedisplay|0.0005}})"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "NPCs",
+   "systems": [
+    {
+     "name": "NPCs",
+     "tables": [
+      {
+       "name": "Dialogue Line",
+       "changed": [
+        {
+         "name": "Lava_Flame2:ActorEvents_670._event_:1",
+         "key": "Lava_Flame2:ActorEvents_670._event_:1",
+         "fields": [
+          {
+           "label": "Text",
+           "before": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though...",
+           "after": "More Item space, nice. Re enter town for those to take effect."
+          }
+         ]
+        }
+       ],
+       "new": [
+        {
+         "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
+         "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
+         "fields": [
+          {
+           "label": "Speaker",
+           "after": "Lava Flame2"
+          },
+          {
+           "label": "Group",
+           "after": "ActorEvents 38. customEvent OpenEventBox"
+          },
+          {
+           "label": "Text",
+           "after": "BOO! Happy Halloween! Open 500 more Treats, and you're guaranteed the new Purle Witch Hat!"
+          }
+         ]
+        },
+        {
+         "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3",
+         "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3",
+         "fields": [
+          {
+           "label": "Speaker",
+           "after": "Lava Flame2"
+          },
+          {
+           "label": "Group",
+           "after": "ActorEvents 38. customEvent OpenEventBox"
+          },
+          {
+           "label": "Text",
+           "after": "That's 500 treats opened! Here's your Witch Hat!"
+          }
+         ]
+        }
+       ],
+       "table": "Dialogue Line",
+       "place": [
+        "NPCs",
+        "NPCs"
+       ],
+       "repository": "DialogueLineRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Events",
+   "systems": [
+    {
+     "name": "Events",
+     "tables": [
+      {
+       "name": "Box Drop",
+       "changed": [
+        {
+         "name": "drop",
+         "key": "drop",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Cropfall Basket}}",
+           "after": "{{ItemDisplay|Halloween Treat}}"
+          },
+          {
+           "label": "One in",
+           "before": "Math.max(3,3+Math.round(2*Math.floor(c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])/25)+20*Math.floor(c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])/300)))",
+           "after": "Math.max(3,3+Math.round(2*Math.floor(Math.min(1e4,c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0]))/25)+20*Math.floor(Math.min(1e4,c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0]))/200)))"
+          },
+          {
+           "label": "One in level cap",
+           "after": "{{Numdisplay|10000}}"
+          },
+          {
+           "label": "Tokens 3",
+           "inside": [
+            {
+             "label": "Sets",
+             "inside": [
+              {
+               "label": "605",
+               "before": "(no such field)",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "615",
+               "before": "{{Numdisplay|1}}",
+               "after": "(no such field)"
+              }
+             ]
+            },
+            {
+             "label": "Unless",
+             "before": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[615]",
+             "after": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[605]"
+            }
+           ]
+          },
+          {
+           "label": "One in steps 2",
+           "inside": [
+            {
+             "label": "Per levels",
+             "before": "{{Numdisplay|300}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "table": "Event Box Drop",
+       "place": [
+        "Events",
+        "Events"
+       ],
+       "repository": "EventBoxDropRepo"
+      },
+      {
+       "name": "Box Table",
+       "changed": [
+        {
+         "name": "Halloween Treat",
+         "key": "Quest79",
+         "picture": "Halloween Treat.png",
+         "fields": [
+          {
+           "label": "Milestones 1",
+           "inside": [
+            {
+             "label": "Items 1",
+             "before": "{{ItemDisplay|Falloween Nametag}}",
+             "after": "{{ItemDisplay|Witch Hat (Halloween 2026)}}"
+            }
+           ]
+          },
+          {
+           "label": "Rows",
+           "inside": [
+            {
+             "label": "By count",
+             "inside": [
+              {
+               "label": "1",
+               "before": "{\"counts\": [{\"start\": 1, \"after\": null, \"to\": 400}], \"amount\": {\"quantity\": null, \"low\": 8, \"high\": 10}}",
+               "after": "{\"counts\": [{\"start\": 1, \"after\": null, \"to\": 250}], \"amount\": {\"quantity\": null, \"low\": 15, \"high\": 20}}"
+              },
+              {
+               "label": "2",
+               "before": "{\"counts\": [{\"start\": 401, \"after\": null, \"to\": 499}], \"amount\": {\"quantity\": null, \"low\": 3, \"high\": 5}}",
+               "after": "{\"counts\": [{\"start\": 251, \"after\": null, \"to\": 499}], \"amount\": {\"quantity\": null, \"low\": 4, \"high\": 6}}"
+              }
+             ]
+            },
+            {
+             "label": "15",
+             "inside": [
+              {
+               "label": "Chance",
+               "before": "0.0007070707070706382",
+               "after": "0.0010101010101009526"
+              },
+              {
+               "label": "Items 1",
+               "before": "{{ItemDisplay|Smitty's Bubble Blowing Hat}}",
+               "after": "{{ItemDisplay|Stiltmole Mask}}"
+              }
+             ]
+            },
+            {
+             "label": "16",
+             "inside": [
+              {
+               "label": "Items",
+               "before": "1) EquipmentHats32"
+              },
+              {
+               "label": "Chance",
+               "before": "0.0007070707070707817"
+              },
+              {
+               "label": "Quantity",
+               "before": "{{Numdisplay|1}}"
+              }
+             ]
+            },
+            {
+             "label": "17",
+             "inside": [
+              {
+               "label": "Chance",
+               "before": "0.0030303030303030017",
+               "after": "0.0010101010101010962"
+              },
+              {
+               "label": "Items",
+               "inside": [
+                {
+                 "label": "1",
+                 "before": "{{ItemDisplay|Carrotman Mask}}"
+                },
+                {
+                 "label": "3",
+                 "before": "{{ItemDisplay|Bloque Mask}}"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "18",
+             "inside": [
+              {
+               "label": "Chance",
+               "before": "0.14202020202020205",
+               "after": "0.0010101010101009526"
+              },
+              {
+               "label": "Items 1",
+               "before": "{{ItemDisplay|Small Experience Balloon}}",
+               "after": "{{ItemDisplay|Carrotman Mask}}"
+              }
+             ]
+            },
+            {
+             "label": "19",
+             "inside": [
+              {
+               "label": "Chance",
+               "before": "0.06060606060606061",
+               "after": "0.0010101010101010962"
+              },
+              {
+               "label": "Items 1",
+               "before": "{{ItemDisplay|Medium Experience Balloon}}",
+               "after": "{{ItemDisplay|Bloque Mask}}"
+              }
+             ]
+            },
+            {
+             "label": "20",
+             "inside": [
+              {
+               "label": "Chance",
+               "before": "0.020202020202020204",
+               "after": "0.0005050505050504763"
+              },
+              {
+               "label": "Items 1",
+               "before": "{{ItemDisplay|Large Experience Balloon}}",
+               "after": "{{ItemDisplay|Halloween Pumpkin (Hat)}}"
+              }
+             ]
+            },
+            {
+             "label": "21",
+             "inside": [
+              {
+               "label": "Items",
+               "after": "1) CardsY25"
+              },
+              {
+               "label": "Chance",
+               "after": "0.10151515151515149"
+              },
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|1}}"
+              }
+             ]
+            },
+            {
+             "label": "22",
+             "inside": [
+              {
+               "label": "Items",
+               "after": "1) ExpBalloon1"
+              },
+              {
+               "label": "Chance",
+               "after": "0.10101010101010101"
+              },
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|1}}"
+              }
+             ]
+            },
+            {
+             "label": "23",
+             "inside": [
+              {
+               "label": "Items",
+               "after": "1) ExpBalloon2"
+              },
+              {
+               "label": "Chance",
+               "after": "0.010101010101010102"
+              },
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|1}}"
+              }
+             ]
+            },
+            {
+             "label": "24",
+             "inside": [
+              {
+               "label": "Items",
+               "after": "1) ExpBalloon3"
+              },
+              {
+               "label": "Chance",
+               "after": "0.010101010101010102"
+              },
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|1}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "table": "Event Box Table",
+       "place": [
+        "Events",
+        "Events"
+       ],
+       "repository": "EventBoxTableRepo"
+      },
+      {
+       "name": "Shop Lineup",
+       "changed": [
+        {
+         "name": "0",
+         "key": "0",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|10}}",
+           "after": "{{Numdisplay|56}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Storage Chest",
+           "after": "Big Clot"
+          }
+         ]
+        },
+        {
+         "name": "1",
+         "key": "1",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|7}}",
+           "after": "{{Numdisplay|59}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Gilded Vote Button",
+           "after": "Smol Pouch"
+          }
+         ]
+        },
+        {
+         "name": "2",
+         "key": "2",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|53}}",
+           "after": "{{Numdisplay|62}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Dough Roller",
+           "after": "Extra Lumi"
+          }
+         ]
+        },
+        {
+         "name": "3",
+         "key": "3",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|30}}",
+           "after": "{{Numdisplay|64}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "King of the Rack",
+           "after": "Graduate Thesis"
+          }
+         ]
+        },
+        {
+         "name": "4",
+         "key": "4",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|19}}",
+           "after": "{{Numdisplay|57}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Smiley Statue",
+           "after": "Ivory Locket"
+          }
+         ]
+        },
+        {
+         "name": "5",
+         "key": "5",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|13}}",
+           "after": "{{Numdisplay|60}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Ribbon Connoisseur",
+           "after": "A North Star"
+          }
+         ]
+        },
+        {
+         "name": "6",
+         "key": "6",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|55}}",
+           "after": "{{Numdisplay|61}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Boat Discount",
+           "after": "Organic Label"
+          }
+         ]
+        },
+        {
+         "name": "7",
+         "key": "7",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|37}}",
+           "after": "{{Numdisplay|65}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Rift Guy Sticker",
+           "after": "Gilded Awnings"
+          }
+         ]
+        },
+        {
+         "name": "8",
+         "key": "8",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|51}}",
+           "after": "{{Numdisplay|40}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Elegant Ribbons",
+           "after": "Glimbo VIP Pass"
+          }
+         ]
+        },
+        {
+         "name": "9",
+         "key": "9",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|43}}",
+           "after": "{{Numdisplay|63}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Magnate Exotica",
+           "after": "Menagerie Shell"
+          }
+         ]
+        },
+        {
+         "name": "10",
+         "key": "10",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|54}}",
+           "after": "{{Numdisplay|66}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Bejeweled Ladle",
+           "after": "Full Kitchen Simmer"
+          }
+         ]
+        },
+        {
+         "name": "11",
+         "key": "11",
+         "fields": [
+          {
+           "label": "Upgrade index",
+           "before": "{{Numdisplay|52}}",
+           "after": "{{Numdisplay|67}}"
+          },
+          {
+           "label": "Upgrade",
+           "before": "Fishmaxxing",
+           "after": "Slot of Friendship"
+          }
+         ]
+        }
+       ],
+       "table": "Event Shop Lineup",
+       "place": [
+        "Events",
+        "Events"
+       ],
+       "repository": "EventShopLineupRepo"
+      }
+     ]
+    },
+    {
+     "name": "Event Shop",
+     "tables": [
+      {
+       "name": "Upgrade",
+       "changed": [
+        {
+         "name": "Glimbo VIP Pass",
+         "key": "Glimbo VIP Pass",
+         "picture": "Glimbo VIP Pass.png",
+         "fields": [
+          {
+           "label": "Price",
+           "before": "{{Numdisplay|199}}",
+           "after": "{{Numdisplay|210}}"
+          }
+         ]
+        }
+       ],
+       "new": [
+        {
+         "name": "Big Clot",
+         "key": "Big Clot",
+         "picture": "Big Clot.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|56}}"
+          },
+          {
+           "label": "Description",
+           "after": "Earn 2x more currency from World 7's Jelly Operator"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|30}}"
+          }
+         ]
+        },
+        {
+         "name": "Ivory Locket",
+         "key": "Ivory Locket",
+         "picture": "Ivory Locket.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|57}}"
+          },
+          {
+           "label": "Description",
+           "after": "+3 Slot Unlocks for Jelly Operator"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        },
+        {
+         "name": "Meatmaxxing",
+         "key": "Meatmaxxing",
+         "picture": "Meatmaxxing.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|58}}"
+          },
+          {
+           "label": "Description",
+           "after": "3x Fish and 50% cheaper upgrades for Bubba!"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|250}}"
+          }
+         ]
+        },
+        {
+         "name": "Smol Pouch",
+         "key": "Smol Pouch",
+         "picture": "Smol Pouch.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|59}}"
+          },
+          {
+           "label": "Description",
+           "after": "Get +2 Inventory slots for your Items Backpack"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|25}}"
+          }
+         ]
+        },
+        {
+         "name": "A North Star",
+         "key": "A North Star",
+         "picture": "A North Star.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|60}}"
+          },
+          {
+           "label": "Description",
+           "after": "+1 Black Star to use in the Gaming Palette"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|60}}"
+          }
+         ]
+        },
+        {
+         "name": "Organic Label",
+         "key": "Organic Label",
+         "picture": "Organic Label.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|61}}"
+          },
+          {
+           "label": "Description",
+           "after": "+5 uses, doubles your choice of Exotic Market upgrade!"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|90}}"
+          }
+         ]
+        },
+        {
+         "name": "Extra Lumi",
+         "key": "Extra Lumi",
+         "picture": "Extra Lumi.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|62}}"
+          },
+          {
+           "label": "Description",
+           "after": "+50% Lumi Gains for the Menagerie in World 7"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|50}}"
+          }
+         ]
+        },
+        {
+         "name": "Menagerie Shell",
+         "key": "Menagerie Shell",
+         "picture": "Menagerie Shell.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|63}}"
+          },
+          {
+           "label": "Description",
+           "after": "Instantly get +5 Shells for the Luminous Menagerie"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|250}}"
+          }
+         ]
+        },
+        {
+         "name": "Graduate Thesis",
+         "key": "Graduate Thesis",
+         "picture": "Graduate Thesis.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|64}}"
+          },
+          {
+           "label": "Description",
+           "after": "Get +1 Research PTS"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|15}}"
+          }
+         ]
+        },
+        {
+         "name": "Gilded Awnings",
+         "key": "Gilded Awnings",
+         "picture": "Gilded Awnings.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|65}}"
+          },
+          {
+           "label": "Description",
+           "after": "+25 Max LV for most of the Upgrade Vault"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|120}}"
+          }
+         ]
+        },
+        {
+         "name": "Full Kitchen Simmer",
+         "key": "Full Kitchen Simmer",
+         "picture": "Full Kitchen Simmer.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|66}}"
+          },
+          {
+           "label": "Description",
+           "after": "10x Max Fuel Capacity for the Sushi Station"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|190}}"
+          }
+         ]
+        },
+        {
+         "name": "Slot of Friendship",
+         "key": "Slot of Friendship",
+         "picture": "Slot of Friendship.png",
+         "fields": [
+          {
+           "label": "Index",
+           "after": "{{Numdisplay|67}}"
+          },
+          {
+           "label": "Description",
+           "after": "Adds +1 more slot for your Friend Bonuses"
+          },
+          {
+           "label": "Price",
+           "after": "{{Numdisplay|200}}"
+          }
+         ]
+        }
+       ],
+       "table": "Event Shop Upgrade",
+       "place": [
+        "Events",
+        "Event Shop"
+       ],
+       "repository": "EventShopUpgradeRepo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Account",
+   "systems": [
+    {
+     "name": "Gem Shop",
+     "tables": [
+      {
+       "name": "Item",
+       "changed": [
+        {
+         "name": "LEGEND TIER RIBBON",
+         "key": "Usables/Limited Specials/1",
+         "picture": "Legend Tier Ribbon.png",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Stamina Battery}}",
+           "after": "RibbonBig16"
+          },
+          {
+           "label": "Shop name",
+           "before": "STAMINA BATTERY",
+           "after": "LEGEND TIER RIBBON"
+          },
+          {
+           "label": "Description",
+           "before": "FREEBIES! GET YOUR FREEBIES HERE! I think they're AA, more maybe AAA, but who cares they're basically freeeeeee!!!!!",
+           "after": "30% OFF!!! Gives you a random ribbon for your Ribbon Shelf in World 4! 35% chance for Tier 13, 30% for Tier 14, 20% for Tier 15, 10% for Tier 16, and 5% for Tier 17!"
+          },
+          {
+           "label": "Cost",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|690}}"
+          },
+          {
+           "label": "Max purchases",
+           "before": "{{Numdisplay|2}}",
+           "after": "{{Numdisplay|20}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|0}}"
+          }
+         ]
+        },
+        {
+         "name": "MEGAFEATHER NAMETAG",
+         "key": "Usables/Limited Specials/2",
+         "picture": "Megafeather Nametag.png",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Timeless Nametag}}",
+           "after": "{{ItemDisplay|Megafeather Nametag}}"
+          },
+          {
+           "label": "Shop name",
+           "before": "TIMELESS NAMETAG",
+           "after": "MEGAFEATHER NAMETAG"
+          },
+          {
+           "label": "Description",
+           "before": "40% Damage Multi nametag! Great for the gallery and oh so very rare, good luck finding these elsewhere!",
+           "after": "Equip this nametag to make your nameplate under your character look cooler! Also comes with a nifty 1.20x Damage Multi!"
+          },
+          {
+           "label": "Cost",
+           "before": "{{Numdisplay|2950}}",
+           "after": "{{Numdisplay|1900}}"
+          }
+         ]
+        },
+        {
+         "name": "6 STAR CARDIFIER",
+         "key": "Usables/Limited Specials/3",
+         "picture": "6 Star Cardifier.png",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Half Finished Research Papers}}",
+           "after": "GemQ19"
+          },
+          {
+           "label": "Shop name",
+           "before": "RESEARCH PAPERS",
+           "after": "6 STAR CARDIFIER"
+          },
+          {
+           "label": "Description",
+           "before": "30% OFF NORMAL PRICE! Use these to instantly get 2 hours of Research gains! That includes research EXP, Minehead currency, and even Sushi Bucks!",
+           "after": "FREEBIE!! Use this on a 5 star card to upgrade it to 6 stars! You get to choose which card gets upgraded, use in the Codex."
+          },
+          {
+           "label": "Cost",
+           "before": "{{Numdisplay|270}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Max purchases",
+           "before": "{{Numdisplay|50}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|0}}"
+          }
+         ]
+        },
+        {
+         "name": "6 STAR CARDIFIER",
+         "key": "Usables/Limited Specials/4",
+         "picture": "6 Star Cardifier.png",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Diamond Horns}}",
+           "after": "GemQ19"
+          },
+          {
+           "label": "Shop name",
+           "before": "DIAMOND HORNS",
+           "after": "6 STAR CARDIFIER"
+          },
+          {
+           "label": "Description",
+           "before": "It used to be the most expensive item in the gemshop... it still is, but it used to be as well... NOTE:This item has no special stats, it's just for looks.",
+           "after": "Use this on a 5 star card to upgrade it to 6 stars! You get to choose which card gets upgraded, no randomness involved! Use these in Codex."
+          },
+          {
+           "label": "Cost",
+           "before": "{{Numdisplay|3000}}",
+           "after": "{{Numdisplay|880}}"
+          },
+          {
+           "label": "Max purchases",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|0}}"
+          }
+         ]
+        },
+        {
+         "name": "WORLD 3 KILL RING",
+         "key": "Usables/Limited Specials/5",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Tundra Killer Ring}}",
+           "after": "Blank"
+          }
+         ]
+        },
+        {
+         "name": "WORLD 4 KILL RING",
+         "key": "Usables/Limited Specials/6",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Nebula Killer Ring}}",
+           "after": "Blank"
+          }
+         ]
+        },
+        {
+         "name": "WORLD 5 KILL RING",
+         "key": "Usables/Limited Specials/7",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Magma Killer Ring}}",
+           "after": "Blank"
+          }
+         ]
+        },
+        {
+         "name": "WORLD 6 KILLS RING",
+         "key": "Usables/Limited Specials/8",
+         "picture": "World 6 Kills Ring.png",
+         "fields": [
+          {
+           "label": "Item",
+           "before": "{{ItemDisplay|Spirit Killer Ring}}",
+           "after": "Blank"
+          }
+         ]
+        }
+       ],
+       "table": "Gem Shop Item",
+       "place": [
+        "Account",
+        "Gem Shop"
+       ],
+       "repository": "GemShopItemRepo"
+      }
+     ]
+    },
+    {
+     "name": "Pets",
+     "tables": [
+      {
+       "name": "Companion",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Koi Fish}}",
+         "key": "w7b1b",
+         "fields": [
+          {
+           "label": "Second description",
+           "before": "200x Gaming Bits gained (World 5 feature)",
+           "after": "500x Gaming Bits gained (World 5 feature)"
+          },
+          {
+           "label": "Second bonus",
+           "before": "{{Numdisplay|199}}",
+           "after": "{{Numdisplay|499}}"
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Neonscale}}",
+         "key": "w7b6b",
+         "fields": [
+          {
+           "label": "Upgrade cost",
+           "before": "{{Numdisplay|3900}}",
+           "after": "{{Numdisplay|3100}}"
+          },
+          {
+           "label": "Second description",
+           "before": "{1 new Research Shape, and a new 1.15x Research EXP multi",
+           "after": "{1 Research Shape, and a new 1.50x Research EXP multi"
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Pirate Deckhand}}",
+         "key": "w7b11",
+         "fields": [
+          {
+           "label": "Upgrade cost",
+           "before": "{{Numdisplay|4100}}",
+           "after": "{{Numdisplay|3750}}"
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Maccie}}",
+         "key": "w5a2",
+         "fields": [
+          {
+           "label": "Description",
+           "after": "{30% Lumi Hourly Gains for the Luminous Menagerie"
+          },
+          {
+           "label": "Bonus",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Tournament power",
+           "before": "{{Numdisplay|100}}",
+           "after": "{{Numdisplay|160}}"
+          },
+          {
+           "label": "Upgrade cost",
+           "after": "{{Numdisplay|4250}}"
+          },
+          {
+           "label": "Tournament power plus",
+           "after": "{{Numdisplay|250}}"
+          },
+          {
+           "label": "Second description",
+           "after": "+80% Lumi Hourly Gains for the Luminous Menagerie"
+          },
+          {
+           "label": "Second bonus",
+           "after": "{{Numdisplay|80}}"
+          },
+          {
+           "label": "Pool",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Group",
+           "after": "Exclusive Pets"
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Glowfish}}",
+         "key": "w7b8",
+         "fields": [
+          {
+           "label": "Description",
+           "before": "Both +200 and 1.20x Max Stamina for Spelunking!",
+           "after": "Both {200 and 1.20x Max Stamina for Spelunking!"
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Ancientfish}}",
+         "key": "w7b9",
+         "fields": [
+          {
+           "label": "Description",
+           "after": "{1 Minehead Doubler, {1 Sushi Doubler, and {1 Jelly Operator Doubler"
+          },
+          {
+           "label": "Second description",
+           "after": "{2 Minehead Doublers, {2 Sushi Doublers, and {2 Jelly Operator Doublers"
+          },
+          {
+           "label": "Second bonus",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|2}}"
+          }
+         ]
+        },
+        {
+         "name": "{{MonsterDisplay|Pipsqueak}}",
+         "key": "r0d",
+         "fields": [
+          {
+           "label": "Description",
+           "before": "The lord of amber herself is keeping her bonus a secret... for now...",
+           "after": "Get +2 Omnijade. Each one now gives +2 LVs daily without raising cost."
+          },
+          {
+           "label": "Bonus",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Second description",
+           "before": "Bonus still unknown... for now...",
+           "after": "Get +3 Omnijade. Each now gives +3 LVs daily without raising cost."
+          },
+          {
+           "label": "Second bonus",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|3}}"
+          }
+         ]
+        }
+       ],
+       "new": [
+        {
+         "name": "{{MonsterDisplay|Guppy}}",
+         "key": "w7c3",
+         "fields": [
+          {
+           "label": "Description",
+           "after": "Guppy got memory of goldfish... Guppy forgot what his bonus is, for now..."
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Recycle crystals",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Tournament power",
+           "after": "{{Numdisplay|480}}"
+          },
+          {
+           "label": "Upgrade cost",
+           "after": "{{Numdisplay|7200}}"
+          },
+          {
+           "label": "Tournament power plus",
+           "after": "{{Numdisplay|650}}"
+          },
+          {
+           "label": "Second description",
+           "after": "Bonus still unknown... for now..."
+          },
+          {
+           "label": "Second bonus",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Pool",
+           "after": "{{Numdisplay|4}}"
+          }
+         ]
+        }
+       ],
+       "table": "Companion",
+       "place": [
+        "Account",
+        "Pets"
+       ],
+       "repository": "CompanionRepo"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -145,7 +145,7 @@ if t == -1:
         elif "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[index][13]
             and Sailing_entry == 6:
             cache.DNSM.SailzArtiBonusL[index] = 6 * cache.DNSM.SailzArtiBonusL[index]
-        elif "The_artifact's_main_bonus_is_seventupled!" == CustomLists.ArtifactInfo[index][13]
+        elif "The_artifact's_main_bonus_is_seventupled!" == CustomLists.ArtifactInfo[index][15]
             and Sailing_entry == 7:
             cache.DNSM.SailzArtiBonusL[index] = 7 * cache.DNSM.SailzArtiBonusL[index]
 if t == 25 and save.Sailing[3][25] != 0:
@@ -172,7 +172,7 @@ if t == 25 and save.Sailing[3][25] != 0:
     if "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][13]
         and save.Sailing[3][25] == 6:
         cache.DNSM.SailzArtiBonusL[25] = 6 * cache.DNSM.SailzArtiBonusL[25]
-    if "The_artifact's_main_bonus_is_seventupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][13]
+    if "The_artifact's_main_bonus_is_seventupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][15]
         and save.Sailing[3][25] == 7:
         cache.DNSM.SailzArtiBonusL[25] = 7 * cache.DNSM.SailzArtiBonusL[25]
 s = cache.DNSM

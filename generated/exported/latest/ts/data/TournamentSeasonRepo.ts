@@ -11,11 +11,11 @@ export const initTournamentSeasonRepo = () => {
             "end": "2026-10-18T20:00:00Z",
             "start": undefined,
             "firstDay": 239,
-            "lastDay": 240,
+            "lastDay": 246,
             "divisionPoints": [
                 0,
-                14,
-                73
+                15,
+                87
             ]
         })    
 ]

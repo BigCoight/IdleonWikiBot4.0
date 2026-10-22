@@ -357,7 +357,7 @@ if t == 50:
 elif t == 101:
     return WorkbenchStuff("ConstMasteryBonus", 4, 0)
 elif t == 100:
-    return if i >= 18 and save.Spelunk[4][6] > i - 18
+    return if i >= 18 and save.Spelunk[4][6 = Dancing Coral bonuses purchased] > i - 18
         then round(
             WorkbenchStuff("ConstMasteryBonus", 5, 0) + 100
             + SushiStuff("RoG_BonusQTY", 58, 0)

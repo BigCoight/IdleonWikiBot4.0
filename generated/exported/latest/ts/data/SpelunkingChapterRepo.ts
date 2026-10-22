@@ -646,7 +646,7 @@ export const initSpelunkingChapterRepo = () => {
         }),
         new SpelunkingChapterBase(6, <SpelunkingChapterModel>{
             "index": 6,
-            "name": "FILLER",
+            "name": "Burning Crusade",
             "bonuses": [
                 {
                     "bonusCurve": {
