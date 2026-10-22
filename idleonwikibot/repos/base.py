@@ -239,7 +239,14 @@ class Repository[T: Model](ABC):
     def fact[M: BaseModel](self, fact: Fact[M]) -> M | None:
         """The record ``fact`` holds for this build, as its model, or ``None``; the ask is recorded."""
         held = self._read_fact(fact)
-        note_fact(fact.name, held is not None)
+        # A retired fact with no record is the game's removal, not a break: the page may send.
+        retired = (
+            held is None
+            and fact.retired_in is not None
+            and self.version.has_section(FACTS_SECTION)
+            and self.version.section(FACTS_SECTION).get(fact.name) is None
+        )
+        note_fact(fact.name, held is not None or retired)
         return held
 
     def _read_fact[M: BaseModel](self, fact: Fact[M]) -> M | None:

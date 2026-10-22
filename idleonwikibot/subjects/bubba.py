@@ -63,6 +63,8 @@ NO_DISCOUNTS: dict[str, object] = {
     'Bubbastuff("TotUpgBonus",26,0)': 0,
     'Bubbastuff("CharismaBonus",1,0)': 0,
     'MenagerieStuff("BubbaCheapener",t,0)': 1,
+    # Event shop purchases (``EventShopOwned``, 1.24 on), whichever the rule reads: none bought.
+    "Summoning(...)": lambda *_: 0,
 }
 
 

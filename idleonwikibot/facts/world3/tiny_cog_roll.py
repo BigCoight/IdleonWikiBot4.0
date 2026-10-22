@@ -8,8 +8,9 @@ Each day the game fills an empty tiny slot with a cog it rolls::
 
 so the tier starts at 0 (a bonus can lift it, to at most ``startCap``), climbs
 one step at a time while a draw falls under ``climbChance``, at most ``climbs``
-times (one more with the Menagerie unlock ``climbUnlock``: ``round(climbs +
-MenagerieStuff("UnlockOwned", climbUnlock))``), and stops at ``tierCap``. Its kind is one of ``kinds`` letters, each as
+times (in 1.23 one more with the Menagerie unlock ``climbUnlock``: ``round(climbs +
+MenagerieStuff("UnlockOwned", climbUnlock))``), and stops at ``tierCap`` (from 1.24 one
+tier higher with the Menagerie unlock ``capUnlock``). Its kind is one of ``kinds`` letters, each as
 likely. The tier digit is the game's T1 to T10, less one.
 """
 
@@ -36,14 +37,29 @@ START = (
     "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
     " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))"
 )
-CHOICE = "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))"
+#: The cog's name from its kind and tier, newest form first, with the holes only it reads.
+CHOICES: tuple[tuple[str, dict[str, HoleType]], ...] = (
+    # The cap is one tier higher with a Menagerie unlock (1.24 on).
+    (
+        "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)]"
+        " + max(0, min(round($tierCap + MenagerieStuff(\"UnlockOwned\", $capUnlock, 0)), $_))",
+        {"capUnlock": Int(0, 99)},
+    ),
+    ("\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))", {}),
+)
 #: The holes before and after the loop's own, in the record's order.
 BEFORE: dict[str, HoleType] = {"startCap": Int(1, 9), "gridBonus": Int(0, 999), "jellyBonus": Int(0, 999), "climbs": Int(1, 20)}
 AFTER: dict[str, HoleType] = {"climbChance": Chance(), "lastKind": Int(0, 25), "tierCap": Int(1, 20)}
 
 #: The climbing loop, newest form first, with the holes only it reads.
 LOOPS: tuple[tuple[str, dict[str, HoleType]], ...] = (
-    # The limit is a local: one climb more with a Menagerie unlock (1.23 on).
+    # The limit is a local holding the climbs as written (1.24 on: the Menagerie unlock raises the cap instead).
+    (
+        "for ($_, $_, $limit = $climbs; $limit > $_ && $climbChance > random.randomFloat(); $_)"
+        " DummyNumber2 = round(DummyNumber2 + 1)",
+        {"limit": Named()},
+    ),
+    # The limit is a local: one climb more with a Menagerie unlock (1.23).
     (
         "for ($_, $_, $limit = round($climbs + MenagerieStuff(\"UnlockOwned\", $climbUnlock, 0));"
         " $limit > $_ && $climbChance > random.randomFloat(); $_)"
@@ -64,11 +80,12 @@ TINY_COG_ROLL = Fact(
     read=Variants(tuple(
         Pieces(
             anchor=Literal("CogSm"),
-            pieces=(START, climb, CHOICE),
-            holes={**BEFORE, **extra, **AFTER},
+            pieces=(START, climb, choice),
+            holes={**BEFORE, **extra, **AFTER, **chosen},
             record=_record,
         )
         for climb, extra in LOOPS
+        for choice, chosen in CHOICES
     )),
     gives=TinyCogRoll,
     publish=OneRow("tiny_cogs", place=Place("Construction")),

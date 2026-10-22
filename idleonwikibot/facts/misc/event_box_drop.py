@@ -194,26 +194,56 @@ def _whole(node: Node, source: bytes) -> Node:
 
 
 def _terms(bound: Node, source: bytes) -> dict[str, Any] | None:
-    """``Math.max(a, a + Math.round(b*Math.floor(L/c) + d*Math.floor(L/e)))`` as its numbers.
+    """``Math.max(a, a + Math.round(b*Math.floor(L/c) + d*Math.floor(L/e) + …))`` as its numbers.
 
-    The level's own index (``Lv0[0]``) is not one of them.
+    The level ``L`` is the character's (``Lv0[0]``, whose index is not one of the
+    numbers) or that level held under a cap, ``Math.min(cap, Lv0[0])``, which is
+    kept as ``level_cap``. Any other shape is None, and the bound stays as text.
     """
+    bound = unwrapped(bound)
+    arguments = bound.child_by_field_name("arguments")
+    if not text_of(bound, source).startswith("Math.max(") or arguments is None or len(arguments.named_children) != 2:
+        return None
+    least, rest = (unwrapped(one) for one in arguments.named_children)
+    left, right = rest.child_by_field_name("left"), rest.child_by_field_name("right")
+    if least.type != "number" or left is None or right is None or unwrapped(left).type != "number":
+        return None
+    if not text_of(right, source).startswith("Math.round("):
+        return None
+    steps: list[dict[str, Any]] = []
+    caps: set[Any] = set()
+    for one in matches(right, '((call_expression function: (_) @f arguments: (arguments . (_) @over .)) @call (#eq? @f "Math.floor"))'):
+        over = unwrapped(one["over"])
+        level, per = over.child_by_field_name("left"), over.child_by_field_name("right")
+        if over.type != "binary_expression" or level is None or per is None or unwrapped(per).type != "number":
+            return None
+        level = unwrapped(level)
+        if text_of(level, source).startswith("Math.min("):
+            held = level.child_by_field_name("arguments")
+            if held is None or len(held.named_children) != 2 or unwrapped(held.named_children[0]).type != "number":
+                return None
+            caps.add(literal(held.named_children[0], source))
+            level = unwrapped(held.named_children[1])
+        else:
+            caps.add(None)
+        if '"Lv0")[0]' not in text_of(level, source):
+            return None
+        times = one["call"].parent
+        factor = times.child_by_field_name("left") if times is not None and times.type == "binary_expression" else None
+        if times is None or factor is None or unwrapped(factor).type != "number" or times.child_by_field_name("right") != one["call"]:
+            return None
+        steps.append({"times": literal(factor, source), "per_levels": literal(per, source)})
     numbers = [
-        literal(one["n"], source)
-        for one in matches(bound, "((number) @n)")
+        one["n"] for one in matches(bound, "((number) @n)")
         if not (one["n"].parent is not None and one["n"].parent.type == "subscript_expression")
     ]
-    shape = text_of(bound, source)
-    if not shape.startswith("Math.max(") or "Math.round(" not in shape or len(numbers) != 6:
+    cap = next(iter(caps)) if len(caps) == 1 else None
+    if not steps or len(caps) != 1 or len(numbers) != 2 + 2 * len(steps) + (len(steps) if cap is not None else 0):
         return None
-    floor, base, times_a, per_a, times_b, per_b = numbers
+    floor, base = literal(least, source), literal(left, source)
     if floor != base:
         return None
-    return {
-        "at_least": floor,
-        "base": base,
-        "steps": [{"times": times_a, "per_levels": per_a}, {"times": times_b, "per_levels": per_b}],
-    }
+    return {"at_least": floor, "base": base, "steps": steps, **({"level_cap": cap} if cap is not None else {})}
 
 
 def _cap(test: Node, source: bytes) -> dict[str, Any] | None:
@@ -346,6 +376,8 @@ class OneInTerms(Model):
     at_least: int
     base: int
     steps: list[Step]
+    #: The level the bound stops rising at (``Math.min(cap, level)``, 1.24 on), where it has one.
+    level_cap: int | None = None
 
 
 class Cap(Model):
@@ -377,7 +409,8 @@ class EventBoxDropRecord(Model):
     place: str
     gates: list[str]
     one_in: str
-    one_in_terms: OneInTerms
+    #: None where the bound has a shape :func:`_terms` does not read; ``one_in`` keeps its text.
+    one_in_terms: OneInTerms | None = None
     caps: list[Cap]
     level_above: int | None
     item_from: str | None = None
