@@ -36,3 +36,27 @@ text = "Permanently boosts EXP gain for all World 7 skills by {x"
 kind = "shown"
 page = "Killroy's Slaughterhouse"
 why = "the shop shows v; ResearchStuff(\"ResearchEXPmulti\") multiplies by 1 + v/100"
+
+[[row]]
+repository = "TalentRepo"
+key = "237"
+text = "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars."
+kind = "shown"
+page = "Royal Guardian"
+why = "Spelunk(\"SpelunkingEfficiency\") and SpelunkingSpeed read GetTalentNumber(1/2, 237), the playing character's own SkillLevels; the talents beside it that work on all characters are read with getbonus2(..., -1)"
+
+[[row]]
+repository = "SailingArtifactRepo"
+key = "Dreamcatcher"
+text = "Your loot pile can hold +{ more sailing chests at once! What a dream situation!"
+kind = "shown"
+page = "Sailing"
+why = "Sailing(\"MaxChests\") adds min(4, Sailing(\"ArtifactBonus\", 19, 0)); the bonus is 2, doubled and more by the forms"
+
+[[row]]
+repository = "DivinityGodRepo"
+key = "Nobisect"
+text = "+{ All Skill Efficiency"
+kind = "shown"
+page = "Divinity"
+why = "Divinity(\"BlesssBonus\", 2) multiplies level x GodsInfo[2][14] by min(1.8, max(0.1, 4 * pow(0.01 * (B + 1e4) / max(10B + 10, 1), 2))), B the character's own efficiency"

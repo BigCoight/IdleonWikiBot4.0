@@ -68,6 +68,13 @@ class DivinityGod(BonusCurved):
     blessing_currency: str | None = None
     blessing_max_level: int | None = None
 
+    #: The bounds of the factor the game scales this god's blessing by, from
+    #: the character's own skill efficiency (the ``divinity_blessing_scale``
+    #: code fact): the blessing is ``blessingPerLevel × factor`` a level. None
+    #: on a god whose blessing is not scaled. Set by the repository.
+    blessing_scale_low: Numeric | None = None
+    blessing_scale_high: Numeric | None = None
+
     def blessing_cost_at(self, level: int) -> float:
         """The blessing's next level at ``level``: ``baseCost × increment^level``."""
         return float(self.blessing_base_cost) * float(self.blessing_increment) ** level

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.divinity_blessing_scale import DIVINITY_BLESSING_SCALE
 from idleonwikibot.facts.world5.divinity_blessings import DIVINITY_BLESSINGS
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
@@ -19,7 +20,8 @@ class DivinityGodRepo(Repository[DivinityGod]):
     them instead (``grantedMajor``, ``grantedPassive``, ``grantedPassiveMax``
     and the passive's curve), from row ``bonusIndex``, as the game reads it.
     The blessing's currency and most level are the ``divinity_blessings`` code
-    fact's.
+    fact's; the bounds of the factor one god's blessing is scaled by are the
+    ``divinity_blessing_scale`` fact's.
     """
 
     sections = ("GodsInfo",)
@@ -41,7 +43,10 @@ class DivinityGodRepo(Repository[DivinityGod]):
             self.add(str(god.name), god)
         gods = self.as_list
         blessings = self.fact(DIVINITY_BLESSINGS)
+        scale = self.fact(DIVINITY_BLESSING_SCALE)
         for index, god in enumerate(gods):
+            if scale is not None and scale.god == index:
+                god.blessing_scale_low, god.blessing_scale_high = scale.low, scale.high
             if blessings:
                 god.blessing_currency = blessings.currencies.get(str(index), blessings.otherwise)
                 god.blessing_max_level = blessings.max_level

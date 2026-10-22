@@ -10,7 +10,14 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from idleonwikibot.core.bonuses.text_effect import ALL_STATS, MULTIPLIER, Mismatch
+from idleonwikibot.core.bonuses.text_effect import (
+    ALL_CHARACTERS,
+    ALL_STATS,
+    CAPPED,
+    MULTIPLIER,
+    SCALED,
+    Mismatch,
+)
 from idleonwikibot.models.world4.kill_time import KillTime
 from idleonwikibot.repos.overrides import load
 
@@ -31,6 +38,18 @@ def mismatch_note(found: Mismatch) -> str:
     if found.kind == ALL_STATS:
         reached = listed(found.reaches) or "none of them"
         return f"The game's text says All Stats; its code adds it to {reached} of STR, AGI, WIS and LUK."
+    if found.kind == ALL_CHARACTERS:
+        return ("The game's text says it works on all characters; its code reads only the playing character's "
+                "own level of it, so only a character with the talent gets it.")
+    if found.kind == CAPPED:
+        (cap,) = found.values
+        return (f"The game's code adds at most {cap:g} from this artifact: a form that multiplies the bonus past "
+                f"{cap:g} still adds {cap:g}.")
+    if found.kind == SCALED:
+        per, low, high = found.values
+        return (f"The game's table holds {per:g} a level; its code scales it by {low:g} to {high:g} by the "
+                f"character's own skill efficiency, lower as efficiency grows. Shown at {low:g}, the factor "
+                "once efficiency is high.")
     raise ValueError(f"no note for a {found.kind!r} mismatch")
 
 

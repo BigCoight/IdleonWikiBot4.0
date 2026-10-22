@@ -13,6 +13,20 @@ from what a page says:
   followed through each stat's ``includes``, reaches fewer than STR, AGI, WIS
   and LUK. A row read one slot per stat (a star sign) is judged on all its
   slots together.
+- **"All characters" read per character.** A talent's text says it works on
+  all characters, and the flow reads it with ``GetTalentNumber``: the level of
+  the character playing. A talent that does work on all characters is read
+  with ``getbonus2(..., -1)``, the highest level on the account.
+
+Two more are judged from repositories, not the flow (:func:`capped`,
+:func:`scaled`):
+
+- **A main bonus capped below its text.** A rule reads an artifact's main bonus
+  through ``min`` (``SailingArtifact.main_cap``), and the most its forms' text
+  multiplies the bonus to is past the cap.
+- **A blessing scaled by the character.** The game multiplies a god's blessing
+  by a factor between two bounds (``DivinityGod.blessing_scale_low``), which
+  its text and its table's value a level do not say.
 
 Other readings (``{%`` against an own multiplier, the stat a text names) are
 left out: the stacking kind cannot tell a scaling term from a missing ``/100``.
@@ -31,16 +45,27 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from idleonwikibot.models.misc.stat_bonus import StatBonus
+from idleonwikibot.models.world5.divinity_god import DivinityGod
+from idleonwikibot.models.world5.sailing_artifact import SailingArtifact
 from idleonwikibot.repos.overrides import load
 
 MULTIPLIER = "multiplier read as a percentage"
 ALL_STATS = "all stats short of the four"
+ALL_CHARACTERS = "all characters, read per character"
+CAPPED = "main bonus capped below its text"
+SCALED = "scaled by the character"
 #: The value shown as a multiplier; not ``}x`` and not ``1.{x``.
 RAW_MULTIPLIER = re.compile(r"(?<!1\.)\{\s?x")
 PERCENT_KINDS = frozenset({"percent", "percent group"})
 SAYS_ALL_STATS = re.compile(r"\ball stats?\b", re.IGNORECASE)
 #: The stats "All Stats" names, as `stat_names.toml` names them.
 FOUR = ("STR", "AGI", "WIS", "LUK")
+SAYS_ALL_CHARACTERS = re.compile(r"\bworks? on all char(?:acter)?s\b", re.IGNORECASE)
+#: The flow's term for a talent read at the playing character's own level.
+OWN_TALENT = "GetTalentNumber("
+#: How an artifact form's text says it multiplies the main bonus; form ``n`` (Ancient is 2) multiplies by ``n``.
+MULTIPLIES = "The artifact's main bonus is"
+FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent", "verisimilitude")
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,10 +81,16 @@ class Mismatch:
     stats: tuple[str, ...]
     #: For ``ALL_STATS``: which of the four it reaches.
     reaches: tuple[str, ...] = ()
+    #: For ``CAPPED``: the cap. For ``SCALED``: the value a level, and the factor's bounds.
+    values: tuple[float, ...] = ()
 
     def render(self) -> str:
-        where = f"reaches {', '.join(self.reaches) or 'none of them'}" if self.kind == ALL_STATS \
-            else f"read in {', '.join(self.stats)}"
+        if self.kind == ALL_STATS:
+            where = f"reaches {', '.join(self.reaches) or 'none of them'}"
+        elif self.kind in (CAPPED, SCALED):
+            where = f"read as {', '.join(f'{one:g}' for one in self.values)}"
+        else:
+            where = f"read in {', '.join(self.stats)}"
         return f"{self.repository} {self.key} ({self.kind}): {self.text!r}, {where}"
 
 
@@ -110,7 +141,36 @@ def mismatches(stats: Iterable[StatBonus]) -> list[Mismatch]:
             reached = set().union(*(reach[stat.id] for stat, _ in uses)) & set(four)
             if len(reached) < len(FOUR):
                 found.append(Mismatch(ALL_STATS, *row, reaches=tuple(four[one] for one in sorted(reached))))
+        if SAYS_ALL_CHARACTERS.search(text) and all(one.term.startswith(OWN_TALENT) for one in grants):
+            found.append(Mismatch(ALL_CHARACTERS, *row))
     return found
+
+
+def claimed_multiplier(artifact: SailingArtifact) -> int:
+    """The most any of the artifact's forms says it multiplies the main bonus by; 1 where none does."""
+    said = [at for at, form in enumerate(FORMS, start=2)
+            if str(getattr(artifact, f"{form}_bonus") or "").startswith(MULTIPLIES)]
+    return max(said, default=1)
+
+
+def capped(artifacts: Iterable[SailingArtifact]) -> list[Mismatch]:
+    """Every artifact a rule caps below the most its forms' text multiplies the main bonus to."""
+    return [
+        Mismatch(CAPPED, "SailingArtifactRepo", str(one.name), str(one.name), str(one.bonus), (),
+                 values=(float(one.main_cap),))
+        for one in artifacts
+        if one.main_cap is not None and float(one.qty_bonus) * claimed_multiplier(one) > float(one.main_cap)
+    ]
+
+
+def scaled(gods: Iterable[DivinityGod]) -> list[Mismatch]:
+    """Every god whose blessing the game scales by a factor its text does not say."""
+    return [
+        Mismatch(SCALED, "DivinityGodRepo", str(one.name), str(one.name), str(one.blessing_bonus), (),
+                 values=(float(one.blessing_per_level), float(one.blessing_scale_low), float(one.blessing_scale_high)))
+        for one in gods
+        if one.blessing_scale_low is not None and one.blessing_scale_high is not None
+    ]
 
 
 #: What a judged row can be.
@@ -161,9 +221,9 @@ class Review:
     stale: list[Judgement]
 
 
-def review(stats: Iterable[StatBonus]) -> Review:
-    """:func:`mismatches`, with each row a verdict covers set apart."""
-    found = mismatches(stats)
+def review(stats: Iterable[StatBonus], others: Iterable[Mismatch] = ()) -> Review:
+    """:func:`mismatches`, and ``others`` (:func:`capped`, :func:`scaled`), with each row a verdict covers set apart."""
+    found = mismatches(stats) + list(others)
     verdicts = judgements()
     judged = [(one, verdict) for one in found for verdict in verdicts if verdict.covers(one)]
     held = {id(verdict) for _, verdict in judged}
