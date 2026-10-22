@@ -18,6 +18,7 @@ instead, the form a calculator evaluates: ``pow``, ``max``, ``min``, ``floor``,
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from contextvars import ContextVar
 from decimal import Decimal
@@ -194,6 +195,8 @@ def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any
     kind = node.type
     if kind == "parenthesized_expression":
         return f"({_plain(node.named_children[0], terms, bound, others)})"
+    if kind == "sequence_expression":
+        return _sequence(node, terms, bound, others)
     if kind == "number":
         return _full(parse_number(_raw(node)))
     if kind == "identifier" and _raw(node) in bound:
@@ -236,6 +239,36 @@ def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any
     if named is not None and others is not None:
         return _full(others)
     raise RuleRefused(f"`{named or _raw(node)[:80]}` is a term nobody named")
+
+
+def _sequence(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any],
+              others: float | None) -> str:
+    """A run of assignments and the value after them: each assigned name is the formula it was given.
+
+    ``e = DNSM, s = max(..), e.h.Held = s, f(e.h.Held)`` reads ``DNSM.h.Held`` as ``max(..)``. A name
+    assigned another term only (``e = DNSM``) stands for that term.
+    """
+    *effects, last = node.named_children
+    held: dict[str, str | float] = dict(terms)
+    aliases: dict[str, str] = {}
+    for one in effects:
+        target, value = one.child_by_field_name("left"), one.child_by_field_name("right")
+        if one.type != "assignment_expression" or target is None or value is None:
+            raise RuleRefused(f"`{_raw(one)[:80]}` is not an assignment")
+        name = _specialised(target, bound)
+        if name is None:
+            raise RuleRefused(f"`{_raw(target)[:80]}` is an assignment to something unnamed")
+        head = name.split(".", 1)[0]
+        if head in aliases:
+            name = aliases[head] + name[len(head):]
+        stands = _specialised(value, bound)
+        try:
+            held[name] = f"({_plain(value, held, bound, None)})"
+        except RuleRefused:
+            if stands is None or not re.fullmatch(r'[\w.]*getGameAttribute\("\w+"\)', _raw(value)):
+                raise
+            aliases[name] = stands
+    return _plain(last, held, bound, others)
 
 
 def _choice(test: Node, yes: str, no: str, terms: Mapping[str, str | float], bound: Mapping[str, Any],

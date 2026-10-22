@@ -1268,6 +1268,10 @@
 		return value < 0 ? '(0 - ' + text.slice( 1 ) + ')' : text;
 	};
 	var curveFormula = function ( data, level ) {
+		// idleon.wiki: a value that depends on more than the level carries its formula over L.
+		if ( data.formula ) {
+			return data.formula.replace( /\bL\b/g, level );
+		}
 		// idleon.wiki: every kind counts from the level plus data-offset (Module:PerLevel's
 		// offset); ceil adds its own inside its rounding.
 		if ( data.kind !== 'ceil' && parseFloat( data.offset ) ) {

@@ -33,14 +33,17 @@ import functools
 from typing import Any
 
 from idleonwikibot.core.bonuses.text_effect import scaled
-from idleonwikibot.core.wiki.cost_formula import geometric
+from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.wiki.cost_formula import at, check, folded, geometric
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.max_levels import OWNED, max_level
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
+from idleonwikibot.facts.world7.table_rules import DIVINITY_BLESSING_RULE
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
@@ -65,6 +68,17 @@ COST_FORMATS = {"Bits": "bits", "Coins": "coins"}
 #: What follows a blessing's price in a currency written as an amount.
 COST_UNITS = {"Treasure": " Treasure", "Atoms": " Atoms"}
 
+
+#: The terms the scaled blessing's rule reads of the character, as the page fields the reader fills
+#: (the fields :data:`core.wiki.cost_formula.PAGE_INPUTS` names) and the words their boxes carry.
+BLESSING_FIELDS = {
+    'SkillStats("AllEfficiencies")': ("allEfficiency", "All Skill Efficiency"),
+    "DNSM.h.AlchBubbles.h.MinEff": ("miningEfficiency", "Mining Efficiency bubble"),
+    "DNSM.h.AlchBubbles.h.ChopEff": ("choppingEfficiency", "Choppin Efficiency bubble"),
+    'TotalStats("STR")': ("totalStr", "STR"),
+    'TotalStats("AGI")': ("totalAgi", "AGI"),
+    'TotalStats("WIS")': ("totalWis", "WIS"),
+}
 
 #: The rule a god's blessing is computed by: a God Rank term in it reaches the gods it does not skip.
 BLESSING = "Divinity.BlesssBonus"
@@ -135,6 +149,7 @@ class Divinity(Subject):
                 "blessing_max_level", "blessing_bonus", "blessing_curve", "blessing_note", "cost_formula", "cost_format",
                 "cost_unit", "total_cost", "blessing_currency"),
         files={"name_file": "Divine Name- {god_file}.png"},
+        values="blessing_values",
     )
     blessings = Table(
         "gods",
@@ -142,6 +157,7 @@ class Divinity(Subject):
         fields=("blessing_max_level", "blessing_bonus", "blessing_curve", "blessing_note", "cost_formula", "cost_format",
                 "cost_unit", "total_cost", "blessing_currency"),
         files={"name_file": "Divine Name- {god_file}.png"},
+        values="blessing_values",
     )
 
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
@@ -158,7 +174,57 @@ class Divinity(Subject):
         """The blessing a level as the code applies it: a scaled one at its factor's low bound."""
         if one.blessing_scale_low is None:
             return one.blessing_curve
-        return LevelCurve.per_level(float(one.blessing_per_level) * float(one.blessing_scale_low))
+        low = LevelCurve.per_level(float(one.blessing_per_level) * float(one.blessing_scale_low))
+        return None if low is None else low.model_copy(update={"formula": self._scaled_formula(one)})
+
+    def _scaled_formula(self, one: DivinityGod) -> str:
+        """The scaled blessing as the rule writes it, over ``L`` and :data:`BLESSING_FIELDS`' fields.
+
+        Checked against the rule run for three characters (no efficiency, a middling one, a high one).
+
+        Raises:
+            FactMissing: The build holds no such rule, the gadget cannot write it, or the formula
+                differs from the rule's.
+        """
+        god = self.gods().index(one)
+        rule = needs(self.source.repo(DivinityGodRepo).rule(DIVINITY_BLESSING_RULE, "BlesssBonus"),
+                     "the divinity_blessing_rule code fact")
+        terms: dict[str, str | float] = {
+            'engine.getCurrentSceneName().indexOf("Tutorial")': -1,
+            f"Divinity[{28 + god}]": "L",
+            f"CustomLists.h.GodsInfo[{god}][14]": float(one.blessing_per_level),
+            **{term: field for term, (field, _label) in BLESSING_FIELDS.items()},
+        }
+        try:
+            formula = check(folded(level_formula(rule.expression, terms, rule.inputs, (god, 0))))
+        except RuleRefused as error:
+            raise FactMissing(f"the blessing's formula cannot be written: {error}") from error
+        characters: tuple[dict[str, float], ...] = ({}, {"allEfficiency": 30, "miningEfficiency": 200, "choppingEfficiency": 100, "totalStr": 3000,
+                           "totalAgi": 2000, "totalWis": 1000}, {"allEfficiency": 100})
+        level = 7
+        for given in characters:
+            fields = {field: float(given.get(field, 0)) for field, _label in BLESSING_FIELDS.values()}
+            held: dict[str, Any] = {
+                "Divinity": [0] * (28 + god) + [level],
+                "CustomLists": {"h": {"GodsInfo": [[0] * 15] * god + [[0] * 14 + [float(one.blessing_per_level)]]}},
+                "DNSM": {"h": {"AlchBubbles": {"h": {"MinEff": fields["miningEfficiency"],
+                                                     "ChopEff": fields["choppingEfficiency"]}}}},
+                'engine.getCurrentSceneName().indexOf("Tutorial")': -1,
+                **{term: fields[field] for term, (field, _label) in BLESSING_FIELDS.items()
+                   if not term.startswith("DNSM")},
+            }
+            try:
+                game = rule.run(god, 0, bindings=held, with_statements=True)
+            except RuleRefused as error:
+                raise FactMissing(f"the blessing's rule does not run: {error}") from error
+            drawn = at(formula, level, fields)
+            if abs(drawn - game) > 1e-9 * max(1.0, abs(game)):
+                raise FactMissing(f"the blessing's formula is {drawn} at {fields}, the game's {game}")
+        return formula
+
+    def blessing_values(self) -> dict[str, Any]:
+        """The boxes the scaled blessing's formula reads, in the order the rule reads them."""
+        return {"inputs": [{"name": field, "label": label} for field, label in BLESSING_FIELDS.values()]}
 
     @functools.cached_property
     def _blessing_notes(self) -> dict[str, str]:

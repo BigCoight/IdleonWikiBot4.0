@@ -128,6 +128,16 @@ layout.divines = {
 
 local p = T.subject('Divinity', layout)
 
+-- The boxes Nobisect's Blessing reads (the character's efficiency and stats), once for a page that
+-- draws the blessings or divines table: the blessing follows them through the gadget.
+function p.blessingInputs(frame)
+    local out = {}
+    for _, one in ipairs(T.values('Divinity', 'blessings').inputs or {}) do
+        out[#out + 1] = T.pageInput({ name = one.name, label = one.label })
+    end
+    return frame:preprocess(table.concat(out))
+end
+
 -- Every bonus the game scales by God Rank, one line each: where it comes from,
 -- then what each rank adds. A source the data names nowhere is Divinity's own.
 function p.godRanks(frame)

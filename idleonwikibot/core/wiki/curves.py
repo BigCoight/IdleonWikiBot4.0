@@ -67,6 +67,7 @@ def curve(
     offset: float = 0,
     counter: str = "level",
     round: str = "",
+    formula: str = "",
 ) -> dict[str, Any]:
     """A per-level fill as data: the curve a table publishes in place of its text.
 
@@ -75,7 +76,9 @@ def curve(
     ``counter`` names what the value grows with where it is not the level
     (``tier``, ``rarity``); ``offset`` is added to the counter before it is
     used, for every kind; ``round`` is ``down`` where the game floors the
-    value. Fields left at their defaults are left out.
+    value; ``formula`` is the value as a calculator formula over ``L`` and the
+    page's fields, where it depends on more than the level (the gadget computes
+    from it, the other fields being the value with every field at its least). Fields left at their defaults are left out.
 
     **Which mark a fill stands for is not part of the curve.** The game fills
     ``{``, ``}`` and ``$`` of one row from one curve (an Exotic Market bonus
@@ -103,6 +106,8 @@ def curve(
         out["counter"] = counter
     if round:
         out["round"] = round
+    if formula:
+        out["formula"] = formula
     return out
 
 
@@ -133,6 +138,8 @@ def fitted_curve(found: Any) -> dict[str, Any] | None:
     drawn = _fitted(found)
     if getattr(found, "round", ""):
         drawn["round"] = found.round
+    if getattr(found, "formula", ""):
+        drawn["formula"] = found.formula
     return drawn
 
 

@@ -14,6 +14,9 @@
 --   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
 --   { kind = 'add', per = -2, base = 600 }           {600 − 2 per level}
 --   { kind = 'addRising', x1 = 1, x2 = 0.02 }        {1 × level + 0.02 × level × (level + 1) ÷ 2}
+-- Any curve may carry `formula`: the value as a calculator formula over `L` and the page's
+-- fields, for a value that depends on more than the level. The notation is the curve's own,
+-- the value with every field at its least; the gadget computes from the formula.
 -- A decay with a base writes it first: {10 + 50 × level ÷ (10 + level)}; one
 -- that falls from its base has a negative x1: {100 − 200 × level ÷ (50 + level)}.
 -- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
@@ -147,7 +150,7 @@ end
 
 -- The curve's fields as the span's data- attributes, in a fixed order; a number
 -- to 15 significant figures, so the gadget computes from the game's value.
-local FIELDS = { 'kind', 'per', 'base', 'x1', 'x2', 'every', 'offset', 'counter' }
+local FIELDS = { 'kind', 'per', 'base', 'x1', 'x2', 'every', 'offset', 'counter', 'formula' }
 
 function p.text(curve, form)
     local notation = p.plain(curve, form)

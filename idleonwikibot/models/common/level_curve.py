@@ -75,6 +75,10 @@ class LevelCurve(Model):
     x1: float = 0
     x2: float = 0
     round: str = ""
+    #: The value as a calculator formula over ``L`` and the page's fields, where it depends on more
+    #: than the level (a blessing scaled by the character's efficiency); the other fields are its
+    #: value with every field at its least. Empty on a curve of the level alone.
+    formula: str = ""
 
     def at(self, level: float) -> float:
         """The curve's value at ``level``, floored where the game floors it."""
