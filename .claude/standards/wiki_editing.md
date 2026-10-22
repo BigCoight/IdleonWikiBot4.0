@@ -71,6 +71,16 @@ The bot is maintained code, not a set of one-off fixes. Every change is judged b
   stays on the wiki. A sentinel (`9999`, `DONTFILL`, `Unknown`) is not a value.
   Extractable is not publishable: an embargoed image stays embargoed.
 
+## Go easy on the wiki's server
+
+The wiki runs on one small server, and the bot can cap its CPU (2026-10-22).
+
+- **Writes and renders are paced** by the client itself (`core/wiki/pacing.py`), across every process on this machine: a save, upload, purge or Cargo rebuild waits 10 s after the last one, and an `action=parse` (about 1.5 s of server time each) 2 s. Never work around it with threads or a second client; change a gap only for one run with `IDLEON_WIKI_WRITE_GAP` / `IDLEON_WIKI_RENDER_GAP`.
+- **A save that changes nothing is not sent** (`Wiki.edit` compares the live text first; JSON by value). A null edit to re-store Cargo rows is `null_edit`, which forces it.
+- **Edit a widely used page once, last.** A module, template or stylesheet many pages use (`Module:Bonuses`, `Module:GameTable`, `Template:GameTable/styles.css`) sets off re-rendering of thousands of pages per save: gather every change to it and save it once, at the end of the run.
+- **Render only to check a render.** To check text, compare the wikitext (`prop=revisions`, about 25× cheaper than a parse). Render-checks sample the pages a change reaches; a scan of hundreds of renders is asked for first.
+- **Purge only what a change reaches**, in batches the client paces; never mass-purge to "refresh" the wiki.
+
 ## Other editors fix the bot's pages
 
 Editors change modules, templates, `Data:` pages and even `data.json` pages
