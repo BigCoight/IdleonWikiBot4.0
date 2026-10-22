@@ -90,12 +90,13 @@ local function table_title(one, system, whole)
 end
 
 -- A table the build brings, on a system page: one line linking to the build's
--- changelog, never its rows.
-local function arrived_table(parent, found, build)
+-- changelog, never its rows. ``named`` puts the build in the line, where no
+-- build heading stands over it.
+local function arrived_table(parent, found, build, named)
 	local one = found.table
 	local new = count(one.new)
 	local line = parent:tag('div'):addClass('cl-col-head cl-history-arrived')
-	line:wikitext(table_title(one, found.system, found.whole) .. ' ')
+	line:wikitext(table_title(one, found.system, found.whole) .. (named and (' — ' .. build) or '') .. ' ')
 	badge(line, 'NEW TABLE')
 	line:tag('span'):addClass('cl-count'):wikitext('[[Changelog/' .. build .. '#' .. anchor(one.table) .. '|'
 		.. new .. (new == 1 and ' row' or ' rows') .. ' in the changelog]]')
@@ -197,7 +198,7 @@ function p.history(frame)
 			-- Each table under its own head, naming the build of its latest change.
 			for _, one in ipairs(found) do
 				if one.table.arrived and one.whole then
-					arrived_table(root, one, build)
+					arrived_table(root, one, build, true)
 				else
 					history_table(root, one, not first, build)
 				end
