@@ -41,6 +41,8 @@ import math
 import re
 from typing import Any
 
+from idleonwikibot.core.bonuses.text_effect import capped
+from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -336,6 +338,8 @@ class SailingShips(Subject):
 
     def artifact_rows(self) -> list[dict[str, Any]]:
         by_name = {one["name"]: one for one in artifacts(self.source)}
+        # Where the game's code applies less than an artifact's text says (core.bonuses.text_effect).
+        notes = {found.key: mismatch_note(found) for found in capped(self.source.repo(SailingArtifactRepo).as_list)}
         out = []
         for island in islands(self.source):
             heading = (f"[[File:Sailing Treasure {island['treasures'][0]}.png|30px|link=]] {island['name']} "
@@ -346,6 +350,7 @@ class SailingShips(Subject):
                     "name": name, "icon": artifact_icon(self.source, name), "island": island["name"],
                     "island_heading": heading, "main": game_text(one["bonus"], one["bonusQty"]),
                     "forms": [game_text(form) if form else "&mdash;" for form in one["forms"]],
+                    "effectNote": notes.get(name),
                 })
         return out
 
