@@ -43,7 +43,7 @@ key = "237"
 text = "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars."
 kind = "shown"
 page = "Royal Guardian"
-why = "Spelunk(\"SpelunkingEff\") and SpelunkingSpeed read GetTalentNumber(1/2, 237), the playing character's own SkillLevels; the talents beside it that work on all characters are read with getbonus2(..., -1)"
+why = "Spelunk(\"SpelunkingEfficiency\") and SpelunkingSpeed read GetTalentNumber(1/2, 237), the playing character's own SkillLevels; the talents beside it that work on all characters are read with getbonus2(..., -1)"
 
 [[row]]
 repository = "SailingArtifactRepo"
