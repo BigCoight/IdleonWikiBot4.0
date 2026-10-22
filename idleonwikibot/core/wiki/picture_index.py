@@ -331,8 +331,15 @@ class PictureIndex:
         return _loaded(version.version, version.sections_root.parent / "exported")
 
     def of(self, repository: str, key: str) -> RowPicture:
-        """One row's picture; an empty one where it has none."""
-        entry = self.rows.get(repository, {}).get(str(key), {})
+        """One row's picture; an empty one where it has none.
+
+        An index built before a combined repository existed holds its rows
+        under its primary, whose keys it keeps.
+        """
+        held = self.rows.get(repository)
+        if held is None:
+            held = self.rows.get(_primaries().get(repository, ""), {})
+        entry = held.get(str(key), {})
         return RowPicture(file=entry.get("file", ""), item=entry.get("item", ""))
 
     def named(self, repository: str, name: str) -> RowPicture:
@@ -381,3 +388,11 @@ def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT) -> Path
     path.write_text(json.dumps(built.payload(label), ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     _loaded.cache_clear()
     return path
+
+
+@cache
+def _primaries() -> dict[str, str]:
+    """Each combined repository's primary, by class name."""
+    from idleonwikibot.repos.combined import combined_repositories
+
+    return {repo.__name__: repo.primary.__name__ for repo in combined_repositories()}

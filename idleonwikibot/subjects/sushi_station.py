@@ -15,10 +15,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import SUSHI_COST
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
+from idleonwikibot.repos.world7.sushi import Sushi
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import (
     SushiKnowledgeBonusRepo,
 )
-from idleonwikibot.repos.world7.sushi_repo import SushiRepo
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import (
     SushiStationUpgradeRepo,
 )
@@ -65,11 +65,11 @@ def sushi_rows(source: Source) -> list[dict[str, Any]]:
     perfected sushi gives; both are absent where the game's rule could not be
     run.
     """
-    knowledge = {int(one.index): one for one in source.repo(SushiKnowledgeBonusRepo).as_list}
+    sushi = source.repo(Sushi)
     rows: list[dict[str, Any]] = []
-    for one in source.repo(SushiRepo).as_list:
+    for one in sushi.as_list:
         name = str(one.name)
-        gives = knowledge.get(int(one.index))
+        gives = sushi.part(one, SushiKnowledgeBonusRepo)
         rows.append(
             {
                 "tier": int(one.index) + 1,

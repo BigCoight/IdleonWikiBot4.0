@@ -45,11 +45,9 @@ from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyFacts, BasicCogTierRepo
-from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
+from idleonwikibot.repos.world3.cog_tier import CogTier
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
-from idleonwikibot.repos.world3.construction_flag_slot_repo import (
-    ConstructionFlagSlotRepo,
-)
+from idleonwikibot.repos.world3.construction_flag_slot import ConstructionFlagSlot
 from idleonwikibot.repos.world3.jewel_cog_tier_facts import JewelCogTierFacts
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
@@ -67,7 +65,7 @@ from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 def _board(source: Source, kind: str) -> list[list[Any]]:
     """The board's slots as rows, top to bottom, each left to right."""
     rows: dict[int, dict[int, Any]] = {}
-    for one in source.repo(ConstructionFlagSlotRepo).as_list:
+    for one in source.repo(ConstructionFlagSlot).as_list:
         if one.board == kind:
             slot = {"open": True} if one.requirement is None else {"requirement": one.requirement}
             rows.setdefault(one.row, {})[one.column] = slot
@@ -140,14 +138,15 @@ def _boost_cogs(source: Source) -> list[dict[str, Any]]:
         {"name": one.name, "boostChance": one.boost_chance,
          "areas": [{"area": a.area, "name": a.name, "chance": a.chance} for a in one.areas],
          "stats": [{"label": s.label, "chance": s.chance, "range": [s.low, s.high]} for s in one.stats]}
-        for one in source.repo(BoostCogTierRepo).as_list
+        for one in source.repo(CogTier).as_list
     ]
 
 
 def _basic_cogs(source: Source) -> dict[str, Any]:
+    tiers = source.repo(CogTier)
     return {
-        "tiers": [{"name": one.name, "fromLevel": one.from_level, "most": one.most}
-                  for one in source.repo(BasicCogTierRepo).as_list],
+        "tiers": [{"name": one.name, "fromLevel": basic.from_level, "most": basic.most}
+                  for one in tiers.as_list if (basic := tiers.part(one, BasicCogTierRepo)) is not None],
         "bodies": [{"code": one.code, "name": one.name, "rank": one.rank}
                    for one in source.repo(BasicCogBodyFacts).as_list],
     }

@@ -30,11 +30,11 @@ from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
 from idleonwikibot.repos.world3.worship_enemy_repo import (
-    ONLY,
     WorshipEnemyRepo,
     WorshipScreenFacts,
 )
 from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
+from idleonwikibot.repos.world3.worship_rules import WorshipRules
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world7.worship_tower_trait_repo import WorshipTowerTraitRepo
 
@@ -49,7 +49,7 @@ def said(text: object) -> str:
 
 
 def _screen(source: Source) -> Any:
-    return needs(source.repo(WorshipScreenFacts).get(ONLY), "the worship_enemies code fact")
+    return needs(source.repo(WorshipRules).only(WorshipScreenFacts), "the worship_enemies code fact")
 
 
 def _totems(source: Source, soul: Callable[[str], str]) -> list[dict[str, Any]]:

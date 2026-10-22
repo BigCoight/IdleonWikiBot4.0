@@ -27,13 +27,14 @@ from idleonwikibot.models.world4.lab_rotation import LabRotation as Rule
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
-from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
+from idleonwikibot.repos.world4.laboratory_rules import LaboratoryRules
+from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
 
 CHIP_ONE, CHIP_TWO, JEWEL = 1, 2, 3
 
 
 def rule(source: Source) -> Rule:
-    found: Rule = needs(source.repo(published(LAB_ROTATION)).row(), "the lab_rotation code fact")
+    found: Rule = needs(source.repo(LaboratoryRules).only(published(LAB_ROTATION)), "the lab_rotation code fact")
     return found
 
 
@@ -87,7 +88,7 @@ class LabRotation(Subject):
 
     def roll_values(self) -> dict[str, Any]:
         found = rule(self.source)
-        bling = [one for one in self.source.repo(JadeEmporiumUpgradeRepo).as_list if int(one.image_id) == found.bling]
+        bling = [one for one in self.source.repo(JadeEmporiumUpgrade).as_list if int(one.image_id) == found.bling]
         assert len(bling) == 1, f"Jade Emporium upgrade {found.bling}: {len(bling)} rows"
         chips = self.chip_rows()
         reached = [one["name"] for one in chips if one.get("swapWhen") == "withoutBling"]

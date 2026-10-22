@@ -17,10 +17,12 @@ from idleonwikibot.facts.world7.table_rules import ARMORY_COST
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
+from idleonwikibot.repos.item.statue import Statue
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
+from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
 from idleonwikibot.subjects.royal_armory.fills import Shelves, filled
 from idleonwikibot.subjects.shared import name_key, price
 
@@ -88,7 +90,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     of the order, with the order's length and a glorified outpost's extra unit.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
-    fills = source.repo(published(ARMORY_FILLS)).row()
+    fills = source.repo(RoyalArmoryRules).only(published(ARMORY_FILLS))
     ranks = source.repo(OutpostCommandRankFacts).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
@@ -150,10 +152,14 @@ MARBLE_ROW = 41
 def _marbles(source: Source, fills: ArmoryFills | None) -> dict[str, Any]:
     """Each marble the kingdom's maps drop, its world and its base chance, and
     the early boost, for the Royal Marble card; nothing on a build without them."""
-    drops = source.repo(published(MARBLE_DROPS)).row()
+    drops = source.repo(RoyalArmoryRules).only(published(MARBLE_DROPS))
     if fills is None or drops is None:
         return {}
-    reached = {one.marble for one in source.repo(StatueFlairRepo).as_list if one.obtainable}
+    statues = source.repo(Statue)
+    reached = {
+        flair.marble for one in statues.as_list
+        if (flair := statues.part(one, StatueFlairRepo)) is not None and flair.obtainable
+    }
     rows = []
     for world in range(len(reached) + 10):
         item = f"{drops.item_stem}{world}"

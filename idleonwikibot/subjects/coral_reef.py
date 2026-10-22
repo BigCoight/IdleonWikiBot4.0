@@ -60,6 +60,7 @@ from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
+from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 
 #: The corals whose levels unlock a list of their own: Anemone Coral's adds the
@@ -112,7 +113,7 @@ def _with_cost(row: dict[str, Any]) -> dict[str, Any]:
 
 def _corals(source: Source) -> list[dict[str, Any]]:
     fills = source.repo(CoralReefFillFacts).as_list
-    unlocks = source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+    unlocks = source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
     raised = unlocks.rules.get(CORAL_RULE) if unlocks is not None else None
     out = []
     for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
@@ -252,7 +253,7 @@ class CoralReef(Subject):
 
     def max_level_values(self) -> dict[str, Any]:
         """What raises a coral's max level past its own (:mod:`core.wiki.max_levels`), where a build has it."""
-        unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+        unlocks = self.source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
         if unlocks is None or CORAL_RULE not in unlocks.rules:
             # A build before the Menagerie raises nothing: the entry is there, empty.
             return {"coral": None}

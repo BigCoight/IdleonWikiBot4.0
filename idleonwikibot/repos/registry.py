@@ -37,7 +37,7 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
     found: dict[str, type[Repository[Any]]] = {}
 
     for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
-        if info.name.endswith((".base", ".registry", ".version", ".overrides", ".published")):
+        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published")):
             continue
         module = importlib.import_module(info.name)
         for _, obj in inspect.getmembers(module, inspect.isclass):

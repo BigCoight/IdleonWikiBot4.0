@@ -54,7 +54,7 @@ from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import curve_text, figure, fitted_curve, per_level
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
@@ -69,8 +69,8 @@ from idleonwikibot.repos.world5.gaming_fertilizer_repo import (
 )
 from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
+from idleonwikibot.repos.world5.gaming_palette import GamingPalette as GamingPaletteRows
 from idleonwikibot.repos.world5.gaming_palette_place_repo import GamingPalettePlaceRepo
-from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_facts import (
     ONLY,
     GamingPaletteRuleFacts,
@@ -82,8 +82,8 @@ from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import (
     value_at,
 )
 from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFacts
+from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
-from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 from idleonwikibot.repos.world5.gaming_upgrade_repo import GamingUpgradeRepo
 from idleonwikibot.subjects.shared import without_phrases
 
@@ -105,12 +105,12 @@ def superbit_text(text: str) -> str:
 
 
 def superbits(source: Source) -> list[dict[str, Any]]:
-    places = {one.index: one for one in source.repo(GamingSuperbitPlaceRepo).as_list}
+    bits = source.repo(GamingSuperbit)
     rows = []
-    for at, one in enumerate(source.repo(GamingSuperbitRepo).as_list):
-        if int(one.cost_exponent) >= UNBUYABLE or at not in places:
+    for at, one in enumerate(bits.as_list):
+        place = bits.part(one, GamingSuperbitPlaceRepo)
+        if int(one.cost_exponent) >= UNBUYABLE or place is None:
             continue
-        place = places[at]
         rows.append({"index": at, "page": place.page, "row": place.row, "column": place.column,
                      "name": said(one.name).replace("|", " "), "text": superbit_text(said(one.description)),
                      "cost": float(one.cost_mantissa) * 10 ** int(one.cost_exponent)})
@@ -150,10 +150,10 @@ def palette(source: Source) -> list[dict[str, Any]]:
     rule = source.repo(GamingPaletteRuleFacts).by_key.get(ONLY)
     if rule is None:
         return []
-    places = {one.index: one for one in source.repo(GamingPalettePlaceRepo).as_list}
+    colours = source.repo(GamingPaletteRows)
     rows = []
-    for at, one in enumerate(source.repo(GamingPaletteRepo).as_list):
-        place = places[at]
+    for at, one in enumerate(colours.as_list):
+        place = needs(colours.part(one, GamingPalettePlaceRepo), "a place for every palette colour")
         rows.append({
             "index": at, "row": place.row, "column": place.column, "shifted": place.shifted,
             "name": said(one.name), "rgb": [int(one.red), int(one.green), int(one.blue)],

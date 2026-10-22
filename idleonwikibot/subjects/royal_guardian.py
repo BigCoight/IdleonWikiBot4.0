@@ -31,13 +31,14 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.statue import Statue
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
-from idleonwikibot.repos.world7.orblet_market_upgrade_repo import OrbletMarketUpgradeRepo
+from idleonwikibot.repos.world7.orblet_market_upgrade import OrbletMarketUpgrade
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
 
@@ -89,11 +90,11 @@ def _cost_formula(base: float, scale: float, prices: list[float]) -> str:
 
 
 def _orblets(source: Source) -> list[dict[str, Any]]:
-    prices = source.repo(OrbletMarketPriceRepo).by_key
+    orblets = source.repo(OrbletMarketUpgrade)
     glory = {one.position: one for one in source.repo(OrbletGlorificationRepo).as_list}
     out = []
-    for position, one in enumerate(source.repo(OrbletMarketUpgradeRepo).as_list):
-        priced = prices.get(str(one.name))
+    for position, one in enumerate(orblets.as_list):
+        priced = orblets.part(one, OrbletMarketPriceRepo)
         levels = [float(price) for price in priced.prices] if priced else []
         row: dict[str, Any] = {
             "name": said(one.name),
@@ -122,7 +123,11 @@ def _orblets(source: Source) -> list[dict[str, Any]]:
 
 
 def _flairs(source: Source) -> dict[str, Any]:
-    flairs = [one for one in source.repo(StatueFlairRepo).as_list if one.obtainable]
+    statue_rows = source.repo(Statue)
+    flairs = [
+        flair for one in statue_rows.as_list
+        if (flair := statue_rows.part(one, StatueFlairRepo)) is not None and flair.obtainable
+    ]
     statues = _statue_items(source)
     return {
         "unlockedBy": flairs[0].unlocked_by if flairs else None,

@@ -28,12 +28,12 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
-from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
-from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
+from idleonwikibot.repos.world5.gaming_superbit import GamingSuperbit
+from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
+from idleonwikibot.repos.world7.minehead_opponent import MineheadOpponent
 from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
     MineheadOpponentFightRepo,
 )
-from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 from idleonwikibot.repos.world7.minehead_rules_repo import MineheadRulesRepo
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
@@ -54,9 +54,9 @@ def _lowers(source: Source) -> list[dict[str, str]]:
     """What removes one depth charge each, by the name each system gives it."""
     found = []
     for repo, at, system, field in (
-        (GamingSuperbitRepo, SUPER_BIT, "Super Bit", "name"),
+        (GamingSuperbit, SUPER_BIT, "Super Bit", "name"),
         (EquinoxChallengeRepo, CLOUD, "Equinox cloud", "challenge"),
-        (JadeEmporiumUpgradeRepo, EMPORIUM, "Jade Emporium", "name"),
+        (JadeEmporiumUpgrade, EMPORIUM, "Jade Emporium", "name"),
     ):
         rows = source.repo(repo).as_list
         if at < len(rows):
@@ -65,10 +65,10 @@ def _lowers(source: Source) -> list[dict[str, str]]:
 
 
 def _opponents(source: Source) -> list[dict[str, Any]]:
-    fights = source.repo(MineheadOpponentFightRepo).by_key
+    opponents = source.repo(MineheadOpponent)
     out = []
-    for one in source.repo(MineheadOpponentRepo).as_list:
-        fight = fights.get(str(one.position))
+    for one in opponents.as_list:
+        fight = opponents.part(one, MineheadOpponentFightRepo)
         out.append({
             "order": one.position + 1,
             "name": said(one.name),

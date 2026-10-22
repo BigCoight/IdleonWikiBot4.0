@@ -27,11 +27,12 @@ from idleonwikibot.repos.world7.spelunking.spelunking_auto_mode_repo import (
 from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
     SpelunkingElixirRepo,
 )
+from idleonwikibot.repos.world7.spelunking.spelunking_rules import SpelunkingRules
 
 
 def spelunking_auto_rows(source: Source) -> dict[str, Any] | None:
     """The Auto button's rule for the page, or None where the build has none."""
-    rule = source.repo(SpelunkingAutoModeRepo).get("auto")
+    rule = source.repo(SpelunkingRules).only(SpelunkingAutoModeRepo)
     if rule is None:
         return None
     rules = {one.elixir: one for one in rule.elixirs}

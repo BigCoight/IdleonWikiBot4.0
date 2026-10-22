@@ -173,11 +173,11 @@ def test_tables_nest_by_place_and_what_the_build_brings_is_marked() -> None:
         return Page(kind="data", slug=slug, title=slug, category="",
                     rows=[RowLine(kind="added", title="a", key="a", fields=(FieldLine("Cost", ABSENT, "2"),))])
 
-    slugs = ["JadeEmporiumUpgradeRepo", "ClamworksPromotionRepo", "ClamworksScurgeUpgradeRepo", "SneakingItemRepo"]
+    slugs = ["JadeEmporiumUpgrade", "ClamworksPromotionRepo", "ClamworksScurgeUpgrade", "SneakingItemRepo"]
     pages = PatchPages("1.22", "1.23", data=[page(one) for one in slugs])
     diff = ExportDiff("1.22", "1.23", repos=[RepoDiff(name=one, added=["a"], rows={"a": {"cost": 2}}) for one in slugs])
     existed = cp.places_with_rows({"ClamworksPromotionRepo": 3, "SneakingItemRepo": 1})
-    built = cp.data_page(pages, diff, {}, arrived=frozenset({"ClamworksScurgeUpgradeRepo"}), existed=existed)
+    built = cp.data_page(pages, diff, {}, arrived=frozenset({"ClamworksScurgeUpgrade"}), existed=existed)
     drawn = {area["name"]: area["systems"] for area in built.page["areas"]}
     sneaking, = drawn["World 6"]
     assert sneaking["name"] == "Sneaking" and "arrived" not in sneaking
@@ -186,7 +186,7 @@ def test_tables_nest_by_place_and_what_the_build_brings_is_marked() -> None:
     clamworks, = drawn["World 7"]
     assert "arrived" not in clamworks
     assert [(one["table"], one.get("arrived", False)) for one in clamworks["tables"]] == [
-        ("ClamworksScurgeUpgradeRepo", True), ("ClamworksPromotionRepo", False)
+        ("ClamworksScurgeUpgrade", True), ("ClamworksPromotionRepo", False)
     ]
 
 

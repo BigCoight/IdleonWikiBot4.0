@@ -61,6 +61,9 @@ def current_key(key: str) -> str:
 def current_keyed(keyed: Mapping[str, Any]) -> dict[str, Any]:
     """A whole keyed export, as ``Category/RepoName -> rows``, under current names.
 
+    A combined repository the capture predates is joined from the sources it
+    stored (:func:`repos.combined.recompose`).
+
     Raises:
         ValueError: If two of the capture's repositories arrive at one current
             name. Keeping either would silently drop the other's rows.
@@ -77,7 +80,9 @@ def current_keyed(keyed: Mapping[str, Any]) -> dict[str, Any]:
             )
         name = current.rpartition("/")[2]
         out[current] = _current_values(_current_rows(rows, fields.get(name, {})), renames)
-    return out
+    from idleonwikibot.repos.combined import combined_repositories, recompose
+
+    return recompose(out, combined_repositories())
 
 
 def _current_values(value: Any, renames: Mapping[str, str]) -> Any:

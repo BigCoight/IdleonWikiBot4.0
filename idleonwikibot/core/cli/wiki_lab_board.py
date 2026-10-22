@@ -31,6 +31,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world4.laboratory_rules import LaboratoryRules
 from idleonwikibot.subjects import laboratory
 
 
@@ -52,7 +53,7 @@ def run(args: argparse.Namespace) -> int:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
         source = Source.for_version(Version(resolved.label, args.sections_root))
         images = ImageIndex(args.exported_root / resolved.label / "images")
-        layout = source.repo(published(LAB_BOARD)).row()
+        layout = source.repo(LaboratoryRules).only(published(LAB_BOARD))
         if layout is None:
             return fail("the build has no lab_board code fact: run extract --facts-only first")
         board = laboratory.board(source)

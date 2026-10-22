@@ -42,6 +42,7 @@ from idleonwikibot.repos.world4.lab_board_repo import LabBoardSpotRepo
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
+from idleonwikibot.repos.world4.laboratory_rules import LaboratoryRules
 
 
 def said(text: object) -> str:
@@ -68,7 +69,7 @@ def _cost(source: Source, requirements: list[Any]) -> dict[str, Any]:
 
 
 def _node(source: Source) -> int:
-    rules = needs(source.repo(published(JEWEL_RULES)).row(), "the jewel_rules code fact")
+    rules = needs(source.repo(LaboratoryRules).only(published(JEWEL_RULES)), "the jewel_rules code fact")
     return int(rules.node)
 
 
@@ -90,7 +91,7 @@ def _unlocked_by(source: Source) -> dict[str, str]:
 def _jewels(source: Source) -> list[dict[str, Any]]:
     """Each jewel; ``unlockedBy`` names the Tesseract upgrade that unlocks one the spinner does not sell."""
     unlocked = _unlocked_by(source)
-    rules = needs(source.repo(published(JEWEL_RULES)).row(), "the jewel_rules code fact")
+    rules = needs(source.repo(LaboratoryRules).only(published(JEWEL_RULES)), "the jewel_rules code fact")
     node = source.repo(LabBonusRepo).as_list[rules.node]
     out = []
     for at, one in enumerate(source.repo(LabJewelRepo).as_list):
@@ -117,7 +118,7 @@ BOARD_MARGIN, BOARD_STEP = 24, 100
 
 def board(source: Source) -> dict[str, Any]:
     """The mainframe board: every spot from `LabBoardSpotRepo`, its picture, and the board's own layout."""
-    layout = needs(source.repo(published(LAB_BOARD)).row(), "the lab_board code fact")
+    layout = needs(source.repo(LaboratoryRules).only(published(LAB_BOARD)), "the lab_board code fact")
     spots = source.repo(LabBoardSpotRepo).as_list
     files = {"node": lab_board.node_file, "jewel": lab_board.jewel_file}
     halves = {"node": layout.node_frame, "jewel": layout.jewel_offset}
@@ -173,7 +174,7 @@ def both(text: str, value: float, with_node: float) -> str:
 
 def _bubble_picks(source: Source) -> dict[str, dict[str, Any]]:
     """The node that levels bubbles each day, by name: how many and which (`lab_bubble_levels`)."""
-    picks = source.repo(published(LAB_BUBBLE_LEVELS)).row()
+    picks = source.repo(LaboratoryRules).only(published(LAB_BUBBLE_LEVELS))
     if picks is None:
         return {}
     node = said(source.repo(LabBonusRepo).as_list[picks.node].name)

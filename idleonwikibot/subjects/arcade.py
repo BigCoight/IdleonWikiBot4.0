@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import ARCADE_BONUS, ARCADE_COST
+from idleonwikibot.repos.arcade.arcade_bonus import ArcadeBonus
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FULL_STAMP,
     LEVEL,
@@ -33,14 +34,13 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     RULE,
     STAMP,
 )
-from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import (
-    ArcadeBucketDrawRepo,
     panel_rounds_to,
 )
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.overrides import load
@@ -188,7 +188,7 @@ def arcade_shop_rows(source: Source, history: bool = True) -> list[dict[str, Any
         needs(source.repo(CostRuleRepo).rule(ARCADE_BONUS, "ArcadeBonus"), "the arcade_bonus_rule code fact")
     steps = source.repo(ArcadeLevelStepRepo).as_list
     top = steps[-1] if steps else None
-    for at, one in enumerate(source.repo(ArcadeBonusRepo).as_list):
+    for at, one in enumerate(source.repo(ArcadeBonus).as_list):
         effect = str(one.effect).replace("_", " ").strip()
         said, unit = _bonus_text(effect)
         curve = one.scaling
@@ -240,7 +240,7 @@ def arcade_buckets(source: Source) -> list[dict[str, Any]]:
     """Each bucket's rewards, in the order its code draws them."""
     tiers: dict[int, list[dict[str, Any]]] = {}
     names: dict[int, str | None] = {}
-    for one in source.repo(ArcadeBucketDrawRepo).as_list:
+    for one in source.repo(ArcadeReward).as_list:
         chance = float(one.chance)
         listed = None if one.listed is None else float(one.listed)
         row: dict[str, Any] = {

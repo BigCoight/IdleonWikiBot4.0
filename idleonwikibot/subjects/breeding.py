@@ -53,6 +53,7 @@ from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyL
 from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
     BreedingTerritoryFightRepo,
 )
+from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
 
@@ -245,7 +246,7 @@ class Breeding(Subject):
 
     def max_level_values(self) -> dict[str, Any]:
         """What raises the shiny level's max past its base (:mod:`core.wiki.max_levels`), where a build has it."""
-        unlocks = self.source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+        unlocks = self.source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
         if unlocks is None or SHINY_RULE not in unlocks.rules:
             # A build before the Menagerie raises nothing: the entry is there, empty.
             return {"shiny": None}

@@ -42,6 +42,7 @@ from idleonwikibot.models.enemy.boss_rules import BossFight, BossRules
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import (
@@ -74,14 +75,14 @@ def _labels(names: list[str]) -> list[str]:
 
 def _accuracy(source: Source, defence: float | None) -> list[float] | None:
     """The accuracy that hits 5% and 100% of the time, by the game's rule."""
-    tempest = source.repo(published(TEMPEST_DROPS)).row()
+    tempest = source.repo(EnemyRules).only(published(TEMPEST_DROPS))
     if tempest is None or defence is None:
         return None
     return [defence / float(tempest.accuracy_low_divide), defence * float(tempest.accuracy_high_times)]
 
 
 def _defence0(source: Source, damage: float) -> float | None:
-    rules = source.repo(published(ENEMY_RULES)).row()
+    rules = source.repo(EnemyRules).only(published(ENEMY_RULES))
     return rules.damage.defence_for_no_damage(damage) if rules is not None else None
 
 

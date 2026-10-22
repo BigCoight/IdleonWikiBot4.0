@@ -32,6 +32,7 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.weeklyboss.weekly_battle_rules import WeeklyBattleRules
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
@@ -61,7 +62,7 @@ def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 
 def _trophies(source: Source) -> dict[str, Any] | None:
-    found = source.repo(published(WEEKLY_TROPHIES)).row()
+    found = source.repo(WeeklyBattleRules).only(published(WEEKLY_TROPHIES))
     if found is None:
         return None
     clouds = source.repo(EquinoxChallengeRepo).as_list
@@ -75,7 +76,7 @@ def _trophies(source: Source) -> dict[str, Any] | None:
 def _tasks(source: Source) -> list[dict[str, Any]]:
     """Each task; a task counting digits (`WEEKLY_DIGIT_TASKS`) carries ``least``, the smallest
     count the game reads as its digits."""
-    digits = source.repo(published(WEEKLY_DIGIT_TASKS)).row()
+    digits = source.repo(WeeklyBattleRules).only(published(WEEKLY_DIGIT_TASKS))
     counted = set(digits.tasks) if digits is not None else set()
     return [
         {"text": said(one.desc), "requirement": said(one.requirement), "level": one.req_for50,

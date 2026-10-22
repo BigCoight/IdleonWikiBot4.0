@@ -12,6 +12,7 @@ from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_appearance import NpcAppearance
 from idleonwikibot.models.npc.npc_place import PlacementEvidence
+from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_appearance_facts import NpcAppearanceFacts
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -26,7 +27,7 @@ def card_grants(source: Source) -> dict[str, dict[str, Any]]:
     the map's first platform (`EnemyRulesFacts`'s code drops). Elsewhere he hits
     for 999,999 instead.
     """
-    rules = source.repo(published(ENEMY_RULES)).row()
+    rules = source.repo(EnemyRules).only(published(ENEMY_RULES))
     return {
         one.monster: {
             "card": source.card_name(one.item),

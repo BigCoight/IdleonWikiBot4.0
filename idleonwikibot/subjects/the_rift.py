@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.world4.rift_bonus import RiftBonus
 from idleonwikibot.repos.world4.rift_level_repo import RiftBonusDetailRepo, RiftLevelRepo
 
 
@@ -38,10 +39,12 @@ def _challenges(source: Source) -> list[dict[str, Any]]:
 
 
 def _bonuses(source: Source) -> list[dict[str, Any]]:
+    bonuses = source.repo(RiftBonus)
     return [
         {"bonus": one.index + 1, "name": _said(one.name), "opensAt": one.opens_at,
          "description": _said(one.description) if one.description is not None else None}
-        for one in source.repo(RiftBonusDetailRepo).as_list
+        for row in bonuses.as_list
+        if (one := bonuses.part(row, RiftBonusDetailRepo)) is not None
     ]
 
 

@@ -41,10 +41,13 @@ from idleonwikibot.facts.world7.table_rules import COMPASS_COST
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemy.enemy_rules import EnemyRules
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.compass_rules import CompassRules
 from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
+from idleonwikibot.repos.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
-from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
+from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.published import published
@@ -70,11 +73,11 @@ def dust_name(items: ItemRepo, kind: int) -> str:
 
 def _lists(source: Source) -> dict[str, Any]:
     """The abominations, the Compass and the Tempest drops, as the module reads them."""
-    rules = source.repo(published(WINDWALKER_RULES)).row()
+    rules = source.repo(CompassRules).only(published(WINDWALKER_RULES))
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
     titans = source.repo(CompassTitanRepo).as_list
-    upgrades = source.repo(CompassUpgradeRepo).as_list
+    upgrades = source.repo(CompassUpgrade).as_list
     rando = source.repo(RandoListRepo)
     slayers = [one for one in upgrades if one.group == SLAYERS]
     lists = {number: _listing(rando, number) for number in range(len(rando.as_list))}
@@ -109,9 +112,9 @@ def _lists(source: Source) -> dict[str, Any]:
     for at, one in enumerate(upgrades):
         if not one.group:
             compass.append(_upgrade(source, one, at, "", items, lists))
-    fills = {int(one.index): one for one in source.repo(CompassUpgradeFillRepo).as_list}
+    upgraded = source.repo(CompassUpgrade)
     for row in compass:
-        row.update(_compass_fill(fills.get(int(row["index"]))))
+        row.update(_compass_fill(upgraded.part(upgraded.at(int(row["index"])), CompassUpgradeFillRepo)))
     return {"abominations": abominations, "compass": compass, "drops": _drops(source, rules, items)}
 
 
@@ -284,7 +287,7 @@ def _item(items: ItemRepo, key: str) -> dict[str, str]:
 
 def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None:
     """Each fighting monster's Tempest drops, by world, in the game's order."""
-    tempest = source.repo(published(TEMPEST_DROPS)).row()
+    tempest = source.repo(EnemyRules).only(published(TEMPEST_DROPS))
     if tempest is None or rules is None:
         return None
     worlds: dict[str, list[dict[str, Any]]] = {}

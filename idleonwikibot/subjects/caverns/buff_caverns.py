@@ -27,10 +27,10 @@ from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.hole.harp_note_repo import HarpNoteRepo
 from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
+from idleonwikibot.repos.world5.hole.jar_collectible import JarCollectible
 from idleonwikibot.repos.world5.hole.jar_collectible_page_repo import (
     JarCollectiblePageRepo,
 )
-from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
 from idleonwikibot.repos.world5.hole.lamp_wish_cost_facts import LampWishCostFacts
 from idleonwikibot.repos.world5.hole.lamp_wish_repo import LampWishRepo, wish_values
@@ -146,16 +146,16 @@ def jar_rows(source: Source) -> dict[str, Any]:
         }
         for one in source.repo(JarTypeRepo).as_list
     ]
-    pages = source.repo(JarCollectiblePageRepo)
+    jar_collectibles = source.repo(JarCollectible)
     collectibles = [
         {
             "collectible": one.index,
             "name": said(game(one.name)),
             "value": number(one.bonus_per_level),
             "bonus": said(game(one.description)),
-            **({"page": page.page} if (page := pages.get(str(one.index))) is not None else {}),
+            **({"page": page.page} if (page := jar_collectibles.part(one, JarCollectiblePageRepo)) is not None else {}),
         }
-        for one in source.repo(JarCollectibleRepo).as_list
+        for one in jar_collectibles.as_list
     ]
     return {"jars": jars, "collectibles": collectibles, "rupies": RUPIES}
 

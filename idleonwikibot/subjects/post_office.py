@@ -28,10 +28,8 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world2.post_office_box import PostOfficeBox
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
-from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
-    PostOfficeBoxUpgradeRepo,
-)
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
 from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
@@ -70,10 +68,10 @@ def _figure(value: float | None) -> str | None:
 
 def _boxes(source: Source) -> list[dict[str, Any]]:
     """Every shipment in the game's order, its bonuses' curves and values at its cap."""
-    caps = source.repo(PostOfficeBoxCapRepo)
+    boxes = source.repo(PostOfficeBox)
     rows = []
-    for name, box in source.repo(PostOfficeBoxUpgradeRepo).items():
-        cap = caps.by_key.get(name)
+    for _name, box in boxes.items():
+        cap = boxes.part(box, PostOfficeBoxCapRepo)
         rows.append({
             "name": said(box.name),
             "most": cap.most_boxes if cap else None,
