@@ -24,6 +24,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/1.23",
+  "revid": 105592,
+  "summary": "Changelog 1.23: the build's changes, drawn from its data page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.24",
+  "revid": 105594,
+  "summary": "Changelog 1.24: the build's changes, drawn from its data page",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
@@ -231,6 +243,12 @@
   "title": "Module:Changelog/1.23/data.json",
   "revid": 105139,
   "summary": "Generated from 1.23",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.24/data.json",
+  "revid": 105593,
+  "summary": "Changelog 1.24: what the game changed from 1.23b",
   "how": "created by the bot"
  },
  {
