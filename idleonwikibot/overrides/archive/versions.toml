@@ -357,7 +357,7 @@ manifest = "7258034139183582154"
 sha256 = "a2657944c1f9e2dda4d58ed57ef2ede60d139078450fd536a5fb7bbb40b873a2"
 label = "1.23"
 steam_build = "25991044"
-manifest = false
+manifest = "6319146870893213648"
 
 [[version]]
 sha256 = "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57"
