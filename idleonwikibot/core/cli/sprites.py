@@ -158,7 +158,7 @@ def run(args: argparse.Namespace) -> int:
     print(f"coins -> {coins}")
     cuts = export_version_cuts(archive, version.entry, args.exported_root / args.version, args.sections_root)
     print(cuts.render())
-    doubled = export_doubled(args.exported_root / args.version, args.version)
+    doubled = export_doubled(args.exported_root / args.version, args.version, args.sections_root)
     print(f"{len(doubled)} pictures written at twice their size")
     return 0
 
