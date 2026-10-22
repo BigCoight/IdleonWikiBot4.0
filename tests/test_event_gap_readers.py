@@ -85,6 +85,20 @@ def test_the_box_drop_is_its_gates_roll_and_cap() -> None:
     assert record["at_cap"] == {"slot": 29, "at": 50, "raises": {"325": 1.0}}
 
 
+def test_a_level_held_under_a_cap_is_kept_as_the_rolls_level_cap() -> None:
+    capped = f"Math.min(1e4,{LEVEL})"
+    source = KILL.replace(f"Math.floor({LEVEL}/", f"Math.floor({capped}/").encode()
+    record = read_event_box_drop(parse(source).root_node, source)
+    assert record["one_in_terms"]["level_cap"] == 10000
+    assert [one["per_levels"] for one in record["one_in_terms"]["steps"]] == [25, 300]
+
+
+def test_a_roll_of_another_shape_keeps_its_text_without_terms() -> None:
+    source = KILL.replace("Math.max(3,3+", "Math.max(4,3+").encode()
+    record = read_event_box_drop(parse(source).root_node, source)
+    assert record["one_in_terms"] is None
+    assert record["one_in"].startswith("Math.max(4,")
+
 def test_a_token_beside_the_roll_is_withheld_by_its_own_test() -> None:
     source = KILL.encode()
     tokens = read_event_box_drop(parse(source).root_node, source)["tokens"]

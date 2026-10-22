@@ -43,6 +43,7 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
                     "one_in_at_least": terms.at_least if terms else None,
                     "one_in_base": terms.base if terms else None,
                     "one_in_steps": terms.steps if terms else [],
+                    "one_in_level_cap": terms.level_cap if terms else None,
                     "level_above": found.level_above,
                     "caps": found.caps,
                     "on_drop": found.on_drop,

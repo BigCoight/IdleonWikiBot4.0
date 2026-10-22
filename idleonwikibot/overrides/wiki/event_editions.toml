@@ -266,6 +266,17 @@ uses = []
 why = """Ran 2026-08-26 to 09-21; server key `CropFun`, end 2026-09-21 07:00 UTC. \
 Its state is in 1.20c to 1.22."""
 
+[[edition]]
+event = "Halloween"
+year = 2026
+key = "SpoopyYes"
+build = "1.24"
+minigame = true
+shop = true
+boxes = ["Quest79"]
+uses = []
+why = """Runs from 2026-10-22 (1.24) to 2026-11-09; server key `SpoopyYes`. The 1.24 patch notes name it the Halloween Event, and the build renames the Falloween items Halloween. Its state is in 1.24."""
+
 [[correction]]
 # An item id a build wrote that no item carries, drawn as the item the game
 # later corrected it to, with a note. An id is never printed on the wiki.

@@ -81,16 +81,17 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
     for one in source.repo(TinyCogBonusFacts).as_list:
         kind = bonuses.setdefault(one.kind, {"label": one.label, "multipliers": []})
         kind["multipliers"].append(1 + one.bonus / 100)
-    # With the Menagerie unlock that adds a climb the tiers' chances change and one more tier is reached.
-    unlocked = roll.tier_chances(unlocked=True) if roll.climb_unlock is not None else []
-    unlock = source.repo(MenagerieUnlockRepo).by_key.get(str(roll.climb_unlock)) if unlocked else None
+    # With the Menagerie unlock (a climb more, or a cap a tier higher) the tiers' chances change.
+    unlocked = roll.tier_chances(unlocked=True) if roll.unlock is not None else []
+    unlock = source.repo(MenagerieUnlockRepo).by_key.get(str(roll.unlock)) if unlocked else None
     # At the start cap every cog starts at its highest start tier, the most any bonus gives.
     most = roll.tier_chances(bonus=100 * roll.start_cap, unlocked=True)
+    base = roll.tier_chances()
     return {
         "kinds": roll.kinds,
-        "tiers": [{"tier": at, "chance": chance, "chanceUnlocked": unlocked[at - 1] if unlocked else None,
-                   "chanceMost": most[at - 1]}
-                  for at, chance in enumerate(roll.tier_chances(), start=1)],
+        "tiers": [{"tier": at, "chance": base[at - 1] if at <= len(base) else 0.0,
+                   "chanceUnlocked": unlocked[at - 1] if unlocked else None, "chanceMost": most[at - 1]}
+                  for at in range(1, len(most) + 1)],
         "start": _tiny_cog_start(source, roll),
         "unlock": None if unlock is None else {"text": str(unlock.text), "details": unlock.hover, "rank": unlock.rank},
         "bonuses": [bonuses[kind] for kind in sorted(bonuses)],

@@ -26,11 +26,18 @@ class TinyCogRoll(Model):
     climb_chance: Numeric
     kinds: Count
     tier_cap: Count
+    #: The Menagerie unlock that raises the tier cap by one (1.24 on).
+    cap_unlock: Count | None = None
+
+    @property
+    def unlock(self) -> int | None:
+        """The Menagerie unlock this build's roll reads, whichever it raises."""
+        return self.climb_unlock if self.climb_unlock is not None else self.cap_unlock
 
     def tier_chances(self, bonus: float = 0, unlocked: bool = False) -> list[float]:
         """The chance of each tier from 0 to the cap, with ``bonus`` percent added to the start's draw.
 
-        ``unlocked`` is whether the Menagerie unlock that adds one climb is owned.
+        ``unlocked`` is whether the Menagerie unlock is owned: one climb more, or a cap one tier higher.
         """
         lift = bonus / 100
         whole, part = math.floor(lift), lift - math.floor(lift)
@@ -40,10 +47,11 @@ class TinyCogRoll(Model):
         p = float(self.climb_chance)
         most = self.climbs + int(unlocked and self.climb_unlock is not None)
         climbs = [p**k * (1 - p) for k in range(most)] + [p**most]
-        chances = [0.0] * (self.tier_cap + 1)
+        cap = self.tier_cap + int(unlocked and self.cap_unlock is not None)
+        chances = [0.0] * (cap + 1)
         for start, start_chance in starts.items():
             for k, climb_chance in enumerate(climbs):
-                chances[min(self.tier_cap, start + k)] += start_chance * climb_chance
+                chances[min(cap, start + k)] += start_chance * climb_chance
         return chances
 
     def render(self) -> str:

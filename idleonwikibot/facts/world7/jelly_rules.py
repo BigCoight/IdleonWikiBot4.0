@@ -11,7 +11,7 @@ Each rule as the minified bundle writes it (``Q`` for ``JellyOperation("UpgradeQ
     "BossHP":     12>t ? "100 200 ... 100000".split(" ")[t]
                        : 1e5*Math.pow(1.65,t-11)*(1+.9*Math.floor((t+-11)/12))
     "BossTime":   30+5*Math.floor(t/12)
-    "BossAtkCD":  Math.max(10,120-20*Math.floor(t/6))
+    "BossAtkCD":  Math.max(10,120-20*Math.floor(t/6))   (1.24 on: Math.max(10,120-t/6*20))
     "MainAtkCD":  1.5*"145 60 400 160 750 200 10 20 30".split(" ")[t] * ...
     "MainAtkDMG": 5*"1 1.2 12 6 20 1 2 4 1".split(" ")[t] * ... * (1+LV*(1+Q(17))/100) * ...
     "UnitsOwned": Math.round(Math.min(8, Q(0)+...+Q(7)))
@@ -36,6 +36,7 @@ from typing import Any
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, OneRow, Record
 from idleonwikibot.facts.shapes.holes import Calls, Code, Int, Number, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world7.jelly_rules import JellyRules
 from idleonwikibot.repos.places import Place
 
@@ -86,11 +87,17 @@ def _record(holes: dict[str, Any]) -> Record:
     return {name: held[name] for name in order}
 
 
-JELLY_RULES = Fact(
-    name="jelly_rules",
-    at=Block("JellyOperation"),
-    about="the Jelly Operator's upgrade costs, obstructions, cell stats and level scaling",
-    read=Pieces(
+#: The obstruction's attack interval, newest form first, each with whether it falls in steps:
+#: by ``attack_step`` every ``attack_every`` obstructions up to 1.23, smoothly from 1.24.
+ATTACKS: tuple[tuple[str, bool], ...] = (
+    (f"max($attack_least, $attack_base - {T} / $attack_every * $attack_step)", False),
+    (f"max($attack_least, $attack_base - $attack_step * floor({T} / $attack_every))", True),
+)
+
+
+def _read(attack: str, stepped: bool) -> Pieces:
+    """The block's pieces with ``attack`` for the attack interval's."""
+    return Pieces(
         pieces=(
             f"$research_base + ($research_step * {T} + (floor({T} / $research_every)"
             f" + -1 * floor({T} / $research_less_every)))",
@@ -103,7 +110,7 @@ JELLY_RULES = Fact(
             f'$hp_count > {T} ? $hp_listed.split(" ")[{T}] : (1 + $hp_tier_step * floor(({T} + $hp_tier_after)'
             f" / $hp_tier_every)) * pow($hp_growth, {T} - $hp_after) * $hp_base",
             f"$time_base + $time_step * floor({T} / $time_every)",
-            f"max($attack_least, $attack_base - $attack_step * floor({T} / $attack_every))",
+            attack,
             f'DNSM.h.JelBaseCD = $cooldowns.split(" ")[{T}] * $cooldown_scale',
             f'DNSM.h.JelBaseCD = $damages.split(" ")[{T}]',
             "DNSM.h.JelBaseCD * $damage_scale * $$$",
@@ -134,8 +141,15 @@ JELLY_RULES = Fact(
             "organelle_speed": Number(0, 1e6), "viruses_base": Number(0, 1e6), "viruses_upgrade": Int(0, 1000),
             "steroid_base": Number(0, 1e6), "steroid_upgrade": Int(0, 1000), "t": Code(),
         },
-        record=_record,
-    ),
+        record=lambda holes: {**_record(holes), "attack_stepped": stepped},
+    )
+
+
+JELLY_RULES = Fact(
+    name="jelly_rules",
+    at=Block("JellyOperation"),
+    about="the Jelly Operator's upgrade costs, obstructions, cell stats and level scaling",
+    read=Variants(tuple(_read(attack, stepped) for attack, stepped in ATTACKS)),
     gives=JellyRules,
     publish=OneRow("jelly", place=Place("Jelly Operation")),
 )

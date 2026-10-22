@@ -45,7 +45,7 @@ class EventBoxDrop(Model):
     keyed ``drop``. The box is :attr:`item`: a literal up to 1.09, and from
     1.09a the build's ``Event_BoxDrop`` name, which :attr:`item_from` records.
     The chance per kill is 1 in :attr:`one_in`; where the bound has the shape
-    ``max(at_least, base + Σ times·⌊level/per_levels⌋)`` its numbers are kept.
+    ``max(at_least, base + Σ times·⌊min(level_cap, level)/per_levels⌋)`` its numbers are kept.
     """
 
     key: str = "drop"
@@ -61,6 +61,8 @@ class EventBoxDrop(Model):
     one_in_at_least: Numeric | None = None
     one_in_base: Numeric | None = None
     one_in_steps: list[EventBoxLevelStep] = []
+    #: The level the bound stops rising at, where the code holds the level under one.
+    one_in_level_cap: Numeric | None = None
     #: The character level the drop needs to be above, where a gate says so.
     level_above: Numeric | None = None
     caps: list[EventBoxSlotCap] = []

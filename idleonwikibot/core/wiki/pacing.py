@@ -22,9 +22,9 @@ import time
 from pathlib import Path
 
 #: Seconds between two writes to the wiki.
-WRITE_GAP = 10.0
+WRITE_GAP = 3.0
 #: Seconds between two renders on the wiki.
-RENDER_GAP = 2.0
+RENDER_GAP = 0.5
 
 #: API actions that write.
 WRITES = frozenset({"edit", "upload", "purge", "cargorecreatetables", "delete", "move", "protect", "import"})
@@ -57,6 +57,10 @@ def gap(kind: str) -> float:
         return default
 
 
+#: Seconds this process has waited for each kind, so a run can say what the pacing cost it.
+WAITED: dict[str, float] = {"write": 0.0, "render": 0.0}
+
+
 def wait(action: str) -> float:
     """Wait until an ``action`` call may go to the wiki; returns the seconds waited."""
     kind = kind_of(action)
@@ -74,6 +78,7 @@ def wait(action: str) -> float:
                 state = _read()
                 state[kind] = time.time()
                 _write(state)
+                WAITED[kind] += waited
                 return waited
         pause = min(ready, needed)
         time.sleep(pause)
