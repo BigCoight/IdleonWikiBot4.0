@@ -78,3 +78,11 @@ A build page whose render passes 1,500,000 bytes post-expand (`changelog_page.SP
 ## 15. A build with no published change has a page saying so
 
 16 of the 56 builds change nothing the changelog publishes (1.00b, 1.00c, 1.01a, 1.03a–c, 1.04a, 1.12a, 1.14a, 1.17a, 1.17b, 1.18a, 1.18c, 1.19b, 1.20a, 1.23b). Each gets `Changelog/<build>`, which says the build changed nothing the changelog publishes, so every archived build has a page (the maintainer, 2026-10-23).
+
+## 16. Old changelog pages are deleted once their replacement is live, as a one-off
+
+The bot deletes the old per-repository changelog subpages (and the early-access hub pages) as a one-off, outside its sandbox-only rule (the maintainer, 2026-10-23). Each page is deleted only once its build's nested page is live, is linked or transcluded from nothing outside `Changelog/`, and is not one of the new area pages; deletes are paced 3 s and reversible from `Special:Undelete`. Builds no capture holds (0.1.x, 1.50–1.80 and a few others, 369 pages) have no replacement and are kept.
+
+## 17. Every archive, early access included; builds dated by their Steam manifest
+
+`archive-old/`'s early-access builds are compared too, in one build order with the archive's (EA2.41 → 1.00 is a pair), and titled `EA` (`Changelog/EA2.35`, `Changelog/EA 2021-04-02`). Each build carries the publication day of its Steam manifest (`docs/steam-manifests.md`, `core/store/published.py`, US Pacific time), shown beside it in a year's box and on `Changelog/All Builds`. Supersedes §10 (the maintainer, 2026-10-23).
