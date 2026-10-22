@@ -22,9 +22,9 @@ import time
 from pathlib import Path
 
 #: Seconds between two writes to the wiki.
-WRITE_GAP = 10.0
+WRITE_GAP = 3.0
 #: Seconds between two renders on the wiki.
-RENDER_GAP = 2.0
+RENDER_GAP = 0.5
 
 #: API actions that write.
 WRITES = frozenset({"edit", "upload", "purge", "cargorecreatetables", "delete", "move", "protect", "import"})
