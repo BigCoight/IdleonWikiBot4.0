@@ -105,7 +105,7 @@ def run(args: argparse.Namespace) -> int:
         return fail("--only rereads facts: give it with --facts-only")
     if args.facts_only:
         progress.stages(*FACTS_STAGES)
-        return _facts_only(source, args.sections_root / label, [args.only] if args.only else [])
+        return _facts_only(source, args.sections_root / label, [args.only] if args.only else [], args.workers or None)
 
     # The blob beside the bundle holds Stencyl's resource table, which is what
     # names `sprite-673-54.png`. Its absence costs those names, nothing else.
@@ -157,7 +157,7 @@ def _archived_pak(resolved: Resolution) -> Path | None:
     return path if path.is_file() else None
 
 
-def _facts_only(source: BundleSource, destination: Path, only: list[str]) -> int:
+def _facts_only(source: BundleSource, destination: Path, only: list[str], workers: int | None = None) -> int:
     """Rewrite one build's ``_customblocks.json`` from its bundle, or just ``only``'s records in it."""
     if not destination.is_dir():
         return fail(
@@ -171,7 +171,7 @@ def _facts_only(source: BundleSource, destination: Path, only: list[str]) -> int
     progress.stage(FACTS_STAGES[0])
     tree = parse(source.data)
     progress.stage(FACTS_STAGES[1])
-    results = facts_pass(tree, source.data, destination, indent=1, only=only)
+    results = facts_pass(tree, source.data, destination, indent=1, only=only, workers=workers)
     for result in results:
         said = result.error or f"{result.entries} records"
         print(f"  {result.name:<34}: {result.status}, {said}")
