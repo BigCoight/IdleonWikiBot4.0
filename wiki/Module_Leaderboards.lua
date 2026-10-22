@@ -112,9 +112,9 @@ function module.boards(frame)
         for _, name in ipairs({ 'latest', 'graph', 'history', 'players' }) do
             parts[#parts + 1] = frame:preprocess('{{#invoke:Leaderboards|' .. name .. '|board=' .. board.board .. '}}')
         end
-        tabs[#tabs + 1] = board.board_name .. '=' .. table.concat(parts, '\n')
+        tabs[#tabs + 1] = { name = board.board_name, body = table.concat(parts, '\n') }
     end
-    return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|') .. '\n')
+    return T.tabs(frame, { tabs = tabs })
 end
 
 return module

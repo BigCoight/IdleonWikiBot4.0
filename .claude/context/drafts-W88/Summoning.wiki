@@ -1,0 +1,172 @@
+{{TableNotes|Skill Mastery|Summoning}}
+{{InfoSkill
+|type=Active, AFK
+|world=Spirited Valley
+|class=Arcane Cultist
+}}
+
+==Slime Battles==
+Engage in battles against top-tier opponents and earn Chests containing various bonuses.
+
+To start a battle, visit the Summoner's Table in [[Worlds#Spirit Village|Spirit Village]] and choose an opponent. Click anywhere on the field to summon Slimes; each Slime Card requires a random amount of Mana to spawn a Unit, with different Slime types requiring varying amounts of Mana. The objective is to have the player's Slimes reach the opponent's end of the battlefield. Each Slime that successfully reaches it will deal -1 HP to that side. Whoever reaches 0 HP first is the loser.
+
+Three attempts (hearts) are available each day. Each Heart is used per failure or if the teeny EXIT button on top right is clicked (forfeiting the match).
+
+Unlock new Battles by purchasing new Essence Stones in [[Summoning#Upgrades|Upgrades]].
+
+===Strategies===
+
+====Initial strategy====
+
+Spam the bottom line with summons. The only thing that matters at this point are raw atk/hp stats. 
+
+====Spikes strategy====
+
+Once Spiked Placement (green essence) is unlocked, it will become the main damage source. This will help clear the path for the summons that will be much weaker than the opponent's. This also means that mana regeneration becomes an extremely important upgrade. Utilize the Mana Overflow (White Essence Stone) upgrade to build up as much max mana and therefore mana regeneration as possible (utilize health as a resource that lets mana regen be increased - let a few opponent summons through), before overwhelming the opponent with a huge pile of summons that will have a mostly clear path thanks to the spikes.
+
+===Stone Battles===
+Base amount of Rows on battlefield - 1, and another one added on next stone after previous.
+{{Tab Box|White Stone|Green Stone|Yellow Stone|Blue Stone|Purple Stone|Red Stone|Cyan Stone|Teal Stone|Endless}}
+{{Tab Box/Tab|White Stone}}
+{{#invoke:Summoning|battles|colour=White}}
+{{Tab Box/Tab|Green Stone}}
+{{#invoke:Summoning|battles|colour=Green}}
+{{Tab Box/Tab|Yellow Stone}}
+{{#invoke:Summoning|battles|colour=Yellow}}
+{{Tab Box/Tab|Blue Stone}}
+{{#invoke:Summoning|battles|colour=Blue}}
+{{Tab Box/Tab|Purple Stone}}
+{{#invoke:Summoning|battles|colour=Purple}}
+{{Tab Box/Tab|Red Stone}}
+{{#invoke:Summoning|battles|colour=Red}}
+{{Tab Box/Tab|Cyan Stone}}
+{{#invoke:Summoning|battles|colour=Cyan}}
+{{Tab Box/Tab|Teal Stone}}
+{{#invoke:Summoning|battles|colour=Teal}}
+{{Tab Box/Tab|Endless}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=1|iend=20}}
+{{Tab Box/End}}
+
+===Summoning Stones Bosses===
+There are a few stones scattered around the [[Worlds]] of Idleon, clicking on those stones will start a summoning battle against a boss.<br>
+The boss will slowly go to the your side of the table, once it reaches it the battle is lost.
+
+During boss battles, the cost of your summons increases the longer the fight goes on, akin to the [[Gambit|Gambit Cavern]].
+
+Once the boss is defeated, a buff is given to the Stones's Upgrades, and the Boss gets stronger.<br>
+How to calculate the Bosses' hp:
+<math> Boss HP = 2 \cdot Base HP \cdot 4000 ^ {Boss Round} </math>
+{|class='wikitable'
+!Color!!Area!!Base HP!!Bonus
+|-
+|White||{{Area|Bamboo Laboredge}}||{{Numdisplay|250000}}|| +1x bonus from all White Summoning Upgrades
+|-
+|Green||{{Area|Lightway Path}}||{{Numdisplay|1000000}}|| +1x bonus from all Green Summoning Upgrades
+|-
+|Yellow||{{Area|Yolkrock Basin}}||{{Numdisplay|150000000}}|| +1x bonus from all Yellow Summoning Upgrades
+|-
+|Blue||{{Area|Equinox Valley}}||{{Numdisplay|10000000}}|| +1x bonus from all Blue Summoning Upgrades
+|-
+|Purple||{{Area|Jelly Cube Bridge}}||{{Numdisplay|4000000}}|| +1x bonus from all Purple Summoning Upgrades
+|-
+|Red||{{Area|Crawly Catacombs}}||{{Numdisplay|40000000}}|| +1x bonus from all Red Summoning Upgrades
+|-
+|Cyan||{{Area|Emperor's Castle Doorstep}}||{{Numdisplay|500000000}}|| +1x bonus from all Cyan Summoning Upgrades
+|}
+
+==Upgrades==
+{{#invoke:Summoning|upgrades|colour=White}}
+
+{{#invoke:Summoning|upgrades|colour=Green}}
+
+{{#invoke:Summoning|upgrades|colour=Yellow}}
+
+{{#invoke:Summoning|upgrades|colour=Blue}}
+
+{{#invoke:Summoning|upgrades|colour=Purple}}
+
+{{#invoke:Summoning|upgrades|colour=Red}}
+
+{{#invoke:Summoning|upgrades|colour=Cyan}}
+
+Teal Summoning Battles/Upgrades are unlocked after defeating [[Spelunking#Lore Bosses|Blind Gallopera Lore Boss]] in [[Spelunking]].
+{{#invoke:Summoning|upgrades|colour=Teal}}
+
+==Familiars==
+{|class='wikitable'
+!Name!!Description
+|-
+|[[File:Summoning_Familiar_1.png|link=]]<br>Slime||''A Basic white tier Slime. That's it.''
+*Base HP: 1
+*Base Damage: 1
+*Speed: 7
+*Base Cost: 5
+*Height: 23
+*Collision Radius: 17
+|-
+|[[File:Summoning_Familiar_2.png|link=]]<br>Vrumbi||''Zoomy Slimes. Has 1.5x Speed, 2x Damage and increased Dodge Chance.''
+*Base HP: 1
+*Base Damage: 3
+*Speed: 8
+*Base Cost: 10
+*Height: 41
+*Collision Radius: 16
+|-
+|[[File:Summoning_Familiar_3.png|link=]]<br>Bloomy||''Bright spot in this bloody Slimes war. Stands at the front and gives Mana Regeneration.''
+*Base HP: 3
+*Base Damage: 2
+*Speed: 1.5
+*Base Cost: 30
+*Height: 38
+*Collision Radius: 22
+|-
+|[[File:Summoning_Familiar_4.png|link=]]<br>Tonka||''Tanky slime. Has low Speed (0.75x) and Damage (0.75x) but can absorb more damage due to lot of HP (8x).''
+*Base HP: 1
+*Base Damage: 0
+*Speed: 3
+*Base Cost: 12
+*Height: 36
+*Collision Radius: 18
+|-
+|[[File:Summoning_Familiar_5.png|link=]]<br>Regalis||''Slime's Shaman. Summons Slimes every 1 sec.''
+*Base HP: 1
+*Base Damage: 2
+*Speed: 11
+*Base Cost: 8
+*Height: 36
+*Collision Radius: 18
+|-
+|[[File:Summoning_Familiar_6.png|link=]]<br>Sparky||''Explodes upon death dealing (3x) the dmg!'
+*Base HP: 8
+*Base Damage: 0.75
+*Speed: 5
+*Base Cost: 15
+*Height: 55
+*Collision Radius: 28
+|-
+|[[File:Summoning_Familiar_7.png|link=]]<br>Guardio||''Sits in the midfield. They deal 0 dmg, but protect the backline because they can't be knocked back and have 12x HP.''
+*Base HP: 14
+*Base Damage: 0
+*Speed: 5.7
+*Base Cost: 13
+*Height: 40
+*Collision Radius: 21
+|-
+|[[File:Summoning_Familiar_8.png|link=]]<br>Muddah||''Huge Slime. Summons Slimes upon death.''
+*Base HP: 25
+*Base Damage: 5
+*Speed: 2.8
+*Base Cost: 150
+*Height: 68
+*Collision Radius: 35
+|}
+
+==Summoning Doublers==
+{{#invoke:Max Level|table|subject=Summoning|name=doublers|caption=Summoning Doublers|total=Total}}
+
+==Summoning Bonuses==
+{{Template:Skillingbonus/Summoning}}
+
+== Skill Mastery ==
+Upon completing Rift 16 in World 4, Skill Mastery unlocks. Skill Mastery gives account wide bonuses based on the skill's total level across every player.
+{{SkillMasteryTable|Summoning}}

@@ -139,12 +139,13 @@ function p.bosses(frame)
         for _, at in ipairs(one.requires) do
             requires[#requires + 1] = '{{WeeklyBoss/Req|' .. REQUIREMENT_KEYS:sub(at + 1, at + 1) .. '}}'
         end
-        tabs[#tabs + 1] = one.name .. '={{WeeklyBoss|name=' .. one.name .. '\n|requirements=' ..
+        tabs[#tabs + 1] = { name = one.name, body = frame:preprocess('{{WeeklyBoss|name=' .. one.name ..
+            '\n|requirements=' ..
             -- Plain figures: the box computes each difficulty's health from them.
             table.concat(requires) .. '\n|health=' .. string.format('%.10g', one.health) .. '\n|healthmulti=' ..
-            string.format('%.10g', one.healthMulti) .. '\n}}'
+            string.format('%.10g', one.healthMulti) .. '\n}}') }
     end
-    return frame:extensionTag('tabber', '|-|' .. table.concat(tabs, '\n|-|'))
+    return T.tabs(frame, { tabs = tabs })
 end
 
 --- The shop's UI skins, each with its preview on hover ({{UI/row}}). A row

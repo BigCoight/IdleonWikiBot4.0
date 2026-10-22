@@ -1,0 +1,81 @@
+{{Tab Box|General|World 1|World 2|World 3|World 4|World 5|World 6|World 7}}
+{{Tab Box/Tab|General}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>General Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{general|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 1}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Blunder Hills Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w1|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 2}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Yum Yum Desert Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w2|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 3}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Frostbite Tundra Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w3|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 4}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Hyperion Nebula Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w4|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 5}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Smolderin' Plateau Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w5|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 6}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Spirited Valley Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w6|}}}
+      </div>
+    </div>
+  </div><!-- Section Divider
+  -->
+{{Tab Box/Tab|World 7}}
+  <div class="mainpage-container" style="overflow: hidden;">
+    <div class="mainpage-box">
+    <h3>Shimmerfin Deep Features</h3>
+      <div class="mainpage-features tile-row">
+      {{{w7|}}}
+      </div>
+    </div>
+  </div>
+{{Tab Box/End}}

@@ -150,12 +150,12 @@ function p.crops(frame)
     end
     local tabs = {}
     for _, seed in ipairs(order) do
-        tabs[#tabs + 1] = T.name(seed) .. '=' .. T.draw(frame, { name = 'crops', notes = notes,
+        tabs[#tabs + 1] = { name = T.name(seed), body = T.draw(frame, { name = 'crops', notes = notes,
             columns = { { id = 'name', head = 'Name' }, { id = 'evolve', head = 'Evo-Chance' },
                 { id = 'time', head = 'Time to collect' }, { id = 'exp', head = 'Base Exp' } },
-            rows = by[seed] })
+            rows = by[seed] }) }
     end
-    return frame:extensionTag('tabber', table.concat(tabs, '\n|-|\n'))
+    return T.tabs(frame, { tabs = tabs })
 end
 
 -- The Day Market is the game's first eight upgrades, the Night Market the rest.

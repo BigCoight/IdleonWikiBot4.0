@@ -1236,6 +1236,21 @@ local function tabId(tab)
     return tab.id or mw.uri.anchorEncode(tab.name)
 end
 
+-- The ids p.tabs has given on this page: a name used again takes the next
+-- number (Totals, Totals-2), so each tab's link and panel stay its own.
+local tabIdsUsed = {}
+
+local function uniqueTabIds(tabs)
+    for _, tab in ipairs(tabs) do
+        if not tab.id then
+            local base = mw.uri.anchorEncode(tab.name)
+            local count = (tabIdsUsed[base] or 0) + 1
+            tabIdsUsed[base] = count
+            tab.id = count == 1 and base or (base .. '-' .. count)
+        end
+    end
+end
+
 -- The opening of a set of tabs: its styles, its box and the strip of names.
 -- p.tabs and {{Tab Box}} both draw it, so the two cannot drift apart.
 local function tabStrip(frame, tabs)
@@ -1255,6 +1270,7 @@ local function tabPanel(tab)
 end
 
 function p.tabs(frame, spec)
+    uniqueTabIds(spec.tabs)
     local panels = {}
     for _, tab in ipairs(spec.tabs) do
         panels[#panels + 1] = tabPanel(tab) .. (tab.body or '') .. '\n</div>'
@@ -2219,8 +2235,8 @@ end
 -- upgrade or numbers), collapsed=yes, level=no, columns= (column ids,
 -- comma-separated: those columns, in that order), and <field>=<value> to keep
 -- only the rows whose field holds that value (world=3). A table split by a
--- field (tabs, sections) is one table per value, in the rows' order: tabs in a
--- tabber, titled; sections each under a heading, with an intro line left out
+-- field (tabs, sections) is one table per value, in the rows' order: tabs in
+-- p.tabs, titled; sections each under a heading, with an intro line left out
 -- where its fields are empty.
 local function drawSplit(frame, args, name, declared)
     -- A board reads its rows with the fields published once filled in.
@@ -2275,11 +2291,11 @@ local function drawSplit(frame, args, name, declared)
             p.sections(frame, { groups = groups, picker = split.picker ~= false, collapsed = split.collapsed,
                 size = split.size, stack = split.stack, heading = split.heading and (split.level or 2) or nil })
     end
-    local out = {}
+    local out, tabs = {}, {}
     for _, first in ipairs(firsts) do
         local drawn = drawDeclared(frame, args, name, declared, { field = split.field, value = first[split.field] })
         if declared.tabs then
-            out[#out + 1] = filledLine(split.title or '{value}', first, split.field) .. '=' .. drawn
+            tabs[#tabs + 1] = { name = filledLine(split.title or '{value}', first, split.field), body = drawn }
         else
             local lines = {}
             if split.heading then
@@ -2302,7 +2318,7 @@ local function drawSplit(frame, args, name, declared)
             out[#out + 1] = table.concat(lines, '\n')
         end
     end
-    if declared.tabs then return frame:extensionTag('tabber', table.concat(out, '\n|-|\n')) end
+    if declared.tabs then return p.tabs(frame, { tabs = tabs }) end
     return table.concat(out, split.sep or '\n\n')
 end
 
