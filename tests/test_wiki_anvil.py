@@ -6,8 +6,11 @@ import json
 from collections.abc import Callable
 from typing import Any
 
+import pytest
+
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import expanded
+from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import anvil
 
@@ -53,3 +56,16 @@ def test_a_tab_pages_call_names_its_tab() -> None:
     assert tabs.call_for("tab", "", "Smithing/Anvil Tab 3") == ("tab", "|tab=3")
     assert tabs.call_for("tab", "|tab=2", "Smithing/Anvil Tab 3") == ("tab", "|tab=2")
     assert tabs.call_for("picker", "", "Smithing/Anvil Tab 3") == ("picker", "")
+
+
+def test_production_holds_every_product_and_no_filler(newest: Callable[[], Version]) -> None:
+    """What the anvil produces, on any build: named items in slot order, none of the
+    game's Filler slots, the time per EXP the time over the EXP."""
+    build = newest()
+    page = json.loads(anvil.Anvil(Source.for_version(build), build.version).page().text)
+    rows = expanded(page["_tables"]["production"])
+    assert rows
+    assert not [one["item_name"] for one in rows if is_placeholder(one["item_name"])]
+    assert [one["slot"] for one in rows] == sorted(one["slot"] for one in rows)
+    for one in rows:
+        assert one["time_per_exp"] == pytest.approx(one["time"] / one["exp"])

@@ -410,7 +410,28 @@ return T.sections(frame, { stack = true, groups = {
 |-
 | <code>class</code> || A class of your own on the block.
 |}
-A section's anchor is its <code>id</code>, else its name's, so a link to a group's old heading still lands on it, and a link into a closed section opens it. Editors write the same block by hand with {{tl|Section Box}}, {{tl|Section Box/End}} and {{tl|Section Picker}}; <code>T.sectionStart</code>, <code>T.sectionEnd</code> and <code>T.picker</code> are the pieces.
+A section's anchor is its <code>id</code>, else its name's, so a link to a group's old heading still lands on it, and a link into a closed section opens it. Editors write the same block by hand with {{tl|Section Box}}, {{tl|Section Box/End}} and {{tl|Section Picker}}; <code>T.sectionStart</code>, <code>T.sectionEnd</code> and <code>T.picker</code> are the pieces. <code>T.sectionStart</code> also takes <code>lead = { label, value }</code>: a line at the top of the section, the two drawn as a chip (an item's ''Recipe From'').
+
+=== Drawing tabs yourself ===
+<code>T.tabs(frame, spec)</code> draws panels under a strip of tabs, one shown at a time. Put it in a section box to have it fold.
+<syntaxhighlight lang="lua">
+return T.sectionStart({ id = 'Recipe', name = 'Recipe', class = 'gt-section-fit' }) ..
+    T.tabs(frame, { tabs = {
+        { name = 'Tree', body = tree },
+        { name = 'Totals', body = totals },
+    } }) .. T.sectionEnd()
+</syntaxhighlight>
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>tabs</code> || <code>{ name, id, body }</code> per tab, in order; <code>body</code> is any wikitext. <code>id</code> is the tab's anchor, by default its name's.
+|}
+What a reader gets (the script is [[MediaWiki:Gadget-GameTabs.js]], loaded on pages in the hidden category the tabs add):
+* '''A link to a tab''' is its name: <code><nowiki>[[Protectors Pride#Totals]]</nowiki></code> opens the Totals tab and scrolls to it, unfolding a closed section around it. Give a tab an <code>id</code> where its name is already an anchor on the page.
+* '''Find''' (Ctrl+F) reaches the text of a closed tab and opens it (Chrome, Edge, Firefox; Safari finds the open tab only).
+* '''Show all''' stacks every set of tabs on the page as sections under their names; the reader's browser keeps the choice for the next page.
+* '''Without the script''' every panel shows, one under another under its name, and the strip links to them.
+Editors write the same with {{tl|Tab Box}}, {{tl|Tab Box/Tab}} and {{tl|Tab Box/End}}; the templates and <code>T.tabs</code> share one markup.
 
 == Helpers ==
 {| class="wikitable"

@@ -32,7 +32,7 @@ Sets the page's search thumbnail and summary through WikiSEO: that
 <code>.gif</code>, its location and its number of quests. Adds an article to
 [[:Category:NPC]]; a page in any other namespace, such as a sandbox, is left out.
 </noinclude><includeonly>{{TableNotes|note=NPCNote}}
-<infobox theme="npcinfo">
+<templatestyles src="Template:Infobox/styles.css" /><infobox theme="npcinfo">
 	<title>
 		<default>{{{Name|{{PAGENAME}}}}}</default>
 	</title>

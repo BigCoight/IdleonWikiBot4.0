@@ -2248,5 +2248,113 @@
   "revid": 102986,
   "summary": "Preview of ZenithMarket's declared tables",
   "how": "created by the bot"
+ },
+ {
+  "title": "Category:Pages with GameTable tabs",
+  "revid": 105328,
+  "summary": "Category that loads the GameTabs gadget",
+  "how": "created by the bot"
+ },
+ {
+  "title": "MediaWiki:Gadget-GameTabs.js",
+  "revid": 105326,
+  "summary": "Tabs for GameTable: one panel at a time, links to a tab by its name, the browser's find opens a hidden tab, Show all",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:GameTable/sandbox/Tabs",
+  "revid": 105329,
+  "summary": "GameTable draft: tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemBox/sandbox",
+  "revid": 105282,
+  "summary": "Item infobox draft: the Slab number with the picture instead of in the title",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemRecipeTable/sandbox",
+  "revid": 105330,
+  "summary": "Item recipe draft: a section box holding Tree and Totals tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemSources/sandbox",
+  "revid": 105331,
+  "summary": "Item sources draft: the table in a section box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox",
+  "revid": 105403,
+  "summary": "Menagerie draft: the rank box from GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox/data.json",
+  "revid": 105402,
+  "summary": "Menagerie data draft: the rank table's box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Infobox/styles.css",
+  "revid": 105283,
+  "summary": "Infobox look draft, in the frame of the section boxes and cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box",
+  "revid": 105344,
+  "summary": "Tab Box: opens a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box/End",
+  "revid": 105346,
+  "summary": "Tab Box: closes a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Tab Box/Tab",
+  "revid": 105345,
+  "summary": "Tab Box: one tab's panel",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Infobox Look",
+  "revid": 105284,
+  "summary": "Item infobox: today's beside the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Tabs",
+  "revid": 105332,
+  "summary": "Item page sections with tabs: the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Menagerie Ranks",
+  "revid": 105404,
+  "summary": "Menagerie rank box: the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box",
+  "revid": 105337,
+  "summary": "Tab Box draft: opens a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box/End",
+  "revid": 105339,
+  "summary": "Tab Box draft: closes a set of tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tab Box/Tab",
+  "revid": 105338,
+  "summary": "Tab Box draft: one tab's panel",
+  "how": "created by the bot"
  }
 ]

@@ -371,6 +371,16 @@ class AtLevelBox(Part):
     kind = "at_level"
 
 
+class Formula(Part):
+    """A calculator field driven by the table's at-level box (``T.atLevel``): ``formula`` in
+    the gadget's language, each ``{name}`` in it filled from the row's field of that name or
+    else the table's value, and ``{box}`` the box's field. Until a number is typed the cell
+    shows the row's own value, as an amount."""
+
+    kind = "formula"
+    options = ("formula",)
+
+
 class Tiers(Part):
     """A slider over the row's tiers (a list of records), for the calculator gadget:
     ``slider`` (a ``Field``) names its fields, ``label`` is each tier's name, and
@@ -438,10 +448,11 @@ plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance,
 base = base_fills
 picture, link, tooltip, area, item, coins, bits, price = Picture, Link, Tooltip, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
-choose, level_group, tiers, at_level = Choose, LevelGroup, Tiers, AtLevelBox
+choose, level_group, tiers, at_level, formula = Choose, LevelGroup, Tiers, AtLevelBox, Formula
 
 __all__ = [
-    "Amount", "Area", "AtLevelBox", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "LevelGroup", "Link", "List",
+    "Amount", "Area", "AtLevelBox", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Formula", "Item", "LevelGroup",
+    "Link", "List",
     "Name",
     "Note", "Noted", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
     "Tiers", "Tooltip", "UnknownField", "said",

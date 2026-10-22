@@ -1,0 +1,52 @@
+<noinclude></noinclude><includeonly><templatestyles src="Template:Infobox/styles.css" /><infobox>
+  <title source="name">
+    <default>{{PAGENAME}}</default>
+  </title>
+  <image source="image">
+    <default>Coming Soon.png</default>
+  </image>
+  <group>
+    <header>Enemies</header>
+    <data source="boss">
+      <label>Boss</label>
+      <default>Unknown</default>
+      </data>
+    <data source="miniboss">
+      <label>Miniboss</label>
+      <default>Unknown</default>
+    </data>
+    <data source="crystal">
+      <label>Crystal</label>
+      <default>Unknown</default>
+    </data>
+  </group>
+  <group>
+    <header>Skills</header>
+    <data source="skill_str">
+      <label>Strength</label>
+      <format>{{{skill_str}}}{{#if:{{{class_str|}}}|&nbsp;({{{class_str}}})}}</format>
+      <default>Unknown</default>
+    </data>
+    <data source="skill_wis">
+      <label>Wisdom</label>
+      <format>{{{skill_wis}}}{{#if:{{{class_wis|}}}|&nbsp;({{{class_wis}}})}}</format>
+      <default>Unknown</default>
+    </data>
+    <data source="skill_agi">
+      <label>Agility</label>
+      <format>{{{skill_agi}}}{{#if:{{{class_agi|}}}|&nbsp;({{{class_agi}}})}}</format>
+      <default>Unknown</default>
+    </data>
+  </group>
+  <group>
+    <header>Other Features</header>
+    <data source="colosseum">
+      <label>Colosseum</label>
+      <default>N/A</default>
+    </data>
+    <data source="dungeon">
+      <label>Dungeon</label>
+      <default>N/A</default>
+    </data>
+  </group>
+</infobox>{{#if:{{{nocat|}}}||[[Category:World]]}}<includeonly><noinclude>{{/doc}}</noinclude>

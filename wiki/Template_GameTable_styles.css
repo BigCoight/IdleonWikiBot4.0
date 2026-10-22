@@ -735,3 +735,92 @@
 	margin-top: 12px;
 	padding-top: 4px;
 }
+/* Tabs (Module:GameTable's tabs; MediaWiki:Gadget-GameTabs.js). Without the
+   script every panel shows under its name, one under another, and the strip
+   links to them. The script marks a running strip .gt-tabs-on: the strip
+   switches panels, a closed panel is hidden="until-found" (the browser's find
+   still reaches it), and "Show all" stacks them again. */
+.gt-tab-strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 4px;
+	padding: 6px 12px 0;
+	border-bottom: 1px solid var(--accent-1);
+}
+.gt-tab a {
+	display: inline-block;
+	padding: 4px 14px;
+	border: 1px solid var(--contrast-3);
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	background-color: var(--base-1);
+	color: inherit;
+	font-weight: bold;
+	white-space: nowrap;
+}
+.gt-tabs-on .gt-tab.gt-tab-open a {
+	background-color: var(--accent-1);
+}
+.gt-tabs-all {
+	display: none;
+	margin-left: auto;
+	padding: 4px 0 4px 12px;
+	font-size: 0.85em;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.gt-tabs-on .gt-tabs-all,
+.gt-tabs-stacked .gt-tabs-all {
+	display: inline-block;
+}
+.gt-tab-name {
+	padding: 8px 12px 4px;
+	font-weight: bold;
+}
+.gt-tabs-on .gt-tab-name {
+	display: none;
+}
+/* A table in a panel fills it, flush to its edges, as in a section box. */
+.gt-tab-panel > table,
+.gt-tab-panel > .content-table-wrapper > .content-table > table {
+	width: 100%;
+	margin: 0;
+}
+
+/* A section's lead line (sectionStart's lead): a chip at the top of its
+   content, inside the box's border. */
+.gt-section-lead {
+	padding: 8px 12px 4px;
+}
+
+/* A closed tab stays findable: the skin's [hidden] { display: none } would
+   take it from the browser's find, which hidden="until-found" lets in. */
+.gt-tabs .gt-tab-panel[hidden="until-found"] {
+	display: block;
+}
+
+/* A card grid in a fitted box asks for the page's width: an auto-fill grid
+   has no width of its own to fit to. */
+.gt-section-fit .gt-up {
+	width: 100vw;
+	max-width: 100%;
+}
+/* Text written straight into a section box or a tab's panel (a tunnel's
+   description above its table) sits inside the border; a table stays flush. */
+.gt-section > .mw-collapsible-content > p,
+.gt-section > .mw-collapsible-content > ul,
+.gt-section > .mw-collapsible-content > ol,
+.gt-section > .mw-collapsible-content > dl,
+.gt-tab-panel > p,
+.gt-tab-panel > ul,
+.gt-tab-panel > ol,
+.gt-tab-panel > dl {
+	margin: 8px 12px;
+}
+
+/* A table's at-level box drawn inside its section box (atLevel inside):
+   under the head, its text within the border. */
+.gt-at-inside {
+	padding: 4px 12px 0;
+}
