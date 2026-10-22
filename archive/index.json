@@ -809,6 +809,51 @@
       "assets": 18850,
       "rules": 1798,
       "blobs": 17072
+    },
+    {
+      "sha256": "96da128969ea9667b46b8cce3c9a03e6ef9a57137a60a2927395e87ee0528d3c",
+      "directory": "96da128969ea",
+      "manifest": "4556820094403642919",
+      "stated": "1.23",
+      "steamBuild": null,
+      "captured": "2026-10-22 14:19:44",
+      "formatVersion": 20,
+      "rendererVersion": 8,
+      "sections": 324,
+      "repositories": 485,
+      "assets": 18850,
+      "rules": 1798,
+      "blobs": 17072
+    },
+    {
+      "sha256": "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57",
+      "directory": "e8a62234ca18",
+      "manifest": "3003000974438245404",
+      "stated": "1.23",
+      "steamBuild": null,
+      "captured": "2026-10-22 14:28:18",
+      "formatVersion": 20,
+      "rendererVersion": 8,
+      "sections": 324,
+      "repositories": 485,
+      "assets": 18850,
+      "rules": 1798,
+      "blobs": 17072
+    },
+    {
+      "sha256": "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb",
+      "directory": "6a2fb3bbae93",
+      "manifest": "2121262096979456127",
+      "stated": "1.24",
+      "steamBuild": null,
+      "captured": "2026-10-22 14:37:19",
+      "formatVersion": 20,
+      "rendererVersion": 8,
+      "sections": 324,
+      "repositories": 474,
+      "assets": 18894,
+      "rules": 1802,
+      "blobs": 17110
     }
   ]
 }

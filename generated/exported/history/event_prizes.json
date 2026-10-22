@@ -21852,6 +21852,639 @@
      "same": true
     }
    }
+  },
+  {
+   "build": "96da128969ea",
+   "sha256": "96da128969ea9667b46b8cce3c9a03e6ef9a57137a60a2927395e87ee0528d3c",
+   "manifest": "4556820094403642919",
+   "published": "2026-10-17T01:42:52Z",
+   "prizes": {
+    "boxes": [
+     {
+      "box": "Quest49",
+      "same": true
+     },
+     {
+      "box": "Quest50",
+      "same": true
+     },
+     {
+      "box": "Quest43",
+      "same": true
+     },
+     {
+      "box": "Quest44",
+      "same": true
+     },
+     {
+      "box": "Quest39",
+      "same": true
+     },
+     {
+      "box": "Quest40",
+      "same": true
+     },
+     {
+      "box": "Quest70",
+      "same": true
+     },
+     {
+      "box": "Quest64",
+      "same": true
+     },
+     {
+      "box": "Quest75",
+      "same": true
+     },
+     {
+      "box": "Quest79",
+      "same": true
+     },
+     {
+      "box": "Quest85",
+      "same": true
+     },
+     {
+      "box": "Quest91",
+      "same": true
+     },
+     {
+      "box": "Quest92",
+      "same": true
+     },
+     {
+      "box": "Quest88",
+      "same": true
+     },
+     {
+      "box": "Quest109",
+      "same": true
+     },
+     {
+      "box": "Quest113",
+      "same": true
+     },
+     {
+      "box": "Quest117",
+      "same": true
+     },
+     {
+      "box": "Quest42",
+      "same": true
+     },
+     {
+      "box": "CardPack6",
+      "same": true
+     },
+     {
+      "box": "CardPack7",
+      "same": true
+     }
+    ],
+    "minigame": {
+     "same": true
+    }
+   }
+  },
+  {
+   "build": "e8a62234ca18",
+   "sha256": "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57",
+   "manifest": "3003000974438245404",
+   "published": "2026-10-17T01:20:29Z",
+   "prizes": {
+    "boxes": [
+     {
+      "box": "Quest49",
+      "same": true
+     },
+     {
+      "box": "Quest50",
+      "same": true
+     },
+     {
+      "box": "Quest43",
+      "same": true
+     },
+     {
+      "box": "Quest44",
+      "same": true
+     },
+     {
+      "box": "Quest39",
+      "same": true
+     },
+     {
+      "box": "Quest40",
+      "same": true
+     },
+     {
+      "box": "Quest70",
+      "same": true
+     },
+     {
+      "box": "Quest64",
+      "same": true
+     },
+     {
+      "box": "Quest75",
+      "same": true
+     },
+     {
+      "box": "Quest79",
+      "same": true
+     },
+     {
+      "box": "Quest85",
+      "same": true
+     },
+     {
+      "box": "Quest91",
+      "same": true
+     },
+     {
+      "box": "Quest92",
+      "same": true
+     },
+     {
+      "box": "Quest88",
+      "same": true
+     },
+     {
+      "box": "Quest109",
+      "same": true
+     },
+     {
+      "box": "Quest113",
+      "same": true
+     },
+     {
+      "box": "Quest117",
+      "same": true
+     },
+     {
+      "box": "Quest42",
+      "same": true
+     },
+     {
+      "box": "CardPack6",
+      "same": true
+     },
+     {
+      "box": "CardPack7",
+      "same": true
+     }
+    ],
+    "minigame": {
+     "same": true
+    }
+   }
+  },
+  {
+   "build": "6a2fb3bbae93",
+   "sha256": "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb",
+   "manifest": "2121262096979456127",
+   "published": "2026-10-22T03:19:48Z",
+   "prizes": {
+    "boxes": [
+     {
+      "box": "Quest49",
+      "same": true
+     },
+     {
+      "box": "Quest50",
+      "same": true
+     },
+     {
+      "box": "Quest43",
+      "same": true
+     },
+     {
+      "box": "Quest44",
+      "same": true
+     },
+     {
+      "box": "Quest39",
+      "same": true
+     },
+     {
+      "box": "Quest40",
+      "same": true
+     },
+     {
+      "box": "Quest70",
+      "same": true
+     },
+     {
+      "box": "Quest64",
+      "same": true
+     },
+     {
+      "box": "Quest75",
+      "same": true
+     },
+     {
+      "box": "Quest79",
+      "milestones": [
+       {
+        "items": [
+         "EquipmentHats145"
+        ],
+        "amount": {
+         "quantity": 1.0
+        },
+        "start": 500,
+        "to": 599,
+        "once": true
+       }
+      ],
+      "rows": [
+       {
+        "items": [
+         "PremiumGem"
+        ],
+        "chance": 0.1919191919191919,
+        "amount": {
+         "low": 2.0,
+         "high": 5.0
+        },
+        "byCount": [
+         {
+          "counts": [
+           {
+            "start": 1,
+            "to": 250
+           }
+          ],
+          "amount": {
+           "low": 15.0,
+           "high": 20.0
+          }
+         },
+         {
+          "counts": [
+           {
+            "start": 251,
+            "to": 499
+           }
+          ],
+          "amount": {
+           "low": 4.0,
+           "high": 6.0
+          }
+         },
+         {
+          "counts": [
+           {
+            "after": 500
+           }
+          ],
+          "amount": {
+           "low": 2.0,
+           "high": 5.0
+          }
+         }
+        ]
+       },
+       {
+        "items": [
+         "Pearl1",
+         "Pearl2",
+         "Pearl3"
+        ],
+        "chance": 0.050505050505050504,
+        "amount": {
+         "quantity": 25.0
+        }
+       },
+       {
+        "items": [
+         "Gfoodcoupon"
+        ],
+        "chance": 0.06060606060606061,
+        "amount": {
+         "quantity": 5.0
+        }
+       },
+       {
+        "items": [
+         "Timecandy1"
+        ],
+        "chance": 0.1414141414141414,
+        "amount": {
+         "low": 1.0,
+         "high": 2.0
+        }
+       },
+       {
+        "items": [
+         "Timecandy2"
+        ],
+        "chance": 0.050505050505050504,
+        "amount": {
+         "low": 1.0,
+         "high": 2.0
+        }
+       },
+       {
+        "items": [
+         "Timecandy3"
+        ],
+        "chance": 0.04040404040404041,
+        "amount": {
+         "low": 1.0,
+         "high": 2.0
+        }
+       },
+       {
+        "items": [
+         "Timecandy4"
+        ],
+        "chance": 0.010101010101010102,
+        "amount": {
+         "low": 1.0,
+         "high": 2.0
+        }
+       },
+       {
+        "items": [
+         "Timecandy5"
+        ],
+        "chance": 0.005050505050505051,
+        "amount": {
+         "low": 1.0,
+         "high": 2.0
+        }
+       },
+       {
+        "items": [
+         "Pearl4"
+        ],
+        "chance": 0.09595959595959595,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "Pearl5"
+        ],
+        "chance": 0.04040404040404041,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ResetCompleted"
+        ],
+        "chance": 0.0010101010101009526,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ResetCompletedS"
+        ],
+        "chance": 0.0010101010101010962,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ResetBox"
+        ],
+        "chance": 0.0010101010101009526,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ClassSwap"
+        ],
+        "chance": 0.0010101010101010962,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "EquipmentHats146"
+        ],
+        "chance": 0.0010101010101009526,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "EquipmentHats85"
+        ],
+        "chance": 0.0010101010101009526,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "EquipmentHats87"
+        ],
+        "chance": 0.0010101010101010962,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "EquipmentHats86"
+        ],
+        "chance": 0.0010101010101009526,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "EquipmentHats88"
+        ],
+        "chance": 0.0010101010101010962,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "EquipmentHats36"
+        ],
+        "chance": 0.0005050505050504763,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "CardsY25"
+        ],
+        "chance": 0.10151515151515149,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ExpBalloon1"
+        ],
+        "chance": 0.10101010101010101,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ExpBalloon2"
+        ],
+        "chance": 0.010101010101010102,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "ExpBalloon3"
+        ],
+        "chance": 0.010101010101010102,
+        "amount": {
+         "quantity": 1.0
+        }
+       },
+       {
+        "items": [
+         "CardsY18"
+        ],
+        "chance": 0.08080808080808081,
+        "amount": {
+         "quantity": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "box": "Quest85",
+      "same": true
+     },
+     {
+      "box": "Quest91",
+      "same": true
+     },
+     {
+      "box": "Quest92",
+      "same": true
+     },
+     {
+      "box": "Quest88",
+      "same": true
+     },
+     {
+      "box": "Quest109",
+      "same": true
+     },
+     {
+      "box": "Quest113",
+      "same": true
+     },
+     {
+      "box": "Quest117",
+      "same": true
+     },
+     {
+      "box": "Quest42",
+      "same": true
+     },
+     {
+      "box": "CardPack6",
+      "same": true
+     },
+     {
+      "box": "CardPack7",
+      "same": true
+     }
+    ],
+    "minigame": [
+     {
+      "tier": 0,
+      "chance": 0.0151,
+      "items": [
+       {
+        "item": "EquipmentNametag44",
+        "quantity": 1
+       },
+       {
+        "item": "Quest115",
+        "quantity": 10
+       }
+      ]
+     },
+     {
+      "tier": 1,
+      "chance": 0.02706,
+      "items": [
+       {
+        "item": "EquipmentNametag9",
+        "quantity": 1
+       },
+       {
+        "item": "Quest115",
+        "quantity": 5
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.08002000000000001,
+      "items": [
+       {
+        "item": "Quest115",
+        "quantity": 3
+       },
+       {
+        "item": "Quest120",
+        "quantity": 2
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.13004,
+      "items": [
+       {
+        "item": "Quest115",
+        "quantity": 2
+       },
+       {
+        "item": "Quest120",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.24,
+      "items": [
+       {
+        "item": "Quest115",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 5,
+      "chance": 0.50778,
+      "items": []
+     }
+    ]
+   }
   }
  ]
 }

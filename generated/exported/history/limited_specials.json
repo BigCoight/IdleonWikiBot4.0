@@ -18275,6 +18275,290 @@
      ]
     }
    ]
+  },
+  {
+   "build": "96da128969ea",
+   "sha256": "96da128969ea9667b46b8cce3c9a03e6ef9a57137a60a2927395e87ee0528d3c",
+   "manifest": "4556820094403642919",
+   "published": "2026-10-17T01:42:52Z",
+   "lineup": [
+    {
+     "slot": 1,
+     "row": [
+      "Quest108",
+      "STAMINA_BATTERY",
+      "FREEBIES!_GET_YOUR_FREEBIES_HERE!_I_think_they're_AA,_more_maybe_AAA,_but_who_cares_they're_basically_freeeeeee!!!!!",
+      "1",
+      "87",
+      "2",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 2,
+     "row": [
+      "EquipmentNametag13",
+      "TIMELESS_NAMETAG",
+      "40%_Damage_Multi_nametag!_Great_for_the_gallery_and_oh_so_very_rare,_good_luck_finding_these_elsewhere!",
+      "2950",
+      "88",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "row": [
+      "Quest115",
+      "RESEARCH_PAPERS",
+      "30%_OFF_NORMAL_PRICE!_Use_these_to_instantly_get_2_hours_of_Research_gains!_That_includes_research_EXP,_Minehead_currency,_and_even_Sushi_Bucks!",
+      "270",
+      "89",
+      "50",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "row": [
+      "EquipmentHats35",
+      "DIAMOND_HORNS",
+      "It_used_to_be_the_most_expensive_item_in_the_gemshop..._it_still_is,_but_it_used_to_be_as_well..._NOTE:This_item_has_no_special_stats,_it's_just_for_looks.",
+      "3000",
+      "90",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 5,
+     "row": [
+      "EquipmentRings31",
+      "WORLD_3_KILL_RING",
+      "All_kills_in_World_3_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_4_faster!",
+      "590",
+      "91",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 6,
+     "row": [
+      "EquipmentRings32",
+      "WORLD_4_KILL_RING",
+      "All_kills_in_World_4_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_5_faster!",
+      "685",
+      "92",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 7,
+     "row": [
+      "EquipmentRings34",
+      "WORLD_5_KILL_RING",
+      "All_kills_in_World_5_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_6_faster!",
+      "810",
+      "93",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 8,
+     "row": [
+      "EquipmentRings37",
+      "WORLD_6_KILLS_RING",
+      "All_kills_in_World_6_count_1.30x_more_for_opening_portals_to_the_next_map._Helps_you_get_to_World_7_faster!",
+      "925",
+      "94",
+      "6",
+      "1",
+      "0"
+     ]
+    }
+   ]
+  },
+  {
+   "build": "e8a62234ca18",
+   "sha256": "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57",
+   "manifest": "3003000974438245404",
+   "published": "2026-10-17T01:20:29Z",
+   "lineup": [
+    {
+     "slot": 1,
+     "row": [
+      "Quest108",
+      "STAMINA_BATTERY",
+      "FREEBIES!_GET_YOUR_FREEBIES_HERE!_I_think_they're_AA,_more_maybe_AAA,_but_who_cares_they're_basically_freeeeeee!!!!!",
+      "1",
+      "87",
+      "2",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 2,
+     "row": [
+      "EquipmentNametag13",
+      "TIMELESS_NAMETAG",
+      "40%_Damage_Multi_nametag!_Great_for_the_gallery_and_oh_so_very_rare,_good_luck_finding_these_elsewhere!",
+      "2950",
+      "88",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "row": [
+      "Quest115",
+      "RESEARCH_PAPERS",
+      "30%_OFF_NORMAL_PRICE!_Use_these_to_instantly_get_2_hours_of_Research_gains!_That_includes_research_EXP,_Minehead_currency,_and_even_Sushi_Bucks!",
+      "270",
+      "89",
+      "50",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "row": [
+      "EquipmentHats35",
+      "DIAMOND_HORNS",
+      "It_used_to_be_the_most_expensive_item_in_the_gemshop..._it_still_is,_but_it_used_to_be_as_well..._NOTE:This_item_has_no_special_stats,_it's_just_for_looks.",
+      "3000",
+      "90",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 5,
+     "row": [
+      "EquipmentRings31",
+      "WORLD_3_KILL_RING",
+      "All_kills_in_World_3_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_4_faster!",
+      "590",
+      "91",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 6,
+     "row": [
+      "EquipmentRings32",
+      "WORLD_4_KILL_RING",
+      "All_kills_in_World_4_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_5_faster!",
+      "685",
+      "92",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 7,
+     "row": [
+      "EquipmentRings34",
+      "WORLD_5_KILL_RING",
+      "All_kills_in_World_5_count_for_1.30x_for_opening_portals_to_the_next_map._Helps_you_get_to_World_6_faster!",
+      "810",
+      "93",
+      "6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 8,
+     "row": [
+      "EquipmentRings37",
+      "WORLD_6_KILLS_RING",
+      "All_kills_in_World_6_count_1.30x_more_for_opening_portals_to_the_next_map._Helps_you_get_to_World_7_faster!",
+      "925",
+      "94",
+      "6",
+      "1",
+      "0"
+     ]
+    }
+   ]
+  },
+  {
+   "build": "6a2fb3bbae93",
+   "sha256": "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb",
+   "manifest": "2121262096979456127",
+   "published": "2026-10-22T03:19:48Z",
+   "lineup": [
+    {
+     "slot": 1,
+     "row": [
+      "RibbonBig16",
+      "LEGEND_TIER_RIBBON",
+      "30%_OFF!!!_Gives_you_a_random_ribbon_for_your_Ribbon_Shelf_in_World_4!_35%_chance_for_Tier_13,_30%_for_Tier_14,_20%_for_Tier_15,_10%_for_Tier_16,_and_5%_for_Tier_17!",
+      "690",
+      "87",
+      "20",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 2,
+     "row": [
+      "EquipmentNametag12",
+      "MEGAFEATHER_NAMETAG",
+      "Equip_this_nametag_to_make_your_nameplate_under_your_character_look_cooler!_Also_comes_with_a_nifty_1.20x_Damage_Multi!",
+      "1900",
+      "88",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "row": [
+      "GemQ19",
+      "6_STAR_CARDIFIER",
+      "FREEBIE!!_Use_this_on_a_5_star_card_to_upgrade_it_to_6_stars!_You_get_to_choose_which_card_gets_upgraded,_use_in_the_Codex.",
+      "1",
+      "89",
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "row": [
+      "GemQ19",
+      "6_STAR_CARDIFIER",
+      "Use_this_on_a_5_star_card_to_upgrade_it_to_6_stars!_You_get_to_choose_which_card_gets_upgraded,_no_randomness_involved!_Use_these_in_Codex.",
+      "880",
+      "90",
+      "5",
+      "0",
+      "0"
+     ]
+    }
+   ]
   }
  ]
 }
