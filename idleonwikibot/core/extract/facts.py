@@ -182,6 +182,11 @@ def remembering() -> Iterator[None]:
         _memory = outer
 
 
+def is_remembered(key: tuple[Any, ...]) -> bool | None:
+    """Whether ``key`` is held, or ``None`` outside :func:`remembering`."""
+    return None if _memory is None else key in _memory
+
+
 def remembered[T](key: tuple[Any, ...], work: Callable[[], T]) -> T:
     """``work()``, once per ``key`` while a pass is :func:`remembering`."""
     if _memory is None:
