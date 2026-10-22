@@ -1181,18 +1181,34 @@ local TABS_CATEGORY = '[[Category:Pages with GameTable tabs]]'
 --- panels read as sections one under another and the strip as links to them;
 --- with it, a hidden panel is still reached by the browser's find, a link to
 --- its id opens it, and "Show all" stacks the panels again.
-function p.tabs(frame, spec)
-    local strip, panels = {}, {}
-    for _, tab in ipairs(spec.tabs) do
-        local id = tab.id or mw.uri.anchorEncode(tab.name)
-        strip[#strip + 1] = '<span class="gt-tab" data-gt-tab="' .. id .. '">[[#' .. id .. '|' .. tab.name .. ']]</span>'
-        panels[#panels + 1] = '<div class="gt-tab-panel" id="' .. id .. '"><div class="gt-tab-name">' .. tab.name ..
-            '</div>\n' .. (tab.body or '') .. '\n</div>'
+local function tabId(tab)
+    return tab.id or mw.uri.anchorEncode(tab.name)
+end
+
+-- The opening of a set of tabs: its styles, its box and the strip of names.
+-- p.tabs and {{Tab Box}} both draw it, so the two cannot drift apart.
+local function tabStrip(frame, tabs)
+    local strip = {}
+    for _, tab in ipairs(tabs) do
+        strip[#strip + 1] = '<span class="gt-tab" data-gt-tab="' .. tabId(tab) .. '">[[#' .. tabId(tab) .. '|' ..
+            tab.name .. ']]</span>'
     end
     return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         '<div class="gt-tabs"><div class="gt-tab-strip" role="tablist">' .. table.concat(strip) ..
-        '<span class="gt-tabs-all" role="button" tabindex="0">Show all</span></div>\n' ..
-        table.concat(panels, '\n') .. '\n</div>' .. TABS_CATEGORY
+        '<span class="gt-tabs-all" role="button" tabindex="0">Show all</span></div>\n'
+end
+
+-- The opening of one panel, under its own name; closed by '</div>'.
+local function tabPanel(tab)
+    return '<div class="gt-tab-panel" id="' .. tabId(tab) .. '"><div class="gt-tab-name">' .. tab.name .. '</div>\n'
+end
+
+function p.tabs(frame, spec)
+    local panels = {}
+    for _, tab in ipairs(spec.tabs) do
+        panels[#panels + 1] = tabPanel(tab) .. (tab.body or '') .. '\n</div>'
+    end
+    return tabStrip(frame, spec.tabs) .. table.concat(panels, '\n') .. '\n</div>' .. TABS_CATEGORY
 end
 
 local function yes(value)
@@ -1230,6 +1246,32 @@ function p.sectionPicker(frame)
     end
     return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         p.picker({ groups = groups, size = tonumber(args.size) })
+end
+
+--- {{Tab Box|<name>|<name>|...|id1=|id2=}} opens a set of tabs (p.tabs) and
+--- draws its strip; {{Tab Box/Tab|<name>|id=}} starts each tab's panel, in the
+--- same order; {{Tab Box/End}} closes the set. Whatever sits between is the
+--- panels' content, written as usual (a table keeps its own pipes). A tab's
+--- link is its name (#Totals), or idN where the name repeats on the page; its
+--- {{Tab Box/Tab}} then takes the same id.
+function p.tabBox(frame)
+    local args = frame:getParent().args
+    local tabs = {}
+    for at, name in ipairs(args) do
+        tabs[#tabs + 1] = { name = mw.text.trim(name), id = given(args['id' .. at]) }
+    end
+    -- What sits before the first {{Tab Box/Tab}}: nothing, normally. Each tab
+    -- closes the block before it, so this one gives the first a block to close.
+    return tabStrip(frame, tabs) .. '<div class="gt-tab-lead">'
+end
+
+function p.tabBoxTab(frame)
+    local args = frame:getParent().args
+    return '</div>' .. tabPanel({ name = mw.text.trim(args[1] or ''), id = given(args.id) })
+end
+
+function p.tabBoxEnd()
+    return '\n</div></div>' .. TABS_CATEGORY
 end
 
 -- Declared tables ------------------------------------------------------------
