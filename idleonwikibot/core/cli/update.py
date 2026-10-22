@@ -1,9 +1,16 @@
 """``update`` -- the whole of patch day in one command.
 
-Reads the installed build, runs extraction, export and logic over it, files the
-result in the archive with the game's own input files beside it, and prints what
-changed since the last capture. Everything else in this package is that flow
-taken apart.
+Reads the installed build and runs every step of its update in order: the
+server snapshot, extraction, the facts, the export, the logic, the archive, the
+images and sprites, the changelog against the build before it (both re-derived),
+the not-yet-read lists and the update report, the picture index, the wiki data
+pages and changelog, the checklist, and ``exported/latest/``. Nothing is sent to
+the wiki. The steps and their record are :mod:`core.store.steps`.
+
+**It resumes.** Each step is recorded finished with the digest of its code; a
+second run skips what stands and starts at the first step that does not, so a
+crash, a failed step or a merged fix costs only the steps after it. ``--redo``
+names a step to run again, and the steps reading it follow.
 
 It takes no ``--inputs`` flag, unlike ``archive capture``: it is reading the
 installed build, so the inputs it has in hand are by definition that build's.
@@ -35,7 +42,8 @@ from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError
 from idleonwikibot.core.store.naming import CannotName
-from idleonwikibot.core.store.update import STAGES, UpdateResult, run_update
+from idleonwikibot.core.store.steps import Outcome, render
+from idleonwikibot.core.store.update import STAGES, STEPS, UpdateResult, run_update
 
 #: Exit code for a run whose work is on disk and whose report failed. Distinct
 #: from `common.fail`'s 2, which means what the arguments named is not there,
@@ -58,7 +66,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--version",
         help="What to call this build, e.g. 1.20. Omit it: the build states its "
         "own version in RANDOlist and a hotfix takes the next unused letter, so "
-        "this is an override for when that inference is wrong.",
+        "this is an override for when that inference is wrong. A build already "
+        "captured runs from its archived bundle.",
     )
     update.add_argument(
         "--game-dir",
@@ -74,7 +83,18 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     update.add_argument(
         "--force",
         action="store_true",
-        help="Rebuild and re-capture a bundle that is already in the archive.",
+        help="Run every step again, for a build already captured too.",
+    )
+    update.add_argument(
+        "--redo",
+        metavar="STEPS",
+        help=f"Run these steps again, comma-separated, and every step reading them. Steps: {', '.join(STEPS)}.",
+    )
+    update.add_argument(
+        "--wiki-reads",
+        action="store_true",
+        help="Also run what reads the wiki (the picture index, which the wiki data pages and "
+        "changelog need, and the checklist's wiki parts). Nothing is sent either way.",
     )
     update.add_argument(
         "--at-the-time",
@@ -113,13 +133,16 @@ def run(args: argparse.Namespace) -> int:
             pak_path=args.pak,
             force=args.force,
             at_the_time=args.at_the_time,
-            progress=progress.stage,
+            progress=stage,
             count=exported,
             workers=args.workers,
             cache=export_cache(args),
+            redo=tuple(one.strip() for one in (args.redo or "").split(",") if one.strip()),
+            wiki_reads=args.wiki_reads,
         )
     except (
         GameNotFound,
+        KeyError,
         CaptureError,
         CannotName,
         LabelConflict,
@@ -144,6 +167,17 @@ def run(args: argparse.Namespace) -> int:
         return REPORT_FAILED
 
 
+def stage(name: str) -> None:
+    """Start one of :data:`STAGES`, declaring them again first.
+
+    A step that runs another command in this process declares that command's
+    stages, so the run's own are declared before each of its steps.
+    """
+    if name in STAGES:
+        progress.stages(*STAGES)
+    progress.stage(name)
+
+
 def report(result: UpdateResult, *, strict: bool) -> int:
     """Print what the run did, and say whether anything wants attention.
 
@@ -151,43 +185,71 @@ def report(result: UpdateResult, *, strict: bool) -> int:
     wrote every file correctly and then crashed listing them, and nothing could
     exercise the listing without running the whole of patch day first. Reporting
     a result is a function of that result, so it takes one.
+
+    The event keys no edition files come first: they are written into
+    ``event_editions.toml`` before anything is sent.
     """
+    for line in unfiled_lines(result):
+        print(line)
     if result.already is not None:
         entry = result.already
         print(
-            f"the installed build is already captured as {entry.label} "
-            f"({entry.short_hash}, captured {entry.captured})"
+            f"the build is already captured as {entry.label} "
+            f"({entry.short_hash}, captured {entry.captured}), and every step stands"
         )
-        print("Nothing was rebuilt. Pass --force to do it anyway.")
+        print("Nothing was run. Pass --redo <step> or --force to run steps again.")
         return 0
 
-    assert result.report is not None and result.captured is not None
     print()
     print(f"{result.source.origin}")
     print(f"  bundle sha256     : {result.source.short_hash}")
     if result.source.build_id:
         print(f"  steam build       : {result.source.build_id}")
-    print(f"  sections          : {result.report.extracted}")
-    if result.export is not None:
-        print(f"  repositories      : {len(result.export.built)}")
-        if result.export.reused:
-            print(f"  reused unchanged  : {len(result.export.reused)} of them")
-    print(f"  logic pages       : {result.rules}")
-    print(f"  mirrored to latest: {result.mirrored} files")
+    print(f"  build             : {result.label}")
     print()
-    print(result.captured.render())
+    for line in render(result.steps):
+        print(line)
     print()
+    for line in held_lines(result):
+        print(line)
+    if result.captured is not None:
+        print(result.captured.render())
+        print()
     for line in report_page_lines(result):
         print(line)
-
-    if result.changelog is None:
+    if result.changelog is not None:
+        print(result.changelog.render())
+        print(f"written to {result.page}")
+        for line in page_lines(result.wiki_root, result.wiki_pages):
+            print(line)
+    elif result.no_changelog:
         print(result.no_changelog)
-        return 0
-    print(result.changelog.render())
-    print(f"written to {result.page}")
-    for line in page_lines(result.wiki_root, result.wiki_pages):
-        print(line)
-    return 1 if strict and result.changelog.needs_attention else 0
+    failed = any(one.outcome in (Outcome.FAILED, Outcome.HELD) for one in result.steps)
+    attention = result.changelog is not None and result.changelog.needs_attention
+    return 1 if failed or (strict and attention) else 0
+
+
+def unfiled_lines(result: UpdateResult) -> list[str]:
+    """The event server keys no edition files, with what the build calls them."""
+    if not result.unfiled:
+        return []
+    return [
+        f"{len(result.unfiled)} event key(s) no edition files: their tables stay empty until "
+        f"overrides/wiki/event_editions.toml has an [[edition]] for each",
+        *(one.render() for one in result.unfiled),
+        "",
+    ]
+
+
+def held_lines(result: UpdateResult) -> list[str]:
+    """Why ``latest/`` was left as it was: every held repository and refused fact."""
+    if not result.held:
+        return []
+    return [
+        f"latest/ was left as it was ({len(result.held)}):",
+        *(f"  {one}" for one in result.held),
+        "",
+    ]
 
 
 def report_page_lines(result: UpdateResult) -> list[str]:

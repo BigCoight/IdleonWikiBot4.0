@@ -24,8 +24,12 @@ from idleonwikibot import paths
 #: the command line and the subject modules. Editing them leaves the data alone.
 NOT_AN_INPUT = ("core/cli", "core/app", "core/wiki", "core/server", "subjects")
 
+#: Files that order the build steps and build nothing: the update's step list
+#: and the engine running it. Editing them leaves every step's output alone.
+NOT_AN_INPUT_FILES = ("core/store/update.py", "core/store/steps.py")
+
 _files: dict[tuple[str, int, int], str] = {}
-_code: dict[Path, str] = {}
+_code: dict[tuple[Path, tuple[str, ...]], str] = {}
 
 
 def digest_bytes(data: bytes) -> str:
@@ -59,19 +63,39 @@ def digest_file(path: Path) -> str:
     return _files[key]
 
 
-def code_digest(root: Path | None = None) -> str:
-    """The digest of every file of the package a build step can import."""
+def code_digest(root: Path | None = None, only: tuple[str, ...] = ()) -> str:
+    """The digest of every file of the package a build step can import.
+
+    Args:
+        root: The package; the installed one by default.
+        only: Folders or files of the package, relative to it, to cover instead
+            (``("core/extract", "facts")``; ``(".",)`` is the whole package, the
+            command line and the wiki code included). A step that imports only
+            those is rebuilt only when one of them changes.
+    """
     base = root or paths.PACKAGE_ROOT
-    if base not in _code:
+    key = (base, only)
+    if key not in _code:
         whole = hashlib.sha256()
         for folder, folders, names in os.walk(base):
             folders[:] = sorted(one for one in folders if one != "__pycache__")
             here = Path(folder).relative_to(base).as_posix()
-            if any(here == skip or here.startswith(f"{skip}/") for skip in NOT_AN_INPUT):
+            if not only and any(here == skip or here.startswith(f"{skip}/") for skip in NOT_AN_INPUT):
                 folders[:] = []
                 continue
             for name in sorted(names):
-                whole.update(f"{here}/{name}".encode())
+                relative = f"{here}/{name}"
+                if only and not any(_under(relative, one) for one in only):
+                    continue
+                if not only and relative.removeprefix("./") in NOT_AN_INPUT_FILES:
+                    continue
+                whole.update(relative.encode())
                 whole.update(digest_file(Path(folder) / name).encode())
-        _code[base] = whole.hexdigest()
-    return _code[base]
+        _code[key] = whole.hexdigest()
+    return _code[key]
+
+
+def _under(relative: str, scope: str) -> bool:
+    """Whether a walked file (``./core/x.py`` or ``core/x.py``) lies in ``scope``."""
+    path = relative.removeprefix("./")
+    return scope == "." or path == scope or path.startswith(f"{scope}/")

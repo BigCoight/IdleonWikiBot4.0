@@ -42,6 +42,7 @@ from pathlib import Path
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.blobs import CACHE_ROOT
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.release import format_version, renderer_version
 
 #: Where re-derived artefacts live. Outside ``archive/`` on purpose: the one
@@ -51,6 +52,9 @@ REDERIVED = CACHE_ROOT / "rederived"
 #: Written beside a cached re-derivation, recording the entry the run stamped.
 #: Named so that no artefact can ever take the name.
 STAMP = "rederived-by.json"
+
+#: The stamp's key for the digest of the code that made the entry.
+CODE = "code"
 
 #: Called with one line of progress. Both re-deriving and clearing what it
 #: replaces are worth saying out loud -- one takes minutes, the other removes
@@ -127,6 +131,11 @@ def stamped_as(entry: VersionEntry, work: Path) -> VersionEntry:
     )
 
 
+def served(work: Path) -> bool:
+    """Whether the cache holds a whole re-derivation this code made."""
+    return complete(work) and stale(work) is None
+
+
 def complete(work: Path) -> bool:
     """Whether all four artefacts are there. A partial directory is not a hit."""
     return all((work / one.filename).is_file() for one in Artefact)
@@ -163,6 +172,10 @@ def stale(work: Path) -> str | None:
             "here can say it was this code"
         )
     found = json.loads(stamp.read_text(encoding="utf-8"))
+    # The counters are assigned at merge, so they cannot see a model changed
+    # since: the code that made the entry is compared too.
+    if found.pop(CODE, None) != code_digest():
+        return "the cached re-derivation was made by other code than this"
     was = VersionEntry.from_json(found)
     moved = [
         (name, before, now)
@@ -284,7 +297,7 @@ def stamp(work: Path, entry: VersionEntry) -> None:
     it rather than serving it.
     """
     (work / STAMP).write_text(
-        json.dumps(entry.to_json(), indent=2, ensure_ascii=False) + "\n",
+        json.dumps({**entry.to_json(), CODE: code_digest()}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 

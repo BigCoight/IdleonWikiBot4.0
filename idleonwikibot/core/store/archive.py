@@ -49,7 +49,12 @@ from idleonwikibot.core.sprites.grouping import sprite_folder
 from idleonwikibot.core.store import signpost
 from idleonwikibot.core.store.blobs import BlobStore
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.core.store.versions import (
+    VERSIONS_FILE,
+    LabelInUse,
+    VersionLabel,
+    VersionTable,
+)
 from idleonwikibot.repos.places import key_of
 from idleonwikibot.repos.renamed import current_keyed
 
@@ -263,6 +268,19 @@ class ArchivedVersion:
         }
 
 
+def checkout_table(root: Path) -> Path | None:
+    """The label table of the checkout whose ``archive/`` ``root`` is, or None.
+
+    The table's place inside a checkout is the project's own
+    (``overrides/archive/versions.toml`` under the package), so a root named
+    ``archive`` with that file beside it in the parent is a checkout's archive.
+    """
+    if root.name != paths.ARCHIVE_ROOT.name:
+        return None
+    table = root.resolve().parent / VERSIONS_FILE.relative_to(paths.REPO_ROOT)
+    return table if table.is_file() else None
+
+
 @dataclass(frozen=True)
 class Archive:
     """The archive root, and the register of what is in it."""
@@ -284,11 +302,19 @@ class Archive:
         throwaway root that shared the project's table could rename a real
         capture, and a capture writes a row without being asked -- so the sharing
         would not even be visible in the calling code.
+
+        **Another checkout's archive reads that checkout's table.** A worktree
+        pointed at the main checkout's ``archive/`` finds the labels in the main
+        checkout's ``overrides/``, so no build is named by its hash there. A
+        root is a checkout's archive when the checkout beside it holds the table.
         """
         if self.version_table is not None:
             return self.version_table
         if self.root == ARCHIVE_ROOT:
             return VersionTable()
+        beside = checkout_table(self.root)
+        if beside is not None:
+            return VersionTable(beside)
         return VersionTable(self.root / "versions.toml")
 
     @property

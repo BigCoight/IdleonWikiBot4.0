@@ -30,7 +30,7 @@ class FakePool:
 
 
 def archive(bundle: bool = True, entries: int = 1) -> Any:
-    previous = SimpleNamespace(label="1.22", sha256="abc")
+    previous = SimpleNamespace(label="1.22", sha256="abc", short_hash="abc")
     return SimpleNamespace(
         root=Path("archive"),
         in_build_order=lambda: [previous] * entries,
@@ -42,7 +42,7 @@ def archive(bundle: bool = True, entries: int = 1) -> Any:
 def pool(monkeypatch: pytest.MonkeyPatch) -> None:
     FakePool.submitted = []
     monkeypatch.setattr(rederive_early, "ProcessPoolExecutor", FakePool)
-    monkeypatch.setattr(rederive_early, "behind", lambda entry: "format moved")
+    monkeypatch.setattr(rederive_early, "served", lambda work: False)
 
 
 def test_a_predecessor_behind_today_s_code_is_rebuilt_beside_the_new_build() -> None:
@@ -52,10 +52,10 @@ def test_a_predecessor_behind_today_s_code_is_rebuilt_beside_the_new_build() -> 
     early.finish()
 
 
-def test_nothing_starts_when_the_comparison_needs_no_rebuild(
+def test_nothing_starts_when_the_cache_already_holds_todays_rebuild(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(rederive_early, "behind", lambda entry: None)
+    monkeypatch.setattr(rederive_early, "served", lambda work: True)
     assert EarlyPredecessor(archive(), False, 0).label is None
     assert FakePool.submitted == []
 

@@ -33,7 +33,12 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import extract_bundle
-from idleonwikibot.core.extract.source import GameInstall, GameNotFound, load_bundle
+from idleonwikibot.core.extract.source import (
+    BundleSource,
+    GameInstall,
+    GameNotFound,
+    load_bundle,
+)
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
@@ -47,6 +52,7 @@ from idleonwikibot.core.store.recover import (
     steamcmd_argv,
 )
 from idleonwikibot.core.store.stated_version import SECTION, stated_version
+from idleonwikibot.core.store.steps import render, seed
 from idleonwikibot.core.store.sweep import (
     RENUMBERED,
     SWEEP_YEARS,
@@ -57,6 +63,15 @@ from idleonwikibot.core.store.sweep import (
     parse_list,
     plan,
     plan_renames,
+)
+from idleonwikibot.core.store.update import (
+    ARCHIVE,
+    EXTRACT,
+    FACTS,
+    Build,
+    UpdateResult,
+    build_steps,
+    run_update,
 )
 from idleonwikibot.core.store.versions import VersionLabel, VersionTable
 from idleonwikibot.paths import OLD_ARCHIVE_ROOT, REPO_ROOT, main_checkout
@@ -229,7 +244,36 @@ def run(args: argparse.Namespace) -> int:
 
     print()
     print(report.render())
-    return _name_both(archive, old, args, gaps=len(report.gaps))
+    named = _name_both(archive, old, args, gaps=len(report.gaps))
+    _update_swept(archive, args, report)
+    return named
+
+
+def _update_swept(archive: Archive, args: argparse.Namespace, report: SweepReport) -> None:
+    """Run the rest of each swept build's update, once it has its name.
+
+    The same steps `update` runs, so a build the install skipped gets its
+    changelog, report, pictures and checklist too. Only builds filed in
+    ``archive/``: the old archive's are local and never compared. The sweep has
+    extracted and filed each one already, so those steps are recorded finished.
+    """
+    found = [entry for one in report.fetched if (entry := archive.find(one.sha256)) is not None]
+    order = {entry.label: position for position, entry in enumerate(archive.in_build_order())}
+    for entry in sorted(found, key=lambda one: order.get(one.label, -1)):
+        print()
+        print(f"updating {entry.label}")
+        source = BundleSource(
+            data=archive.read_bundle(entry.sha256), origin=str(archive.bundle_path(entry.sha256)),
+            sha256=entry.sha256, build_id=entry.steam_build,
+        )
+        build = Build(
+            label=entry.label, archive=archive, sections_root=args.sections_root,
+            exported_root=args.exported_root, source=source, pak=None, result=UpdateResult(source=source),
+        )
+        seed(build_steps(build), build.folder, (EXTRACT, FACTS, ARCHIVE), "by sweep")
+        result = run_update(entry.label, archive, args.sections_root, args.exported_root)
+        for line in render(result.steps):
+            print(line)
 
 
 def filed_in(published: Published, archive: Archive, old: Archive) -> Archive:

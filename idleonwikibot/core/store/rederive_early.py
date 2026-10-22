@@ -1,9 +1,8 @@
 """Start the previous build's re-derivation while the new build is being extracted.
 
 ``update`` ends by comparing the new build with the one before it, and the one
-before it is rebuilt from its archived bundle whenever today's code writes a
-different format or renderer than it was captured with -- which a release nearly
-always does. That rebuild reads nothing the new build writes, so it runs in a
+before it is rebuilt from its archived bundle unless the cache already holds
+what today's code makes of it. That rebuild reads nothing the new build writes, so it runs in a
 second process from the start, and by the time the comparison asks for it the
 cache already holds it (or, if it is still running, the comparison follows it as
 it follows any rebuild in flight).
@@ -20,7 +19,8 @@ from concurrent.futures import Future, ProcessPoolExecutor
 from pathlib import Path
 
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.rederive import behind, rederive
+from idleonwikibot.core.store.rederive import rederive
+from idleonwikibot.core.store.rederived_cache import REDERIVED, served
 
 
 def _rederive(archive_root: Path, sha256: str) -> None:
@@ -43,7 +43,7 @@ class EarlyPredecessor:
         if not entries:
             return
         previous = entries[-1]
-        if behind(previous) is None or not archive.has_bundle(previous.sha256):
+        if served(REDERIVED / previous.short_hash) or not archive.has_bundle(previous.sha256):
             return
         self._pool = ProcessPoolExecutor(max_workers=1)
         self._future = self._pool.submit(_rederive, archive.root, previous.sha256)
