@@ -123,6 +123,10 @@ local SHOP_TITLED = { GemShop = true, LimitedSpecial = true }
 local LINKED = { Drop = true, TaskUnlock = true, EventBox = true, ItemUse = true,
     RandomEvent = true, CardPack = true, ObolCombining = true }
 
+-- Kinds whose `SourceName` only says which part of the kind's page: an Arcade
+-- prize's bucket. The kind's page stays the link: `[[Arcade]] (Dementia)`.
+local QUALIFIED = { Arcade = true }
+
 -- The category an article joins when an editor removes a source the bot read,
 -- so every removal can be found and dropped once the bot is fixed.
 local REMOVED_CATEGORY = 'Pages removing a game source'
@@ -211,6 +215,9 @@ local function cell(one)
     end
     if LINKED[one.Kind] and name ~= '' then
         return '[[' .. name .. ']]'
+    end
+    if QUALIFIED[one.Kind] and name ~= '' and KIND_PAGE[one.Kind] then
+        return '[[' .. KIND_PAGE[one.Kind] .. ']] (' .. name .. ')'
     end
     -- No name of its own. `NamedBy` says `Kind` where the kind is the whole
     -- answer -- a recipe's source is the anvil -- so the kind is drawn, linked

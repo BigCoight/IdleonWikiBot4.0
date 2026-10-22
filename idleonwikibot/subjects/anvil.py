@@ -135,7 +135,7 @@ def unlocked_by(one: dict[str, Any]) -> str:
         return f"Crafting {{{{ItemDisplay|{one['name']}}}}}"
     if kind == "Achievement":
         # The Achievements page is a tab per world.
-        tab = f"#tabber-{one['world'].replace(' ', '_')}" if one.get("world") else ""
+        tab = f"#{one['world'].replace(' ', '_')}" if one.get("world") else ""
         return f"Achievement: [[Achievements{tab}|{one['name']}]]"
     if kind == "Map":
         return f"Entering [[{one['name']}]]"

@@ -15,6 +15,15 @@
   source with no top leaves the most, and the total, empty. A blessing the game
   scales by the character's own efficiency is drawn at the factor's low bound,
   with a generated note (``blessingNote``, :func:`core.bonuses.text_effect.scaled`).
+- **God Ranks** (`GodRankTermRepo`): every bonus a rule scales by God Rank, in
+  the code's order. Each is named through the bonus flow (``grant_entries``:
+  its name, system, page and the game's text); one the flow names nowhere (a
+  number in the rule) is Divinity's own. ``stat`` is the stat the rule
+  computes, ``form`` ``times`` (so much per rank) or ``power`` (a factor per
+  rank), ``past`` the ranks it starts after, ``perRank`` the amount where the
+  code states it (a number, or an owned-or-not upgrade times its scale), and
+  ``gods`` the gods a blessing rule reaches, with ``note`` generated where the
+  game's text says every god and the code skips some.
 
 """
 
@@ -26,15 +35,23 @@ from typing import Any
 from idleonwikibot.core.bonuses.text_effect import scaled
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
-from idleonwikibot.core.wiki.max_levels import max_level
+from idleonwikibot.core.wiki.max_levels import OWNED, max_level
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
 from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
+from idleonwikibot.repos.world5.god_rank_term_repo import (
+    GodRankTermRepo,
+    flow_term,
+    stat_of,
+)
+from idleonwikibot.subjects.bonuses import grant_entries
 
 #: The rule that raises every blessing's max level past its base.
 BLESSING_MAX = "Divinity.BlessingMaxLV"
@@ -47,6 +64,42 @@ COST_FORMATS = {"Bits": "bits", "Coins": "coins"}
 
 #: What follows a blessing's price in a currency written as an amount.
 COST_UNITS = {"Treasure": " Treasure", "Atoms": " Atoms"}
+
+
+#: The rule a god's blessing is computed by: a God Rank term in it reaches the gods it does not skip.
+BLESSING = "Divinity.BlesssBonus"
+
+
+def _owned(term: str) -> bool:
+    """Whether ``term`` (``Ninja('EmporiumBonus', 33, 0)``) is an owned-or-not call: 1 when owned."""
+    block, _, rest = term.partition("(")
+    return (block, rest.partition(",")[0].strip("'\" ")) in OWNED
+
+
+def god_rank_rows(source: Source) -> list[dict[str, Any]]:
+    """Every bonus the game scales by God Rank, as :mod:`subjects.divinity` describes."""
+    stats = source.repo(StatBonusRepo).by_key
+    gods = [said(one.name) for one in source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
+    rows: list[dict[str, Any]] = []
+    for term in source.repo(GodRankTermRepo).as_list:
+        stat = stats.get(stat_of(term))
+        named = grant_entries(source, stat).get(flow_term(term)) if stat is not None else None
+        row: dict[str, Any] = {"order": len(rows) + 1, "stat": stat.name if stat is not None else None,
+                               "form": term.form, "past": term.past}
+        if named is not None:
+            row.update({key: named.get(key) for key in ("name", "system", "page", "text", "picture")})
+        number = term.by.replace(".", "", 1).isdigit()
+        if number or _owned(flow_term(term)):
+            row["perRank"] = (float(term.by) if number else 1) * float(term.scale)
+        if stat_of(term) == BLESSING:
+            reached = [god for at, god in enumerate(gods) if at not in term.unless]
+            row["gods"] = reached
+            skipped = [god for at, god in enumerate(gods) if at in term.unless]
+            if skipped and named is not None and "all" in str(named.get("text", "")).lower():
+                row["note"] = (f"The game's text says all Divinity gods; its code applies this to every god's "
+                               f"Blessing bonus except {', '.join(skipped)}'s, which has its own formula.")
+        rows.append(row)
+    return rows
 
 
 def said(text: object) -> str:
@@ -92,6 +145,7 @@ class Divinity(Subject):
     )
 
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+    godRanks = Table("_god_rank_rows", key="order", notes=False)  # noqa: N815 - the module's name for the table
 
     def gods(self) -> list[DivinityGod]:
         """Every god, in the game's order."""
@@ -134,6 +188,9 @@ class Divinity(Subject):
 
     def _no_rows(self) -> list[dict[str, Any]]:
         return []
+
+    def _god_rank_rows(self) -> list[dict[str, Any]]:
+        return god_rank_rows(self.source)
 
     def max_level_values(self) -> dict[str, Any]:
         """What raises the blessings' max level past its base (:mod:`core.wiki.max_levels`)."""

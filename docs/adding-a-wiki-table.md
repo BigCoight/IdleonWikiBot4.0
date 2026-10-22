@@ -252,7 +252,7 @@ game's files cannot supply; the commands report it without stopping.
 | `head_rows=[...]`, `head_rows="method"` | heading rows written as they stand (two-row headings), with `head=False` |
 | `last_row=Noted("display", row="after")` | a row under the data rows, written from a note |
 | `caption_anchor=True` | an article's caption is also an anchor |
-| `tabs=Tabs("world", "World {value}")` | one table per value of a field, in a tabber |
+| `tabs=Tabs("world", "World {value}")` | one table per value of a field, as tabs |
 | `sections=Sections("period", heading="{heading}", intro=..., outro=...)` | one table per value, each under a heading; `{@name}` in a line is the call's argument |
 | `template="RNGItem"` | each row a call of that template, its columns the named arguments; `row_sep=` between calls |
 | `form="text"` | each row its columns' text, a paragraph each |

@@ -1,0 +1,84 @@
+<div class="mainpage-container">
+<h3>Items</h3>
+{{Tab Box|Weapons|Armor & Specials|Tools|Resources|Consumables|Other}}
+{{Tab Box/Tab|Weapons}}
+<div class="mainpage-items mainpage-box">
+<ul>
+  {{Mainpage/ListItem|Fisticuffs|Fisticuffs|The Stingers}}
+  {{Mainpage/ListItem|Spears|Spears|Steel Axe}}
+  {{Mainpage/ListItem|Bows|Bows|Birch Longbow}}
+  {{Mainpage/ListItem|Wands|Wands|Quarterstaff}}
+</ul>
+</div>
+{{Tab Box/Tab|Armor & Specials}}
+<div class="mainpage-items mainpage-box">
+<ul>
+  {{Mainpage/ListItem|Helmets|Helmets|Copper Helmet}}
+  {{Mainpage/ListItem|Shirts|Shirts|Copper Platebody}}
+  {{Mainpage/ListItem|Pants|Pants|Copper Platelegs}}
+  {{Mainpage/ListItem|Shoes|Shoes|Copper Boots}}
+  {{Mainpage/ListItem|Pendants|Pendants|Sleek Shank}}
+  {{Mainpage/ListItem|Rings|Rings|Copper Band}}
+  {{Mainpage/ListItem|Premium Armor#Premium Helmets|Premium Helmets|Diamon Horns}}
+  {{Mainpage/ListItem|Trophies|Trophies|Trailblazer}}
+  {{Mainpage/ListItem|Keychains|Keychains|Relic Chain}}
+  {{Mainpage/ListItem|Premium Armor#Chat Rings|Chat Rings|Wealth Ring}}
+  {{Mainpage/ListItem|Premium Armor#Capes|Capes|Angel Wings}}
+  {{Mainpage/ListItem|Premium Armor#Nametags|Nametags|Riftwalker Nametag}}
+  {{Mainpage/ListItem|Premium Armor#Attires|Attires|Cobalt Robe}}
+</ul>
+</div>
+{{Tab Box/Tab|Tools}}
+<div class="mainpage-items mainpage-box">
+<ul>
+  {{Mainpage/ListItem|Mining#Pickaxes|Pickaxes|Iron Pickaxe}}
+  {{Mainpage/ListItem|Choppin#Hatchets|Hatchets|Iron Hatchet}}
+  {{Mainpage/ListItem|Fishing#Fishing Rods|Fishing Rods|Iron Fishing Rod}}
+  {{Mainpage/ListItem|Catching#Catching Nets|Bug Catching Nets|Reinforced Net}}
+  {{Mainpage/ListItem|Trapping#Trap Box Sets|Trap Box Sets|Silkskin Traps}}
+  {{Mainpage/ListItem|Worship#Worship Skulls|Worship Skulls|Ceramic Skull}}
+  {{Mainpage/ListItem|Breeding#DNA Splicers|DNA Splicers|Sappy DNA Splicer}}
+</ul>
+</div>
+{{Tab Box/Tab|Resources}}
+<div class="mainpage-items mainpage-box">
+<ul>
+  {{Mainpage/ListItem|Resources#Monster Drops|Monster Drops|Spore Cap}}
+  {{Mainpage/ListItem|Quest Items|Quest Items|Scouting Report}}
+  {{Mainpage/ListItem|Resources#Materials|Materials|Thread}}
+  {{Mainpage/ListItem|Resources#Ores|Ores & Bars|Copper Ore}}
+  {{Mainpage/ListItem|Resources#Logs|Logs & Leaves|Oak Logs}}
+  {{Mainpage/ListItem|Resources#Fish|Fish|Goldfish}}
+  {{Mainpage/ListItem|Resources#Bugs|Bugs|Fly}}
+  {{Mainpage/ListItem|Resources#Critters|Critters|Froge}}
+  {{Mainpage/ListItem|Resources#Souls|Souls|Forest Soul}}
+  {{Mainpage/ListItem|Resources#Refinery Salts|Refinery Salts|Redox Salts}}
+</ul>
+</div>
+{{Tab Box/Tab|Consumables}}
+<div class="mainpage-items mainpage-box">
+<ul>
+  {{Mainpage/ListItem|Food#Health Food|Health Food|Nomwich}}
+  {{Mainpage/ListItem|Food#Boost Food|Boost Food|Small Life Potion}}
+  {{Mainpage/ListItem|Food#Golden Food|Golden Food|Golden Kebabs}}
+  {{Mainpage/ListItem|Consumables#Character Consumables|Character|Talent Point Reset Potion}}
+  {{Mainpage/ListItem|Consumables#Account Consumables|Account|Forest Villa Key}}
+  {{Mainpage/ListItem|Misc Items|Misc|Obol Fragment}}
+</ul>
+</div>
+{{Tab Box/Tab|Other}}
+<div class="mainpage-items mainpage-box">
+<ul>
+  {{Mainpage/ListItem|Stamps|Stamps|Sword Stamp}}
+  {{Mainpage/ListItem|Statues|Statues|Power Statue}}
+  {{Mainpage/ListItem|Cards|Cards|Green Mushroom Card}}
+  {{Mainpage/ListItem|Obols|Obols|Bronze Obol of Puny Damage}}
+  {{Mainpage/ListItem|Upgrades|Upgrade Stones|Armor Upgrade Stone I}}
+  {{Mainpage/ListItem|Storage#Inventory Bags|Inventory Bags|Inventory Bag A}}
+  {{Mainpage/ListItem|Storage#Capacity Pouches|Capacity Pouches|Cramped Mining Pouch}}
+  {{Mainpage/ListItem|Storage#Storage Chests|Storage Chests|Storage Chest 1}}
+  {{Mainpage/ListItem|Smithing#Anvil Expansions|Anvil Expansions|Anvil Tab 2}}
+</ul>
+</div>
+{{Tab Box/End}}
+</div>

@@ -1,0 +1,104 @@
+{{TableNotes|Skill Mastery|Sailing}}
+{{InfoSkill
+|type=AFK
+|world=Smolderin' Plateau
+|class=Siege Breaker
+}}
+Take to the high seas to discover lost islands, treasures, and ancient artifacts. Buy Upgradable ships and Captains to man them with their own individual talents and skills.
+
+
+
+== Captains, Ships, and Chests ==
+====Slot Unlock Costs====
+Each slot takes an amount of {{Icons|Sailing Treasure 0}} to unlock as shown below
+{{#invoke:SailingShips|slots}}
+That's a sum total of 164,192,026 {{Icons|Sailing Treasure 0}}.
+===Captains===
+Captains can be bought from the pedestals on the right which restock with new Captains over time. There are 4 pedestals with the first one unlocked initially and the others unlocking at Sailing Level 15, 25, and 35 respectively.
+
+A captain will be one of several Tiers of capability, and each comes with their own sprite.
+{| class="wikitable"
+!!!0!!1!!2!!3!!4!!5!!Special
+|-
+!Idle
+|[[File:Captain 0 Idle.gif|link=]]||[[File:Captain 1 Idle.gif|link=]]||[[File:Captain 2 Idle.gif|link=]]||[[File:Captain 3 Idle.gif|link=]]||[[File:Captain 4 Idle.gif|link=]]||[[File:Captain 5 Idle.gif|link=]]||[[File:The_Endercaptain_Idle.gif|link=]]
+|-
+!Walking
+|[[File:Captain 0 Walking.gif|link=]]||[[File:Captain 1 Walking.gif|link=]]||[[File:Captain 2 Walking.gif|link=]]||[[File:Captain 3 Walking.gif|link=]]||[[File:Captain 4 Walking.gif|link=]]||[[File:Captain 5 Walking.gif|link=]]||[[File:The_Endercaptain_Walking.gif|link=]]
+|}
+Each Captain can have various bonuses and can be leveled up by sending them out to islands.
+
+{{#invoke:SailingShips|captains}}
+<sup>* On purchase. Columns are Captain Tier. Function is: CaptBonus = floor(0.15 * randInt(minStatBonus, maxStatBonus * (0.5 + 0.8 * CaptTier)))</sup>
+
+In order to purchase a Captain there must be an open Captain slot.
+
+===Ships===
+Ships are Unlocked in a similar way to Captain Slots are, but unlike Captains, Ships have 4 attributes to them: Ship Level, Loot Value, Speed, and Artifact Odds. Of those Loot Value and Speed are directly upgraded with Sailing Treasures.
+
+A ship's level is determined by the combination of its Loot Value and Speed upgrades. It will increase in tier, and receive a new look, after reaching certain levels as shown below.
+{{#invoke:SailingShips|frames}}
+
+====Loot Value Upgrades====
+{{#invoke:SailingShips|loot|caption=First 150 upgrades for Loot for each ship}}
+<sup>Formula is: (5 + (2 + POWER(FLOOR(LootLevel / 8), 2)) * LootLevel) * (1+ (Sigil:Loot_Pile + (Captain's_Loot_Bonus + Genie_Lamp_Artifact)) / 100)</sup>
+
+====Speed Value Upgrades====
+{{#invoke:SailingShips|speed|caption=First 150 upgrades for Speed for each ship}}
+<sup>Formula is: (10 + (5 + Math.floor(BoatSpeedUpg# / 7)^2) * BoatSpeedUpg#) * (1 + CaptainSpeedBonus / 100) * (1 + Divine_Goharut:Blessing / 100) * (1 + Divine_Purrmep:Blessing / 100) * (1 + Ballot_Bonus / 100) * (1 + (Divine_Purrmep:Minor + Crawler_Card + Kattlecruk_Card + Boaty_Bubble_Level) / 125) * (1 + (Divine_Bagur:Blessing + 10_AD_Tablet_Artifact + Sailboat_Stamp + Boat_Statue + Popped_Corn_Meal + OJ_Jooce_Vial + (17 * RiftSkillBonus) + MSA_Bonus + StarSign) / 125)</sup>
+
+===Chests===
+When a ship returns from an island it will be carrying a single chest with loot from the island it came from. There are 6 tiers of chests.
+{{#invoke:SailingShips|chests}}
+<sup>* This is the absolute base chance without regard to any bonuses from Captains or Artifacts.</sup><br/>
+Formula is: RandomFloat(0, 1) / (1 + (CaptainBonusInt{14% = 14} + ArrowheadAncientBonusInt{0 or 25}) / 200) '''and then compare that to the above table.'''
+<br>
+====Loot Pile====
+The Loot Pile holds chests that boats have brought back from islands or that have been purchased from the [[Gem Shop]]. Chests are first added to empty slots in the interactable loot pile next to the sailing map. When the loot pile is full, returning ships will wait at the dock while holding a chest. They will not start a new voyage and their captains will not gain experience until there is a new empty slot in the loot pile for them to leave their chest. Thus, the maximum number of chests an account can hold at one time is effectively (loot pile maximum + number of ships), unless the Siege Breaker talent {{Icons|Unending Loot Search|26px|link=Siege_Breaker#Unending_Loot_Search|text=Unending Loot Search}} has points invested on an active talent preset, then the maximum is (loot pile maximum - 1).
+
+The Loot Pile starts with 5 slots and can be upgraded to hold a maximum of 30 chests via:
+* [[Tasks/Smolderin'_Plateau#Merit_Shop|World 5 Merit Shop]] (+7 slots)
+* [[Achievements#Smolderin'_Plateau|World 5 Achievements]]{{Tooltip|Artifact Finder and Gilded Vessel|*}} (+2 slots)
+* {{Icons|Dreamcatcher|24px|text=Dreamcatcher Sailing Artifact}} (+4 slots){{Tooltip|Note: this only gives +2 chest slots each for the Base and Ancient forms|*}}
+* {{Icons|Gem|24px|text=Gem Shop}} (+12 slots)
+====Other Formulas====
+Loot Value and Artifact Chance per chest.
+<pre>BoatArtiMulti = Math.max(1, 1 + (FauxoryTuskArtifactBonus + CaptainArtifactBonus) / 100)
+
+If not Miracle Chest:
+Loot:	BoatLootVal * POWER(1.85, ChestRarity(0,5))
+Arti:	BoatArtiMulti * POWER(1.70, ChestRarity(0,5))
+
+If Miracle Chest:
+Loot:	20 * BoatLootVal
+Arti:	30 * BoatArtiMulti</pre>
+
+==Sailing==
+To begin sailing select an empty Ship and then an idle Captain to assign the Captain to it. Click on the Sailing map and within the "Map" tab drag the active Ship to an unlocked island or nearby Cloud to begin Sailing. Each island will produce various Sailing Treasures, have possible Artifacts to collect, and grant experience to the Captains and characters. Before an Island can be accessed it has to be revealed by traveling to the Clouds that cover it.
+
+The last two islands shares the same cloud, World's End has to be instead unlocked in [[Spelunking]].
+[[File:Sailing Map.png]]
+<br/>
+{{#invoke:SailingShips|islands}}
+
+==Artifacts==
+Artifacts can be gained randomly from Sailing Expeditions when opening up Chests (Chest Rarity affects this). Each Artifact gives powerful bonuses and has multiple forms:
+* Base Form unlocked initially; 
+* Ancient Form (usually doubles bonus) unlocked initially;
+* Eldritch Form (usually triples bonus) unlocked through [[The Rift]];
+* Sovereign Form (usually quadruples bonus) unlocked through the {{Skillicon|Sneaking}} [[Sneaking#Jade_Emporium|Jade Emporium]].
+* Omnipotent Form (usually quintuples bonus) unlocked through the first {{Skillicon|Spelunking|y}} cave.
+* Transcendent Form (usually sextuples bonus) unlocked through {{Skillicon|Research|y}}.
+''Note: Unlocks can be obtained in any order, but lower forms of an artifact must be found before higher forms can be found''
+
+If a bonus states "''All the Sigils in alchemy give 2x their displayed bonus"'' (Chilled Yarn Artifact) or similar, then the Ancient Form (which doubles the bonus) will give 3x instead of 2x, the Eldritch Form 4x, and etc.<br><br>
+Note: Moai Head's "map/world" effect is dependent on the Shrine World Tour {{Skillicon|Laboratory|y}} node being active or not and relates to ''leveling'' shrines.
+
+{{#invoke:SailingShips|artifacts}}
+
+==Sailing Bonuses==
+{{Template:Skillingbonus/Sailing}}
+
+== Skill Mastery ==
+Upon completing Rift 16 in World 4, Skill Mastery unlocks. Skill Mastery gives account wide bonuses based on the skill's total level across every player.
+{{SkillMasteryTable|Sailing}}

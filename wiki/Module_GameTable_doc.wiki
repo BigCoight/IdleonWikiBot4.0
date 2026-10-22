@@ -429,7 +429,7 @@ return T.sectionStart({ id = 'Recipe', name = 'Recipe', class = 'gt-section-fit'
 What a reader gets (the script is [[MediaWiki:Gadget-GameTabs.js]], loaded on pages in the hidden category the tabs add):
 * '''A link to a tab''' is its name: <code><nowiki>[[Protectors Pride#Totals]]</nowiki></code> opens the Totals tab and scrolls to it, unfolding a closed section around it. Give a tab an <code>id</code> where its name is already an anchor on the page.
 * '''Find''' (Ctrl+F) reaches the text of a closed tab and opens it (Chrome, Edge, Firefox; Safari finds the open tab only).
-* '''Show all''' stacks every set of tabs on the page as sections under their names; the reader's browser keeps the choice for the next page.
+* '''Show all''' on a set of tabs stacks that set's panels as sections under their names, and '''Show as tabs''' puts them back; each set on a page is its own.
 * '''Without the script''' every panel shows, one under another under its name, and the strip links to them.
 Editors write the same with {{tl|Tab Box}}, {{tl|Tab Box/Tab}} and {{tl|Tab Box/End}}; the templates and <code>T.tabs</code> share one markup.
 

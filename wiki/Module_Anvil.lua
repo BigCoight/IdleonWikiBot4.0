@@ -122,7 +122,7 @@ local function from(one, plain)
         return 'Crafting {{ItemDisplay|' .. one.name .. '}}'
     elseif kind == 'Achievement' then
         -- The Achievements page is a tab per world.
-        local tab = (one.world or '') ~= '' and ('#tabber-' .. one.world:gsub(' ', '_')) or ''
+        local tab = (one.world or '') ~= '' and ('#' .. one.world:gsub(' ', '_')) or ''
         return 'Achievement: [[Achievements' .. tab .. '|' .. one.name .. ']]'
     elseif kind == 'Map' then
         return 'Entering [[' .. one.name .. ']]'

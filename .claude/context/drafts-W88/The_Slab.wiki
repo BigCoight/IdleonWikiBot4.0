@@ -1,0 +1,63 @@
+{{FeatureInfobox
+|world   = Smolderin' Plateau
+|unlock  = The World 5 town
+|summary = A list of all items found while playing.
+}}
+The Slab is a list of all items found while playing. It can be found in the World 5 town.</br>
+For an item to count as "found" it must be picked up off the ground, or be in the inventory while interacting with the slab.</br>
+This page consists of a list of all items in the slab, in the order the game lists them.
+
+{{Tab Box|1–500|501–1000|1001–1500|1501–1927}}
+{{Tab Box/Tab|1–500}}
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,SlabOrder=Position
+|where=SlabOrder >= 1 AND SlabOrder <= 500
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+{{Tab Box/Tab|501–1000}}
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,SlabOrder=Position
+|where=SlabOrder >= 501 AND SlabOrder <= 1000
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+{{Tab Box/Tab|1001–1500}}
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,SlabOrder=Position
+|where=SlabOrder >= 1001 AND SlabOrder <= 1500
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+{{Tab Box/Tab|1501–1927}}
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,SlabOrder=Position
+|where=SlabOrder >= 1501
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+{{Tab Box/End}}

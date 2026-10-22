@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from idleonwikibot.facts.misc.away_candy_talent import AwayCandyTalentRecord
     from idleonwikibot.facts.misc.random_event_loot import RandomEventLootRecord
     from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
+    from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import ArcadeBucketDrawRepo
     from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
@@ -183,14 +184,21 @@ def code_grants(
             )
 
 
-def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, found: Found) -> None:
+def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, draws: ArcadeBucketDrawRepo | None, found: Found) -> None:
     """Every item an Arcade ball can win, at its odds per ball launched.
 
     `ArcadeOddsRepo` holds a row per reward, split per item where the reward
     is one of several; a reward of one item is that item. A reward that gives
-    no item (balls, currencies, a portal) has no source.
+    no item (balls, currencies, a portal) has no source. The source is named
+    after the buckets that grant it (`ArcadeBucketDrawRepo`'s names, the
+    wiki's: the game names none), in the buckets' order.
     """
+    buckets: dict[str, list[str]] = {}
+    for draw in draws.as_list if draws is not None else []:
+        if draw.bucket and draw.bucket not in buckets.setdefault(draw.reward, []):
+            buckets[draw.reward].append(draw.bucket)
     for row in odds.as_list:
+        named = ", ".join(buckets.get(str(row.reward), []))
         grant = grants.get(str(row.reward))
         held = list(grant.items) if grant is not None else []
         if row.item:
@@ -202,7 +210,8 @@ def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, found: Found) -> None
                 ItemSource(
                     kind=SourceKind.Arcade,
                     reference=str(row.reward),
-                    named_by=SourceNamedBy.Kind,
+                    name=named,
+                    named_by=SourceNamedBy.Written if named else SourceNamedBy.Kind,
                     origin="ArcadeOddsRepo",
                     chance=float(row.per_launch),
                     quantity=float(one.qty),

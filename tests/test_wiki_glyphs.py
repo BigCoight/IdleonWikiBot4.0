@@ -96,3 +96,21 @@ def test_holds_every_glyph_a_rule_names(cut: Callable[..., Version]) -> None:
     repo = FontGlyphRepo(cut())
     repo.build()
     assert glyphs.missing(repo) == []
+
+
+def test_an_icon_is_trimmed_to_what_it_draws_and_enlarged_by_whole_pixels() -> None:
+    cell = Image.new("RGBA", (5, 4), (0, 0, 0, 0))
+    cell.putpixel((1, 1), (255, 0, 0, 255))
+    cell.putpixel((2, 2), (0, 0, 255, 255))
+    rule = glyphs.Glyph(font=492, character="`", text=None, file="X Text Icon.png", alt="X", seen="s",
+                        trim=True, scale=3)
+    out = glyphs.shaped(cell, rule)
+    assert out.size == (6, 6)
+    # Each pixel a 3 by 3 block, with no blend at the edge between two colours.
+    assert {out.getpixel((x, y)) for x in range(3) for y in range(3)} == {(255, 0, 0, 255)}
+    assert {out.getpixel((x, y)) for x in range(3, 6) for y in range(3, 6)} == {(0, 0, 255, 255)}
+
+
+def test_a_scale_that_is_not_a_whole_number_is_refused() -> None:
+    with pytest.raises(ValueError, match="scale"):
+        glyphs._glyph({"font": 492, "character": "`", "file": "X.png", "alt": "X", "seen": "s", "scale": 1.5})

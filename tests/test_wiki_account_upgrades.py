@@ -55,6 +55,21 @@ def test_arcade_buckets_carry_each_rewards_grant(cut: Callable[..., Version]) ->
     assert [one["share"] for one in stamps] == pytest.approx([0.08, 0.184, 0.736])
 
 
+def test_a_buckets_chances_are_its_codes(cut: Callable[..., Version]) -> None:
+    buckets = arcade._payload(Source.for_version(build := cut()), build.version)["buckets"]
+    for bucket in buckets:
+        assert bucket["name"]
+        assert sum(one["chance"] for one in bucket["rewards"]) == pytest.approx(
+            1 if len(bucket["rewards"]) > 3 or bucket["tier"] == 0 else len(bucket["rewards"]))  # noqa: PLR2004 -- the jackpot grants each of its three
+    dementia = {one["id"]: one for one in buckets[4]["rewards"]}
+    # The panel omits BallJoePickle; the code draws it from the dice's share.
+    assert dementia["a27"]["items"][0]["item"] == "BallJoePickle"
+    assert (dementia["a27"]["chance"], dementia["a4"]["chance"]) == pytest.approx((0.01, 0.17))
+    assert "does not list" in dementia["a27"]["panelNote"] and "18%" in dementia["a4"]["panelNote"]
+    # A panel figure that is the code's rounded to the panel's decimals is no mismatch.
+    assert not any("panelNote" in one for one in buckets[3]["rewards"])
+
+
 def test_guild_tasks_split_daily_from_weekly_by_their_points(cut: Callable[..., Version]) -> None:
     tasks = expanded(json.loads(Guilds(Source.for_version(build := cut()), build.version).page().text)["_tables"]["tasks"])
     kinds = [one["kind"] for one in tasks]

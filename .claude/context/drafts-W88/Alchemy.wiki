@@ -1,0 +1,186 @@
+{{TableNotes|Skill Mastery|Alchemy}}
+{{InfoSkill
+|class=Shaman
+|stat=Wisdom
+|staticon=Book Of The Wise
+|type=Town
+|world=Yum-Yum Desert
+|subpages=yes
+}}
+Alchemy can be a bit complicated and requires more attention. While it is possible to just leave it be for months on end, this leads to snail growth plus missing out on character and or account wide bonuses that can be extremely helpful.
+
+'''Each character must go to World 2 town and click on the cauldron! They cannot gain experience nor be assigned to cauldrons until this is done!'''
+
+'''Note: if a character levels to a required threshhold while in Alchemy, an account relog might be necessary to see the new stuff'''
+
+Alchemy is divided into 4 different tabs: Brewing (default tab), Liquid, Vials and Pay 2 Win.
+
+__TOC__
+
+== Brewing ==
+
+Characters are assigned to cauldrons (click cauldron, click character to add to cauldron from right side of screen) to fill up the big bar. This bar can be overfilled. To see the current fill, and "max" fill, click on the cauldron. 
+
+Once filled the cauldron can be emptied to unlock new bubbles, or to upgrade the cauldron itself. Default setting is to get a Bubble, to upgrade the cauldron Boost must be clicked. This is to the right of where the characters are placed.
+
+Most bubbles are passive (little bubbles), so the bonus is always active (account wide). The large bubbles are active, and must be equipped onto a character to get the bonus. Each character may equip one bubble by default, this limit can be raised to two via a [[Stamps#Bribes|bribe]] and the third and final time by defeating Round 100 in [[Breeding#Arena_Bonuses|Breeding]]. A single bubble may be equipped to any number of characters simultaneously.
+
+<math>
+\begin{array}{rcl}
+\text{BubblesUnlocked} & & \text{Value to unlock next bubble} \\
+0 & = & 0.01 \\
+1 & = & 0.15 \\
+2 & = & 0.75 \\
+3 & = & 5 \\
+4+ & = & 1+\left(3*\left(\text{BubblesUnlocked}-3\right)\right)^{2.2}*{1.3}^{\text{BubblesUnlocked}-3}
+\end{array}
+</math><br>
+
+{{#invoke:Alchemy|charge|caption=Charge Requirement for each bubble}}
+===Boost===
+
+Each brewing cauldron has 4 stats that can be upgraded. A cauldrons bar must be filled to the "max" to increase the Boost.
+
+The maximum level of each upgrade is 170.
+
+* '''Speed:''' This increases the speed of the chosen cauldron by an additive 5% per level.
+* '''Cost:''' This reduces the cost of cauldron bubbles.
+* '''Luck:''' This increases the chance to discover new bubbles. Odd levels increase the chance by an additive 10%. Even levels do nothing.
+* '''2x Extra:''' This increases by an additive 2% the chance to boost twice (or more when above 100% chance) instead of once when boosting ''Speed'', ''Luck'', ''Cost'' and ''2x Extra''.
+
+'''Note:''' Buying the [[Gem Shop#World 1 & 2|Ivory Bubble Cauldrons]] is worth it early on, it boosts specific cauldrons which is very useful in early alchemy progress.
+===Cauldrons ===
+'''For bubble information and calculators, click on one of the cauldrons below.'''
+<gallery mode="packed">
+File:BubbleOrange.gif|[[Alchemy/Power Cauldron|Power Cauldron]]|link=Alchemy/Power Cauldron
+File:BubbleGreen.gif|[[Alchemy/Quicc Cauldron|Quicc Cauldron]]|link=Alchemy/Quicc Cauldron
+File:BubblePurple.gif|[[Alchemy/High-IQ Cauldron|High-IQ Cauldron]]|link=Alchemy/High-IQ Cauldron
+File:BubbleYellow.gif|[[Alchemy/Kazam Cauldron|Kazam Cauldron]]|link=Alchemy/Kazam Cauldron
+</gallery>
+
+Reminder that little bubbles are passive and big bubbles are active that must be equipped on each character.
+
+==Liquids==
+In the liquid tab, the cauldrons gain liquid over time. Assigning a character will speed up liquid gain, and gives that specific character 2x Alchemy xp compared to bubble cauldrons. 
+
+To upgrade the Liquids Cap or Rate, click on the cauldron and click either Cap or Rate. Holding the decant button will continuously upgrade that stat, and quite quickly so be careful. Liquids will stop generating when their single bar is filled, so remember to spend liquid often!
+
+'''Reminder that liquids are used to upgrade Bubbles, the actual Liquid cauldron, "shop" in the Liquids store and upgrade Vials so decide which way to use the liquid.'''
+
+*  At Alchemy Level 1 the {{ItemDisplay|Water Droplets}} cauldron is automatically available.  This is used primarily to upgrade vials, low level bubbles, and used to buy [[Distilled_Water|Distilled Water]] to use as a material in recipes.
+* At Alchemy Level 20, the {{ItemDisplay|Liquid Nitrogen}} cauldron becomes available. 
+* At Alchemy Level 35, the {{ItemDisplay|Trench Seawater}} cauldron becomes available. This is used primarily to upgrade high level bubbles and to buy [[Dense_Water|Dense Water]] in the shop.
+* At Alchemy Level 80, the {{ItemDisplay|Toxic Mercury}} cauldron becomes available. 
+
+Early on, it's beneficial to level up the rate and cap of these cauldrons.  
+
+'''Note:''' Liquid Cauldrons can be upgraded through [[Gem Shop#World 1 & 2|Gem Shop]] by: 
+* [[File:Bleach Liquid Cauldrons.png|link=Gem Shop#World 1 & 2|36px]] '''Bleach Liquid Cauldron:''' Can assign one more character to Liquid Cauldron, also gives 1.5x more Liquid Capacity and Liquid Regeneration Rate to Cauldron in order from 1st to 4th.
+* [[File:Dragonic Liquid Cauldron.png|link=Gem Shop#Limited Specials|36px]] '''Dragonic Liquid Cauldron:''' Increases Liquid Capacity by 2x and Regeneration Speed by 1.3x to Cauldron in order from 1st to 4th, '''rarely rotates in Gem Shop's [[Gem Shop#Limited Specials|Limited Specials Section]]'''.
+
+===Liquid Shop===
+The cost of an item will increase each time it is bought. The price of all items except the Talent Point and Small Donation will reset every 24 hours. The first liquid shop is available from the start.
+{{#invoke:Alchemy|shop|shop=1|caption=Liquid Shop 1}}
+The second liquid shop unlocks at the same time as Trench H<sub>2</sub>O, at Alchemy level 35.
+{{#invoke:Alchemy|shop|shop=2|caption=Liquid Shop 2}}
+
+===Distilled Water/Dense Water Costs===
+Cost and Cumulative Costs of {{ItemDisplay|Distilled Water}} and {{ItemDisplay|Dense Water}} (resets daily).
+
+{{#invoke:Alchemy|shopCosts|item=Distilled Water|count=16|caption=Water Costs}}
+
+=== Bargain Tag Costs===
+Cost of Bargain Tags (resets daily)
+
+{{#invoke:Alchemy|shopCosts|item=Bargain Tag|count=19|group=1|caption=Bargain Tag Costs}}
+
+===Purchased Obol Costs===
+Cost and Cumulative Costs of Obols (resets daily)
+
+{{Tab Box|Mediocre Obols|Decent Obols|Grand Obols}}
+{{Tab Box/Tab|Mediocre Obols}}
+{{#invoke:Alchemy|shopCosts|item=Mediocre Obols|caption=Mediocre Obol Costs}}
+{{Tab Box/Tab|Decent Obols}}
+{{#invoke:Alchemy|shopCosts|item=Decent Obols|caption=Decent Obol Costs}}
+{{Tab Box/Tab|Grand Obols}}
+{{#invoke:Alchemy|shopCosts|item=Grand Obols|caption=Grand Obol Costs}}
+{{Tab Box/End}}
+
+===Purchased Obols Chance Tables===
+All possible Obols and their drop chance.
+{{Tab Box|Mediocre Obols|Decent Obols|Grand Obols|id1=Mediocre_Obols-2|id2=Decent_Obols-2|id3=Grand_Obols-2}}
+{{Tab Box/Tab|Mediocre Obols|id=Mediocre_Obols-2}}
+{{#invoke:Alchemy|shopOdds|item=Mediocre Obols|caption=Mediocre Obols}}
+{{Tab Box/Tab|Decent Obols|id=Decent_Obols-2}}
+{{#invoke:Alchemy|shopOdds|item=Decent Obols|caption=Decent Obols}}
+{{Tab Box/Tab|Grand Obols|id=Grand_Obols-2}}
+{{#invoke:Alchemy|shopOdds|item=Grand Obols|caption=Grand Obols}}
+{{Tab Box/End}}
+===Weak UPG Stone Chance Table===
+All possible upgrade stones and their drop chance.
+{{#invoke:Alchemy|shopOdds|item=Weak UPG Stone|caption=Weak UPG Stones}}
+[[Category:Outdated or Incomplete Pages]]
+[[Category:Skills]]
+
+==Vials==
+Each vial is discovered, and subsequently upgraded with, a specific material. Drop the required material on the cauldron for a chance to unlock that vial. Liquid is also used during the upgrade process. Each vial gives a specific bonus. The higher the level of the vial, the better the bonus. <br>'''Vials can be unlocked in any order and do not have to follow the order shown at the top of the Vials tab.'''<br>
+
+'''See [[Alchemy/Vials|Vials]] for more information.'''
+
+==Pay 2 Win==
+
+In game coins are used to upgrade Cauldrons, Liquids, Vials, Sigils and Player boosts.
+
+===Brewing Cauldrons===
+'''Cauldron Speed:''' Increases total cauldron speed. Max level: 150 (+2715% Total Cauldron Speed)<br>
+'''New Bubble Chance:''' Increases the chance to discover new bubbles. Max level: 125 (2.39x New Bubble odds)<br>
+'''Boost Requirements:''' Reduces the cost of boosting cauldrons. Max level: 100 (Boost reqs 35% lower)
+
+===Liquid Cauldrons===
+'''Regen Rate:''' Increases the speed at which the liquid cauldron generates liquid. Max level: 100<br>
+'''Capacity:''' Increases the max capacity for the liquid cauldron. Max level: 80
+
+The '''Water Drops''' cauldron is available from the start.<br>
+The '''Liquid N<sub>2</sub>''' cauldron is unlocked at alchemy level 20.<br>
+The '''Trench H<sub>2</sub>O''' cauldron is unlocked at alchemy level 35.<br>
+The '''Toxic Mercury''' cauldron is unlocked at alchemy level 80.
+
+===Vials===
+'''Attempts:''' Gives more daily attempts for discovering [[Alchemy/Vials|vials]]. Max level: 15 (18 Attempts)<br>
+'''RNG:''' Gives chance for an epic gamer moment. Max level: 45 (420% Chance)
+
+"Epic Gamer Moments" are additional rolls when rolling for new vials. Instead of only one dice roll when am item is dropped, multiple rolls will happen. The additional rolls will use up your daily attempts, but occasionally an extra roll won't use up a daily attempt. In other words, this is a chance for a few extra attempts each day.
+
+===Player===
+'''Alchemy Speed:''' Increased alchemy speed per alchemy level. Max level: The highest alchemy level of any character<br>
+'''Extra EXP:''' Increased Alchemy experience gain. Max level: The highest alchemy level of any character
+
+===Sigils===
+Sigils are passive bonuses that can be unlocked when the [[Laboratory#Skills|Sigils of Olden Alchemy]] Laboratory bonus is active. <br>
+To unlock a Sigil characters must be placed onto it and they will generate Sigil EXP for that Sigil at a base rate of 1 per hour. 
+
+Each Sigil only has five levels: <b>Unlocked</b>, <b>Boosted</b>, <b>Ionized</b>, '''Ethereal''' and '''Eclectic'''. Once they have reached that level the bonuses are permanent and apply to all Characters.
+
+Unlocking {{Icons|Chilled Yarn|text=Chilled Yarn Artifact}} from [[Sailing]] multiplies Sigil's bonus by 2/3/4/5.
+
+[[Sneaking#Jade Emporium|Jade Emporium]]'s Ionized Sigils unlocks third boosting effect.<br>[[Spelunking#Lore Bosses|Spelunking]]'s 7th Lore Boss unlocks fourth boosting effect.<br>[[Research]]'s I6 upgrade unlocks fifth boosting effect.
+
+[[Sigil syrup|Sigil Syrup]] grants 24 hours of Sigil EXP for the any sigils with characters on them upon use.
+
+The table below lists the cost to unlock, boost, ionize, ethere or eclectize and the effect each Sigil gives.
+
+{{#invoke:Alchemy|sigils}}
+
+
+==Level up Gift Rewards==
+
+The fourth bubble of the Yellow Cauldron can be equipped on a character. Upon level up of the character or any skill, there is a chance for an item to drop. A "roll" between 1 and 10,000 is used. See below for the droptable.
+{{#invoke:Alchemy|gift|caption=Level up Gift drops}}
+
+==Alchemy Bonuses==
+{{Skillingbonus|stat=Wisdom|exponly=t}}
+[[Category:Skills]]
+
+== Skill Mastery ==
+Upon completing Rift 16 in World 4, Skill Mastery unlocks. Skill Mastery gives account wide bonuses based on the skill's total level across every character.
+{{SkillMasteryTable|Alchemy}}

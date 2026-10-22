@@ -1,0 +1,63 @@
+{{TableNotes|Star Signs}}
+{{FeatureInfobox
+|world   = Blunder Hills
+|unlock  = The [[Telescope]] quest
+|summary = Complete Constellations for points to unlock and equip Star Signs.
+}}
+When you first create a character you have a choice of several starting Star Signs, but once you reach the top of the big tree (entrance at Slimes) you can unlock the ability to change your Star Sign at the [[Telescope]]. Completing the Telescope quest allows you to interact with [[#Constellations|Constellations]] hidden around the game world and unlock/equip new Star Signs.
+
+In order to get new Star Signs you will first need to complete Constellations. Each Constellation gives you a certain amount of points which you can then spend on unlocking Star Signs and progress through the Star Chart. The first thing you should work towards is unlocking Chronus Cosmos, since that means you can have two Star Signs equipped at once.
+__TOC__
+{{Tab Box|Chronus|Hydron|Seraph}}
+{{Tab Box/Tab|Chronus}}
+{{#invoke:StarSigns|chart|chart=Chronus}}
+{{Starsigns/head|Star Signs}}
+{{#invoke:StarSigns|signs|chart=Chronus}}
+|-
+|colspan="3" style="text-align:right"|'''Total:'''||style="text-align:center"|71||
+|}
+{{Tab Box/Tab|Hydron}}
+{{#invoke:StarSigns|chart|chart=Hydron}}
+{{Starsigns/head|Star Signs}}
+{{#invoke:StarSigns|signs|chart=Hydron}}
+|-
+|colspan="3" style="text-align:right"|'''Total:'''||style="text-align:center"|68||
+|}
+{{Tab Box/Tab|Seraph}}
+{{#invoke:StarSigns|chart|chart=Seraph}}
+{{Starsigns/head|Star Signs}}
+{{#invoke:StarSigns|signs|chart=Seraph}}
+|-
+|colspan="3" style="text-align:right"|'''Total:'''||style="text-align:center"|59||
+|}
+{{Tab Box/End}}
+Star Signs who give bonuses to things that arent the character(e.g: Sailing Speed, Crop Evo, Arti Find chance etc) will only work when that character is active.
+==Constellations==
+Note: For a more exact location of each constellation, click the name of the constellation.
+{{Tab Box|Blunder Hills|Yum-Yum Desert|Frostbite Tundra|Hyperion Nebula|Smolderin' Plateau|Spirited Valley}}
+{{Tab Box/Tab|Blunder Hills}}
+{{#invoke:AreaMapDisplay|map|World=1|constellations=1}}
+{{Tab Box/Tab|Yum-Yum Desert}}
+{{#invoke:AreaMapDisplay|map|World=2|constellations=1}}
+{{Tab Box/Tab|Frostbite Tundra}}
+{{#invoke:AreaMapDisplay|map|World=3|constellations=1}}
+{{Tab Box/Tab|Hyperion Nebula}}
+{{#invoke:AreaMapDisplay|map|World=4|constellations=1}}
+{{Tab Box/Tab|Smolderin' Plateau}}
+{{#invoke:AreaMapDisplay|map|World=5|constellations=1}}
+{{Tab Box/Tab|Spirited Valley}}
+{{#invoke:AreaMapDisplay|map|World=6|constellations=1}}
+{{Tab Box/End}}
+{{#invoke:StarSigns|constellations}}
+NOTE: AFK constellations need you to be AFK for the entire amount of time all at once. It will not count as 24 hours of AFK if you spend two 12-hour AFK sessions there. You must claim a single AFK greater than or equal to the time required. Time Candy can be used to complete AFK constellations for a character so long as it is equal to or greater than the AFK time. You cannot use multiple candies to complete a longer AFK session, so three 24-hour candies will not count as 72 hours AFK.
+
+==Infinite Star Signs==
+
+[[File:Rift Bonus 2.png|32px]] Infinite Star Signs can be unlocked by completing [[Rift]] 10. Infinite Star Signs will make a Star Sign always active without any of its negative effects, and are indicated by a [[File:Rift Bonus 2.png|24px]] small infinity icon. A Star Sign must be unlocked for it to become infinite. More Infinite Star Signs can be unlocked by levelling up the [[Breeding|shiny Pets]]:</br>
+[[File:Squirrel Shiny.gif|28px]] Squirrel</br>
+[[File:Piggo Shiny.gif|28px]] Piggo</br>
+[[File:Glublin Shiny.gif|28px]] Glublin</br>
+[[File:Sir Stache Shiny.gif|28px]] Sir Stache</br>
+[[File:Penguin Shiny.gif|28px]] Penguin</br>
+[[File:Bop Box Shiny.gif|28px]] Bop Box</br>
+Infinite Star Signs are unlocked in a specific order which cannot be changed. Aligning with an Infinite Star Sign will not double its effects. Equipping the [[Laboratory#Nanochips|Silkrode Nanochip]] will double star signs manually equipped by that player, plus all infinite star signs unlocked.

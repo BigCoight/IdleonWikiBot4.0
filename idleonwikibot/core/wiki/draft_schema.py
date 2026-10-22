@@ -237,7 +237,7 @@ TABLE: dict[str, Option] = {
     "head": _o("bool", "A heading row (true by default)."),
     "head_rows": _o("texts", "Heading rows written as they stand, with head off."),
     "last_row": _o("noted", "A row under the data rows, written from a note."),
-    "tabs": _o("record", "One table per value of a field, in a tabber.", record=Tabs),
+    "tabs": _o("record", "One table per value of a field, as tabs.", record=Tabs),
     "sections": _o("record", "One table per value, each under a heading.", record=Sections),
     "template": _o("text", "Each row a call of this template."),
     "row_sep": _o("text", "Between template calls."),

@@ -1,0 +1,6 @@
+{{ItemInfobox}}
+{{ItemWrittenSourceStore|Item=BallJoePickle|Source=Arcade|Link=Arcade|Category=Arcade}}
+{{ItemSources}}
+{{ItemRecipe}}
+{{ItemSections}}
+{{ItemUsedIn}}

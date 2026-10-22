@@ -1,0 +1,11 @@
+[[File:Soda Can Idle.gif]]
+<!-- Wave info is gathered from the `WorshipInfo` function (Count,Skull,Size,Type). Base HP is from the `WorshipBASEinfos` function, first value.-->
+
+{{#invoke:TowerDefenseWaves|generateWaves
+|MonsterCount=3,8,5,10,3,2,16,2,8,12,25,13,7,3,10,1,40,6,25,1,5,20,10,3,27,12,35,20,70,1
+|Skull=0,0,0,0,0,1,0,1,0,1,0,1,1,1,1,2,0,1,1,2,2,1,1,2,1,2,1,2,1,3
+|Size=2,1,2,1,3,2,1,2,2,1,1,1,2,3,2,2,1,3,1,4,2,1,2,3,1,2,2,2,1,4
+|Type=0,0,0,0,5,0,4,5,0,5,0,4,0,3,0,5,4,5,4,3,0,0,4,4,0,0,0,0,4,5
+|MaxWave=300
+|BaseHealth=34
+}}
