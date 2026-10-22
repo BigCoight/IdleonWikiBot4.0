@@ -32,6 +32,7 @@ from idleonwikibot.core.wiki.errors import Refused as Refused
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
 from idleonwikibot.core.wiki.files_client import FileCalls, multipart
 from idleonwikibot.core.wiki.ledger import Entry, Ledger
+from idleonwikibot.core.wiki.pacing import wait as pace
 from idleonwikibot.core.wiki.sandbox_client import SandboxCalls
 
 #: How long a read may take. A wiki that is not answering is a reason to stop,
@@ -126,6 +127,8 @@ class Wiki(FileCalls, SandboxCalls):
         upload: tuple[str, bytes] | None = None,
     ) -> dict[str, Any]:
         payload = {**data, "format": "json"}
+        # Writes and renders are paced across every process (core/wiki/pacing.py): the wiki's one server.
+        pace(str(data.get("action", "")))
         if upload is not None:
             encoded, boundary = multipart(payload, *upload)
             request = urllib.request.Request(
@@ -287,7 +290,7 @@ class Wiki(FileCalls, SandboxCalls):
         text = self.read(title)
         if text is None:
             return False
-        self.edit(title, text, summary)
+        self.edit(title, text, summary, force=True)
         return True
 
     def revisions(self, titles: Sequence[str]) -> dict[str, Revision | None]:
@@ -468,8 +471,8 @@ class Wiki(FileCalls, SandboxCalls):
         self.rights = frozenset(user["query"]["userinfo"].get("rights", []))
 
     def edit(
-        self, title: str, text: str, summary: str, content_model: str = ""
-    ) -> None:
+        self, title: str, text: str, summary: str, content_model: str = "", force: bool = False
+    ) -> bool:
         """Write one page.
 
         Args:
@@ -482,6 +485,15 @@ class Wiki(FileCalls, SandboxCalls):
                 refused by the wiki rather than published broken. Left empty
                 the wiki chooses, which is right for every ordinary page.
 
+            force: Save even when the page already holds ``text`` (a null edit,
+                which re-stores a page's Cargo rows).
+
+        Returns:
+            Whether a save was sent. **A page that already holds the text is
+            not saved**: a no-op save still costs the server a parse, and on a
+            widely used page it can set off re-rendering. A ``json`` page is
+            compared by value, since the wiki re-lays out JSON on save.
+
         Raises:
             WikiError: If the wiki refuses, or if nobody has logged in. A run
                 that reaches here without a token is a bug rather than a
@@ -489,6 +501,8 @@ class Wiki(FileCalls, SandboxCalls):
         """
         if self._token is None:
             raise WikiError("not logged in")
+        if not force and _same(self.read(title), text, content_model or ("json" if title.endswith(".json") else "")):
+            return False
         payload = {
             "action": "edit",
             "title": title,
@@ -512,6 +526,19 @@ class Wiki(FileCalls, SandboxCalls):
                     "created by the bot",
                 )
             )
+        return True
+
+
+def _same(live: str | None, text: str, content_model: str) -> bool:
+    """Whether the live page already holds ``text``: by value for JSON, else ignoring trailing whitespace."""
+    if live is None:
+        return False
+    if content_model == "json":
+        try:
+            return bool(json.loads(live) == json.loads(text))
+        except ValueError:
+            return False
+    return live.rstrip() == text.rstrip()
 
 
 def _by_asked_title(

@@ -393,3 +393,10 @@ def fake_overrides(
         folder.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
     return fake
+
+
+@pytest.fixture(autouse=True)
+def _no_wiki_pacing(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests never wait on the wiki's pacing (core/wiki/pacing.py) and never touch its shared state file."""
+    monkeypatch.setenv("IDLEON_WIKI_WRITE_GAP", "0")
+    monkeypatch.setenv("IDLEON_WIKI_RENDER_GAP", "0")

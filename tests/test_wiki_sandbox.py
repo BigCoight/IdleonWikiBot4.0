@@ -179,6 +179,10 @@ class _Editing(Wiki):
 
     new = True
 
+    def read(self, title: str) -> str | None:
+        # The live text an edit compares against before saving: never the text written here.
+        return None if self.new else "before"
+
     def _call(
         self,
         data: dict[str, str],
