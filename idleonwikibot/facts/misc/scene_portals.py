@@ -31,8 +31,19 @@ from typing import cast
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.code_literals import (
+    literal,
+    matched_quietly,
+    text_of,
+    unwrapped,
+)
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    Record,
+    remembered,
+)
 from idleonwikibot.core.extract.scene_code import _scene_bodies
 from idleonwikibot.models.base import Model
 
@@ -62,6 +73,22 @@ def in_order(node: Node) -> Iterator[Node]:
         one = stack.pop()
         yield one
         stack.extend(reversed(one.children))
+
+
+#: The only nodes a scene's readers act on.
+ACTS = "[(call_expression) (assignment_expression)] @act"
+
+
+def acts_in_order(node: Node) -> list[Node]:
+    """Every call and assignment under ``node``, in the order :func:`in_order`
+    meets them (an enclosing one first), found by a query and kept for the pass."""
+    return remembered(
+        ("acts", node.start_byte, node.end_byte),
+        lambda: sorted(
+            (one["act"] for one in matched_quietly(node, ACTS)),
+            key=lambda one: (one.start_byte, -one.end_byte),
+        ),
+    )
 
 
 def property_of(node: Node, source: bytes) -> str:
@@ -132,7 +159,7 @@ def _scene(body: Node, source: bytes) -> dict[str, list[list[float | None]]]:
     exits: list[list[float | None]] = []
     portals: list[list[float | None]] = []
     held: list[Node] = []
-    for node in in_order(body):
+    for node in acts_in_order(body):
         name, arguments = called(node, source)
         if name == "push":
             function = node.child_by_field_name("function")
