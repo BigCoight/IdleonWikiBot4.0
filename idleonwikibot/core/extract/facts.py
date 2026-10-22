@@ -34,6 +34,7 @@ from typing import TYPE_CHECKING, Any
 from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 
 if TYPE_CHECKING:
@@ -247,7 +248,9 @@ def read_facts(
                 # tuple a list, and a repository reads the written form.
                 fact.validate(json.loads(json.dumps(record, ensure_ascii=False)))
                 records[fact.name] = record
-            except FactNotFound as error:
+            except (FactNotFound, ExtractionError) as error:
+                # A fact that cannot read its build (an asset manifest of an older form) is that
+                # fact's refusal; the facts beside it still read.
                 refused[fact.name] = retired(fact, str(error))
             if seconds is not None:
                 seconds[fact.name] = time.monotonic() - started

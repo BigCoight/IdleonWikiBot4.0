@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import (
@@ -312,18 +313,27 @@ def _item_names(wiki: Wiki) -> dict[str, str]:
 
 def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
     filled = data_tables.filled_by_data_page()
-    readers = {one.page.title: update_checks.readers_of(wiki, one.page.title, filled.get(one.page.title, set()))
-               for one in sending}
     system = set(wiki.embedded_in(NOTICE_TEMPLATE, "0"))
+    readers: dict[str, list[str]] = {}
     # The readers each page's changed rows reach, worked out once: rendered before the send,
     # and the only ones purged after it.
-    reached = {one.page.title: _readers_to_check(wiki, one, readers[one.page.title], system, scan_all)
-               for one in sending}
+    reached: dict[str, list[str]] = {}
     # Each reader rendered with the new data first: nothing is sent where a page would break.
     broken: dict[str, list[str]] = {}
-    for one in sending:
-        would = update_checks.would_break(wiki, one.page, reached[one.page.title])
-        broken |= {f"{title} (with the new {one.page.title})": problems for title, problems in would.items()}
+    print(f"checking {len(sending)} page(s) before sending: readers, the ones the change reaches, their renders",
+          flush=True)
+    for at, one in enumerate(sending, start=1):
+        title = one.page.title
+        started = time.monotonic()
+        readers[title] = update_checks.readers_of(wiki, title, filled.get(title, set()))
+        listed = time.monotonic()
+        reached[title] = _readers_to_check(wiki, one, readers[title], system, scan_all)
+        chosen = time.monotonic()
+        would = update_checks.would_break(wiki, one.page, reached[title])
+        broken |= {f"{page} (with the new {title})": problems for page, problems in would.items()}
+        print(f"  [{at}/{len(sending)}] {title}: {len(readers[title])} readers ({listed - started:.0f} s), "
+              f"{len(reached[title])} reached ({chosen - listed:.0f} s), rendered ({time.monotonic() - chosen:.0f} s)"
+              f"{f', {len(would)} would break' if would else ''}", flush=True)
     if broken:
         print(f"STOPPED: {len(broken)} page(s) would show a new problem with the new data; nothing was sent:")
         for title, found_problems in broken.items():

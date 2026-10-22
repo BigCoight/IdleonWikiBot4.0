@@ -613,7 +613,8 @@ class Chain(Model):
     """One of ``EventScreenRecord.chains``."""
 
     method: str
-    selector: int
+    #: None in a build whose screen offers the wheel alone.
+    selector: int | None
     trigger: str | None
     tiers: list[Tier]
 
@@ -629,8 +630,9 @@ class EventScreenRecord(Model):
     """The ``event_screen`` record."""
 
     lineup: list[int]
-    selector: int
-    odds: list[str]
+    #: None, as the odds, in a build whose screen offers the wheel alone (``wheel``).
+    selector: int | None = None
+    odds: list[str] | None = None
     chains: list[Chain]
     wheel: Wheel | None = None
 
