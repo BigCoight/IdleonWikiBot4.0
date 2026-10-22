@@ -20,6 +20,8 @@ own tools can filter it.
 from __future__ import annotations
 
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Sequence
@@ -53,6 +55,15 @@ WRITE_TIMEOUT = 120
 #: The namespace the storing pages live in on this wiki. `Data:`, which is
 #: local rather than a MediaWiki default, so it is a number rather than a name.
 DATA_NAMESPACE = "3000"
+
+#: Seconds waited before each retry of a call the server answered with a 5xx. A transient
+#: server error (the wiki's PHP or database briefly failing) must not end a whole send.
+RETRY_WAITS: tuple[float, ...] = (2.0, 5.0, 15.0, 30.0)
+
+#: Actions not repeated after a 5xx: the first attempt may have done the work, and a
+#: repeat would do it twice or fail in a way that hides whether it did. A repeated
+#: edit or purge is safe: the same text saves nothing new, a second purge only re-renders.
+UNREPEATABLE = frozenset({"upload", "delete", "move", "import", "protect", "cargorecreatetables"})
 
 AGENT = "IdleonWikiBot/4.0 (generated page maintenance)"
 
@@ -150,11 +161,22 @@ class Wiki(FileCalls, SandboxCalls):
             request = urllib.request.Request(
                 f"{self.api}?{query}", headers={"User-Agent": AGENT}
             )
+        repeatable = upload is None and str(data.get("action", "")) not in UNREPEATABLE
+        waits = list(RETRY_WAITS) if repeatable else []
         try:
-            with self._opener.open(
-                request, timeout=WRITE_TIMEOUT if post or upload else TIMEOUT
-            ) as answer:
-                body: dict[str, Any] = json.loads(answer.read().decode("utf-8"))
+            while True:
+                try:
+                    with self._opener.open(
+                        request, timeout=WRITE_TIMEOUT if post or upload else TIMEOUT
+                    ) as answer:
+                        body: dict[str, Any] = json.loads(answer.read().decode("utf-8"))
+                    break
+                except urllib.error.HTTPError as error:
+                    if error.code < 500 or not waits:
+                        raise
+                    pause = waits.pop(0)
+                    print(f"  the wiki answered {error.code}; trying again in {pause:g} s", flush=True)
+                    time.sleep(pause)
         except OSError as error:
             # A timeout, a refused connection, a dropped socket. Raised as the
             # wiki refusing, because that is what a caller can act on: a run

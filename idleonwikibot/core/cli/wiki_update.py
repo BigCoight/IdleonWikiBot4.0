@@ -54,6 +54,7 @@ from idleonwikibot.core.store.archive import MissingArtefact
 from idleonwikibot.core.wiki import (
     data_pages,
     data_tables,
+    pacing,
     reads_map,
     update_checks,
     update_plan,
@@ -362,6 +363,8 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
           f"({len(shown)} read these pages; the wiki refreshes the rest itself)")
     bad = update_checks.scan(wiki, checked)
     print(f"parsed {len(checked)} of {len(shown)}; {len(bad)} with a problem")
+    print(f"pacing waited {pacing.WAITED['write']:.0f} s between writes and "
+          f"{pacing.WAITED['render']:.0f} s between renders")
     for title, found in bad.items():
         print(f"  {title}: {', '.join(found)}")
     return 1 if bad else 0
