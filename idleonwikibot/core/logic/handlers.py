@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,7 @@ from idleonwikibot.core.extract.locate import (
     find_module_aliases,
     find_property_definitions,
 )
+from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.core.logic.dispatch import HANDLER, MARKER, returns_a_value
 from idleonwikibot.core.logic.report import RENAME, Decipherer
 from idleonwikibot.core.logic.simplify import rename_hoists, simplify_counted
@@ -212,10 +214,56 @@ def decipher_handler(decipherer: Decipherer, handler: Handler) -> HandlerRecord:
     )
 
 
-def records_of_handlers(decipherer: Decipherer) -> dict[str, HandlerRecord]:
-    """Every handler in one bundle that reads the game's tables, rendered."""
+#: What one process rendering handlers peaks at: its own decipherer of the bundle.
+PER_WORKER = 3_000 * 2**20
+
+#: Fewer handlers than this are rendered here: a worker's decipherer costs 20 s to build.
+FEW = 40
+
+
+def records_of_handlers(decipherer: Decipherer, workers: int | None = None) -> dict[str, HandlerRecord]:
+    """Every handler in one bundle that reads the game's tables, rendered.
+
+    Each handler is rendered on its own, so they are shared among processes,
+    every ``count``-th to one; each worker builds a decipherer of its own.
+
+    Args:
+        workers: Processes rendering at once; ``1`` renders every one here,
+            ``None`` as many as cores and memory allow.
+    """
     found = find_handlers(decipherer.tree, decipherer.source, ruled_blocks(decipherer))
-    return {one.name: decipher_handler(decipherer, one) for one in found}
+    count = 1 if len(found) < FEW else worker_count(PER_WORKER, len(found), workers)
+    if count == 1:
+        return {one.name: decipher_handler(decipherer, one) for one in found}
+    names = [one.name for one in found]
+    rendered: dict[str, HandlerRecord] = {}
+    with ProcessPoolExecutor(count - 1) as pool:
+        jobs = [
+            pool.submit(
+                _render_share,
+                decipherer.version,
+                decipherer.source,
+                decipherer.sections_root,
+                decipherer.with_proposals,
+                names[at::count],
+            )
+            for at in range(1, count)
+        ]
+        for one in found[::count]:
+            rendered[one.name] = decipher_handler(decipherer, one)
+        for job in jobs:
+            rendered.update(job.result())
+    return {name: rendered[name] for name in names}
+
+
+def _render_share(
+    version: str, source: bytes, sections_root: Path | None, with_proposals: bool, names: list[str]
+) -> dict[str, HandlerRecord]:
+    """Render the handlers named, on a decipherer of this process's own. Run in a worker."""
+    decipherer = Decipherer(version, source, sections_root=sections_root, with_proposals=with_proposals)
+    wanted = set(names)
+    found = find_handlers(decipherer.tree, decipherer.source, ruled_blocks(decipherer))
+    return {one.name: decipher_handler(decipherer, one) for one in found if one.name in wanted}
 
 
 def drawing_context(handler: Handler, source: bytes) -> str | None:

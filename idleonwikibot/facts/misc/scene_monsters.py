@@ -36,8 +36,8 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.misc.scene_portals import (
+    acts_in_order,
     called,
-    in_order,
     property_of,
     scene_nodes,
 )
@@ -88,7 +88,7 @@ def _pictured(node: Node, source: bytes) -> str | None:
 def _per_scene(root: Node, source: bytes, named: Callable[[Node, bytes], str | None]) -> dict[str, list[str]]:
     scenes: dict[str, list[str]] = {}
     for scene, body in scene_nodes(root):
-        found = _ordered([one for node in in_order(body) if (one := named(node, source)) is not None])
+        found = _ordered([one for node in acts_in_order(body) if (one := named(node, source)) is not None])
         if found:
             scenes[str(scene)] = found
     return scenes

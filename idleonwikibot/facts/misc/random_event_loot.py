@@ -29,7 +29,7 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.code_literals import matched_quietly, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 
@@ -102,15 +102,18 @@ def _and(node: Node, source: bytes) -> bool:
 
 def _branches(root: Node, source: bytes) -> list[Node]:
     """The initializer of each loop that empties ``DROPS`` and pushes to it: the boss-kill branch."""
-    found, stack = [], [root]
-    while stack:
-        node = stack.pop()
-        if node.type == "for_statement":
-            start = node.child_by_field_name("initializer")
-            code = _flat(text_of(start, source)) if start is not None else ""
-            if start is not None and f".{DROPS}=" in code and f".{DROPS}.push(" in code:
-                found.append(start)
-        stack.extend(node.children)
+    # In the order a walk from the last child first meets them: an enclosing
+    # loop before the loops inside it, a later loop before an earlier one.
+    loops = sorted(
+        (one["loop"] for one in matched_quietly(root, "(for_statement) @loop")),
+        key=lambda loop: (-loop.end_byte, loop.start_byte),
+    )
+    found = []
+    for loop in loops:
+        start = loop.child_by_field_name("initializer")
+        code = _flat(text_of(start, source)) if start is not None else ""
+        if start is not None and f".{DROPS}=" in code and f".{DROPS}.push(" in code:
+            found.append(start)
     return found
 
 

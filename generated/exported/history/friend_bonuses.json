@@ -4588,6 +4588,204 @@
      }
     ]
    }
+  },
+  {
+   "build": "96da128969ea",
+   "sha256": "96da128969ea9667b46b8cce3c9a03e6ef9a57137a60a2927395e87ee0528d3c",
+   "manifest": "4556820094403642919",
+   "published": "2026-10-17T01:42:52Z",
+   "bonuses": {
+    "bonuses": [
+     {
+      "index": 0,
+      "text": "{% Total Damage",
+      "base": 100.0
+     },
+     {
+      "index": 1,
+      "text": "{% Class EXP gain",
+      "base": 30.0
+     },
+     {
+      "index": 2,
+      "text": "{% Skill Efficiency",
+      "base": 50.0
+     },
+     {
+      "index": 3,
+      "text": "{% Drop Rate",
+      "base": 25.0
+     },
+     {
+      "index": 4,
+      "text": "{% Skill EXP gain",
+      "base": 30.0
+     },
+     {
+      "index": 5,
+      "text": "{% more Coins",
+      "base": 40.0
+     },
+     {
+      "index": 6,
+      "text": "{% Extra Kills",
+      "base": 10.0
+     }
+    ],
+    "curve": {
+     "cap": 1.5,
+     "floor": 0.25,
+     "scale": 1.5,
+     "level_cap": 30000.0,
+     "half": 12000.0
+    },
+    "offered": null,
+    "offered_by": "A_friendBons",
+    "shares": [
+     {
+      "companion": 30,
+      "percent": 100.0,
+      "plus": false
+     },
+     {
+      "companion": 44,
+      "percent": 25.0,
+      "plus": true
+     }
+    ]
+   }
+  },
+  {
+   "build": "e8a62234ca18",
+   "sha256": "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57",
+   "manifest": "3003000974438245404",
+   "published": "2026-10-17T01:20:29Z",
+   "bonuses": {
+    "bonuses": [
+     {
+      "index": 0,
+      "text": "{% Total Damage",
+      "base": 100.0
+     },
+     {
+      "index": 1,
+      "text": "{% Class EXP gain",
+      "base": 30.0
+     },
+     {
+      "index": 2,
+      "text": "{% Skill Efficiency",
+      "base": 50.0
+     },
+     {
+      "index": 3,
+      "text": "{% Drop Rate",
+      "base": 25.0
+     },
+     {
+      "index": 4,
+      "text": "{% Skill EXP gain",
+      "base": 30.0
+     },
+     {
+      "index": 5,
+      "text": "{% more Coins",
+      "base": 40.0
+     },
+     {
+      "index": 6,
+      "text": "{% Extra Kills",
+      "base": 10.0
+     }
+    ],
+    "curve": {
+     "cap": 1.5,
+     "floor": 0.25,
+     "scale": 1.5,
+     "level_cap": 30000.0,
+     "half": 12000.0
+    },
+    "offered": null,
+    "offered_by": "A_friendBons",
+    "shares": [
+     {
+      "companion": 30,
+      "percent": 100.0,
+      "plus": false
+     },
+     {
+      "companion": 44,
+      "percent": 25.0,
+      "plus": true
+     }
+    ]
+   }
+  },
+  {
+   "build": "6a2fb3bbae93",
+   "sha256": "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb",
+   "manifest": "2121262096979456127",
+   "published": "2026-10-22T03:19:48Z",
+   "bonuses": {
+    "bonuses": [
+     {
+      "index": 0,
+      "text": "{% Total Damage",
+      "base": 100.0
+     },
+     {
+      "index": 1,
+      "text": "{% Class EXP gain",
+      "base": 30.0
+     },
+     {
+      "index": 2,
+      "text": "{% Skill Efficiency",
+      "base": 50.0
+     },
+     {
+      "index": 3,
+      "text": "{% Drop Rate",
+      "base": 25.0
+     },
+     {
+      "index": 4,
+      "text": "{% Skill EXP gain",
+      "base": 30.0
+     },
+     {
+      "index": 5,
+      "text": "{% more Coins",
+      "base": 40.0
+     },
+     {
+      "index": 6,
+      "text": "{% Extra Kills",
+      "base": 10.0
+     }
+    ],
+    "curve": {
+     "cap": 1.5,
+     "floor": 0.25,
+     "scale": 1.5,
+     "level_cap": 30000.0,
+     "half": 12000.0
+    },
+    "offered": null,
+    "offered_by": "A_friendBons",
+    "shares": [
+     {
+      "companion": 30,
+      "percent": 100.0,
+      "plus": false
+     },
+     {
+      "companion": 44,
+      "percent": 25.0,
+      "plus": true
+     }
+    ]
+   }
   }
  ]
 }

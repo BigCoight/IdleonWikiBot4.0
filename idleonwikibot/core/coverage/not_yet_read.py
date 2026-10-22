@@ -181,11 +181,14 @@ def gather(
     sections_root: Path,
     exported_root: Path,
     decipherer: Decipherer,
+    workers: int | None = 1,
 ) -> NotYetRead:
     """Both lists for ``label``, compared against the build before it.
 
     Args:
         decipherer: This build's, holding its bundle's parse and rule branches.
+        workers: Processes building repositories and tracing facts; ``1`` does
+            all of it here, ``None`` as many as cores and memory allow.
 
     Raises:
         FileNotFoundError: If this build's handlers or rules were never
@@ -195,7 +198,7 @@ def gather(
     handlers = _formulas_and_tables(load_handlers(label, exported_root))
     rules = _rules(exported_root / label / "logic" / RULES_FILE)
     previous = _previous(label, archive, exported_root)
-    reads = record_reads(label, sections_root)
+    reads = record_reads(label, sections_root, workers)
     result = NotYetRead(label=label, previous=previous.label, failed=reads.failed)
     result.compared = [
         name
@@ -213,7 +216,7 @@ def gather(
     result.sections = kept
     result.columns = _unread_columns(version, reads, handlers, previous)
     result.unnamed = _unnamed_columns(version, reads, previous)
-    _code(result, decipherer, version, rules, handlers, previous)
+    _code(result, decipherer, version, rules, handlers, previous, workers)
     return result
 
 
@@ -441,8 +444,9 @@ def _code(
     rules: dict[str, str],
     handlers: dict[str, _Handler],
     previous: _Previous,
+    workers: int | None = 1,
 ) -> None:
-    traced = trace_facts(decipherer.tree, decipherer.source)
+    traced = trace_facts(decipherer.tree, decipherer.source, workers=workers)
     result.refused = traced.refused
     ruled = _ruled_branches(version)
     bodies: list[tuple[str, str, Any]] = [

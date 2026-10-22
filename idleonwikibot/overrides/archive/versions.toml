@@ -358,3 +358,21 @@ sha256 = "a2657944c1f9e2dda4d58ed57ef2ede60d139078450fd536a5fb7bbb40b873a2"
 label = "1.23"
 steam_build = "25991044"
 manifest = false
+
+[[version]]
+sha256 = "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57"
+label = "1.23a"
+steam_build = false
+manifest = "3003000974438245404"
+
+[[version]]
+sha256 = "96da128969ea9667b46b8cce3c9a03e6ef9a57137a60a2927395e87ee0528d3c"
+label = "1.23b"
+steam_build = false
+manifest = "4556820094403642919"
+
+[[version]]
+sha256 = "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb"
+label = "1.24"
+steam_build = false
+manifest = "2121262096979456127"

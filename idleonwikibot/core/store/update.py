@@ -219,7 +219,7 @@ def run_update(
         written = write_all(label, exported_root / label / "logic", decipherer)
         result.rules = len(written)
         progress("rendering the handlers that read the game's tables")
-        write_handler_export(label, exported_root / label / "logic", decipherer)
+        write_handler_export(label, exported_root / label / "logic", decipherer, workers or None)
 
         progress("archiving")
         # The inputs go in on every run, with no flag to remember. An N.js not kept
@@ -240,7 +240,7 @@ def run_update(
         )
 
         progress("listing what this build holds that nothing reads")
-        lists = not_yet_read.gather(label, archive, sections_root, exported_root, decipherer)
+        lists = not_yet_read.gather(label, archive, sections_root, exported_root, decipherer, workers or None)
         not_yet_read.write(lists, exported_root)
         result.report_page = build_report(
             label,

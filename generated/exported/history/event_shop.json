@@ -6851,6 +6851,234 @@
      }
     ]
    }
+  },
+  {
+   "build": "96da128969ea",
+   "sha256": "96da128969ea9667b46b8cce3c9a03e6ef9a57137a60a2927395e87ee0528d3c",
+   "manifest": "4556820094403642919",
+   "published": "2026-10-17T01:42:52Z",
+   "edition": {
+    "event": "CropFun",
+    "name": "Singed_Cards",
+    "epochs": [
+     1789974000000,
+     1789974000000
+    ],
+    "lineup": [
+     {
+      "index": 10,
+      "name": "Storage_Chest",
+      "price": 20
+     },
+     {
+      "index": 7,
+      "name": "Gilded_Vote_Button",
+      "price": 35
+     },
+     {
+      "index": 53,
+      "name": "Dough_Roller",
+      "price": 50
+     },
+     {
+      "index": 30,
+      "name": "King_of_the_Rack",
+      "price": 35
+     },
+     {
+      "index": 19,
+      "name": "Smiley_Statue",
+      "price": 90
+     },
+     {
+      "index": 13,
+      "name": "Ribbon_Connoisseur",
+      "price": 60
+     },
+     {
+      "index": 55,
+      "name": "Boat_Discount",
+      "price": 100
+     },
+     {
+      "index": 37,
+      "name": "Rift_Guy_Sticker",
+      "price": 75
+     },
+     {
+      "index": 51,
+      "name": "Elegant_Ribbons",
+      "price": 190
+     },
+     {
+      "index": 43,
+      "name": "Magnate_Exotica",
+      "price": 170
+     },
+     {
+      "index": 54,
+      "name": "Bejeweled_Ladle",
+      "price": 250
+     },
+     {
+      "index": 52,
+      "name": "Fishmaxxing",
+      "price": 275
+     }
+    ]
+   }
+  },
+  {
+   "build": "e8a62234ca18",
+   "sha256": "e8a62234ca18a9395535ed89beaa6e1ab241d991d758e91cbb74ad1253b22f57",
+   "manifest": "3003000974438245404",
+   "published": "2026-10-17T01:20:29Z",
+   "edition": {
+    "event": "CropFun",
+    "name": "Singed_Cards",
+    "epochs": [
+     1789974000000,
+     1789974000000
+    ],
+    "lineup": [
+     {
+      "index": 10,
+      "name": "Storage_Chest",
+      "price": 20
+     },
+     {
+      "index": 7,
+      "name": "Gilded_Vote_Button",
+      "price": 35
+     },
+     {
+      "index": 53,
+      "name": "Dough_Roller",
+      "price": 50
+     },
+     {
+      "index": 30,
+      "name": "King_of_the_Rack",
+      "price": 35
+     },
+     {
+      "index": 19,
+      "name": "Smiley_Statue",
+      "price": 90
+     },
+     {
+      "index": 13,
+      "name": "Ribbon_Connoisseur",
+      "price": 60
+     },
+     {
+      "index": 55,
+      "name": "Boat_Discount",
+      "price": 100
+     },
+     {
+      "index": 37,
+      "name": "Rift_Guy_Sticker",
+      "price": 75
+     },
+     {
+      "index": 51,
+      "name": "Elegant_Ribbons",
+      "price": 190
+     },
+     {
+      "index": 43,
+      "name": "Magnate_Exotica",
+      "price": 170
+     },
+     {
+      "index": 54,
+      "name": "Bejeweled_Ladle",
+      "price": 250
+     },
+     {
+      "index": 52,
+      "name": "Fishmaxxing",
+      "price": 275
+     }
+    ]
+   }
+  },
+  {
+   "build": "6a2fb3bbae93",
+   "sha256": "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb",
+   "manifest": "2121262096979456127",
+   "published": "2026-10-22T03:19:48Z",
+   "edition": {
+    "event": "SpoopyYes",
+    "name": "The_Wheel",
+    "epochs": [
+     1794211200000,
+     1794211200000
+    ],
+    "lineup": [
+     {
+      "index": 56,
+      "name": "Big_Clot",
+      "price": 30
+     },
+     {
+      "index": 59,
+      "name": "Smol_Pouch",
+      "price": 25
+     },
+     {
+      "index": 62,
+      "name": "Extra_Lumi",
+      "price": 50
+     },
+     {
+      "index": 64,
+      "name": "Graduate_Thesis",
+      "price": 15
+     },
+     {
+      "index": 57,
+      "name": "Ivory_Locket",
+      "price": 100
+     },
+     {
+      "index": 60,
+      "name": "A_North_Star",
+      "price": 60
+     },
+     {
+      "index": 61,
+      "name": "Organic_Label",
+      "price": 90
+     },
+     {
+      "index": 65,
+      "name": "Gilded_Awnings",
+      "price": 120
+     },
+     {
+      "index": 40,
+      "name": "Glimbo_VIP_Pass",
+      "price": 210
+     },
+     {
+      "index": 63,
+      "name": "Menagerie_Shell",
+      "price": 250
+     },
+     {
+      "index": 66,
+      "name": "Full_Kitchen_Simmer",
+      "price": 190
+     },
+     {
+      "index": 67,
+      "name": "Slot_of_Friendship",
+      "price": 200
+     }
+    ]
+   }
   }
  ]
 }
