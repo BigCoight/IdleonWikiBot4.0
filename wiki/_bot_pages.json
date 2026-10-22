@@ -60,9 +60,33 @@
   "how": "created by the bot"
  },
  {
+  "title": "Events/Halloween",
+  "revid": 105551,
+  "summary": "The Halloween event and its editions",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Events/Halloween/2026",
+  "revid": 105550,
+  "summary": "Halloween 2026, drawn from version 1.24",
+  "how": "created by the bot"
+ },
+ {
   "title": "Friend Bonuses",
   "revid": 103974,
   "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Halloween Grave",
+  "revid": 105552,
+  "summary": "Halloween Grave is a card; the page shows the card and its drops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Halloween Grave Card",
+  "revid": 105553,
+  "summary": "The card's page is Halloween Grave",
   "how": "created by the bot"
  },
  {
