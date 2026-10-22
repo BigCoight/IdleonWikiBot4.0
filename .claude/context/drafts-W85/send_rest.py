@@ -30,6 +30,10 @@ SENDS = [
      "godRanks: the bonuses God Rank scales, drawn as a list from the data", True),
     ("Divinity", "build_articles.py", "draft-Divinity.txt", "live-Divinity.txt",
      "God Ranks: the list now drawn from the game by Module:Divinity", False),
+    ("BallJoePickle", "build_articles.py", "draft-BallJoePickle.txt", "live-BallJoePickle.txt",
+     "Arcade source now drawn from the game's data, with its bucket and chance", False),
+    ("Module:Bonuses", "build_modules.py", "draft-Module_Bonuses.txt", "live-Module_Bonuses.txt",
+     "World icons: the game's own icons enlarged pixel by pixel, drawn at their own size", True),
     ("Module:ItemSources", "build_modules.py", "draft-Module_ItemSources.txt", "live-Module_ItemSources.txt",
      "An Arcade prize's source names its bucket after the Arcade link", True),
 ]
