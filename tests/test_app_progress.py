@@ -122,6 +122,7 @@ def _reported_literals(path: Path) -> set[str]:
 
 def test_every_declared_update_stage_is_one_the_pipeline_reports() -> None:
     # A stage renamed in the pipeline and not in `STAGES` would print as a
-    # message and the bar would skip it without a word.
-    reported = _reported_literals(Path(update.__file__))
+    # message and the bar would skip it without a word. The steps report
+    # their own names as they start.
+    reported = _reported_literals(Path(update.__file__)) | set(update.STEPS)
     assert set(update.STAGES) <= reported, set(update.STAGES) - reported

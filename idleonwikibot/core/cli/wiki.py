@@ -288,7 +288,9 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
 
     mode = AT_THE_TIME
     why = needs_rederiving((old, new))
-    if not args.at_the_time and (why is not None or args.rebuild):
+    # Both builds are re-derived whatever their counters say: the counters are
+    # assigned at merge, and the cache serves only what this code made.
+    if not args.at_the_time:
         # A changelog page is published, so an unlike-for-unlike comparison is
         # worse here than in the terminal: a reader has no way to tell this
         # project's own models moving from the game moving, and the page does

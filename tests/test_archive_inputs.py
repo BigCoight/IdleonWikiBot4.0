@@ -34,7 +34,7 @@ from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.rederive import CannotRederive, rederive, why_not
-from idleonwikibot.core.store.rederived_cache import STAMP
+from idleonwikibot.core.store.rederived_cache import STAMP, stamp
 from idleonwikibot.core.store.release import (
     ReleaseError,
     _Applied,
@@ -983,9 +983,7 @@ def cached_rederivation(work: Path, made_by: VersionEntry | None) -> None:
     for artefact in Artefact:
         (work / artefact.filename).write_text("{}", encoding="utf-8")
     if made_by is not None:
-        (work / STAMP).write_text(
-            json.dumps(made_by.to_json()), encoding="utf-8"
-        )
+        stamp(work, made_by)
 
 
 def at_counters(monkeypatch: pytest.MonkeyPatch, shape: int, renderer: int) -> None:

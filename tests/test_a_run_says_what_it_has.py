@@ -153,6 +153,8 @@ def _args(tmp_path: Path) -> argparse.Namespace:
         pak=None,
         force=False,
         at_the_time=False,
+        redo=None,
+        wiki_reads=False,
         strict=False,
         workers=1,
         no_cache=True,

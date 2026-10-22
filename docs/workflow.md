@@ -20,21 +20,45 @@ file date: Steam rewrites files it did not change.
 python -m idleonwikibot update
 ```
 
-`update` is the whole pipeline in one step:
+`update` is the whole of patch day in one command. For the newest Steam build
+(or `--version` naming a build already captured) it runs these steps in order
+and sends nothing to the wiki:
 
-1. **extract** -- the bundle becomes one JSON file per data section, under
-   `generated/sections/<label>/`;
-2. **export** -- every repository is built from those sections and written as
-   JSON and TypeScript under `generated/exported/<label>/` (see
-   [export.md](export.md));
-3. **logic** -- the game's rules are rewritten into readable formulas;
-4. **capture** -- all of it is filed in the archive, with the bundle and the
-   pack file themselves;
-5. **report** -- the build is compared with the previous capture, and the report
-   is printed and written to `generated/exported/<label>/changelog.md`.
+| Step | What it writes |
+| --- | --- |
+| `server` | a server snapshot taken against the new bundle (only for a build the install has and the archive does not) |
+| `extract` | one JSON file per data section, server sections included, under `generated/sections/<label>/` |
+| `facts` | the code facts (`_customblocks.json`); done by `extract` on a first run |
+| `export` | every repository as JSON and TypeScript under `generated/exported/<label>/` ([export.md](export.md)) |
+| `logic` | the game's rules as readable formulas |
+| `archive` | the capture, with the bundle and the pack file |
+| `images` | the images, sprites, NPC and scenery animations |
+| `changelog` | `changelog.md`, `new/` and the changelog data page, both builds re-derived with today's code |
+| `report` | the not-yet-read lists and `update_report.json` |
+| `pictures` | the picture index (reads the wiki: only with `--wiki-reads`) |
+| `wiki data` | the data pages under `exported/<label>/wiki/` |
+| `wiki changelog` | the wiki changelog and History (`wiki-changes`, offline unless `--wiki-reads`) |
+| `checklist` | `.claude/context/updates/<label>-checklist.md`, copied beside the build as `checklist.md` |
+| `latest` | `exported/latest/` from the build, when it is the newest and clean |
 
-Run on a build already captured, it costs a hash check and says which capture
-the bundle is.
+**A failed step does not end the run.** The steps that read it are skipped and
+say so; every other step runs, and the run ends with one summary of every step.
+Each step's output goes to `exported/<label>/_run/<step>.log`.
+
+**The run resumes.** `exported/<label>/_run.json` records each step finished
+with the digest of its code. Running `update` again skips what stands and
+starts at the first step that does not: after a fix to a fact merges, only the
+facts and the steps after them run. `--redo facts,report` runs named steps
+again, and every step reading them follows. A step moves its output aside while
+it runs and puts it back if it fails, so a crash leaves the last good output.
+
+**`latest/` takes only a clean build**: every step through the report finished,
+no fact refused, no repository failed or held by the changelog. Otherwise the
+summary names each reason and `latest/` stays as it was.
+
+The summary starts with any event server key no edition in
+`overrides/wiki/event_editions.toml` files, with the patch notes' lines that
+name an event: the entry is written before any send.
 
 ### What a capture is
 

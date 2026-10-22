@@ -165,3 +165,46 @@ def fill(archive: Archive) -> list[Filled]:
             continue
         done.append(Filled(entry.label, "written" if write_edition(folder, record) else "none"))
     return done
+
+
+@dataclass(frozen=True, slots=True)
+class Unfiled:
+    """An event server key no edition files: its tables stay empty until one does."""
+
+    key: str
+    #: The first build whose event shop runs under it.
+    first: str
+    #: The game's own name for the event, where the build has one.
+    name: str | None
+    #: The lines of that build's patch notes that name an event.
+    notes: tuple[str, ...] = ()
+
+    def render(self) -> str:
+        named = f", the game calls it {self.name}" if self.name else ""
+        said = f"  {self.key}: first sold in {self.first}{named}; no edition in event_editions.toml"
+        return "\n".join([said, *(f"    patch notes: {line}" for line in self.notes)])
+
+
+def unfiled(archive: Archive) -> list[Unfiled]:
+    """Every event server key a capture's shop runs under that no edition files.
+
+    Read from each capture's record, so a key is listed on the day its build is
+    captured, before any page is built or sent.
+    """
+    from idleonwikibot.repos.overrides import load
+
+    filed = {str(one.get("key")) for one in load("event_editions").get("edition", [])}
+    found: dict[str, Unfiled] = {}
+    for entry in archive.in_build_order():
+        folder = archive.root / entry.directory
+        record = read_edition(folder)
+        key = (record or {}).get("event")
+        if not key or key in filed or key in found:
+            continue
+        notes = folder / f"{entry.label}-patch-notes.md"
+        lines = notes.read_text(encoding="utf-8").splitlines() if notes.is_file() else []
+        found[key] = Unfiled(
+            key, entry.label, record.get("name") if record else None,
+            tuple(line.strip() for line in lines if "event" in line.lower()),
+        )
+    return list(found.values())

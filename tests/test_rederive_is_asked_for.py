@@ -27,10 +27,10 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
 from idleonwikibot.core.store.rederive import behind, needs_rederiving, rederive
 from idleonwikibot.core.store.rederived_cache import (
-    STAMP,
     NotOurs,
     read,
     remove_superseded,
+    stamp,
     superseded,
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, Changelog
@@ -190,7 +190,7 @@ def cache_entry(work: Path, made_by: VersionEntry | None, each: int = 8) -> None
     for artefact in Artefact:
         (work / artefact.filename).write_text("x" * each, encoding="utf-8")
     if made_by is not None:
-        (work / STAMP).write_text(json.dumps(made_by.to_json()), encoding="utf-8")
+        stamp(work, made_by)
 
 
 def no_pipeline(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
@@ -420,19 +420,20 @@ def test_update_rederives_an_older_format_predecessor_rather_than_warning(
     assert any("format 12" in line for line in said)
 
 
-def test_update_re_derives_nothing_when_both_sides_are_this_codes(
+def test_update_re_derives_both_sides_even_at_this_codes_counters(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # A pair already at the current counters is not re-derived at all, which is
-    # what the counters are for. Rebuilding it would spend 288 seconds of patch
-    # day to arrive at the artefacts already on disk.
+    # The counters are assigned at merge, so a model changed since leaves them
+    # where they were: the previous build's archived artefacts were made by
+    # other code. Both sides are re-derived; the cache, keyed on the code,
+    # serves a re-derivation this code already made.
     at_counters(monkeypatch, shape=15, renderer=3)
     archive = update_archive(tmp_path, previous=15, current=15)
 
     changelog, rederived, _said = run_compare(archive, tmp_path, monkeypatch)
 
-    assert rederived == []
-    assert not changelog.rederived
+    assert sorted(rederived) == ["1.20d", "1.21"]
+    assert changelog.rederived
 
 
 def test_update_asked_for_at_the_time_says_what_that_costs(

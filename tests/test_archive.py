@@ -405,7 +405,8 @@ def test_update_on_an_unchanged_bundle_rebuilds_nothing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     # The hash is checked before any work is done, so an install that has not
-    # been patched costs a read of the bundle and a sentence.
+    # been patched, and whose every step stands, costs a read of the bundle
+    # and a sentence.
     bundle = tmp_path / "N.js"
     bundle.write_bytes(b"not really a bundle")
     archive = Archive(tmp_path / "archive")
@@ -423,6 +424,7 @@ def test_update_on_an_unchanged_bundle_rebuilds_nothing(
     # bundle is recognised by its hash and nothing is rebuilt -- and it is
     # stronger now, because the run is told nothing at all and still gets the
     # right answer.
+    _every_step_stands(tmp_path, bundle, "1.19")
     assert run(tmp_path, "update", "--bundle", str(bundle)) == 0
     assert "already captured as 1.19" in capsys.readouterr().out
     assert [entry.label for entry in archive.entries()] == ["1.19"]
@@ -436,3 +438,19 @@ def test_changelog_needs_two_captures(
     capsys.readouterr()
     assert cli.main(["changelog", "--archive-root", str(tmp_path / "archive")]) == 2
     assert "needs two" in capsys.readouterr().err
+
+
+def _every_step_stands(tmp_path: Path, bundle: Path, label: str) -> None:
+    """Record every step of ``label``'s update finished, as a whole run would."""
+    from types import SimpleNamespace
+
+    from idleonwikibot.core.store.steps import seed
+    from idleonwikibot.core.store.update import STEPS, Build, UpdateResult, build_steps
+
+    source = SimpleNamespace(sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(), data=b"")
+    build = Build(
+        label=label, archive=Archive(tmp_path / "archive"), sections_root=tmp_path / "sections",
+        exported_root=tmp_path / "exported", source=source, pak=None,  # type: ignore[arg-type]
+        result=UpdateResult(source=source),  # type: ignore[arg-type]
+    )
+    seed(build_steps(build), build.folder, STEPS, "by the test")
