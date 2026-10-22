@@ -10,17 +10,21 @@ apart:
 - **A stored change** is one file per build pair (``<old>__<new>.json`` under
   :func:`root_of`), written by :func:`store` from the comparison and never
   edited by drawing. It holds the data comparison's touched repositories (raw
-  values and whole rows, keyed by the comparison's own stable row key), the
-  repositories held back on that pair with their reasons, each repository's row
-  count on the older build, the names and rows the drawing looked up in the
+  values and whole rows, keyed by the comparison's own stable row key), both
+  builds' recorded problems and row counts, the unread code facts the older
+  build's code does not hold, the names and rows the drawing looked up in the
   newer build, and the digest of the code that compared it.
-- **Drawing** (:func:`draw`) builds the page from a stored change alone. It
-  never reads a capture and never compares, so a restructure (a moved area, a
-  joined table, a hidden or renamed field) redraws every build in seconds.
+- **Drawing** (:func:`draw`) builds the page from a stored change alone,
+  holding back the repositories :func:`changelog_page.held` names. It never
+  reads a capture and never compares, so a restructure (a moved area, a joined
+  table, a hidden or renamed field, a hold rule) redraws every build in
+  seconds.
 
-A stored change compared by other code (:attr:`Stored.code` differs from
-:func:`core.store.fingerprint.code_digest`) is stale: :func:`stale` lists it,
-and only those pairs are compared again.
+**A stored change stands until it is compared again on purpose.** The code
+digest it records is shown, never used to discard it: every drawn-layer edit
+changes the digest, and a restructure must not cost a re-comparison of every
+pair. A change to what is compared (a model, a fact, the comparison itself) is
+re-compared with ``wiki-changes --backfill --recompare``.
 """
 
 from __future__ import annotations
@@ -73,12 +77,14 @@ class Stored:
     #: The code digest of the run that compared the pair.
     code: str
     diff: ExportDiff
-    #: Repository -> why the pair's comparison of it cannot be trusted.
-    held: dict[str, str]
-    #: Each repository's row count on the older build, by class name.
+    #: Each repository's row count on each build, by class name.
     rows_before: dict[str, int]
-    #: Builds whose problems were not recorded, so nothing could be held for them.
-    unchecked: list[str] = field(default_factory=list)
+    rows_after: dict[str, int] = field(default_factory=dict)
+    #: Each build's recorded problems by repository; ``None`` where it kept none.
+    problems_before: dict[str, list[str]] | None = None
+    problems_after: dict[str, list[str]] | None = None
+    #: The code facts the older build failed to read whose anchors its code lacks.
+    absent_before: list[str] = field(default_factory=list)
     #: Every name the drawing looked up in the newer build (``item:<id>`` ...).
     names: dict[str, str] = field(default_factory=dict)
     #: The newer build's rows a ``name`` rule read: ``Folder/Repo -> key -> row``.
@@ -176,25 +182,26 @@ def store(report: Changelog, names: Names) -> Stored:
     if not isinstance(diff, ExportDiff):
         raise ValueError(f"{report.old.label} -> {report.new.label} has no data comparison: {diff}")
     old, new = changelog_page.problems_of(report.old), changelog_page.problems_of(report.new)
-    rows_before = changelog_page.row_counts(report.old)
-    touched = [one.name for one in diff.repos if one.touched]
     bundle = b""
     if report.old.has_bundle and report.old.archive:
         bundle = report.old.archive.read_bundle(report.old.entry.sha256)
-    held = changelog_page.held(
-        touched, old or {}, new or {}, rows_before, changelog_page.row_counts(report.new),
-        report.old.label, report.new.label,
-        old_lacks=lambda fact: bool(bundle) and absent_from(fact, bundle),
-    )
+    unread = {
+        found.group(1)
+        for lines in (old or {}).values()
+        for line in lines
+        if (found := changelog_page.UNREAD_FACT.search(line))
+    }
     stored = Stored(
         old=report.old.label,
         new=report.new.label,
         mode=report.mode,
         code=code_digest(),
         diff=_touched(diff),
-        held=dict(held),
-        rows_before=rows_before,
-        unchecked=[one.label for one, found in ((report.old, old), (report.new, new)) if found is None],
+        rows_before=changelog_page.row_counts(report.old),
+        rows_after=changelog_page.row_counts(report.new),
+        problems_before=old,
+        problems_after=new,
+        absent_before=sorted(fact for fact in unread if bundle and absent_from(fact, bundle)),
     )
     recorded = _Recorded(names)
     export = {key: _ReadRows(rows) if isinstance(rows, dict) else rows
@@ -210,12 +217,21 @@ def _drawn(
     stored: Stored, pictures: PictureIndex | None, names: Names, export: Mapping[str, Any]
 ) -> changelog_page.Built:
     pages = changelog.build(stored.diff, None, stored.old, stored.new, value_limit=None, names=names)
-    arrived = frozenset(one.name for one in stored.diff.repos if not stored.rows_before.get(one.name))
+    touched = [one.name for one in stored.diff.repos]
+    absent = frozenset(stored.absent_before)
+    held = changelog_page.held(
+        touched, stored.problems_before or {}, stored.problems_after or {}, stored.rows_before,
+        stored.rows_after, stored.old, stored.new, old_lacks=lambda fact: fact in absent,
+    )
+    arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
     built = changelog_page.data_page(
-        pages, stored.diff, stored.held, export, pictures, arrived, names,
+        pages, stored.diff, held, export, pictures, arrived, names,
         changelog_page.places_with_rows(stored.rows_before),
     )
-    built.unchecked = list(stored.unchecked)
+    built.unchecked = [
+        label for label, found in ((stored.old, stored.problems_before), (stored.new, stored.problems_after))
+        if found is None
+    ]
     return built
 
 
@@ -243,9 +259,11 @@ def to_json(stored: Stored) -> dict[str, Any]:
         "new": stored.new,
         "mode": stored.mode,
         "code": stored.code,
-        "held": stored.held,
-        "unchecked": stored.unchecked,
         "rows_before": stored.rows_before,
+        "rows_after": stored.rows_after,
+        "problems_before": stored.problems_before,
+        "problems_after": stored.problems_after,
+        "absent_before": stored.absent_before,
         "names": stored.names,
         "rows": stored.rows,
         "repos": {
@@ -291,9 +309,11 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
         mode=payload["mode"],
         code=payload["code"],
         diff=ExportDiff(payload["old"], payload["new"], repos),
-        held=dict(payload["held"]),
         rows_before=dict(payload["rows_before"]),
-        unchecked=list(payload["unchecked"]),
+        rows_after=dict(payload["rows_after"]),
+        problems_before=payload["problems_before"],
+        problems_after=payload["problems_after"],
+        absent_before=list(payload["absent_before"]),
         names=dict(payload["names"]),
         rows={key: dict(rows) for key, rows in payload["rows"].items()},
         format=payload["format"],
@@ -324,11 +344,18 @@ def kept(report: Changelog, names: Names, root: Path) -> Stored:
 
 
 def stale(stored: Stored | None) -> str | None:
-    """Why a stored change must be compared again, or ``None`` when it stands."""
+    """Why a stored change cannot be drawn, or ``None`` when it stands.
+
+    Other code having compared it is not a reason (see the module's note):
+    :func:`compared_by_other_code` says so, and the caller decides.
+    """
     if stored is None:
         return "no stored change"
     if stored.format != FORMAT:
         return f"stored at layout {stored.format}, and this code writes {FORMAT}"
-    if stored.code != code_digest():
-        return "compared by other code (its models, repositories, facts or overrides differ)"
     return None
+
+
+def compared_by_other_code(stored: Stored) -> bool:
+    """Whether the code that compared the pair differs from this checkout's."""
+    return stored.code != code_digest()

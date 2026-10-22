@@ -131,7 +131,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help=(
             "Draw every pair's page and the History from the stored changes alone, "
             "comparing nothing: for a restructure (places, joins, labels, hidden "
-            "fields). Refuses a pair with no stored change or one stored by other code."
+            "fields, holds). Refuses a pair with no stored change."
+        ),
+    )
+    patch.add_argument(
+        "--recompare",
+        action="store_true",
+        help=(
+            "With --backfill: compare every pair in the range again, for a change "
+            "to what is compared (a model, a fact, the comparison itself)."
         ),
     )
     patch.add_argument(
@@ -309,12 +317,15 @@ def _compare(
     """
     mode = AT_THE_TIME
     why = needs_rederiving((old, new))
-    if not args.at_the_time and (why is not None or args.rebuild):
+    if not args.at_the_time:
         # A changelog page is published, so an unlike-for-unlike comparison is
         # worse here than in the terminal: a reader has no way to tell this
         # project's own models moving from the game moving, and the page does
         # not say. On 1.19b -> 1.20 that is 9,243 of 29,895 field lines and 29
-        # whole pages.
+        # whole pages. Re-derived always, not only where a capture's format is
+        # behind: a capture at today's format was still written by the models
+        # of its day (1.22 -> 1.23 at the time: 197 tables, re-derived: 45). The
+        # cache, keyed by the code, makes a second asking cost nothing.
         if why is not None:
             print(f"  {why}")
         old, new = rederive_pair(
@@ -411,8 +422,9 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
 def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     """Every consecutive pair of the archive: compare what no stored change answers, then draw all.
 
-    ``--redraw`` compares nothing: every pair must already be stored, and a
-    pair stored by other code is named and refused rather than drawn stale.
+    ``--redraw`` compares nothing: every pair must already be stored. A pair
+    stored by other code is named and drawn as stored; ``--recompare`` compares
+    every pair in the range again.
     """
     entries = archive.in_build_order()
     order = [entry.label for entry in entries]
@@ -425,9 +437,12 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
         old, new = archive.open(old_entry), archive.open(new_entry)
         found = changelog_store.load(store_root, old.label, new.label)
         why = changelog_store.stale(found)
-        if why is None and found is not None:
+        if why is None and found is not None and not args.recompare:
+            if changelog_store.compared_by_other_code(found):
+                print(f"{old.label} -> {new.label}: stored by other code; drawn as stored (--recompare compares it again)")
             stored.append(found)
             continue
+        why = why or "--recompare"
         if args.redraw:
             return fail(f"{old.label} -> {new.label}: {why}; run --backfill to compare it")
         print(f"{old.label} -> {new.label}: comparing ({why})")

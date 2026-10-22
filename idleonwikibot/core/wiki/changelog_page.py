@@ -72,6 +72,7 @@ from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
 from idleonwikibot.repos import overrides, places
+from idleonwikibot.repos.combined import combined_repositories
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.subjects.shared import without_phrases
@@ -314,6 +315,11 @@ def held(
     show as new. A fact whose anchor is there and that still did not read is a
     read failure and holds the repository.
 
+    **A combined repository answers for its sources.** Its row holds every
+    source's fields, so a source's problem on a side is the combined
+    repository's too: Clamworks Upgrade joins Clamworks Fill, and a fill that
+    did not read on 1.22 is not a field the game added on 1.23.
+
     Args:
         names: The repositories the comparison touched; only gameplay ones are asked about.
         old_problems: Each repository's problems on the older build.
@@ -322,6 +328,7 @@ def held(
         new_rows: The same on the newer.
         old_lacks: Whether the older build's code holds none of a fact's anchors, by fact name.
     """
+    joined = {repo.__name__: [one.__name__ for one in repo.sources()] for repo in combined_repositories()}
     found: dict[str, str] = {}
     for name in sorted(set(names) & gameplay()):
         if not new_rows.get(name):
@@ -331,8 +338,9 @@ def held(
         if old_rows.get(name):
             sides.insert(0, (old_label, old_problems))
         for label, problems in sides:
+            own = [*problems.get(name, ()), *(one for source in joined.get(name, ()) for one in problems.get(source, ()))]
             broken = [
-                one for one in problems.get(name, ())
+                one for one in own
                 if BROKEN.search(one)
                 and not (label == old_label and (fact := UNREAD_FACT.search(one)) and old_lacks(fact.group(1)))
             ]

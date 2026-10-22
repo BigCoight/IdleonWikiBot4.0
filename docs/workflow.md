@@ -156,10 +156,11 @@ prints its plan and sends nothing without `--upload`.
 `generated/history/changes/<old>__<new>.json` (`core/wiki/changelog_store.py`)
 and draws the page from it. A re-derived capture is served only to the code that
 derived it, so no `--rebuild` is needed. `wiki-changes --backfill` compares every
-archive pair no current stored change answers and draws every build's page and
-the History; after a restructure (places, joins, labels, hidden fields)
+archive pair with no stored change and draws every build's page and the History;
+after a restructure (places, joins, labels, hidden fields, holds)
 `wiki-changes --redraw` redraws them all from the stored changes in seconds,
-comparing nothing. A changelog row shows only what a player reads: a field
+comparing nothing. A stored change stands until it is compared again on purpose
+(`--backfill --recompare`, after a change to a model, a fact or the comparison). A changelog row shows only what a player reads: a field
 named as bookkeeping (index, position, id, slot, source, …) is hidden unless
 its model shows it (`Meta.show`), and every model holding one confirms it.
 

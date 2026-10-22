@@ -263,3 +263,12 @@ def test_a_fact_is_absent_from_code_holding_none_of_its_anchors() -> None:
     assert absent_from("legend_talent_names", b"var a = 1;")
     assert not absent_from("legend_talent_names", b'x = "Minehead_My_Beloved";')
     assert not absent_from("no_such_fact", b"")
+
+
+def test_a_combined_repository_is_held_by_its_sources_problems() -> None:
+    problem = {"ClamworksFillRepo": ["ClamworksFillRepo: clamworks_fills is not in _customblocks; "
+                                     "the extract stage could not read it from this build's code"]}
+    rows = {"ClamworksUpgrade": 9}
+    held = cp.held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    assert "ClamworksUpgrade" in held
+    assert "clamworks_fills" in held["ClamworksUpgrade"]

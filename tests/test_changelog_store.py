@@ -106,9 +106,9 @@ def test_only_touched_rows_are_stored(tmp_path: Path) -> None:
     assert set(repo.order) <= set(repo.rows)
 
 
-def test_a_change_compared_by_other_code_is_stale(tmp_path: Path) -> None:
+def test_a_change_compared_by_other_code_still_stands(tmp_path: Path) -> None:
     stored = store.store(_report(tmp_path), _Names())
     assert store.stale(stored) is None
     stored.code = "0" * 64
-    assert "other code" in (store.stale(stored) or "")
+    assert store.stale(stored) is None and store.compared_by_other_code(stored)
     assert store.stale(None) == "no stored change"
