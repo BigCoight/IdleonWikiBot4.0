@@ -799,3 +799,10 @@
 .gt-tabs .gt-tab-panel[hidden="until-found"] {
 	display: block;
 }
+
+/* A card grid in a fitted box asks for the page's width: an auto-fill grid
+   has no width of its own to fit to. */
+.gt-section-fit .gt-up {
+	width: 100vw;
+	max-width: 100%;
+}

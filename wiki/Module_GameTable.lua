@@ -1223,13 +1223,13 @@ end
 
 --- {{Section Box|name=|image=|count=|collapsed=|id=|heading=|fit=}} opens a
 --- section; {{Section Box/End}} closes it. Whatever sits between is its
---- content.
+--- content. The box is as wide as its content; fit=no gives it the page's width.
 function p.sectionBox(frame)
     local args = frame:getParent().args
     return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         p.sectionStart({ id = given(args.id), name = given(args.name) or given(args[1]), image = given(args.image),
             count = given(args.count), collapsed = yes(args.collapsed), heading = given(args.heading),
-            class = yes(args.fit) and 'gt-section-fit' or nil })
+            class = (given(args.fit) == nil or yes(args.fit)) and 'gt-section-fit' or nil })
 end
 
 function p.sectionBoxEnd()
