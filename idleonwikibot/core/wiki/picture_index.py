@@ -37,7 +37,7 @@ from typing import Any
 from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.row_patterns import cased, filled
 from idleonwikibot.paths import EXPORTED_ROOT
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, wiki_names
 from idleonwikibot.repos.version import Version
 
 #: The index's file, beside the build's export.
@@ -74,6 +74,9 @@ class Rule:
     picture: str = ""
     #: The item a row names, drawn by ``{{ItemDisplay}}``.
     item: str = ""
+    #: The namespace of ``wiki_names`` (``item``) whose ids are this repository's keys: the wiki's
+    #: name for such an id replaces the game's in ``item``, as two items sharing a name are told apart.
+    renamed: str = ""
     #: Why the game draws no picture for these rows.
     none: str = ""
     #: The row this one is a step of: ``Repository|key``, the key filled from the row.
@@ -137,6 +140,7 @@ class WikiFiles:
     redirects: frozenset[str] = frozenset()
     names: frozenset[str] = field(init=False)
     _loose: dict[str, list[str]] = field(init=False, repr=False)
+    _sha1: dict[str, str] = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         self.names = frozenset(name for held in self.by_sha1.values() for name in held) | self.redirects
@@ -144,6 +148,7 @@ class WikiFiles:
         for name in self.names:
             found[loose(name)].append(name)
         self._loose = dict(found)
+        self._sha1 = {name: sha for sha, held in self.by_sha1.items() for name in held}
 
     @classmethod
     def from_wiki(cls, wiki: Wiki) -> WikiFiles:
@@ -173,6 +178,10 @@ class WikiFiles:
             return name
         matched = self._loose.get(loose(name), [])
         return matched[0] if len(matched) == 1 else ""
+
+    def sha1_of(self, name: str) -> str:
+        """The SHA-1 of a wiki file, or ``""`` for a redirect or a file whose bytes are unknown."""
+        return self._sha1.get(name, "")
 
     def with_bytes(self, sha1: str) -> tuple[str, ...]:
         """The wiki files holding these bytes, by name."""
@@ -204,7 +213,16 @@ class Built:
                 "files": sorted(self.files)}
 
 
-def _own_name(row: Mapping[str, Any], wiki: WikiFiles) -> dict[str, str]:
+def _own_name(row: Mapping[str, Any], key: str, game: Mapping[str, str], sprites: frozenset[str],
+              wiki: WikiFiles) -> dict[str, str]:
+    """A rule-less row's picture: the file its name gives, unless that file holds another sprite.
+
+    The row's own sprite is the game's ``assets/data/<key>.png``. A name match whose bytes are
+    another game sprite's (``Witch Hat.png`` for the second Witch Hat) is refused: the row takes
+    the wiki file holding its own sprite, or records that its name is taken.
+    """
+    sprite = f"{SPRITES}{key}.png"
+    own = game.get(sprite, "")
     for one in NAME_FIELDS:
         value = row.get(one)
         if not isinstance(value, str) or not value.strip():
@@ -212,8 +230,14 @@ def _own_name(row: Mapping[str, Any], wiki: WikiFiles) -> dict[str, str]:
         for name in dict.fromkeys((value.strip(), cased(value.strip()))):
             for extension in EXTENSIONS:
                 held = wiki.held(f"{name}{extension}")
-                if held:
-                    return {"file": held, "by": "row name"}
+                if not held:
+                    continue
+                shown = wiki.sha1_of(held)
+                if own and shown != own and shown in sprites:
+                    if holders := wiki.with_bytes(own):
+                        return {"file": holders[0], "by": "sprite"}
+                    return {"none": f"{held} holds another sprite's bytes; {sprite} has no wiki file", "sprite": sprite}
+                return {"file": held, "by": "row name"}
     return {}
 
 
@@ -223,6 +247,7 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Any], place: int, game: Mappi
         return {"owner": rule.rows[key]}
     if rule.item:
         name = filled(rule.item, dict(row), place).strip()
+        name = wiki_names().get(f"{rule.renamed}:{key}", name) if rule.renamed else name
         return {"item": cased(name) if rule.case == "title" else name} if name else {}
     if rule.none:
         return {"none": rule.none}
@@ -261,12 +286,13 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str
     """
     rule_of = rules() if rule_of is None else rule_of
     problems: list[str] = []
+    sprites = frozenset(game.values())
     out: dict[str, dict[str, dict[str, str]]] = {}
     for repository, held in rows.items():
         rule = rule_of.get(repository)
         out[repository] = {
             key: (_entry(rule, key, row, place, game, wiki, problems, f"{repository} {key}") if rule is not None
-                  else _own_name(row, wiki))
+                  else _own_name(row, key, game, sprites, wiki))
             for place, (key, row) in enumerate(held.items())
         }
     for repository, entries in out.items():

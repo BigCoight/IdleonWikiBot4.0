@@ -177,3 +177,27 @@ def test_every_sprite_rule_finds_its_sprite_on_every_row(label: str) -> None:
             if sprite and sprite not in written or rule.asset and not sprite and key not in rule.rows:
                 lacking.append(f"{repository} {key}: {sprite}")
     assert not lacking, lacking[:20]
+
+
+def test_a_name_match_holding_another_sprites_bytes_is_refused() -> None:
+    wiki = WikiFiles({"s1": ("Twin Hat.png",), "s2": ("Twin Hat (Event).png",), "s3": ("Edited.png",)})
+    game = {"assets/data/Hat1.png": "s1", "assets/data/Hat2.png": "s2", "assets/data/Hat3.png": "s9",
+            "assets/data/Hat4.png": "s4"}
+    rows = {"HatRepo": {key: {"name": name} for key, name in
+                        (("Hat1", "Twin Hat"), ("Hat2", "Twin Hat"), ("Hat3", "Edited"), ("Hat4", "Twin Hat"))}}
+    # Hat2's name file holds Hat1's sprite: it takes the file holding its own bytes.
+    # Hat3's file differs from its sprite but is no game sprite (an editor's render): kept.
+    # Hat4's sprite is on the wiki nowhere and its name file is Hat1's: refused, with the reason.
+    found = pi.build(rows, game, wiki, {}).rows["HatRepo"]
+    assert found["Hat1"] == {"file": "Twin Hat.png", "by": "row name"}
+    assert found["Hat2"] == {"file": "Twin Hat (Event).png", "by": "sprite"}
+    assert found["Hat3"] == {"file": "Edited.png", "by": "row name"}
+    assert found["Hat4"]["none"].startswith("Twin Hat.png holds another sprite's bytes")
+
+
+def test_an_item_named_by_the_wiki_is_drawn_by_that_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(pi, "wiki_names", lambda: {"item:Hat2": "Twin Hat (Event)"})
+    rules = {"ItemRepo": Rule("ItemRepo", item="{displayName}", renamed="item")}
+    rows = {"ItemRepo": {"Hat1": {"displayName": "Twin Hat"}, "Hat2": {"displayName": "Twin Hat"}}}
+    found = pi.build(rows, {}, WikiFiles({}), rules).rows["ItemRepo"]
+    assert found == {"Hat1": {"item": "Twin Hat"}, "Hat2": {"item": "Twin Hat (Event)"}}
