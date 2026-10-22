@@ -63,3 +63,14 @@ Survey measured on the live wiki, 2026-10-21. Answers are the maintainer's.
     is 2,554 lines and item pages need only tabs.
 11. **The recipe box is "Recipe" holding tabs "Tree" and "Totals"**: `#Recipe`, `#Tree` and
     `#Totals`, each unique on the page.
+12. **Decision 3 revised (measured 2026-10-22):** none of the 35 pages on `Template:InfoItem`
+    or `Template:Usedin` is a game item under its title (storage chests 90-99C, liquids, items
+    the game no longer has, titles the wiki chose), so `{{ItemInfobox}}` cannot draw them and
+    they stay on the old templates. InfoItem's three DPL card lookups are removed instead: they
+    read `<page> Card`, which neither the game nor the wiki has for any of them (the visible
+    text of all 31 pages is unchanged).
+13. **Smithing's Production Items and the 11 item boxes read `Module:Anvil/data.json`'s
+    `production` table.** `AnvilProductionRepo` treats a slot whose item the game names
+    `Filler` (level 999) as padding: three such slots are left out.
+14. **`{{Section Box}}` fits its content by default** (`fit=no` for the page's width); a card
+    grid in a fitted box takes the page's width. **`{{Tab Box}}`** gives editors the tabs.
