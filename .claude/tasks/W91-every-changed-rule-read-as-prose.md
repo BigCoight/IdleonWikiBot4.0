@@ -24,6 +24,14 @@ Every changed rule gets prose; the whole-rule fallback stays only for a change n
 
 Check every archived pair, not just 1.24: count the `NOT_ISOLATED` rules per pair before and after (`changelog <old> <new> --no-markdown`, or the logic diff directly) and report the table. Run the work from main; 1.24 needs the update branch's code until it merges, so measure 1.24 from `wt-update-1.24` read-only, or after the merge.
 
+## A retuned constant says what it does
+
+The maintainer, on `ExpMulti`: "Retuned a constant, 20 becomes 0.2" hides a large nerf. The term is `* (1 + 20 * Breeding("PetArenaCrucBonus", "0", 15, 0))`, and `PetArenaCrucBonus` is `1` once the crucible arena passes that bonus's round, else `0`. On 1.23b it multiplied class EXP by 21; on 1.24 by 1.2, which is what the game's text has always said ("1.20X CLASS EXP", crucible bonus at round 250, `BreedingArenaBonusRepo`).
+
+- A changed constant is read in its term: name the factor before and after (here ×21 → ×1.2), and say whether it is a buff or a nerf.
+- Where the term's source has game text (a bonus row, a description), quote it and say whether the code now matches it.
+- Where the factor depends on an unbounded input, say the rate before and after instead.
+
 ## Acceptance
 
 The five above read as prose; the fallback count falls across every archived pair; tests in `tests/test_diffs.py` cover each new shape with invariants, not build values. **CHECK, DON'T RECALL.**
