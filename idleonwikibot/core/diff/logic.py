@@ -23,7 +23,7 @@ from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher, unified_diff
 from pathlib import Path
 
-from idleonwikibot.core.diff import reading
+from idleonwikibot.core.diff import reading, structure
 from idleonwikibot.core.diff.canonical import mask, normalise, unbracketed
 from idleonwikibot.core.diff.whole import (
     MarkedRow,
@@ -280,6 +280,10 @@ class TermEdit:
     #: bonus is written into both arms of a ternary, so the compiler produces
     #: it twice and the two are one event.
     repeats: int = 1
+    #: The reading, where the structural route worked it out from the edit's
+    #: place in the rule (a branch, a gate, a factor) rather than from the
+    #: fragment alone. Empty for the token route's edits.
+    told: str = ""
 
     @property
     def isolated(self) -> bool:
@@ -344,6 +348,8 @@ class TermEdit:
         term matcher as a run of broken slices, and there is no honest sentence
         for half of an expression.
         """
+        if self.told:
+            return self.told
         if self.kind == "retuned":
             said = reading.retuned(self.before, self.after)
         elif self.kind == "moved":
@@ -398,6 +404,9 @@ class RuleChange:
     rule: str
     before: str
     after: str
+    #: The rest of the patch, which a reading needs: the new build's rules
+    #: (whether a call is a switch) and which of them are new.
+    context: structure.Context | None = field(default=None, compare=False, repr=False)
 
     @property
     def name(self) -> str:
@@ -475,7 +484,16 @@ class RuleChange:
         line carrying four terms is the wall this exists to remove.
 
         Measured on 1.19 -> 1.20: 9 rules shown whole become **3**.
+
+        **The structural route goes first** (:mod:`diff.structure`): both
+        builds parsed into statements and expression trees, compared term by
+        term whatever their brackets. The two token routes are the fallback for
+        a rule the parser cannot read.
         """
+        context = self.context or structure.Context(rule=self.name)
+        tree = structure.edits(self.before, self.after, context)
+        if tree:
+            return _paired(_dedupe(tree))
         edits = self.edits()
         if all(edit.isolated for edit in edits):
             return edits
@@ -706,12 +724,16 @@ def diff_rules(
         name for name in set(old) - set(new) if name.split(".", 1)[0] not in gone
     )
 
+    fresh_rules = frozenset(set(new) - set(old))
     for name in sorted(set(old) & set(new)):
         if normalise(old[name]) == normalise(new[name]):
             result.unchanged += 1
             continue
         function, _, rule = name.partition(".")
-        change = RuleChange(function, rule, old[name], new[name])
+        change = RuleChange(
+            function, rule, old[name], new[name],
+            context=structure.Context(rules=new, fresh=fresh_rules, rule=name),
+        )
         if unbracketed(old[name]) == unbracketed(new[name]):
             result.rebracketed.append(change)
         else:

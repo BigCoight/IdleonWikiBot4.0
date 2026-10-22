@@ -812,3 +812,110 @@ def test_a_changed_row_after_an_insertion_pairs_with_itself() -> None:
 def test_a_table_keyed_by_name_is_compared_by_key() -> None:
     got = diff_repo("R", {"a": {"v": 1}, "b": {"v": 2}}, {"b": {"v": 2}, "a": {"v": 3}})
     assert [one.key for one in got.changed] == ["a"] and got.unchanged == 1
+
+
+# ----------------------------------------------------------------------
+# the structural route: rules compared by expression tree
+# ----------------------------------------------------------------------
+
+
+def _readings(before: str, after: str, others: dict[str, str] | None = None) -> list[str]:
+    """Each reading of the one changed rule `Fn.R`, every edit read as prose."""
+    old = {"Fn.R": before, **(others or {})}
+    new = {"Fn.R": after, **(others or {})}
+    (change,) = [one for one in diff_rules(old, new).changed if one.name == "Fn.R"]
+    edits = change.readable()
+    assert edits is not None, "shown whole"
+    said = [edit.read() for edit in edits]
+    assert all(said), said
+    return [one for one in said if one]
+
+
+def test_a_case_split_out_of_an_or_chain_is_named_by_its_condition() -> None:
+    chain = "if t == 0:\n    return 5\nelif {}:\n    return 100\nelse:\n    return 0"
+    (said,) = _readings(
+        chain.format("t == 1 or t == 2 or t == 3"),
+        chain.format("t == 1:\n    return 100\nelif t == 2:\n    return 300\nelif t == 3"),
+    )
+    assert "`t == 2`" in said and "100" in said and "300" in said
+    assert "t == 1" not in said and "t == 3" not in said
+
+
+def test_a_new_gate_around_a_whole_rule_is_read_as_one() -> None:
+    body = "if t == 0 then max(1, Other(1) * 3) else max(1, Other(1) * 2)"
+    (said,) = _readings(f"return {body}", f'return if Fn("Unlock", 13, 0) == 1 then {body} else 1')
+    assert "gate" in said and 'Fn("Unlock", 13, 0) == 1' in said and "`1`" in said
+
+
+def test_a_term_at_the_tail_of_a_nested_sum_is_one_addition() -> None:
+    # Every closing bracket after the new term moves; the token route reports
+    # the brackets, the tree reports the term.
+    nested = "return floor(A(0) + (B(1) + (C(2) + {})) + floor(A(0) / 10))"
+    (said,) = _readings(nested.format("D(3)"), nested.format("(D(3) + New(4))"))
+    assert "New(4)" in said and "additive" in said
+
+
+def test_several_edits_in_one_product_are_each_listed() -> None:
+    old = "return (1 + A(1) / 100) * (1 + K(5) / 100) * max(1, (1 + 0.15 * C(54)))"
+    new = ("return (1 + A(1) / 100) * max(1, min(15, 1 + E(108) / 100)) * max(1, K(5))"
+           " * max(1, (1 + 0.5 * C(54)))")
+    said = _readings(old, new)
+    assert len(said) == 3
+    assert any("E(108)" in one and "x15" in one for one in said)
+    assert any("K(5)" in one and "no longer" in one for one in said)
+    assert any("0.15" in one and "0.5" in one and "buff" in one for one in said)
+
+
+def test_a_call_to_a_rule_new_in_the_patch_is_read_once_beside_it() -> None:
+    old = "bonus_value = max(0, B(1))\nif t > 2:\n    return bonus_value\nelse:\n    return entry"
+    new = ('bonus_value = Fn("Most", t, 0) + max(0, B(1))\nif t > 2:\n    return bonus_value\n'
+           'else:\n    return round(entry + Fn("Most", t, 0))')
+    result = diff_rules({"Fn.R": old}, {"Fn.R": new, "Fn.Most": "return 25 * B(2)"})
+    edits = result.changed[0].readable()
+    assert edits is not None
+    said = [edit.read() or "" for edit in edits]
+    assert sum("is new in this patch" in one for one in said) == 1
+    assert any("`bonus_value`" in one for one in said) and any("the fallback" in one for one in said)
+    assert any("`round`" in one for one in said)
+
+
+def test_a_retuned_constant_on_a_switch_reads_as_its_factor() -> None:
+    switch = {"Br.Cruc": "return if arena > i then 1 else 0"}
+    term = 'return Base(0) * (1 + {} * Br("Cruc", "0", 15 = 1.20X CLASS EXP, 0))'
+    (said,) = _readings(term.format("20"), term.format("0.2"), switch)
+    assert "×21" in said and "×1.2" in said and "a nerf" in said
+    assert "1.20X CLASS EXP" in said and "now matches" in said
+
+
+def test_a_larger_cost_is_a_nerf() -> None:
+    old, new = "return 1 + 0.1 * Lv(1)", "return 1 + 0.2 * Lv(1)"
+    result = diff_rules({"Fn.UpgCost": old}, {"Fn.UpgCost": new})
+    (edit,) = result.changed[0].readable() or []
+    assert "a nerf" in (edit.read() or "")
+    result = diff_rules({"Fn.Bonus": old}, {"Fn.Bonus": new})
+    (edit,) = result.changed[0].readable() or []
+    assert "a buff" in (edit.read() or "")
+
+
+def test_a_name_the_annotator_learned_is_not_a_change() -> None:
+    from idleonwikibot.core.diff import structure
+
+    assert structure.edits(
+        "return CustomLists.Research[52][t]", "return CustomLists.Research[52 = Texts][t]"
+    ) == []
+
+
+def test_every_crucible_bonus_is_named_from_its_own_row(newest: Callable[[], Version]) -> None:
+    from idleonwikibot.repos.world4.breeding_arena_bonus_repo import (
+        BreedingArenaBonusRepo,
+    )
+
+    version = newest()
+    rows = [row for row in BreedingArenaBonusRepo.load(version).as_list if row.crucible]
+    if not rows:
+        pytest.skip("this build has no Crucible bonuses")
+    annotator = Annotator(version)
+    for index, row in enumerate(rows):
+        named = annotator.annotate(f'Breeding("PetArenaCrucBonus", "0", {index}, 0)')
+        assert f"{index} = " in named
+        assert named.split(" = ", 1)[1].split(",")[0].split()[0] in row.description
