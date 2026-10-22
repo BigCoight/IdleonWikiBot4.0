@@ -27,13 +27,14 @@ from idleonwikibot.models.world4.lab_rotation import LabRotation as Rule
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
+from idleonwikibot.repos.world4.laboratory_rules import LaboratoryRules
 from idleonwikibot.repos.world6.jade_emporium_upgrade import JadeEmporiumUpgrade
 
 CHIP_ONE, CHIP_TWO, JEWEL = 1, 2, 3
 
 
 def rule(source: Source) -> Rule:
-    found: Rule = needs(source.repo(published(LAB_ROTATION)).row(), "the lab_rotation code fact")
+    found: Rule = needs(source.repo(LaboratoryRules).only(published(LAB_ROTATION)), "the lab_rotation code fact")
     return found
 
 

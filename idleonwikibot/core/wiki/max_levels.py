@@ -31,6 +31,7 @@ from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import top_tier_times
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world7.luminous_menagerie_rules import MenagerieRules
 
 #: The fields a row holds its most levels in, as the export writes them.
 MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
@@ -163,7 +164,7 @@ def max_level(source: Source, rule: str) -> dict[str, Any]:
     left out and listed in ``unread``, and reported as a problem.
     """
     rules = needs(source.repo(published(MAX_LEVEL_RULES)).row(), "the max_level_rules code fact")
-    unlocks = source.repo(published(MENAGERIE_MAX_LEVELS)).row()
+    unlocks = source.repo(MenagerieRules).only(published(MENAGERIE_MAX_LEVELS))
     held = {**rules.rules, **(unlocks.rules if unlocks is not None else {})}[rule]
     sources, unread = drawn_calls(source, rule, held.sources)
     if unread:

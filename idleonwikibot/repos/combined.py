@@ -178,15 +178,21 @@ class Combined[M: Model](Repository[M]):
                 values.update({one.named(name): getattr(found, name, None) for name in one.fields()})
             combined = typing.cast(M, model.model_validate(values))
             self._parts[id(combined)] = {
-                one.source: rows.get(key) if key is not None else None for one, rows in zip(self.joins, joined, strict=True)
+                self.primary: row,
+                **{one.source: rows.get(key) if key is not None else None for one, rows in zip(self.joins, joined, strict=True)},
             }
             if key is not None:
                 self._by_key[key] = combined
             self._items.append(combined)
 
     def part[S: Model](self, row: M, source: type[Repository[S]]) -> S | None:
-        """``row``'s row in the joined ``source``, typed as that source's model; ``None`` where it has none."""
+        """``row``'s row in ``source`` (the primary or a joined one), typed as that source's model; ``None`` where it has none."""
         return typing.cast(S | None, self._parts.get(id(row), {}).get(source))
+
+    def only[S: Model](self, source: type[Repository[S]]) -> S | None:
+        """For a system's one-row repository: its row in ``source``; ``None`` on a build without it."""
+        rows = self.as_list
+        return self.part(rows[0], source) if rows else None
 
     def losses(self) -> list[str]:
         """Every source field whose value the combined row does not hold as the source published it."""

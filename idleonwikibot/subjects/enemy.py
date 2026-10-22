@@ -77,8 +77,10 @@ from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemy.enemy_rules import EnemyRules as EnemyRulesRepository
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.enemy.scene_spawn_facts import SceneSpawnFacts
+from idleonwikibot.repos.misc.compass_rules import CompassRules
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.overrides import (
@@ -90,6 +92,7 @@ from idleonwikibot.repos.overrides import (
     worlds,
 )
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
 from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
     RoyalParchmentDropsFacts,
 )
@@ -280,8 +283,8 @@ def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
     medallion rules.
     """
     classes = source.repo(published(CLASS_DROPS)).row()
-    tempest = source.repo(published(TEMPEST_DROPS)).row()
-    rules = source.repo(published(ENEMY_RULES)).row()
+    tempest = source.repo(EnemyRulesRepository).only(published(TEMPEST_DROPS))
+    rules = source.repo(EnemyRulesRepository).only(published(ENEMY_RULES))
     coins = _coins(enemy)
     if classes is None or tempest is None or coins is None:
         return []
@@ -335,7 +338,7 @@ def parchment_drops(key: str, source: Source) -> list[dict[str, Any]]:
     """The Parchment monster's drops by the killer's class: the Royal Guardian's
     at its chance (before the Royal Armory's bonuses), every other class's on
     every kill."""
-    rule = source.repo(RoyalParchmentDropsFacts).row()
+    rule = source.repo(RoyalArmoryRules).only(RoyalParchmentDropsFacts)
     if rule is None or key != rule.monster:
         return []
     royal = next((one for one in source.repo(GameClassRepo).as_list if int(one.index) == rule.royal_class), None)
@@ -352,8 +355,8 @@ def parchment_drops(key: str, source: Source) -> list[dict[str, Any]]:
 def _stats(
     attack: float | None, health: float, defence: float | None, exp: float | None, source: Source
 ) -> dict[str, Any]:
-    tempest = source.repo(published(TEMPEST_DROPS)).row()
-    rules = source.repo(published(ENEMY_RULES)).row()
+    tempest = source.repo(EnemyRulesRepository).only(published(TEMPEST_DROPS))
+    rules = source.repo(EnemyRulesRepository).only(published(ENEMY_RULES))
     return {
         "attack": attack,
         "health": health,
@@ -411,8 +414,8 @@ def boss_facts(source: Source) -> tuple[dict[str, BossFacts], set[str]]:
 
 
 def _weakness(coins: float | None, source: Source) -> str | None:
-    tempest = source.repo(published(TEMPEST_DROPS)).row()
-    rules = source.repo(published(WINDWALKER_RULES)).row()
+    tempest = source.repo(EnemyRulesRepository).only(published(TEMPEST_DROPS))
+    rules = source.repo(CompassRules).only(published(WINDWALKER_RULES))
     if coins is None or tempest is None or rules is None or not rules.elements:
         return None
     return str(rules.elements[tempest.weakness(coins) % len(rules.elements)])
@@ -420,7 +423,7 @@ def _weakness(coins: float | None, source: Source) -> str | None:
 
 def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     """Every fighting monster's row, and the shared tables' rows by table."""
-    rules = source.repo(published(ENEMY_RULES)).row()
+    rules = source.repo(EnemyRulesRepository).only(published(ENEMY_RULES))
     # Every monster that fights, and every other one that drops anything (skill
     # nodes, colosseum chests): the shared tables' sources are all of them.
     fought = [

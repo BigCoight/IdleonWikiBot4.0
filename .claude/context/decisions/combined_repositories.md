@@ -33,3 +33,9 @@ that describe one thing.
    missions; Sneaking floors and twins; Bubba's lists; Spelunking tools and
    amber; Research shapes and notes), and a row naming another
    (an endless round's win bonus), which stays a reference field.
+7. **Of the three unsure groups only the cog tiers combine.** The basic and
+   boost cog rolls name the same tiers (tier 0 Nooby in both). A monument's
+   reward and its unlock share a slot number and are different things
+   (reward 0:0 "+{% Mining Efficiency", unlock 0:0 "Swords deal {~} damage");
+   Orion's six bonuses are one upgrade's ("Bonuses of Orion"), a child list,
+   not a row per upgrade. Both stay apart.

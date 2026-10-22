@@ -44,6 +44,7 @@ from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
+from idleonwikibot.repos.world2.alchemy_rules import AlchemyRules
 from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
@@ -236,7 +237,7 @@ def _band(items: ItemRepo, skills: list[str], band: dict[str, Any]) -> dict[str,
 
 
 def gift(source: Source) -> dict[str, Any] | None:
-    found = source.repo(published(LEVEL_UP_GIFT)).row()
+    found = source.repo(AlchemyRules).only(published(LEVEL_UP_GIFT))
     if found is None:
         return None
     items = source.repo(ItemRepo)
@@ -254,7 +255,7 @@ def gift(source: Source) -> dict[str, Any] | None:
 
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """The cauldrons, the shop, the vials, the sigils and the gift."""
-    rules = source.repo(published(ALCHEMY_RULES)).row()
+    rules = source.repo(AlchemyRules).only(published(ALCHEMY_RULES))
     bubbles = cauldrons(source)
     longest = max((len(rows) for rows in bubbles.values()), default=0)
     return {

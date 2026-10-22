@@ -22,6 +22,7 @@ from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
+from idleonwikibot.repos.world7.royal_armory_rules import RoyalArmoryRules
 from idleonwikibot.subjects.royal_armory.fills import Shelves, filled
 from idleonwikibot.subjects.shared import name_key, price
 
@@ -89,7 +90,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     of the order, with the order's length and a glorified outpost's extra unit.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
-    fills = source.repo(published(ARMORY_FILLS)).row()
+    fills = source.repo(RoyalArmoryRules).only(published(ARMORY_FILLS))
     ranks = source.repo(OutpostCommandRankFacts).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
@@ -151,7 +152,7 @@ MARBLE_ROW = 41
 def _marbles(source: Source, fills: ArmoryFills | None) -> dict[str, Any]:
     """Each marble the kingdom's maps drop, its world and its base chance, and
     the early boost, for the Royal Marble card; nothing on a build without them."""
-    drops = source.repo(published(MARBLE_DROPS)).row()
+    drops = source.repo(RoyalArmoryRules).only(published(MARBLE_DROPS))
     if fills is None or drops is None:
         return {}
     statues = source.repo(Statue)

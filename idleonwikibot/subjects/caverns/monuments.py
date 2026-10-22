@@ -31,13 +31,13 @@ from idleonwikibot.repos.world5.hole.bravery_overflow_name_facts import (
 from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
 from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
 from idleonwikibot.repos.world5.hole.justice_ending_facts import JusticeEndingFacts
-from idleonwikibot.repos.world5.hole.justice_rule_facts import ONLY as RULES
 from idleonwikibot.repos.world5.hole.justice_rule_facts import JusticeRuleFacts
 from idleonwikibot.repos.world5.hole.monument_repo import MonumentRepo
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_reward_wave_facts import (
     MonumentRewardWaveFacts,
 )
+from idleonwikibot.repos.world5.hole.monument_rules import MonumentRules
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 from idleonwikibot.subjects.caverns.values import game, number, said
 
@@ -163,7 +163,7 @@ def bravery_lines(source: Source) -> dict[str, Any]:
     from 1), blank where that rule was not read.
     """
     endings = source.repo(BraveryLineRepo).as_list
-    overflow = source.repo(BraveryOverflowNameFacts).get("overflow")
+    overflow = source.repo(MonumentRules).only(BraveryOverflowNameFacts)
     foes = source.repo(BraveryEnemyRepo).as_list
     named = sum(1 for one in foes if one.name is not None)
 
@@ -211,7 +211,7 @@ def justice_case_rows(source: Source) -> list[dict[str, Any]]:
     (`approveCheck`: ``coincheck``, ``popcheck``, ``chestcheck``,
     ``dismisscheck`` or ``no``).
     """
-    rules = source.repo(JusticeRuleFacts).by_key.get(RULES)
+    rules = source.repo(MonumentRules).only(JusticeRuleFacts)
     rows: list[dict[str, Any]] = []
     for _key, one in sorted(source.repo(JusticeCaseRepo).items(), key=lambda item: item[1].index):
         rows.append(
@@ -275,7 +275,7 @@ def justice_change_rows(source: Source) -> list[dict[str, Any]]:
     """The Justice monument's changes tied to no one case (`JusticeRuleFacts`): those a speaker's
     arrival, a mark held or each case makes. Each: a currency (``stat``, a letter) or a mark, its new
     ``value`` (the game's expression, currencies by letter and marks by name), and its tests."""
-    rules = source.repo(JusticeRuleFacts).by_key.get(RULES)
+    rules = source.repo(MonumentRules).only(JusticeRuleFacts)
     if rules is None:
         return []
     loose = [one for one in _plain(rules.changes)
