@@ -818,3 +818,9 @@
 .gt-tab-panel > dl {
 	margin: 8px 12px;
 }
+
+/* A table's at-level box drawn inside its section box (atLevel inside):
+   under the head, its text within the border. */
+.gt-at-inside {
+	padding: 4px 12px 0;
+}
