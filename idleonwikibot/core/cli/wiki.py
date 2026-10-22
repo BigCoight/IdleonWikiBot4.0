@@ -64,6 +64,7 @@ from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of, title_of
+from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT
 from idleonwikibot.repos.version import Version
 
 #: Differences that belong to the reference rather than to what this project
@@ -391,14 +392,23 @@ def _draw(
     return root
 
 
+def _build_order(archive: Archive) -> list[ArchivedVersion]:
+    """Every archived build in build order: ``archive-old/``'s early-access builds,
+    then the archive's own, so the pair across the renumbering (EA2.41 -> 1.00)
+    is one pair like any other."""
+    old = Archive(OLD_ARCHIVE_ROOT) if archive.root == ARCHIVE_ROOT and OLD_ARCHIVE_ROOT.is_dir() else None
+    early = [old.open(entry) for entry in old.in_build_order()] if old is not None else []
+    return [*early, *(archive.open(entry) for entry in archive.in_build_order())]
+
+
 def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:
     """The list of every build page and the History slices and index, from every
     build page written up to ``new``."""
-    order = [entry.label for entry in archive.in_build_order()]
+    order = [one.label for one in _build_order(archive)]
     listed = changelog_page.write_builds(root, changelog_page.builds(args.exported_root, order))
     print(f"  builds: {listed}")
     names = _names_for(new.label, args.sections_root)
-    history, first = changelog_history.from_archive(archive, args.exported_root, new, names)
+    history, first = changelog_history.from_archive(archive, args.exported_root, new, names, order)
     if not args.offline:
         systems = [title for kind, title in history.pages if kind == changelog_history.SYSTEM]
         try:
@@ -428,7 +438,7 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         stored = _compare(archive, old, new, args)
     except (KeyError, ValueError, CannotRederive) as error:
         return fail(error)
-    order = [entry.label for entry in archive.in_build_order()]
+    order = [one.label for one in _build_order(archive)]
     root = _draw(stored, order, args.exported_root, None if args.offline else Wiki(api_for(args.api)))
     if (code := _history(archive, new, root, args)) != 0:
         return code
@@ -443,15 +453,14 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     stored by other code is named and drawn as stored; ``--recompare`` compares
     every pair in the range again.
     """
-    entries = archive.in_build_order()
-    order = [entry.label for entry in entries]
+    builds = _build_order(archive)
+    order = [one.label for one in builds]
     start = order.index(args.old) if args.old in order else 0
     end = order.index(args.new) + 1 if args.new in order else len(order)
-    pairs = list(zip(entries[start:end - 1], entries[start + 1:end], strict=True))
+    pairs = list(zip(builds[start:end - 1], builds[start + 1:end], strict=True))
     store_root = changelog_store.root_of(args.exported_root)
     stored: list[changelog_store.Stored] = []
-    for old_entry, new_entry in pairs:
-        old, new = archive.open(old_entry), archive.open(new_entry)
+    for old, new in pairs:
         found = changelog_store.load(store_root, old.label, new.label)
         why = changelog_store.stale(found)
         if why is None and found is not None and not args.recompare:
@@ -475,7 +484,7 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
         root = _draw(one, order, args.exported_root, wiki)
     if root is None:
         return fail("no pair to draw")
-    return _history(archive, archive.by_label(stored[-1].new), root, args)
+    return _history(archive, builds[order.index(stored[-1].new)], root, args)
 
 
 def run_wiki_diff(args: argparse.Namespace) -> int:

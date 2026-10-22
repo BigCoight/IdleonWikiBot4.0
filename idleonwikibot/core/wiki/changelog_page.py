@@ -108,7 +108,7 @@ def page_title(build: str) -> str:
 
 def data_title(build: str) -> str:
     """The data page the build's page draws: ``Module:Changelog/1.23/data.json``."""
-    return f"Module:{MODULE}/{build}/data.json"
+    return f"Module:{MODULE}/{changes.wiki_label(build)}/data.json"
 
 
 def page_text(build: str) -> str:
@@ -132,11 +132,11 @@ def area_title(build: str, area: str) -> str:
 
 def split_text(build: str) -> str:
     """A split build's page: its contents and new-on-this-build cards, linking to the area pages."""
-    return f"{{{{#invoke:{MODULE}|build|{build}|areas=pages}}}}\n"
+    return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|areas=pages}}}}\n"
 
 
 def area_text(build: str, area: str) -> str:
-    return f"{{{{#invoke:{MODULE}|build|{build}|area={area}}}}}\n"
+    return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}}}}}\n"
 
 
 def rendered_size(wiki: Wiki, build: str, data: str) -> int:
@@ -178,7 +178,7 @@ def builds(exported_root: Path, order: Sequence[str]) -> dict[str, Any]:
         page = json.loads(path.read_text(encoding="utf-8"))
         counts = {"tables": 0, "new": 0, "changed": 0, "removed": 0}
         _counted(page.get("areas", []), counts)
-        one = {"build": label, "old": page.get("old", ""), **counts}
+        one = {"build": changes.wiki_label(label), "old": page.get("old", ""), **counts}
         if (root / SPLIT_FILE).is_file():
             one["areas"] = json.loads((root / SPLIT_FILE).read_text(encoding="utf-8"))
         found.append(one)
@@ -798,8 +798,8 @@ def data_page(
     return Built(
         page={
             "_generated": {"from": pages.new_version},
-            "old": pages.old_version,
-            "new": pages.new_version,
+            "old": changes.wiki_label(pages.old_version),
+            "new": changes.wiki_label(pages.new_version),
             "areas": _nested(tables, existed),
         },
         held=dict(held_back),

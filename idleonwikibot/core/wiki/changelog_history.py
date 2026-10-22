@@ -338,14 +338,17 @@ def write(root: Path, history: History, introduced: Introduced | None = None) ->
     return written
 
 
-def from_archive(archive: Archive, exported_root: Path, newest: ArchivedVersion, names: Names) -> tuple[History, Introduced]:
+def from_archive(
+    archive: Archive, exported_root: Path, newest: ArchivedVersion, names: Names,
+    order: Sequence[str] | None = None,
+) -> tuple[History, Introduced]:
     """The History from every build page written under ``exported_root`` up to ``newest``,
     with every entity of ``newest``'s data and each one's introducing build.
 
     A build whose changelog page has not been written is not in the History: it
     joins when its page is (``wiki-changes <old> <build>``).
     """
-    order = [entry.label for entry in archive.in_build_order()]
+    order = list(order or [entry.label for entry in archive.in_build_order()])
     upto = order[: order.index(newest.label) + 1] if newest.label in order else order
     pages = []
     for label in reversed(upto):

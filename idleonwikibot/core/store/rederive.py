@@ -336,11 +336,14 @@ def rederive_pair(
         CannotRederive: If either side has no archived bundle. Both or neither:
             a half-re-derived comparison answers no question at all.
     """
-    if (reason := why_not(archive, list(versions))) is not None:
-        raise CannotRederive(reason)
+    # Each side from its own archive: the pair across the renumbering takes its
+    # older side from ``archive-old/``.
+    for one in versions:
+        if (reason := why_not(one.archive or archive, [one])) is not None:
+            raise CannotRederive(reason)
     return (
-        rederive(archive, versions[0].entry, root, progress, rebuild).version,
-        rederive(archive, versions[1].entry, root, progress, rebuild).version,
+        rederive(versions[0].archive or archive, versions[0].entry, root, progress, rebuild).version,
+        rederive(versions[1].archive or archive, versions[1].entry, root, progress, rebuild).version,
     )
 
 

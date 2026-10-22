@@ -285,3 +285,10 @@ def test_a_split_build_sends_its_contents_and_one_page_per_area(tmp_path: Path) 
     assert sent["Changelog/1.05/Areas/Items"].strip() == "{{#invoke:Changelog|build|1.05|area=Items}}"
     cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
     assert len(cp.written(tmp_path, "1.05")) == 2
+
+
+def test_an_early_access_build_is_titled_ea() -> None:
+    assert cp.page_title("O2.35") == "Changelog/EA2.35"
+    assert cp.data_title("2021-04-02") == "Module:Changelog/EA 2021-04-02/data.json"
+    assert cp.page_text("O2.41").strip() == "{{#invoke:Changelog|build|EA2.41}}"
+    assert cp.page_title("1.20d") == "Changelog/1.20d"
