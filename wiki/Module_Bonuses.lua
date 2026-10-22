@@ -159,10 +159,12 @@ local function vialPicture(item)
         string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.overlay, VIAL.width) .. '</span>'
 end
 
--- The name cell: the wiki's own picture template where the system has one.
+-- The name cell: the wiki's own picture where the system has one. An item is
+-- drawn as {{ItemDisplay}} draws it, picture and link, without its hover card:
+-- a list of a hundred items spent most of its page's time building cards.
 local function nameCell(name, bonus)
     local shown = bonus.item or name
-    if bonus.icon == 'item' then return '{{ItemDisplay|' .. shown .. '}}' end
+    if bonus.icon == 'item' then return '[[File:' .. shown .. '.png|36px|link=' .. shown .. ']] [[' .. shown .. ']]' end
     if bonus.vial then return vialPicture(bonus.vial) .. ' ' .. shown end
     if bonus.picture then return '[[File:' .. bonus.picture .. '|32px|link=]] ' .. shown end
     return shown

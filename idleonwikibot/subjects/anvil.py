@@ -8,6 +8,10 @@
   world's task unlocks or Merit Shop purchase, a quest, an item used, an
   Equinox dream, the start of the tab, crafting another recipe, an achievement,
   or a map entered. A recipe nothing in the code unlocks has none.
+- **Production** (`AnvilProductionRepo`): what the anvil can be set to produce, in
+  the game's order: the Smithing level each needs, its EXP and time per item, and
+  the time per EXP. Smithing's Production Items table, and the box on each
+  produced item's page (``{{ProductionSlot}}``, its row by ``item_name``).
 
 A tab's recipes are a declared table. ``Module:Anvil`` keeps the tab picker,
 the recipe templates (``ForgeSlot``) and the recipe lookups other modules read,
@@ -20,11 +24,14 @@ import re
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.anvil_recipe_source_repo import (
     RECIPE_ITEM,
@@ -144,6 +151,20 @@ class Anvil(Subject):
     # "Dropped by" entry, then the rest.
     tab = Table("recipe_rows", key="item", filters=("tab",), notes=False)
     tabs = Table("tab_list", key="tab", notes=False)
+    # What the anvil produces. An item page's box draws its own row (item_name=)
+    # with the slot number in place of the item.
+    production = Table(
+        AnvilProductionRepo, key="item", caption="Production Items", form="table",
+        filters=("item_name",),
+        columns=[
+            col.amount("[[File:Smithing.png|25px|link=Smithing]]", "level_requirement", id="level"),
+            col.amount("No", "slot"),
+            col.item("Item", "item_name"),
+            col.amount("Exp Per Craft", "exp"),
+            col.amount("Production Per Craft", "time"),
+            col.number("Production Per Exp", "time_per_exp", format="%.2f"),
+        ],
+    )
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """A tab page's call names its tab, as its title's number did."""
@@ -164,6 +185,14 @@ class Anvil(Subject):
                     "monsters": monsters, "others": others, "others_before": "; " if monsters else "",
                 })
         return out
+
+    def item_name(self, one: AnvilProduce) -> str:
+        """The produced item's name, as its page is titled."""
+        return self.source.item_name(str(one.item))
+
+    def time_per_exp(self, one: AnvilProduce) -> float | None:
+        """The production time one EXP takes; none where an item pays no EXP."""
+        return int(one.time) / int(one.exp) if int(one.exp) else None
 
     def tab_list(self) -> list[dict[str, Any]]:
         """The tabs, each with its tier and recipes: `Module:Anvil`'s picker reads them."""

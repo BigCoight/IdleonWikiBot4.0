@@ -1834,5 +1834,21 @@
  {
   "file": "Template_Skillingbonus_General.wiki",
   "title": "Template:Skillingbonus/General"
+ },
+ {
+  "file": "Template_Infobox_styles.css",
+  "title": "Template:Infobox/styles.css"
+ },
+ {
+  "file": "Template_Tab_Box.wiki",
+  "title": "Template:Tab Box"
+ },
+ {
+  "file": "Template_Tab_Box_Tab.wiki",
+  "title": "Template:Tab Box/Tab"
+ },
+ {
+  "file": "Template_Tab_Box_End.wiki",
+  "title": "Template:Tab Box/End"
  }
 ]

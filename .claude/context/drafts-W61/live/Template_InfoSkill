@@ -1,0 +1,75 @@
+<includeonly><templatestyles src="Template:Infobox/styles.css" /><infobox theme="skillinfo">
+	<title>
+		<default>[[File:{{PAGENAME}} Skill Icon.png|30px|link=]] {{PAGENAME}}</default>
+	</title>
+	<image>
+        <default>[[File:{{PAGENAME}}_Banner.png]]</default>
+    </image>
+    <header>Skill Info</header>
+	<data source="class">
+		<label>Class</label>
+        <format>{{ClassIcon|{{{class}}}|y}}</format>
+	</data>
+	<data source="stat">
+		<label>Main Stat</label>
+        <format>{{StatIcon|{{{stat}}}}}</format>
+	</data>
+	<data source="tool">
+		<label>Tool</label>
+        <format>[[File:{{{toolicon}}}.png|24px|link=#{{{tool}}}]]&nbsp;[[#{{{tool}}}|{{{tool}}}]]</format>
+	</data>
+	<data source="type">
+		<label>Skill Type</label>
+	</data>
+    <data source="world">
+		<label>World</label>
+        <format>[[{{{world|}}}]]</format>
+	</data>
+    <data source="subpages">
+		<label>Subpages</label>
+        <format>{{Special:PrefixIndex/{{PAGENAME}}/|stripprefix=yes}}</format>
+	</data>
+    <header>All Skills</header>
+    <data source="allskills">
+         <default><div style="text-align:center;">
+[[File:Mining Skill IconMini.png|link=Mining]]
+[[File:Fishing Skill IconMini.png|link=Fishing]]
+[[File:Construction Skill IconMini.png|link=Construction]]
+[[File:Cooking Skill IconMini.png|link=Cooking]]
+[[File:Gaming Skill IconMini.png|link=Gaming]]
+[[File:Farming Skill IconMini.png|link=Farming]]
+[[File:Spelunking Skill IconMini.png|20px|link=Spelunking]]
+[[File:Not Yet.png|20px|link=]]
+<br/>
+[[File:Smithing Skill IconMini.png|link=Smithing]]
+[[File:Catching Skill IconMini.png|link=Catching]]
+[[File:Trapping Skill IconMini.png|link=Trapping]]
+[[File:Breeding Skill IconMini.png|link=Breeding]]
+[[File:Sailing Skill IconMini.png|link=Sailing]]
+[[File:Sneaking Skill IconMini.png|link=Sneaking]]
+[[File:Research Skill IconMini.png|link=Research]]
+[[File:Not Yet.png|20px|link=]]
+<br/>
+[[File:Choppin Skill IconMini.png|link=Choppin]]
+[[File:Alchemy Skill IconMini.png|link=Alchemy]]
+[[File:Worship Skill IconMini.png|link=Worship]]
+[[File:Laboratory Skill IconMini.png|link=Laboratory]]
+[[File:Divinity Skill IconMini.png|link=Divinity]]
+[[File:Summoning Skill IconMini.png|link=Summoning]]
+[[File:Not Yet.png|20px|link=]]
+[[File:Not Yet.png|20px|link=]]
+</div>
+</default>
+    </data>
+</infobox>[[Category:Skills]][[Category:{{PAGENAME}}]]</includeonly><noinclude>
+<pre>{{InfoSkill
+|class=class (optional)
+|stat=stat (optional)
+|tool=tool type (optional)
+|toolicon=tool
+|type=type (required)
+|world=world (required)
+|subpages=yes (optional)
+}}</pre>
+{{InfoSkill}}
+[[Category:Infobox templates]]</noinclude>

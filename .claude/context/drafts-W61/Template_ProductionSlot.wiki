@@ -1,0 +1,8 @@
+<includeonly>{{#invoke:GameTable|table|Anvil|production|item_name={{{1|{{PAGENAME}}}}}|columns=level,slot,exp,time|caption=Anvil Production}}{{#ifeq:{{NAMESPACE}}||[[Category:Producible]]}}</includeonly><noinclude>
+The anvil's production of the item the page is about: the Smithing level it needs, its slot in the anvil's Produce tab, the EXP each one pays and its production time. Drawn from the game's data ([[Module:Anvil/data.json]], its <code>production</code> table), the same rows as Smithing's Production Items table.
+<pre>
+{{ProductionSlot}}         on a produced item's page
+{{ProductionSlot|Thread}}  naming the item outright
+</pre>
+[[Category:Table templates]]
+</noinclude>

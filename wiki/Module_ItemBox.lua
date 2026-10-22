@@ -218,7 +218,10 @@ local TIER_HEADER = '{{Tooltip|Number of cards since unlocking previous tier ' .
 local function tier_costs(requirement, name, most)
     local costs = Cards.costs(requirement, name, most)
     if #costs == 0 then return '' end
-    local out = { '<group layout="horizontal">' }
+    -- Star0 costs nothing; its column keeps each star over its own column in
+    -- the bonus row above.
+    local out = { '<group layout="horizontal"><data><label>[[File:Star0.png|' ..
+        'class=CardStar|link=]]</label><default>&mdash;</default></data>' }
     for at, cost in ipairs(costs) do
         out[#out + 1] = '<data><label>[[File:Star' .. at ..
             '.png|class=CardStar|link=]]</label><default>{{Numdisplay|' ..
@@ -253,15 +256,18 @@ function p.render(frame)
     -- `SlabOrder` is the Slab's own number, counted from 1.
     local slab = ''
     if not blank(one.SlabOrder) then
-        slab = '<div class="SlabNum">[[File:The Slab Icon.png|28px|link=The Slab]]' ..
-            '[[The Slab|<span>' .. one.SlabOrder .. '</span>]]</div> '
+        slab = '<data source="slab"><default><div class="SlabBadge" style="display:inline-flex; align-items:center; ' ..
+            'gap:4px; font-weight:bold">[[File:The Slab Icon.png|24px|link=The Slab]]' ..
+            '[[The Slab|#' .. one.SlabOrder .. ']]</div></default></data>'
     end
-    out[#out + 1] = '<title><default>' .. slab .. name .. '</default></title>'
+    out[#out + 1] = '<title><default>' .. name .. '</default></title>'
+    -- The Slab's number sits under the picture: in the title it covered the
+    -- name's first letters.
     out[#out + 1] = '<panel><section><image><default>' ..
         picture(name, kind) .. '</default>' ..
         (blank(one.Description) and ''
             or ('<caption><default>' .. lines(one.Description) .. '</default></caption>')) ..
-        '</image></section></panel>'
+        '</image>' .. slab .. '</section></panel>'
 
     if kind == 'Trophy' then
         group(out, 'Character Effect',
@@ -425,7 +431,7 @@ function p.render(frame)
     -- The empty first argument is `{{#seo: |image=...}}`'s: the function
     -- refuses a call with no unnamed argument at all.
     frame:callParserFunction('#seo', { '', image = name .. '.png', description = summary })
-    return frame:preprocess('{{TableNotes|note=ItemWrittenSourceStore|what=source}}' .. '<infobox>' .. table.concat(out) .. '</infobox>')
+    return frame:preprocess('{{TableNotes|note=ItemWrittenSourceStore|what=source}}' .. '<templatestyles src="Template:Infobox/styles.css" /><infobox>' .. table.concat(out) .. '</infobox>')
 end
 
 return p

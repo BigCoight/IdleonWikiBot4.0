@@ -1,6 +1,7 @@
 local p = {}
 
 local Lookup = require('Module:ItemLookup')
+local T = require('Module:GameTable')
 
 -- The label a reader sees for each `Kind`, from the bot's `SourceKind`
 -- shortened to fit a cell.
@@ -417,7 +418,9 @@ end
 -- editor wrote that match nothing the bot found close the table.
 local function sources(dropped, rest, hand, name)
     if #dropped == 0 and #rest == 0 and #hand == 0 then return '' end
-    local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
+    -- The head `{{ItemDropHead}}` draws, without its caption and fold: the
+    -- section box around the table is both.
+    local out = { '{| class="wikitable sortable"\n! Source\n! Type\n! Chance\n! Quantity' }
     -- Each cell is passed by name: a cell holding a tag with an `=` in it (the
     -- hover of a joined row) would otherwise be read as a named argument.
     local function row(source, kind, chance, amount)
@@ -734,10 +737,14 @@ function p.render(frame)
         -- than the wiki's.
         return "''No source recorded.''" .. category
     end
-    -- Wrapped so the infobox's Source row has somewhere to send a reader when
-    -- there are more sources than a line can hold.
-    return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
-                            sources(joined(dropped), rest, hand, name) .. '\n</div>') .. category
+    -- `{{ItemDropHead}}` filed every page drawing one under Droptables.
+    if mw.title.getCurrentTitle().namespace == 0 then category = category .. '[[Category:Droptables]]' end
+    -- A section box as wide as its table, folding like every GameTable's. Its
+    -- id is where the infobox's Source row sends a reader when there are more
+    -- sources than a line can hold.
+    return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        frame:preprocess(T.sectionStart({ id = ANCHOR, name = 'Sources for ' .. name, class = 'gt-section-fit' }) ..
+            sources(joined(dropped), rest, hand, name) .. T.sectionEnd()) .. category
 end
 
 return p

@@ -1,0 +1,108 @@
+<includeonly><templatestyles src="Template:Infobox/styles.css" /><infobox>
+	<title>
+		<default>[[File:{{PAGENAME}} Class Icon.png|30px|link=]] {{PAGENAME}}</default>
+	</title>
+	<panel>
+		<section>
+			<image>
+				<default>
+					{{#tag:gallery
+					  |File:{{PAGENAME}}.png{{!}}Class
+                      
+                      File:{{PAGENAME}} Card.png{{!}}Card
+					}}
+				</default>
+			</image>
+		</section>
+	</panel>
+    <header>Class Info</header>
+    <data source="classPath">
+    	<label>Path</label>
+		<format>{{ClassIcon|{{{classPath}}}}}</format>
+	</data>
+    <data source="mainStat">
+		<label>Main Stat</label>
+        <format>{{StatIcon|{{{mainStat}}}}}</format>
+	</data>
+    <data source="accuracyStat">
+		<label>Accuracy Stat</label>
+        <format>{{StatIcon|{{{accuracyStat}}}}}</format>
+	</data>
+    <header>Specialization</header>
+    <data source="specialization1">
+		<label>Skill</label>
+        <default>None</default>
+        <format>{{skillicon|{{{specialization1}}}|y}}</format>
+	</data>
+    <data source="specialization2">
+		<label>Skill 2</label>
+        <format>{{skillicon|{{{specialization2}}}|y}}</format>
+	</data>
+    <data source="specialization3">
+		<label>Skill 3</label>
+        <format>{{skillicon|{{{specialization3}}}|y}}</format>
+	</data>
+    <data source="specialization4">
+		<label>Skill 4</label>
+        <format>{{skillicon|{{{specialization4}}}|y}}</format>
+	</data>
+    <header>Class Stage</header>
+    <data source="currentClassStage">
+		<label>Stage</label>
+	</data>
+    <data source="futureClassStage1">
+		<label>Future {{#if:{{{futureClassStage2|}}}|1}}</label>
+        <format>{{ClassIcon|{{{futureClassStage1}}}|y}}</format>
+	</data>
+    <data source="futureClassStage2">
+		<label>Future 2</label>
+        <format>{{ClassIcon|{{{futureClassStage2}}}|y}}</format>
+	</data>
+    <data source="futureClassStage3">
+		<label>Future 3</label>
+        <format>{{ClassIcon|{{{futureClassStage3}}}|y}}</format>
+	</data>
+    <data source="futureClassStage4">
+		<label>Future 4</label>
+        <format>{{ClassIcon|{{{futureClassStage4}}}|y}}</format>
+	</data>
+    <data source="previousClassStage">
+		<label>Previous</label>
+        <format>{{ClassIcon|{{{previousClassStage}}}|y}}</format>
+	</data>
+    <group name="talents">
+        <header>{{PAGENAME}} Talents</header>
+        <data source="talentsIcons">
+            <format><div class="grid-5">{{{talentsIcons}}}</div></format>
+	    </data>
+    </group>
+    <group name="previoustalents">
+        <header>{{{previousTalents}}} (Tab 1) Talents</header>
+        <data source="previousTalentsIcons">
+            <format><div class="grid-5">{{{previousTalentsIcons}}}</div></format>
+	    </data>
+    </group>
+</infobox>{{#seo:
+|image={{PAGENAME}}.png
+|description=Main Stat: {{{mainStat}}}
+Accuracy Stat: {{{accuracyStat}}}
+Specializes in: {{{specialization1|}}}
+}}[[Category:Talents]]__NOTOC__</includeonly><noinclude>
+How to copy the template into the editor
+<pre>
+{{class
+|classPath=
+|mainStat=
+|accuracyStat=
+|specialization1=
+|specialization2=
+|currentClassStage=
+|futureClassStage1=
+|futureClassStage2=
+|futureClassStage3=
+|futureClassStage4=
+|previousClassStage=
+|talentsIcons=
+}}</pre>
+[[Category:Infobox templates]]
+</noinclude>
