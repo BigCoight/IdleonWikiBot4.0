@@ -109,12 +109,22 @@ class AtLevel:
 
     ``outputs`` is each output's label and formula, or the name of a subject
     method returning them (formulas of the build's own numbers; none, no box).
+    ``page``: the box is a page field the table's ``formula`` cells read, not a
+    calculator of its own. ``inside``: drawn inside the table's section box,
+    under its head. ``intro`` and ``hint``: a line above the box and a small one
+    under it. ``word``: what the box counts, as a reader says it (``Rank``);
+    given, each output shows its formula in those words until a number is typed.
     """
 
     name: str
     label: str
     outputs: tuple[tuple[str, str], ...] | str
     least: int = 1
+    page: bool = False
+    inside: bool = False
+    intro: str | None = None
+    hint: str | None = None
+    word: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

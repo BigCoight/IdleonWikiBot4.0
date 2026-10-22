@@ -1,4 +1,4 @@
-<includeonly><infobox theme="dungeon">
+<includeonly><templatestyles src="Template:Infobox/styles.css" /><infobox theme="dungeon">
   <data><default>[[File:{{{image}}}|link={{{link}}}]]</default></data>
   <data><default>{{{text}}}</default></data>
 </infobox></includeonly><noinclude>

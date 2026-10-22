@@ -209,25 +209,65 @@ end
 ---   label    the box's label ('Showdown')
 ---   min      the least N (default 1)
 ---   outputs  a list of { label, formula, format ('game', 'full', 'coins' or
----            'pick'), choices (pick: the texts by index) }
+---            'pick'), choices (pick: the texts by index), note (what it shows
+---            until a number is typed: its formula in words) }
+---   page     a page field: no calculator of its own, so the table's formula
+---            cells read the box by name
+---   intro    a line above the box; hint: a small line under it
+---   placeholder  what the empty box reads (default 'N')
 function p.atLevel(spec)
     local box = 'at' .. tostring(spec.name):gsub('[^%w_]', '_')
-    -- Each part an inline block, so a narrow screen wraps between parts, never inside one.
-    local part = '<span style="display:inline-block;margin:0 1em 0.25em 0">'
-    local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0">',
+    -- Each part an inline block, so a narrow screen wraps between parts, never inside one;
+    -- a box whose outputs show their formulas in words (notes) gives each its own line.
+    local lined = false
+    for _, output in ipairs(spec.outputs) do if output.note then lined = true end end
+    local part = lined and '<div>' or '<span style="display:inline-block;margin:0 1em 0.25em 0">'
+    local close = lined and '</div>' or '</span>'
+    local out = { '<div class="gt-at ' .. (spec.page and 'gt-page-input' or 'gtc-container') .. '" style="margin:0.5em 0">',
+        spec.intro and ('<div>' .. spec.intro .. '</div>') or '',
         part .. "<span class=\"gt-level\">'''" .. spec.label .. "''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
-        '" data-calculator-type="number" data-calculator-placeholder="N" data-calculator-min="' ..
+        '" data-calculator-type="number" data-calculator-placeholder="' .. (spec.placeholder or 'N') ..
+        '" data-calculator-min="' ..
         string.format('%d', spec.min or 1) .. '" data-calculator-size="6"' ..
         ' style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
-        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></span>' }
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span>' .. close }
     for at, output in ipairs(spec.outputs) do
         local choices = output.choices and (' data-calculator-choices="' .. attribute(mw.text.jsonEncode(output.choices)) .. '"') or ''
+        local note = output.note and (' data-calculator-note="' .. attribute(output.note) .. '">' ..
+            mw.text.nowiki(output.note)) or '>'
         out[#out + 1] = part .. "'''" .. output.label .. ":''' <span class=\"gtc-field\" id=\"gtc-field-" .. box .. '_' .. at ..
             '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. box .. ', ' .. attribute(output.formula) ..
-            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. '></span></span>'
+            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. note .. '</span>' .. close
     end
+    if spec.hint then out[#out + 1] = '<div><small>' .. spec.hint .. '</small></div>' end
     out[#out + 1] = '</div>[[Category:Pages using gadget GameCalculator]]'
     return table.concat(out)
+end
+
+-- A declared table's box (its data page's atLevel) as p.atLevel takes it.
+local function declaredBox(box)
+    local outputs = {}
+    for at, output in ipairs(box.outputs) do
+        outputs[#outputs + 1] = { label = output[1], formula = output[2], note = box.notes and box.notes[at] }
+    end
+    -- A box that writes its formulas in words names what it counts in its empty box too.
+    return { name = box.name, label = box.label, min = box.least, outputs = outputs, page = box.page,
+        intro = box.intro, hint = box.hint, placeholder = box.notes and box.label or nil }
+end
+
+-- A declared table with its box: above it, or inside its section box under the
+-- head (inside), where the box's text sits within the border.
+local function withBox(frame, drawn, box)
+    local panel = frame:preprocess(p.atLevel(declaredBox(box)))
+    if box.inside then
+        local open = '<div class="mw-collapsible-content">\n'
+        local at = drawn:find(open, 1, true)
+        if at then
+            local after = at + #open
+            return drawn:sub(1, after - 1) .. '<div class="gt-at-inside">' .. panel .. '</div>\n' .. drawn:sub(after)
+        end
+    end
+    return panel .. drawn
 end
 
 --- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`, written by
@@ -356,8 +396,9 @@ local function bigField(column, cell)
 end
 
 
--- A row's cells with the editors' notes applied, and the note itself.
-local function noted(spec, row)
+-- A row's cells with the editors' notes applied, and the note itself. On a card
+-- (onCard) a note= with no Notes column is left for the card to place.
+local function noted(spec, row, onCard)
     local note = spec.notes and spec.notes.get(spec.name, row.noteKey or row.key) or nil
     if not note then return row.cells, nil end
     local cells, hasNote = {}, false
@@ -371,8 +412,9 @@ local function noted(spec, row)
         if tip and tip ~= '' then cell = (cell or '') .. '{{Tooltip|' .. tip .. '|*}}' end
         cells[column.id] = cell
     end
-    -- note= with no Notes column: under the row's first cell.
-    if not hasNote and note.note and note.note ~= '' and spec.columns[1] then
+    -- note= with no Notes column: under the row's first cell, which on a card
+    -- is its picture, so a card places it itself.
+    if not onCard and not hasNote and note.note and note.note ~= '' and spec.columns[1] then
         local first = spec.columns[1].id
         cells[first] = (cells[first] or '') .. '<div class="gt-note">' .. note.note .. '</div>'
     end
@@ -790,7 +832,14 @@ local function drawUpgrades(frame, spec, role, title, filled)
             if before and before.raw and before.raw ~= '' then
                 out[#out + 1] = '<div class="gt-group">' .. rawText(before.raw) .. '</div>'
             end
-            local cells, note = noted(spec, row)
+            local cells, note = noted(spec, row, true)
+            -- A note= the table has no Notes column for: under the card's text, or its name.
+            local hasNoteColumn = false
+            for _, column in ipairs(spec.columns) do
+                if column.id == 'note' then hasNoteColumn = true end
+            end
+            local cardNote = (note and not hasNoteColumn and note.note and note.note ~= '')
+                and ('<div class="gt-note">' .. note.note .. '</div>') or ''
             local line = row.line or ''
             if note and note.row and note.row ~= '' then line = ' ' .. note.row end
             if levels[row] then
@@ -855,7 +904,9 @@ local function drawUpgrades(frame, spec, role, title, filled)
             local text = ''
             if body ~= '' or #more > 0 then
                 text = '<div class="gt-body' .. hook(spec, bodyId) .. '">' .. (body ~= '' and ('\n' .. body .. '\n') or '') ..
-                    table.concat(more, '') .. '</div>'
+                    table.concat(more, '') .. cardNote .. '</div>'
+            elseif cardNote ~= '' then
+                head = head .. cardNote
             end
             -- A card with no text (gt-bare) is its fields alone, laid out as a grid.
             out[#out + 1] = '<div class="gt-item' .. (text == '' and ' gt-bare' or '') .. '"' .. line .. '>' ..
@@ -1107,6 +1158,8 @@ end
 ---   name, image, count  what its head shows
 ---   collapsed  start closed
 ---   heading    a heading level (2 to 6) to write a real heading above it
+---   lead       { label, value }: a line at the top of its content, the two as
+---              a chip ('Recipe From' and where the recipe comes from)
 function p.sectionStart(spec)
     local id = sectionId(spec, nil, 1)
     local marks = tonumber(spec.heading)
@@ -1117,7 +1170,9 @@ function p.sectionStart(spec)
         (spec.image and spec.image ~= '' and (picture(spec.image, spec.headSize or 32) .. ' ') or '') ..
         '<span>' .. (spec.name or '') .. '</span>' ..
         (spec.count and spec.count ~= '' and ('<small>' .. spec.count .. '</small>') or '') ..
-        '</div><div class="mw-collapsible-content">\n'
+        '</div><div class="mw-collapsible-content">\n' ..
+        (spec.lead and ('<div class="gt-section-lead"><span class="gt-chip"><span class="gt-label">' ..
+            spec.lead.label .. '</span> <span class="gt-value">' .. spec.lead.value .. '</span></span></div>\n') or '')
 end
 
 function p.sectionEnd()
@@ -1167,6 +1222,46 @@ function p.sections(frame, spec)
     return table.concat(out, '\n')
 end
 
+-- The category that loads MediaWiki:Gadget-GameTabs.js on a page.
+local TABS_CATEGORY = '[[Category:Pages with GameTable tabs]]'
+
+--- Panels under a strip of tabs, one shown at a time (MediaWiki:Gadget-GameTabs.js).
+---   tabs  { { name, id, body }, ... }: a tab's id is its anchor, by default
+---         its name's ('Totals' is #Totals); body is any wikitext
+--- Every panel is in the page under its own name. Without the script the
+--- panels read as sections one under another and the strip as links to them;
+--- with it, a hidden panel is still reached by the browser's find, a link to
+--- its id opens it, and "Show all" stacks the panels again.
+local function tabId(tab)
+    return tab.id or mw.uri.anchorEncode(tab.name)
+end
+
+-- The opening of a set of tabs: its styles, its box and the strip of names.
+-- p.tabs and {{Tab Box}} both draw it, so the two cannot drift apart.
+local function tabStrip(frame, tabs)
+    local strip = {}
+    for _, tab in ipairs(tabs) do
+        strip[#strip + 1] = '<span class="gt-tab" data-gt-tab="' .. tabId(tab) .. '">[[#' .. tabId(tab) .. '|' ..
+            tab.name .. ']]</span>'
+    end
+    return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        '<div class="gt-tabs"><div class="gt-tab-strip" role="tablist">' .. table.concat(strip) ..
+        '<span class="gt-tabs-all" role="button" tabindex="0">Show all</span></div>\n'
+end
+
+-- The opening of one panel, under its own name; closed by '</div>'.
+local function tabPanel(tab)
+    return '<div class="gt-tab-panel" id="' .. tabId(tab) .. '"><div class="gt-tab-name">' .. tab.name .. '</div>\n'
+end
+
+function p.tabs(frame, spec)
+    local panels = {}
+    for _, tab in ipairs(spec.tabs) do
+        panels[#panels + 1] = tabPanel(tab) .. (tab.body or '') .. '\n</div>'
+    end
+    return tabStrip(frame, spec.tabs) .. table.concat(panels, '\n') .. '\n</div>' .. TABS_CATEGORY
+end
+
 local function yes(value)
     value = mw.text.trim(tostring(value or '')):lower()
     return value ~= '' and value ~= 'no' and value ~= '0' and value ~= 'false'
@@ -1177,14 +1272,15 @@ local function given(value)
     return value ~= '' and value or nil
 end
 
---- {{Section Box|name=|image=|count=|collapsed=|id=|heading=}} opens a
+--- {{Section Box|name=|image=|count=|collapsed=|id=|heading=|fit=}} opens a
 --- section; {{Section Box/End}} closes it. Whatever sits between is its
---- content.
+--- content. The box is as wide as its content; fit=no gives it the page's width.
 function p.sectionBox(frame)
     local args = frame:getParent().args
     return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         p.sectionStart({ id = given(args.id), name = given(args.name) or given(args[1]), image = given(args.image),
-            count = given(args.count), collapsed = yes(args.collapsed), heading = given(args.heading) })
+            count = given(args.count), collapsed = yes(args.collapsed), heading = given(args.heading),
+            class = (given(args.fit) == nil or yes(args.fit)) and 'gt-section-fit' or nil })
 end
 
 function p.sectionBoxEnd()
@@ -1202,6 +1298,32 @@ function p.sectionPicker(frame)
     end
     return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         p.picker({ groups = groups, size = tonumber(args.size) })
+end
+
+--- {{Tab Box|<name>|<name>|...|id1=|id2=}} opens a set of tabs (p.tabs) and
+--- draws its strip; {{Tab Box/Tab|<name>|id=}} starts each tab's panel, in the
+--- same order; {{Tab Box/End}} closes the set. Whatever sits between is the
+--- panels' content, written as usual (a table keeps its own pipes). A tab's
+--- link is its name (#Totals), or idN where the name repeats on the page; its
+--- {{Tab Box/Tab}} then takes the same id.
+function p.tabBox(frame)
+    local args = frame:getParent().args
+    local tabs = {}
+    for at, name in ipairs(args) do
+        tabs[#tabs + 1] = { name = mw.text.trim(name), id = given(args['id' .. at]) }
+    end
+    -- What sits before the first {{Tab Box/Tab}}: nothing, normally. Each tab
+    -- closes the block before it, so this one gives the first a block to close.
+    return tabStrip(frame, tabs) .. '<div class="gt-tab-lead">'
+end
+
+function p.tabBoxTab(frame)
+    local args = frame:getParent().args
+    return '</div>' .. tabPanel({ name = mw.text.trim(args[1] or ''), id = given(args.id) })
+end
+
+function p.tabBoxEnd()
+    return '\n</div></div>' .. TABS_CATEGORY
 end
 
 -- Declared tables ------------------------------------------------------------
@@ -1429,9 +1551,11 @@ function KINDS.item(value, part, row)
     return (quantity and (quantity .. 'x ') or '') .. '{{ItemDisplay|' .. tostring(value) .. '}}'
 end
 
+-- Fifteen figures by default: seventeen write 1e35 as 9.9999999999999997e+34, which
+-- the coins split into 99s.
 function KINDS.coins(value, part)
     if value == nil then return '&mdash;' end
-    return '{{Coindisplay|' .. string.format((part and part.format) or '%.17g', value) .. '}}'
+    return '{{Coindisplay|' .. string.format((part and part.format) or '%.15g', value) .. '}}'
 end
 
 function KINDS.bits(value)
@@ -1602,6 +1726,29 @@ function KINDS.at_level(value, part, row)
     return p.atLevel({ name = value.name, label = value.label, min = value.least, outputs = outputs })
 end
 
+-- The table being drawn: its data page's values and its at-level box's name,
+-- which a formula cell reads.
+local drawing = { values = {}, box = nil }
+
+--- A cell the table's at-level box drives (col.formula): the formula with each
+--- {name} filled from the row's field of that name, else the table's value, and
+--- {box} the box's field. Until a number is typed it shows the row's own value,
+--- as an amount.
+function KINDS.formula(value, part, row)
+    if value == nil or not drawing.box then return KINDS.amount(value, part) end
+    local box = 'at' .. tostring(drawing.box):gsub('[^%w_]', '_')
+    local formula = tostring(part.formula or ''):gsub('{([%w_]+)}', function(name)
+        if name == 'box' then return box end
+        local given = row[name]
+        if given == nil then given = drawing.values[name] end
+        if type(given) == 'number' then return string.format('%.15g', given) end
+        return given ~= nil and tostring(given) or nil
+    end)
+    local id = box .. '_' .. tostring(part.id or part.field) .. '_' .. tostring(current.key or ''):gsub('[^%w_]', '_')
+    return '<span class="gtc-field" id="gtc-field-' .. id .. '" data-calculator-type="plain" data-calculator-formula="' ..
+        attribute(formula) .. '" data-calculator-format="game">' .. KINDS.amount(value, part) .. '</span>'
+end
+
 function KINDS.costs(_, part, row)
     local today = part.today and drawPart(part.today, row, nil, true) or nil
     local formula = option(part.formula, row)
@@ -1733,6 +1880,7 @@ end
 local defaultNotes
 
 local function drawBoard(frame, name, declared)
+    drawing = { values = declared.values or {}, box = declared.atLevel and declared.atLevel.name }
     local cards, widest = {}, 0
     -- The board's notes, where it declares them: a part reads a card's note, and
     -- a note naming no card is reported under the board.
@@ -1774,13 +1922,7 @@ local function drawBoard(frame, name, declared)
         compact = declared.compact, cards = cards, classes = declared.subjectClasses,
         caption = (caption and caption ~= '') and caption or declared.caption })
     -- A box over the board computing each output at a typed level.
-    if declared.atLevel then
-        local box = declared.atLevel
-        local outputs = {}
-        for _, output in ipairs(box.outputs) do outputs[#outputs + 1] = { label = output[1], formula = output[2] } end
-        out = frame:preprocess(p.atLevel({ name = box.name, label = box.label, min = box.least,
-            outputs = outputs })) .. out
-    end
+    if declared.atLevel then out = withBox(frame, out, declared.atLevel) end
     if notes then
         for _, line in ipairs(notes.problems(name)) do out = out .. '\n' .. line end
     end
@@ -1816,6 +1958,7 @@ end
 -- A declared table drawn from the rows the call keeps; `only` keeps those whose
 -- field `only.field` holds `only.value` too (one tab or section of the table).
 local function drawDeclared(frame, args, name, declared, only)
+    drawing = { values = declared.values or {}, box = declared.atLevel and declared.atLevel.name }
     local allRows = expandedRows(declared)
     local function keep(row, filters)
         return kept_row(row, args, declared.range, filters) and (not only or row[only.field] == only.value)
@@ -2053,13 +2196,7 @@ local function drawDeclared(frame, args, name, declared, only)
     end
     local intro = around(declared.intro)
     if intro then drawn = frame:preprocess(intro) .. (declared.around_sep or '\n') .. drawn end
-    if declared.atLevel then
-        local box = declared.atLevel
-        local outputs = {}
-        for _, output in ipairs(box.outputs) do outputs[#outputs + 1] = { label = output[1], formula = output[2] } end
-        drawn = frame:preprocess(p.atLevel({ name = box.name, label = box.label, min = box.least,
-            outputs = outputs })) .. drawn
-    end
+    if declared.atLevel then drawn = withBox(frame, drawn, declared.atLevel) end
     if declared.pageInput then
         local input = declared.pageInput
         drawn = p.pageInput({ name = input.name, label = input.label, min = input.least, max = input.most }) .. drawn

@@ -28,6 +28,11 @@ class SailingArtifact(Model):
     verisimilitude_bonus: DisplayText | None = column(15, late=True, default=None)
     verisimilitude_bonus_qty: Numeric | None = column(16, late=True, default=None)
 
+    #: The most the main bonus adds, where a rule reads it through ``min``
+    #: (the ``sailing_artifact_caps`` code fact); None where none caps it. Set
+    #: by the repository.
+    main_cap: Numeric | None = None
+
     class Meta:
         width = 15
         match_on = "name"

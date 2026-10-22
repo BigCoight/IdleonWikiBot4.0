@@ -12,7 +12,9 @@
   currency it is paid in: the next level's at ``L`` (``costFormula``) and
   every level's to the most. The most is the base and every source that
   raises it at its most (``max_levels``, :mod:`core.wiki.max_levels`); a
-  source with no top leaves the most, and the total, empty.
+  source with no top leaves the most, and the total, empty. A blessing the game
+  scales by the character's own efficiency is drawn at the factor's low bound,
+  with a generated note (``blessingNote``, :func:`core.bonuses.text_effect.scaled`).
 - **God Ranks** (`GodRankTermRepo`): every bonus a rule scales by God Rank, in
   the code's order. Each is named through the bonus flow (``grant_entries``:
   its name, system, page and the game's text); one the flow names nowhere (a
@@ -30,10 +32,13 @@ from __future__ import annotations
 import functools
 from typing import Any
 
+from idleonwikibot.core.bonuses.text_effect import scaled
 from idleonwikibot.core.wiki.cost_formula import geometric
+from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.max_levels import OWNED, max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
@@ -127,14 +132,15 @@ class Divinity(Subject):
         "gods",
         key="name",
         fields=("granted_major", "granted_passive", "passive_curve", "granted_passive_max",
-                "blessing_max_level", "blessing_bonus", "blessing_curve", "cost_formula", "cost_format", "cost_unit",
-                "total_cost", "blessing_currency"),
+                "blessing_max_level", "blessing_bonus", "blessing_curve", "blessing_note", "cost_formula", "cost_format",
+                "cost_unit", "total_cost", "blessing_currency"),
         files={"name_file": "Divine Name- {god_file}.png"},
     )
     blessings = Table(
         "gods",
         key="name",
-        fields=("blessing_max_level", "blessing_bonus", "blessing_curve", "cost_formula", "cost_format", "cost_unit", "total_cost", "blessing_currency"),
+        fields=("blessing_max_level", "blessing_bonus", "blessing_curve", "blessing_note", "cost_formula", "cost_format",
+                "cost_unit", "total_cost", "blessing_currency"),
         files={"name_file": "Divine Name- {god_file}.png"},
     )
 
@@ -147,6 +153,20 @@ class Divinity(Subject):
 
     def god_file(self, one: DivinityGod) -> str:
         return GOD_FILES.get(said(one.name), said(one.name))
+
+    def blessing_curve(self, one: DivinityGod) -> LevelCurve | None:
+        """The blessing a level as the code applies it: a scaled one at its factor's low bound."""
+        if one.blessing_scale_low is None:
+            return one.blessing_curve
+        return LevelCurve.per_level(float(one.blessing_per_level) * float(one.blessing_scale_low))
+
+    @functools.cached_property
+    def _blessing_notes(self) -> dict[str, str]:
+        return {found.key: mismatch_note(found) for found in scaled(self.gods())}
+
+    def blessing_note(self, one: DivinityGod) -> str | None:
+        """What the game's text and table do not say about the blessing; None where they say it all."""
+        return self._blessing_notes.get(str(one.name))
 
     def cost_formula(self, one: DivinityGod) -> str:
         """The next blessing level's price at level ``L``: ``baseCost × increment^L``."""

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.places import Place
 
 
@@ -14,6 +15,11 @@ class AnvilProductionRepo(Repository[AnvilProduce]):
     sections = ("AnvilProductionInfo",)
     place = Place("Anvil")
     names_from = NameSource.ITEM
+
+    def is_placeholder(self, key: str, value: AnvilProduce) -> bool:
+        """Padding here is named by its item: the slots past the last product make
+        an item the game names ``Filler``, at level 999."""
+        return is_placeholder(str(value.display_name or "")) or is_placeholder(key)
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

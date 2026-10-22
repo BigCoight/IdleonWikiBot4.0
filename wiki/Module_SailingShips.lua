@@ -147,6 +147,7 @@ layout.artifacts = {
                     },
                 },
             },
+            under = { { kind = 'plain', field = 'effectNote', small = true, italic = true } },
         },
         {
             kind = 'spread',

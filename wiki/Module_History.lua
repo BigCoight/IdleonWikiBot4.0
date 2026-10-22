@@ -168,16 +168,30 @@ function p.history(frame)
 	end
 	local root = mw.html.create('div'):addClass('cl-page cl-history')
 	local first = true
-	-- A page whose whole History does not fit under the include cap draws its
-	-- newest build and links its History subpage, which draws every build.
+	-- A system's own page draws each table's latest change and links its History
+	-- subpage, which draws every build; an entity's page draws every build.
 	local here = mw.title.getCurrentTitle()
-	local short = entry.subpage and (here.text == title or here.subpageText == title)
+	local latest = kind == 'system' and (here.text == title or here.subpageText == title)
 	local held = false
+	if latest then
+		local seen, kept = {}, {}
+		for _, build in ipairs(index.builds) do
+			for _, one in ipairs(by_build[build] or {}) do
+				local key = one.system .. '|' .. one.table.table
+				if seen[key] then
+					held = true
+				else
+					seen[key] = true
+					kept[build] = kept[build] or {}
+					table.insert(kept[build], one)
+				end
+			end
+		end
+		by_build = kept
+	end
 	for _, build in ipairs(index.builds) do
 		local found = by_build[build]
-		if found and short and not first then
-			held = true
-		elseif found then
+		if found then
 			local new, changed, removed = 0, 0, 0
 			for _, one in ipairs(found) do
 				new, changed, removed = new + count(one.table.new), changed + count(one.table.changed), removed + count(one.table.removed)

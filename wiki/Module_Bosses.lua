@@ -238,7 +238,7 @@ end
 function p.infobox(frame)
     local boss, page = bossOf(arguments(frame))
     if not boss then return failure('No boss in Module:Bosses/data.json has the article "' .. page .. '".') end
-    local out = { '<infobox><title><default>' .. boss.page .. '</default></title>' }
+    local out = { '<templatestyles src="Template:Infobox/styles.css" /><infobox><title><default>' .. boss.page .. '</default></title>' }
     local many = #boss.difficulties > 1
     if many then out[#out + 1] = '<panel>' end
     for index, difficulty in ipairs(boss.difficulties) do

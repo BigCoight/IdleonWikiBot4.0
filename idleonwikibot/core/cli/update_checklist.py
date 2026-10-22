@@ -259,9 +259,13 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     no longer fit."""
     from idleonwikibot.repos.base import Loader
     from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+    from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
+    from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
-    stats = Loader.for_version(Version(found.label, args.sections_root)).get(StatBonusRepo).as_list
-    found_now = text_effect.review(stats)
+    loader = Loader.for_version(Version(found.label, args.sections_root))
+    others = (text_effect.capped(loader.get(SailingArtifactRepo).as_list)
+              + text_effect.scaled(loader.get(DivinityGodRepo).as_list))
+    found_now = text_effect.review(loader.get(StatBonusRepo).as_list, others)
     found.text_effect = [one.render() for one in found_now.open]
     found.text_effect += [f"stale verdict: {one.repository} {one.key}" for one in found_now.stale]
 
