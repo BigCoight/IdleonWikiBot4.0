@@ -16,6 +16,8 @@ The maintainer, 2026-10-22, after the 1.24 update day: "one command that gets th
 - A worktree run against main's archive names the build by hash (`exported/6a2fb3bbae93/`): `Archive.versions` reads `overrides/archive/versions.toml` only when the root is `ARCHIVE_ROOT`, and `<root>/versions.toml` otherwise.
 - The first changelog compared "at the time" artefacts, so changes in our own reading showed as game changes; a changelog for people compares both builds re-derived with today's code.
 
+Read [`context/updates/1.24.md`](../context/updates/1.24.md) too: its "What was missed" and "Next time" lists are steps this command takes over (the install on the new build before `server fetch`, facts re-read after a merge of main, the checklist reading the current export, a duplicate item name, `--upload` naming the other-build pages it skips).
+
 ## The work
 
 - One command (extend `update`, or a new name: ask) that, for the newest Steam build or a named one:
