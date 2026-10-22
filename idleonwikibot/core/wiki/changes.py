@@ -44,6 +44,7 @@ from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import numbers, template
 from idleonwikibot.repos import overrides
+from idleonwikibot.repos.combined import source_names
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
 
@@ -543,7 +544,7 @@ def unpublished() -> frozenset[str]:
     Raises:
         KeyError: If the file names a repository that does not exist.
     """
-    excluded = overrides.unpublished_repositories()
+    excluded = overrides.unpublished_repositories() | source_names()
     known = {repo.__name__ for repo in all_repositories()}
     unknown = excluded - known
     if unknown:

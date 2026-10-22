@@ -72,7 +72,7 @@ picture = "{displayName} Idle.gif"
 [VaultUpgradeRepo]
 picture = "Upgrade Vault {name}.png"
 
-[ArcadeBonusRepo]
+[ArcadeBonus]
 asset = "PachiShopICON{#i}"
 picture = "Gold Ball Shop {#n}.png"
 

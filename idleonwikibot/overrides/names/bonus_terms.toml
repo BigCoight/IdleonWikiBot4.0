@@ -224,7 +224,7 @@ evidence = "AchieveStatus(37) indexes RegAchieves' rows (logic_ids); filler rows
 [[source]]
 call = "ArcadeBonus"
 key = 0
-repository = "ArcadeBonusRepo"
+repository = "ArcadeBonus"
 match = "#position"
 text = "effect"
 evidence = "ArcadeBonus(19) indexes ArcadeShopInfo's rows (logic_ids)."

@@ -19,7 +19,7 @@
 # WRITTEN BY CODE: no. A person judges each entry from the game's code.
 
 [[row]]
-repository = "ArcadeBonusRepo"
+repository = "ArcadeBonus"
 key = "Bonus 45"
 kind = "not applied"
 text = "+{% Burger"

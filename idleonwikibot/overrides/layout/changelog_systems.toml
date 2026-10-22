@@ -44,9 +44,6 @@ hide = ["Index", "Bonus key"]
 [readable.AlchemyLiquidShopCostRepo]
 name = "{name}, purchase {purchase}"
 
-[readable.ArcadeBonusCostRepo]
-name = "Bonus {index}"
-
 [readable.BreedingArenaBonusRepo]
 name = "Rank {rank}"
 

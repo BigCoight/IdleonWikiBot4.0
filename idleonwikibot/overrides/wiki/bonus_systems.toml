@@ -173,7 +173,7 @@ page = "Upgrade Vault"
 curve = "bonusCurve"
 
 [[system]]
-repository = "ArcadeBonusRepo"
+repository = "ArcadeBonus"
 page = "Arcade"
 name = "Arcade Bonus"
 curve = "bonusCurve"

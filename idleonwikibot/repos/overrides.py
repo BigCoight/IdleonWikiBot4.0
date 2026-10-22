@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from functools import cache, lru_cache
 from pathlib import Path
@@ -1432,6 +1432,14 @@ def bonus_fields() -> dict[tuple[str, str], BonusField]:
     for entry in load("bonus_fields").get("field", []):
         field = _bonus_field(entry)
         found[field.repository, field.path] = field
+    from idleonwikibot.repos.combined import combined_repositories
+
+    # A combined repository's fields are its sources', judged once there.
+    for combined in combined_repositories():
+        sources = {source.__name__ for source in combined.sources()}
+        for (repository, path), field in list(found.items()):
+            if repository in sources:
+                found.setdefault((combined.__name__, path), replace(field, repository=combined.__name__))
     return found
 
 
