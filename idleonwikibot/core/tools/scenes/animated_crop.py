@@ -117,13 +117,13 @@ def cuts() -> list[Cut]:
     return found
 
 
-def map_names(label: str) -> dict[str, str]:
+def map_names(label: str, sections_root: Path | None = None) -> dict[str, str]:
     """Each map's name in the game, by its scene name, for the build ``label``."""
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.repos.misc.map_repo import MapRepo
     from idleonwikibot.repos.version import Version
 
-    return {str(one.internal_name): str(one.name) for one in Source.for_version(Version(label)).repo(MapRepo).as_list}
+    return {str(one.internal_name): str(one.name) for one in Source.for_version(Version(label) if sections_root is None else Version(label, sections_root)).repo(MapRepo).as_list}
 
 
 def cut(loaded: Loaded, found: Map, one: Cut, rules: FrameRules | None) -> tuple[list[Image.Image], list[int]]:
@@ -178,13 +178,18 @@ def _drawn_box(frames: list[tuple[Image.Image, tuple[int, int]]]) -> tuple[int, 
     return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
-def export_version_cuts(archive: Archive, entry: VersionEntry, destination: Path) -> CutExport:
-    """Write every cut of one build under ``destination`` (the build's export root)."""
+def export_version_cuts(
+    archive: Archive, entry: VersionEntry, destination: Path, sections_root: Path | None = None
+) -> CutExport:
+    """Write every cut of one build under ``destination`` (the build's export root).
+
+    ``sections_root`` is where the build's sections are; the project's own by default.
+    """
     wanted = cuts()
     loaded = load_maps(archive, entry, sorted({one.map for one in wanted}))
     rules, refused = frame_rules(loaded.source)
     by_name = {found.name: found for found in loaded.maps}
-    names = map_names(entry.label) if any(not one.file for one in wanted) else {}
+    names = map_names(entry.label, sections_root) if any(not one.file for one in wanted) else {}
     result = CutExport(root=destination / FOLDER, rules_refused=refused)
     result.root.mkdir(parents=True, exist_ok=True)
     for one in wanted:

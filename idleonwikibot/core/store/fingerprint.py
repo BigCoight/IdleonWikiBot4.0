@@ -24,6 +24,10 @@ from idleonwikibot import paths
 #: the command line and the subject modules. Editing them leaves the data alone.
 NOT_AN_INPUT = ("core/cli", "core/app", "core/wiki", "core/server", "subjects")
 
+#: Files that order the build steps and build nothing: the update's step list
+#: and the engine running it. Editing them leaves every step's output alone.
+NOT_AN_INPUT_FILES = ("core/store/update.py", "core/store/steps.py")
+
 _files: dict[tuple[str, int, int], str] = {}
 _code: dict[tuple[Path, tuple[str, ...]], str] = {}
 
@@ -82,6 +86,8 @@ def code_digest(root: Path | None = None, only: tuple[str, ...] = ()) -> str:
             for name in sorted(names):
                 relative = f"{here}/{name}"
                 if only and not any(_under(relative, one) for one in only):
+                    continue
+                if not only and relative.removeprefix("./") in NOT_AN_INPUT_FILES:
                     continue
                 whole.update(relative.encode())
                 whole.update(digest_file(Path(folder) / name).encode())

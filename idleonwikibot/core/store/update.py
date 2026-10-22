@@ -449,7 +449,7 @@ def _archive(build: Build) -> str:
 
 def _images(build: Build) -> str:
     command("images", "--version", build.label, *build.roots(sections=False))
-    command("sprites", "--version", build.label, *build.roots(sections=False))
+    command("sprites", "--version", build.label, *build.roots())
     return ""
 
 

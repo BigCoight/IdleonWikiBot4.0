@@ -22,7 +22,12 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
+from idleonwikibot.core.cli.common import (
+    add_archive_root,
+    add_common,
+    add_exported_root,
+    fail,
+)
 from idleonwikibot.core.cli.progress import counter
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.extract.manifest import read_manifest
@@ -77,6 +82,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     add_exported_root(sprites)
     add_archive_root(sprites)
+    add_common(sprites)
     sprites.set_defaults(handler=run)
 
 
@@ -150,7 +156,7 @@ def run(args: argparse.Namespace) -> int:
     except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
         return fail(error)
     print(f"coins -> {coins}")
-    cuts = export_version_cuts(archive, version.entry, args.exported_root / args.version)
+    cuts = export_version_cuts(archive, version.entry, args.exported_root / args.version, args.sections_root)
     print(cuts.render())
     doubled = export_doubled(args.exported_root / args.version, args.version)
     print(f"{len(doubled)} pictures written at twice their size")
