@@ -257,3 +257,14 @@ def test_the_history_holds_every_period_of_both_series(v122: Version) -> None:
     assert started[-12:-9] == ["2025-11-06", "2025-11-23", "2025-11-29"]
     assert len(specials.require("1.00").offers) == 5
     assert len(specials.require("1.22").offers) == 8
+
+
+def test_a_period_is_dated_on_us_pacific_time() -> None:
+    from datetime import UTC, datetime
+
+    from idleonwikibot.repos.misc.limited_specials_history_repo import _day
+
+    assert _day(datetime(2026, 10, 22, 3, 19, tzinfo=UTC)) == "2026-10-21"  # daylight time, UTC-7
+    assert _day(datetime(2026, 10, 16, 17, 6, tzinfo=UTC)) == "2026-10-16"
+    assert _day(datetime(2026, 12, 1, 7, 59, tzinfo=UTC)) == "2026-11-30"  # standard time, UTC-8
+    assert _day(datetime(2026, 12, 1, 8, 0, tzinfo=UTC)) == "2026-12-01"

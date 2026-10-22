@@ -89,6 +89,8 @@ def _periods(source: Source) -> list[dict[str, Any]]:
 
 #: The wiki's banner picture of each period, by the period's first build.
 BANNERS = {
+    "1.24": "Gem Shop Limited Special 2026-10-21.png",
+    "1.23": "Gem Shop Limited Special 2026-10-16.png",
     "1.22": "Gem Shop Limited Special 2026-09-18.png",
     "1.20": "Gem Shop Limited Special 2026-08-25.png",
     "1.19": "Gem Shop Limited Special 2026-06-21.png",
