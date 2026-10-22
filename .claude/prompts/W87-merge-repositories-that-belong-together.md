@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** Start it in a fresh session. |
+| **Status** | **Ready.** Start it in a fresh session; runs beside the 1.24 update. |
 
 **Why this model.** Opus: deciding which repositories are one thing is judgement over about 490 repositories, and every reader moves with no data lost across every archived build.
 
@@ -47,6 +47,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
          git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W87 ../wt-W87 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
+   The 1.24 update runs beside you on `task-update-1.24` and edits
+   `repos/base.py`, the event box drop, tiny cog and jelly repositories.
+   Merge main into your branch once it lands; touch those files last.
 
 5. EXECUTE to `.claude/standards/coding_style.md`.
    - The interpreter is the main checkout's:
