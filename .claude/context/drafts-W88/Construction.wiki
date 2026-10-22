@@ -52,7 +52,7 @@ The Refinery is where Refinery Salts are produced. Salts are used in Constructio
 {{#invoke:Construction|refineryRanks}}
 20★ is '''not the max rank'''.
 
-The power cap for each salt type stops increasing at 1,000,000 (22★), but the power per cycle continues to increase. This means that from rank 23★ onwards, it will take less and less time to rank up a salt. Power per cycle is capped at 250,000, this is achieved at rank 14200★ or 8332★ (if the [[Pets#tabber-Exclusive|Panda]] pet is acquired).
+The power cap for each salt type stops increasing at 1,000,000 (22★), but the power per cycle continues to increase. This means that from rank 23★ onwards, it will take less and less time to rank up a salt. Power per cycle is capped at 250,000, this is achieved at rank 14200★ or 8332★ (if the [[Pets#Exclusive|Panda]] pet is acquired).
 
 <pre>Power = MIN(250000, FLOOR(Rank ^ 1.3) * (1 + Panda_Pet_Owned))
 Cost  = FLOOR(Rank ^ 1.5)</pre>

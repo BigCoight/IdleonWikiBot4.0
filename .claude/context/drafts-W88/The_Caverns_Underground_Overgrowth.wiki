@@ -144,6 +144,6 @@ There are 3 uses for Torches:
 ** Costs 25% of your current Torches, minimum cost of 5
 * Amplify: +5% Faster Golem Respawn per level, only works actively.
 
-<p>Similar to the [[The_Caverns/Glowshroom_Tunnels#tabber-The_Gloomie_Grotto|Gloomie Grotto]], most active respawn class talents do not work in this cavern. The {{ClassIcon|Siege Breaker|yes}} [[Siege_Breaker#Pirate_Flag|Pirate Flag]] and Plunderous mob mechanic does work and is often used to farm kills and cards.<br>
+<p>Similar to the [[The_Caverns/Glowshroom_Tunnels#The_Gloomie_Grotto|Gloomie Grotto]], most active respawn class talents do not work in this cavern. The {{ClassIcon|Siege Breaker|yes}} [[Siege_Breaker#Pirate_Flag|Pirate Flag]] and Plunderous mob mechanic does work and is often used to farm kills and cards.<br>
 This is the only source of the {{ItemDisplay|Dragon Warrior Statue|24px}} and is best farmed for AFK.
 {{Tab Box/End}}

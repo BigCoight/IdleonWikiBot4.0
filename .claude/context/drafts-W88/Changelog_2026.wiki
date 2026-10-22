@@ -1,0 +1,545 @@
+{{DetChangeLinksBox|1.05|1.06|1.07|1.09|1.10|1.11|1.12|1.13|1.14|1.15|1.16|1.17|1.18|1.19|1.20|1.20d|1.21|1.22}}
+
+[[Category:Changelog]]
+{{Toggle|image=|ext=|title=v1.22 - Jelly Operator (September 19, 2026)|collapsed=}}
+====New Content====
+* New research game - Jelly Operator! Unlocked via Research Grid [H3]
+* As the role of Jelly Operator, it's your job to form a team of Cells in order to remove obstructions from your Jelly Patients!
+* Unlock 8 cell types and buy 37 different upgrades with Bloodcells earned during your operations!
+* There's currently 72 obstructions to remove, with each one giving a Bonus that affects the rest of IdleOn!
+* New Research Grid upgrade: [F3]
+* New Research Grid upgrade: [G3]
+* New Gaming Pallete Bonus - Mossy Green
+* New Atom - unlocked from one of the obstruction bonuses in Jelly Operator
+* New Tome Metric - Successful Jelly Operations, worth 800 PTS at max
+* New sushi, meaning there are now 64 unique pieces of sushi
+* Season 5 of The Grand Tournament starts later today! Season 4 rewards have been given out.
+* Brand new CHAMPION PET - Bronze, Silver, and Gold Earls!
+* New pet types added to Pet Mart+
+* New Limited Time Gemshop section, make sure to claim the freebie! 
+====Quality Stuff====
+* Added the stones to the middle of the summoning upgrade board. Visually fulfilling!
+====Balance Changes====
+* Sushi Combo Highscores reset due to the following balance change below.
+* Salt Shaker no longer counts for Sushi Combo. While I intended it to be a fun, small part of building a combo, I've come to realize that due to its large potential effect on combo, it incentivizes purposefully avoiding proper interaction with sushi in order to build up a massive stockpile. This removes what I believe to be the more fun and strategic way to build your best ever combo, which is through real combining and not spamclicking salt.
+====Bug Fixed====
+* Fixed Royal Guardian's "Commander Rank" - it now correctly gives a new unit every rank (Worker, then Trader, then Guard, then Surveyor) from rank 1 onward, as youd' expect. Before, it only gave units when you reached rank 4 onward. Rank EXP required to rank up increased slightly (retroactively applies to all players, so people with higher ranks are not arbitrarily ahead) 
+* Completely fixed the lag that happens when gaining huge Summoning EXP (those white orbs)
+* Completely fixed the lag that happens when opening the Summoning Upgrade menu
+* Fixed a negative novadust bug that was affecting the tippy top of endgamers
+* Fixed a bug where crystal mob spawn chance multiplier from cards got mixed up with other additive bonuses
+* Fixed a bug where Marble Drop Chance for Royal Guardian became lower after 100 drops in certain cases
+</div></div>
+
+
+
+{{Toggle|image=|ext=|title=v1.21 - W7 Taskmaster (September 5, 2026)|collapsed=y}}
+====New Content====
+* World 7 Tasks are here! Unlock them via Wavey Wayne in the top-left corner of the W7 town!
+* 4 Tasks to complete 10 times each to earn merits.
+* 5 Merit Shop upgrades to buy
+* New Sushi Upgrade COMBO METER added to early game (found toward the top of the upgrade list) -  rack up hits by combining sushi (including heat of the east wind) using only the sushi on board, cooking new sushi breaks the combo! Earn a perma bucks multi based on your best ever combo!
+====Quality Stuff====
+* Added a new Advanced Feature, found within Options: "Hide Item Pickup Status" - enable this to help game performance whenever you dont care about the word popups that appear in the bottom-left corner when looting items or gaining exp!
+* Added Auto Play to the Event Game! It will play with the same strategy I used to simulate odds.
+* FULL extended Patch Notes are now in-game, every update forever! Find them within the Menu button. I will continue posting them on discord, but more for Archival reasons.
+====Balance Changes====
+* Pet Tokens spent on Tournament Champion pets are refunded, now and forever, just like they are with Glunko Supreme. Just like with Pet Token refunds for pets you buy or trade for, this refund occurs when you visit the Pet Park map via Doggy!
+* Made some endgame visual adjustments for Spelunking to help with game performance for some users.
+* The spelunking upgrade "Ambery Supply Swap" was changed from 25x amber & 20x less amber drops -> 15x amber & 10x less amber drops. I will continue to adjust this upgrade until it is strictly beneficial to have, in case this change doesn't quite do such.
+====Bug Fixed====
+* Fixed the new "Emulsion" system that gave Statue EXP when creating Zenith Clusters from disappearing your emulsion gains sometimes.
+* Fixed the 3rd Outpust upgrade (Greater Education, boosts Rank EXP gain) to give its full bonus.
+* Fixed Research K5 upgrade to specify it only affects all OG masterclasses - Deathbringer, Windwalker, Arcane Cultist
+* Fixed a graphical error with Bubba Megaflesh, where it was too low on the screen and overlapping with bubba's speech bubble
+* Fixed issue regarding Pig+ taking teleports away
+</div></div>
+
+
+{{Toggle|image=|ext=|title=v1.20d - Cropfall Event(August 26, 2026)|collapsed=y}}
+====New Content====
+* Cropfall Event is LIVE - collect Baskets from defeating any monster, and open them for Event Cards, Nametags, gems, time candy, and hats!
+* Singed Cards - click the King Card in World 1 town (above the town shop) to play and win! The main prize is Cosmic Balls, which are spent in the Arcade to boost max level Gold Ball Shop upgrades to 2x their bonus! The Jackpot Prize is the Singed Nametag which packs a huge Damage multiplier!
+* You earn +1 FREE Event Play every day once you collect all 50 daily baskets from mobs. 
+* You can also earn FREE Event Plays by leaving IdleOn open instead of closing it! You can see how much time left for your next free play by looking in the bottom-left corner of the Event Game Page. 
+* 5 New collection items in the EVENT SHOP - talk to Bort the Cornstalk in World 1 town. Those stars are Event Points, and you earn them by playing Singed Cards!
+* New Map - Ancient Fissure! Home of the new toughest mob in IdleOn, the Ancientfish! 
+* New Dancing Coral upgrade - unlocked with Aegean Coral dropped by the new Ancientfish mob 
+====Quality Stuff====
+* Everyone gets +16 filter slots, including YOU!
+====Balance Changes====
+* Buffed the Eternal Hunter pack to give more Filter Slots, from 24 - > 32
+* Lowered the Orb Kills needed to become a Royal Guardian from 600 -> 250
+* Sand resources in World 2 for Royal Guardian had their max capacity raised by 2x and 5x
+* Moved "Resource Grades" from Shelf #23 -> Shelf #22, this is arguably the most important upgrade in the Royal Armory!
+* Lowered the cost of all Armory Upgrades by 10-30%
+* Changed "Mighty Militia" upgrade in the Royal Armory to cost W1 cloud resources, not W2 sand resources.
+* Lowered the Total Upgrades required to unlock shelves #20 ~ #44 in the Royal Armory
+* Lowered the bonus per upgrade of "Solo Militia Status" from 5% -> 4%
+====Bug Fixed====
+* Fixed a timing bug for Death Bringer's "Annihilation" task, wherein you must kill enough mobs within 60 seconds, it would often not give you the full 60 seconds. 
+* Fixed the incorrect names on the new chat-ring Guild Seasonal rewards
+* Fixed the issue wherein Warbound Politics talent was giving the bonuses of Aesthetic Politics talent. They now both do exactly as they say.
+* Fixed an issue regarding 80% MC cost reduct for the first few upgrades daily was permanent for RG
+* Fixed the Bonus Info display for Sushi going off-screen for the new sushi tiers
+* Fixed a bug where Royal Guardian's "regal mobs" could spawn in funky places!
+* Fixed a bug where the Resource Replenish wasn't giving its +% collection rate. Adjusted the amount display to be +1% per level instead of +5% per level, but it was giving +0% per level so like erm actually thats technically an infinitely strong buff
+* Fixed a bug where Outpost Glorification (via Lil Orbies shop) was not granting it's 2x Rank Exp bonus fully.
+* Fixed a bug where Hivemind+ pet wasn't giving its 2 prisma bubbles - this is fixed, and will apply to previous owners and future owners alike!
+====Info Dump====
+* You get ~2.31 Event Points per play on average from the Singed Cards event game. Obviously sometimes you get 1, sometimes you get 10, but if you played it 100 times you can expect 231 Event Points. I post the average every event, so you can know just how juicy the odds are!
+* Odds shown for the event game are based on semi-optimal play (Choosing Higher for 2-8 value cards, and Lower for 9-A value cards). This means if you truly play optimally -- which means taking into consideration which cards are left -- you can theoretically do BETTER than the posted odds!
+* Skeleton keys give 2200 gold balls on average when landing on the Gold Ball drop table, mainly because of the HUGE 64,000 balls top prize. That's a Mean, not a Median, your middle school math teacher was right, you WILL use this in real life. IdleOn is real life. Cease your contact with grass, stay inside.
+* You are more likely to get Verminous before pity than you are to hit pity, just like for all previous Spectacular Pets!
+* Verminous' bonus is +10,000% Gold Food bonus (and 1.50x Gold Food bonus). Seems like a lot, but many endgame players have over 80,000% Gold Food bonus, so this is just a small catch-up bonus for non-endgamers who need it. The 1.50x is there for endgamers who don't need +10K%
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.20 - Royal Guardian (August 26, 2026)|collapsed=y}}
+====New Content====
+* NEW MASTERCLASS - ROYAL GUARDIAN!
+* Expand the royal kingdom across IdleOn, building Outposts in each world as you recruit workers, traders, milia and other units. It's your job to organize them for max efficiency by deciding collection routes, min-maxing outpost specialty ranks, and continuing expansion until your empire has a foot in each and every map!
+* Spend your kingdom's resources on 70 unique upgrades at the Royal Armory! There are a handful of bonuses that affect IdleOn in massive ways outside of your kingdom, but most of them directly boost your abilities as Commander of the King's Legion.
+* Unlock and upgrade various ROYAL STATUES! These are mega-versions of regular statues, which each give OP multiplicative bonuses to important stats like EXP and Drop Rate.
+* Unlock Statue Flair, and boost your regular statue gains by collecting marble!
+* IMPORTANT: Royal Guardian has his own talent pts, and can't use "All talent LV" bonuses nor Super Talents until they are unlocked in the lower shelves of the Royal Armory!
+* Turn your Orb of Rememberance into an ORB OF VERISIMILITUDE, which gets super-boosted by killing Regal Mobs and can drop Lil Orblets!
+* Lil Orblets shop added, accessed via the Royal Guardian Talent of the same name! Spend your Lil' Orblets dropped by the Orb of Verisimilitude on permanent bonuses, including a way to automate the leveling up of your Statues!
+* New Miniboss - Verminous! Find them in large swarms beneath the floor of the Royal Castle, but don't expect to kill many early on...
+* New spelunking cavern - Exiled Throne! It's filled with 15 new discoveries to make, 10 new possible Grand Discoveries, and of course a new powerful LORE BONUS by defeating Esquire Morose found on Depth 130!
+* 15 new Spelunking Shop upgrades, including the new MANIC MODE spelunking gameplay mechanic!
+* Legendary rarity Dungeon Pants are now finally able to be unlocked, after being added to the game... uh... just 57 months ago.
+* New Research Grid [L3] 
+* 1 new Zenith Market upgrade
+* 4 new Sushi tiers - the max sushi tier is now 63
+* Don't tell the non-reader normies, but I also snuck in +1 PET TOKEN for everyone! Well, currently it only hits accounts on PC, but it will of course come to Android and iOS in the next update! I'll clarify more next update, but simply put everyone who plays IdleOn in the next few weeks will be hooked up fr
+* The giant doodlefish has 1 more piece of advice for you, so long as you're willing to pay
+* 1 new Alchemy Bubble, that being the 34th Orange Bubble
+* 3 new Tome metrics to get PTS on
+
+* New feature - PET RAIDS!
+* Raids are PvE pet battles added to The Grand Tournament! Every day, your team will face off against a preset raid -- not against other players! Whenever you win, you have a chance to win a pet... or even MULTIPLE pets!
+* Raids have 3 difficulties - Beginner, Veteran, and Nightmare - but must be unlocked one-by-one.
+* Participating in a raid for the first time will reward you with a Tournament Background, yours to keep forever! You can change which background you use via the "Rewards" button in the top-left of the lobby, same place you get your Season Rewards.
+* The top of EACH Raid Leaderboard (which are based on the number of pets you had left alive after a successful raid) will be awarded with a BIG CHARACTER - the same one that the Major Champion & Gold Division Winner receive! This increases the total number of big characters awarded each season from 2 -> 5!
+* Registering for a raid for the first time awards with that raid's PET PARK THEME! You can change which theme you're using from within the "rewards" section of the Tournament... you know, the button in the top-left. This affects both the Pet Park itself, as well as the background within the tournament/raids that your pets fight from!
+* Let me say that again - YOU GET A FREE THEME, win or lose, just by registering once! So every time there's a new raid in season, make sure to register at least once to claim it before its gone forever!
+* The weekly "Free Pet" chance is now daily. FOREVER. Remember, this applies for the Legacy pet pulls too, which you can access from the bronze "Legacy" button in the top-left of the place you claim your free pet from!
+* Pet Mart+ added as an option once you have all Pet Mart pets. There are currently just 19 upgraded pets available, with each day bringing a new rotation of 5. For a full list of all 19 pets, and their "new" bonuses, see INFO DUMP at the bottom of patch notes! 
+* Important Note: if you upgrade a pet that is tradeable, it STAYS tradeable! The game will always upgrade a tradeable version over an untradeable one. For example, if you're upgrading a Green Slime, and you own a tradeable AND an untradeable slime, it will upgrade the tradeable one! 
+====Quality Stuff====
+* The World Map interface has a new wooden vibe, much fancier overall.
+* Changed the font used to display your Name in most places, allowing you to see capitalization.
+* You can now view all available Gemshop Packs by using the up/down arrows! This way you can always find the packs that suit you best from every new rotation of packs.
+* Miniboss Killcounts for Death Note are now accurately displayed within that minibosses' Card Display. Minibosses killcounts within Cards section used to just display as 0 no matter what.
+* Crystal mobs will never spawn during Void Trial runs on your Vman. Neither the guaranteed ones nor the normal ones.
+* The Divine Knight's orb now "follows" you between maps, similar to Siege Breaker's Pirate Flag, meaning you don't need to wait for the Cooldown to respawn the orb when swapping maps!
+====Balance Changes====
+* Pet Bonus Tokens spent on Glunko Supreme will be refunded now and in the future, simply because that pet gives no bonus.
+* Event-Spawns, like Valenslimes from Lovey Dovey Letters for example, no longer count toward the Orb of Rememberance for Divine Knights.
+* Blood Berserker's Inner Voice requires defeating 25 unique monsters instead of 92 in order to unlock their Death Bringer Masterclass
+* 6 O'Clock Crystals Legend Talent: changed from 21x -> 4x Daily Guaranteed Crystal Mobs
+* Raised the max Dungeon Rank to 90
+====Bug Fixed====
+* Fixed the gallery bug, involving a need to visit the gallery once when opening the game for 'full' bonuses
+* Adjusted Summoning exp display, so it doesn't cause big time lag for endgame players. Doesn't affect any numbers or stats, just the white-orb visuals when you gain exp, you know the ones.
+* Fixed an issue where the extra LVs of Super Talents that affect 'all characters' wouldn't fully apply to all characters.
+* Fixed a graphical issue on the "AFK GAINS" popup regarding large numbers of coins not being shown correctly. Gains were not bugged, this was just display.
+* Fixed a bug where item slots in your 6th tab would be "locked" but not look locked, so it would result in items seemingly being stuck (unless you know the workaround, which ofc is no longer needed since its fixed)
+* Fixed damage overflow in Worship Tower Defence that would happen when you hit billions of damage
+* Fixed an issue with the Meritocracy Bonus that boosts Orion & Poppy, in that it wasn't boosting Poppy's Fish Gain properly and now does.
+====Info Dump====
+* The "All Masterclass Drops" bonuses, which as you know boost DB bones, WW dust, and AC tachyons, does NOT boost Royal Guardian's resource collection rate, nor does it boost Marble / Parchment / Lil Orbies drops. As of now it boosts nothing for RG.
+* The "Reduces cost of all Masterclass Upgrades" bonuses, which as you know reduces the cost of the Grimoire, Golden Compass, and Tesseract, indeed DOES reduce the cost of the Royal Armory upgrades.
+* IMPORTANT: Royal Guardian does NOT gain Talent PTS by leveling up, as stated in the (?) infobox in the 2nd upgrade in Royal Armory.
+* The Magician Grub gives 1.25x damage, the Ogre gives +20% additive Marbe & PoE dr (small compared to what you'll get via Royal Armory) and Pipsqueak currently gives no bonus. 
+* Raid Reward Pets - in this case Grub, Ogre, and Pipsqueak - will be attainable outside of winning raids, but only AFTER the raid has concluded. This way nobody has to worry about missing out, but getting a pet during the raid is still awesome!
+* Full list of Pet Mart+ pet bonuses from all rotations over the next many weeks:
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.19 - Summer Break (June 21, 2026)|collapsed=y}}
+====New Content====
+* Summer Event is HERE, with all the classic rewards you love, and a BIG NEW REWARDS you WONT wanna miss!
+* BIG NEW REWARD: The one of a kind PET BONUS TOKEN! Defeat one monster to receive it, and use it to get the bonus of ANY pet you want... yea, ANY! Note that you only get the bonus and not the pet itself, but if you DO get the pet later, your token is REFUNDED and you can use it on a different pet bonus! See INFO DUMP for details. (yes you can collect multiple of this item, but you only get one token to use)
+* Skeleton Keys: Earned from the Event Game "Buried Treasure", these can give Prisma Bubble Fragments, Cosmic Balls, or Gold Balls. Or you could save them in the hopes they give better rewards in the future, but maybe the rewards will be worse.... I wouldn't just make it worse in the future though, would I?
+* New EVENT EXCLUSIVE Friend Bonus: +% EXTRA KILLS! There'll be new friend bonuses every event, sometimes from older events, so while this isn't your only chance to get this new bonus, it will be for a long time!
+* New Map, with a new monster: the formidable GLOWFISH! They have 5,000T crystal HP, a their card gives passive Research EXP! 
+====Quality Stuff====
+* Added "Crystal Trillion" Damage Notation within your Player Stats display! For example, if you had 5324235M~7943045M Crystal damage, it will now show as 5.324T~7.943T Crystal Damage!
+* Added scenery to World 1 maps which reacts to your movement! Go ahead, frolic through the grass! You'll also find this in the new Glowfish map, so go ahead and frolic through the bioluminescence!
+====Balance Changes====
+* The max Friend Bonus has increased, but the scaling has become more harsh -- this means lower-leveled bonuses have decreased, BUT there is a higher ceiling way beyond the previous Lv.12,000 cap! Basically, you gotta pump up those numbers, but for doing so you'll end up with more bonus than ever possible before!
+* Buffed the Killionaire upgrade in Cavern 18 - 1.50x stonger, and cheaper cost scaling.
+* Also buffed the following Cavern 18 upgrades by 1.5x each: Slop Drop, Droplier, Droplier+
+====Bug Fixes====
+* Cardiovascular and Pulsation Talents now drop properly -- go get those Lv 100 books!
+* Fixed a bug where VERY high-leveled accounts couldn't send friend bonuses. You can now!
+* Fixed display in Player Info - Base Stats were overlapping, player name display wasn't Case Sensitive, and also simplified the TRADE ui to be more clear and pleasant on the eyes.
+====Info Dump====
+* The Pet Bonus token is my thanks to you for playing my game! You can get dozens of the item itself, but only one usage. While instructions are clearly written on the item itself, in order to use your token you must find the desired pet in-game, double click that person, click the trade button, then you'll see the "Use Token" system on the right.
+* You get ~2.41 Event Points per play on average from the Buried Treasure event game. Obviously sometimes you get 1, sometimes you get 10, but if you played it 100 times you can expect ~241 Event Points. I post the average every event, so you can know just how juicy the odds are!
+* You are more likely to get Bin Goosey before pity than you are to hit pity, just like for Poppy and Glunko before!
+* Bin Goosey's bonus is that all your Daily Ribbons earned have a 50% chance for +1 tier, 40% chance for +2 tiers, and 10% chance for +5 tiers. 
+* Skeleton keys give 2200 gold balls on average when landing on the Gold Ball drop table, mainly because of the HUGE 64,000 balls top prize. That's a Mean, not a Median, your middle school math teacher was right, you WILL use this in real life. IdleOn is real life. Cease your contact with grass, stay inside.
+* BORING DETERMINISTIC DISCUSSION AHEAD: The Buried Treasure game places the skulls in chests at the start. The skulls then stay where they are, and its up to you to avoid them... so which chests you open does matter! To put it a different way, imagine you have 15 chests left, and youve hit 2 of the 7 skulls so far. You're on your last life. With 5 skulls out of 15 possible chests to choose from, you've got a 10/15 chance of safely selecting a gold-filled chest, which is WAY more fun than if your outcome was pre-determined regardless of where you click. The reason I give such a long explanation is because there was confusion last time with people claiming it was pre-determined and people weren't sure if they could push back, so yes let people know if they think its rigged or smth.
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.18 - Glunko Cave (June 15, 2026)|collapsed=y}}
+====New Content====
+* [[The Caverns|Cavern 18]] - The Crystal Glunko Cove!
+* Collect gooey shapes, from Triangles to Nonagons, in order to upgrade your Cove Stats -- you have a unique Drop Rate, AFK Gains, and Multikill value while in Cavern 18.
+* Each Gooey Shape counts on the Slab, so thats +12 new Slab Items to add to your collection!
+* Green Water added to Cavern 16 - The Fountain
+* 20 new Green Water upgrades which include bonuses to the rest of IdleOn of course, 3 new Fountain Currencies, rubber ducky and more!
+* 7 new Schematics to build via Kaipu, the Engineer villager!
+* 6* Cardifiers added - everybody gets 1 for free... in fact, I'm gonna DOUBLE that to 2 cardifiers for everyone who is an active player!! They will show up on special occasions in the Limited Gemshop section, and are of course used in the Cards section of Codex to turn any 5* Card into a 6* card.
+* New Crystalline Glunko pack and Limited Items available now in the Gemshop!
+====Quality Stuff====
+* The kill requirement for the next map is now show in the top-left! This used to only be true for the first few worlds, but it's permanent, it makes the furthest map you've reached feel like you're on the front-lines, gives it that battle vibe!
+* Changed most big number displays in the game to be more uniform and better -- for example, say you had 4216B / 52T exp. Not only would this now show in just Trillion notation, but you'd also get a decimal place, so it would be 4.2T / 52.0T
+* The killcount of Gloomie Mushroom, Ancient Golem, and new Crystal Glunko cavern monsters are all properly shown by each mob's Card in Codex
+====Bug Fixes====
+* Fixed a display issue where Dungeon Rank 60+ would visually show up as Rank 1. No gains were lost, just a momentary display glitch.
+* Fixed some Cavern 18 display and balancing - things should smooth out over the next 12 hours, if not will be reassessing 
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.17 - Cooking Mastery (June 6, 2026)|collapsed=y}}
+====New Content====
+* Cooking Mastery is HERE! Unlocked via [[Rift]] 61.
+* {{Skillicon|Cooking}} New [[Ribbons]] - Rank 21~25. Must be unlocked via Rift 61.
+* {{Skillicon|Research}} New [[Research|Research Grid]] - [K3]
+* {{Skillicon|Alchemy}} New [[Vial]] -  uses Chapter 6 spelunking pages, and is called Canteen Read. Just sayin.
+* New [[Arcade]] Bonus type - go max it out while it's there!
+* {{Skillicon|Construction}} New [[Salt Lick]] upgrade - you MUST build it via Construction. If you were in middle school when the last Salt Lick upgrade released, you'd now be in university. This is not an exaggeration.
+* {{Skillicon|Gaming}} New [[Zuperbits|Zuperbit]] upgrade 
+* New pack in the [[gemshop]] - The Spooker Pack
+====Balance Changes====
+* Important note: The "chance for +2 rank when combining ribbons" bonus from gambit does not apply for Ribbon Rank 20+ reason being so that RNG does not have as much of a role in ribbon progression in the future.
+* All Salt Lick upgrades now cost salt, and cost amounts have been adjusted to account for this.
+====Bug Fixes====
+* Fixed the Dreadnaught rare drop from last update not being in the slab, nor properly sorted as an item.
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.16 - Greenstacks (June 1, 2026)|collapsed=y}}
+====New Content====
+* Greenstacking is now PERMANENT! When you greenstack an item by getting 10M+ of them in your Storage Chest, it stays greenstacked!
+* IMPORTANT: Go to your storage chest to register your greenstacks. You'll be at 0 until you do! This is just a one time thing.
+* Added greenstack display to Slab, so you can keep track of which items you've greenstacked.
+* Tournament rewards given out: New Nametags! These cannot be added to the gallery nor slab, and of course are purely cosmetic... no bonuses bro!
+* There's a special reward for everyone who beats Fortune Mill, as an extra thanks from me to you! 
+* An exclusive Abacus Frog pet - he has no bonuses, only tournament power, and is untradeable. There is no deadline to earn him, so feel free to take your time before buying, and enjoy your playthrough if you do!
+Note: You'll see the way to claim the pet when returning to the main menu after beating the 'base' version of the game. It'll be a little :Idleon: button in the bottom-right corner!
+====Bug Fixes====
+* Fixed the Construction Cog-board being un-usable for some players. No action required by you, other than updating the game! If you don't know what this means, trust me you weren't affected... you'd know!
+* Fixed the "Lv. 72 Research" observation not showing up in its intended area, near the top of the summit in W7
+* Fixed "Button snapshotting" regarding its bonuses, it is no longer viable.
+* Fixed [L10] Research grid not giving the correct +% Research EXP bonus.
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.15 - Fortune Mill (May 29, 2026)|collapsed=y}}
+====New Content====
+* Wishlist Fortune Mill [https://store.steampowered.com/app/4731620/Fortune_Mill/ NOW - on Steam]- we're already at 10K Wishlists :happy: Thank you everyone, you're gonna love it!
+* Fortune Mill releases June 2nd (Tuesday)  
+* Available in 10 languages: 🇩🇪 🇫🇷 🇰🇷 🇨🇳 🇵🇱 🇧🇷 🇪🇸 🇯🇵 🇺🇸 🇬🇧 🇷🇺 
+* [[Character Creation|11th Character slot]] AVAILABLE - first new character since May 30th, 2022! 11th CHARACTER IS HERE! 
+* New Map - Dreadnaught Chamber. Found down in the Pirate Mess Hall of the sunken ship in World 7
+* New Card & Vial - both from Dreadnaught Captain monsters.
+* You can now toggle on/off Arcanists Wand & Ring drops! Just click the new buttons in the Tesseract upgrade menu.
+* Added "Million" and "Billion" notation for Drop Tables found within Cards in Codex 
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.14 - New Caverns (April 24, 2026)|collapsed=y}}
+====New Content====
+* The [[The Caverns|SENTINEL CAVERNS]] have been discovered over at The Hole in World 5... with TWO brand new caverns now available!
+* Note: new caverns mean only 12 lanterns can be used daily. You'll see, use them wisely! 
+* NEW CAVERN: The Fountain!
+* NEW CAVERN: The Bottomless Trench!
+* 5 new Schematics to build with Kaipu the Engineer villager!
+* 1 new bonus to Conjure with Cosmo, the Conjuror villager!
+* 1 new bonus to Upgrade with Minau, the Measurement villager!
+* 2 new locations to Study with Bolaia, the Lore villager!
+* The Bell has a new bonus to give once you unlock Cavern 16! Consider renewing your bell and ringing it from scratch again!
+* Season 1 Tournament rewards have arrived! All rewards have NO bonuses; for example, these hats cannot be added to the Hat Rack and thus cannot give +1% hat rack multi each. If there is ever a situation where Tournament Rewards give special bonuses (i.e. bonuses LOCKED behind tournament success) I will fix it... like if I accidentally add Tournament Rewards to the Slab, I will remove them ASAP!
+====Bug Fixes====
+* Fixed the Bravery Monument crashing that was affecting many players. Thank you to those affected for your patience!
+* Fixed a rare issue wherein "Map Bonuses' from Arcane Cultist kills, shown in the top-left of AFK info, wouldn't increase from 0 for some players on some maps.
+* Fixed an issue where Eclectic Sigils were not giving their full bonuses
+</div></div>
+
+{{Toggle|image=Wonderful 5th Year Nametag|title=v1.13 -  5th Anniversary (April 17, 2026)|collapsed=y}}
+====New Content====
+* [[Events/Anniversary|5th Anniversary event]] is LIVE! 
+* Collect 50 boxes every day from monsters, which also gives you +1 Event Play, and open the boxes for unique hats, event cards, gems, and more!
+* Get a GUARANTEED nametag when you open your 500th box!
+* Every 5 minutes, a random player online will win an exclusive pet like Riptide or even Glunko Supreme! You can see a full list of recent winners by holding down on your Green Candle item!
+* Spend your Event Plays on the new Event Game: The 5th Year Ticket! Earn new and old nametags by scoring big points, Event Points, and even some Cosmic Balls to 2x your maxed-out arcade upgrades!
+* Spend Event Points at the Birthday Cake, theres 4 new ones to collect this time around, as well as 8 from old events!
+* The 2nd IdleOn MAJOR CHAMPIONSHIP is THIS SUNDAY! It also marks the END OF THE SEASON, rewards will be given out next week.
+* 5 new [[Sushi Station|sushi]] tiers, all with unique bonuses!
+* All "endgame" sushi tiers have their bonuses  -- where they used to say "nothin' yet" they now have their proper bonus 
+====Bug Fixes====
+* The map buttons are 3 pixels wider and 1 pixel taller
+* Fixed a rare issue where you couldn't click on anything when swapping to a character.
+* Fixed an issue where the "Pet Offer" button wouldn't go away. I'm leaving it up for another day (hence why it says Last Chance), but then it will be taken down until further notice.
+====Info Dump====
+* You get ~2.3 Event Points per play on average. Obviously sometimes you get 1, sometimes you get 10, but if you played it 100 times you can expect ~230 points.
+* This is the first event to EVER give out 3 nametags from playing the event game!
+* This is the first event to EVER give out 4 nametags from playing the event game!
+* You are more likely to get Poppy before pity than you are to hit pity -- same was true for Glunko!
+* Poppy doubles Bonus Ballot and Multi Meritocracy
+* The chance of revealing a 5,555 PTS slot (yes, in a single slot, insta jackpot) is a 1 in 4000 for each slot. This isn't the primary way to get jackpots, just a fun fact for if  you hit one naturally!
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.12 - Equinox Nightmares (April 10, 2026)|collapsed=y}}
+====New Content====
+* [[Equinox|41 NEW Dream Challenges]] to complete at the Equinox Valley in World 3 - requires Reserach G8
+* {{Skillicon|Research}} New Research upgrade: G8 -- MUST HAVE to unlock these new dream challenges.
+* {{Skillicon|Sneaking}} 2 new upgrades to buy at the [[Jade Emporium]]
+* {{Skillicon|Farming}} 30 new [[Farming|Farming Crops]] to find via Medal seeds
+* {{Skillicon|Research}} New Research upgrade: F7
+====Quality Stuff====
+* Added an 'end of season' display to The Grand Tournament. You can see it in the top-left corner, with a specific timer shown in the Rewards tab. Seasons always end with a Major Championship, which takes place in the Gold Division!
+* Equinox Valley now shows a "time to next full bar" in the display when you open the game mode!
+* {{Skillicon|Farming}} When buying free upgrades from the [[Farming#Exotic_Market|Exotic Market]] stall (enabled from various bonuses), it now displays "FREE" instead of the amount of crops you have. This way, you know which purchases are your weekly freebies, and which ones arent.
+* Class EXP display now has the royal purple "T" display if you're above 10,000,000Mx total Class EXP multi
+* Added delightful Bird popups whenever you reclaim a Town Gem for the first time -- there's one for each world, even one for the World 6 Pelican, so if you haven't reached world 7 yet you'll see what I mean!
+====Balance Changes====
+* The final Equinox Dream has changed, requiring 100 Killroy kills on 40 different monsters, not all 80 monsters from W1~6.
+====Bug Fixes====
+* Fixed Sushi Station crashing for some users when opened
+* Fixed Farming crops having Overgrowth while not being fully grown from occurring.
+* Fixed Mantaray's not dropping the correct amount of money
+* Fixed Mantaray not showing up on Deathnote
+* Fixed the Crop Depot display issue, where endgame Medal crops were gettng clipped out and not showing up.
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.11 - The Button (April 5, 2026)|collapsed=y}}
+====New Content====
+* NEW MAP - Trench Precipice, found directly after the Kelpfish map at the end of World 7.
+* Defeat the new strongest mob in IdleOn, the MANTA RAY, with 25T crystal HP they won't go down easy. This of course means there's a new monster card!
+* New feature - [[The Button|THE BUTTON]] - found on the new map. The button gives insane multiplicative bonuses, and will put even the most tryhard of endgamer's stats to the test... how many time will YOU be able to press it?
+* {{Skillicon|Research}} 2 new Research Grid upgrades found at [F6] and [G6] - these help boost The Button.
+* New [[tome]] metric - total button presses
+====Bug Fixes====
+* Fixed Killroy's bonus that boosts all W7 exp gain not properly  affecting research
+* Note: There is an issue on mobile where you'll be missing some Research EXP rate -- this is from an issue with the 1st sushi giving 1.50x and not the proper 2.00x, but this is 
+</div></div>
+
+{{Toggle|image=Sushi Station Sushi 42|title=v1.10 - Sushi Station (March 29, 2026)|collapsed=y}}
+====New Content====
+* {{Skillicon|Research}} The [[Sushi Station|SUSHI STATION]] is in business! You can access it from the STACK OF PAPERS in world 7 town! [Note: You will need to unlock it properly in a few weeks. For now, it is auto unlocked to avoid unnecessary frustration if you dont have any research pts]
+* Start by cooking Tier 1 sushi, and combine them to form Tier 2, then Tier 3, all the way up to Tier 50+ 
+* Sushi generate BUCKS over time, the better the sushi the more Bucks/hr
+* Spend Bucks on upgrades for your sushi! More fuel, salt shakers, more slots, and SO many more features to help you combine more and more sushi!
+* For every new Sushi Tier you reach, you get a NEW "rest of game" bonus! It's like Mr. Minehead's Depth Charge, where you get a bonus for each win... except here, its every new sushi!
+* {{Skillicon|Sailing}} New [[Sailing#Sailing|Sailing island]]: THE MAW! Unlocked from the new [G7] Research Grid upgrade. The new end-game island, with 4 new artifacts to collect!
+* {{Skillicon|Gaming}} New [[Gaming#Zuperbits|Zuperbit]] upgrade - "Less Charge". Find it in the bottom left corner of Zuperbits! You'll REALLY want this one.
+* {{Skillicon|Gaming}} New Zuperbit upgrade - "Small Gratuity". Find it yourself who cares isn't no "Less Charge"
+====Quality Stuff====
+* You can now access the Research features instantly via the Paper Stack in World 7 town. No need to visit the locations anymore!
+* Yes, you DO need the J3 upgrade for Sushi Station to show up in the Paper Stack.
+* [[The Gallery|Codfrey]] is much for visually informative when asked for help! Diagrams!
+====Balance Changes====
+* Respawn times for all monsters in Worlds 1, 2, and 3, have been severely lowered, so they respawn MUCH faster. This does no impact any bonuses, it's a change to the base respawn rate upon which all bonuses boost.
+* The "Slime related" [[Depth charge|Minehead]] bonus has been changed to 1.25x multi for Bucks gained at the Sushi Station.
+* The "Total Gold Ball Shop Upgrade LV" metric in the [[Tome]] has been adjusted to reflect all the new gold ball shop upgrades over the last year. It is thus worth more PTS when maxed.
+====Bug Fixes====
+* Fixed "Teh Tom" Upgrade Vault bonus being incorrectly capped at 500 tome score
+* Fixed Orion -> Poppy crash on Mobile
+</div></div>
+
+{{Toggle|image=|ext=|title=v1.09 - Goldrush Event (March 17, 2026)|collapsed=y}}
+====New Content====
+* [[Events|Goldrush event]] is LIVE until March 27th! This is the FIRST EVER St. Patricks Day even in IdleOn HISTORY!
+* GOLDRUSH GIVEAWAY: Every hour, 24 hours a day, one online player will win a free exclusive pet! Yes, EXCLUSIVE pets!
+* You MUST have IdleOn open and running to be eligible, since the winner is picked randomly from all online players.
+* Use the new Lucky Candle item dropped by mobs to see a list of Goldrush Giveaway winners! It shows you the most recent 48 hours of winners... maybe you'll be on there?
+* Collect Edible Coins from monsters, and open them for sweet rewards, including 2 new exclusive hats!
+* Play the new Pots o' Gold minigame in W1 town to earn Event PTS, Gold Balls, Statue Coupons, and new Nametags!
+* If you have too many Pet Crystals, you can try getting a Glunko pet - else you won't be bothered by this option (3000 :gem_green: required to see the option)
+* New [[Events/Shop|Event Shop]], talk to Luckulyte in W1 town to check it out!
+* {{Skillicon|Research}} New [[Research]] Grid [G4] 
+* DAILY DIGS ARE BACK! Just say "Dig" in game to start searching for rewards!
+* BUG FIX: Fixed the [[Keychains|"Relic Keychains"]] from old gemshop purchases not giving their bonuses. They will continue to say "+% DROP CHANCE" as an homage to what once was, but they give the exact same bonus as "+% DROP RATE".
+</div></div>
+
+{{Toggle|image=Upgrade Vault Collection Cashout|title=v1.08 - Vault III (March 13, 2025 |collapsed=y}}
+====New Content====
+* [[Upgrade Vault|Upgrade Vault 3]] is HERE! 28 new upgrades that boost features throughout World 5 and 6.
+* [[Glimbo's Swap Meet|Glimbo]] has 9 new trades on offer over at his Swap Meet! As you'd expect, these boost the MAX LV of the new Vault upgrades!
+* Tournament rewards are HERE! Find them in the top-left of the Grand Tournament lobby.
+* The previous season was just a trial. It gave only 1 reward -- the Tournament Chat Ring -- and it was given to all who particiapted. Starting now, rewards are  given based on the best Division you reach, with this season having Bronze, Silver, AND Gold end-of-season rewards!
+====Quality Stuff====
+* You can now 'skip ahead' when viewing your Tournament Matches, but ONLY after the day's Tournament is over and you have more than 1 life left!
+* I'll say it again. If you ONLY have 1 life left, you no longer get to skip viewing matches. This does NOT mean you've lost, don't be fooled by the button disappearing!
+* The Tournament bracket now tells you if  you made the bracket, and highlights your name in green!
+* If you HAVE made the bracket, the display also lets you jump straight to your page for easier viewing!
+* Your Upgrade Vault remembers where you scrolled down to even after you close the game instead of tragically forgetting!
+====Bug Fixes====
+* Tournament PTS are much less top-heavy. Previously, bracket matches starting at Round of 1024 gave +2 PTS, then +3, +5, +8, +12, +15, +20, 25, 30, and +35 for winning the final. Now its +2, +2, +2, +2 ,+2, +3, +3, +4, +4, and +5 for the final. In other words, winning all matches in a bracket only gives +29 PTS, instead of the previous +155 PTS.
+* Card Drop Rate for most monsters in World 1~3 buffed tremendously. 
+====Info Dump====
+* {{Skillicon|Spelunking}}Fixed an issue wherein the 4th Spelunking Elixir was not giving its proper bonus. The bonus is also per 10 stamina, not 1 stamina, used at time of elixir usage.
+* {{Skillicon|Sailing}} Fixed the lag that many experienced while opening Sailing Chests
+</div></div>
+
+{{Toggle|image=|title=v1.07 - MEGA QUALITY (March 6, 2026)|collapsed=y}}
+====New Content====
+* ADVANCED FEATURES added to Options - click the button in the top-right corner. There are 16 toggles you will be very interested in turning on, from "money is shared between characters" to "Full Clear Spelunking Mode". Huge! [NOTE: The 1st toggle is not new. It has been in the game for 3 years, but it was just passive and invisible until now]
+* Claim Free Gems added to Pet Mart within Tournaments, lets you get free gems every day! Depending on how luck you are, you may get up to 150 gems, the amount is different every day!
+* New W5 [[Gemshop]] purchase: Snehebatu Link - Permanently grants the Major and Minor bonuses of the divine Snehebatu to all your characters, all the time, so you can link elsewhere!
+* Stamina Battery added to the Oddities gemshop section. Yes, Battery, not Batteries, you can only buy 1 per day.
+* {{Skillicon|Research}} New Research Grid bonus [G5]: Risky Strategy - Boosts your Minehead Damage for every tile you reveal during a turn, resetting at the start of each turn. Basically, this makes revealing multiple tiles before dealing damage more worthwhile!
+====Quality Stuff====
+* {{Skillicon|Sailing}} Added "SAIL ALL" and "RETURN ALL" buttons to Sailing! They're found on the left-side of the Sailing Map.
+* Monster drops are now instantly picked up by Auto Loot, as soon as they hit the ground!
+* [[Bravery Monument]] now chains together victories if you have the Bolaia upgrade, instead of forcing you to repeatedly select "fight" each time. Of course, once you don't have the damage for a 1-hit kill, it goes back to letting you choose between Fight / Run
+* Filtered drops no longer cause massive gaps in the drop visuals -- no more statue drops flying out the sides of dying crystal mobs!
+* You can now hover over cards to see them, and they'll react to being hovered over and clicked on! Makes finding bonuses and equipping the right cards easier!
+* Double clicking on an equipped card now unequips it instead of doing nothing!
+* SUPER boosted anvil craft speed (only works on normal craft, NOT  Craft From Storage) -- You can make MILLIONS of items in mere seconds!
+* Drop Rarity is no more. Drop Chance (when it comes to DR) is no more. It's all Drop Rate now.
+* You can Click & Hold on the Gold Ball Shop upgrade button, and will be greeted with a new 'Maxed Out' display after super boosing it with cosmic balls.
+* {{Skillicon|Cooking}} Meal Ribbons UI now lets you hover over ribbons, and "Examine Ribbons" shows the tier of ALL ribbons at the same time!
+* {{Skillicon|Construction}} Added "Trimmed Slot Speed" info to Construction's "Skill Info" page 
+* You are no longer offered Pet Mart special offers if you already own the pet. For example, if you bought the Jellofish offer and traded for Koi, you will NOT see the Koi Pack, but instead the Neonscale Pack!
+* Added a very satisfying NEW CARD popup when you pick up a new card for the first time. You'll see what I mean... unless you're an endgamer with every card, then you'll have to wait for new monsters in a few week's time!
+* {{Skillicon|Trapping}} Added "TRASH ALL" button to the Trapper Drone -- just press Trash in the bottom-left, and you'll see the TRASH ALL button show up in the top-right!
+* You no longer have to open the Filter tab to filter out items! Just click the item whenever you want to filter/unfilter it!
+* Event Shops now stay between events, letting you view your collection and have more time to spend your Event Points!
+* The Cog-Stats viewer, which you toggle at the top of the screen on the Cog Board, will no longer be reset every time you swap maps. Set it and forget it!
+* Changed spawn location for W4 and W5 towns, making features easier to access asap upon entering!
+* Added Tournament Sound Effects... Dong!
+====Balance Changes====
+* Frog Dungeon is now shorter: 8min -> 5min
+* "2nd Wedding Cake" meal has been buffed, it's bonus of "+% Minehead Currency" has been DOUBLED!
+* Lowered the cost of Miracle Chests in the W5 Gemshop, and increased the amount of Miracle Chests you can buy daily.
+* Increased the amount of Divinity Sparkies you can buy from the W5 Gemshop from 6 -> 8
+====Bug Fixes====
+* Fixed the 4 newest meals from W7 pt.2 not showing up on the Dinner Table in W4 town!
+* Fixed the "Leave and re-enter town to vote!" bug for both ballots
+* Fixed Smart Eye's small Research EXP bonus not functioning correctly
+* Fixed a bug that was crashing people when entering World 4
+====Info Dump====
+* The 1st Advanced Feature (Disabling daily pack popups) is not a new feature, it's actually over 2 years old! Players who have bought 4000 gems or more across all packs have always been spared of daily popups, I just didn't have any info about it in-game until now. Yes, this is retroactive, and accounts for all gems you've ever purchased from any pack ever across all the years!
+</div></div>
+
+{{Toggle|image=|title=v1.06 - Valenslimes Day (February 26, 2026)|collapsed=y}}
+====New Content====
+* [[Events/Valenslimes Day|Valenslimes Event]] is HERE! Collect 50 choco boxes from monsters every day and open them for free gems, new exclusive hats, event cards and more!
+* Play the new BITTERSWEET BITES game in World 1 town! Take bites of sweet chocolate pieces, while avoiding the BITTER ones... only problem is, there's no way to know which is which! Rewards include the Lovely Day nametag, the NEW Choco Nametag, Gold Balls, and of course Event Points!
+* TONS of ways to earn Bittersweet Bites:
+1. Collect all 50 choco boxes from monsters. This gives +1 every day!
+2. Have IdleOn running, the exact timer is shown in the bottom-right corner of the Bittersweet Game display.
+3. Buy them in batches of 2, 5, or 10 with gems! You can only buy a single batch every day, so choose wisely.
+4. Open up IdleOn for the first time! That's right, I gave everyone +1 play for free, and I gave it with love from me to u xoxoxo
+5. This isn't a way to get more plays, but its important. Event plays CARRY OVER to the next event! Just sayin'. So do Event Points, duh.
+* New [[Events/Shop|EVENT SHOP]], talk to the Loveulyte NPC in World 1 Town to see what's in stock!
+* {{Skillicon|Research}} New Research Grid bonus [O8]: Game Design 102 - boosts Research EXP gain based on total Observation LV, optical monocles are back in style!
+* {{Skillicon|Research}} New Research Grid bonus [N4]: Divine Design - Arctis is now permanently counted as linked for all players... one step closer... Doot owners will get a different bonus instead.
+* {{Skillicon|Research}} New Research Grid bonus [L11]: Smart Eye - increases the minimum possible roll when searching for new observations every time you fail a roll, but gets reset when you successfully find a new observation. 
+====Quality Stuff====
+* You can now claim +1 [[The Tome|TOME]] for watching my streams without needing to get a Gem Drop. Tune in to see for yourself. OH, and I stream on YOUTUBE now too, you can get +1 Tome via my Youtube streams too! 
+* {{Skillicon|Sailing}} Artifact Chance display has changed for really low odds -- if you have less than a 1 in 10,000 chance for the current chest you're about to open, instead of just saying "0.01%", it will say the actual odds, like 1 in 63,354 for example.
+* {{Skillicon|Gaming}} DNA drops in Gaming no longer show up if you have all Mutations. They still happen, you still get +DNA every sprout harvest just in-case they have a use later on, but visually the DNA strands wont show up. 
+====Balance Changes====
+* {{Skillicon|Sailing}} There was a magma-flare on the W5 Docks, spiking the temperature to 16423°C. Everyone's Transcendent Artifacts are dead. Due to a large imbalance in odds -- to the point where Transcendent Artifacts from the first 6 islands were more common than Eldritch artifacts -- I have removed all of the ill-gotten transcendent artifacts. As for the rest, they were 100x rarer than they're meant to be, and have been lowered.
+* Changed the "Jackpots Hit in Arcade" Tome metric. It now caps at 4 jackpots, giving 20 PTS each (80 PTS max). Before, it was less fair, as it had a much higher max.
+* {{Skillicon|Research}} Glimbo Insider Trading Secrets now gives DR multi every 100 trades, instead of every 25.
+* Guaranteed Crystal mobs spawn rate increased:  2/sec -> 5/sec. While I will be looking further into reducing lag overall, I am making this slight adjustment to help make things better in the meantime. 
+====Bug Fixes====
+* Fixed a rare bug that was crashing certain users on the new W7 Trench maps.
+* Fixed the Bleeding Heart elixir in Spelunking. It now works exactly as it says it does, boosting POW by 100x and raising Stamina Costs by 4x for every use -- e.g. 5 uses would put you at 500x POW and 20x Stamina costs. 
+* Fixed the "Auto not working!" situation for Pirate Mess Hall endgame map for Steam and Web. Mobile will have the fix next update.
+* Fixed the glitch causing Research EXP/LV to be inconsistent between characters.
+* Fixed a display issue where Glimbo & Boomy Mine pets were missing from the Bonuses list in Pet Park. Their bonuses worked, it's just their displays that were missing.
+* Fixed an issue where Bubba's Sooshi megaflesh where it would sometimes replace your Dice Roll with an inferior roll. For those curious, that is because Sooshi was looking at the total number of all your dice, NOT the resulting multiplier, which are NOT the same number! It now looks at the multiplier, since that's all you gamers seem to care about these days smh my head
+* Fixed a display issue where cog claims could show up in Tiny Cog slots. These gave no stats, if this happened to you simply drag the cogs back into your inventory to clear up space for your tiny cogs.
+* Fixed a potential mobile overflow regarding EXP balloons with regards to Cooking EXP
+* Fixed a bug where the Prehistoric Armor set was not giving any Research EXP bonus, despite the description saying it should
+* Fixed a bug where you could get more than +1 Tournament Registration for tome per day. All ill-gotten registrations have been removed from all players.
+* Fixed a bug where using Charred Bones would use up the whole stack. This has been fixed, they now get used one-by-one as I said they would.
+====Info Dump====
+* You get ~2.37 Event Points on average every time you play Bittersweet Bites
+* At 50 choco boxes dropped from monsters per day, you can expect to get 550 boxes, PLUS another 450 from doing the Daily Digs (go to Pizza 1 and say "dig" in game!), for a total of 1000 boxes for free.
+* From 1000 boxes opened, based on MATH itself, you have a 63.2% chance of getting a specific Event Exclusive Hat, which are all 1-in-1000 chances each box.
+* Yes, the "+5 Event Plays every event, forever!" bonus from the new [[Gem_Shop#Rotating_Packs|Sweet and Lovely pack]] does apply for this event!
+</div></div>
+
+{{Toggle|image=|title=v1.05 - World 7, Part II (February 20, 2026)|collapsed=y}}
+====New Content====
+* The treacherous maps of the MURKY TRENCHES are now accessible -- that's right, it's Part 2 of World 7!
+* 7 new maps to explore, full of new content to discover and monsters to defeat!
+*  Skill #20 has been added - RESEARCH!
+* Find and study observations hidden throughout IdleOn's worlds, leveling up your skill and earning points to to unlock new content both new AND old! That's right, as much as there's new things to do, theres even MORE new "old" things to do!
+
+📋 - These clipboards signify content that is unlocked via Research.
+* 📋 Mr. Minehead is now accepting challengers for his game Depth Charge, over on the 2nd map of the new Murky Trenches area! Take on a series of opponents as you upgrade your way to the win -- each win gives you a powerful "rest of the game" IdleOn bonus, like a brand new ATOM for example!
+* 📋 New Artifact Tier - TRANSCENDENT! Good luck getting these...
+* 📋 New Sigil Tier - ECLECTIC! You need to get Ethereal sigils first from Spelunking though!
+* 📋 New Farming gameplay system - STICKER DEPOT! Grow Megacrops, and earn stickers for your troubles, each one giving powerful bonuses!
+* 📋 New Import Item in Gaming - the KING RAT of OLDE! He used to rule the garden, but his kindom was overthrown and his crowns scattered far and wide. You must help him reclaim his crowns and achieve his former glory, while collecting King Tokens and MASSIVE new Gaming Bit Multi's as a reward! 
+* 📋 New Superbits Page! I had 'em all laughin' with Superbits, saw 'em all flauntin' they stuff with them Duperbits, but yall ain't ready for this new one...
+* 📋 New Refinery tab, producing 3 new Salts!
+* 📋 New Cog Board slots which ONLY fit "Tiny" Cogs... wait...
+* 📋 New Cog Type: Tiny Cogs! Collect them daily in the hopes of finding the legendary T10... Ah cmon now, don't cry little gamer, T1 is still something!
+* 📋 Glimbo's Swap Meet is open for business, located on the 3rd map in the new Murky Trenches area in World 7! Trade in valuable resources in exchange for permanent boosts in Max Level for various Upgrade Vault upgrades!
+Ok, back to NEW CONTENT unrelated to Research!
+* New Spelunking Tunnel - the SCOUTPOST! Delve deep into the snowy outpost of a science lab gone wrong, and defeat the new Lore Boss to earn a new bonus fit for a Spelunking master!
+* 20 new Crop Types added, grown through the Medal Seed!
+* 5 New Coin Types! As always, 100 of a coin turns into 1 of the next coin type... can you get 99 of the new endgame coin??
+* TONS of old bonues that were "coming soon" are HERE! 2 from the Gambit Cavern in w5 village, 2 from Duperbits upgrades in Gaming (MSA and Slab related), 1 from the Tome Epilogue upgraded in the Coral Reef, and 1 from the final Artifact in Sailing, oh and 1 from Zenith Market!
+* 1 new Mob Territory and Spice to go after in Breeding! Yea, they're called Mobs now, the things you breed in Breeding. Not joking, every single mention of them is Mob. They are Mobs now and forever.
+* 3 new Cooking Meals to unlock and upgrade!
+* 1 new Palette Colour bonus added - Magenta now has it's bonus! All hail the Rat King and his many tokens!
+* 6 New Deathnote killcounts for the new W7 mobs!
+* 6 New Teal Opponents in Summoning!
+* 1 new Jade Emporium purchase, the Science Chalk!
+'''* THE GRAND TOURNAMENT is here, find it in your Codex!'''
+* Every single day, a massive game-wide competition will take place between ALL players of IdleOn to answer one simple question... who has the best Pet Collection! [NOTE: Duplicate pets dont count, only 1 of each]. Hit the Register button to register your entire pet collection, and see how many opponents you can beat before you lose 3 lives! You fight for GLORY, not for bonus stats, as rewards are purely cosmetic!
+* Lose all 3 lives, and you're out... but the final 1024 surviving players live on and make THE BRACKET, where they face off in Single-Elimination matches that the entire playerbase can watch in REAL TIME until there is but a single Champion! The Champ will win a CHAMPION PET to commemorate their achievement, so all the world can know what they achieved! (Champion Pets have no stats)
+* You'll earn Rank PTS based on how well you did, and can gain promotion to higher divisions if you can get enough PTS! You do NOT need to watch your matches to get your points by the way, once you register for the day you're good to go!
+* Players will be rewarded with Cosmetics based on the best Division they were able to reach, so don't worry if you're demoted half way through the season. These cosmetics will serve a cosmetic purpose, consisting of what cosmetologists would deem appealing visuals!
+* For FULL info on Tournaments, press the "INFO" in the top-right corner of the Tournament Lobby!
+* PET MART has opened its doors, found in the Tournament lobby! Buy pets you want directly, no randomness involved! Pets rotate daily, sometimes on a discount, and always in Tradeable form! [Pet Mart sources their pets directly from old and new sets alike, but not from bundles]
+'''* The first IdleOn MAJOR CHAMPIONSIP will take place on March 7th 12:00pm PST'''
+* Major Championships take place at the end of every season, and will consist of all players in the Gold Division. In other words, the winner of Gold Division on March 7th will be crowned the 1st ever IdleOn MAJOR Champion, and will take home an insanely special cosmetic prize, which will be revealed on March 1st.
+====Quality Stuff====
+* Added new Damage Symbols for Crystal Damage -- both M for million and T for Trillion! Can you hit the new max damage display of 999,999T?
+* DB's Charred Bones & WW's Aethermoons can now be held-down on and are used one at a time, just like AC's Arcane Rock!
+* Various important NPCs added to the Map Info, from Soul Totems to Subfeatures like Coral Kid and Keymaster!
+* Edited the AFK-Gains display of "Ores/Logs Per HR" and "QTY of Drops" for both ores and logs, so that they are much cleaner. For example, no more "QTY Per Drop: 2423423", instead it'll show "QTY Per Drop: 2.42M"
+* Breeding creatures are now called Mobs, not pets. Companions are now Pets.
+* Statue Carry Capacity maximum is now 999,999,999 instead of the previous 9,999,999
+* Minor adjustments to "Crop Depot" number displays in the Farming Market to make it more legible, less overlapping numbers.
+====Balance Changes====
+* Aethermoons are now earned every 1hr, and give 1hr of dust instead as a result, so that it matches the 1hr timeline of the other Masterclasses.
+* Construction "material" costs are no longer. They now just got salts from the refinery.
+* POW required for last few tunnels has been lowered a lot, in the 10x~1000x lower range.
+* Quick Slap bubble adjusted to be based on POW of movement speed (albeit base 2, not base 10 for those who understand Logarithmic scale) to be more in-line with "Big Meaty Claws" and "Name I Guess" bubbles which scale based on POW of HP and MP respectively. 
+* Coralcave Crab HP reduced: 8M -> 3M Crystal HP
+* Coralcave Guardian HP reduced: 200M -> 100M Crystal HP
+* Coral Reef costs for Tome, Gallery, and Ninja related corals increased by about 1.10^LV
+* Octosoda will continue doing exactly what it gave you currently, which was Spelunking AFK gains, but will not give AFK gains for the rest of W7 skills. If there wasn't an abundance of All-Vial-Bonus-Multi sources, this change wouldn't be necessary, but there are, so it is!
+* Charge Syphon increases Max Charge by +1000% per LV, instead of +10% per LV, but Time Candies no longer give Worship Charge
+* "Total LV of Sigils" Tome Metric now maxes out at is now 120 (new sigils). It should've been 96 before because of Spelunking's bonus, but it wasnt, thats why it's jumped from 72 -> 120 at once. As such, the PTS from this metric have gone way up for maxing it, from 250 -> 500!
+* The PTS from the "Total Vial LV" metric has been increased from 500 -> 600
+* Added a cooldown to "guaranteed crystal mob spawn", so that you can only get 2/sec. You still get the same number of them, this isn't a nerf. The only reason I am even writing this here is because I foresee some players getting understandably confused why their first few kills aren't overloading the map instantly with crystal mobs. If you have, say, 1000/day, it'll take 500 seconds to cash-in on them all, but you will still get 1000, got it?
+* Teh TOM now caps at +1200 Tome PTS. Why not +1000, since Max Lv is 500? Well, because that's misinfo, fake news, and quite frankly no longer the case.
+====Bug Fixes====
+* Fixed an issue wherein Deposit All button, only when it came to statues coming from storage chest, wouldnt take into account the full bonus exp from having other Zenith Statues
+* Fixed Funguy's Party Crashin' Quest from being uncompletable -- if you were trying to complete it, simply forfeit it in Codex and try again now.
+* Fixed the Daily Task requiring sending a "friend message" by making it require sending a "friend bonus" instead.
+* Fixed the Daily Task requiring dropping a leaf on Stiltzcho, since he got moved.
+* Fixed an issue where the "Grand Discovery" elixir in Spelunking could prevent you from finishing a run -- this wasn't a bug technically speaking, but it was still annoying enough to warrant "fixing". 
+* Fixed "Picasso Gaming" Legend Talent, the one that boosts all Palette Bonuses from all colours. I have also adjusted the bonus itself -- normally I wouldn't od this, but considering the bonus itself was incorrect previously, I am doing it.
+* Fixed a small end-game overflow regarding Shrine EXP
+====Info Dump====
+* Research AFK gains is only for OFFLINE gains only. Online Research gains are 100%, so if you on you good!
+* Duplicate pets do NOT count in Tournaments, and never will. You have 17 Riptides? Good for you, only 1 Riptide makes the team.
+* When you Register for a tournament, you're locking in your team for that day. If you get a new pet after, it will only be in your team for the next time you register!
+* Tournaments are for glory and bragging rights, not for getting stats.
+* All mega-rare pets, like my very own Glunko Supreme as well as the new Champion Pets, always have just 10 Power. They have basically no impact on a tournament match... but they'll still be there, dying at the slightest tough in the first fight!
+* Champion Pets, which are awarded to the winning player of each tournament, have NO IdleOn stats.
+* You can change which Username you use for Tournaments on Pg 2 of "Info" found in the Top-Right of Tournament Lobby. This is seen publicly by other players in Matches, on the Leaderboard, and in the Bracket!
+* Rat King's Crowns are not made equally, as the ones further down the log book are way harder to get! Have fun getting TONS of crowns early on as you reclaim all the commons... you'll miss that feeling soon enough...
+</div></div>
