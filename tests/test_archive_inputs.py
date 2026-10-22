@@ -33,8 +33,9 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion, LabelConf
 from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.rederive import CannotRederive, rederive, why_not
-from idleonwikibot.core.store.rederived_cache import STAMP
+from idleonwikibot.core.store.rederived_cache import CODE, STAMP
 from idleonwikibot.core.store.release import (
     ReleaseError,
     _Applied,
@@ -984,7 +985,7 @@ def cached_rederivation(work: Path, made_by: VersionEntry | None) -> None:
         (work / artefact.filename).write_text("{}", encoding="utf-8")
     if made_by is not None:
         (work / STAMP).write_text(
-            json.dumps(made_by.to_json()), encoding="utf-8"
+            json.dumps({**made_by.to_json(), CODE: code_digest()}), encoding="utf-8"
         )
 
 

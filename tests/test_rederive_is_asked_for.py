@@ -25,14 +25,17 @@ from idleonwikibot.core.store import rederive as module
 from idleonwikibot.core.store import rederived_cache as cache
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
+from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.rederive import behind, needs_rederiving, rederive
 from idleonwikibot.core.store.rederived_cache import (
+    CODE,
     STAMP,
     NotOurs,
     read,
     remove_superseded,
     superseded,
 )
+from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, Changelog
 from idleonwikibot.core.store.update import UpdateResult
 from idleonwikibot.paths import PACKAGE_ROOT
@@ -184,13 +187,19 @@ def with_archived_bundle(tmp_path: Path) -> tuple[Archive, VersionEntry]:
     )
 
 
-def cache_entry(work: Path, made_by: VersionEntry | None, each: int = 8) -> None:
-    """Four artefacts in the cache, stamped by ``made_by`` or by nothing."""
+def cache_entry(
+    work: Path, made_by: VersionEntry | None, each: int = 8, code: str | None = None
+) -> None:
+    """Four artefacts in the cache, stamped by ``made_by`` or by nothing.
+
+    The stamp records this checkout's code digest unless ``code`` names another.
+    """
     work.mkdir(parents=True, exist_ok=True)
     for artefact in Artefact:
         (work / artefact.filename).write_text("x" * each, encoding="utf-8")
     if made_by is not None:
-        (work / STAMP).write_text(json.dumps(made_by.to_json()), encoding="utf-8")
+        stamp = {**made_by.to_json(), CODE: code or code_digest()}
+        (work / STAMP).write_text(json.dumps(stamp), encoding="utf-8")
 
 
 def no_pipeline(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
@@ -548,3 +557,13 @@ def test_the_page_that_waits_runs_a_command_the_runner_accepts() -> None:
     # No typed confirmation: it writes under `generated/`, which two commands
     # rebuild. A page that had to be confirmed would not be one that waits.
     assert commands.find("changelog").tier.value == "writes-generated"
+
+
+def test_an_entry_derived_by_other_code_is_stale(tmp_path: Path) -> None:
+    # Format and renderer alone let a capture derived by older models be served
+    # as the game's (198 changelog tables against a true 45).
+    work = tmp_path / "othercode00"
+    cache_entry(work, entry_at("1.21", format_version(), renderer_version()), code="0" * 64)
+    assert "other code" in (cache.stale(work) or "")
+    cache_entry(work, entry_at("1.21", format_version(), renderer_version()))
+    assert cache.stale(work) is None
