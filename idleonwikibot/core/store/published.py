@@ -13,7 +13,7 @@ the same week fit either of two captures equally well.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
 
@@ -37,3 +37,27 @@ def published(entry: VersionEntry, manifests: Path = MANIFESTS) -> datetime | No
     if not entry.manifest:
         return None
     return _published(manifests).get(str(entry.manifest))
+
+
+def pacific(when: datetime) -> datetime:
+    """``when`` (UTC) on US Pacific time: UTC-7 from 02:00 local on the second Sunday of March
+    to 02:00 local on the first Sunday of November, UTC-8 otherwise."""
+    year = when.year
+    march = datetime(year, 3, 8, 10, tzinfo=UTC)
+    starts = march + timedelta(days=(6 - march.weekday()) % 7)
+    november = datetime(year, 11, 1, 9, tzinfo=UTC)
+    ends = november + timedelta(days=(6 - november.weekday()) % 7)
+    return when - timedelta(hours=7 if starts <= when < ends else 8)
+
+
+def pacific_day(stamp: datetime | str | None) -> str | None:
+    """The day a publication (UTC, a datetime or ``YYYY-MM-DDTHH:MM:SSZ``) fell on for players
+    in US Pacific time, as the wiki dates what a build brought."""
+    if not stamp:
+        return None
+    when = (
+        stamp
+        if isinstance(stamp, datetime)
+        else datetime.strptime(str(stamp), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+    )
+    return pacific(when).strftime("%Y-%m-%d")

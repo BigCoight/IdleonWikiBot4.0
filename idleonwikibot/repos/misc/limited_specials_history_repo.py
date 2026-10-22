@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, ClassVar
 
 from idleonwikibot.core.store import history
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.limited_specials import SECTION, lineup, offers
-from idleonwikibot.core.store.published import published
+from idleonwikibot.core.store.published import pacific_day, published
 from idleonwikibot.models.misc.limited_specials_period import (
     LimitedSpecialsOffer,
     LimitedSpecialsPeriod,
@@ -126,19 +126,8 @@ def _offered(record: list[dict[str, Any]]) -> set[Offer]:
 
 
 def _day(when: datetime | None) -> str | None:
-    """The day a period starts, as players in US Pacific time saw it, as the wiki dates it."""
-    return pacific(when).strftime("%Y-%m-%d") if when is not None else None
-
-
-def pacific(when: datetime) -> datetime:
-    """``when`` (UTC) on US Pacific time: UTC-7 from 02:00 local on the second Sunday of March
-    to 02:00 local on the first Sunday of November, UTC-8 otherwise."""
-    year = when.year
-    march = datetime(year, 3, 8, 10, tzinfo=UTC)
-    starts = march + timedelta(days=(6 - march.weekday()) % 7)
-    november = datetime(year, 11, 1, 9, tzinfo=UTC)
-    ends = november + timedelta(days=(6 - november.weekday()) % 7)
-    return when - timedelta(hours=7 if starts <= when < ends else 8)
+    """The day a period starts, as players in US Pacific time saw it."""
+    return pacific_day(when)
 
 
 def _offer(item: Any) -> LimitedSpecialsOffer:

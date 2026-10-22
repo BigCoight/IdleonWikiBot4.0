@@ -262,7 +262,7 @@ def test_the_history_holds_every_period_of_both_series(v122: Version) -> None:
 def test_a_period_is_dated_on_us_pacific_time() -> None:
     from datetime import UTC, datetime
 
-    from idleonwikibot.repos.misc.limited_specials_history_repo import _day
+    from idleonwikibot.core.store.published import pacific_day as _day
 
     assert _day(datetime(2026, 10, 22, 3, 19, tzinfo=UTC)) == "2026-10-21"  # daylight time, UTC-7
     assert _day(datetime(2026, 10, 16, 17, 6, tzinfo=UTC)) == "2026-10-16"
