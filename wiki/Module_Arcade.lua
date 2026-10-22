@@ -280,17 +280,19 @@ function p.buckets(frame)
         local rows = {}
         for _, reward in ipairs(bucket.rewards) do
             local picture = '[[File:Arcade Reward ' .. reward.picture .. '.png]]'
+            -- Where the bucket's panel says another chance than its code draws, or omits the reward.
+            local said = reward.panelNote and ('<br><small>' .. reward.panelNote .. '</small>') or ''
             if reward.items then
                 for _, one in ipairs(reward.items) do
                     rows[#rows + 1] = { key = reward.id .. ':' .. one.item, cells = {
                         amount = T.amount(one.count), reward = picture .. '{{ItemDisplay|' .. one.item .. '}}',
-                        chance = T.chance(reward.chance * one.share),
+                        chance = T.chance(reward.chance * one.share) .. said,
                     } }
                 end
             else
                 local name = (notes.get('rewards', reward.id) or {}).name or ''
                 rows[#rows + 1] = { key = reward.id, cells = {
-                    amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance),
+                    amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance) .. said,
                 } }
             end
         end
@@ -298,8 +300,8 @@ function p.buckets(frame)
             style = 'min-width:45%;', rows = rows, columns = {
                 { id = 'amount', head = 'style="width:15%;"|Amount' }, { id = 'reward', head = 'Reward' },
                 { id = 'chance', head = 'style="width:20%;"|Chance' } } })
-        tabs[#tabs + 1] = (named.name or ('Bucket ' .. (bucket.tier + 1))) .. '=\n[[File:Arcade Bucket ' ..
-            (bucket.tier + 1) .. '.png]]\n' .. drawn
+        tabs[#tabs + 1] = { name = named.name or bucket.name or ('Bucket ' .. (bucket.tier + 1)),
+            body = '[[File:Arcade Bucket ' .. (bucket.tier + 1) .. '.png]]\n' .. drawn }
     end
     -- Every bucket's and reward's note marked as read: each is read by one tab.
     for _, bucket in ipairs(T.rows('Arcade', 'buckets')) do
@@ -310,7 +312,7 @@ function p.buckets(frame)
     for _, table_name in ipairs({ 'buckets', 'rewards' }) do
         for _, line in ipairs(notes.problems(table_name)) do stray[#stray + 1] = line end
     end
-    return frame:extensionTag('tabber', table.concat(tabs, '\n|-|')) .. table.concat(stray, '\n')
+    return T.tabs(frame, { tabs = tabs }) .. table.concat(stray, '\n')
 end
 
 --- caption=: each reward's chance per ball launched, the likeliest first: a

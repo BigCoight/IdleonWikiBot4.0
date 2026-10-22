@@ -44,3 +44,20 @@ def test_a_save_that_changes_nothing_is_recognised() -> None:
     assert not _same(None, "text", "")
     assert _same('{\n\t"a": 1\n}', '{"a": 1.0}', "json")
     assert not _same('{"a": 1}', '{"a": 2}', "json")
+
+
+def test_a_lock_being_removed_is_waited_for(shared_state, monkeypatch) -> None:
+    # Windows answers "access denied" when a directory is created while another
+    # thread is removing it: the lock is held for that instant, not broken.
+    made = pacing.Path.mkdir
+    refusals = [PermissionError(5, "Access is denied")]
+
+    def mkdir(self, *args, **kwargs):
+        if self == pacing.LOCK and refusals:
+            raise refusals.pop()
+        return made(self, *args, **kwargs)
+
+    monkeypatch.setattr(pacing.Path, "mkdir", mkdir)
+    with pacing._locked():
+        assert pacing.LOCK.is_dir()
+    assert not refusals and not pacing.LOCK.exists()

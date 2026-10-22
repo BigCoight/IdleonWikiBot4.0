@@ -298,8 +298,8 @@ function p.buckets(frame)
             style = 'min-width:45%;', rows = rows, columns = {
                 { id = 'amount', head = 'style="width:15%;"|Amount' }, { id = 'reward', head = 'Reward' },
                 { id = 'chance', head = 'style="width:20%;"|Chance' } } })
-        tabs[#tabs + 1] = (named.name or ('Bucket ' .. (bucket.tier + 1))) .. '=\n[[File:Arcade Bucket ' ..
-            (bucket.tier + 1) .. '.png]]\n' .. drawn
+        tabs[#tabs + 1] = { name = named.name or ('Bucket ' .. (bucket.tier + 1)),
+            body = '[[File:Arcade Bucket ' .. (bucket.tier + 1) .. '.png]]\n' .. drawn }
     end
     -- Every bucket's and reward's note marked as read: each is read by one tab.
     for _, bucket in ipairs(T.rows('Arcade', 'buckets')) do
@@ -310,7 +310,7 @@ function p.buckets(frame)
     for _, table_name in ipairs({ 'buckets', 'rewards' }) do
         for _, line in ipairs(notes.problems(table_name)) do stray[#stray + 1] = line end
     end
-    return frame:extensionTag('tabber', table.concat(tabs, '\n|-|')) .. table.concat(stray, '\n')
+    return T.tabs(frame, { tabs = tabs }) .. table.concat(stray, '\n')
 end
 
 --- caption=: each reward's chance per ball launched, the likeliest first: a

@@ -64,8 +64,8 @@ r"""                        amount = T.amount(one.count), reward = picture .. '{
                         chance = T.chance(reward.chance * one.share) .. said,"""),
 (r"""                    amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance),""",
 r"""                    amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance) .. said,"""),
-(r"""        tabs[#tabs + 1] = (named.name or ('Bucket ' .. (bucket.tier + 1))) .. '=\n[[File:Arcade Bucket ' ..""",
-r"""        tabs[#tabs + 1] = (named.name or bucket.name or ('Bucket ' .. (bucket.tier + 1))) .. '=\n[[File:Arcade Bucket ' .."""),
+(r"""        tabs[#tabs + 1] = { name = named.name or ('Bucket ' .. (bucket.tier + 1)),""",
+r"""        tabs[#tabs + 1] = { name = named.name or bucket.name or ('Bucket ' .. (bucket.tier + 1)),"""),
 ])
 
 patch("Module_ItemSources", [

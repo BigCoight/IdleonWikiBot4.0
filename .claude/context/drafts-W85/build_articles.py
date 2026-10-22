@@ -1,6 +1,10 @@
 """Article drafts: the hand-written lists and rows the generated data now draws, removed on the live text."""
 import json
 import re
+import sys
+
+#: The articles to build, by title; every one where none is named.
+WANTED = sys.argv[1:]
 
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 
@@ -9,6 +13,8 @@ out = {}
 
 
 def patch(title, pairs):
+    if WANTED and title not in WANTED:
+        return
     live = w.read(title)
     text = live
     for old, new in pairs:
@@ -28,9 +34,9 @@ patch("Divinity", [
 """{{#invoke:Divinity|godRanks}}"""),
 ])
 
-worlds = w.read("Worlds")
+worlds = w.read("Worlds") if not WANTED or "Worlds" in WANTED else ""
 rows = re.findall(r"(\{\{#invoke:Worlds\|area\|Area=[^}]+\}\})(\n\|-\n\|colspan='3'\|Portal Requirement must be met on the previous map with \d+ characters to enter this map)", worlds)
-assert len(rows) == 4, rows
+assert len(rows) == 4 or "Worlds" not in (WANTED or ["Worlds"]), rows
 patch("Worlds", [(call + row, call) for call, row in rows])
 
 patch("BallJoePickle", [
