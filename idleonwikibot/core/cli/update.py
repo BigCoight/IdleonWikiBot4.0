@@ -194,7 +194,7 @@ def report(result: UpdateResult, *, strict: bool) -> int:
     if result.already is not None:
         entry = result.already
         print(
-            f"the installed build is already captured as {entry.label} "
+            f"the build is already captured as {entry.label} "
             f"({entry.short_hash}, captured {entry.captured}), and every step stands"
         )
         print("Nothing was run. Pass --redo <step> or --force to run steps again.")
