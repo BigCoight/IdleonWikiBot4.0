@@ -149,8 +149,19 @@ prints its plan and sends nothing without `--upload`.
 | What | Write | Send |
 | --- | --- | --- |
 | Entity pages -- one per repository | `wiki --version 1.22` | `wiki-upload --tree repo --upload` |
-| The changelog: `Module:Changelog/<build>/data.json`, then `Changelog/<build>` (last on every update; `--rebuild` so it is re-derived) | `wiki-changes 1.22 1.23 --rebuild` | `wiki-upload --tree changes --upload` |
+| The changelog: `Module:Changelog/<build>/data.json`, then `Changelog/<build>` (last on every update) | `wiki-changes 1.22 1.23` | `wiki-upload --tree changes --upload` |
 | Data pages (`Module:*/data.json`) | -- | `wiki-update --upload` |
+
+**A build pair is compared once.** `wiki-changes` stores the comparison under
+`generated/history/changes/<old>__<new>.json` (`core/wiki/changelog_store.py`)
+and draws the page from it. A re-derived capture is served only to the code that
+derived it, so no `--rebuild` is needed. `wiki-changes --backfill` compares every
+archive pair no current stored change answers and draws every build's page and
+the History; after a restructure (places, joins, labels, hidden fields)
+`wiki-changes --redraw` redraws them all from the stored changes in seconds,
+comparing nothing. A changelog row shows only what a player reads: a field
+named as bookkeeping (index, position, id, slot, source, …) is hidden unless
+its model shows it (`Meta.show`), and every model holding one confirms it.
 
 **The changelog is one page per build**, drawn by `Module:Changelog` from the
 build's data page: area, system, the changed and new rows side by side, every
