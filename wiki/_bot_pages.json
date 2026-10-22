@@ -24,9 +24,291 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/1.00a",
+  "revid": 105600,
+  "summary": "Generated from 1.00a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.00b",
+  "revid": 105602,
+  "summary": "Generated from 1.00b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.00c",
+  "revid": 105604,
+  "summary": "Generated from 1.00c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.00d",
+  "revid": 105606,
+  "summary": "Generated from 1.00d",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.00e",
+  "revid": 105608,
+  "summary": "Generated from 1.00e",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.00f",
+  "revid": 105610,
+  "summary": "Generated from 1.00f",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.01a",
+  "revid": 105613,
+  "summary": "Generated from 1.01a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.03a",
+  "revid": 105617,
+  "summary": "Generated from 1.03a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.03b",
+  "revid": 105619,
+  "summary": "Generated from 1.03b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.03c",
+  "revid": 105621,
+  "summary": "Generated from 1.03c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.04a",
+  "revid": 105624,
+  "summary": "Generated from 1.04a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.04b",
+  "revid": 105626,
+  "summary": "Generated from 1.04b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.04c",
+  "revid": 105628,
+  "summary": "Generated from 1.04c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/Account",
+  "revid": 105643,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/Cards",
+  "revid": 105638,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/Enemies",
+  "revid": 105640,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/Events",
+  "revid": 105642,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/General",
+  "revid": 105644,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/Items",
+  "revid": 105637,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/NPCs",
+  "revid": 105641,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/Talents",
+  "revid": 105639,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 1",
+  "revid": 105630,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 2",
+  "revid": 105631,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 3",
+  "revid": 105632,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 4",
+  "revid": 105633,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 5",
+  "revid": 105634,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 6",
+  "revid": 105635,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05/Areas/World 7",
+  "revid": 105636,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.05a",
+  "revid": 105646,
+  "summary": "Generated from 1.05a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.06a",
+  "revid": 105649,
+  "summary": "Generated from 1.06a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.08",
+  "revid": 105652,
+  "summary": "Generated from 1.08",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.09a",
+  "revid": 105655,
+  "summary": "Generated from 1.09a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.11a",
+  "revid": 105659,
+  "summary": "Generated from 1.11a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.12a",
+  "revid": 105662,
+  "summary": "Generated from 1.12a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.14a",
+  "revid": 105666,
+  "summary": "Generated from 1.14a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.17a",
+  "revid": 105671,
+  "summary": "Generated from 1.17a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.17b",
+  "revid": 105673,
+  "summary": "Generated from 1.17b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.18a",
+  "revid": 105676,
+  "summary": "Generated from 1.18a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.18b",
+  "revid": 105678,
+  "summary": "Generated from 1.18b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.18c",
+  "revid": 105680,
+  "summary": "Generated from 1.18c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.19a",
+  "revid": 105683,
+  "summary": "Generated from 1.19a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.19b",
+  "revid": 105685,
+  "summary": "Generated from 1.19b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.20a",
+  "revid": 105688,
+  "summary": "Generated from 1.20a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.20b",
+  "revid": 105690,
+  "summary": "Generated from 1.20b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.20c",
+  "revid": 105692,
+  "summary": "Generated from 1.20c",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/1.23",
   "revid": 105592,
   "summary": "Changelog 1.23: the build's changes, drawn from its data page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.23a",
+  "revid": 105697,
+  "summary": "Generated from 1.23a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.23b",
+  "revid": 105699,
+  "summary": "Generated from 1.23b",
   "how": "created by the bot"
  },
  {
@@ -240,9 +522,333 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Changelog/1.00a/data.json",
+  "revid": 105599,
+  "summary": "Generated from 1.00a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.00b/data.json",
+  "revid": 105601,
+  "summary": "Generated from 1.00b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.00c/data.json",
+  "revid": 105603,
+  "summary": "Generated from 1.00c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.00d/data.json",
+  "revid": 105605,
+  "summary": "Generated from 1.00d",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.00e/data.json",
+  "revid": 105607,
+  "summary": "Generated from 1.00e",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.00f/data.json",
+  "revid": 105609,
+  "summary": "Generated from 1.00f",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.01/data.json",
+  "revid": 105611,
+  "summary": "Generated from 1.01",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.01a/data.json",
+  "revid": 105612,
+  "summary": "Generated from 1.01a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.02/data.json",
+  "revid": 105614,
+  "summary": "Generated from 1.02",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.03/data.json",
+  "revid": 105615,
+  "summary": "Generated from 1.03",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.03a/data.json",
+  "revid": 105616,
+  "summary": "Generated from 1.03a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.03b/data.json",
+  "revid": 105618,
+  "summary": "Generated from 1.03b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.03c/data.json",
+  "revid": 105620,
+  "summary": "Generated from 1.03c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.04/data.json",
+  "revid": 105622,
+  "summary": "Generated from 1.04",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.04a/data.json",
+  "revid": 105623,
+  "summary": "Generated from 1.04a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.04b/data.json",
+  "revid": 105625,
+  "summary": "Generated from 1.04b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.04c/data.json",
+  "revid": 105627,
+  "summary": "Generated from 1.04c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.05/data.json",
+  "revid": 105629,
+  "summary": "Generated from 1.05",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.05a/data.json",
+  "revid": 105645,
+  "summary": "Generated from 1.05a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.06/data.json",
+  "revid": 105647,
+  "summary": "Generated from 1.06",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.06a/data.json",
+  "revid": 105648,
+  "summary": "Generated from 1.06a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.07/data.json",
+  "revid": 105650,
+  "summary": "Generated from 1.07",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.08/data.json",
+  "revid": 105651,
+  "summary": "Generated from 1.08",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.09/data.json",
+  "revid": 105653,
+  "summary": "Generated from 1.09",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.09a/data.json",
+  "revid": 105654,
+  "summary": "Generated from 1.09a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.10/data.json",
+  "revid": 105656,
+  "summary": "Generated from 1.10",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.11/data.json",
+  "revid": 105657,
+  "summary": "Generated from 1.11",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.11a/data.json",
+  "revid": 105658,
+  "summary": "Generated from 1.11a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.12/data.json",
+  "revid": 105660,
+  "summary": "Generated from 1.12",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.12a/data.json",
+  "revid": 105661,
+  "summary": "Generated from 1.12a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.13/data.json",
+  "revid": 105663,
+  "summary": "Generated from 1.13",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.14/data.json",
+  "revid": 105664,
+  "summary": "Generated from 1.14",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.14a/data.json",
+  "revid": 105665,
+  "summary": "Generated from 1.14a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.15/data.json",
+  "revid": 105667,
+  "summary": "Generated from 1.15",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.16/data.json",
+  "revid": 105668,
+  "summary": "Generated from 1.16",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.17/data.json",
+  "revid": 105669,
+  "summary": "Generated from 1.17",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.17a/data.json",
+  "revid": 105670,
+  "summary": "Generated from 1.17a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.17b/data.json",
+  "revid": 105672,
+  "summary": "Generated from 1.17b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.18/data.json",
+  "revid": 105674,
+  "summary": "Generated from 1.18",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.18a/data.json",
+  "revid": 105675,
+  "summary": "Generated from 1.18a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.18b/data.json",
+  "revid": 105677,
+  "summary": "Generated from 1.18b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.18c/data.json",
+  "revid": 105679,
+  "summary": "Generated from 1.18c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.19/data.json",
+  "revid": 105681,
+  "summary": "Generated from 1.19",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.19a/data.json",
+  "revid": 105682,
+  "summary": "Generated from 1.19a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.19b/data.json",
+  "revid": 105684,
+  "summary": "Generated from 1.19b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.20/data.json",
+  "revid": 105686,
+  "summary": "Generated from 1.20",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.20a/data.json",
+  "revid": 105687,
+  "summary": "Generated from 1.20a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.20b/data.json",
+  "revid": 105689,
+  "summary": "Generated from 1.20b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.20c/data.json",
+  "revid": 105691,
+  "summary": "Generated from 1.20c",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.20d/data.json",
+  "revid": 105693,
+  "summary": "Generated from 1.20d",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.21/data.json",
+  "revid": 105694,
+  "summary": "Generated from 1.21",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.22/data.json",
+  "revid": 105695,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Changelog/1.23/data.json",
   "revid": 105139,
   "summary": "Generated from 1.23",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.23a/data.json",
+  "revid": 105696,
+  "summary": "Generated from 1.23a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.23b/data.json",
+  "revid": 105698,
+  "summary": "Generated from 1.23b",
   "how": "created by the bot"
  },
  {
@@ -435,6 +1041,420 @@
   "title": "Module:Guilds/doc",
   "revid": 103476,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History",
+  "revid": 105724,
+  "summary": "History: draws a page's changes over every build from the bot's history data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Achievements/data.json",
+  "revid": 105727,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Character Slots/data.json",
+  "revid": 105728,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Gem Shop/data.json",
+  "revid": 105729,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Merit Shops/data.json",
+  "revid": 105730,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Pets/data.json",
+  "revid": 105731,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Tasks/data.json",
+  "revid": 105732,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Tome/data.json",
+  "revid": 105733,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Tournament/data.json",
+  "revid": 105734,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Upgrade Vault/data.json",
+  "revid": 105735,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Cards/Cards/data.json",
+  "revid": 105736,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Enemies/Deathnote/data.json",
+  "revid": 105737,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Enemies/Enemies/data.json",
+  "revid": 105738,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Events/Event Shop/data.json",
+  "revid": 105739,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Events/Events/data.json",
+  "revid": 105740,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/General/Hints/data.json",
+  "revid": 105741,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/General/Skills/data.json",
+  "revid": 105742,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Items/Items/data.json",
+  "revid": 105743,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/NPCs/NPCs/data.json",
+  "revid": 105744,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/NPCs/Quests/data.json",
+  "revid": 105745,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Talents/Family Bonuses/data.json",
+  "revid": 105746,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Talents/Talent Book Library/data.json",
+  "revid": 105747,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Talents/Talents/data.json",
+  "revid": 105748,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 1/Anvil/data.json",
+  "revid": 105749,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 1/Dungeons/data.json",
+  "revid": 105750,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 1/Stamps/data.json",
+  "revid": 105751,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 1/Statues/data.json",
+  "revid": 105752,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 2/Alchemy/data.json",
+  "revid": 105753,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 2/Arcade/data.json",
+  "revid": 105754,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 2/Killroy/data.json",
+  "revid": 105755,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 2/Post Office/data.json",
+  "revid": 105756,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 2/Star Signs/data.json",
+  "revid": 105757,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 2/Weekly Battles/data.json",
+  "revid": 105758,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 3/Atom Collider/data.json",
+  "revid": 105759,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 3/Construction/data.json",
+  "revid": 105760,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 3/Equinox/data.json",
+  "revid": 105761,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 4/Breeding/data.json",
+  "revid": 105762,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 4/Cooking/data.json",
+  "revid": 105763,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 4/Laboratory/data.json",
+  "revid": 105764,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 4/Rift/data.json",
+  "revid": 105765,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 4/Tome Epilogue/data.json",
+  "revid": 105766,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 5/Divinity/data.json",
+  "revid": 105767,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 5/Gaming/data.json",
+  "revid": 105768,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 5/Sailing/data.json",
+  "revid": 105769,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 5/The Caverns/data.json",
+  "revid": 105770,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 5/The Slab/data.json",
+  "revid": 105771,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 6/Compass/data.json",
+  "revid": 105772,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 6/Farming/data.json",
+  "revid": 105773,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 6/Meritocracy/data.json",
+  "revid": 105774,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 6/Sneaking/data.json",
+  "revid": 105775,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 6/Summoning/data.json",
+  "revid": 105776,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Big Fish/data.json",
+  "revid": 105777,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Bubba/data.json",
+  "revid": 105778,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Coral Reef/data.json",
+  "revid": 105779,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Jelly Operation/data.json",
+  "revid": 105780,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Legend Talents/data.json",
+  "revid": 105781,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Luminous Menagerie/data.json",
+  "revid": 105782,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Minehead/data.json",
+  "revid": 105783,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Orblet Market/data.json",
+  "revid": 105784,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Research/data.json",
+  "revid": 105785,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Royal Armory/data.json",
+  "revid": 105786,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Royal Statues/data.json",
+  "revid": 105787,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Spelunking/data.json",
+  "revid": 105788,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Sushi Station/data.json",
+  "revid": 105789,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Tesseract/data.json",
+  "revid": 105790,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/The Button/data.json",
+  "revid": 105791,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/The Clamworks/data.json",
+  "revid": 105792,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/World 7/Zenith Market/data.json",
+  "revid": 105793,
+  "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/data.json",
+  "revid": 105794,
+  "summary": "Generated from 1.24",
   "how": "created by the bot"
  },
  {
@@ -1128,6 +2148,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:History",
+  "revid": 105725,
+  "summary": "History: the section at the foot of an entity's or a system's page",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:History/styles.css",
   "revid": 105277,
   "summary": "History footer: styles",
@@ -1677,6 +2703,60 @@
   "title": "User:BigCoight/sandbox/History/Arcade/History",
   "revid": 105399,
   "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Alchemy history",
+  "revid": 105798,
+  "summary": "History sandbox: the full history of Alchemy",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Arcade history",
+  "revid": 105795,
+  "summary": "History sandbox: the full history of Arcade",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Bronze Div Ring history",
+  "revid": 105803,
+  "summary": "History sandbox: the full history of Bronze Div Ring",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Copper Ore history",
+  "revid": 105800,
+  "summary": "History sandbox: the full history of Copper Ore",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Gem Shop history",
+  "revid": 105797,
+  "summary": "History sandbox: the full history of Gem Shop",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Green Mushroom history",
+  "revid": 105802,
+  "summary": "History sandbox: the full history of Green Mushroom",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Magmaspike history",
+  "revid": 105799,
+  "summary": "History sandbox: the full history of Magmaspike",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Magni Pufferfin history",
+  "revid": 105801,
+  "summary": "History sandbox: the full history of Magni Pufferfin",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History/Full/Spelunking history",
+  "revid": 105796,
+  "summary": "History sandbox: the full history of Spelunking",
   "how": "created by the bot"
  },
  {

@@ -735,11 +735,13 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     wiki = Wiki(api_for(args.api))
     run = upload.Run()
     omitted = upload.omitted_pages(root)
+    # Every JSON page (the build's data page, the History's slices and index)
+    # is data: a marker comment would make it invalid JSON.
     ownership = {
         title: upload.Ownership.CREATED
         if title == hub
         else upload.Ownership.DATA
-        if title == data
+        if title == data or title.endswith(".json")
         else upload.Ownership.OWNED
         for title, _text in pages
     }
