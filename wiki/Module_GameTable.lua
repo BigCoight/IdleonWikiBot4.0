@@ -214,24 +214,30 @@ end
 ---   page     a page field: no calculator of its own, so the table's formula
 ---            cells read the box by name
 ---   intro    a line above the box; hint: a small line under it
+---   placeholder  what the empty box reads (default 'N')
 function p.atLevel(spec)
     local box = 'at' .. tostring(spec.name):gsub('[^%w_]', '_')
-    -- Each part an inline block, so a narrow screen wraps between parts, never inside one.
-    local part = '<span style="display:inline-block;margin:0 1em 0.25em 0">'
+    -- Each part an inline block, so a narrow screen wraps between parts, never inside one;
+    -- a box whose outputs show their formulas in words (notes) gives each its own line.
+    local lined = false
+    for _, output in ipairs(spec.outputs) do if output.note then lined = true end end
+    local part = lined and '<div>' or '<span style="display:inline-block;margin:0 1em 0.25em 0">'
+    local close = lined and '</div>' or '</span>'
     local out = { '<div class="gt-at ' .. (spec.page and 'gt-page-input' or 'gtc-container') .. '" style="margin:0.5em 0">',
         spec.intro and ('<div>' .. spec.intro .. '</div>') or '',
         part .. "<span class=\"gt-level\">'''" .. spec.label .. "''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
-        '" data-calculator-type="number" data-calculator-placeholder="N" data-calculator-min="' ..
+        '" data-calculator-type="number" data-calculator-placeholder="' .. (spec.placeholder or 'N') ..
+        '" data-calculator-min="' ..
         string.format('%d', spec.min or 1) .. '" data-calculator-size="6"' ..
         ' style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
-        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></span>' }
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span>' .. close }
     for at, output in ipairs(spec.outputs) do
         local choices = output.choices and (' data-calculator-choices="' .. attribute(mw.text.jsonEncode(output.choices)) .. '"') or ''
         local note = output.note and (' data-calculator-note="' .. attribute(output.note) .. '">' ..
             mw.text.nowiki(output.note)) or '>'
         out[#out + 1] = part .. "'''" .. output.label .. ":''' <span class=\"gtc-field\" id=\"gtc-field-" .. box .. '_' .. at ..
             '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. box .. ', ' .. attribute(output.formula) ..
-            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. note .. '</span></span>'
+            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. note .. '</span>' .. close
     end
     if spec.hint then out[#out + 1] = '<div><small>' .. spec.hint .. '</small></div>' end
     out[#out + 1] = '</div>[[Category:Pages using gadget GameCalculator]]'
@@ -244,8 +250,9 @@ local function declaredBox(box)
     for at, output in ipairs(box.outputs) do
         outputs[#outputs + 1] = { label = output[1], formula = output[2], note = box.notes and box.notes[at] }
     end
+    -- A box that writes its formulas in words names what it counts in its empty box too.
     return { name = box.name, label = box.label, min = box.least, outputs = outputs, page = box.page,
-        intro = box.intro, hint = box.hint }
+        intro = box.intro, hint = box.hint, placeholder = box.notes and box.label or nil }
 end
 
 -- A declared table with its box: above it, or inside its section box under the
