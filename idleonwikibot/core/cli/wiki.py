@@ -44,6 +44,7 @@ from idleonwikibot.core.cli.resolve import (
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.published import pacific_day, published
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
     needs_rederiving,
@@ -404,8 +405,10 @@ def _build_order(archive: Archive) -> list[ArchivedVersion]:
 def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:
     """The list of every build page and the History slices and index, from every
     build page written up to ``new``."""
-    order = [one.label for one in _build_order(archive)]
-    listed = changelog_page.write_builds(root, changelog_page.builds(args.exported_root, order))
+    everything = _build_order(archive)
+    order = [one.label for one in everything]
+    dates = {one.label: pacific_day(published(one.entry)) for one in everything}
+    listed = changelog_page.write_builds(root, changelog_page.builds(args.exported_root, order, dates))
     print(f"  builds: {listed}")
     names = _names_for(new.label, args.sections_root)
     history, first = changelog_history.from_archive(archive, args.exported_root, new, names, order)

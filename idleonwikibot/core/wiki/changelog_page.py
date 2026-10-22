@@ -163,8 +163,13 @@ def _counted(node: Any, counts: dict[str, int]) -> None:
             _counted(value, counts)
 
 
-def builds(exported_root: Path, order: Sequence[str]) -> dict[str, Any]:
+def builds(
+    exported_root: Path, order: Sequence[str], dates: Mapping[str, str | None] | None = None
+) -> dict[str, Any]:
     """Every written build page in build order, with what it changed: ``Module:Changelog/builds.json``.
+
+    ``dates`` is each build's publication day (``core.store.published``: the
+    Steam manifest's date, on US Pacific time); a build with none has no date.
 
     What ``Module:Changelog``'s ``index`` tabulates and ``links`` lists, so a
     year page's box and the index of builds follow each run without an edit.
@@ -179,6 +184,8 @@ def builds(exported_root: Path, order: Sequence[str]) -> dict[str, Any]:
         counts = {"tables": 0, "new": 0, "changed": 0, "removed": 0}
         _counted(page.get("areas", []), counts)
         one = {"build": changes.wiki_label(label), "old": page.get("old", ""), **counts}
+        if (dates or {}).get(label):
+            one["date"] = (dates or {})[label]
         if (root / SPLIT_FILE).is_file():
             one["areas"] = json.loads((root / SPLIT_FILE).read_text(encoding="utf-8"))
         found.append(one)

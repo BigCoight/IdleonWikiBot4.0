@@ -422,6 +422,14 @@ function p.build(frame)
 	return styles .. frame:preprocess(tostring(root))
 end
 
+-- A build's publication day (Steam's, on US Pacific time), as the wiki writes a date.
+local function dated(one)
+	if not one.date then
+		return ''
+	end
+	return mw.getContentLanguage():formatDate('F j, Y', one.date)
+end
+
 -- Every build page the bot has written, oldest first: Module:Changelog/builds.json.
 local function listed()
 	return mw.loadJsonData('Module:Changelog/builds.json').builds
@@ -464,7 +472,11 @@ function p.links(frame)
 			table.insert(out, '<tr>')
 			for i = at, at + 4 do
 				local one = found[i]
-				table.insert(out, '<td>' .. (one and ('•[[Changelog/' .. one.build .. '|' .. one.build .. ']]') or '') .. '</td>')
+				local link = one and ('•[[Changelog/' .. one.build .. '|' .. one.build .. ']]') or ''
+				if one and one.date then
+					link = link .. ' <small>(' .. dated(one) .. ')</small>'
+				end
+				table.insert(out, '<td>' .. link .. '</td>')
 			end
 			table.insert(out, '</tr>')
 		end
@@ -477,16 +489,17 @@ end
 -- Every build's page, newest first, with what it changed: Changelog/All Builds.
 function p.index(frame)
 	local builds = listed()
-	local out = { '{| class="wikitable sortable"\n! Build !! Compared with !! New !! Changed !! Removed !! Tables' }
+	local out = { '{| class="wikitable sortable"\n! Build !! Published !! Compared with !! New !! Changed !! Removed !! Tables' }
 	for at = #builds, 1, -1 do
 		local one = builds[at]
 		local name = '[[Changelog/' .. one.build .. '|' .. one.build .. ']]'
 		if one.areas then
 			name = name .. ' (by area)'
 		end
-		local cells = { name, one.old, one.new, one.changed, one.removed, one.tables }
+		local day = one.date and ('data-sort-value="' .. one.date .. '" | ' .. dated(one)) or ''
+		local cells = { name, day, one.old, one.new, one.changed, one.removed, one.tables }
 		if one.tables == 0 then
-			cells = { name, one.old, "colspan=\"4\" | ''changed nothing the changelog publishes''" }
+			cells = { name, day, one.old, "colspan=\"4\" | ''changed nothing the changelog publishes''" }
 		end
 		table.insert(out, '|-\n| ' .. table.concat(cells, ' || '))
 	end
