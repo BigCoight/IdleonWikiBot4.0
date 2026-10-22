@@ -1,225 +1,214 @@
-# Old per-repository changelog pages to delete
+# Old changelog pages to delete
 
-217 subpages of the 21 builds whose `Changelog/<build>` page now draws the nested changelog. Each is replaced by that page. Pages last edited by an account other than the bot are marked *(edited by …)*.
+Every `Changelog/` page the nested changelog replaces, grouped. The year pages (`Changelog/2020` ... `2026`) are editors' patch notes and are not listed.
 
-Pages linking to them: none.
+## A. subpages of a build with a nested page (1.00 after the run) (259)
 
-## 1.02 (2)
-
-- [[Changelog/1.02/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.02/Items]] *(edited by Rpgmakeracevx)*
-
-## 1.03 (4)
-
-- [[Changelog/1.03/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.03/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.03/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.03/Tome]] *(edited by Rpgmakeracevx)*
-
-## 1.04 (7)
-
-- [[Changelog/1.04/Bubble]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.04/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.04/Event Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.04/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.04/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.04/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.04/Tome]] *(edited by Rpgmakeracevx)*
-
-## 1.05 (49)
-
-- [[Changelog/1.05/Achievement]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Arena Bonus]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Artifact]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Atom Collider]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Bubble]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Building]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Coral Reef]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Depth Charge Opponent]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Dream Challenge]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Gaming Box]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Gaming Palette]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Gaming Superbits]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Glimbo]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/God Info]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Hole Building]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Jade Upgrade]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Jewel]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Lab Bonus]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Legend Talents]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Magnifier Type]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Meal]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Minehead UPG]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Npc]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Occurrences]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Pet Gene]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Pet Upgrade]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Posty Note]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Recipe]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Refinery Cost]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Research Shape]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Research Sticker]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Seed Info]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Sigil]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Skull Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Spelunk Chapters]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Spelunk Rocks]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Summon Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Talent Tree]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Task Description]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Task Shop Desc]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Territory Fight]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Tome]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.05/Upgrade Vault]] *(edited by Rpgmakeracevx)*
-
-## 1.06 (9)
-
-- [[Changelog/1.06/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Event Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Legend Talents]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Research Shape]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.06/Tome]] *(edited by Rpgmakeracevx)*
-
-## 1.07 (11)
-
-- [[Changelog/1.07/Achievement]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Compass Upgrade]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Meal]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Post Office Upgrades]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Talent Tree]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Tome]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.07/Upgrade Vault]] *(edited by Rpgmakeracevx)*
-
-## 1.09 (10)
-
-- [[Changelog/1.09/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Event Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Glimbo]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Npc]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.09/Upgrade Vault]] *(edited by Rpgmakeracevx)*
-
-## 1.10 (15)
-
-- [[Changelog/1.10/Artifact]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Atom Collider]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Depth Charge Opponent]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Gaming Superbits]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Island Info]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Npc]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Sushi]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Sushi UPG]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.10/Tome]] *(edited by Rpgmakeracevx)*
-
-## 1.11 (8)
-
-- [[Changelog/1.11/Button Tasks]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Npc]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Sushi]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.11/Tome]] *(edited by Rpgmakeracevx)*
-
-## 1.12 (10)
-
-- [[Changelog/1.12/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Dream Challenge]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Dream Upgrade]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Jade Upgrade]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Seed Info]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.12/Weekly Shop]] *(edited by Rpgmakeracevx)*
-
-## 1.13 (6)
-
-- [[Changelog/1.13/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.13/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.13/Event Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.13/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.13/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.13/Sushi]] *(edited by Rpgmakeracevx)*
-
-## 1.14 (5)
-
-- [[Changelog/1.14/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.14/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.14/Hole Building]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.14/Hole Fount UPG]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.14/Items]] *(edited by Rpgmakeracevx)*
-
-## 1.15 (4)
-
-- [[Changelog/1.15/Bubble]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.15/Building]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.15/Enemy]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.15/Items]] *(edited by Rpgmakeracevx)*
-
-## 1.16 (2)
-
-- [[Changelog/1.16/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.16/Occurrences]] *(edited by Rpgmakeracevx)*
-
-## 1.17 (7)
-
-- [[Changelog/1.17/Bubble]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.17/Building]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.17/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.17/Gaming Superbits]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.17/Meal]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.17/Research Squares]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.17/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-
-## 1.18 (8)
-
-- [[Changelog/1.18/Companion]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Drop Table]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Event Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Hole Building]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Hole Fount UPG]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.18/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-
-## 1.19 (6)
-
-- [[Changelog/1.19/Companion]] *(edited by Rpgmakeracevx)*
+- [[Changelog/1.00/Artifact]]
+- [[Changelog/1.00/Atom Collider]]
+- [[Changelog/1.00/Boss Detail]]
+- [[Changelog/1.00/Bubble]]
+- [[Changelog/1.00/Building]]
+- [[Changelog/1.00/Card Set]]
+- [[Changelog/1.00/Companion]]
+- [[Changelog/1.00/Constellations]]
+- [[Changelog/1.00/Coral Reef]]
+- [[Changelog/1.00/Drop Table]]
+- [[Changelog/1.00/Enemy]]
+- [[Changelog/1.00/Event Shop]]
+- [[Changelog/1.00/Feather]]
+- [[Changelog/1.00/Gaming Palette]]
+- [[Changelog/1.00/Gaming Superbits]]
+- [[Changelog/1.00/Gem Shop]]
+- [[Changelog/1.00/God Info]]
+- [[Changelog/1.00/Island Info]]
+- [[Changelog/1.00/Item Set]]
+- [[Changelog/1.00/Items]]
+- [[Changelog/1.00/Jade Upgrade]]
+- [[Changelog/1.00/Legend Talents]]
+- [[Changelog/1.00/Meal]]
+- [[Changelog/1.00/Ninja Item]]
+- [[Changelog/1.00/Ninja Upgrade]]
+- [[Changelog/1.00/Npc]]
+- [[Changelog/1.00/Recipe]]
+- [[Changelog/1.00/Seed Info]]
+- [[Changelog/1.00/Sigil]]
+- [[Changelog/1.00/Skull Shop]]
+- [[Changelog/1.00/Slab Item Sort]]
+- [[Changelog/1.00/Spelunk Chapters]]
+- [[Changelog/1.00/Spelunk Rocks]]
+- [[Changelog/1.00/Spelunk Upg]]
+- [[Changelog/1.00/Summon Enemy]]
+- [[Changelog/1.00/Summon Unit]]
+- [[Changelog/1.00/Summon Upgrade]]
+- [[Changelog/1.00/Talent Tree]]
+- [[Changelog/1.00/Territory Fight]]
+- [[Changelog/1.00/Tome]]
+- [[Changelog/1.00/Upgrade Vault]]
+- [[Changelog/1.00/Vendor]]
+- [[Changelog/1.02/Gem Shop]]
+- [[Changelog/1.02/Items]]
+- [[Changelog/1.03/Gem Shop]]
+- [[Changelog/1.03/Items]]
+- [[Changelog/1.03/Slab Item Sort]]
+- [[Changelog/1.03/Tome]]
+- [[Changelog/1.04/Bubble]]
+- [[Changelog/1.04/Companion]]
+- [[Changelog/1.04/Event Shop]]
+- [[Changelog/1.04/Gem Shop]]
+- [[Changelog/1.04/Items]]
+- [[Changelog/1.04/Slab Item Sort]]
+- [[Changelog/1.04/Tome]]
+- [[Changelog/1.05/Achievement]]
+- [[Changelog/1.05/Arena Bonus]]
+- [[Changelog/1.05/Artifact]]
+- [[Changelog/1.05/Atom Collider]]
+- [[Changelog/1.05/Bubble]]
+- [[Changelog/1.05/Building]]
+- [[Changelog/1.05/Companion]]
+- [[Changelog/1.05/Coral Reef]]
+- [[Changelog/1.05/Depth Charge Opponent]]
+- [[Changelog/1.05/Dream Challenge]]
+- [[Changelog/1.05/Enemy]]
+- [[Changelog/1.05/Gaming Box]]
+- [[Changelog/1.05/Gaming Palette]]
+- [[Changelog/1.05/Gaming Superbits]]
+- [[Changelog/1.05/Gem Shop]]
+- [[Changelog/1.05/Glimbo]]
+- [[Changelog/1.05/God Info]]
+- [[Changelog/1.05/Hole Building]]
+- [[Changelog/1.05/Items]]
+- [[Changelog/1.05/Jade Upgrade]]
+- [[Changelog/1.05/Jewel]]
+- [[Changelog/1.05/Lab Bonus]]
+- [[Changelog/1.05/Legend Talents]]
+- [[Changelog/1.05/Magnifier Type]]
+- [[Changelog/1.05/Meal]]
+- [[Changelog/1.05/Minehead UPG]]
+- [[Changelog/1.05/Npc]]
+- [[Changelog/1.05/Occurrences]]
+- [[Changelog/1.05/Pet Gene]]
+- [[Changelog/1.05/Pet Upgrade]]
+- [[Changelog/1.05/Posty Note]]
+- [[Changelog/1.05/Recipe]]
+- [[Changelog/1.05/Refinery Cost]]
+- [[Changelog/1.05/Research Shape]]
+- [[Changelog/1.05/Research Squares]]
+- [[Changelog/1.05/Research Sticker]]
+- [[Changelog/1.05/Seed Info]]
+- [[Changelog/1.05/Sigil]]
+- [[Changelog/1.05/Skull Shop]]
+- [[Changelog/1.05/Slab Item Sort]]
+- [[Changelog/1.05/Spelunk Chapters]]
+- [[Changelog/1.05/Spelunk Rocks]]
+- [[Changelog/1.05/Summon Enemy]]
+- [[Changelog/1.05/Talent Tree]]
+- [[Changelog/1.05/Task Description]]
+- [[Changelog/1.05/Task Shop Desc]]
+- [[Changelog/1.05/Territory Fight]]
+- [[Changelog/1.05/Tome]]
+- [[Changelog/1.05/Upgrade Vault]]
+- [[Changelog/1.06/Companion]]
+- [[Changelog/1.06/Event Shop]]
+- [[Changelog/1.06/Gem Shop]]
+- [[Changelog/1.06/Items]]
+- [[Changelog/1.06/Legend Talents]]
+- [[Changelog/1.06/Research Shape]]
+- [[Changelog/1.06/Research Squares]]
+- [[Changelog/1.06/Slab Item Sort]]
+- [[Changelog/1.06/Tome]]
+- [[Changelog/1.07/Achievement]]
+- [[Changelog/1.07/Companion]]
+- [[Changelog/1.07/Compass Upgrade]]
+- [[Changelog/1.07/Gem Shop]]
+- [[Changelog/1.07/Items]]
+- [[Changelog/1.07/Meal]]
+- [[Changelog/1.07/Post Office Upgrades]]
+- [[Changelog/1.07/Research Squares]]
+- [[Changelog/1.07/Talent Tree]]
+- [[Changelog/1.07/Tome]]
+- [[Changelog/1.07/Upgrade Vault]]
+- [[Changelog/1.09/Companion]]
+- [[Changelog/1.09/Enemy]]
+- [[Changelog/1.09/Event Shop]]
+- [[Changelog/1.09/Gem Shop]]
+- [[Changelog/1.09/Glimbo]]
+- [[Changelog/1.09/Items]]
+- [[Changelog/1.09/Npc]]
+- [[Changelog/1.09/Research Squares]]
+- [[Changelog/1.09/Slab Item Sort]]
+- [[Changelog/1.09/Upgrade Vault]]
+- [[Changelog/1.10/Artifact]]
+- [[Changelog/1.10/Atom Collider]]
+- [[Changelog/1.10/Companion]]
+- [[Changelog/1.10/Depth Charge Opponent]]
+- [[Changelog/1.10/Enemy]]
+- [[Changelog/1.10/Gaming Superbits]]
+- [[Changelog/1.10/Gem Shop]]
+- [[Changelog/1.10/Island Info]]
+- [[Changelog/1.10/Items]]
+- [[Changelog/1.10/Npc]]
+- [[Changelog/1.10/Research Squares]]
+- [[Changelog/1.10/Slab Item Sort]]
+- [[Changelog/1.10/Sushi]]
+- [[Changelog/1.10/Sushi UPG]]
+- [[Changelog/1.10/Tome]]
+- [[Changelog/1.11/Button Tasks]]
+- [[Changelog/1.11/Companion]]
+- [[Changelog/1.11/Enemy]]
+- [[Changelog/1.11/Items]]
+- [[Changelog/1.11/Npc]]
+- [[Changelog/1.11/Research Squares]]
+- [[Changelog/1.11/Sushi]]
+- [[Changelog/1.11/Tome]]
+- [[Changelog/1.12/Companion]]
+- [[Changelog/1.12/Dream Challenge]]
+- [[Changelog/1.12/Dream Upgrade]]
+- [[Changelog/1.12/Enemy]]
+- [[Changelog/1.12/Gem Shop]]
+- [[Changelog/1.12/Items]]
+- [[Changelog/1.12/Jade Upgrade]]
+- [[Changelog/1.12/Research Squares]]
+- [[Changelog/1.12/Seed Info]]
+- [[Changelog/1.12/Weekly Shop]]
+- [[Changelog/1.13/Companion]]
+- [[Changelog/1.13/Enemy]]
+- [[Changelog/1.13/Event Shop]]
+- [[Changelog/1.13/Items]]
+- [[Changelog/1.13/Slab Item Sort]]
+- [[Changelog/1.13/Sushi]]
+- [[Changelog/1.14/Companion]]
+- [[Changelog/1.14/Gem Shop]]
+- [[Changelog/1.14/Hole Building]]
+- [[Changelog/1.14/Hole Fount UPG]]
+- [[Changelog/1.14/Items]]
+- [[Changelog/1.15/Bubble]]
+- [[Changelog/1.15/Building]]
+- [[Changelog/1.15/Enemy]]
+- [[Changelog/1.15/Items]]
+- [[Changelog/1.16/Companion]]
+- [[Changelog/1.16/Occurrences]]
+- [[Changelog/1.17/Bubble]]
+- [[Changelog/1.17/Building]]
+- [[Changelog/1.17/Companion]]
+- [[Changelog/1.17/Gaming Superbits]]
+- [[Changelog/1.17/Meal]]
+- [[Changelog/1.17/Research Squares]]
+- [[Changelog/1.17/Slab Item Sort]]
+- [[Changelog/1.18/Companion]]
+- [[Changelog/1.18/Drop Table]]
+- [[Changelog/1.18/Event Shop]]
+- [[Changelog/1.18/Gem Shop]]
+- [[Changelog/1.18/Hole Building]]
+- [[Changelog/1.18/Hole Fount UPG]]
+- [[Changelog/1.18/Items]]
+- [[Changelog/1.18/Slab Item Sort]]
+- [[Changelog/1.19/Companion]]
 - [[Changelog/1.19/Enemy]]
-- [[Changelog/1.19/Event Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.19/Gem Shop]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.19/Items]] *(edited by Rpgmakeracevx)*
-- [[Changelog/1.19/Slab Item Sort]] *(edited by Rpgmakeracevx)*
-
-## 1.20 (23)
-
+- [[Changelog/1.19/Event Shop]]
+- [[Changelog/1.19/Gem Shop]]
+- [[Changelog/1.19/Items]]
+- [[Changelog/1.19/Slab Item Sort]]
 - [[Changelog/1.20/Arcade Bonus]]
 - [[Changelog/1.20/Armory Upgrade]]
 - [[Changelog/1.20/Big Fish Bonus]]
@@ -243,18 +232,12 @@ Pages linking to them: none.
 - [[Changelog/1.20/Tunnel]]
 - [[Changelog/1.20/Upgrade]]
 - [[Changelog/1.20/Zenith Market]]
-
-## 1.20d (6)
-
 - [[Changelog/1.20d/Armory Upgrade]]
 - [[Changelog/1.20d/Companion]]
 - [[Changelog/1.20d/Enemy]]
 - [[Changelog/1.20d/Item]]
 - [[Changelog/1.20d/Map Data]]
 - [[Changelog/1.20d/Royal Resource]]
-
-## 1.21 (13)
-
 - [[Changelog/1.21/Armory Upgrade]]
 - [[Changelog/1.21/Companion]]
 - [[Changelog/1.21/Death Note]]
@@ -268,9 +251,6 @@ Pages linking to them: none.
 - [[Changelog/1.21/Task Shop Desc]]
 - [[Changelog/1.21/Tome]]
 - [[Changelog/1.21/Upgrade]]
-
-## 1.22 (12)
-
 - [[Changelog/1.22/Arcade Bonus]]
 - [[Changelog/1.22/Atom Collider]]
 - [[Changelog/1.22/Companion]]
@@ -283,3 +263,693 @@ Pages linking to them: none.
 - [[Changelog/1.22/Research Grid Bonus]]
 - [[Changelog/1.22/Sushi]]
 - [[Changelog/1.22/Tome]]
+
+## B. subpages of an early-access build, replaced by Changelog/EA<build> (277)
+
+- [[Changelog/1.561/Achievements]]
+- [[Changelog/1.561/Buildings]]
+- [[Changelog/1.561/Dungeon Enemies]]
+- [[Changelog/1.561/Enemies]]
+- [[Changelog/1.561/Gem Shop]]
+- [[Changelog/1.561/Items]]
+- [[Changelog/1.561/Jewels]]
+- [[Changelog/1.561/Pet Upgrade]]
+- [[Changelog/1.561/Shrines]]
+- [[Changelog/1.561/Skills]]
+- [[Changelog/1.57/Dungeon Enemies]]
+- [[Changelog/1.57/Enemies]]
+- [[Changelog/1.57/Gem Shop]]
+- [[Changelog/1.57/Items]]
+- [[Changelog/1.57/PO Boxes]]
+- [[Changelog/1.57/Quests]]
+- [[Changelog/1.57/Skills]]
+- [[Changelog/1.81/Artefacts]]
+- [[Changelog/1.81/Buildings]]
+- [[Changelog/1.81/Gaming Box]]
+- [[Changelog/1.81/Gaming Superbits]]
+- [[Changelog/1.81/Gem Shop]]
+- [[Changelog/1.81/Items]]
+- [[Changelog/1.81/Prayers]]
+- [[Changelog/1.81/Recipes]]
+- [[Changelog/1.82/Achievements]]
+- [[Changelog/1.82/Alchemy]]
+- [[Changelog/1.82/Gem Shop]]
+- [[Changelog/1.82/Items]]
+- [[Changelog/1.82/NPCs]]
+- [[Changelog/1.82/Talents]]
+- [[Changelog/1.82/Tasks]]
+- [[Changelog/1.83/Enemies]]
+- [[Changelog/1.83/Gaming Superbits]]
+- [[Changelog/1.83/Items]]
+- [[Changelog/1.83/NPCs]]
+- [[Changelog/1.83/Talents]]
+- [[Changelog/1.86/Bosses]]
+- [[Changelog/1.86/Enemies]]
+- [[Changelog/1.86/Gem Shop]]
+- [[Changelog/1.86/Items]]
+- [[Changelog/1.86/NPCs]]
+- [[Changelog/1.86/Recipes]]
+- [[Changelog/1.86/Talents]]
+- [[Changelog/1.86/Task Descriptions]]
+- [[Changelog/1.87/Atoms]]
+- [[Changelog/1.88/Bribes]]
+- [[Changelog/1.88/Fish Pools]]
+- [[Changelog/1.88/Gem Shop]]
+- [[Changelog/1.88/Items]]
+- [[Changelog/1.88/Recipes]]
+- [[Changelog/1.88/Talents]]
+- [[Changelog/1.89/Items]]
+- [[Changelog/1.89/NPCs]]
+- [[Changelog/1.90/Bosses]]
+- [[Changelog/1.90/Gem Shop]]
+- [[Changelog/1.90/Items]]
+- [[Changelog/1.90/Talents]]
+- [[Changelog/1.91/Achievements]]
+- [[Changelog/1.91/Alchemy]]
+- [[Changelog/1.91/Enemies]]
+- [[Changelog/1.91/Items]]
+- [[Changelog/1.91/NPCs]]
+- [[Changelog/1.91/Recipes]]
+- [[Changelog/1.91/Talents]]
+- [[Changelog/2.00/Achievements]]
+- [[Changelog/2.00/Alchemy]]
+- [[Changelog/2.00/Card Sets]]
+- [[Changelog/2.00/Droptables]]
+- [[Changelog/2.00/Enemies]]
+- [[Changelog/2.00/Gaming Box]]
+- [[Changelog/2.00/Gem Shop]]
+- [[Changelog/2.00/Items]]
+- [[Changelog/2.00/Meals]]
+- [[Changelog/2.00/NPCs]]
+- [[Changelog/2.00/Pet Genes]]
+- [[Changelog/2.00/Recipes]]
+- [[Changelog/2.00/Sigils]]
+- [[Changelog/2.00/Territory]]
+- [[Changelog/2.00/Vendors]]
+- [[Changelog/2.00/Weekly Boss]]
+- [[Changelog/2.01/Constellations]]
+- [[Changelog/2.01/Enemies]]
+- [[Changelog/2.01/Guild Bonus]]
+- [[Changelog/2.01/Items]]
+- [[Changelog/2.01/NPCs]]
+- [[Changelog/2.01/Recipes]]
+- [[Changelog/2.02/Alchemy]]
+- [[Changelog/2.02/Arcade Bonus]]
+- [[Changelog/2.02/Artefacts]]
+- [[Changelog/2.02/Artifacts]]
+- [[Changelog/2.02/Bribes]]
+- [[Changelog/2.02/Enemies]]
+- [[Changelog/2.02/Gem Shop]]
+- [[Changelog/2.02/Items]]
+- [[Changelog/2.02/Jewels]]
+- [[Changelog/2.04/Achievements]]
+- [[Changelog/2.04/Alchemy]]
+- [[Changelog/2.04/Gem Shop]]
+- [[Changelog/2.04/Items]]
+- [[Changelog/2.04/NPCs]]
+- [[Changelog/2.04/Prayers]]
+- [[Changelog/2.04/Vendors]]
+- [[Changelog/2.05/Enemies]]
+- [[Changelog/2.05/Items]]
+- [[Changelog/2.05/Recipes]]
+- [[Changelog/2.05/Territory]]
+- [[Changelog/2.06/Achievements]]
+- [[Changelog/2.06/Items]]
+- [[Changelog/2.06/Merrit Shop]]
+- [[Changelog/2.06/NPCs]]
+- [[Changelog/2.06/Tasks]]
+- [[Changelog/2.08/Achievement]]
+- [[Changelog/2.08/Colosseum]]
+- [[Changelog/2.08/Enemy]]
+- [[Changelog/2.08/Gem Shop]]
+- [[Changelog/2.08/Items]]
+- [[Changelog/2.08/Jade Upgrade]]
+- [[Changelog/2.08/Ninja Item]]
+- [[Changelog/2.08/Ninja Upgrade]]
+- [[Changelog/2.08/Npc]]
+- [[Changelog/2.08/Post Office]]
+- [[Changelog/2.08/Slab Item Sort]]
+- [[Changelog/2.08/Task Description]]
+- [[Changelog/2.08/Vendor]]
+- [[Changelog/2.09/Enemy]]
+- [[Changelog/2.09/Items]]
+- [[Changelog/2.09/Npc]]
+- [[Changelog/2.09/Recipe]]
+- [[Changelog/2.09/Summon Unit]]
+- [[Changelog/2.09/Summon Upgrade]]
+- [[Changelog/2.09/Talent Tree]]
+- [[Changelog/2.09/Vendor]]
+- [[Changelog/2.20/Dream Challenge]]
+- [[Changelog/2.20/Dream Upgrade]]
+- [[Changelog/2.20/Enemy]]
+- [[Changelog/2.20/Fish Pool]]
+- [[Changelog/2.20/Gem Shop]]
+- [[Changelog/2.20/Hole Building]]
+- [[Changelog/2.20/Items]]
+- [[Changelog/2.20/Npc]]
+- [[Changelog/2.20/Pet Upgrade]]
+- [[Changelog/2.20/Slab Item Sort]]
+- [[Changelog/2.20/Talent Tree]]
+- [[Changelog/2.20/Tome]]
+- [[Changelog/2.23/Achievement]]
+- [[Changelog/2.23/Boss Detail]]
+- [[Changelog/2.23/Bubble]]
+- [[Changelog/2.23/Dream Challenge]]
+- [[Changelog/2.23/Enemy]]
+- [[Changelog/2.23/Gem Shop]]
+- [[Changelog/2.23/Hole Building]]
+- [[Changelog/2.23/Items]]
+- [[Changelog/2.23/Jewel]]
+- [[Changelog/2.23/Market Info]]
+- [[Changelog/2.23/Meal]]
+- [[Changelog/2.23/Npc]]
+- [[Changelog/2.23/Recipe]]
+- [[Changelog/2.23/Slab Item Sort]]
+- [[Changelog/2.23/Summon Enemy]]
+- [[Changelog/2.23/Summon Unit]]
+- [[Changelog/2.23/Summon Upgrade]]
+- [[Changelog/2.23/Talent Tree]]
+- [[Changelog/2.23/Task Description]]
+- [[Changelog/2.23/Tome]]
+- [[Changelog/2.26/Achievement]]
+- [[Changelog/2.26/Bubble]]
+- [[Changelog/2.26/Building]]
+- [[Changelog/2.26/Enemy]]
+- [[Changelog/2.26/Feather]]
+- [[Changelog/2.26/Gem Shop]]
+- [[Changelog/2.26/Items]]
+- [[Changelog/2.26/Jade Upgrade]]
+- [[Changelog/2.26/Npc]]
+- [[Changelog/2.26/Recipe]]
+- [[Changelog/2.26/Seed Info]]
+- [[Changelog/2.26/Shrine]]
+- [[Changelog/2.26/Slab Item Sort]]
+- [[Changelog/2.26/Talent Tree]]
+- [[Changelog/2.26/Task Shop Desc]]
+- [[Changelog/2.26/Vendor]]
+- [[Changelog/2.27/Boss Detail]]
+- [[Changelog/2.27/Bubble]]
+- [[Changelog/2.27/Colosseum]]
+- [[Changelog/2.27/Enemy]]
+- [[Changelog/2.27/Items]]
+- [[Changelog/2.27/Npc]]
+- [[Changelog/2.27/Recipe]]
+- [[Changelog/2.27/Talent Tree]]
+- [[Changelog/2.27/Upgrade Vault]]
+- [[Changelog/2.27/Vendor]]
+- [[Changelog/2.28/Boss Detail]]
+- [[Changelog/2.28/Bubble]]
+- [[Changelog/2.28/Enemy]]
+- [[Changelog/2.28/Feather]]
+- [[Changelog/2.28/Gem Shop]]
+- [[Changelog/2.28/Items]]
+- [[Changelog/2.28/Recipe]]
+- [[Changelog/2.28/Slab Item Sort]]
+- [[Changelog/2.28/Talent Tree]]
+- [[Changelog/2.28/Tome]]
+- [[Changelog/2.28/Upgrade Vault]]
+- [[Changelog/2.30/Achievement]]
+- [[Changelog/2.30/Items]]
+- [[Changelog/2.30/Npc]]
+- [[Changelog/2.30/Upgrade Vault]]
+- [[Changelog/2.31/]]
+- [[Changelog/2.31/Companion]]
+- [[Changelog/2.31/Enemy]]
+- [[Changelog/2.31/Gem Shop]]
+- [[Changelog/2.31/Hole Building]]
+- [[Changelog/2.31/Items]]
+- [[Changelog/2.31/Slab Item Sort]]
+- [[Changelog/2.32/Achievement]]
+- [[Changelog/2.32/Companion]]
+- [[Changelog/2.32/Hole Building]]
+- [[Changelog/2.32/Items]]
+- [[Changelog/2.32/Npc]]
+- [[Changelog/2.32/Slab Item Sort]]
+- [[Changelog/2.32/Summon Enemy]]
+- [[Changelog/2.32/Summon Upgrade]]
+- [[Changelog/2.32/Talent Tree]]
+- [[Changelog/2.34/Achievement]]
+- [[Changelog/2.34/Gem Shop]]
+- [[Changelog/2.34/Hole Building]]
+- [[Changelog/2.34/Npc]]
+- [[Changelog/2.35/Achievement]]
+- [[Changelog/2.35/Companion]]
+- [[Changelog/2.35/Enemy]]
+- [[Changelog/2.35/Items]]
+- [[Changelog/2.35/Slab Item Sort]]
+- [[Changelog/2.35/Tome]]
+- [[Changelog/2.35/Vendor]]
+- [[Changelog/2.36/Achievement]]
+- [[Changelog/2.36/Atom Collider]]
+- [[Changelog/2.36/Compass Upgrade]]
+- [[Changelog/2.36/Enemy]]
+- [[Changelog/2.36/Gem Shop]]
+- [[Changelog/2.36/Items]]
+- [[Changelog/2.36/Ninja Item]]
+- [[Changelog/2.36/Recipe]]
+- [[Changelog/2.36/Shrine]]
+- [[Changelog/2.36/Slab Item Sort]]
+- [[Changelog/2.36/Talent Tree]]
+- [[Changelog/2.36/Tome]]
+- [[Changelog/2.37/Companion]]
+- [[Changelog/2.37/Compass Upgrade]]
+- [[Changelog/2.37/Enemy]]
+- [[Changelog/2.37/Items]]
+- [[Changelog/2.37/Slab Item Sort]]
+- [[Changelog/2.37/Talent Tree]]
+- [[Changelog/2.38/Gem Shop]]
+- [[Changelog/2.38/Items]]
+- [[Changelog/2.38/Npc]]
+- [[Changelog/2.38/Slab Item Sort]]
+- [[Changelog/2.40/Companion]]
+- [[Changelog/2.40/Compass Upgrade]]
+- [[Changelog/2.40/Enemy]]
+- [[Changelog/2.40/Gem Shop]]
+- [[Changelog/2.40/Items]]
+- [[Changelog/2.40/Jewel]]
+- [[Changelog/2.40/Ninja Item]]
+- [[Changelog/2.40/Slab Item Sort]]
+- [[Changelog/2.40/Talent Tree]]
+- [[Changelog/2.41/Bubble]]
+- [[Changelog/2.41/Compass Upgrade]]
+- [[Changelog/2.41/Gem Shop]]
+- [[Changelog/2.41/Grimoire Upgrade]]
+- [[Changelog/2.41/Items]]
+- [[Changelog/2.41/Npc]]
+- [[Changelog/2.41/Pet Gene]]
+- [[Changelog/2.41/Pet Upgrade]]
+- [[Changelog/2.41/Slab Item Sort]]
+- [[Changelog/2.41/Summon Enemy]]
+- [[Changelog/2.41/Talent Tree]]
+- [[Changelog/2.41/Territory Fight]]
+- [[Changelog/2.41/Tome]]
+
+## C. early-access hubs, replaced by Changelog/EA<build> (35)
+
+- [[Changelog/1.561]]
+- [[Changelog/1.57]]
+- [[Changelog/1.81]]
+- [[Changelog/1.82]]
+- [[Changelog/1.83]]
+- [[Changelog/1.86]]
+- [[Changelog/1.87]]
+- [[Changelog/1.88]]
+- [[Changelog/1.89]]
+- [[Changelog/1.90]]
+- [[Changelog/1.91]]
+- [[Changelog/2.00]]
+- [[Changelog/2.01]]
+- [[Changelog/2.02]]
+- [[Changelog/2.04]]
+- [[Changelog/2.05]]
+- [[Changelog/2.06]]
+- [[Changelog/2.08]]
+- [[Changelog/2.09]]
+- [[Changelog/2.20]]
+- [[Changelog/2.23]]
+- [[Changelog/2.26]]
+- [[Changelog/2.27]]
+- [[Changelog/2.28]]
+- [[Changelog/2.29]]
+- [[Changelog/2.30]]
+- [[Changelog/2.31]]
+- [[Changelog/2.32]]
+- [[Changelog/2.34]]
+- [[Changelog/2.35]]
+- [[Changelog/2.36]]
+- [[Changelog/2.37]]
+- [[Changelog/2.38]]
+- [[Changelog/2.40]]
+- [[Changelog/2.41]]
+
+## D. builds no capture holds (0.1.x, 1.50-1.80 and others): no replacement (369)
+
+- [[Changelog/0.1.07]]
+- [[Changelog/0.1.07/Alchemy]]
+- [[Changelog/0.1.07/Droptables]]
+- [[Changelog/0.1.07/Enemies]]
+- [[Changelog/0.1.07/Items]]
+- [[Changelog/0.1.07/Post Office]]
+- [[Changelog/0.1.07/Quests]]
+- [[Changelog/0.1.07/Recipes]]
+- [[Changelog/0.1.07/Skills]]
+- [[Changelog/0.1.07/Vendors]]
+- [[Changelog/0.1.10]]
+- [[Changelog/0.1.10/Alchemy]]
+- [[Changelog/0.1.10/Droptables]]
+- [[Changelog/0.1.10/Enemies]]
+- [[Changelog/0.1.10/Items]]
+- [[Changelog/0.1.10/Post Office]]
+- [[Changelog/0.1.10/Quests]]
+- [[Changelog/0.1.10/Recipes]]
+- [[Changelog/0.1.10/Skills]]
+- [[Changelog/0.1.10/Vendors]]
+- [[Changelog/0.1.11]]
+- [[Changelog/0.1.11/Alchemy]]
+- [[Changelog/0.1.11/Droptables]]
+- [[Changelog/0.1.11/Enemies]]
+- [[Changelog/0.1.11/Items]]
+- [[Changelog/0.1.11/Post Office]]
+- [[Changelog/0.1.11/Quests]]
+- [[Changelog/0.1.11/Recipes]]
+- [[Changelog/0.1.11/Skills]]
+- [[Changelog/0.1.11/Vendors]]
+- [[Changelog/0.1.12]]
+- [[Changelog/0.1.12/Alchemy]]
+- [[Changelog/0.1.12/Droptables]]
+- [[Changelog/0.1.12/Items]]
+- [[Changelog/0.1.12/Post Office]]
+- [[Changelog/0.1.12/Quests]]
+- [[Changelog/0.1.12/Recipes]]
+- [[Changelog/0.1.12/Skills]]
+- [[Changelog/0.1.12/Vendors]]
+- [[Changelog/0.1.13]]
+- [[Changelog/0.1.13/Droptables]]
+- [[Changelog/0.1.13/Enemies]]
+- [[Changelog/0.1.13/Items]]
+- [[Changelog/0.1.13/Post Office]]
+- [[Changelog/0.1.13/Quests]]
+- [[Changelog/0.1.13/Recipes]]
+- [[Changelog/0.1.13/Skills]]
+- [[Changelog/0.1.13/Vendors]]
+- [[Changelog/0.1.14]]
+- [[Changelog/0.1.14/Enemies]]
+- [[Changelog/0.1.14/Items]]
+- [[Changelog/0.1.14/Quests]]
+- [[Changelog/0.1.14/Recipes]]
+- [[Changelog/0.1.14/Skills]]
+- [[Changelog/0.1.14/Vendors]]
+- [[Changelog/0.1.20]]
+- [[Changelog/0.1.20/Alchemy]]
+- [[Changelog/0.1.20/Droptables]]
+- [[Changelog/0.1.20/Enemies]]
+- [[Changelog/0.1.20/Items]]
+- [[Changelog/0.1.20/Quests]]
+- [[Changelog/0.1.20/Skills]]
+- [[Changelog/0.1.20/Vendors]]
+- [[Changelog/0.1.20b]]
+- [[Changelog/0.1.20b/Alchemy]]
+- [[Changelog/0.1.20b/Droptables]]
+- [[Changelog/0.1.20b/Enemies]]
+- [[Changelog/0.1.20b/Items]]
+- [[Changelog/0.1.21]]
+- [[Changelog/0.1.21/Alchemy]]
+- [[Changelog/0.1.21/Enemies]]
+- [[Changelog/0.1.21/Items]]
+- [[Changelog/0.1.21/Quests]]
+- [[Changelog/0.1.21/Skills]]
+- [[Changelog/0.1.22]]
+- [[Changelog/0.1.22/Alchemy]]
+- [[Changelog/0.1.22/Enemies]]
+- [[Changelog/0.1.22/Items]]
+- [[Changelog/0.1.22/Quests]]
+- [[Changelog/0.1.22/Skills]]
+- [[Changelog/0.1.22/Vendors]]
+- [[Changelog/0.1.22d]]
+- [[Changelog/0.1.22d/Alchemy]]
+- [[Changelog/0.1.22d/Droptables]]
+- [[Changelog/0.1.22d/Enemies]]
+- [[Changelog/0.1.22d/Items]]
+- [[Changelog/0.1.22d/Quests]]
+- [[Changelog/0.1.22d/Skills]]
+- [[Changelog/0.1.22d/Vendors]]
+- [[Changelog/0.1.23]]
+- [[Changelog/0.1.23/Items]]
+- [[Changelog/0.1.23/Quests]]
+- [[Changelog/0.1.23b]]
+- [[Changelog/0.1.23b/Items]]
+- [[Changelog/0.1.30]]
+- [[Changelog/0.1.30/Alchemy]]
+- [[Changelog/0.1.30/Droptables]]
+- [[Changelog/0.1.30/Enemies]]
+- [[Changelog/0.1.30/Gem Shop]]
+- [[Changelog/0.1.30/Items]]
+- [[Changelog/0.1.30/Post Office]]
+- [[Changelog/0.1.30/Prayers]]
+- [[Changelog/0.1.30/Quests]]
+- [[Changelog/0.1.30/Recipes]]
+- [[Changelog/0.1.30/Skills]]
+- [[Changelog/0.1.30b]]
+- [[Changelog/0.1.30b/Items]]
+- [[Changelog/0.1.30b/Quests]]
+- [[Changelog/0.1.30b/Recipes]]
+- [[Changelog/0.1.40]]
+- [[Changelog/0.1.40/Droptables]]
+- [[Changelog/0.1.40/Enemies]]
+- [[Changelog/0.1.40/Gem Shop]]
+- [[Changelog/0.1.40/Items]]
+- [[Changelog/0.1.40/Post Office]]
+- [[Changelog/0.1.40/Prayers]]
+- [[Changelog/0.1.40/Quests]]
+- [[Changelog/0.1.40/Recipes]]
+- [[Changelog/0.1.40/Vendors]]
+- [[Changelog/1.50]]
+- [[Changelog/1.50/Alchemy]]
+- [[Changelog/1.50/Anvil Production]]
+- [[Changelog/1.50/Buildings]]
+- [[Changelog/1.50/Constellations]]
+- [[Changelog/1.50/Droptables]]
+- [[Changelog/1.50/Dungeon Enemies]]
+- [[Changelog/1.50/Dungeon Items]]
+- [[Changelog/1.50/Enemies]]
+- [[Changelog/1.50/Gem Shop]]
+- [[Changelog/1.50/Guild Bonus]]
+- [[Changelog/1.50/Items]]
+- [[Changelog/1.50/PO Boxes]]
+- [[Changelog/1.50/Post Office]]
+- [[Changelog/1.50/Prayers]]
+- [[Changelog/1.50/Quests]]
+- [[Changelog/1.50/Recipes]]
+- [[Changelog/1.50/Shrines]]
+- [[Changelog/1.50/Skills]]
+- [[Changelog/1.50/Vendors]]
+- [[Changelog/1.51]]
+- [[Changelog/1.51/Achievements]]
+- [[Changelog/1.51/Alchemy]]
+- [[Changelog/1.51/Droptables]]
+- [[Changelog/1.51/Dungeon Items]]
+- [[Changelog/1.51/Enemies]]
+- [[Changelog/1.51/Gem Shop]]
+- [[Changelog/1.51/Items]]
+- [[Changelog/1.51/Lab Bonus]]
+- [[Changelog/1.51/Quests]]
+- [[Changelog/1.51/Vendors]]
+- [[Changelog/1.52]]
+- [[Changelog/1.52/Bosses]]
+- [[Changelog/1.52/Droptables]]
+- [[Changelog/1.52/Enemies]]
+- [[Changelog/1.52/Gem Shop]]
+- [[Changelog/1.52/Items]]
+- [[Changelog/1.52/Jewels]]
+- [[Changelog/1.52/Meals]]
+- [[Changelog/1.52/Pet Genes]]
+- [[Changelog/1.52/Quests]]
+- [[Changelog/1.52/Recipes]]
+- [[Changelog/1.52/Skills]]
+- [[Changelog/1.52/Territory]]
+- [[Changelog/1.53]]
+- [[Changelog/1.53/Arcade Bonus]]
+- [[Changelog/1.53/Bosses]]
+- [[Changelog/1.53/Enemies]]
+- [[Changelog/1.53/Jewels]]
+- [[Changelog/1.53/Meals]]
+- [[Changelog/1.53/Recipes]]
+- [[Changelog/1.53/Skills]]
+- [[Changelog/1.54]]
+- [[Changelog/1.54/Buildings]]
+- [[Changelog/1.54/Dungeon Enemies]]
+- [[Changelog/1.54/Gem Shop]]
+- [[Changelog/1.54/Items]]
+- [[Changelog/1.54/Lab Bonus]]
+- [[Changelog/1.54/Pet Genes]]
+- [[Changelog/1.55]]
+- [[Changelog/1.55/Achievements]]
+- [[Changelog/1.55/Bribes]]
+- [[Changelog/1.55/Dungeon Items]]
+- [[Changelog/1.55/Items]]
+- [[Changelog/1.55/Quests]]
+- [[Changelog/1.55/Skills]]
+- [[Changelog/1.56]]
+- [[Changelog/1.56/Achievements]]
+- [[Changelog/1.56/Bosses]]
+- [[Changelog/1.56/Enemies]]
+- [[Changelog/1.56/Gem Shop]]
+- [[Changelog/1.56/Items]]
+- [[Changelog/1.56/Jewels]]
+- [[Changelog/1.56/Lab Bonus]]
+- [[Changelog/1.56/Meals]]
+- [[Changelog/1.56/Pet Genes]]
+- [[Changelog/1.58]]
+- [[Changelog/1.58/Buildings]]
+- [[Changelog/1.58/Gem Shop]]
+- [[Changelog/1.58/Items]]
+- [[Changelog/1.58/Talents]]
+- [[Changelog/1.59]]
+- [[Changelog/1.59/Bosses]]
+- [[Changelog/1.59/Droptables]]
+- [[Changelog/1.59/Enemies]]
+- [[Changelog/1.59/Gem Shop]]
+- [[Changelog/1.59/Items]]
+- [[Changelog/1.59/Jewels]]
+- [[Changelog/1.59/Lab Bonus]]
+- [[Changelog/1.59/Meals]]
+- [[Changelog/1.59/Pet Upgrade]]
+- [[Changelog/1.59/Recipes]]
+- [[Changelog/1.59/Talents]]
+- [[Changelog/1.60]]
+- [[Changelog/1.60/Droptables]]
+- [[Changelog/1.60/Dungeon Enemies]]
+- [[Changelog/1.60/Enemies]]
+- [[Changelog/1.60/Gem Shop]]
+- [[Changelog/1.60/Items]]
+- [[Changelog/1.60/Pet Genes]]
+- [[Changelog/1.60/Recipes]]
+- [[Changelog/1.60/Refinery]]
+- [[Changelog/1.60/Territory]]
+- [[Changelog/1.70]]
+- [[Changelog/1.70/Alchemy]]
+- [[Changelog/1.70/Artefacts]]
+- [[Changelog/1.70/Buildings]]
+- [[Changelog/1.70/Captain Bonuses]]
+- [[Changelog/1.70/Divinity Styles]]
+- [[Changelog/1.70/Droptables]]
+- [[Changelog/1.70/Enemies]]
+- [[Changelog/1.70/Gaming Box]]
+- [[Changelog/1.70/Gaming Upgrade]]
+- [[Changelog/1.70/Gem Shop]]
+- [[Changelog/1.70/Gods]]
+- [[Changelog/1.70/Islands]]
+- [[Changelog/1.70/Items]]
+- [[Changelog/1.70/Jewels]]
+- [[Changelog/1.70/Meals]]
+- [[Changelog/1.70/NPCs]]
+- [[Changelog/1.70/PO Boxes]]
+- [[Changelog/1.70/Recipes]]
+- [[Changelog/1.70/Talents]]
+- [[Changelog/1.70/Territory]]
+- [[Changelog/1.70/Vendors]]
+- [[Changelog/1.71]]
+- [[Changelog/1.71/Achievements]]
+- [[Changelog/1.71/Alchemy]]
+- [[Changelog/1.71/Artefacts]]
+- [[Changelog/1.71/Enemies]]
+- [[Changelog/1.71/Gaming Box]]
+- [[Changelog/1.71/Gem Shop]]
+- [[Changelog/1.71/Items]]
+- [[Changelog/1.71/Jewels]]
+- [[Changelog/1.71/NPCs]]
+- [[Changelog/1.71/Pet Genes]]
+- [[Changelog/1.71/Prayers]]
+- [[Changelog/1.71/Recipes]]
+- [[Changelog/1.72]]
+- [[Changelog/1.72/Alchemy]]
+- [[Changelog/1.72/Artefacts]]
+- [[Changelog/1.72/Buildings]]
+- [[Changelog/1.72/Droptables]]
+- [[Changelog/1.72/Enemies]]
+- [[Changelog/1.72/Gem Shop]]
+- [[Changelog/1.72/Items]]
+- [[Changelog/1.72/NPCs]]
+- [[Changelog/1.72/Recipes]]
+- [[Changelog/1.72/Slab]]
+- [[Changelog/1.72/Vendors]]
+- [[Changelog/1.73]]
+- [[Changelog/1.73/Artefacts]]
+- [[Changelog/1.73/Enemies]]
+- [[Changelog/1.73/Items]]
+- [[Changelog/1.73/NPCs]]
+- [[Changelog/1.73/Post Office]]
+- [[Changelog/1.73/Recipes]]
+- [[Changelog/1.73/Slab]]
+- [[Changelog/1.74]]
+- [[Changelog/1.74/Alchemy]]
+- [[Changelog/1.74/Gem Shop]]
+- [[Changelog/1.74/Items]]
+- [[Changelog/1.74/Slab]]
+- [[Changelog/1.74/Talents]]
+- [[Changelog/1.74/Vendors]]
+- [[Changelog/1.75]]
+- [[Changelog/1.75b]]
+- [[Changelog/1.75b/Card Sets]]
+- [[Changelog/1.75b/Enemies]]
+- [[Changelog/1.75b/Gem Shop]]
+- [[Changelog/1.75b/Items]]
+- [[Changelog/1.75b/NPCs]]
+- [[Changelog/1.75b/Slab]]
+- [[Changelog/1.75b/Talents]]
+- [[Changelog/1.76]]
+- [[Changelog/1.76/Alchemy]]
+- [[Changelog/1.76/Constellations]]
+- [[Changelog/1.76/Gem Shop]]
+- [[Changelog/1.76/Items]]
+- [[Changelog/1.76/PO Boxes]]
+- [[Changelog/1.76/Talents]]
+- [[Changelog/1.77]]
+- [[Changelog/1.77/Gem Shop]]
+- [[Changelog/1.77/Items]]
+- [[Changelog/1.77/Talents]]
+- [[Changelog/1.78]]
+- [[Changelog/1.78/Droptables]]
+- [[Changelog/1.78/Enemies]]
+- [[Changelog/1.78/Items]]
+- [[Changelog/1.78/NPCs]]
+- [[Changelog/1.78/Recipes]]
+- [[Changelog/1.78/Talents]]
+- [[Changelog/1.79]]
+- [[Changelog/1.79/Achievements]]
+- [[Changelog/1.79/Gem Shop]]
+- [[Changelog/1.79/Items]]
+- [[Changelog/1.79/NPCs]]
+- [[Changelog/1.79/Talents]]
+- [[Changelog/1.79/TaskShop]]
+- [[Changelog/1.79/Tasks]]
+- [[Changelog/1.80]]
+- [[Changelog/1.80/Alchemy]]
+- [[Changelog/1.80/Artefacts]]
+- [[Changelog/1.80/Constellations]]
+- [[Changelog/1.80/Enemies]]
+- [[Changelog/1.80/Items]]
+- [[Changelog/1.80/Lab Bonus]]
+- [[Changelog/1.80/Meals]]
+- [[Changelog/1.80/NPCs]]
+- [[Changelog/1.80/Recipes]]
+- [[Changelog/1.83b]]
+- [[Changelog/1.83b/Arcade]]
+- [[Changelog/1.83b/Artefacts]]
+- [[Changelog/1.83b/Bosses]]
+- [[Changelog/1.83b/Recipes]]
+- [[Changelog/1.83b/Talents]]
+- [[Changelog/1.84]]
+- [[Changelog/1.89b]]
+- [[Changelog/1.89b/Enemies]]
+- [[Changelog/1.89b/Items]]
+- [[Changelog/1.89b/NPCs]]
+- [[Changelog/1.89b/Talents]]
+- [[Changelog/1.92]]
+- [[Changelog/1.92/Dream Challenge]]
+- [[Changelog/1.92/Enemies]]
+- [[Changelog/1.92/Gem Shop]]
+- [[Changelog/1.92/Items]]
+- [[Changelog/1.92/NPCs]]
+- [[Changelog/1.92/Recipes]]
+- [[Changelog/1.92/Talents]]
+- [[Changelog/2.10]]
+- [[Changelog/2.10/Gem Shop]]
+- [[Changelog/2.10/Items]]
+- [[Changelog/2.10/Slab Item Sort]]
+- [[Changelog/2.13/Market Info]]
+- [[Changelog/2.13/Seed Info]]
+- [[Changelog/2.37b]]
+- [[Changelog/2.37b/Boss Detail]]
+- [[Changelog/2.37b/Companion]]
+- [[Changelog/2.37b/Enemy]]
+- [[Changelog/2.37b/Gem Shop]]
+- [[Changelog/2.37b/Items]]
+- [[Changelog/2.37b/Jade Upgrade]]
+- [[Changelog/2.37b/Npc]]
+- [[Changelog/2.37b/Recipe]]
+- [[Changelog/2.37b/Slab Item Sort]]
+- [[Changelog/2.37b/Talent Tree]]
+- [[Changelog/2.37b/Task Description]]
+- [[Changelog/2.37b/Task Shop Desc]]
+- [[Changelog/2.37b/Tome]]
