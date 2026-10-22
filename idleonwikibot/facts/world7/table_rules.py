@@ -149,6 +149,10 @@ COIN_DROP = _functions(
     "coin_drop_rule", ("DropOdds",),
     "how many of a monster's drop one kill gives, by its chance and the drop rate",
 )
+DIVINITY_BLESSING_RULE = rules_fact(
+    "divinity_blessing_rule", "Divinity", ("BlesssBonus",),
+    "a god's blessing by its level, and the factor one god's is scaled by from the character's own skill efficiency",
+)
 ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
