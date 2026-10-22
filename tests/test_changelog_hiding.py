@@ -765,14 +765,24 @@ def test_a_curve_is_one_sentence_and_not_three_columns() -> None:
 
 
 def test_a_curve_nobody_has_read_is_written_as_the_game_writes_it() -> None:
-    # 24 of the 232 bubble curves are functions `formula` has no branch for. A
-    # sentence invented for one would be this project putting words in the
-    # game's mouth; `addDECAY(1, 0)` is a reference a reader can look up.
+    # A sentence invented for a function `formula` has no branch for would be
+    # this project putting words in the game's mouth; `newCurve(1, 0)` is a
+    # reference a reader can look up. A function read from the game's code
+    # (`addDECAY`) is said in words.
     from idleonwikibot.core.diff.subjects import UNRESOLVED, scaling_said
     from idleonwikibot.models.common.scaling import Scaling
 
+    assert scaling_said(Scaling(func="newCurve", x1=1, x2=0), UNRESOLVED).said == "newCurve(1, 0)"
     said = scaling_said(Scaling(func="addDECAY", x1=1, x2=0), UNRESOLVED).said
-    assert said == "addDECAY(1, 0)"
+    assert said == "1 per level to level 50,000, then slowing (addDECAY)"
+
+
+def test_add_decay_is_the_games_curve() -> None:
+    from idleonwikibot.models.formula import DECAY_KNEE, evaluate
+
+    assert evaluate("addDECAY", 4, 0, 100) == 400
+    assert evaluate("addDECAY", 4, 0, DECAY_KNEE) == 4 * DECAY_KNEE
+    assert 4 * DECAY_KNEE < evaluate("addDECAY", 4, 0, DECAY_KNEE + 10_000) < 8 * DECAY_KNEE
 
 
 def test_a_number_past_a_doubles_reach_is_a_power_of_ten() -> None:

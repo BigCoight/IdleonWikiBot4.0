@@ -517,7 +517,10 @@ class Cells:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
         if value == ABSENT or value == "":
             return ""
-        value = filled(value, row)
+        # A value said whole (a curve's own sentence) is already notation: its
+        # braces are not the game text's marks.
+        if not (line.subject and line.subject[which] is not None):
+            value = filled(value, row)
         if _number(value) is None:
             item = self.names.item_name(value) if _ID.match(value) else value
             if item != value:

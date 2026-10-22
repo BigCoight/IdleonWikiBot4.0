@@ -40,7 +40,7 @@ from idleonwikibot.models.enemy.class_drops import TypeRange
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.models.formula import describe, is_known
+from idleonwikibot.models.formula import DECAY_KNEE, describe, is_known
 from idleonwikibot.models.misc.roll_outcome import RollRange
 from idleonwikibot.models.misc.tempest_drops import DustRange
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
@@ -278,10 +278,15 @@ def level_curve_said(curve: LevelCurve, names: Names) -> Subject:
     if curve.kind == "constant":
         return Subject(said=reading(curve.base))
     try:
-        return Subject(said=curve_text(curve.model_dump()))
+        said = curve_text(curve.model_dump())
     except ValueError:
         fields = ", ".join(f"{one} {reading(getattr(curve, one))}" for one in ("per", "base", "every", "x1", "x2"))
         return Subject(said=f"{curve.kind}: {fields}{f', rounded {curve.round}' if curve.round else ''}")
+    # The notation writes ``addDecay`` as ``add`` (a calculator's level never
+    # reaches the knee); the sentence says where it slows, so the two differ.
+    if curve.kind == "addDecay":
+        said += f", slowing past level {DECAY_KNEE:,}"
+    return Subject(said=said)
 
 
 def mastery_scaling_said(scaling: SneakingMasteryScaling, names: Names) -> Subject:
