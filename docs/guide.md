@@ -59,12 +59,13 @@ and a **changed value** is a patch that moved something or a reader now
 matching other code. The app shows the history at `/facts`.
 
 Only what is missing is read: a build not seen before, or a fact whose
-declaration changed. The first run parses every archived bundle once, about
-five minutes a build spread over the workers; after editing one fact it reads
-that fact alone.
+declaration changed. The first run parses every archived bundle once, 54
+builds in about 28 minutes, as many at once as cores and free memory allow;
+after editing one fact it reads that fact alone. A change to the shared reading
+code (`core/extract`) changes every declaration, so the next run reads them all.
 
 ```bash
-python -m idleonwikibot facts-history --workers 8
+python -m idleonwikibot facts-history
 python -m idleonwikibot facts-history --only tiny_cog_roll anvil_point_costs
 ```
 

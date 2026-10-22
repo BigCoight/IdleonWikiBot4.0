@@ -6,8 +6,8 @@ whose value differs from the last build that read. Only what is missing is
 read -- a fact whose declaration changed, a build not seen before -- so a
 second run after editing one fact takes the time of that fact.
 
-A first run parses every archived bundle once, about 5 minutes a build across
-the workers given.
+A first run parses every archived bundle once: 54 builds in about 28 minutes,
+as many at once as cores and free memory allow (about 2.4 GB a build).
 """
 
 from __future__ import annotations
