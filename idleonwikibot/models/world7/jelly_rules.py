@@ -72,6 +72,9 @@ class JellyRules(Model):
     attack_base: Numeric
     attack_step: Numeric
     attack_every: Numeric
+    #: Whether the interval falls in steps (``floor(position / attack_every)``, up to 1.23)
+    #: rather than smoothly (``position / attack_every``, 1.24 on).
+    attack_stepped: bool = True
     cooldown_scale: Numeric
     cooldowns: list[float]
     damage_scale: Numeric
@@ -143,7 +146,8 @@ class JellyRules(Model):
 
     def obstruction_attack(self, position: int) -> float:
         """The frames between the obstruction's kills in Critical Condition."""
-        return float(max(self.attack_least, self.attack_base - self.attack_step * (position // self.attack_every)))
+        steps = position // self.attack_every if self.attack_stepped else position / self.attack_every
+        return float(max(self.attack_least, self.attack_base - self.attack_step * steps))
 
     def exp_to_level(self, level: int) -> float:
         """The EXP a cell at ``level`` needs to reach the next one."""

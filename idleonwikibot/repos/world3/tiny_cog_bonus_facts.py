@@ -24,7 +24,8 @@ class TinyCogBonusFacts(Repository[TinyCogBonus]):
         if fact is None or roll is None or rule is None:
             return
         for kind in range(roll.kinds):
-            for tier in range(roll.tier_cap + 1):
+            # With a Menagerie unlock that raises the cap (1.24 on), the tier above it too.
+            for tier in range(roll.tier_cap + 1 + int(roll.cap_unlock is not None)):
                 try:
                     bonus = rule.run(kind, tier)
                 except RuleRefused as error:

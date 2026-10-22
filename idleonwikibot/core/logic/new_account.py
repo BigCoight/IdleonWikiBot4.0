@@ -46,6 +46,8 @@ NEW_ACCOUNT: dict[str, Any] = {
     "Spelunk[53]": [],
     "OptionsListAccount": [0] * 1000,
     "MenagerieStuff(...)": _zero,
+    # A fresh account owns no companion.
+    "Companions(...)": _zero,
     "GamingStatType(...)": _zero,
     "Dreamstuff(...)": _zero,
     "Ninja(...)": _zero,
