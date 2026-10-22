@@ -101,15 +101,16 @@ local function arrived_table(parent, found, build)
 		.. new .. (new == 1 and ' row' or ' rows') .. ' in the changelog]]')
 end
 
--- A table's rows as a fold: new first, then changed, then removed.
-local function history_table(parent, found, folded)
+-- A table's rows as a fold: new first, then changed, then removed. ``build``,
+-- where given, names the build in the head (a table's latest change).
+local function history_table(parent, found, folded, build)
 	local one = found.table
 	local box = parent:tag('div'):addClass('cl-fold cl-table mw-collapsible')
 	if folded then
 		box:addClass('mw-collapsed')
 	end
 	local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
-	head:wikitext(table_title(one, found.system, found.whole) .. ' ')
+	head:wikitext(table_title(one, found.system, found.whole) .. (build and (' — ' .. build) or '') .. ' ')
 	head:tag('span'):addClass('cl-count'):wikitext(counted(count(one.new), count(one.changed), count(one.removed)))
 	local col = box:tag('div'):addClass('mw-collapsible-content')
 		:tag('div'):addClass('cl-cols cl-one'):tag('div'):addClass('cl-col')
@@ -168,15 +169,40 @@ function p.history(frame)
 	end
 	local root = mw.html.create('div'):addClass('cl-page cl-history')
 	local first = true
-	-- A page whose whole History does not fit under the include cap draws its
-	-- newest build and links its History subpage, which draws every build.
+	-- A system's own page draws each table's latest change and links its History
+	-- subpage, which draws every build; an entity's page draws every build.
 	local here = mw.title.getCurrentTitle()
-	local short = entry.subpage and (here.text == title or here.subpageText == title)
+	local latest = kind == 'system' and (here.text == title or here.subpageText == title)
+	local layout = mw.text.trim(frame.args.latest or (parent and parent.args.latest) or 'table')
 	local held = false
+	if latest then
+		local seen, kept = {}, {}
+		for _, build in ipairs(index.builds) do
+			for _, one in ipairs(by_build[build] or {}) do
+				local key = one.system .. '|' .. one.table.table
+				if seen[key] then
+					held = true
+				else
+					seen[key] = true
+					kept[build] = kept[build] or {}
+					table.insert(kept[build], one)
+				end
+			end
+		end
+		by_build = kept
+	end
 	for _, build in ipairs(index.builds) do
 		local found = by_build[build]
-		if found and short and not first then
-			held = true
+		if found and latest and layout == 'table' then
+			-- Each table under its own head, naming the build of its latest change.
+			for _, one in ipairs(found) do
+				if one.table.arrived and one.whole then
+					arrived_table(root, one, build)
+				else
+					history_table(root, one, not first, build)
+				end
+				first = false
+			end
 		elseif found then
 			local new, changed, removed = 0, 0, 0
 			for _, one in ipairs(found) do
