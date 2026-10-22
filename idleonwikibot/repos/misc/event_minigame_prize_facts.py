@@ -45,7 +45,7 @@ def prizes_of(found: EventScreenRecord) -> tuple[list[tuple[str, EventMinigamePr
     wheel = found.wheel if live is None else None
     index = 0
     for chain in found.chains:
-        spun = wheel_chances(chain, wheel) if wheel is not None else None
+        spun = wheel_chances(chain.model_dump(), wheel.model_dump()) if wheel is not None else None
         is_live = (live is not None and chain.selector == live) or spun is not None
         if is_live and odds and len(odds) != len(chain.tiers):
             problems.append(
