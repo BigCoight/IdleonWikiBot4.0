@@ -30,14 +30,6 @@ page = "Killroy's Slaughterhouse"
 why = "the shop shows v; Summoning(\"AllMasterclassDropz\") multiplies by 1 + v/100"
 
 [[row]]
-repository = "KillroySkullShopRepo"
-key = "17"
-text = "Permanently boosts EXP gain for all World 7 skills by {x"
-kind = "shown"
-page = "Killroy's Slaughterhouse"
-why = "the shop shows v; ResearchStuff(\"ResearchEXPmulti\") multiplies by 1 + v/100"
-
-[[row]]
 repository = "TalentRepo"
 key = "237"
 text = "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars."
