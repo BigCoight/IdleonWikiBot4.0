@@ -1,0 +1,48 @@
+# Task W92 — One command for a new build, everything into latest
+
+**Model:** Opus · **Size:** L
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its "Code that lasts" and "Go easy on the wiki's server" sections above all. **Lean**: fewest calls, batched scripts, short reports.
+
+## Source
+
+The maintainer, 2026-10-22, after the 1.24 update day: "one command that gets the latest, exports the logic repos subjects literally everything, changelogs images for the new version and puts it into latest".
+
+## What went wrong on 1.24
+
+- The update's artefacts were made by hand, step by step, from two checkouts: `update`, then `logic --markdown`, `not-yet-read`, `update-report`, `update-checklist`, `wiki-pictures`, `changelog`, `wiki-changes`, each run separately.
+- `sweep` captures builds (1.23a, 1.23b) without any of these artefacts, so a missed build has no changelog, report or pictures.
+- `exported/latest/` is still 17 October: neither `sweep` nor the hand runs refreshed it (`core/store/latest.py`).
+- A worktree run against main's archive names the build by hash (`exported/6a2fb3bbae93/`): `Archive.versions` reads `overrides/archive/versions.toml` only when the root is `ARCHIVE_ROOT`, and `<root>/versions.toml` otherwise.
+- The first changelog compared "at the time" artefacts, so changes in our own reading showed as game changes; a changelog for people compares both builds re-derived with today's code.
+
+## The work
+
+- One command (extend `update`, or a new name: ask) that, for the newest Steam build or a named one:
+  - fetches it;
+  - captures and archives it;
+  - extracts the sections, server sections included;
+  - exports the repositories and facts;
+  - deciphers the logic;
+  - writes the wiki data and subject pages under `exported/` (sending nothing);
+  - writes the changelog against the previous build, both builds re-derived;
+  - writes the wiki changelog and History (`wiki-changes`), offline unless asked;
+  - writes the images, the picture index and the sprites;
+  - writes the not-yet-read list, the update report and the checklist;
+  - refreshes `exported/latest/` from it.
+- Each step's failure is reported and the rest still run, where they can; the run ends with one summary of what was written and what failed.
+- Nothing is sent to the wiki: no edit, no upload, no purge.
+- `sweep` runs the same steps for each build it captures, so a missed build gets the same artefacts.
+- `Archive.versions` finds the labels for any archive root, so no folder is named by hash.
+- After the steps run: remove the stray `exported/6a2fb3bbae93/`, and refresh `latest/` to 1.24 with the new command.
+
+## Open questions (ask, shown on 1.24)
+
+- The command's name.
+- Whether it fetches from Steam itself, or reads the installed build as `update` does.
+- What "latest" holds beyond today's rules: the changelog and the update report, for example.
+- Whether `wiki-pictures`, which reads the wiki, runs by default.
+
+## Acceptance
+
+One run on 1.24 from main reproduces every artefact listed above with no hand steps, and `latest/` matches 1.24. Tests cover the step list and the archive-root labels with invariants. **CHECK, DON'T RECALL.**
