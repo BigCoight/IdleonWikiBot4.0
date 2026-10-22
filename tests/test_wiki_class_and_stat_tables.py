@@ -6,6 +6,8 @@ import json
 from collections.abc import Callable
 from typing import Any
 
+import pytest
+
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import expanded
@@ -104,3 +106,15 @@ def test_divinity_gods_grant_what_their_bonus_index_names(cut: Callable[..., Ver
         "Bits", "Coins", "Atoms"]
     # The wiki's file for Kattlekruk's name spells it Kattlecruk.
     assert blessings["Kattlekruk"]["name_file"] == "Divine Name- Kattlecruk.png"
+
+
+def test_god_ranks_are_every_bonus_a_rule_scales_by_them(cut: Callable[..., Version]) -> None:
+    rows = {one["stat"] or one.get("name"): one for one in _divinity(cut())["godRanks"]["rows"]}
+    assert rows["Damage"]["name"] == "Gods Chosen Children"
+    assert (rows["Class EXP"]["form"], rows["Class EXP"]["system"]) == ("power", "Coral Kid")
+    assert rows["Divinity EXP"]["perRank"] == 10
+    jade = rows["True Godly Blessings"]
+    # The game's text says every god; the blessing rule skips Nobisect's own formula.
+    assert jade["perRank"] == pytest.approx(0.05)
+    assert "Nobisect" not in jade["gods"] and len(jade["gods"]) == 9  # noqa: PLR2004 -- ten gods, one skipped
+    assert "except Nobisect's" in jade["note"]
