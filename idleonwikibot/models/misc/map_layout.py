@@ -75,6 +75,21 @@ class MapPlacedActor(Model):
         gone = f" [{self.removed_from_code}]" if self.removed_from_code else ""
         return f"{self.name} at {where[0]:g},{where[1]:g} ({drawn}{size}){gone}"
 
+    class Meta:
+        hide = (
+            "beside_from_code",
+            "frame_from_code",
+            "grown_from_code",
+            "maybe_removed_from_code",
+            "moved_to_from_code",
+            "order_from_code",
+            "order_in_layer",
+            "removed_from_code",
+            "sprite_id",
+            "tinted_from_code",
+            "type_id",
+        )
+
 
 class MapCreatedActor(Model):
     """One actor a map makes as it loads that its file never placed.
@@ -94,6 +109,9 @@ class MapCreatedActor(Model):
 
     def render(self) -> str:
         return f"{self.type_name or self.type_id} at {self.x:g},{self.y:g}"
+
+    class Meta:
+        hide = ("type_id",)
 
 
 class MapLayer(Model):
@@ -119,6 +137,9 @@ class MapLayer(Model):
     def render(self) -> str:
         return f"{self.name} (order {self.order})"
 
+    class Meta:
+        hide = ("id", "order", "resource_id")
+
 
 class MapRegion(Model):
     """One named area of a map the game can test against.
@@ -141,6 +162,9 @@ class MapRegion(Model):
 
     def render(self) -> str:
         return f"{self.name} at {self.x},{self.y} ({self.width}x{self.height})"
+
+    class Meta:
+        hide = ("id",)
 
 
 class MapLayout(Model):
@@ -186,6 +210,7 @@ class MapLayout(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("backdrop_from_code", "created_from_code", "ground_from_code", "id")
 
     def render(self) -> str:
         return f"{self.name}: {len(self.actors)} actors on {self.ground_from_code or 'no ground'}"

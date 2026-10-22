@@ -84,6 +84,9 @@ class HatChanceOverride(Model):
     index: int
     chance: Numeric
 
+    class Meta:
+        hide = ("index",)
+
 
 class NinjaHatRule(Model):
     """The Ninja Castle hats World 6 monsters drop once Jade Emporium upgrade
@@ -121,6 +124,9 @@ class NinjaHatRule(Model):
                 return float(one.chance)
         return float(self.base) * math.pow(float(self.ratio), index)
 
+    class Meta:
+        hide = ("owned_slot",)
+
 
 class CodeDrop(Model):
     """An item the game's code hands over rather than a drop table.
@@ -146,3 +152,6 @@ class EnemyRules(Model):
     player_scaled: PlayerScaledRule
     ninja_hats: NinjaHatRule
     code_drops: list[CodeDrop]
+
+    class Meta:
+        hide = ("code_drops",)

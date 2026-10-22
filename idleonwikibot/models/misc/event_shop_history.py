@@ -32,6 +32,9 @@ class EventShopEdition(Model):
     def render(self) -> str:
         return f"{self.build} {self.event}: {self.price}"
 
+    class Meta:
+        hide = ("position",)
+
 
 class EventShopHistory(Model):
     """An event shop upgrade and every edition that sold it, oldest first.
@@ -50,6 +53,7 @@ class EventShopHistory(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name}: " + ", ".join(one.build for one in self.editions)

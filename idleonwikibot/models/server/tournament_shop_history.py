@@ -31,3 +31,6 @@ class TournamentShopHistory(Model):
     taken: str
     #: When the server says the document last changed, UTC.
     updated: str | None = None
+
+    class Meta:
+        hide = ("companion_id",)

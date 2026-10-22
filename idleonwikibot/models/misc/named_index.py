@@ -21,6 +21,7 @@ class NamedIndex(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {self.name}"

@@ -32,6 +32,7 @@ class ArcadeReward(Model):
     class Meta:
         width = 3
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return f"{self.tier}: {self.id} x{self.amount} ({self.chance}%)"

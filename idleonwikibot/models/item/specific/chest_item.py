@@ -48,3 +48,6 @@ class ChestItem(DescItem):
             f"Hold down to permanently add +{slots} Slots to your Storage "
             f"Chest. Can only be used once."
         )
+
+    class Meta(BaseItem.Meta):
+        hide = ("order",)

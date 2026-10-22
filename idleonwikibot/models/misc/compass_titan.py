@@ -47,6 +47,7 @@ Row, thirteen columns wide. The developer's own notes name nine of them.
     class Meta:
         width = 13
         match_on = "monster"
+        hide = ("map_id", "x_position")
 
     def render(self) -> str:
         return self.monster

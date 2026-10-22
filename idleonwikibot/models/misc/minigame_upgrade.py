@@ -21,3 +21,6 @@ class MinigameUpgrade(Model):
 
     def render(self) -> str:
         return f"{self.minigame} {self.index}: {self.text}"
+
+    class Meta:
+        hide = ("index", "level_slot")

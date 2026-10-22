@@ -19,6 +19,7 @@ class GamingPlace(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index", "row")
 
     def render(self) -> str:
         return f"{self.index}: page {self.page}, row {self.row}, column {self.column}"

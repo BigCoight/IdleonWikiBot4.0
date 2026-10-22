@@ -51,6 +51,7 @@ class DropTableSource(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("sources",)
 
     def render(self) -> str:
         return f"{self.name}: {len(self.sources)} sources"

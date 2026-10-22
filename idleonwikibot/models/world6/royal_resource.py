@@ -30,6 +30,7 @@ class RoyalResource(Model):
     class Meta:
         width = 4
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {self.map_x}, {self.map_y}, {self.base_capacity}, {self.resource_type}"

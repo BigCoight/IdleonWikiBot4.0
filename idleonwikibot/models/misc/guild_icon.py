@@ -23,6 +23,7 @@ class GuildIcon(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     @property
     def name(self) -> str:

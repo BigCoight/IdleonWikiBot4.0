@@ -22,3 +22,6 @@ class WeeklyBossAction(Model):
 
     def render(self) -> str:
         return f"{self.action_type.value}: {self.description}"
+
+    class Meta:
+        hide = ("key",)

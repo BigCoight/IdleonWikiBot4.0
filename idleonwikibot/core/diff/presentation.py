@@ -37,6 +37,14 @@ only where the derivation reads badly:
     both puts a number on the page that means nothing and moves for reasons
     nobody can explain.
 
+``Meta.show``
+    Fields a changelog shows although their name is one of :data:`INTERNAL_KINDS`.
+    A field named ``index``, ``position``, ``id``, ``slot``, ``source`` and the
+    like is the game's or this project's bookkeeping, never what a player reads,
+    and is hidden by that rule; a model holding one confirms it, with
+    ``Meta.hide`` or ``Meta.show`` (``TomeLine.key_quantity`` is a quantity),
+    and a test fails on a published model that has not.
+
 ``Meta.title``
     Which field names a row, where that is not ``display_name``. Seven models
     declare it, all of them keyed by a bare number.
@@ -87,6 +95,33 @@ _WORDS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 #: ``Meta.title`` is the exception -- and it is also what an
 #: archived export of a repository this build no longer has falls back to.
 DISPLAY_NAME = "displayName"
+
+#: The words that make a field bookkeeping rather than a value: where a row
+#: sits, what it is keyed or referenced by, where it came from. Read as whole
+#: words of the field's name (``map_index``, ``companion_id``), never as
+#: substrings.
+INTERNAL_KINDS = frozenset({
+    "code", "id", "ids", "idx", "index", "internal", "key", "keys", "order",
+    "origin", "pos", "position", "ref", "reference", "references", "route",
+    "routes", "row", "slot", "source", "sources",
+})
+
+
+def internal(name: str) -> bool:
+    """Whether a field's name says it is bookkeeping (:data:`INTERNAL_KINDS`)."""
+    return not PLACEHOLDER.fullmatch(name) and any(
+        word in INTERNAL_KINDS for word in name.split("_")
+    )
+
+
+def unconfirmed(model: type[Model]) -> list[str]:
+    """The model's own fields :func:`internal` names that it neither hides nor shows."""
+    decided = model.declared("hide") | model.declared("show")
+    own = model.__dict__.get("__annotations__", {})
+    return sorted(
+        name for name in own
+        if name in model.model_fields and internal(name) and name not in decided
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -325,15 +360,18 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     kin = [model, *_descendants(model)]
     labels: dict[str, str] = {}
     hidden: set[str] = set()
+    shown: set[str] = set()
     deferred: dict[str, Any] = {}
     keys: dict[str, str] = {}
     for one in kin:
         labels.update(_declared(one, "labels"))
-        hidden |= set(one.meta("hide", ()) or ())
+        hidden |= one.declared("hide")
+        shown |= one.declared("show")
         deferred.update(one.meta("reported_by", {}) or {})
         keys.update(
             {name: _exported_key(one, name) for name in one.model_fields}
         )
+    hidden |= {name for name in keys if internal(name) and name not in shown}
     declared = model.meta("title", None)
     sort = model.meta("kind", None)
     shape = model.meta("drawn", None)

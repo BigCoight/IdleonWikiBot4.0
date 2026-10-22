@@ -32,6 +32,7 @@ class GamingImport(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.name)

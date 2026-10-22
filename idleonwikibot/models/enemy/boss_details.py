@@ -26,6 +26,7 @@ class BossAttack(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name or f'Attack {self.index + 1}'}: {self.damage}"
@@ -54,6 +55,8 @@ class BossDetails(Model):
 
     class Meta:
         match_on = "internal_name"
+        show = ("keys",)
+        hide = ("internal_name",)
 
     def render(self) -> str:
         return f"{self.internal_name}: {self.health} HP"

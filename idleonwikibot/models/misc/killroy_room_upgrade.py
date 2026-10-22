@@ -66,6 +66,7 @@ class KillroyRoomUpgrade(Model):
 
     class Meta:
         match_on = "slot"
+        hide = ("position", "slot")
 
     def render(self) -> str:
         return f"{self.name}: {self.formula}"

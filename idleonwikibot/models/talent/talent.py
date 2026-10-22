@@ -62,6 +62,7 @@ class Talent(Model):
         #: holds wherever a talent is held -- inside a tree's tab as much as in
         #: `TalentRepo`'s own rows.
         drawn = "Talent"
+        hide = ("id",)
 
     def render(self) -> str:
         return self.name

@@ -37,6 +37,7 @@ class TimelySource(Model):
 
     class Meta:
         match_on = "item"
+        hide = ("reference",)
 
     def render(self) -> str:
         where = f" {self.reference}" if self.reference else ""

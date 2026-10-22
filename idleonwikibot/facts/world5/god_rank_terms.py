@@ -127,6 +127,9 @@ class GodRankTerm(Model):
     scale: float = 1
     unless: list[int] = []
 
+    class Meta:
+        hide = ("key",)
+
 
 class GodRankTermsRecord(Model):
     """The ``god_rank_terms`` record."""

@@ -19,6 +19,7 @@ class MapCharacterLock(Model):
 
     class Meta:
         match_on = "map_index"
+        hide = ("map_index",)
 
     def render(self) -> str:
         return f"Map {self.map_index}: {self.characters} characters"

@@ -17,3 +17,6 @@ class WorshipRules(Model):
 
     def render(self) -> str:
         return "WorshipRules"
+
+    class Meta:
+        show = ("prayer_slot_levels",)

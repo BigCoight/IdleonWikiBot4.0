@@ -38,6 +38,7 @@ class JusticeCase(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index", "npc_index")
 
     def render(self) -> str:
         return str(self.text)

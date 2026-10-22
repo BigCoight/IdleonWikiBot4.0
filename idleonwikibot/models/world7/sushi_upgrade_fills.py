@@ -26,6 +26,7 @@ class SushiUpgradeFill(Model):
 
     class Meta:
         match_on = "row"
+        hide = ("row",)
 
     def render(self) -> str:
         return f"sushi upgrade {self.row}: {self.curve.render() if self.curve else 'reads the save'}"

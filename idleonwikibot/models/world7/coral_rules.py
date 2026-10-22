@@ -53,3 +53,6 @@ class CoralRules(Model):
 
     def render(self) -> str:
         return f"Coral Kid base cost {self.kid_base}"
+
+    class Meta:
+        show = ("kid_position_growth",)

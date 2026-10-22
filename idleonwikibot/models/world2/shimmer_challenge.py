@@ -21,6 +21,7 @@ class ShimmerChallenge(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {self.threshold:g}, most at {self.score_for_most:g}"

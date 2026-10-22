@@ -46,6 +46,7 @@ class RunningEvent(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("key", "server_keys")
 
     def render(self) -> str:
         return ", ".join(self.server_keys) or "no event"

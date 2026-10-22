@@ -108,6 +108,9 @@ class ArmoryFills(Model):
     def render(self) -> str:
         return f"Armory fills for {len(self.rows)} rows and {len(self.ranges)} ranges"
 
+    class Meta:
+        hide = ("militia_row", "parchment_row", "savage_row", "support_row", "surplus_row")
+
 
 class MarbleDrops(Model):
     """How a monster's kill rolls a Royal Marble (``facts.world7.armory_fills``).

@@ -22,6 +22,7 @@ class LegendTalentFill(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"legend talent {self.index}: {self.curve.render() if self.curve else 'reads the save'}"

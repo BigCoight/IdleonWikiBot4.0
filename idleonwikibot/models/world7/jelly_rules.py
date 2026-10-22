@@ -155,3 +155,6 @@ class JellyRules(Model):
 
     def render(self) -> str:
         return f"Jelly Operator upgrades from Research level {self.research_base}"
+
+    class Meta:
+        show = ("cost_position_divisor",)

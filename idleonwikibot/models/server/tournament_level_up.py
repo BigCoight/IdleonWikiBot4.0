@@ -34,3 +34,4 @@ class TournamentLevelUp(Model):
 
     class Meta:
         width = 3
+        hide = ("companion_id",)

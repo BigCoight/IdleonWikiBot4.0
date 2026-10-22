@@ -9,13 +9,21 @@ from __future__ import annotations
 
 import ast
 import json
+from dataclasses import replace
 from typing import Any
 
 import pytest
 
 from idleonwikibot import paths
 from idleonwikibot.core.diff import changelog, changelog_render
-from idleonwikibot.core.diff.presentation import RowStyle, _held_models, style_of_model
+from idleonwikibot.core.diff.presentation import (
+    RowStyle,
+    _descendants,
+    _held_models,
+    internal,
+    style_of_model,
+    unconfirmed,
+)
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model
@@ -115,7 +123,7 @@ def test_a_held_models_own_declaration_is_what_binds() -> None:
     # `ItemSources` does not and must not list `ItemSource`'s fields. The model that
     # owns a field is the one that says whether a changelog shows it, so the
     # answer is the same wherever that model is held.
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     assert "origin" not in style.hidden
     within = style.within("sources")
     assert within is not None
@@ -123,8 +131,19 @@ def test_a_held_models_own_declaration_is_what_binds() -> None:
 
 
 def test_a_field_holding_no_model_has_no_style_inside_it() -> None:
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     assert style.within("item") is None
+
+
+def _sources_shown() -> RowStyle:
+    """``ItemSources`` with its ``sources`` shown, to reach the held model's own hiding.
+
+    A changelog hides an item's sources whole (they are a source, bookkeeping by
+    name), so the held ``ItemSource``'s declaration is exercised with the list
+    shown.
+    """
+    style = style_of_model(ItemSources, "Source")
+    return replace(style, hidden=style.hidden - {"sources"})
 
 
 def _lines(style: RowStyle, body: dict[str, Any]) -> tuple[list[Any], int]:
@@ -134,7 +153,7 @@ def _lines(style: RowStyle, body: dict[str, Any]) -> tuple[list[Any], int]:
 def test_a_new_row_leaves_out_the_held_models_hidden_fields() -> None:
     # The page the maintainer called disgusting, in one assertion: `Origin` and
     # `Runtime` were on every source row, addressed to us.
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     body = json.loads(
         ItemSources(item="Copper", sources=[_source(quantity=1)]).model_dump_json(
             by_alias=True
@@ -145,20 +164,20 @@ def test_a_new_row_leaves_out_the_held_models_hidden_fields() -> None:
     assert "Origin" not in inside
     assert "Named by" not in inside
     assert "Kind" in inside
-    assert hidden >= 2
+    assert hidden >= 3
 
 
 def test_what_is_left_out_is_counted() -> None:
     # `Meta.hide`'s standing guarantee, at a depth it did not previously reach.
     # A field can be left off a page; it cannot be left off silently.
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     body = json.loads(
         ItemSources(item="Copper", sources=[_source(quantity=1)]).model_dump_json(
             by_alias=True
         )
     )
     _, hidden = _lines(style, body)
-    assert hidden == 2  # origin and namedBy; runtime is false and says nothing
+    assert hidden == 3  # origin, namedBy and reference; runtime is false and says nothing
 
 
 def test_the_wiki_page_does_not_count_what_it_leaves_out() -> None:
@@ -223,14 +242,14 @@ def test_a_field_that_really_moved_to_zero_is_still_a_change() -> None:
     # The other half, and the one that would be a silent loss: a stat nerfed to
     # nothing is the whole news of the patch it happens in. Only a row with no
     # other side reaches `_worth_printing` at all.
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     del style
     lines = changelog._value_lines("Weapon power", 50, 0, limit=None)
     assert [(one.before, one.after) for one in lines] == [("50", "0")]
 
 
 def test_a_false_flag_does_not_take_a_line_on_a_new_row() -> None:
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     body = json.loads(
         ItemSources(item="Copper", sources=[_source(runtime=False)]).model_dump_json(
             by_alias=True
@@ -263,7 +282,7 @@ def test_a_container_line_does_not_print_what_its_own_children_repeat() -> None:
 def test_no_page_carries_an_ellipsis_when_nothing_limits_a_value() -> None:
     # Task A76's guarantee. An elision on a page is a value that looks like a
     # value and is not one, and no amount of hiding is allowed to bring one back.
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     body = json.loads(
         ItemSources(
             item="Copper",
@@ -284,7 +303,7 @@ def test_a_container_inside_a_field_is_opened_too() -> None:
     # layer written as JSON because the fields of a row that arrived whole were
     # opened once and no further. A value a reader cannot use is not a shorter
     # way of saying it.
-    style = style_of_model(ItemSources, "Source")
+    style = _sources_shown()
     del style
     lines = changelog._fields_of(
         {"layers": {"Drawing": {"id": 3, "kind": "MbsInteractiveLayer"}}},
@@ -798,3 +817,54 @@ def test_an_npcs_placement_is_ours_and_is_not_a_patch_note() -> None:
     from idleonwikibot.models.npc.npc import Npc
 
     assert "derived_maps" in Npc.meta("hide", ())
+
+
+# ----------------------------------------------------------------------
+# bookkeeping fields: hidden by their name, confirmed by their model
+# ----------------------------------------------------------------------
+
+
+def _reachable() -> list[type[Model]]:
+    """Every model a repository's rows reach: roots, their subclasses, held models."""
+    seen: set[type[Model]] = set()
+    queue = [repo.model_class() for repo in all_repositories()]
+    while queue:
+        model = queue.pop()
+        if model in seen:
+            continue
+        seen.add(model)
+        queue.extend(_descendants(model))
+        queue.extend(_held_models(model).values())
+    return sorted(seen, key=lambda one: one.__name__)
+
+
+def test_every_bookkeeping_field_is_confirmed_by_its_model() -> None:
+    undecided = {model.__name__: unconfirmed(model) for model in _reachable() if unconfirmed(model)}
+    assert not undecided, (
+        "these fields are named as bookkeeping (presentation.INTERNAL_KINDS); "
+        "list each in its model's Meta.hide, or Meta.show where a player reads it: "
+        f"{undecided}"
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "named"),
+    [("index", True), ("map_index", True), ("companion_id", True), ("x_pos", True),
+     ("key_quantity", True), ("indexed", False), ("cost", False), ("x1", False)],
+)
+def test_bookkeeping_is_read_from_whole_words(name: str, named: bool) -> None:
+    assert internal(name) is named
+
+
+class _Kept(Model):
+    index: int
+    slot_count: int
+
+    class Meta:
+        show = ("slot_count",)
+
+
+def test_the_rule_hides_and_a_model_shows() -> None:
+    style = style_of_model(_Kept, "Kept")
+    assert "index" in style.hidden
+    assert "slotCount" not in style.hidden

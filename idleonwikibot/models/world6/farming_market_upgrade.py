@@ -28,6 +28,7 @@ class FarmingMarketUpgrade(BonusCurved):
     class Meta:
         width = 9
         match_on = "name"
+        hide = ("crop_id", "crop_id_increment")
 
     def render(self) -> str:
         return self.name

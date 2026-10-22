@@ -24,6 +24,7 @@ class TalentLibraryVip(Model):
 
     class Meta:
         match_on = "talent_id"
+        hide = ("index", "talent_id")
 
     def render(self) -> str:
         return f"{self.talent_name}: {self.membership_required}%"

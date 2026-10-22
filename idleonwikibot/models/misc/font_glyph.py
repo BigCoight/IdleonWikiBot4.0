@@ -31,3 +31,6 @@ class FontGlyph(Model):
 
     def render(self) -> str:
         return f"font {self.font} U+{self.code_point:04X}"
+
+    class Meta:
+        hide = ("code_point",)

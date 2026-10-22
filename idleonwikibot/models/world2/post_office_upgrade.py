@@ -25,6 +25,7 @@ class PostOfficeUpgrade(BonusCurved):
 
     class Meta:
         match_on = "bonus"
+        hide = ("bonus_key",)
 
     def render(self) -> str:
         return self.bonus

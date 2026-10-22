@@ -90,6 +90,7 @@ class Colosseum(Model):
     class Meta:
         width = 15
         match_on = "name"
+        hide = ("key_cost",)
 
     def render(self) -> str:
         return f"{self.name}: {len(self.waves)} waves"

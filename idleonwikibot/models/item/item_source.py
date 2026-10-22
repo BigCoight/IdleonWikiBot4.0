@@ -95,7 +95,7 @@ class ItemSource(Model):
         #: row that arrived whole reports nothing. Where it matters, what a
         #: reader needs is the item's page saying the game chooses -- not a
         #: patch note saying the flag turned on.
-        hide = ("origin", "named_by", "runtime")
+        hide = ("origin", "named_by", "runtime", "reference")
 
     def render(self) -> str:
         label = self.name or self.reference
@@ -111,6 +111,7 @@ class ItemSources(Model):
 
     class Meta:
         match_on = "item"
+        hide = ("sources",)
 
     def render(self) -> str:
         return f"{self.display_name or self.item}: {len(self.sources)} sources"

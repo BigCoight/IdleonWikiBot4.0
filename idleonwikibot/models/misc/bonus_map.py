@@ -30,6 +30,7 @@ class BonusMap(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return f"{self.id}: {self.bonus}"

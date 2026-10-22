@@ -33,6 +33,9 @@ class BehaviourSetting(Model):
     def render(self) -> str:
         return f"{self.full_name} ({self.type})"
 
+    class Meta:
+        hide = ("id", "order")
+
 
 class BehaviourEvent(Model):
     """One event a behaviour answers."""
@@ -48,6 +51,7 @@ class BehaviourEvent(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id", "order")
 
     def render(self) -> str:
         return f"{self.display_name or self.name}"
@@ -62,6 +66,7 @@ class BehaviourBlock(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("block_id", "id")
 
     def render(self) -> str:
         return f"{self.type} {self.block_id}"
@@ -93,6 +98,7 @@ class Behaviour(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("actor_id", "draw_order", "id", "scene_id")
 
     def render(self) -> str:
         return f"{self.name} ({len(self.settings)} settings, {len(self.events)} events)"

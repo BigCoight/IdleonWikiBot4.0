@@ -29,6 +29,7 @@ class GuildBonus(BonusCurved):
     class Meta:
         width = 12
         match_on = "name"
+        hide = ("req_index", "x_pos", "y_pos")
 
     def render(self) -> str:
         return str(self.name)

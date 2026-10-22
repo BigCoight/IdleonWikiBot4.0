@@ -27,6 +27,7 @@ class BreedingTerritoryEnemy(Model):
     class Meta:
         width = 4
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return f"{self.id} ({self.health:g} hp)"

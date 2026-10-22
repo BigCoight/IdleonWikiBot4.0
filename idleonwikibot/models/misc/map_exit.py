@@ -31,6 +31,7 @@ class MapExit(Model):
 
     class Meta:
         match_on = "exit"
+        hide = ("portal_id",)
 
     def render(self) -> str:
         need = f", {self.requirement:g} kills" if self.requirement is not None else ""

@@ -127,6 +127,7 @@ class StatBonusPlace(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return f"{self.id}{' (replaces)' if self.replaces else ''}"
@@ -142,6 +143,7 @@ class StatBonusTarget(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return self.id
@@ -174,6 +176,7 @@ class StatBonus(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return f"{self.name or self.id}: {len(self.grants)} grants"

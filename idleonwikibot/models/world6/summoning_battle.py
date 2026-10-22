@@ -38,6 +38,7 @@ class SummoningBattle(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("enemy_id", "index")
 
     def render(self) -> str:
         return str(self.name)

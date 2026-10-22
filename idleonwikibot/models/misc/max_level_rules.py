@@ -39,6 +39,9 @@ class MaxLevelRule(Model):
     #: The one row the rule raises, where it raises one (a coral).
     row: int | None = None
 
+    class Meta:
+        hide = ("row", "sources")
+
 
 class VaultMax(Model):
     """The Upgrade Vault's max levels: see ``facts/misc/max_level_rules.py``."""
@@ -58,6 +61,9 @@ class TowerMax(Model):
     #: (``atom``, ``times``), a Construct Mastery line (``mastery``, ``line``, ``adds``) or the
     #: later towers' more (``later``, ``from``, ``store``, ``currency``).
     sources: list[dict[str, str | int | float]]
+
+    class Meta:
+        hide = ("sources",)
 
 
 class MaxLevelRules(Model):

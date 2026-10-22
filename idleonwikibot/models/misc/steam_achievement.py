@@ -23,6 +23,7 @@ class SteamAchievement(Model):
 
     class Meta:
         match_on = "steam_index"
+        hide = ("achievement_index", "steam_index")
 
     def render(self) -> str:
         return f"Steam {self.steam_index} -> {self.display_name or self.achievement_index}"
@@ -49,6 +50,7 @@ class SteamAchievementReward(Model):
     class Meta:
         width = 4
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return (

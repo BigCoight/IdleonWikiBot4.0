@@ -21,6 +21,7 @@ class IslandExpedition(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name}: " + ", ".join(f"{one:g}" for one in self.costs)

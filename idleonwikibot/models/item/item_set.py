@@ -50,7 +50,7 @@ class ItemSet(Model):
         match_on = "key"
         #: `item` and `display_name` both name the item the row sits on, and
         #: `key` has already said it along with the set.
-        hide = ("item", "display_name")
+        hide = ("item", "display_name", "key", "slot")
 
     def render(self) -> str:
         return f"{self.item}: {self.set_name}"

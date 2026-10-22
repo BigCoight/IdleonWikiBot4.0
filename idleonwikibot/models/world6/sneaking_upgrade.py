@@ -49,6 +49,7 @@ class SneakingUpgrade(BonusCurved):
     class Meta:
         width = 12
         match_on = "name"
+        hide = ("position", "unlock_id")
 
     def render(self) -> str:
         return self.name

@@ -72,6 +72,9 @@ class AlchemyShopReward(Model):
     def render(self) -> str:
         return f"purchase {self.index}: {self.item or len(self.steps or [])}"
 
+    class Meta:
+        hide = ("index",)
+
 
 class AlchemyGiftBand(Model):
     """One band of the Level Up Gift's roll (``facts.world2.level_up_gift``): its

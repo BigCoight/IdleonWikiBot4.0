@@ -28,6 +28,7 @@ class JarCollectible(BonusCurved):
     class Meta:
         width = 4
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.name)

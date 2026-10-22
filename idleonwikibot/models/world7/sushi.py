@@ -94,6 +94,7 @@ class SushiStationUpgrade(BonusCurved):
     class Meta:
         width = 6
         match_on = "name"
+        hide = ("display_order",)
 
     def render(self) -> str:
         return str(self.name)

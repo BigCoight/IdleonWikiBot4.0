@@ -21,3 +21,6 @@ class TournamentDivisionPoints(Model):
     points: Count
     #: When the server was read, UTC.
     taken: str
+
+    class Meta:
+        hide = ("index",)

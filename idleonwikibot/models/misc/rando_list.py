@@ -19,6 +19,7 @@ class RandoList(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     @property
     def is_named(self) -> bool:

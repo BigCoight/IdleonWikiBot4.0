@@ -29,12 +29,12 @@ class CardItem(BaseItem):
     drop_source: str = ""
     drop_source_kind: str = ""
 
-    class Meta:
+    class Meta(BaseItem.Meta):
         #: **A card is compared as a card.** `CardRepo` publishes all 273 of
         #: them -- monster, effect, category, order -- so carrying the same row
         #: inside the item reports one change twice, once under the card's own
         #: name and once under the item that is a card of it.
-        hide = ("card_data",)
+        hide = ("card_data", "drop_source", "drop_source_kind")
 
     @classmethod
     def from_definition(

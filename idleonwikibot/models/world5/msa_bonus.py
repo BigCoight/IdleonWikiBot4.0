@@ -25,6 +25,7 @@ class MsaBonus(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("gate_index", "index")
 
     def render(self) -> str:
         return f"{self.index}: +{self.per_ten_waves:g} per 10 waves past {self.waves_before}"

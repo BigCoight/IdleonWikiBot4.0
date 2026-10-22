@@ -20,6 +20,7 @@ class HarpNote(Model):
         match_on = "index"
         # Keyed by the note's number, and the game gives it a name.
         title = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.name)

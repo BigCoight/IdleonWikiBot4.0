@@ -25,3 +25,6 @@ class RoyalParchmentDrops(Model):
     double_row: int
     other_item: str
     other_quantity: int
+
+    class Meta:
+        hide = ("double_row",)

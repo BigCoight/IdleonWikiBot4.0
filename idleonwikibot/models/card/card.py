@@ -69,7 +69,7 @@ class Card(BonusCurved):
         #: name with " Card" after it -- `fm_rat` is `Verminous` is
         #: `Verminous Card` -- so the heading has already said it, in a word a
         #: reader knows rather than the id.
-        hide = ("monster",)
+        hide = ("monster", "id", "order")
 
     def render(self) -> str:
         return self.display_name or self.id

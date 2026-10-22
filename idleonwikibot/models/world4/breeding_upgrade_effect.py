@@ -28,6 +28,7 @@ class BreedingUpgradeEffect(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"Upgrade {self.index}: {self.kind} {self.scale:g}"

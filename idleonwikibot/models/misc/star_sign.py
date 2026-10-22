@@ -54,6 +54,7 @@ class StarSign(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index", "interface_row", "keys")
 
     def render(self) -> str:
         return f"{self.name}: {', '.join(str(b) for b in self.bonuses)}"

@@ -18,3 +18,6 @@ class CookingMasteryFlavour(Model):
 
     def render(self) -> str:
         return f"{self.name}: {self.per_level} per level from rank {self.rank:g}"
+
+    class Meta:
+        hide = ("index",)

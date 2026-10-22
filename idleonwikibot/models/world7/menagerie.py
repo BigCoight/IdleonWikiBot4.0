@@ -25,6 +25,7 @@ class MenagerieMission(Model):
     class Meta:
         match_on = "position"
         title = "text"
+        hide = ("position",)
 
     def render(self) -> str:
         return str(self.text)
@@ -49,6 +50,7 @@ class MenagerieUnlock(Model):
     class Meta:
         match_on = "position"
         title = "text"
+        hide = ("position",)
 
     def render(self) -> str:
         return str(self.text)
@@ -74,6 +76,7 @@ class MenagerieBoost(Model):
     class Meta:
         match_on = "position"
         title = "text"
+        hide = ("position",)
 
     def render(self) -> str:
         return str(self.text)
@@ -154,6 +157,7 @@ class MenagerieJellyPanel(Model):
     class Meta:
         match_on = "name"
         title = "name"
+        hide = ("position",)
 
     def render(self) -> str:
         return f"{self.jelly}: {self.name}"

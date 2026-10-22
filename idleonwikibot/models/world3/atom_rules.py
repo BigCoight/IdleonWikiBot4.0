@@ -29,3 +29,6 @@ class AtomRules(Model):
 
     def render(self) -> str:
         return f"{self.available} atoms open, {len(self.opens)} more to open"
+
+    class Meta:
+        hide = ("max_sources",)

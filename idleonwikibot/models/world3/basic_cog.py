@@ -39,6 +39,7 @@ class BasicCogBody(Model):
 
     class Meta:
         match_on = "code"
+        hide = ("code",)
 
     def render(self) -> str:
         return f"{self.code}: {self.name}"

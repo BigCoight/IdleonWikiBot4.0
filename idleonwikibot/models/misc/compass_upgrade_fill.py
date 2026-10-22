@@ -28,6 +28,7 @@ class CompassUpgradeFill(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"compass {self.index}: {self.bonus.render() if self.bonus else 'no curve'}"

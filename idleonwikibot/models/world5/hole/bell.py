@@ -17,6 +17,7 @@ class BellAction(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.name)
@@ -36,6 +37,7 @@ class BellBonus(BonusCurved):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.description} ({self.value})"

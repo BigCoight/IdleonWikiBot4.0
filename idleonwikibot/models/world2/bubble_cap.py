@@ -20,3 +20,6 @@ class BubbleCap(Model):
 
     def render(self) -> str:
         return f"{self.key}: at most {self.most}"
+
+    class Meta:
+        hide = ("key",)

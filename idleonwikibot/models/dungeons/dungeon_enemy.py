@@ -35,6 +35,7 @@ class DungeonEnemy(Model):
 
     class Meta:
         match_on = "internal_name"
+        hide = ("internal_name",)
 
     def render(self) -> str:
         return f"{self.internal_name}: {self.health} HP"

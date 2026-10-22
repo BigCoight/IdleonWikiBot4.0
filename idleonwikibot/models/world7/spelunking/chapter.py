@@ -75,6 +75,7 @@ class SpelunkingChapter(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name}: {len(self.bonuses)} bonuses"

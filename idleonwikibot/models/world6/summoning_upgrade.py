@@ -35,6 +35,7 @@ class SummoningUpgrade(BonusCurved):
     class Meta:
         width = 12
         match_on = "name"
+        hide = ("id_req",)
 
     def render(self) -> str:
         return self.name

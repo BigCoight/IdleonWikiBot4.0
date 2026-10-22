@@ -57,6 +57,7 @@ class SneakingItem(Model):
 
     class Meta:
         match_on = "internal_name"
+        hide = ("internal_name",)
 
     def render(self) -> str:
         return f"{self.name} ({self.kind.value})"

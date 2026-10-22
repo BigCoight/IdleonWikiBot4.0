@@ -28,6 +28,9 @@ class TomeBonusRule(Model):
     #: The bonus the Tome screen draws this one beside, as its multiplier.
     beside: Count | None = None
 
+    class Meta:
+        hide = ("slot",)
+
 
 class TomeEpilogueShape(Model):
     """Each epilogue bonus is ``max * x / (half + x)``, ``x = floor((points - from) / step) ** power``."""

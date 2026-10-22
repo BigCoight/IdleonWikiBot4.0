@@ -28,6 +28,7 @@ class JadeEmporiumSlot(Model):
 
     class Meta:
         match_on = "position"
+        hide = ("position", "upgrade_index")
 
     def render(self) -> str:
         return f"{self.position}: {self.upgrade or self.upgrade_index}"

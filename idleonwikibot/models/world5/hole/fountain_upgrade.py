@@ -58,6 +58,7 @@ class FountainUpgrade(BonusCurved):
     class Meta:
         width = 8
         match_on = "name"
+        hide = ("index", "position")
 
     def render(self) -> str:
         return f"{self.group}.{self.index} {self.name}"

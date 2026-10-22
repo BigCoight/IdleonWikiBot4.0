@@ -40,6 +40,7 @@ class CoralReefFish(Model):
     class Meta:
         width = 7
         match_on = "index"
+        hide = ("index", "map_id")
 
     def render(self) -> str:
         return f"{self.index}: map {self.map_id}"

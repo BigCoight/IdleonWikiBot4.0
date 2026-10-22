@@ -36,6 +36,7 @@ class SpelunkingElixir(Model):
 
     class Meta:
         match_on = "position"
+        hide = ("position",)
 
     def render(self) -> str:
         return f"{self.position}: {self.description}"

@@ -34,6 +34,7 @@ class Vendor(Model):
 
     class Meta:
         match_on = "map_index"
+        hide = ("map_index",)
 
     def render(self) -> str:
         return f"Shop on map {self.map_index}: {len(self.stock)} items"

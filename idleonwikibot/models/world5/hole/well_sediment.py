@@ -25,6 +25,7 @@ class WellSediment(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"sediment {self.index}: {self.rocks_to_clear}"

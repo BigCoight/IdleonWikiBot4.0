@@ -60,6 +60,7 @@ class HoleBuilding(Model):
     class Meta:
         width = 6
         match_on = "name"
+        hide = ("position",)
 
     def render(self) -> str:
         return str(self.name)

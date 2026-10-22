@@ -27,3 +27,4 @@ class JadeEmporiumUpgrade(Model):
     class Meta:
         width = 7
         match_on = "name"
+        hide = ("image_id",)

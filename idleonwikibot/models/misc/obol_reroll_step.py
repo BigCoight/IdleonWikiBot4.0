@@ -26,6 +26,7 @@ class ObolRerollStep(Model):
 
     class Meta:
         match_on = "order"
+        hide = ("order",)
 
     @property
     def chance(self) -> float:

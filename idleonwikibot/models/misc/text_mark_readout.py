@@ -59,6 +59,7 @@ class TextMarkReading(Model):
 
     class Meta:
         match_on = "mark"
+        hide = ("source",)
 
     def render(self) -> str:
         where = f"{self.mark}{self.occurrence or ''}"
@@ -101,6 +102,7 @@ class TextMarkReadout(Model):
 
     class Meta:
         match_on = "at"
+        hide = ("row",)
 
     def render(self) -> str:
         named = f" {self.named}" if self.named else ""

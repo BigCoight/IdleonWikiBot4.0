@@ -33,6 +33,7 @@ class WeeklyBossShop(Model):
     class Meta:
         width = 5
         match_on = "name"
+        hide = ("internal_name",)
 
     def render(self) -> str:
         return f"{self.name} ({self.cost})"

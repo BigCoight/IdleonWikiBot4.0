@@ -19,6 +19,7 @@ class MonumentRewardWave(Model):
 
     class Meta:
         match_on = "position"
+        hide = ("position",)
 
     def render(self) -> str:
         return f"monument {self.monument} reward {self.position}: wave {self.wave}+"

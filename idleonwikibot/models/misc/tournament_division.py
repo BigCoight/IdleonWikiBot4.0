@@ -13,3 +13,6 @@ class TournamentDivision(Model):
     index: Count
     #: The division's name.
     name: str
+
+    class Meta:
+        hide = ("index",)

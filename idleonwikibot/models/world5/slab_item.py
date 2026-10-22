@@ -25,6 +25,7 @@ class SlabItem(Model):
 
     class Meta:
         match_on = "internal_name"
+        hide = ("internal_name", "order")
 
     def render(self) -> str:
         return f"{self.order}: {self.display_name or self.internal_name}"

@@ -46,6 +46,7 @@ class ArcadeGrant(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def shares(self, chance: float) -> list[float]:
         """Each item's share of the reward, given the reward's chance (0 to 1).

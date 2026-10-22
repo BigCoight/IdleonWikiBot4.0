@@ -40,6 +40,7 @@ class WorshipTrial(Model):
     class Meta:
         match_on = "index"
         title = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"Trial {self.index}: {self.name or self.totem.monster}"

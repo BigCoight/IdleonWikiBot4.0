@@ -28,6 +28,7 @@ class RoyalOutpost(Model):
 
     class Meta:
         match_on = "map_id"
+        hide = ("map_id",)
 
     def render(self) -> str:
         return f"{self.map}: {self.kills}"

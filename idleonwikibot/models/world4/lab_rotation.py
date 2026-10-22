@@ -38,3 +38,6 @@ class LabRotation(Model):
     bling: Count
     swap_by: Count
     swap_least: Count
+
+    class Meta:
+        hide = ("slot_seeds", "slot_step")

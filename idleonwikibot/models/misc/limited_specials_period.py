@@ -27,6 +27,9 @@ class LimitedSpecialsOffer(Model):
     def render(self) -> str:
         return f"{self.name} ({self.cost})"
 
+    class Meta:
+        hide = ("slot",)
+
 
 class LimitedSpecialsPeriod(Model):
     """A run of builds selling one lineup, oldest build first.

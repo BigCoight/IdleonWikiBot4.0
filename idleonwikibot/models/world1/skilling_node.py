@@ -34,6 +34,7 @@ class SkillingNode(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         return f"{self.skill} {self.name}"

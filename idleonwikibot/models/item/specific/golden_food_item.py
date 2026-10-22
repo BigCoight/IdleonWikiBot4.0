@@ -23,6 +23,9 @@ class GoldenFoodData(Model):
     def render(self) -> str:
         return f"{self.amount:g}x {self.effect}"
 
+    class Meta:
+        hide = ("key",)
+
 
 class GoldenFoodItem(DescItem):
     """Golden food, which is a food with a bonus stated in its first two lines.

@@ -17,3 +17,6 @@ class MasterClassTask(Model):
 
     def render(self) -> str:
         return f"{self.class_id}: {self.line}"
+
+    class Meta:
+        hide = ("class_id",)

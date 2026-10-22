@@ -176,3 +176,6 @@ class StampItem(BonusItem):
                 "material_text_offset": values[12],
             }
         )
+
+    class Meta(BaseItem.Meta):
+        hide = ("item_id",)

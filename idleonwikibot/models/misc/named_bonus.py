@@ -22,6 +22,7 @@ class NamedBonus(Model):
     class Meta:
         match_on = "key"
         title = "name"
+        hide = ("key",)
 
     def render(self) -> str:
         return self.name

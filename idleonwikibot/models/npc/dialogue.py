@@ -82,6 +82,7 @@ class Quest(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index", "internal_name", "no_space_index")
 
     def render(self) -> str:
         return str(self.name or self.internal_name)
@@ -114,6 +115,7 @@ class DialogueLine(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index", "next_index", "quest_index")
 
     def render(self) -> str:
         return str(self.text)

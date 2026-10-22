@@ -22,6 +22,7 @@ class CookingSpice(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"Spice {self.index}: {self.fight}"

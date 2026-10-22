@@ -37,3 +37,6 @@ class CardDropChance(Model):
 
     def render(self) -> str:
         return f"{self.drop_chance:g}" + (f" ({self.source_kind} {self.source})" if self.source else "")
+
+    class Meta:
+        hide = ("source", "source_kind")

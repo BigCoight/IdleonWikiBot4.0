@@ -22,6 +22,9 @@ class ForgeCardTab(Model):
     #: The roll is a whole number from 1 to this.
     roll: Count
 
+    class Meta:
+        hide = ("first_slot", "last_slot")
+
 
 class ForgeCardDrop(Model):
     """The game's rule (``facts.world1.forge_card_drop``).

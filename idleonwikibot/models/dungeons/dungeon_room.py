@@ -60,6 +60,7 @@ class DungeonRoom(Model):
     class Meta:
         width = 8
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.description)

@@ -17,6 +17,7 @@ class CostRule(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("key",)
 
     def render(self) -> str:
         return f"{self.key}({', '.join(self.inputs)})"

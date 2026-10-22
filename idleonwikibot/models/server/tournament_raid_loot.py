@@ -29,6 +29,9 @@ class TournamentRaidLoot(Model):
     #: When the server was read, UTC.
     taken: str
 
+    class Meta:
+        hide = ("companion_id",)
+
 
 class TournamentRaidLootHistory(TournamentRaidLoot):
     """One raid reward on one recorded day; see :class:`TournamentRaidLoot`."""

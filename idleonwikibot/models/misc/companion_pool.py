@@ -52,6 +52,7 @@ class CompanionPool(Model):
 
     class Meta:
         match_on = "order"
+        hide = ("order",)
 
     @property
     def is_pulled(self) -> bool:
