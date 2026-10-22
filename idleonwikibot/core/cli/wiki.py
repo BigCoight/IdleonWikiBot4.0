@@ -338,8 +338,16 @@ def _compare(
         )
         mode = REDERIVED
     report = build_changelog(old, new, mode=mode)
-    names = _names_for(new.label, args.sections_root)
-    return changelog_store.kept(report, names, changelog_store.root_of(args.exported_root))
+    return changelog_store.kept(report, _names_of(new, args.sections_root), changelog_store.root_of(args.exported_root))
+
+
+def _names_of(version: ArchivedVersion, sections_root: Path) -> Names:
+    """The newer build's names: from its re-derivation's own sections where it was
+    re-derived (an early-access build has none extracted), else as :func:`_names_for`."""
+    rederived = version.directory / "sections" / version.directory.name
+    if rederived.is_dir():
+        return Source.for_version(Version(version.directory.name, version.directory / "sections"))
+    return _names_for(version.label, sections_root)
 
 
 def _pictures_for(label: str, order: list[str], exported_root: Path) -> PictureIndex | None:
