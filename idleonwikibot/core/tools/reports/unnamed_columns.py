@@ -47,6 +47,7 @@ from typing import Any
 
 from idleonwikibot.models.base import ASKED_KEY, Model
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.combined import Combined
 from idleonwikibot.repos.registry import all_repositories
 
 #: A field whose name says only where it sits. `x` for a column of a row, `i` for
@@ -248,6 +249,8 @@ def field_sites() -> list[FieldSite]:
     """
     sites: list[FieldSite] = []
     for repo in all_repositories():
+        if issubclass(repo, Combined):
+            continue  # its columns are its sources', asked about there
         for model in row_models(repo.model_class()):
             names = _model_placeholders(model)
             for name in names:

@@ -280,9 +280,9 @@ def recompose(keyed: Mapping[str, Any], combined: tuple[type[Combined[Any]], ...
     out = dict(keyed)
     by_name = {key.rpartition("/")[2]: key for key in keyed}
     for repo in combined:
-        target = key_of(repo.__name__)
-        if target in out or repo.primary.__name__ not in by_name:
+        if repo.primary.__name__ not in by_name or repo.__name__ in by_name:
             continue
+        target = key_of(repo.__name__)
         primary = out[by_name[repo.primary.__name__]]
         if not isinstance(primary, dict):
             continue
