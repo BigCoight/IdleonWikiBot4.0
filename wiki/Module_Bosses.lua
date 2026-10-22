@@ -270,9 +270,9 @@ function p.drops(frame)
     if #boss.difficulties == 1 then return frame:preprocess(table_for(boss.difficulties[1])) end
     local tabs = {}
     for _, difficulty in ipairs(boss.difficulties) do
-        tabs[#tabs + 1] = difficulty.label .. ' Difficulty=\n' .. table_for(difficulty)
+        tabs[#tabs + 1] = { name = difficulty.label .. ' Difficulty', body = frame:preprocess(table_for(difficulty)) }
     end
-    return frame:preprocess('<tabber>\n' .. table.concat(tabs, '\n|-|\n') .. '\n</tabber>')
+    return T.tabs(frame, { tabs = tabs })
 end
 
 -- ---------------------------------------------------------------------------

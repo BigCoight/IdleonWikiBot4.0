@@ -1,0 +1,249 @@
+{{TableNotes|Skill Mastery}}
+{{InfoSkill
+|class=Squire
+|type=Town
+|world=Frostbite Tundra
+}}
+Construction is a [[Squire]] specialized skill. The Construction Table is located in World 3 town on the middle-upper platform. There are many things that will benefit the account or are convenience things to be built.
+ 
+__TOC__
+==Getting Started==
+[[File:Construction Table.gif|frameless|left]]
+
+'''To help avoid confusion: Cog Board is the big space in the center where Characters and Cogs can be placed. Cog Shelf is, obviously, what opens with the Open Cog Shelf slider and where Cogs are produced'''
+
+* Clicking on the table will open the Build tab. Click on the first thing in the top left, the 3D Printer and click Build. Keep building things until the bottom boxes are filled.
+* Click the Cogs tab. At the top is a slider bar to turn on/off flag placement. Click once to turn it on and then place a flag to start unlocking that spot. See Flag chart below for the unlock cost of Flags. Click the Flag slider to off. Now put at least 1 character on the Cog Board then click Open Cog Shelf (top left) slider bar to open the pull out (it covers some of the Cog Board, just FYI). Put at least 1 character into the Nooby Cogs box. Click EXIT.
+* Click the Refinery building directly to the left of the Construction Table and click the slider bar for the top Salt. Click EXIT.
+
+The Refinery and Construction go hand in hand. Different Salts are required to upgrade the Construction buildings.
+
+Congratulations on successfully starting Construction!
+
+==Construction==
+So, now that Construction is started...
+
+The top row of buildings in the Build tab are World 3 specific utilities. Meaning these are found in World 3 town.
+
+Second row is for the Wizard Defenders used in [[Worship]]'s Tower Defense Mini Game
+
+Third row are the Shrines that can be placed in a map for boosts to all characters on that specific map.
+
+* In order to construct a building, it must first go through the "Build" phase where the progress bar fills up according to the Build Rate (lower left corner). Queueing up multiple buildings at once is best and all will get the full Build Rate.
+* Once the "Build" phase is complete, the progress bar above the thing being constructed will change to DONE. Clicking DONE will bring up the UPGRADE materials needed to fully finish the buildings level up. If the account doesn't have the necessary materials in the storage chest then the level of the building will not increase and that building cannot be built again until upgraded. '''It does still give the bonus for the level it's at.'''
+* Adding characters to the Cog Board is the only way to increase Build Rate before acquiring Cogs, and the primary way to acquire character experience in Construction.
+* Placing characters on the Cog Shelf will add the characters' production value towards making Cogs, and award the character the same amount of experience as if they were placed on the board.
+* Cogs require more experience to create them the more cogs that are just sitting there. To efficiently create cogs, attention must be paid to the Cog Shelf!
+
+==Refinery==
+[[File:Refinery.gif|left]]
+The Refinery is where Refinery Salts are produced. Salts are used in Construction to upgrade buildings, [[Smithing#Crafting|Crafting]] and [[Alchemy]].
+* Fuel components in storage are used up each cycle as long as the production of a Salt is turned ON.
+* The base fuel cost per cycle for all salts are listed below. The amounts required per cycle increase with each Salt [[Construction#Powering up|Rank Up]].
+* The "Fuel Time" listed is how long the materials in storage can sustain salt production until the storage completely runs out.
+* The Combustion tab includes the first 3 salts. By default, Combustion cycles are 15 minutes long.
+* The Synthesis tab includes the second 3 salts. By default, Synthesis cycles are 1 hour long.
+{{#invoke:Construction|salts}}
+===Powering up===  
+*When the power bar of a salt is full that Salt can be Refined. Refining will increase the POWER of that Salt. There is no benefit to not Refining the Salt. 
+*Ranking up causes the POWER (Salt) generated per cycle to increase. From Rank 3★ onwards, ranking up causes the efficiency to decrease, as material costs scale faster than power per cycle. See the [[Construction#Salt_Merit|Salt Merit]] section below to prevent this.
+*NUMBERS BELOW ARE ROUNDED (i.e. it may take more or less time to rank up)
+<div id="Refinery Salt Production"></div>
+{{#invoke:Construction|refineryRanks}}
+20★ is '''not the max rank'''.
+
+The power cap for each salt type stops increasing at 1,000,000 (22★), but the power per cycle continues to increase. This means that from rank 23★ onwards, it will take less and less time to rank up a salt. Power per cycle is capped at 250,000, this is achieved at rank 14200★ or 8332★ (if the [[Pets#Exclusive|Panda]] pet is acquired).
+
+<pre>Power = MIN(250000, FLOOR(Rank ^ 1.3) * (1 + Panda_Pet_Owned))
+Cost  = FLOOR(Rank ^ 1.5)</pre>
+
+===Salt Merit===
+The [[Tasks/Frostbite Tundra|W3 Taskboard]] has a merit that reduces the salt cost of refining salts (not the material cost of refining salts). The merit makes it so that each salt uses the Power per Cycle multiplier rather than the Component Cost multiplier for any salts used in the refining process. Refer to the table above for Cost and Power/Cycle multipliers for each rank.
+As an example: Rank 5 Explosive Salt has an 11x component cost multiplier and an 8x power per cycle multiplier. Refining Explosive Salt has a base cost of 2 Redox Salt. This means that without the merit it would cost 22 Redox Salt per cycle (2 x 11) and with the merit it would cost 16 Redox Salt per cycle (2 x 8).
+Redox Salt does not use any salts in the refining process, so the first level of the merit applies to Explosive Salt. Rank 1★ and Rank 2★ salts have the exact same cost multi and power per cycle multi, so the merit only reduces the cost of Rank 3★ and higher salts.
+
+==Cogs==  
+'''Reminder that cogs require more experience to create them the more that sit in the shelf, ready to be collected. For example: if a Nooby Cog takes 30 to complete 1 cog, it will take 60 to create a 2nd cog, 120 for 3rd, etc.'''
+
+In order to boost Construction 'Build Rate' to construct buildings, characters and cogs must be placed in empty spaces on the Cog Board. New spaces on the Cog Board are unlocked by placing [[#Flags|Flags]].
+
+Create brand new cogs by placing characters in the Cog Shelf. (Open Cog Shelf slider) 
+
+A new cog's stats are based on the highest Construction Skill level account wide. 
+
+Possible base stats are:
+*Build Rate: Increases the speed at which buildings are built
+*Flaggy Rate: Increases the speed that [[#Flags|Flags]] unlock new spaces on the cog board
+*Bonus Construct EXP: Increases the speed at which characters gain construction levels. 
+Because Construction level dictates a character's innate build rate, flaggy rate, cog production speed and the tier of cog they are able to produce, focusing on Construct EXP cogs has a huge effect on overall Construction progress.
+===Basic Cogs===
+When cogs are collected, their stats are rolled. The number of times a stat is rolled is determined by the cog tier (Nooby, Decent, Superb, Ultimate). The strength of the stats are determined by the cog's tier and then scaled based on the highest construction level. For cogs without a [[Construction#Boost Cog Types|Boost effect]], the game assigns internal rating based on the cog's stats and then chooses an image + suffix based on that rating.
+*Low/Average Stat(s): Cog (Broken)
+*Above Average Single Stat: Cog, Average, Spur, Stacked, Deckered
+*Above Average Multiple Stats: Double, Trips, Trabble, Quad, Penta
+Note that the cog's "rating" does not necessarily reflect what is wanted in a cog, as extremely high EXP% cogs may show the "broken" graphic due to having relatively low stats elsewhere.
+{{#invoke:Construction|basicCogs}}
+
+===Jewel Cogs===
+Unlocking '''Duperbits''' Tab ([[Gaming|In Gaming's '''Superbits''' Tab]]) from Defeating [[Spelunking|'''Spelunking's 2nd Lore Boss''']] allows you to obtain Jewel Cogs.
+
+There are six tiers of Jewel Cogs, and the better the cog, the better its stats. On average, each next Tier better than previous by ~25%.
+
+{{#invoke:Construction|jewelCogs}}
+
+They have no other bonuses except '''Build Rate''' and '''Bonus Construct EXP''', each with a 50% chance to be applied to a cog.
+<br>
+They can only have Row Boost Type (25% chance) or Column Boost Type (25% chance), with a 50% chance to have no boost at all. Topaz is unable to get Boosts. Boost Bonus Amount is determined by the formula:
+<pre>
+Math.round(randomInt(30, 40) + 23 * (Tier + 1))
+Where Tier is from 0 to 4, starting from Ruby Tier as 0.
+</pre>
+
+===Boost Cogs===
+When collecting a cog, there is a 10%, 25%, 10%, 10% chance, respectively per tier, to get a Boost Cog, if successful, a second roll is made for what type of Boost Cog it will be. Each tier of cogs has a different set of available boost shapes.
+{{#invoke:Construction|boostCogs}}
+Each tier of cogs also has a different set of available boost bonuses.
+{{#invoke:Construction|boostBonuses}}
+
+===Tiny Cogs===
+Tiny Cogs are unlocked by purchasing [[Research]] grid square J8, '''Tiny Cogs.''' This adds an additional column down either side of the main cog board that is exclusively for placing Tiny Cogs. Each day, a single tiny cog will be generated and can be found the the cog inventory.
+
+Like standard cogs, there are 3 different types of Tiny Cog, build, XP and flaggy but their bonus is always multiplicative. The strength of their bonus is indicated by the tier in their name (e.g T4). Research grid square J9, '''Adequate Sized, Actually''', gives a chance for Tiny Cogs to increase in tier when generated. Currently, a Tiny Cog's tier can range from T1 to T10.
+
+{{#invoke:Construction|tinyCogs}}
+
+===Zen Cogs===
+The [[Gem Shop]] has a special set of unique cogs known as Zen Cogs. Each purchase gives one Yin Cog and one Yang Cog and can be purchased a maximum of eight times. Combining four Yin Cogs on the Cog Board forms "Excogia", a multi-part cog with a unique board-wide boost.
+{| class="wikitable mw-collapsible" style="text-align: center; width:100%;"
+|+Zen Cogs
+!Type
+!Cog
+!Stats
+!Boost Effect
+!Boost Area
+|-
+|Yang Mongo Cog
+|[[File:Yang Cog.png]]
+|None
+|High Build Rate %<br />High Player Construct XP %<br />Stats scale to level
+|[[File:Mongo Boost.png]]
+|-
+|Yin Cog
+|[[File:Yin Top Left Cog.png]]
+|High Build Rate<br />High Flaggy Rate<br />Average Construct EXP%<br />Stats scale to level
+|None
+|N/A
+|-
+|Excogia!!!
+|[[File:Excogia.png]]
+|Yin Cog Stats
+|5% Build Rate<br />20% Player Construct XP
+|[[File:Excogia Boost.png]]
+|}
+===Flags===
+Place flags to unlock more spaces in which to assign characters or cogs. The center of the board starts unlocked (represented by the X's in the chart below). Double clicking/tapping a placed flag will remove it (the first tap selects the flag and shows its current progress). Spaces will save unlock progress even if the flag is moved. The table below shows how much is required to unlock each space.
+{{#invoke:Construction|flags}}
+
+{{#invoke:Construction|tinyFlags}}
+
+==Buildings==
+===Utilities===
+The Talent Book Library and the Trapper Drone have a max level; what raises each:
+{{#invoke:Max Level|table|subject=Construction|name=tower101|caption=Talent Book Library Max Level}}
+{{#invoke:Max Level|table|subject=Construction|name=tower15|caption=Trapper Drone Max Level}}
+
+{{Tab Box|3D Printer|Talent Book Library|Death Note|Salt Lick|Chest Space|Cost Cruncher|Trapper Drone|Automation Arm|Atom Collider}}
+{{Tab Box/Tab|3D Printer}}
+{{:3D Printer}}
+{{Tab Box/Tab|Talent Book Library}}
+{{:Talent Book Library}}
+{{Tab Box/Tab|Death Note}}
+{{:Death Note}}
+{{Tab Box/Tab|Salt Lick}}
+{{:Salt Lick}}
+{{Tab Box/Tab|Chest Space}}
+{{:Chest Space}}
+{{Tab Box/Tab|Cost Cruncher}}
+{{:Cost Cruncher}}
+{{Tab Box/Tab|Trapper Drone}}
+{{:Trapper Drone}}
+{{Tab Box/Tab|Automation Arm}}
+{{:Automation Arm}}
+{{Tab Box/Tab|Atom Collider}}
+{{:Atom Collider}}
+{{Tab Box/End}}
+
+===Towers===
+Every Wizard Tower's max level, and what raises it:
+{{#invoke:Max Level|table|subject=Construction|name=tower50|caption=Wizard Tower Max Level}}
+
+These Wizard Defenders are used in [[File:Worship Skill Icon.png|link=Worship]] [[Worship]] Tower Defence. For trait bonuses, see [[Worship#Towers|Worship Towers]].
+{{Tab Box|Pulse Mage|Fireball Lobber|Boulder Roller|Frozone Malone|Stormcaller|Party Starter|Kraken Cosplayer|Poisonic Elder|Voidinator}}
+{{Tab Box/Tab|Pulse Mage}}
+{{:Pulse Mage}}
+{{Tab Box/Tab|Fireball Lobber}}
+{{:Fireball Lobber}}
+{{Tab Box/Tab|Boulder Roller}}
+{{:Boulder Roller}}
+{{Tab Box/Tab|Frozone Malone}}
+{{:Frozone Malone}}
+{{Tab Box/Tab|Stormcaller}}
+{{:Stormcaller}}
+{{Tab Box/Tab|Party Starter}}
+{{:Party Starter}}
+{{Tab Box/Tab|Kraken Cosplayer}}
+{{:Kraken Cosplayer}}
+{{Tab Box/Tab|Poisonic Elder}}
+{{:Poisonic Elder}}
+{{Tab Box/Tab|Voidinator}}
+{{:Voidinator}}
+{{Tab Box/End}}
+
+===Shrines===
+Every shrine's max level, and what raises it:
+{{#invoke:Max Level|table|subject=Construction|name=tower100|caption=Shrine Max Level}}
+
+{{TalentIcon|Shrine Architect|Special Talents|y}} special talent from the [[Hoggindaz]] quest "Taking Samples", allows shrines to be placed in any map (assuming you have 1 level in that shrine in Construction).
+
+Before you move them, newly-built shrines will appear in the top left corner of Blunder Hills town.
+
+Shrines give their bonuses to any characters in the same map. Shrines gain EXP when characters collect AFK time on the map the shrine is located, leveling up increases the strength of a shrine's bonuses. If  a shrine is moved it will lose all progress towards the next level, but will retain already gained levels. Upgrading shrines within Construction increases their level up rate.
+{{Tab Box|Woodular Shrine|Isaccian Shrine|Crystal Shrine|Pantheon Shrine|Clover Shrine|Summereading Shrine|Crescent Shrine|Undead Shrine|Primordial Shrine}}
+{{Tab Box/Tab|Woodular Shrine}}
+{{:Woodular Shrine}}
+{{Tab Box/Tab|Isaccian Shrine}}
+{{:Isaccian Shrine}}
+{{Tab Box/Tab|Crystal Shrine}}
+{{:Crystal Shrine}}
+{{Tab Box/Tab|Pantheon Shrine}}
+{{:Pantheon Shrine}}
+{{Tab Box/Tab|Clover Shrine}}
+{{:Clover Shrine}}
+{{Tab Box/Tab|Summereading Shrine}}
+{{:Summereading Shrine}}
+{{Tab Box/Tab|Crescent Shrine}}
+{{:Crescent Shrine}}
+{{Tab Box/Tab|Undead Shrine}}
+{{:Undead Shrine}}
+{{Tab Box/Tab|Primordial Shrine}}
+{{:Primordial Shrine}}
+{{Tab Box/End}}
+===Building Slots===
+Specifically named ''Tower'' Building Slots via the [[Gem Shop]] purchase, these slots at the bottom of the Build page allow you to build the various buildings available. As a reminder, each slot receives the full benefit of your ''Total Build Rate'' at all times, i.e. if you have 10K/HR Total Build Rate and two buildings in slots, each will receive 10K build progress per hour.
+====Trimmed Construction Slots====
+Build slots can also become trimmed in gold. These slots come from a variety of sources and provide a boosted build rate, which can also be increased from some sources. Currently, up to six build slots can be trimmed. Bonuses can be applied in any order and will upgrade slots from left to right.
+
+{{BonusModifiers|title=Trimmed Slot Sources|stat=Trimmed Slots}}
+{{BonusModifiers|title=Trimmed Slot Speed|stat=Trimmed Slot Speed}}
+
+==Bonuses==
+{{Skillingbonus|excludeall=t}}
+
+== Skill Mastery ==
+Upon completing [[Rift]] 16 in World 4, Skill Mastery unlocks. Skill Mastery gives account wide bonuses based on the skill's total level across every player.
+{{SkillMasteryTable|Construction}}
+
+
+== Construct Mastery ==
+Construct Mastery is available when clearing Rift 41 in World 4. Total construction levels across buildings grant bonuses. Bonuses can be seen by going into the rift map and pressing the bonus.
+{{SkillMasteryTable|Construct}}

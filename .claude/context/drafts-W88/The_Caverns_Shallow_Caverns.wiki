@@ -1,0 +1,90 @@
+{{TableNotes|Caverns}}
+==Shallow Caverns==
+The Shallow Caverns is the first set of caverns in {{BASEPAGENAME}}.
+{{Tab Box|The Well|The Motherlode|The Dawg Den|Monument Of Bravery|The Bell}}
+{{Tab Box/Tab|The Well}}
+{{InfoCavern
+|name=The Well
+|type=Resource Producer
+|biome=Shallow Caverns
+}}
+Collect sediments from buckets to spend on upgrades or {{CurrencyIcon|Opal|text=Opals}}.
+<p>Each bucket collects sediment at the displayed bucket fill rate. The sediment bars will fill UP with ore over time, where as the red rock layer will empty to 0 over time. New buckets are unlocked from [[The Caverns#Kaipu,_Engineer_of_Schematics|Kaipu]]. When other buckets get unlocked, there will be arrows to change what each bucket is doing. Click or scroll on each bucket to change what that bucket is collecting.
+
+The [[File:Schematic5.png|link=|32px]] Bar Expand-o-rama schematic expands the sediment cap every time the max is hit.
+
+Once 14 expansions is hit the [[File:Schematic21.png|link=|32px]] UBER Bar Expand-o-rama-hala expansions schematic is needed to expand the bars further.
+
+Bar expansions occur automatically while online and hit the cap. If offline, sediment can generate up to the cap and can expand only one time upon logging in.
+
+
+{{#invoke:Caverns|sediments|caption=Sediments}}
+{{#invoke:Caverns|grid|grid=wellOpals|heads=Opal,Cost|groups=2|caption=Cost of Opals in Gravel}}
+{{Tab Box/Tab|The Motherlode}}
+{{InfoCavern
+|name=The Motherlode
+|type=Skilling Node
+|biome=Shallow Caverns
+}}
+[[Kaipu, Engineer of Schematics|Kaipu]] is located here.<br>
+Mine the Motherlode to get ore. 
+<p>After a certain amount of ore gained you can [[File:Motherlode_Break.png|link=|64px]] and gain an {{CurrencyIcon|Opal|text=Opal}}. Higher layers require more efficiency and flies required to harvest. Five layers can be broken per day, which is also shared with the other skilling caverns.<br>
+When the limit is reached, the Motherlode will tragically proclaim "Please, no more! At least give me a day to recover, just a day... come back tomorrow!".</p>
+
+{{#invoke:Caverns|layers|cavern=0|to=40|resource=Ore|caption=Efficiency and Ore needed per layer}}
+{{Tab Box/Tab|The Dawg Den}}
+{{InfoCavern
+|name=The Dawg Den
+|type=Fighting Area
+|biome=Shallow Caverns
+}}
+Fight hounds and survive as long as you can. 
+<p>Hounds that stay alive for too long start to generate Fear. Once the Fear bar fills up, you lose.<br>
+Each hound kill increases your score. You can get {{CurrencyIcon|Opal|text=Opals}} based on your highest score.<br>
+The Score Multiplier can be increased by charging the amplifiers, which can be done by clicking on them or scroll up with your mouse wheel.<br>
+To reset the level, select and hold down on the amplifiers or scroll down with your mouse wheel.<br>
+Amplifiers are unlocked through [[The Caverns#Kaipu,_Engineer_of_Schematics|Kaipu]].
+{{#invoke:Caverns|amplifiers|caption=Amplifiers}}
+{{#invoke:Caverns|grid|grid=houndOpals|heads=Opal,Score Req|groups=2|caption=Score Requirements|collapsible=yes}}
+{{Tab Box/Tab|Monument Of Bravery}}
+{{InfoCavern
+|name=Monument Of Bravery
+|type=Monument
+|biome=Shallow Caverns
+}}
+The Monument Of Bravery is the first Monument in the game. Like all monuments, accumulate AFK time to "show respect" and gain hours in the statue. More hours will unlock more starting bonuses.
+<p>Each Round you will need to beat an enemy. You deal damage using your swords.<br>
+After Defeating an enemy you will get to choose a reward from a [[File:Monument_Chest.png|link=|32px]] Chest.<br>
+There's a 1 in 1000 chance to get a [[File:Monument_Chest_Rare.png|link=|32px]] Blue Chest, which will give double the reward.<br><br>
+After choosing the chest, you will be presented with 2 options: [[File:Bravery_act0.png|link=|100px]] or [[File:Bravery_act1.png|link=|100px]]<br>[[File:Bravery_act0.png|link=|100px]] will allow you to go fight the next enemy, and [[File:Bravery_act1.png|link=|100px]] will let you escape with all the rewards you collected.<br>'''Failing to beat an enemy will make you lose ALL the rewards you got in that run.<br><br>
+At 300 and 10000 hours you get [[File:Bravery_act2.png|link=]]. Re-Throws allow you to re-throw the last sword you threw, rerolling the damage.<br>You can only [[File:Bravery_act2.png|link=]] a sword as long as you haven't thrown another one after it. On your last sword, if you dont have enough damage to finish off the enemy, you will not be able to rethrow and the game will immediately end.<br><br>
+At 2000 hours you get a Retelling. Retelling allows to "revive" in case you don't succeed in killing the enemy. You will regain the Re-Throws you used on that enemy. Note that you are placed immediately into the battle, and thus won't be able to [[File:Bravery_act1.png|link=|100px]].
+<br><br>
+A Google Sheets script is available to determine rewards from this minigame. It can be found [https://docs.google.com/spreadsheets/d/1o9F45iS44UoLI0xcgUMMY0q1cIUc7djJgvUrM0MNscM/edit?gid=1700598588#gid=1700598588 here].
+{{#invoke:Caverns|monumentUnlocks|monument=0|caption=Monument Unlocks by Hours}}
+<br><br>
+Below is the table of the bonuses you can get, some of them scale using the decay function, similarly to [[Alchemy|Bubbles]].<br> Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount.<br>
+Bonus for the Decay Types:
+<math>
+Bonus=\frac{\left(Cap\ast lvl\right)}{\left(lvl+250\right)}
+</math><br>
+note that for Caps with an x (such as bonus multis), you would need to remove 1 from the cap, so a 3.5x cap will be 2.5 in this formula
+{{#invoke:Caverns|monumentRewards|monument=0|caption=[[File:Monument Chest.png|32px]] Rewards from Fighting}}
+{{#invoke:Caverns|grid|grid=braveryWaves|heads=Wave,HP|groups=4|caption=HP of Each Wave|collapsible=yes}}
+{{#invoke:Caverns|braveryLines|part=defeat|caption=Bravery Monument Defeat Dialogue}}
+{{#invoke:Caverns|braveryLines|part=fled|caption=Bravery Monument Running Away Dialogue}}
+{{#invoke:Caverns|braveryLines|part=foes|caption=Bravery Monument Enemy Dialogue}}
+{{Tab Box/Tab|The Bell}}
+{{InfoCavern
+|name=The Bell
+|type=Buff Giver
+|biome=Shallow Caverns
+}}
+[[The Caverns#Cosmo,_Conjuror_of_Bonuses|Cosmo]] is located here.<br>
+Ring the Bell to gain Cavern bonuses and {{CurrencyIcon|Opal|text=Opals}}!
+<p>The Bell has 4 different actions, seen in the table below.<br>
+The actions' speeds can be increased with improvement methods, which are unlocked by Cleaning the Bell.</p>
+{{#invoke:Caverns|bellActions|caption=Bell Actions}}
+{{#invoke:Caverns|bellMethods|caption=Improvement Methods}}
+{{#invoke:Caverns|grid|grid=bellPings|heads=Opals gotten so far,Cost|groups=3|caption=Cost for each Ping|collapsible=yes}}
+{{Tab Box/End}}

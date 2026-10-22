@@ -1,0 +1,22 @@
+{{Tab Box|1-100|101-200|201-300|301-400|401-500|501-600|601-700|701-800|801-900|901-1000}}
+{{Tab Box/Tab|1-100}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=1|iend=100}}
+{{Tab Box/Tab|101-200}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=101|iend=200}}
+{{Tab Box/Tab|201-300}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=201|iend=300}}
+{{Tab Box/Tab|301-400}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=301|iend=400}}
+{{Tab Box/Tab|401-500}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=401|iend=500}}
+{{Tab Box/Tab|501-600}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=501|iend=600}}
+{{Tab Box/Tab|601-700}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=601|iend=700}}
+{{Tab Box/Tab|701-800}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=701|iend=800}}
+{{Tab Box/Tab|801-900}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=801|iend=900}}
+{{Tab Box/Tab|901-1000}}
+{{#invoke:Summoning_Endless_Table|generate_table|istart=901|iend=1000}}
+{{Tab Box/End}}

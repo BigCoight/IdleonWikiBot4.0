@@ -113,9 +113,9 @@ function module.raids(frame)
             parts[#parts + 1] = any and frame:preprocess(
                 '{{#invoke:Tournament|' .. name .. '|difficulty=' .. raid.difficulty .. '}}') or ''
         end
-        tabs[#tabs + 1] = raid.raid .. ' (' .. raid.difficulty .. ')=' .. table.concat(parts, '\n')
+        tabs[#tabs + 1] = { name = raid.raid .. ' (' .. raid.difficulty .. ')', body = table.concat(parts, '\n') }
     end
-    return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|') .. '\n')
+    return T.tabs(frame, { tabs = tabs })
 end
 
 return module

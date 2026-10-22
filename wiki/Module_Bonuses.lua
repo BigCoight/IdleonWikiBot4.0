@@ -693,7 +693,7 @@ function p.bonus(frame)
 end
 
 
---- A skill page's Bonuses tabber in one call, for Template:Skillingbonus. The
+--- A skill page's Bonuses tabs in one call, for Template:Skillingbonus. The
 --- lists each tab shows are the {{BonusModifiers}} calls written on the
 --- Skillingbonus subpages (/<Skill>, /General, /<Stat>, and any subpage they
 --- include), read here and drawn in Lua: drawn through nested templates, each
@@ -800,14 +800,14 @@ function p.skilling(frame)
     -- A tab whose lists all drew nothing is left out.
     local tabs = {}
     local function tab(name, text)
-        if mw.text.trim(text) ~= '' then tabs[#tabs + 1] = name .. '=\n' .. text end
+        if mw.text.trim(text) ~= '' then tabs[#tabs + 1] = { name = name, body = text } end
     end
     tab(page .. ' Specific', specific)
     tab('General Skill Boosts', lists(frame, subpage('General'), flags))
     local stat = STATS[mw.ustring.lower(mw.text.trim(args.stat or ''))]
     if stat then tab(stat, lists(frame, subpage(stat), {})) end
     if #tabs == 0 then return '' end
-    return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|\n') .. '\n')
+    return T.tabs(frame, { tabs = tabs })
 end
 
 return p

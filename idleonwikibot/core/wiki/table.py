@@ -34,7 +34,7 @@ class Group:
 
 @dataclass(frozen=True, slots=True)
 class Tabs:
-    """One table per value of ``field``, in a tabber: each tab titled by ``title``
+    """One table per value of ``field``, as tabs: each tab titled by ``title``
     (``{value}`` the value, ``{field}`` a field of the tab's first row)."""
 
     field: str
@@ -202,7 +202,7 @@ class Table:
             given the rows that returns them.
         last_row: A row under the data rows written from a note's argument
             (``Noted("display", row="after")``), where the note sets it.
-        tabs, sections: One table per value of a field, in a tabber or under
+        tabs, sections: One table per value of a field, as tabs or under
             headings (``Tabs``, ``Sections``): one call, several tables.
         template: Each row drawn as a call of this template (an infobox), its
             columns the named arguments by id, in place of a table.
