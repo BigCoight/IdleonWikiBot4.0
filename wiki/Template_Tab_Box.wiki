@@ -19,5 +19,5 @@ Opens a set of tabs and draws its strip: one panel shown at a time. Start each t
 ; 1, 2, ... : the tabs' names, in order.
 ; id1, id2, ... : a tab's anchor where its name is already one on the page; give its {{tl|Tab Box/Tab}} the same <code>id</code>.
 
-A link to a tab is its name: <code><nowiki>[[Protectors Pride#Totals]]</nowiki></code> opens the Totals tab. The browser's find (Ctrl+F) reaches a closed tab and opens it, and '''Show all''' stacks every set of tabs on the page as sections; without the script every panel shows, one under another under its name. Drawn by [[Module:GameTable]] (<code>tabBox</code>), the same markup as a module's <code>T.tabs</code>; see [[Module:GameTable/doc#Drawing tabs yourself]].
+A link to a tab is its name: <code><nowiki>[[Protectors Pride#Totals]]</nowiki></code> opens the Totals tab. The browser's find (Ctrl+F) reaches a closed tab and opens it, and '''Show all''' on a set stacks that set's panels as sections (each set on a page is its own); without the script every panel shows, one under another under its name. Drawn by [[Module:GameTable]] (<code>tabBox</code>), the same markup as a module's <code>T.tabs</code>; see [[Module:GameTable/doc#Drawing tabs yourself]].
 </noinclude>

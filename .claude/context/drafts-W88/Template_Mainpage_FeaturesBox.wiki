@@ -1,3 +1,4 @@
+<div class="mainpage-tabs">
 {{Tab Box|General|World 1|World 2|World 3|World 4|World 5|World 6|World 7}}
 {{Tab Box/Tab|General}}
   <div class="mainpage-container" style="overflow: hidden;">
@@ -79,3 +80,4 @@
     </div>
   </div>
 {{Tab Box/End}}
+</div>

@@ -10,31 +10,11 @@
  *    scrolls to it, unfolding a section box around it;
  *  - a link in the old tab form (Pets#tabber-Legacy, Pets#tabber-tabpanel-Legacy-0)
  *    opens the tab of that name, spelling and case aside;
- *  - "Show all" stacks every strip's panels on the page, and the choice is kept
- *    in the reader's browser (localStorage) for the next page.
+ *  - "Show all" on a strip stacks that set's panels, and "Show as tabs" puts
+ *    them back; each set on a page is its own.
  */
 ( function () {
 	'use strict';
-
-	var KEY = 'gt-tabs-all';
-
-	function stackedByReader() {
-		try {
-			return window.localStorage.getItem( KEY ) === '1';
-		} catch ( e ) {
-			return false;
-		}
-	}
-
-	function keep( all ) {
-		try {
-			if ( all ) {
-				window.localStorage.setItem( KEY, '1' );
-			} else {
-				window.localStorage.removeItem( KEY );
-			}
-		} catch ( e ) {}
-	}
 
 	function panelsOf( box ) {
 		return Array.prototype.filter.call( box.children, function ( one ) {
@@ -75,13 +55,6 @@
 		}
 	}
 
-	function stackEvery( all ) {
-		keep( all );
-		document.querySelectorAll( '.gt-tabs[data-gt-open]' ).forEach( function ( box ) {
-			stack( box, all );
-		} );
-	}
-
 	function setUp( box ) {
 		var panels = panelsOf( box );
 		if ( box.hasAttribute( 'data-gt-open' ) || panels.length === 0 ) {
@@ -98,13 +71,13 @@
 				open( box, tab.getAttribute( 'data-gt-tab' ) );
 				history.replaceState( null, '', '#' + tab.getAttribute( 'data-gt-tab' ) );
 			} else if ( event.target.closest( '.gt-tabs-all' ) && event.target.closest( '.gt-tabs' ) === box ) {
-				stackEvery( box.classList.contains( 'gt-tabs-on' ) );
+				stack( box, box.classList.contains( 'gt-tabs-on' ) );
 			}
 		} );
 		stripOf( box ).querySelector( '.gt-tabs-all' ).addEventListener( 'keydown', function ( event ) {
 			if ( event.key === 'Enter' || event.key === ' ' ) {
 				event.preventDefault();
-				stackEvery( box.classList.contains( 'gt-tabs-on' ) );
+				stack( box, box.classList.contains( 'gt-tabs-on' ) );
 			}
 		} );
 		panels.forEach( function ( panel ) {
@@ -112,7 +85,7 @@
 				open( box, panel.id );
 			} );
 		} );
-		stack( box, stackedByReader() );
+		stack( box, false );
 	}
 
 	// A tab's name as a key: case, spaces, hyphens and underscores do not count.

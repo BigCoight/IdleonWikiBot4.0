@@ -1231,7 +1231,7 @@ local TABS_CATEGORY = '[[Category:Pages with GameTable tabs]]'
 --- Every panel is in the page under its own name. Without the script the
 --- panels read as sections one under another and the strip as links to them;
 --- with it, a hidden panel is still reached by the browser's find, a link to
---- its id opens it, and "Show all" stacks the panels again.
+--- its id opens it, and "Show all" stacks the set's panels again.
 local function tabId(tab)
     return tab.id or mw.uri.anchorEncode(tab.name)
 end
