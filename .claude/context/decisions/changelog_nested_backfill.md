@@ -44,3 +44,26 @@ Where every key of both builds is a position, rows are paired by content (`core/
 ## 9. Curves, growths and ranges are compared whole
 
 A model that is one value declares `Meta.whole`, and its sentence is in `core/diff/subjects.SAID`; a test holds the two to each other and fails on a model named `…Curve`, `…Scaling`, `…Range` or `…Growth` without the flag. `LevelCurve` reads in the per-level notation (`{2 per level}`, `{60 × level ÷ (100 + level)}`). `TomeScaling` (an enum) and `UnknownFormula` (an exception) are already one value or none; `BonusCurved` is a row's mixin, not a value.
+
+## 10. The backfill covers `archive/` only
+
+Every consecutive pair of `archive/`'s 57 builds (1.00a … 1.24), and 1.00 against O2.35 (§5). The wiki's 0.1.x labels (103 subpages) and its 1.50 … 2.41 labels (499 subpages) keep their old pages and are listed for the maintainer; nothing is parsed from them (the maintainer, 2026-10-22).
+
+- **Why**: `archive-old/` is local only and untested; its dated captures match no wiki label except by date, and the 0.1.x labels match no capture.
+
+## 11. One rule hides internal fields; a model holding one confirms it
+
+A changelog row shows player-facing fields only. One rule in `core/diff/presentation.py` hides a field by the kind its name states (index, position, id, internal name, slot, order, source, origin, route, reference, and `_id`/`_index` endings). A published model holding a field the rule names confirms it: `Meta.hide` keeps it hidden, `Meta.show` shows it (`TomeLineRepo.key_quantity` is a quantity). A test fails on a published model holding such a field it has not confirmed (the maintainer, 2026-10-22).
+
+- Measured on `main` 9aeaa8be: 465 published models, 2,924 fields; 448 models declared nothing; 306 fields in 247 models carry an internal kind's name (`index` 111, `position` 24, `id` 17, `internal_name` 17).
+- **Why**: a name alone misreads some fields, and a declaration on every model of 465 decides 218 that hold nothing to decide.
+
+## 12. The re-derivation cache is keyed by the code that derives
+
+A re-derived capture is served only while a fingerprint of the deriving code (models, repositories, facts, extract) equals the one recorded beside it, as well as the format and renderer versions. Each capture is derived once for the backfill, and a later code change re-derives what it reaches (the maintainer, 2026-10-22).
+
+- **Why**: keyed by the format and renderer alone, `wiki-changes 1.22 1.23` without `--rebuild` served a capture built by older models (198 tables against 45). `--rebuild` on every pair derives 112 captures where 57 suffice.
+
+## 13. Old subpages are listed for deletion
+
+Once a build's nested page is live, `Changelog/<build>`'s per-repository subpages are listed for the maintainer to delete, each whose last editor is not the bot marked. No link is re-pointed: nothing outside `Changelog/` links to them (measured 2026-10-22: 0 of 861) (the maintainer, 2026-10-22).
