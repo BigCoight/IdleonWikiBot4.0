@@ -1,10 +1,11 @@
 """``Module:Arcade/data.json``: the arcade's gold ball shop and its buckets.
 
-The buckets are `ArcadeRewardRepo`'s rewards per tier (amount and chance, as
-the bucket's panel shows them) with what each hands out from
-`ArcadeGrantFacts`: its items, each with its share of the reward where the code
-picks one of several, or the kind of grant (portal, account slot, currency,
-gems, money, a picture placed on the board).
+The buckets are `ArcadeBucketDrawRepo`'s rewards per tier, each at the chance
+the bucket's code draws it (``panelNote`` where the bucket's panel says
+otherwise or omits it), named from ``arcade_buckets.toml``, with what each
+hands out from `ArcadeGrantFacts`: its items, each with its share of the
+reward where the code picks one of several, or the kind of grant (portal,
+account slot, currency, gems, money, a picture placed on the board).
 
 The odds (`ArcadeOddsRepo`) are each reward's expected count per ball
 launched, the balls its portals and the jackpot drop included, from the ball's
@@ -20,6 +21,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.effect_notes import panel_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
@@ -32,10 +34,13 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     STAMP,
 )
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.arcade.arcade_bucket_draw_repo import (
+    ArcadeBucketDrawRepo,
+    panel_rounds_to,
+)
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_level_step_repo import ArcadeLevelStepRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
-from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.overrides import load
@@ -232,15 +237,21 @@ def _grant(source: Source, reward_id: str, chance: float) -> dict[str, Any]:
 
 
 def arcade_buckets(source: Source) -> list[dict[str, Any]]:
-    """Each bucket's rewards, in the panel's order."""
+    """Each bucket's rewards, in the order its code draws them."""
     tiers: dict[int, list[dict[str, Any]]] = {}
-    for one in source.repo(ArcadeRewardRepo).as_list:
-        chance = float(one.chance) / 100
-        tiers.setdefault(int(one.tier), []).append({
-            "id": str(one.id), "picture": int(str(one.id)[1:]) + 1,
-            "amount": one.amount, "chance": chance, **_grant(source, str(one.id), chance),
-        })
-    return [{"tier": tier, "rewards": rewards} for tier, rewards in sorted(tiers.items())]
+    names: dict[int, str | None] = {}
+    for one in source.repo(ArcadeBucketDrawRepo).as_list:
+        chance = float(one.chance)
+        listed = None if one.listed is None else float(one.listed)
+        row: dict[str, Any] = {
+            "id": one.reward, "picture": int(one.reward[1:]) + 1,
+            "amount": one.amount, "chance": chance, **_grant(source, one.reward, chance),
+        }
+        if listed is None or not panel_rounds_to(chance, listed, f"{listed * 100:g}"):
+            row["panelNote"] = panel_note(chance, listed)
+        tiers.setdefault(int(one.tier), []).append(row)
+        names[int(one.tier)] = one.bucket
+    return [{"tier": tier, "name": names[tier], "rewards": rewards} for tier, rewards in sorted(tiers.items())]
 
 
 def arcade_odds(source: Source) -> list[dict[str, Any]]:

@@ -26,6 +26,11 @@ kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"
 
 [[constant]]
+key = "idleonwikibot.repos.arcade.arcade_bucket_draw_repo:FIGURES"
+kind = "bot-parameter"
+note = "the decimals a draw's chance is rounded to, so a difference of two short thresholds reads as written"
+
+[[constant]]
 key = "idleonwikibot.repos.arcade.arcade_level_step_repo:FIRST"
 kind = "bot-parameter"
 note = "an argument or range the bot chooses when it runs the game's rule or samples a table"

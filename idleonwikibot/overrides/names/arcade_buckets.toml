@@ -1,0 +1,43 @@
+# The Arcade's buckets, by tier, as the wiki names them.
+#
+# WRITTEN BY CODE: no.
+#
+# WHAT THIS IS FOR. The game draws seven buckets by colour and names none of
+# them. The Arcade's bucket tables title each tab with this name, and every
+# Arcade prize's source names the bucket it falls from: "Arcade (Dementia)".
+#
+# AN ENTRY.
+#
+#   tier   the bucket, from 0 (leftmost, `ArcadeRewardPossibilities[0]`).
+#   name   what the wiki calls it.
+#
+# A tier the build has with no entry, or an entry for a tier the build lacks,
+# is a problem on `ArcadeBucketDrawRepo`.
+
+[[bucket]]
+tier = 0
+name = "White"
+
+[[bucket]]
+tier = 1
+name = "Copper"
+
+[[bucket]]
+tier = 2
+name = "Silver"
+
+[[bucket]]
+tier = 3
+name = "Gold"
+
+[[bucket]]
+tier = 4
+name = "Dementia"
+
+[[bucket]]
+tier = 5
+name = "Dreadlo"
+
+[[bucket]]
+tier = 6
+name = "Godshard (Jackpot)"

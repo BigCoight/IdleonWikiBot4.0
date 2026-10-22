@@ -256,6 +256,9 @@ def _repo() -> ItemSourceRepo:
     repo.arcade_grants = _Rows(  # type: ignore[assignment]
         {"a10": SimpleNamespace(items=[SimpleNamespace(item="Timecandy1", qty=1)])}
     )
+    repo.arcade_draws = _Rows(  # type: ignore[assignment]
+        {"1:a10": SimpleNamespace(reward="a10", bucket="Copper")}
+    )
     repo.crossover = _Rows(  # type: ignore[assignment]
         {
             "0": SimpleNamespace(
@@ -859,6 +862,8 @@ def test_the_level_up_gift_is_named_by_its_bubble_and_states_no_chance() -> None
 def test_an_arcade_reward_of_one_item_is_that_item_at_its_odds_per_ball() -> None:
     [one] = _run("_arcade")
     assert (one.kind, one.chance, one.quantity) == (SourceKind.Arcade, 0.005, 1.0)
+    # Named after its bucket, which the wiki names and the game does not.
+    assert (one.name, one.named_by) == ("Copper", SourceNamedBy.Written)
 
 
 def test_a_crossover_drop_in_a_loop_gives_the_loops_count_times_its_quantity() -> None:
