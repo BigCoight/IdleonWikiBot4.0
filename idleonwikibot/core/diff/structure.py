@@ -471,7 +471,11 @@ class _Reader:
             if wrapped is None:
                 continue
             what, held = wrapped
-            if _key(held) != _key(inner) and not (_calls(held) & _calls(inner)):
+            # A floor or a cap names a wrap only around the old expression
+            # itself; around a changed one, the term was reshaped (`1 + K / 100`
+            # became `max(1, K)`) and is read as that.
+            exact = _key(held) == _key(inner)
+            if not exact and (isinstance(outer, Call) and len(outer.args) > 1 or not _calls(held) & _calls(inner)):
                 continue
             found = (
                 self.node(a, held, where, False, sign)
@@ -842,7 +846,8 @@ def _stated(node: Node, factor: float | None) -> str:
         resolved = one.annotation
         if resolved is None:
             continue
-        text = resolved[1]
+        # The annotation ends at its argument; the annotator keeps commas out.
+        text = resolved[1].split(",")[0].strip()
         said = f'; the game\'s text: "{text}"'
         stated = _STATED_FACTOR.search(text)
         if stated is not None and factor is not None:

@@ -162,8 +162,8 @@ class NotAFragment(ValueError):
 #: `PIT O ' PAGES`; closing those is tidying the presentation, which is allowed,
 #: and is the only thing done to the game's own words. The apostrophe closes on
 #: its left only -- `PIT O' PAGES` has a space after it and the game put it
-#: there.
-_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])|(?<=\w) (?=')")
+#: there. A multiplier's `X` closes on its number: `1.20X CLASS EXP`.
+_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])|(?<=\w) (?=')|(?<=\d) (?=X\b)")
 
 
 def _tidy(text: str) -> str:
