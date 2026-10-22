@@ -105,3 +105,9 @@ A system's article draws, for each changed table, only that table's most recent 
 
 - **Why** (the maintainer): "Last update on the main page for each table then a subpage for all changes going back. Unless it's an item, then they can have the full history."
 - **NPC pages get their full History too** (the maintainer): an `npc` kind, the rows of repositories keyed by the NPC's name (`NpcRepo`), declared on those repositories. The sandbox draws Wavey Wayne and Jelly (whose page also holds Jelly Operation's History, merged).
+
+## 21. A field's label is a chip
+
+A field's label (`Unlock description`) is drawn as a small rounded chip in the skin's colours, as GameTable's card chips are, and the game's text follows in its own type, so a label never reads as game text. In `Template:History/styles.css`.
+
+- **Why** (the maintainer, on Sushi Station's Bubba Grand Salmon): make the parameter "more distinguishable that it is indeed a parameter, and not game text".
