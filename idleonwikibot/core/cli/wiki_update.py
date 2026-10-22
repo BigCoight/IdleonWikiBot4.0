@@ -314,11 +314,14 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
     readers = {one.page.title: update_checks.readers_of(wiki, one.page.title, filled.get(one.page.title, set()))
                for one in sending}
     system = set(wiki.embedded_in(NOTICE_TEMPLATE, "0"))
+    # The readers each page's changed rows reach, worked out once: rendered before the send,
+    # and the only ones purged after it.
+    reached = {one.page.title: _readers_to_check(wiki, one, readers[one.page.title], system, scan_all)
+               for one in sending}
     # Each reader rendered with the new data first: nothing is sent where a page would break.
     broken: dict[str, list[str]] = {}
     for one in sending:
-        checked = _readers_to_check(wiki, one, readers[one.page.title], system, scan_all)
-        would = update_checks.would_break(wiki, one.page, checked)
+        would = update_checks.would_break(wiki, one.page, reached[one.page.title])
         broken |= {f"{title} (with the new {one.page.title})": problems for title, problems in would.items()}
     if broken:
         print(f"STOPPED: {len(broken)} page(s) would show a new problem with the new data; nothing was sent:")
@@ -349,16 +352,16 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
             if wiki.null_edit(stored, f"Re-storing rows from {label}"):
                 print(f"    re-stored {stored}")
 
-    shown: set[str] = set()
-    for title in sent:
-        shown.update(readers[title])
-    ordered = sorted(shown)
-    purged = wiki.purge(ordered)
-    print(f"purged {purged} of {len(ordered)} articles that show these pages")
-    checked = sorted(set().union(*(set(_readers_to_check(wiki, one, readers[one.page.title], system, scan_all))
-                                   for one in sending)))
+    # Only the pages the changed rows reach are purged. Saving a data page already makes the wiki
+    # re-render every page that reads it, in its own time; purging all of them at once (thousands for
+    # Module:ItemSource/data.json) re-renders the wiki in one burst and pins its server.
+    shown = sorted(set().union(*(set(readers[title]) for title in sent)))
+    checked = sorted(set().union(*(set(reached[title]) for title in sent)))
+    purged = wiki.purge(checked)
+    print(f"purged {purged} of the {len(checked)} articles the changed rows reach "
+          f"({len(shown)} read these pages; the wiki refreshes the rest itself)")
     bad = update_checks.scan(wiki, checked)
-    print(f"parsed {len(checked)} of {len(ordered)}; {len(bad)} with a problem")
+    print(f"parsed {len(checked)} of {len(shown)}; {len(bad)} with a problem")
     for title, found in bad.items():
         print(f"  {title}: {', '.join(found)}")
     return 1 if bad else 0
