@@ -49,6 +49,10 @@ The maintainer, 2026-10-22, after the 1.24 update day: "one command that gets th
 - `latest/` is refreshed only when the capture and the export are clean. A run with anything held says so and leaves `latest/` as it was, so its git history never records a half-read build as the patch.
 - After the fix merges, running the command again re-runs only the facts and every step after them; the fetch, archive and extraction are skipped.
 
+## A new event is named on the day
+
+A new event's tables stay empty until `overrides/wiki/event_editions.toml` files its server key under an edition (Halloween 2026, `SpoopyYes`, was added by hand on the 1.24 update day; without it the Event Pets row for Pipsqueak was dropped with only a problem line). The run's summary lists, at the top, every server key or event pet gamble with no edition, with the patch notes' name for it where they give one, so the entry is written before any send.
+
 ## Open questions (ask, shown on 1.24)
 
 - The command's name.

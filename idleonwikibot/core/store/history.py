@@ -147,7 +147,17 @@ def _expanded(before: dict[str, Any], value: dict[str, Any]) -> dict[str, Any]:
 
 
 def record(entry: VersionEntry, key: str, value: Any) -> dict[str, Any]:
-    """One capture's record: who it is, when it was published, and its value."""
+    """One capture's record: who it is, when it was published, and its value.
+
+    Raises:
+        ValueError: If the capture has no version name, only its hash: a record filed
+            under a hash belongs to no build, and every history read by build skips it.
+    """
+    if not entry.label or entry.sha256.startswith(entry.label):
+        raise ValueError(
+            f"capture {entry.sha256[:12]} has no version name in overrides/archive/versions.toml; "
+            "name it before its history is filed"
+        )
     when = published(entry)
     return {
         "build": entry.label,

@@ -264,7 +264,34 @@ def test_a_period_is_dated_on_us_pacific_time() -> None:
 
     from idleonwikibot.core.store.published import pacific_day as _day
 
-    assert _day(datetime(2026, 10, 22, 3, 19, tzinfo=UTC)) == "2026-10-21"  # daylight time, UTC-7
+    assert (
+        _day(datetime(2026, 10, 22, 3, 19, tzinfo=UTC)) == "2026-10-21"
+    )  # daylight time, UTC-7
     assert _day(datetime(2026, 10, 16, 17, 6, tzinfo=UTC)) == "2026-10-16"
-    assert _day(datetime(2026, 12, 1, 7, 59, tzinfo=UTC)) == "2026-11-30"  # standard time, UTC-8
+    assert (
+        _day(datetime(2026, 12, 1, 7, 59, tzinfo=UTC)) == "2026-11-30"
+    )  # standard time, UTC-8
     assert _day(datetime(2026, 12, 1, 8, 0, tzinfo=UTC)) == "2026-12-01"
+
+
+def test_a_capture_named_only_by_its_hash_files_no_history() -> None:
+    import pytest
+
+    from idleonwikibot.core.store import history
+    from idleonwikibot.core.store.entry import VersionEntry
+
+    named = VersionEntry(
+        sha256="6a2fb3bbae93" + "0" * 52,
+        captured="2026-10-22 00:00:00",
+        directory="6a2fb3bbae93",
+        label="1.24",
+    )
+    assert history.record(named, "value", 1)["build"] == "1.24"
+    unnamed = VersionEntry(
+        sha256=named.sha256,
+        captured=named.captured,
+        directory="6a2fb3bbae93",
+        label="6a2fb3bbae93",
+    )
+    with pytest.raises(ValueError):
+        history.record(unnamed, "value", 1)
