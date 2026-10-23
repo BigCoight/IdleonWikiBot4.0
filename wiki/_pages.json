@@ -1850,5 +1850,9 @@
  {
   "file": "Template_Tab_Box_End.wiki",
   "title": "Template:Tab Box/End"
+ },
+ {
+  "file": "Module_Slab.lua",
+  "title": "Module:Slab"
  }
 ]
