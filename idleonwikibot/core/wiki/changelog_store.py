@@ -50,6 +50,7 @@ from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changelog_page
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.facts.registry import absent_from
+from idleonwikibot.repos.overrides import wiki_names
 
 #: The stored change's own layout. A file written at another is compared again.
 FORMAT = 1
@@ -127,16 +128,22 @@ class _Recorded:
 
 
 class _Replayed:
-    """A :class:`Names` answering from a stored change's names, the id where it holds none."""
+    """A :class:`Names` answering from a stored change's names, the id where it holds none.
+
+    **The wiki's names are applied here, at drawing** (``item_tables.toml``'s
+    renames, as :meth:`core.wiki.source.Source.named` applies them): a page the
+    wiki renames (``Witch Hat (Halloween 2026)``) is drawn under its new title
+    without comparing a single pair again.
+    """
 
     def __init__(self, said: Mapping[str, str]) -> None:
         self.said = said
 
     def item_name(self, internal: str) -> str:
-        return self.said.get(f"item:{internal}", UNRESOLVED.item_name(internal))
+        return wiki_names().get(f"item:{internal}") or self.said.get(f"item:{internal}", UNRESOLVED.item_name(internal))
 
     def card_name(self, internal: str) -> str:
-        return self.said.get(f"card:{internal}", UNRESOLVED.card_name(internal))
+        return wiki_names().get(f"item:{internal}") or self.said.get(f"card:{internal}", UNRESOLVED.card_name(internal))
 
     def recipe_at(self, tab: int, position: int) -> str:
         return self.said.get(f"recipe:{tab}:{position}", UNRESOLVED.recipe_at(tab, position))

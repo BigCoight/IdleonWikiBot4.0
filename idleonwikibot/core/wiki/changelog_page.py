@@ -140,8 +140,11 @@ def area_text(build: str, area: str) -> str:
     return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}}}}}\n"
 
 
-def rendered_size(wiki: Wiki, build: str, data: str) -> int:
-    """The build page's post-expand bytes with ``data`` as its data page. Saves nothing."""
+def rendered_size(wiki: Wiki, build: str, data: str, area: str = "") -> int:
+    """The build page's post-expand bytes with ``data`` as its data page, or one
+    area page's where ``area`` is given. Saves nothing."""
+    if area:
+        return wiki.include_size(area_title(build, area), area_text(build, area), data_title(build), data, "json")
     return wiki.include_size(page_title(build), page_text(build), data_title(build), data, "json")
 
 

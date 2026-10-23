@@ -408,6 +408,11 @@ def _draw(
             areas = [area["name"] for area in built.page["areas"]]
             changelog_page.split(root, areas)
             print(f"  SPLIT by area: past {changelog_page.SPLIT_AT:,} bytes, drawn as {len(areas)} area pages")
+            data = path.read_text(encoding="utf-8")
+            for area in areas:
+                one = changelog_page.rendered_size(wiki, stored.new, data, area)
+                if one > changelog_page.SPLIT_AT:
+                    print(f"  AREA OVER {changelog_page.area_title(stored.new, area)}: renders {one:,} bytes")
     print(f"  compared using {stored.mode}")
     if cleared:
         print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
