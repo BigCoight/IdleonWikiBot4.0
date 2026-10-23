@@ -532,16 +532,20 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
         began = time.monotonic()
         with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
             for (old, new), error in zip(todo, pool.map(_compare_one, [(archive, old, new, args) for old, new in todo]), strict=True):
-                if error:
-                    return fail(f"{old.label} -> {new.label}: {error}")
-                print(f"{old.label} -> {new.label}: compared and stored")
+                print(f"{old.label} -> {new.label}: " + (f"FAILED {error}" if error else "compared and stored"))
         print(f"  compared {len(todo)} pair(s) in {time.monotonic() - began:.0f} s")
+    # Drawn from what is stored: a pair that failed is named and left out, and
+    # the next run compares it again.
     stored: list[changelog_store.Stored] = []
+    missing: list[str] = []
     for old, new in pairs:
         found = changelog_store.load(store_root, old.label, new.label)
         if found is None:
-            return fail(f"{old.label} -> {new.label}: no stored change after comparing")
+            missing.append(f"{old.label} -> {new.label}")
+            continue
         stored.append(found)
+    for gap in missing:
+        print(f"  NOT STORED {gap}: drawn without it; run --backfill again to compare it")
     root = None
     wiki = None if args.offline else Wiki(api_for(args.api))
     for one in stored:

@@ -30,7 +30,7 @@ re-compared with ``wiki-changes --backfill --recompare``.
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -99,21 +99,31 @@ class _Recorded:
         self.inner = inner
         self.said: dict[str, str] = {}
 
-    def _kept(self, key: str, value: str) -> str:
+    def _kept(self, key: str, ask: Callable[[], str], otherwise: Callable[[], str]) -> str:
+        # A build that cannot answer (an early-access build lacking the section
+        # a name is read from) is written with the id, as an unresolved build is.
+        try:
+            value = ask()
+        except Exception:  # noqa: BLE001 - a name is a nicety; the id stands in
+            value = otherwise()
         self.said[key] = value
         return value
 
     def item_name(self, internal: str) -> str:
-        return self._kept(f"item:{internal}", self.inner.item_name(internal))
+        return self._kept(f"item:{internal}", lambda: self.inner.item_name(internal),
+                          lambda: UNRESOLVED.item_name(internal))
 
     def card_name(self, internal: str) -> str:
-        return self._kept(f"card:{internal}", self.inner.card_name(internal))
+        return self._kept(f"card:{internal}", lambda: self.inner.card_name(internal),
+                          lambda: UNRESOLVED.card_name(internal))
 
     def recipe_at(self, tab: int, position: int) -> str:
-        return self._kept(f"recipe:{tab}:{position}", self.inner.recipe_at(tab, position))
+        return self._kept(f"recipe:{tab}:{position}", lambda: self.inner.recipe_at(tab, position),
+                          lambda: UNRESOLVED.recipe_at(tab, position))
 
     def talent_at(self, index: int) -> str:
-        return self._kept(f"talent:{index}", self.inner.talent_at(index))
+        return self._kept(f"talent:{index}", lambda: self.inner.talent_at(index),
+                          lambda: UNRESOLVED.talent_at(index))
 
 
 class _Replayed:
