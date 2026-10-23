@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import time
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from difflib import unified_diff
 from pathlib import Path
 
@@ -44,10 +45,12 @@ from idleonwikibot.core.cli.resolve import (
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import pacific_day, published
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
     needs_rederiving,
+    rederive,
     rederive_pair,
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
@@ -134,6 +137,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
             "Draw every pair's page and the History from the stored changes alone, "
             "comparing nothing: for a restructure (places, joins, labels, hidden "
             "fields, holds). Refuses a pair with no stored change."
+        ),
+    )
+    patch.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help=(
+            "With --backfill: how many builds are re-derived and pairs compared "
+            "at once. Each takes about 1.5 GB of memory."
         ),
     )
     patch.add_argument(
@@ -457,6 +469,26 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     return 0
 
 
+def _derive_one(job: tuple[Archive, VersionEntry]) -> tuple[str, str]:
+    """One capture re-derived into the cache, in a worker: its label and any error."""
+    archive, entry = job
+    try:
+        rederive(archive, entry)
+    except Exception as error:  # noqa: BLE001 - reported per build; its pair then fails on its own
+        return entry.label, f"{type(error).__name__}: {error}"
+    return entry.label, ""
+
+
+def _compare_one(job: tuple[Archive, ArchivedVersion, ArchivedVersion, argparse.Namespace]) -> str:
+    """One pair compared and stored, in a worker: an error, or nothing."""
+    archive, old, new, args = job
+    try:
+        _compare(archive, old, new, args)
+    except (ValueError, CannotRederive) as error:
+        return str(error)
+    return ""
+
+
 def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     """Every consecutive pair of the archive: compare what no stored change answers, then draw all.
 
@@ -470,25 +502,39 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     end = order.index(args.new) + 1 if args.new in order else len(order)
     pairs = list(zip(builds[start:end - 1], builds[start + 1:end], strict=True))
     store_root = changelog_store.root_of(args.exported_root)
-    stored: list[changelog_store.Stored] = []
+    todo: list[tuple[ArchivedVersion, ArchivedVersion]] = []
     for old, new in pairs:
         found = changelog_store.load(store_root, old.label, new.label)
         why = changelog_store.stale(found)
         if why is None and found is not None and not args.recompare:
-            if changelog_store.compared_by_other_code(found):
-                print(f"{old.label} -> {new.label}: stored by other code; drawn as stored (--recompare compares it again)")
-            stored.append(found)
             continue
-        why = why or "--recompare"
         if args.redraw:
-            return fail(f"{old.label} -> {new.label}: {why}; run --backfill to compare it")
-        print(f"{old.label} -> {new.label}: comparing ({why})")
+            return fail(f"{old.label} -> {new.label}: {why or '--recompare'}; run --backfill to compare it")
+        todo.append((old, new))
+    if todo:
+        print(f"{len(todo)} pair(s) to compare, {args.jobs} at a time")
+        if args.jobs > 1 and not args.at_the_time:
+            # Every capture the pairs need, derived side by side first, so the
+            # comparisons below read each from the cache.
+            wanted = {one.entry.sha256: one for pair in todo for one in pair}
+            began = time.monotonic()
+            with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+                for label, error in pool.map(_derive_one, [(one.archive or archive, one.entry) for one in wanted.values()]):
+                    print(f"  {label}: {error or 'derived'}")
+            print(f"  derived {len(wanted)} build(s) in {time.monotonic() - began:.0f} s")
         began = time.monotonic()
-        try:
-            stored.append(_compare(archive, old, new, args))
-        except (ValueError, CannotRederive) as error:
-            return fail(f"{old.label} -> {new.label}: {error}")
-        print(f"  compared and stored in {time.monotonic() - began:.0f} s")
+        with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+            for (old, new), error in zip(todo, pool.map(_compare_one, [(archive, old, new, args) for old, new in todo]), strict=True):
+                if error:
+                    return fail(f"{old.label} -> {new.label}: {error}")
+                print(f"{old.label} -> {new.label}: compared and stored")
+        print(f"  compared {len(todo)} pair(s) in {time.monotonic() - began:.0f} s")
+    stored: list[changelog_store.Stored] = []
+    for old, new in pairs:
+        found = changelog_store.load(store_root, old.label, new.label)
+        if found is None:
+            return fail(f"{old.label} -> {new.label}: no stored change after comparing")
+        stored.append(found)
     root = None
     wiki = None if args.offline else Wiki(api_for(args.api))
     for one in stored:

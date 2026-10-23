@@ -158,7 +158,12 @@ def export_all(
         for name in names:
             found = store.resolve(name)
             if found is not None:
-                results[name] = store.restore(name, found, root)
+                try:
+                    results[name] = store.restore(name, found, root)
+                except OSError:
+                    # Removed under us by another export keeping its last few
+                    # entries: built instead.
+                    continue
                 summary.reused.append(name)
 
     def done(name: str) -> None:

@@ -17,6 +17,7 @@ it builds, writes and checks.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any
@@ -65,7 +66,10 @@ class ExportCache:
         """The stored exports of ``name``, newest first, each with the folder it is in."""
         if name not in self._entries:
             found: list[tuple[Path, dict[str, Any]]] = []
-            folders = [one for one in (self.root / name).glob("*") if (one / ENTRY).is_file()]
+            folders = [
+                one for one in (self.root / name).glob("*")
+                if (one / ENTRY).is_file() and not one.name.endswith(".new")
+            ]
             for folder in sorted(folders, key=lambda one: (one / ENTRY).stat().st_mtime_ns, reverse=True):
                 try:
                     held = json.loads((folder / ENTRY).read_text(encoding="utf-8"))
@@ -173,7 +177,9 @@ class ExportCache:
         # their export path: that path is already long, and the cache sits
         # inside another tree, so a mirrored layout runs past Windows' limit.
         folder = self.root / result.name / key[:12]
-        building = folder.with_name(f"{key[:12]}.new")
+        # Named for this process: several exports (builds re-derived side by
+        # side) may store the same entry at once.
+        building = folder.with_name(f"{key[:12]}.{os.getpid()}.new")
         shutil.rmtree(building, ignore_errors=True)
         building.mkdir(parents=True, exist_ok=True)
         for number, relative in enumerate(result.files):
@@ -197,7 +203,14 @@ class ExportCache:
             encoding="utf-8",
         )
         shutil.rmtree(folder, ignore_errors=True)
-        building.rename(folder)
+        try:
+            building.rename(folder)
+        except OSError:
+            # Another process stored the same entry first; the key names its
+            # content, so that one is this one.
+            shutil.rmtree(building, ignore_errors=True)
+            if not folder.is_dir():
+                raise
         self._entries.pop(result.name, None)
         for old, _ in self.candidates(result.name)[KEPT:]:
             shutil.rmtree(old, ignore_errors=True)
