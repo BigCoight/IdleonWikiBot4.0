@@ -19,7 +19,8 @@ The server moved to season 6 at about 21:13 UTC (`tournament-history.jsonl` day 
 
 ## The work
 
-- **One reading.** The season, raid titles, contents and odds of a build come from the newest reading of the snapshot and the tournament record, the same moment; never mixed.
+- **One reading, the GitHub Action's record first.** The season, raid titles, contents and odds of a build come from one reading: the newest of the hand-taken snapshot (`server fetch`) and the tournament record the Action appends every 6 hours (`.github/workflows/tournament-record.yml`, `server record`, `archive-server/tournament-history.jsonl`, which carries `season`, `eos`, `rr`, `rl`). Usually the Action's is newest, so a season change needs no hand snapshot. Never mixed.
+- **The Raid column of the changes table** carries each row's raid name again (the send of 2026-10-24 dropped it: `raid goes from a value to none`).
 - **Seasons append.** A season number not yet seen adds its row; a past season's row, raids and odds are never rewritten. The Raids by Season table keeps each season's raids as recorded.
 - **A refusal before a send.** Data whose raid titles name other raids than the odds is refused, with both readings named.
 - **`test_declared_subjects[Tournament]`** fails on main: `seasons.start` and the raid first-place fields are empty. Fix the cause.
