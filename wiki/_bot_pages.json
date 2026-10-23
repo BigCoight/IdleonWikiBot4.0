@@ -4704,6 +4704,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Farming/sandbox",
+  "revid": 105890,
+  "summary": "Sandbox copy: what an Organic Label does, from the game",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Forging/doc",
   "revid": 103498,
   "summary": "What this module is, and where its help is",
@@ -5988,6 +5994,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Slab",
+  "revid": 105888,
+  "summary": "Slab: tabs drawn from the count of items the Slab lists",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Sneaking/doc",
   "revid": 103669,
   "summary": "What this module is, and where its help is",
@@ -6345,6 +6357,12 @@
   "title": "Template:Skillingbonus/sandbox",
   "revid": 103811,
   "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Slab/styles.css",
+  "revid": 105906,
+  "summary": "Slab: the grid cells' styles, one class per part",
   "how": "created by the bot"
  },
  {
@@ -7581,6 +7599,48 @@
   "title": "User:BigCoight/sandbox/Update Schedule",
   "revid": 104911,
   "summary": "Update Schedule draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Changes",
+  "revid": 105900,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Farming",
+  "revid": 105897,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Glimbo's Swap Meet",
+  "revid": 105899,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Research",
+  "revid": 105895,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Royal Guardian",
+  "revid": 105896,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/The Slab",
+  "revid": 105894,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Upgrade Vault",
+  "revid": 105898,
+  "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
   "how": "created by the bot"
  },
  {

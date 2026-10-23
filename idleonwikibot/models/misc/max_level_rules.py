@@ -58,6 +58,18 @@ class VaultMax(Model):
     least: int
 
 
+
+class VaultMost(Model):
+    """The levels an Event Shop item adds to the vault upgrades a list names: see
+    ``facts/misc/max_level_rules.py``'s ``VAULT_MOST_RULE``."""
+
+    #: The index of ``CustomLists.Research`` listing the upgrades it reaches.
+    list: int
+    #: Levels for each of the item owned.
+    adds: int
+    #: The Event Shop item.
+    shop: int
+
 class TowerMax(Model):
     """A Construction tower base max and what raises it: see ``facts/misc/max_level_rules.py``."""
 

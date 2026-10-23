@@ -75,6 +75,29 @@ layout.upgrades = {
             under = {
                 { kind = 'plain', field = 'extras', small = true },
                 { kind = 'amount', field = 'max_level', before = "'''Max Level:''' ", empty = "'''Max Level:''' no cap" },
+                {
+                    kind = 'list',
+                    field = 'raised_by',
+                    sep = ' · ',
+                    before = "'''Max Level raised by:''' ",
+                    each = {
+                        kind = 'link',
+                        field = 'name',
+                        to = { field = 'page' },
+                        ['then'] = {
+                            { kind = 'amount', field = 'adds', before = ' +' },
+                            { kind = 'plain', field = 'per', before = ' a ' },
+                            {
+                                kind = 'list',
+                                field = 'with',
+                                sep = ' and ',
+                                before = ' (more with ',
+                                after = ')',
+                                each = { kind = 'link', field = 'name', to = { field = 'page' } },
+                            },
+                        },
+                    },
+                },
             },
         },
         {
@@ -127,6 +150,7 @@ layout.upgrades = {
 
 layout.glimbo = {
     caption = "Glimbo's Swap Meet",
+    placeholder = 'Trades',
     columns = {
         {
             kind = 'template',
@@ -145,6 +169,22 @@ layout.glimbo = {
             template = 'Icons',
             args = { 'Upgrade Vault {vault}' },
             named = { text = '{vault}' },
+        },
+        {
+            kind = 'costs',
+            head = 'Trade Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            format = 'game',
+            note = 'Before discounts.',
+            lines = { { 'Next Trade', 'next' }, { 'Spent', 'spent' } },
+            today = {
+                kind = 'number',
+                field = 'cost_growth',
+                before = "'''Cost Growth:''' ",
+                after = 'x a trade',
+                format = '%.10g',
+            },
         },
         {
             kind = 'plain',

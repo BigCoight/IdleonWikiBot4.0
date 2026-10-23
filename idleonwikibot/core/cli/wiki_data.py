@@ -234,5 +234,8 @@ def report_run(run: Run, with_facts: bool = True) -> None:
         print(f"{len(run.left_alone)} pages left alone: nothing they read changed")
     for title, error in run.built.refused.items():
         print(f"  REFUSED {title}: {error}")
+    for title, lines in run.built.misnamed.items():
+        for line in lines:
+            print(f"  MISNAMED ITEM {title}: {line}")
     for title, facts in run.built.broken.items() if with_facts else []:
         print(f"  FACT MISSING {title}: {', '.join(facts)}")
