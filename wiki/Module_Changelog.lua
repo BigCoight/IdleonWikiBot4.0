@@ -520,19 +520,26 @@ end
 -- A year page's box of build links, in Template:DetChangeLinksBox's look:
 -- {{#invoke:Changelog|links|year=2025}} lists every build published that year (its
 -- Steam date); {{#invoke:Changelog|links|1.05}} lists 1.05 and every build after it,
--- {{#invoke:Changelog|links|1.00|1.04c}} a closed range.
+-- {{#invoke:Changelog|links|1.00|1.04c}} a closed range. ``also=1.50,1.51`` lists
+-- the wiki's own pages for builds no capture holds, ahead of the rest.
 function p.links(frame)
 	local year = mw.text.trim(frame.args.year or '')
-	local found
+	local found = {}
+	for label in mw.text.gsplit(mw.text.trim(frame.args.also or ''), ',', true) do
+		if mw.text.trim(label) ~= '' then
+			table.insert(found, { build = mw.text.trim(label) })
+		end
+	end
 	if year ~= '' then
-		found = {}
 		for _, one in ipairs(listed()) do
 			if one.date and one.date:sub(1, 4) == year then
 				table.insert(found, one)
 			end
 		end
 	else
-		found = between(mw.text.trim(frame.args[1] or ''), mw.text.trim(frame.args[2] or ''))
+		for _, one in ipairs(between(mw.text.trim(frame.args[1] or ''), mw.text.trim(frame.args[2] or ''))) do
+			table.insert(found, one)
+		end
 	end
 	local out = { '{{ChangelogHeader}}\n<div class="GenericFlex">' }
 	if #found > 0 then
@@ -560,7 +567,7 @@ end
 function p.index(frame)
 	local builds = listed()
 	local out = { '{| class="wikitable sortable"\n! Build !! Published !! Compared with !! New !! Changed !! Removed !! Tables' }
-	for at = #builds, 1, -1 do
+	for at = count(builds), 1, -1 do
 		local one = builds[at]
 		local name = '[[Changelog/' .. one.build .. '|' .. one.build .. ']]'
 		if one.areas then
