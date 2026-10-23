@@ -96,6 +96,7 @@ open questions before writing code.
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | W89 | [Killroy's Slaughterhouse tables from game data](tasks/W89-killroys-slaughterhouse-tables-from-game-data.md) | [dispatch](prompts/W89-killroys-slaughterhouse-tables-from-game-data.md) | **Sonnet 5.5** | **high** | M | ✅ **Ready.** Issue #2: every table on Killroy's Slaughterhouse from the repositories through a module, W86's notes kept | `Module:Killroy`, Killroy repositories, the article |
+| W96 | [Tournament: one reading per build, past seasons kept](tasks/W96-tournament-reads-one-reading-and-keeps-past-seasons.md) | [dispatch](prompts/W96-tournament-reads-one-reading-and-keeps-past-seasons.md) | **Sonnet 5.5** | **high** | M | ✅ **Ready.** Season, raid titles, contents and odds from one reading; a new season appends; a mismatch refuses the send; the Tournament subject test fixed | `subjects/tournament.py`, server repositories |
 | W94 | [The game's logic on the wiki, named, by system, with its changes](tasks/W94-the-games-logic-on-the-wiki.md) | [dispatch](prompts/W94-the-games-logic-on-the-wiki.md) | **Opus** | **high** | L | ✅ **Ready.** For power users: every rule behind a game value named (from game text, readers, then a checked override), put in its system, on `Logic/<System>` pages with its History per build; the changelog links them | logic export, new subject modules and data pages, `logic_ids.toml`, History |
 
 
