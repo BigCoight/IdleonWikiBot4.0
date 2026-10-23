@@ -1,0 +1,2166 @@
+{
+ "taken": "2026-10-22T04:26:51Z",
+ "bundle": "6a2fb3bbae934929de0efcd884689c368424e6398eee6409d764834402a3e1bb",
+ "firebase": "bb2308efbf01",
+ "documents": {
+  "_TOURNAMENT/_TOURNAMENT": {
+   "status": 200,
+   "document": {
+    "name": "projects/idlemmo/databases/(default)/documents/_TOURNAMENT/_TOURNAMENT",
+    "fields": {
+     "RL": {
+      "arrayValue": {
+       "values": [
+        {
+         "stringValue": "45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0"
+        },
+        {
+         "stringValue": "45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,0;45,1;45,1;45,1;45,1;45,1;45,1;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,0;39,1;39,1;39,1;39,1;39,1;37,1;37,1;37,1"
+        },
+        {
+         "stringValue": "45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;45,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;39,1;37,1;37,1;37,1;37,1;37,1;37,1;37,1;37,1;37,1;37,1;37,1;178,1"
+        }
+       ]
+      }
+     },
+     "B": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "3300"
+        },
+        {
+         "integerValue": "600"
+        },
+        {
+         "integerValue": "150"
+        },
+        {
+         "integerValue": "350"
+        },
+        {
+         "integerValue": "550"
+        }
+       ]
+      }
+     },
+     "RC": {
+      "booleanValue": false
+     },
+     "RR": {
+      "arrayValue": {
+       "values": [
+        {
+         "stringValue": "45,1000000"
+        },
+        {
+         "stringValue": "45,1000000;37,1000000"
+        },
+        {
+         "stringValue": "45,1000000;37,1000000;178,1000000"
+        }
+       ]
+      }
+     },
+     "R": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "0"
+        },
+        {
+         "integerValue": "999"
+        },
+        {
+         "integerValue": "9999"
+        }
+       ]
+      }
+     },
+     "LA": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "3800"
+        },
+        {
+         "integerValue": "1200"
+        },
+        {
+         "integerValue": "1500"
+        },
+        {
+         "integerValue": "2500"
+        },
+        {
+         "integerValue": "2500"
+        }
+       ]
+      }
+     },
+     "I": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "43"
+        },
+        {
+         "integerValue": "21"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "19"
+        }
+       ]
+      }
+     },
+     "T": {
+      "integerValue": "246"
+     },
+     "RD": {
+      "integerValue": "123"
+     },
+     "LB": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "3800"
+        },
+        {
+         "integerValue": "1200"
+        },
+        {
+         "integerValue": "1500"
+        },
+        {
+         "integerValue": "2500"
+        },
+        {
+         "integerValue": "2500"
+        }
+       ]
+      }
+     },
+     "Rbg": {
+      "integerValue": "2"
+     },
+     "P": {
+      "arrayValue": {
+       "values": [
+        {
+         "stringValue": "175"
+        },
+        {
+         "stringValue": "175,176"
+        },
+        {
+         "stringValue": "175,176,177"
+        }
+       ]
+      }
+     },
+     "LI": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "21"
+        },
+        {
+         "integerValue": "109"
+        },
+        {
+         "integerValue": "170"
+        }
+       ]
+      }
+     },
+     "A": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "3300"
+        },
+        {
+         "integerValue": "600"
+        },
+        {
+         "integerValue": "150"
+        },
+        {
+         "integerValue": "315"
+        },
+        {
+         "integerValue": "550"
+        }
+       ]
+      }
+     },
+     "S": {
+      "integerValue": "246"
+     },
+     "C": {
+      "booleanValue": false
+     }
+    },
+    "createTime": "2026-02-05T02:53:17.741856Z",
+    "updateTime": "2026-10-22T03:13:36.555717Z"
+   }
+  },
+  "_vars/_vars": {
+   "status": 200,
+   "document": {
+    "name": "projects/idlemmo/databases/(default)/documents/_vars/_vars",
+    "fields": {
+     "A_empoExpon": {
+      "doubleValue": 2.52
+     },
+     "tgt_req": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "0"
+        },
+        {
+         "integerValue": "150"
+        },
+        {
+         "integerValue": "300"
+        },
+        {
+         "integerValue": "400"
+        },
+        {
+         "integerValue": "500"
+        },
+        {
+         "integerValue": "600"
+        },
+        {
+         "integerValue": "700"
+        },
+        {
+         "integerValue": "99999"
+        }
+       ]
+      }
+     },
+     "WhateverKeyYouWant": {
+      "stringValue": "test"
+     },
+     "TomeOn": {
+      "integerValue": "1"
+     },
+     "votePercent2": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "30"
+        },
+        {
+         "integerValue": "29"
+        },
+        {
+         "integerValue": "41"
+        }
+       ]
+      }
+     },
+     "HappyHours": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "10000"
+        },
+        {
+         "integerValue": "40000"
+        },
+        {
+         "integerValue": "80000"
+        },
+        {
+         "integerValue": "120000"
+        },
+        {
+         "integerValue": "160000"
+        },
+        {
+         "integerValue": "185000"
+        },
+        {
+         "integerValue": "210000"
+        },
+        {
+         "integerValue": "240000"
+        },
+        {
+         "integerValue": "260000"
+        },
+        {
+         "integerValue": "280000"
+        },
+        {
+         "integerValue": "310000"
+        },
+        {
+         "integerValue": "330000"
+        },
+        {
+         "integerValue": "350000"
+        },
+        {
+         "integerValue": "420000"
+        },
+        {
+         "integerValue": "530000"
+        },
+        {
+         "integerValue": "580000"
+        },
+        {
+         "integerValue": "601100"
+        }
+       ]
+      }
+     },
+     "Dungeon1_time": {
+      "integerValue": "300"
+     },
+     "A_divArc": {
+      "stringValue": "zyz2qXFREE HXCKSFREE MODSFREE MXDS HCKS 4 U ACKS 4 U HAX 4 U BUY HXX BUY NOW BUY ON WEB"
+     },
+     "RandEvntWorld": {
+      "integerValue": "5"
+     },
+     "A_ResXP": {
+      "doubleValue": 1.01
+     },
+     "EventOddz": {
+      "integerValue": "25"
+     },
+     "hr_w": {
+      "arrayValue": {
+       "values": [
+        {
+         "stringValue": "Thanks_for_playing,11"
+        },
+        {
+         "stringValue": "See_u_next_event,11"
+        }
+       ]
+      }
+     },
+     "voteCategories": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "23"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "20"
+        },
+        {
+         "integerValue": "21"
+        }
+       ]
+      }
+     },
+     "DivCostAfter3": {
+      "integerValue": "40"
+     },
+     "tgt_RPid": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "1"
+        },
+        {
+         "integerValue": "0"
+        }
+       ]
+      }
+     },
+     "SteamEvent": {
+      "integerValue": "0"
+     },
+     "A_MineHP": {
+      "doubleValue": 1.01
+     },
+     "ArcGballPCT": {
+      "integerValue": "0"
+     },
+     "LtdShopNum": {
+      "integerValue": "32"
+     },
+     "Dungeon_CredMulti": {
+      "doubleValue": 3.2
+     },
+     "EventFun": {
+      "stringValue": "101,7,7,400,1,1"
+     },
+     "GuildRank": {
+      "arrayValue": {
+       "values": [
+        {
+         "stringValue": "1,Highscores_are,999999"
+        },
+        {
+         "stringValue": "1,Currently_Retired,999999"
+        },
+        {
+         "stringValue": "1,Congrats_to_all,999999"
+        },
+        {
+         "stringValue": "1,previous_guilds,999999"
+        },
+        {
+         "stringValue": "1,that_were_top_5,999999"
+        }
+       ]
+      }
+     },
+     "0TwitchLiveDrops": {
+      "integerValue": "0"
+     },
+     "StarterBundleReset": {
+      "integerValue": "47"
+     },
+     "GemPopupLvREQ": {
+      "integerValue": "31"
+     },
+     "ArcadeBonuses": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "73"
+        },
+        {
+         "integerValue": "71"
+        },
+        {
+         "integerValue": "25"
+        },
+        {
+         "integerValue": "39"
+        },
+        {
+         "integerValue": "60"
+        },
+        {
+         "integerValue": "32"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "61"
+        }
+       ]
+      }
+     },
+     "OfferBunC": {
+      "integerValue": "1"
+     },
+     "GemPM_x": {
+      "integerValue": "1"
+     },
+     "EventTimerBypass": {
+      "integerValue": "0"
+     },
+     "Dungeon_FlurboMulti": {
+      "doubleValue": 1.25
+     },
+     "RateAgain": {
+      "integerValue": "52"
+     },
+     "A_friendBons": {
+      "stringValue": "0,1,2,3,4,5"
+     },
+     "PCpurchases": {
+      "integerValue": "1"
+     },
+     "GamingFertCostExpA": {
+      "integerValue": "132"
+     },
+     "GameVERSION": {
+      "integerValue": "143"
+     },
+     "OGtrophy": {
+      "integerValue": "1"
+     },
+     "NewStuffButton": {
+      "integerValue": "47"
+     },
+     "RandEvntHr": {
+      "integerValue": "6663"
+     },
+     "TestData": {
+      "stringValue": "Hello There"
+     },
+     "abc": {
+      "integerValue": "141"
+     },
+     "AncientArtiPCT": {
+      "integerValue": "0"
+     },
+     "EventVal1": {
+      "integerValue": "0"
+     },
+     "LavaHacks": {
+      "integerValue": "1"
+     },
+     "RaidLoot": {
+      "stringValue": "45,37,178"
+     },
+     "GemBundleOffer2": {
+      "stringValue": "ban_l"
+     },
+     "tgt_season": {
+      "stringValue": "5"
+     },
+     "Comp_Raffle": {
+      "integerValue": "0"
+     },
+     "GemBundleOffer": {
+      "stringValue": "ban_m"
+     },
+     "GemD1_LvMAX": {
+      "integerValue": "42"
+     },
+     "EventActive": {
+      "stringValue": "SpoopyYes"
+     },
+     "WorldSelRNG": {
+      "integerValue": "19"
+     },
+     "1LavaChat": {
+      "stringValue": "Congrats_to_DeathsGrip,_our_MAJOR_CHAMPION!_They_win_the_illustrious_Big_Character_model,_along_with_Gold_Division_champ_blue_gud,_and_Raid_Champions__NeverWipes,_Sinnol_Damson,_and_Tyjan!_@_Also,_new_Event_this_week!!!"
+     },
+     "TomePct": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "14384"
+        },
+        {
+         "integerValue": "37139"
+        },
+        {
+         "integerValue": "46612"
+        },
+        {
+         "integerValue": "49342"
+        },
+        {
+         "integerValue": "52558"
+        },
+        {
+         "integerValue": "53276"
+        },
+        {
+         "integerValue": "54512"
+        },
+        {
+         "integerValue": "8808"
+        },
+        {
+         "integerValue": "4569"
+        },
+        {
+         "integerValue": "2931"
+        },
+        {
+         "integerValue": "1715"
+        },
+        {
+         "integerValue": "1090"
+        }
+       ]
+      }
+     },
+     "PristineCharm": {
+      "integerValue": "1"
+     },
+     "0TwitchLive": {
+      "integerValue": "0"
+     },
+     "KillroySwap": {
+      "integerValue": "139"
+     },
+     "GemEvoOrder": {
+      "stringValue": "0,9,15,2,14,11,10,7,8,13,12,3,1,5"
+     },
+     "Dungeon_CardMulti": {
+      "doubleValue": 2.5
+     },
+     "A_MineCost": {
+      "doubleValue": 1.31
+     },
+     "AprilFools": {
+      "integerValue": "0"
+     },
+     "tgt_EoS": {
+      "integerValue": "1792353600"
+     },
+     "votePercent": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "22"
+        },
+        {
+         "integerValue": "69"
+        },
+        {
+         "integerValue": "9"
+        }
+       ]
+      }
+     },
+     "GemBundleOffer3": {
+      "stringValue": "ban_n"
+     },
+     "LetIOSin": {
+      "integerValue": "1"
+     },
+     "DustCost": {
+      "doubleValue": 6.2
+     },
+     "Test": {
+      "stringValue": ""
+     },
+     "CompBatch": {
+      "integerValue": "0"
+     },
+     "GemPopupBundle": {
+      "stringValue": "ban_n"
+     },
+     "worldCounts": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "455"
+        },
+        {
+         "integerValue": "266"
+        },
+        {
+         "integerValue": "190"
+        },
+        {
+         "integerValue": "163"
+        },
+        {
+         "integerValue": "173"
+        },
+        {
+         "integerValue": "170"
+        },
+        {
+         "integerValue": "85"
+        },
+        {
+         "integerValue": "103"
+        },
+        {
+         "integerValue": "84"
+        },
+        {
+         "integerValue": "71"
+        },
+        {
+         "integerValue": "87"
+        },
+        {
+         "integerValue": "92"
+        },
+        {
+         "integerValue": "91"
+        },
+        {
+         "integerValue": "82"
+        },
+        {
+         "integerValue": "83"
+        },
+        {
+         "integerValue": "76"
+        },
+        {
+         "integerValue": "85"
+        },
+        {
+         "integerValue": "78"
+        },
+        {
+         "integerValue": "80"
+        },
+        {
+         "integerValue": "90"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "17"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "17"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "35"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "30"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "18"
+        },
+        {
+         "integerValue": "22"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "22"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "20"
+        },
+        {
+         "integerValue": "16"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "20"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "24"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "17"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "18"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "21"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "37"
+        },
+        {
+         "integerValue": "47"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "30"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "20"
+        },
+        {
+         "integerValue": "19"
+        },
+        {
+         "integerValue": "37"
+        },
+        {
+         "integerValue": "19"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "28"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "16"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "22"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "28"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "25"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "16"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "33"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "18"
+        },
+        {
+         "integerValue": "146"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "19"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "47"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "19"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "32"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "36"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "3"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "15"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "4"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "16"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "5"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "13"
+        },
+        {
+         "integerValue": "16"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "6"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "7"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "9"
+        },
+        {
+         "integerValue": "11"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "12"
+        },
+        {
+         "integerValue": "8"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "10"
+        },
+        {
+         "integerValue": "12"
+        }
+       ]
+      }
+     },
+     "AutoLoot": {
+      "integerValue": "1"
+     },
+     "tgt_Raid": {
+      "integerValue": "1"
+     },
+     "AncientOddPerIsland": {
+      "integerValue": "960"
+     },
+     "voteCat2": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "17"
+        },
+        {
+         "integerValue": "2"
+        },
+        {
+         "integerValue": "14"
+        },
+        {
+         "integerValue": "24"
+        }
+       ]
+      }
+     },
+     "RandomTest": {
+      "integerValue": "5"
+     },
+     "Comp_RaffleWinners": {
+      "stringValue": "0"
+     },
+     "ArcadeRotation": {
+      "stringValue": "_74"
+     },
+     "RemoveVials": {
+      "integerValue": "0"
+     },
+     "ChipRepo": {
+      "arrayValue": {
+       "values": [
+        {
+         "integerValue": "-1"
+        },
+        {
+         "integerValue": "-1"
+        },
+        {
+         "integerValue": "-1"
+        }
+       ]
+      }
+     },
+     "DampenServerPlayerMvmt": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2020-09-26T01:41:35.606523Z",
+    "updateTime": "2026-10-22T04:20:54.900941Z"
+   }
+  }
+ }
+}
