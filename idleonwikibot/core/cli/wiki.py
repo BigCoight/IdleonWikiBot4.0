@@ -53,7 +53,8 @@ from idleonwikibot.core.store.rederive import (
     rederive,
     rederive_pair,
 )
-from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
+from idleonwikibot.core.store.report import AT_THE_TIME, DATA_LIMIT, REDERIVED, Changelog
+from idleonwikibot.core.store.report import _data as report_data
 from idleonwikibot.core.wiki import (
     changelog_history,
     changelog_page,
@@ -349,7 +350,9 @@ def _compare(
             rebuild=args.rebuild,
         )
         mode = REDERIVED
-    report = build_changelog(old, new, mode=mode)
+    # The data comparison only: the stored change is drawn from it alone, and
+    # the other four (sections, logic, assets, maps) cost most of a pair's time.
+    report = Changelog(old=old, new=new, comparisons=[report_data(old, new, DATA_LIMIT)], mode=mode)
     return changelog_store.kept(report, _names_of(new, args.sections_root), changelog_store.root_of(args.exported_root))
 
 
