@@ -1,0 +1,3796 @@
+[
+  {
+    "tab": 0,
+    "recipe": 0,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 1,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 2,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 3,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 4,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 5,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 6,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentShirts1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 7,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentPants1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 8,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 9,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentTools2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 10,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 11,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentToolsHatchet3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 12,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 13,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentHats15",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 14,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 15,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "MaxCapBag8",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 16,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 17,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentHats17",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 18,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentShirts11",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 19,
+    "sources": [
+      {
+        "kind": "Crafting",
+        "reference": "EquipmentPants2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 20,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 21,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 22,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 23,
+    "sources": [
+      {
+        "kind": "Item",
+        "reference": "Quest25",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.013333333333333334
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 24,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 25,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 26,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 27,
+    "sources": [
+      {
+        "kind": "Table",
+        "reference": "DropTable1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.008
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 28,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 29,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 30,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 31,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 32,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 33,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 34,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 35,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 36,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus7",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 37,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 38,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "ChestB1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 39,
+    "sources": [
+      {
+        "kind": "Table",
+        "reference": "DropTable3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-05
+      },
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 40,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hamish",
+        "quest": "Hamish2",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 41,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 42,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 43,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "slimeG",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3e-05
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 44,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "goblinG",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3e-05
+      },
+      {
+        "kind": "Quest",
+        "reference": "Funguy",
+        "quest": "Funguy2",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 45,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 46,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 12, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 47,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "slimeG",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2e-05
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 48,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "plank",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3e-05
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 49,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 10, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 50,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Picnic_Stowaway",
+        "quest": "Picnic_Stowaway5",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 51,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Rocklyte",
+        "quest": "Rocklyte1",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 52,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 53,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 13, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 54,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 13, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 55,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 14, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 56,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus12",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 57,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus12",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 58,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus12",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 59,
+    "sources": [
+      {
+        "kind": "Achievement",
+        "reference": "Based_Roots",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 60,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus12",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 61,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus12",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 62,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Scripticus",
+        "quest": "Scripticus12",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 63,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "babayaga",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.06
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 64,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 0, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 65,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 0, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 66,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 0, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 67,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 0, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 68,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "branch",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0002
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 69,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "poopSmall",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0001
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 70,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "snakeG",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0005
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 71,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 0, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 72,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 73,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 74,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 75,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 76,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 77,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 78,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 79,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 0, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 80,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 81,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 82,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 0,
+    "recipe": 83,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 0,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 1,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 2,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 3,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 4,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 5,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 6,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 7,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 8,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 9,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 10,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 11,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 12,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 13,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 14,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 15,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 16,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mimicA",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-06
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 17,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "coconut",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2e-06
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 18,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 19,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 20,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 21,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 22,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 23,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 24,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "poopBig",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.06
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 25,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 26,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 10, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 27,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 28,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 20, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 29,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 20, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 30,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 21, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 31,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 21, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 32,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 22, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 33,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 22, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 34,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 23, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 35,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 23, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 36,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 25, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 37,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 25, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 38,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "sandcastle",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0008
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 39,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 40,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 41,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "crabcake",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2.5e-05
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 42,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 43,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 44,
+    "sources": [
+      {
+        "kind": "Achievement",
+        "reference": "Nuget_Nightmare",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 45,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 13, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 46,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 14, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 47,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 15, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 48,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "Gold",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.005
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 49,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 13, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 50,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 14, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 51,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 15, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 52,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 16, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 53,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 17, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 54,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 18, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 55,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 19, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 56,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 24, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 57,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 24, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 58,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "sandgiant",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1.7e-05
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 59,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 1, "order": 12, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 60,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 1, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 61,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 1, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 62,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 1, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 63,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 1, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 64,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 1, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 65,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "babaMummy",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.06
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 66,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "babaHour",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.06
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 67,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "Bug2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.005
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 68,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 69,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 70,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 71,
+    "sources": [
+      {
+        "kind": "Map",
+        "reference": "ySnowaTown",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 72,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Cowbo_Jones",
+        "quest": "Cowbo_Jones15",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 73,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Cowbo_Jones",
+        "quest": "Cowbo_Jones15",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 74,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Cowbo_Jones",
+        "quest": "Cowbo_Jones15",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 75,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "babaHour",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.06
+      },
+      {
+        "kind": "Monster",
+        "reference": "Boss2A",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.04
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 76,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Cowbo_Jones",
+        "quest": "Cowbo_Jones15",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 77,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Cowbo_Jones",
+        "quest": "Cowbo_Jones15",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 78,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Cowbo_Jones",
+        "quest": "Cowbo_Jones15",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 1,
+    "recipe": 79,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "steak",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0001
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 0,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 1,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 2,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 3,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 4,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 12, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 5,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 6,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 7,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 8,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 9,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 10,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 11,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 12,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 13,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 14,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 15,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 16,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 17,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 18,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 19,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 20,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini3a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.06
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 21,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini4a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.02
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 22,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 23,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 24,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 25,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 26,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 27,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 28,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 12, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 29,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 13, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 30,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 14, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 31,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 15, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 32,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 20, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 33,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 20, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 34,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 21, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 35,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 21, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 36,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 22, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 37,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 22, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 38,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 23, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 39,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 23, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 40,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 10, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 41,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 10, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 42,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 43,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 44,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 25, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 45,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 25, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 46,
+    "sources": [
+      {"kind": "Equinox", "reference": "", "quest": "", "world": null, "order": 17, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 47,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 48,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 16, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 49,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 17, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 50,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 18, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 51,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 19, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 52,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 16, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 53,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 17, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 54,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 18, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 55,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 19, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 56,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 57,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 58,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 24, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 59,
+    "sources": [
+      {
+        "kind": "Achievement",
+        "reference": "The_Goose_is_Loose",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 60,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hoggindaz",
+        "quest": "Hoggindaz10",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 61,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hoggindaz",
+        "quest": "Hoggindaz10",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 62,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hoggindaz",
+        "quest": "Hoggindaz10",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 63,
+    "sources": [
+      {
+        "kind": "Table",
+        "reference": "DropTable15",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.002
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 64,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hoggindaz",
+        "quest": "Hoggindaz10",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 65,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hoggindaz",
+        "quest": "Hoggindaz10",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 66,
+    "sources": [
+      {
+        "kind": "Quest",
+        "reference": "Hoggindaz",
+        "quest": "Hoggindaz10",
+        "world": null,
+        "order": null,
+        "chance": null
+      }
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 67,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 2, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 68,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 2, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 69,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 2, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 70,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 2, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 2,
+    "recipe": 71,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 2, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 0,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 1,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 2,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 3,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 4,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 5,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 6,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 7,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 8,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 9,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 10,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 11,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 12,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 13,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 14,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 15,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 16,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 17,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 18,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 19,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 20,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 12, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 21,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 13, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 22,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 14, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 23,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 15, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 24,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 28, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 25,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 29, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 26,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 27,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 28,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 16, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 29,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 17, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 30,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 18, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 31,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 19, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 32,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 20, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 33,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 21, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 34,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 22, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 35,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 23, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 36,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 24, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 37,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 24, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 38,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 25, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 39,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 25, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 40,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 26, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 41,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 26, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 42,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 27, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 43,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 27, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 44,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 10, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 45,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 10, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 46,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 47,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 11, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 48,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 30, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 49,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 30, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 50,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini4a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.008
+      }
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 51,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 52,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 31, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 53,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "pincermin",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3e-06
+      }
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 54,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "thermostat",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      }
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 55,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w4c2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3e-07
+      }
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 56,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 4, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 57,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 4, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 58,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 4, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 59,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 4, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 60,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 3, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 61,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 3, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 62,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 3, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 3,
+    "recipe": 63,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 3, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 0,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5a4",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-06
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 1,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5a5",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 6e-07
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 2,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5b1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 4e-07
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 3,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5b2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2e-07
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 4,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5a1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2e-08
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 5,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5b3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-06
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 6,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5b4",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-06
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 7,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5b5",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-06
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 8,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 9,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 10,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 11,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 12,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 13,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 14,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 15,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 16,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 17,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 18,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 19,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 20,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5a2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-05
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 21,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5a3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 4e-06
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 22,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w5b6",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-07
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 23,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 24,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 25,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 26,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 27,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 28,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 8, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 29,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 5, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 30,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 6, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 31,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 7, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 32,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 4, "order": 9, "chance": null}
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 33,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini5a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.001
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 34,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini5a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.002
+      }
+    ]
+  },
+  {
+    "tab": 4,
+    "recipe": 35,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini5a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0005
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 0,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 26, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 2, "order": 27, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 0, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 1, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 2, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 3, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 12, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 13, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 14, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 15, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 16, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 17, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 18, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 19, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 20, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 21, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 22, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 23, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 28, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 29, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 3, "order": 31, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 5, "order": 1, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 0, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 1, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 2, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 3, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 4, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 5, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 6, "chance": null},
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 6, "order": 7, "chance": null},
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 1,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 2,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 3,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 4,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6a1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2e-08
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 5,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6a2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 6e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 6,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6a3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 7,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6a4",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 4e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 8,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 9,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 10,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 11,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 12,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 13,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 14,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 15,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 16,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 17,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 18,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 19,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 20,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 21,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 22,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini6a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0008
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 23,
+    "sources": [
+      {"kind": "TaskUnlock", "reference": "", "quest": "", "world": 5, "order": 0, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 24,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6d2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 25,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6c1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2.5e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 26,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6b4",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2.5e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 27,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6b3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3.4e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 28,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6b2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-09
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 29,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6c2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2.5e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 30,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6c2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2.5e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 31,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w6c2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 2.5e-07
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 32,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 33,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 34,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 35,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 36,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 37,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 38,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 39,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 40,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 41,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 42,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 43,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 44,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 45,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 46,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "mini6a",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 0.0008
+      }
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 47,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 48,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 5, "order": 4, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 49,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 5, "order": 3, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 50,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 5, "order": 2, "chance": null}
+    ]
+  },
+  {
+    "tab": 5,
+    "recipe": 51,
+    "sources": [
+      {"kind": "MeritShop", "reference": "", "quest": "", "world": 5, "order": 1, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 0,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b1",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b4",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b5",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b6",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b7",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b8",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b9",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b10",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b11",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7b12",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      },
+      {
+        "kind": "Monster",
+        "reference": "w7c3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 8e-07
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 1,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a7",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 4e-08
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 2,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a5",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-08
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 3,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a11",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-08
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 4,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a12",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-09
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 5,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a2",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 5e-07
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 6,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a3",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 3e-07
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 7,
+    "sources": [
+      {
+        "kind": "Monster",
+        "reference": "w7a4",
+        "quest": "",
+        "world": null,
+        "order": null,
+        "chance": 1e-07
+      }
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 8,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 9,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 10,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 11,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 12,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 13,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 14,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 15,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 16,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 17,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 18,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 19,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 20,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 21,
+    "sources": [
+      {"kind": "Start", "reference": "", "quest": "", "world": null, "order": null, "chance": null}
+    ]
+  },
+  {
+    "tab": 6,
+    "recipe": 22,
+    "sources": []
+  },
+  {
+    "tab": 6,
+    "recipe": 23,
+    "sources": []
+  }
+]

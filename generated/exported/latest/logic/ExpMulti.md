@@ -100,7 +100,7 @@ if e == 0:
             * (1 + Companions(33 = Chippy))
             * (1 + 4 * Companions(160 = Glunko The Massive))
             * (1 + Companions(32 = Whale))
-            * (1 + 20 * Breeding("PetArenaCrucBonus", "0", 15, 0))
+            * (1 + 0.2 * Breeding("PetArenaCrucBonus", "0", 15 = 1.20X CLASS EXP, 0))
             * (1 + MenagerieStuff("BoostQTY", 23, 0) / 100)
             * (1 + 0.4 * Companions(168 = Crystal Glunko))
             * (1 + Companions(34 = Bunny))

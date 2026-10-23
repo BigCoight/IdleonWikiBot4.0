@@ -506,22 +506,22 @@ export const initKillroySkullShopRepo = () => {
                 "readers": [
                     {
                         "place": "ResearchStuff.ResearchEXPmulti",
-                        "term": "1 + v / 100",
+                        "term": "max(1, v)",
                         "sum": "none",
-                        "reading": BonusReadingEnum.Disagrees,
-                        "exampleApplied": 1.0132,
-                        "capApplied": 1.018
+                        "reading": BonusReadingEnum.Agrees,
+                        "exampleApplied": 1.32,
+                        "capApplied": 1.8
                     },
                     {
                         "place": "Spelunk.SpelunkingExpMulti",
-                        "term": "v",
-                        "sum": "percent",
-                        "reading": BonusReadingEnum.Disagrees,
-                        "exampleApplied": 0.0132,
-                        "capApplied": 0.018000000000000002
+                        "term": "max(1, v)",
+                        "sum": "none",
+                        "reading": BonusReadingEnum.Agrees,
+                        "exampleApplied": 1.32,
+                        "capApplied": 1.8
                     }
                 ],
-                "disagrees": true,
+                "disagrees": false,
                 "examplePurchases": 100,
                 "exampleShown": 1.32
             }

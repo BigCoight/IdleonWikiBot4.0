@@ -47,7 +47,9 @@ _INDEX = re.compile(r"\[(\d+)\]")
 #: splits the argument it is annotating. `Talent(1, 289 = WOAH, THAT WAS
 #: FAST!)` is the game's own name for talent 289 and it made the rule
 #: unreadable to anything that parses the page back.
-_ENDS_AN_ARGUMENT = str.maketrans("", "", ",)]")
+#: The game's `|` is a line break in its own text (`+25% RESEARCH|EXP GAINS`),
+#: and a bar in a name would split a wiki table cell: it reads as a space.
+_ENDS_AN_ARGUMENT = str.maketrans({",": None, ")": None, "]": None, "|": " "})
 
 
 def _tidy(text: str) -> str | None:
@@ -75,6 +77,18 @@ class Resolver:
     names_from: str = ""
     #: Which field of that second table's entry holds the name.
     names_field: str = "Name"
+    #: The call's first argument, for a call that dispatches on it:
+    #: `Breeding("PetArenaCrucBonus", ...)` and `Breeding("ShinyBonusS", ...)`
+    #: index different tables. Empty for a call with one meaning.
+    selector: str = ""
+    #: A named `RANDOlist` entry whose length is added to the index: the
+    #: Crucible's bonuses follow the Arena's in one list, and the game indexes
+    #: them from 0.
+    offset_list: str = ""
+
+    @property
+    def key(self) -> str:
+        return f"{self.call}:{self.selector}" if self.selector else self.call
 
 
 def resolvers() -> dict[str, Resolver]:
@@ -89,8 +103,10 @@ def resolvers() -> dict[str, Resolver]:
             column=int(entry.get("column", 0)),
             names_from=str(entry.get("names_from", "")),
             names_field=str(entry.get("names_field", "Name")),
+            selector=str(entry.get("selector", "")),
+            offset_list=str(entry.get("offset_list", "")),
         )
-        found[resolver.call] = resolver
+        found[resolver.key] = resolver
     return found
 
 
@@ -164,6 +180,11 @@ class Annotator:
             return None
 
         index = int(value)
+        if resolver.offset_list:
+            offset = self._offset(resolver.offset_list)
+            if offset is None:
+                return None
+            index += offset
         try:
             if resolver.kind == "list":
                 entry = data[index]
@@ -180,6 +201,17 @@ class Annotator:
         if resolver.names_from:
             entry = self._second_hop(resolver, entry)
         return _tidy(entry)
+
+    def _offset(self, name: str) -> int | None:
+        """The length of a named `RANDOlist` entry, or None where the build lacks it."""
+        from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+
+        if not self.version.has_section("RANDOlist"):
+            return None
+        try:
+            return len(RandoListRepo.load(self.version).elements(name))
+        except KeyError:
+            return None
 
     def _second_hop(self, resolver: Resolver, key: str) -> str:
         """Turn a key found in one table into a name from another.
@@ -362,13 +394,18 @@ class Annotator:
 
         def replace(match: re.Match[str]) -> str:
             call, raw = match.group(1), match.group(2)
-            if call not in self._resolvers or not raw.strip():
+            if not raw.strip():
                 return match.group(0)
             args = [a.strip() for a in raw.split(",")]
-            index = self._resolvers[call].arg
+            key = f"{call}:{args[0].strip(chr(34))}"
+            if key not in self._resolvers:
+                key = call
+            if key not in self._resolvers:
+                return match.group(0)
+            index = self._resolvers[key].arg
             if index >= len(args):
                 return match.group(0)
-            name = self.name_for(call, index, args[index])
+            name = self.name_for(key, index, args[index])
             if name is None:
                 return match.group(0)
             args[index] = f"{args[index]} = {name}"

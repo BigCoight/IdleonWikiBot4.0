@@ -1,0 +1,10 @@
+{
+  "5": {
+    "season": 5,
+    "end": "2026-10-18T20:00:00Z",
+    "start": null,
+    "firstDay": 239,
+    "lastDay": 246,
+    "divisionPoints": [0, 15, 87]
+  }
+}

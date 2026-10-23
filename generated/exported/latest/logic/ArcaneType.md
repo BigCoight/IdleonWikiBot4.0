@@ -498,7 +498,7 @@ min(
 
 ```python
 min(
-    4, 2
+    5, 2
     + (
         ArcaneType("ArcaneUpgBonus", 45, 0)
         + (

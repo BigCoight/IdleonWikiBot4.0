@@ -19,7 +19,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(1, <CompassUpgradeFillModel>{
             "index": 1,
@@ -33,7 +34,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(2, <CompassUpgradeFillModel>{
             "index": 2,
@@ -47,7 +49,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(3, <CompassUpgradeFillModel>{
             "index": 3,
@@ -61,7 +64,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's chance to find a Tempest weapon"
         }),
         new CompassUpgradeFillBase(4, <CompassUpgradeFillModel>{
             "index": 4,
@@ -75,7 +79,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's chance to find a Tempest stone"
         }),
         new CompassUpgradeFillBase(5, <CompassUpgradeFillModel>{
             "index": 5,
@@ -89,7 +94,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's chance to find a Tempest medallion"
         }),
         new CompassUpgradeFillBase(6, <CompassUpgradeFillModel>{
             "index": 6,
@@ -103,7 +109,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(7, <CompassUpgradeFillModel>{
             "index": 7,
@@ -117,7 +124,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(8, <CompassUpgradeFillModel>{
             "index": 8,
@@ -131,7 +139,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(9, <CompassUpgradeFillModel>{
             "index": 9,
@@ -145,7 +154,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(10, <CompassUpgradeFillModel>{
             "index": 10,
@@ -159,7 +169,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(11, <CompassUpgradeFillModel>{
             "index": 11,
@@ -173,7 +184,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(12, <CompassUpgradeFillModel>{
             "index": 12,
@@ -187,7 +199,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's chance to find a Tempest ring"
         }),
         new CompassUpgradeFillBase(13, <CompassUpgradeFillModel>{
             "index": 13,
@@ -201,7 +214,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(14, <CompassUpgradeFillModel>{
             "index": 14,
@@ -215,7 +229,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(15, <CompassUpgradeFillModel>{
             "index": 15,
@@ -229,7 +244,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(16, <CompassUpgradeFillModel>{
             "index": 16,
@@ -243,7 +259,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(17, <CompassUpgradeFillModel>{
             "index": 17,
@@ -257,7 +274,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(18, <CompassUpgradeFillModel>{
             "index": 18,
@@ -271,7 +289,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(19, <CompassUpgradeFillModel>{
             "index": 19,
@@ -285,7 +304,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(20, <CompassUpgradeFillModel>{
             "index": 20,
@@ -299,7 +319,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(21, <CompassUpgradeFillModel>{
             "index": 21,
@@ -313,7 +334,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(22, <CompassUpgradeFillModel>{
             "index": 22,
@@ -327,7 +349,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(23, <CompassUpgradeFillModel>{
             "index": 23,
@@ -341,7 +364,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(24, <CompassUpgradeFillModel>{
             "index": 24,
@@ -355,7 +379,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(25, <CompassUpgradeFillModel>{
             "index": 25,
@@ -369,7 +394,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(26, <CompassUpgradeFillModel>{
             "index": 26,
@@ -383,7 +409,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(27, <CompassUpgradeFillModel>{
             "index": 27,
@@ -397,7 +424,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(28, <CompassUpgradeFillModel>{
             "index": 28,
@@ -411,7 +439,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(29, <CompassUpgradeFillModel>{
             "index": 29,
@@ -425,7 +454,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(30, <CompassUpgradeFillModel>{
             "index": 30,
@@ -439,7 +469,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(31, <CompassUpgradeFillModel>{
             "index": 31,
@@ -453,7 +484,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(32, <CompassUpgradeFillModel>{
             "index": 32,
@@ -467,7 +499,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(33, <CompassUpgradeFillModel>{
             "index": 33,
@@ -481,7 +514,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(34, <CompassUpgradeFillModel>{
             "index": 34,
@@ -495,7 +529,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(35, <CompassUpgradeFillModel>{
             "index": 35,
@@ -509,7 +544,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(36, <CompassUpgradeFillModel>{
             "index": 36,
@@ -531,7 +567,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "x2": 0,
                 "round": ""
             },
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(37, <CompassUpgradeFillModel>{
             "index": 37,
@@ -545,7 +582,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(38, <CompassUpgradeFillModel>{
             "index": 38,
@@ -559,7 +597,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(39, <CompassUpgradeFillModel>{
             "index": 39,
@@ -573,7 +612,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(40, <CompassUpgradeFillModel>{
             "index": 40,
@@ -587,7 +627,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(41, <CompassUpgradeFillModel>{
             "index": 41,
@@ -601,7 +642,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(42, <CompassUpgradeFillModel>{
             "index": 42,
@@ -615,7 +657,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(43, <CompassUpgradeFillModel>{
             "index": 43,
@@ -629,7 +672,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(44, <CompassUpgradeFillModel>{
             "index": 44,
@@ -643,7 +687,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(45, <CompassUpgradeFillModel>{
             "index": 45,
@@ -657,7 +702,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(46, <CompassUpgradeFillModel>{
             "index": 46,
@@ -671,7 +717,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(47, <CompassUpgradeFillModel>{
             "index": 47,
@@ -685,7 +732,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(48, <CompassUpgradeFillModel>{
             "index": 48,
@@ -699,7 +747,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(49, <CompassUpgradeFillModel>{
             "index": 49,
@@ -713,7 +762,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(50, <CompassUpgradeFillModel>{
             "index": 50,
@@ -727,7 +777,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(51, <CompassUpgradeFillModel>{
             "index": 51,
@@ -741,7 +792,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(52, <CompassUpgradeFillModel>{
             "index": 52,
@@ -755,7 +807,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(53, <CompassUpgradeFillModel>{
             "index": 53,
@@ -769,7 +822,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(54, <CompassUpgradeFillModel>{
             "index": 54,
@@ -783,7 +837,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(55, <CompassUpgradeFillModel>{
             "index": 55,
@@ -797,7 +852,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(56, <CompassUpgradeFillModel>{
             "index": 56,
@@ -811,7 +867,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(57, <CompassUpgradeFillModel>{
             "index": 57,
@@ -825,7 +882,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(58, <CompassUpgradeFillModel>{
             "index": 58,
@@ -839,7 +897,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(59, <CompassUpgradeFillModel>{
             "index": 59,
@@ -853,7 +912,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(60, <CompassUpgradeFillModel>{
             "index": 60,
@@ -867,7 +927,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(61, <CompassUpgradeFillModel>{
             "index": 61,
@@ -881,7 +942,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(62, <CompassUpgradeFillModel>{
             "index": 62,
@@ -895,7 +957,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(63, <CompassUpgradeFillModel>{
             "index": 63,
@@ -909,7 +972,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(64, <CompassUpgradeFillModel>{
             "index": 64,
@@ -923,7 +987,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(65, <CompassUpgradeFillModel>{
             "index": 65,
@@ -937,7 +1002,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(66, <CompassUpgradeFillModel>{
             "index": 66,
@@ -951,7 +1017,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(67, <CompassUpgradeFillModel>{
             "index": 67,
@@ -965,7 +1032,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(68, <CompassUpgradeFillModel>{
             "index": 68,
@@ -979,7 +1047,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(69, <CompassUpgradeFillModel>{
             "index": 69,
@@ -993,7 +1062,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(70, <CompassUpgradeFillModel>{
             "index": 70,
@@ -1007,7 +1077,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(71, <CompassUpgradeFillModel>{
             "index": 71,
@@ -1021,7 +1092,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(72, <CompassUpgradeFillModel>{
             "index": 72,
@@ -1035,7 +1107,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(73, <CompassUpgradeFillModel>{
             "index": 73,
@@ -1049,7 +1122,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(74, <CompassUpgradeFillModel>{
             "index": 74,
@@ -1063,7 +1137,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(75, <CompassUpgradeFillModel>{
             "index": 75,
@@ -1077,7 +1152,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(76, <CompassUpgradeFillModel>{
             "index": 76,
@@ -1091,7 +1167,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(77, <CompassUpgradeFillModel>{
             "index": 77,
@@ -1105,7 +1182,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(78, <CompassUpgradeFillModel>{
             "index": 78,
@@ -1119,7 +1197,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(79, <CompassUpgradeFillModel>{
             "index": 79,
@@ -1133,7 +1212,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(80, <CompassUpgradeFillModel>{
             "index": 80,
@@ -1147,7 +1227,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(81, <CompassUpgradeFillModel>{
             "index": 81,
@@ -1161,7 +1242,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(82, <CompassUpgradeFillModel>{
             "index": 82,
@@ -1175,7 +1257,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(83, <CompassUpgradeFillModel>{
             "index": 83,
@@ -1189,7 +1272,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(84, <CompassUpgradeFillModel>{
             "index": 84,
@@ -1203,7 +1287,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(85, <CompassUpgradeFillModel>{
             "index": 85,
@@ -1217,7 +1302,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(86, <CompassUpgradeFillModel>{
             "index": 86,
@@ -1231,7 +1317,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(87, <CompassUpgradeFillModel>{
             "index": 87,
@@ -1245,7 +1332,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(88, <CompassUpgradeFillModel>{
             "index": 88,
@@ -1259,7 +1347,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(89, <CompassUpgradeFillModel>{
             "index": 89,
@@ -1273,7 +1362,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(90, <CompassUpgradeFillModel>{
             "index": 90,
@@ -1287,7 +1377,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(91, <CompassUpgradeFillModel>{
             "index": 91,
@@ -1301,7 +1392,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(92, <CompassUpgradeFillModel>{
             "index": 92,
@@ -1315,7 +1407,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(93, <CompassUpgradeFillModel>{
             "index": 93,
@@ -1329,7 +1422,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(94, <CompassUpgradeFillModel>{
             "index": 94,
@@ -1343,7 +1437,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(95, <CompassUpgradeFillModel>{
             "index": 95,
@@ -1357,7 +1452,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(96, <CompassUpgradeFillModel>{
             "index": 96,
@@ -1371,7 +1467,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(97, <CompassUpgradeFillModel>{
             "index": 97,
@@ -1385,7 +1482,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(98, <CompassUpgradeFillModel>{
             "index": 98,
@@ -1399,7 +1497,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(99, <CompassUpgradeFillModel>{
             "index": 99,
@@ -1413,7 +1512,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(100, <CompassUpgradeFillModel>{
             "index": 100,
@@ -1427,7 +1527,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(101, <CompassUpgradeFillModel>{
             "index": 101,
@@ -1441,7 +1542,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(102, <CompassUpgradeFillModel>{
             "index": 102,
@@ -1455,7 +1557,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(103, <CompassUpgradeFillModel>{
             "index": 103,
@@ -1469,7 +1572,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(104, <CompassUpgradeFillModel>{
             "index": 104,
@@ -1483,7 +1587,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(105, <CompassUpgradeFillModel>{
             "index": 105,
@@ -1497,7 +1602,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(106, <CompassUpgradeFillModel>{
             "index": 106,
@@ -1511,7 +1617,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(107, <CompassUpgradeFillModel>{
             "index": 107,
@@ -1525,7 +1632,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(108, <CompassUpgradeFillModel>{
             "index": 108,
@@ -1539,7 +1647,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(109, <CompassUpgradeFillModel>{
             "index": 109,
@@ -1553,7 +1662,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(110, <CompassUpgradeFillModel>{
             "index": 110,
@@ -1567,7 +1677,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(111, <CompassUpgradeFillModel>{
             "index": 111,
@@ -1581,7 +1692,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(112, <CompassUpgradeFillModel>{
             "index": 112,
@@ -1595,7 +1707,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(113, <CompassUpgradeFillModel>{
             "index": 113,
@@ -1609,7 +1722,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(114, <CompassUpgradeFillModel>{
             "index": 114,
@@ -1623,7 +1737,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(115, <CompassUpgradeFillModel>{
             "index": 115,
@@ -1637,7 +1752,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(116, <CompassUpgradeFillModel>{
             "index": 116,
@@ -1651,7 +1767,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(117, <CompassUpgradeFillModel>{
             "index": 117,
@@ -1665,7 +1782,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(118, <CompassUpgradeFillModel>{
             "index": 118,
@@ -1679,7 +1797,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(119, <CompassUpgradeFillModel>{
             "index": 119,
@@ -1693,7 +1812,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(120, <CompassUpgradeFillModel>{
             "index": 120,
@@ -1707,7 +1827,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(121, <CompassUpgradeFillModel>{
             "index": 121,
@@ -1721,7 +1842,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": true
+            "dollarReadsSave": true,
+            "shows": "the player's own stats and counters"
         }),
         new CompassUpgradeFillBase(122, <CompassUpgradeFillModel>{
             "index": 122,
@@ -1735,7 +1857,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(123, <CompassUpgradeFillModel>{
             "index": 123,
@@ -1749,7 +1872,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(124, <CompassUpgradeFillModel>{
             "index": 124,
@@ -1763,7 +1887,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(125, <CompassUpgradeFillModel>{
             "index": 125,
@@ -1777,7 +1902,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(126, <CompassUpgradeFillModel>{
             "index": 126,
@@ -1791,7 +1917,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(127, <CompassUpgradeFillModel>{
             "index": 127,
@@ -1805,7 +1932,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(128, <CompassUpgradeFillModel>{
             "index": 128,
@@ -1819,7 +1947,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(129, <CompassUpgradeFillModel>{
             "index": 129,
@@ -1833,7 +1962,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(130, <CompassUpgradeFillModel>{
             "index": 130,
@@ -1847,7 +1977,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(131, <CompassUpgradeFillModel>{
             "index": 131,
@@ -1861,7 +1992,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(132, <CompassUpgradeFillModel>{
             "index": 132,
@@ -1875,7 +2007,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(133, <CompassUpgradeFillModel>{
             "index": 133,
@@ -1889,7 +2022,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(134, <CompassUpgradeFillModel>{
             "index": 134,
@@ -1903,7 +2037,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(135, <CompassUpgradeFillModel>{
             "index": 135,
@@ -1917,7 +2052,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(136, <CompassUpgradeFillModel>{
             "index": 136,
@@ -1931,7 +2067,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(137, <CompassUpgradeFillModel>{
             "index": 137,
@@ -1945,7 +2082,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(138, <CompassUpgradeFillModel>{
             "index": 138,
@@ -1959,7 +2097,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(139, <CompassUpgradeFillModel>{
             "index": 139,
@@ -1973,7 +2112,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(140, <CompassUpgradeFillModel>{
             "index": 140,
@@ -1987,7 +2127,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(141, <CompassUpgradeFillModel>{
             "index": 141,
@@ -2001,7 +2142,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(142, <CompassUpgradeFillModel>{
             "index": 142,
@@ -2015,7 +2157,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(143, <CompassUpgradeFillModel>{
             "index": 143,
@@ -2029,7 +2172,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(144, <CompassUpgradeFillModel>{
             "index": 144,
@@ -2043,7 +2187,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(145, <CompassUpgradeFillModel>{
             "index": 145,
@@ -2057,7 +2202,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(146, <CompassUpgradeFillModel>{
             "index": 146,
@@ -2071,7 +2217,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(147, <CompassUpgradeFillModel>{
             "index": 147,
@@ -2085,7 +2232,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(148, <CompassUpgradeFillModel>{
             "index": 148,
@@ -2099,7 +2247,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(149, <CompassUpgradeFillModel>{
             "index": 149,
@@ -2113,7 +2262,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(150, <CompassUpgradeFillModel>{
             "index": 150,
@@ -2127,7 +2277,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(151, <CompassUpgradeFillModel>{
             "index": 151,
@@ -2141,7 +2292,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(152, <CompassUpgradeFillModel>{
             "index": 152,
@@ -2155,7 +2307,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(153, <CompassUpgradeFillModel>{
             "index": 153,
@@ -2169,7 +2322,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(154, <CompassUpgradeFillModel>{
             "index": 154,
@@ -2183,7 +2337,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(155, <CompassUpgradeFillModel>{
             "index": 155,
@@ -2197,7 +2352,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(156, <CompassUpgradeFillModel>{
             "index": 156,
@@ -2211,7 +2367,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(157, <CompassUpgradeFillModel>{
             "index": 157,
@@ -2225,7 +2382,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(158, <CompassUpgradeFillModel>{
             "index": 158,
@@ -2239,7 +2397,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(159, <CompassUpgradeFillModel>{
             "index": 159,
@@ -2253,7 +2412,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(160, <CompassUpgradeFillModel>{
             "index": 160,
@@ -2267,7 +2427,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(161, <CompassUpgradeFillModel>{
             "index": 161,
@@ -2281,7 +2442,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(162, <CompassUpgradeFillModel>{
             "index": 162,
@@ -2295,7 +2457,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(163, <CompassUpgradeFillModel>{
             "index": 163,
@@ -2309,7 +2472,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(164, <CompassUpgradeFillModel>{
             "index": 164,
@@ -2323,7 +2487,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(165, <CompassUpgradeFillModel>{
             "index": 165,
@@ -2337,7 +2502,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(166, <CompassUpgradeFillModel>{
             "index": 166,
@@ -2351,7 +2517,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(167, <CompassUpgradeFillModel>{
             "index": 167,
@@ -2365,7 +2532,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(168, <CompassUpgradeFillModel>{
             "index": 168,
@@ -2379,7 +2547,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(169, <CompassUpgradeFillModel>{
             "index": 169,
@@ -2393,7 +2562,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(170, <CompassUpgradeFillModel>{
             "index": 170,
@@ -2407,7 +2577,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(171, <CompassUpgradeFillModel>{
             "index": 171,
@@ -2421,7 +2592,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         }),
         new CompassUpgradeFillBase(172, <CompassUpgradeFillModel>{
             "index": 172,
@@ -2435,7 +2607,8 @@ export const initCompassUpgradeFillRepo = () => {
                 "round": ""
             },
             "dollar": undefined,
-            "dollarReadsSave": false
+            "dollarReadsSave": false,
+            "shows": undefined
         })    
 ]
 }

@@ -1,0 +1,15 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "World 6",
+ "system": "Sneaking Item",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [],
+   "size": 10
+  }
+ ]
+}

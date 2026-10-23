@@ -7,9 +7,13 @@ export interface StatBonusGrantModel {
     text?: string,
     percent?: boolean,
     via?: string,
+    viaArgument?: string,
     where?: string,
     target?: string,
     stacks?: string[],
     group?: string,
-    divides?: boolean
+    divides?: boolean,
+    equipment?: string,
+    into?: string,
+    intoName?: string
 }

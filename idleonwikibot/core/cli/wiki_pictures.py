@@ -22,7 +22,7 @@ from idleonwikibot.core.cli.common import (
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.wiki import picture_index
+from idleonwikibot.core.wiki import picture_index, shared_names
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.registry import all_repositories
@@ -64,7 +64,9 @@ def run(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
     unbuilt: list[str] = []
-    rows = rows_of(Source.for_version(Version(resolved.label, args.sections_root)), unbuilt)
+    source = Source.for_version(Version(resolved.label, args.sections_root))
+    rows = rows_of(source, unbuilt)
+    unbuilt += shared_names.problems(source)
     built = picture_index.build(rows, game, wiki)
     built.problems[:0] = unbuilt
     path = picture_index.write(built, resolved.label, args.exported_root)

@@ -51,6 +51,7 @@ export const initJellyRulesFacts = () => {
             "attackBase": 120,
             "attackStep": 20,
             "attackEvery": 6,
+            "attackStepped": false,
             "cooldownScale": 1.5,
             "cooldowns": [
                 145,

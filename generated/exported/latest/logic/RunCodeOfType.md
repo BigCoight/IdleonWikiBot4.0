@@ -1,6 +1,6 @@
 # RunCodeOfType
 
-18 rules, rewritten from the game bundle.
+20 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -15,8 +15,10 @@
 - [Event_BigPetName](#event_bigpetname)
 - [Event_BoxDrop](#event_boxdrop)
 - [Event_BoxDropNAME](#event_boxdropname)
+- [Event_CritterTown](#event_crittertown)
 - [Event_Game_Name](#event_game_name)
 - [Event_InProgSentence](#event_inprogsentence)
+- [Event_NPCtype](#event_npctype)
 - [Event_SpectacularPetCost](#event_spectacularpetcost)
 - [Event_SpectacularPetType](#event_spectacularpettype)
 - [FILLER](#filler)
@@ -213,43 +215,55 @@ else:
 ### Event_BigPetName
 
 ```python
-"Verminous"
+"Pipsqueak"
 ```
 
 ### Event_BoxDrop
 
 ```python
-"Quest109"
+"Quest79"
 ```
 
 ### Event_BoxDropNAME
 
 ```python
-"Baskets"
+"Treats"
+```
+
+### Event_CritterTown
+
+```python
+"Critter5"
 ```
 
 ### Event_Game_Name
 
 ```python
-"Singed_Cards"
+"The_Wheel"
 ```
 
 ### Event_InProgSentence
 
 ```python
-"Get_Event_Points_by_playing_High_Low!_Collect_50_Baskets"
+"Get_Event_Points_by_spinning_the_Wheel!_Collect_50_Treats"
+```
+
+### Event_NPCtype
+
+```python
+"Falloween_Pumpkin"
 ```
 
 ### Event_SpectacularPetCost
 
 ```python
-"375"
+"390"
 ```
 
 ### Event_SpectacularPetType
 
 ```python
-"174"
+"173"
 ```
 
 ### FILLER
@@ -261,7 +275,7 @@ else:
 ### Justice_EnemyName
 
 ```python
-str(CustomLists.HolesInfo[63][floor(str(CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])]).split("|")[0])]).toUpperCase()
+str(CustomLists.HolesInfo[63 = Justice_EnemyName][floor(str(CustomLists.HolesInfo[62 = JusticeCases][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])]).split("|")[0])]).toUpperCase()
 ```
 
 **Uses:** `split`, `toUpperCase`  

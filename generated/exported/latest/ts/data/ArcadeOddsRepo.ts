@@ -14,7 +14,7 @@ export const initArcadeOddsRepo = () => {
         new ArcadeOddsBase(1, <ArcadeOddsModel>{
             "reward": "a8",
             "item": undefined,
-            "perLaunch": 0.3657126601809778
+            "perLaunch": 0.36571266018097776
         }),
         new ArcadeOddsBase(2, <ArcadeOddsModel>{
             "reward": "a9",
@@ -24,17 +24,17 @@ export const initArcadeOddsRepo = () => {
         new ArcadeOddsBase(3, <ArcadeOddsModel>{
             "reward": "a10",
             "item": "Timecandy1",
-            "perLaunch": 0.005485133904187065
+            "perLaunch": 0.005485133904187066
         }),
         new ArcadeOddsBase(4, <ArcadeOddsModel>{
             "reward": "a15",
             "item": "Gfoodcoupon",
-            "perLaunch": 0.01723899227030221
+            "perLaunch": 0.017238992270302206
         }),
         new ArcadeOddsBase(5, <ArcadeOddsModel>{
             "reward": "a16",
             "item": undefined,
-            "perLaunch": 0.06429669360111981
+            "perLaunch": 0.06429862729821377
         }),
         new ArcadeOddsBase(6, <ArcadeOddsModel>{
             "reward": "a11",
@@ -49,7 +49,7 @@ export const initArcadeOddsRepo = () => {
         new ArcadeOddsBase(8, <ArcadeOddsModel>{
             "reward": "a4",
             "item": undefined,
-            "perLaunch": 0.009400650306026244
+            "perLaunch": 0.00936537815425387
         }),
         new ArcadeOddsBase(9, <ArcadeOddsModel>{
             "reward": "a5",
@@ -69,17 +69,17 @@ export const initArcadeOddsRepo = () => {
         new ArcadeOddsBase(12, <ArcadeOddsModel>{
             "reward": "a19",
             "item": "StampC4",
-            "perLaunch": 1.5469576751636136e-06
+            "perLaunch": 1.3922619076472522e-06
         }),
         new ArcadeOddsBase(13, <ArcadeOddsModel>{
             "reward": "a19",
             "item": "StampC5",
-            "perLaunch": 3.558002652876312e-06
+            "perLaunch": 3.2022023875886806e-06
         }),
         new ArcadeOddsBase(14, <ArcadeOddsModel>{
             "reward": "a19",
             "item": "StampC8",
-            "perLaunch": 1.4232010611505246e-05
+            "perLaunch": 1.280880955035472e-05
         }),
         new ArcadeOddsBase(15, <ArcadeOddsModel>{
             "reward": "a18",
@@ -117,31 +117,36 @@ export const initArcadeOddsRepo = () => {
             "perLaunch": 0.0001763607588618635
         }),
         new ArcadeOddsBase(22, <ArcadeOddsModel>{
+            "reward": "a27",
+            "item": "BallJoePickle",
+            "perLaunch": 3.52721517723727e-05
+        }),
+        new ArcadeOddsBase(23, <ArcadeOddsModel>{
             "reward": "a14",
             "item": "Timecandy6",
             "perLaunch": 5.090534794900701e-05
         }),
-        new ArcadeOddsBase(23, <ArcadeOddsModel>{
+        new ArcadeOddsBase(24, <ArcadeOddsModel>{
             "reward": "a24",
             "item": "GemP10",
             "perLaunch": 5.817754051315086e-05
         }),
-        new ArcadeOddsBase(24, <ArcadeOddsModel>{
+        new ArcadeOddsBase(25, <ArcadeOddsModel>{
             "reward": "a22",
             "item": "EquipmentHats65",
             "perLaunch": 1.4544385128287715e-05
         }),
-        new ArcadeOddsBase(25, <ArcadeOddsModel>{
+        new ArcadeOddsBase(26, <ArcadeOddsModel>{
             "reward": "a25",
             "item": "ExpBalloon3",
             "perLaunch": 5.817754051315086e-05
         }),
-        new ArcadeOddsBase(26, <ArcadeOddsModel>{
+        new ArcadeOddsBase(27, <ArcadeOddsModel>{
             "reward": "a26",
             "item": "CardPack2",
             "perLaunch": 1.4544385128287729e-05
         }),
-        new ArcadeOddsBase(27, <ArcadeOddsModel>{
+        new ArcadeOddsBase(28, <ArcadeOddsModel>{
             "reward": "a26",
             "item": "CardPack3",
             "perLaunch": 7.2721925641438645e-06

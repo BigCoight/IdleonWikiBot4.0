@@ -162,8 +162,8 @@ class NotAFragment(ValueError):
 #: `PIT O ' PAGES`; closing those is tidying the presentation, which is allowed,
 #: and is the only thing done to the game's own words. The apostrophe closes on
 #: its left only -- `PIT O' PAGES` has a space after it and the game put it
-#: there.
-_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])|(?<=\w) (?=')")
+#: there. A multiplier's `X` closes on its number: `1.20X CLASS EXP`.
+_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])|(?<=\w) (?=')|(?<=\d) (?=X\b)")
 
 
 def _tidy(text: str) -> str:
@@ -547,11 +547,19 @@ def moved(before: str, after: str) -> str | None:
     names = named(after)
     if names is None:
         return None
-    return f"{_listed(list(names))}, no longer {_shape(was)}; now {_shape(now)}"
+    listed = _listed(list(names))
+    return f"{listed}, no longer {_shape(was, listed)}; now {_shape(now, listed)}"
 
 
-def _shape(said: str) -> str:
-    """The `, as a percentage bonus` half of a reading, without the names."""
+def _shape(said: str, names: str = "") -> str:
+    """The `, as a percentage bonus` half of a reading, without the names.
+
+    The names are cut off whole when given: a call's own arguments hold commas
+    (`RandomEvent("KillroyBonuses", 5, 0)`), so the first comma is not the end
+    of the names.
+    """
+    if names and said.startswith(names + ", "):
+        return said.removeprefix(names + ", ")
     return said.split(", ", 1)[1] if ", " in said else said
 
 
@@ -666,6 +674,9 @@ def _multiplier(node: Node) -> str | None:
         and _bonus(node.args[1])
     ):
         return "as a multiplier, floored at 1"
+    clamped = _clamped(node)
+    if clamped is not None:
+        return clamped
     if isinstance(node, Reference):
         return "multiplicative"
     if isinstance(node, Binary) and node.operator == "+" and _is(node.left, "1"):
@@ -682,6 +693,25 @@ def _multiplier(node: Node) -> str | None:
             return "as a reduction, " + inner.removeprefix("as a multiplier, ")
         return None
     return None
+
+
+def _clamped(node: Node) -> str | None:
+    """`max(1, min(N, <multiplier>))`: a multiplier held between 1 and N."""
+    if not (
+        isinstance(node, Call) and node.name == "max" and len(node.args) == 2
+        and _is(node.args[0], "1")
+    ):
+        return None
+    inner = node.args[1]
+    if not (isinstance(inner, Call) and inner.name == "min" and len(inner.args) == 2):
+        return None
+    cap, factor = inner.args
+    if isinstance(factor, Number):
+        cap, factor = factor, cap
+    if not isinstance(cap, Number):
+        return None
+    shape = _multiplier(factor)
+    return None if shape is None else f"{shape}, held between x1 and x{cap.text}"
 
 
 def _one_plus(right: Node) -> str | None:

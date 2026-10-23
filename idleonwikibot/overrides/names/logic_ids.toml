@@ -153,3 +153,14 @@ arg = 0
 section = "BribeDescriptions"
 kind = "rows"
 column = 0
+
+# The Pet Arena's Crucible bonuses: `LabMainBonusDESC` holds the Arena's
+# bonuses then the Crucible's, and `Breeding("PetArenaCrucBonus", "0", i, 0)`
+# counts from the first Crucible one. Evidence: `BreedingArenaBonusRepo`.
+[[resolver]]
+call = "Breeding"
+selector = "PetArenaCrucBonus"
+arg = 2
+section = "LabMainBonusDESC"
+kind = "list"
+offset_list = "round_for_pet_unlock_bonus"

@@ -1,0 +1,202 @@
+{
+  "0": {
+    "position": 0,
+    "text": "You can now find the Verisimilitude Artifacts",
+    "hover": "This is a new Sailing Artifact Tier! It now goes Ancient, Eldritch, Sovereign, Omnipotent, Transcendent, then Verisimilitude!",
+    "cost": 10,
+    "rank": 1,
+    "odds": null
+  },
+  "1": {
+    "position": 1,
+    "text": "Spelunking Caverns get a Shortcut every 50 Depths",
+    "hover": "Shortcut are for normal mode only, not Manic mode!",
+    "cost": 27,
+    "rank": 2,
+    "odds": null
+  },
+  "2": {
+    "position": 2,
+    "text": "Unlock Singularity Mode for the Coral Kid",
+    "hover": "The Coral Kid can now turn Divinity PTS into Singularity Spirals for new upgrades! Remember to drop the Fishbowl on him if you haven't already!",
+    "cost": 82,
+    "rank": 3,
+    "odds": null
+  },
+  "3": {
+    "position": 3,
+    "text": "Unlock the Pink Jellyfish within the Menagerie",
+    "hover": "The Menagerie is located in the Molten Edge map, 15 maps away from town!",
+    "cost": 259,
+    "rank": 4,
+    "odds": null
+  },
+  "4": {
+    "position": 4,
+    "text": "New Musselini Upgrades at The Clamworks",
+    "hover": null,
+    "cost": 793,
+    "rank": 5,
+    "odds": null
+  },
+  "5": {
+    "position": 5,
+    "text": "Unlock the Blue Jellyfish within the Menagerie",
+    "hover": "The Menagerie is located in the Molten Edge map, 15 maps away from town!",
+    "cost": 2315,
+    "rank": 6,
+    "odds": null
+  },
+  "6": {
+    "position": 6,
+    "text": "Mobs drop Omega Arcade Balls, 1 in $ chance",
+    "hover": "Omega Balls SIXTUPLE the bonus of upgrades in the Gold Ball Arcade Shop! You must upgrade to 'Super' first with Cosmic Balls though!",
+    "cost": 6377,
+    "rank": 7,
+    "odds": 5000
+  },
+  "7": {
+    "position": 7,
+    "text": "Unlock the Red Jellyfish within the Menagerie",
+    "hover": "The Menagerie is located in the Molten Edge map, 15 maps away from town!",
+    "cost": 16565,
+    "rank": 9,
+    "odds": null
+  },
+  "8": {
+    "position": 8,
+    "text": "Unlock the Crucible Mode in the Breeding Arena",
+    "hover": "This is the Hardmode version of the Breeding Arena, with enemies having more HP, dealing more DMG, and giving a NEW set of bonuses!",
+    "cost": 40608,
+    "rank": 11,
+    "odds": null
+  },
+  "9": {
+    "position": 9,
+    "text": "Increases Max LV of the 'Pillar' Coral Reef by +3",
+    "hover": null,
+    "cost": 94112,
+    "rank": 13,
+    "odds": null
+  },
+  "10": {
+    "position": 10,
+    "text": "Unlock the Silver Jellyfish within the Menagerie",
+    "hover": "The Menagerie is located in the Molten Edge map, 15 maps away from town!",
+    "cost": 206529,
+    "rank": 15,
+    "odds": null
+  },
+  "11": {
+    "position": 11,
+    "text": "+10 Max Shiny LV in Breeding",
+    "hover": "Each Shiny LV above 20 is +1 OverLV, which multiply Mob DMG and Shiny LV Up Rate",
+    "cost": 429697,
+    "rank": 17,
+    "odds": null
+  },
+  "12": {
+    "position": 12,
+    "text": "Unlock the Yellow Jellyfish within the Menagerie",
+    "hover": "The Menagerie is located in the Molten Edge map, 15 maps away from town!",
+    "cost": 848334,
+    "rank": 19,
+    "odds": null
+  },
+  "13": {
+    "position": 13,
+    "text": "Lv.600+ Sailing Ships become Nightmariners",
+    "hover": "Each LV of a Nightmariner above 600 boosts the Nightmariner Bonuses, shown in the Top-Left of the Sailing Crew Tab",
+    "cost": 1590082,
+    "rank": 21,
+    "odds": null
+  },
+  "14": {
+    "position": 14,
+    "text": "Adds 2 new White Legend Talents to Whallamus",
+    "hover": null,
+    "cost": 2830132,
+    "rank": 23,
+    "odds": null
+  },
+  "15": {
+    "position": 15,
+    "text": "Never lose Stim from starting Spelunking Delves",
+    "hover": null,
+    "cost": 4782925,
+    "rank": 25,
+    "odds": null
+  },
+  "16": {
+    "position": 16,
+    "text": "Adds a new Atom type to the Atom Collider",
+    "hover": null,
+    "cost": 7672542,
+    "rank": 27,
+    "odds": null
+  },
+  "17": {
+    "position": 17,
+    "text": "Boosts max Flair LV of Statues to Elegant",
+    "hover": null,
+    "cost": 11676373,
+    "rank": 29,
+    "odds": null
+  },
+  "18": {
+    "position": 18,
+    "text": "Doubles the 1st trait for Wizards",
+    "hover": "During Worship, the first Trait you select for each Wizard counts for DOUBLE, and is shown in gold.",
+    "cost": 16845275,
+    "rank": 31,
+    "odds": null
+  },
+  "19": {
+    "position": 19,
+    "text": "Boost the Max LV of various Legend Talents",
+    "hover": null,
+    "cost": 23017008,
+    "rank": 33,
+    "odds": null
+  },
+  "20": {
+    "position": 20,
+    "text": "Boost the Max Cooking LV by +10",
+    "hover": null,
+    "cost": 29753964,
+    "rank": 35,
+    "odds": null
+  },
+  "21": {
+    "position": 21,
+    "text": "Boost the Max Tiny Cog Tier to T11",
+    "hover": "Each Tier is 2x rarer than the last, making a T11 Tiny Cog about a 1 in 2000 chance!",
+    "cost": 36342829,
+    "rank": 37,
+    "odds": null
+  },
+  "22": {
+    "position": 22,
+    "text": "Maize and Muffin Sticker Bonuses are now Multi",
+    "hover": "This means the Laissez Maize and Chocotastic Muffin now give multiplicative bonuses instead of additive!",
+    "cost": 41884448,
+    "rank": 39,
+    "odds": null
+  },
+  "23": {
+    "position": 23,
+    "text": "Unlock the Green Jellyfish within the Menagerie",
+    "hover": "The Menagerie is located in the Molten Edge map, 15 maps away from town!",
+    "cost": 45473550,
+    "rank": 41,
+    "odds": null
+  },
+  "24": {
+    "position": 24,
+    "text": "Adds a new Magnifier to use on Research Observations",
+    "hover": null,
+    "cost": 46427703,
+    "rank": 43,
+    "odds": null
+  }
+}

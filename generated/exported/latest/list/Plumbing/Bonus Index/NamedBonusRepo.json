@@ -1,0 +1,74 @@
+[
+  {
+    "key": "Have_ban_k",
+    "name": "Alpha Omega Pack",
+    "system": "Gem Shop",
+    "page": "Gem Shop",
+    "family": "Account",
+    "text": "2x Lumi/hr"
+  },
+  {
+    "key": "Have_ban_l",
+    "name": "Imperial Power Pack",
+    "system": "Gem Shop",
+    "page": "Gem Shop",
+    "family": "Account",
+    "text": "3x Lumi/hr"
+  },
+  {
+    "key": "Have_ban_m",
+    "name": "Pack of Magnificence",
+    "system": "Gem Shop",
+    "page": "Gem Shop",
+    "family": "Account",
+    "text": "3x Lumi/hr"
+  },
+  {
+    "key": "PinkJellyBonus",
+    "name": "Pink Jelly",
+    "system": "Luminous Menagerie",
+    "page": "Luminous Menagerie",
+    "family": "World 7",
+    "text": "+1% Lumi gains for each Pink Jelly bought with coins"
+  },
+  {
+    "key": "ConstBuildBONUSES:3",
+    "name": "Menagerie Build 4",
+    "system": "Luminous Menagerie",
+    "page": "Luminous Menagerie",
+    "family": "World 7",
+    "text": "+3% Lumi gains for each level of the Menagerie's fourth build"
+  },
+  {
+    "key": "bun_v",
+    "name": "Deathbringer Pack",
+    "system": "Gem Shop",
+    "page": "Gem Shop",
+    "family": "Account",
+    "text": "+5 Ribbons every day"
+  },
+  {
+    "key": "ban_f",
+    "name": "Paradise Pack",
+    "system": "Gem Shop",
+    "page": "Gem Shop",
+    "family": "Account",
+    "text": "+5 Ribbons every day"
+  },
+  {
+    "key": "ban_a",
+    "name": "5th Birthday Bundle",
+    "system": "Gem Shop",
+    "page": "Gem Shop",
+    "family": "Account",
+    "text": "All daily ribbons earned are +1 rank higher"
+  },
+  {
+    "key": "ArcMultBon",
+    "name": "Arcane Crystal Bonus",
+    "system": "Arcane Cultist",
+    "page": "Arcane Cultist",
+    "family": "Account",
+    "text": "The current map's Arcane Crystal multiplier, which grows with the kills on that map"
+  }
+]

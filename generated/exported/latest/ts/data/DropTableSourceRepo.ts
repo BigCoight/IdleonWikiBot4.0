@@ -1703,6 +1703,12 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable34"
                 },
                 {
+                    "name": "w7c3",
+                    "chance": 0.001,
+                    "rolls": 1,
+                    "through": "DropTable34"
+                },
+                {
                     "name": "w7d1",
                     "chance": 0.0025,
                     "rolls": 1,
@@ -3539,6 +3545,12 @@ export const initDropTableSourceRepo = () => {
                 },
                 {
                     "name": "w7b12",
+                    "chance": 5e-06,
+                    "rolls": 1,
+                    "through": "DropTable34"
+                },
+                {
+                    "name": "w7c3",
                     "chance": 5e-06,
                     "rolls": 1,
                     "through": "DropTable34"

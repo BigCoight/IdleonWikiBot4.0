@@ -1079,6 +1079,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Glimbo_VIP_Pass"),
                     "price": 199,
                     "position": 10
+                },
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Glimbo_VIP_Pass"),
+                    "price": 210,
+                    "position": 8
                 }
             ]
         }),
@@ -1313,6 +1322,171 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Boat_Discount"),
                     "price": 100,
                     "position": 6
+                }
+            ]
+        }),
+        new EventShopHistoryBase(56, <EventShopHistoryModel>{
+            "index": 56,
+            "name": new GameText("Big_Clot"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Big_Clot"),
+                    "price": 30,
+                    "position": 0
+                }
+            ]
+        }),
+        new EventShopHistoryBase(57, <EventShopHistoryModel>{
+            "index": 57,
+            "name": new GameText("Ivory_Locket"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Ivory_Locket"),
+                    "price": 100,
+                    "position": 4
+                }
+            ]
+        }),
+        new EventShopHistoryBase(58, <EventShopHistoryModel>{
+            "index": 59,
+            "name": new GameText("Smol_Pouch"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Smol_Pouch"),
+                    "price": 25,
+                    "position": 1
+                }
+            ]
+        }),
+        new EventShopHistoryBase(59, <EventShopHistoryModel>{
+            "index": 60,
+            "name": new GameText("A_North_Star"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("A_North_Star"),
+                    "price": 60,
+                    "position": 5
+                }
+            ]
+        }),
+        new EventShopHistoryBase(60, <EventShopHistoryModel>{
+            "index": 61,
+            "name": new GameText("Organic_Label"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Organic_Label"),
+                    "price": 90,
+                    "position": 6
+                }
+            ]
+        }),
+        new EventShopHistoryBase(61, <EventShopHistoryModel>{
+            "index": 62,
+            "name": new GameText("Extra_Lumi"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Extra_Lumi"),
+                    "price": 50,
+                    "position": 2
+                }
+            ]
+        }),
+        new EventShopHistoryBase(62, <EventShopHistoryModel>{
+            "index": 63,
+            "name": new GameText("Menagerie_Shell"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Menagerie_Shell"),
+                    "price": 250,
+                    "position": 9
+                }
+            ]
+        }),
+        new EventShopHistoryBase(63, <EventShopHistoryModel>{
+            "index": 64,
+            "name": new GameText("Graduate_Thesis"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Graduate_Thesis"),
+                    "price": 15,
+                    "position": 3
+                }
+            ]
+        }),
+        new EventShopHistoryBase(64, <EventShopHistoryModel>{
+            "index": 65,
+            "name": new GameText("Gilded_Awnings"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Gilded_Awnings"),
+                    "price": 120,
+                    "position": 7
+                }
+            ]
+        }),
+        new EventShopHistoryBase(65, <EventShopHistoryModel>{
+            "index": 66,
+            "name": new GameText("Full_Kitchen_Simmer"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Full_Kitchen_Simmer"),
+                    "price": 190,
+                    "position": 10
+                }
+            ]
+        }),
+        new EventShopHistoryBase(66, <EventShopHistoryModel>{
+            "index": 67,
+            "name": new GameText("Slot_of_Friendship"),
+            "editions": [
+                {
+                    "build": "1.24",
+                    "event": "SpoopyYes",
+                    "eventName": new GameText("The_Wheel"),
+                    "edition": "Halloween 2026",
+                    "name": new GameText("Slot_of_Friendship"),
+                    "price": 200,
+                    "position": 11
                 }
             ]
         })    

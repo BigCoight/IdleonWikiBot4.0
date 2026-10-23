@@ -35,7 +35,7 @@ cache.DNSM.PlayerACCDN *= (1 + cache.DNSM.AlchBubbles.AccPct / 100)
             + GetBuffBonuses(124, 1)
             + ArbitraryCode("StatueBonusGiven14")
             + ArcadeBonus(2 = +{% Total Accuracy)
-            + FlurboShop(5 = Dungeonic Damage|Talent)
+            + FlurboShop(5 = Dungeonic Damage Talent)
             + GetBribeBonus("21" = Glitched Acc Formula)
             + Companions(23 = Green Mushroom)
         ) / 100

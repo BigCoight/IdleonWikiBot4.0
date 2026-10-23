@@ -65870,7 +65870,7 @@ export const initBehaviourRepo = () => {
                     "displayName": "TESTING",
                     "order": 13,
                     "enabled": false,
-                    "repeats": false
+                    "repeats": true
                 },
                 {
                     "id": 8,
@@ -65902,7 +65902,7 @@ export const initBehaviourRepo = () => {
                     "displayName": "TESTING",
                     "order": 14,
                     "enabled": false,
-                    "repeats": true
+                    "repeats": false
                 },
                 {
                     "id": 13,

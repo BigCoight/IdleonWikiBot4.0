@@ -1,0 +1,214 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "Account",
+ "system": "Pets",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Companion",
+     "changed": [
+      {
+       "name": "{{MonsterDisplay|Koi Fish}}",
+       "key": "w7b1b",
+       "fields": [
+        {
+         "label": "Second description",
+         "before": "200x Gaming Bits gained (World 5 feature)",
+         "after": "500x Gaming Bits gained (World 5 feature)"
+        },
+        {
+         "label": "Second bonus",
+         "before": "{{Numdisplay|199}}",
+         "after": "{{Numdisplay|499}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Neonscale}}",
+       "key": "w7b6b",
+       "fields": [
+        {
+         "label": "Upgrade cost",
+         "before": "{{Numdisplay|3900}}",
+         "after": "{{Numdisplay|3100}}"
+        },
+        {
+         "label": "Second description",
+         "before": "{1 new Research Shape, and a new 1.15x Research EXP multi",
+         "after": "{1 Research Shape, and a new 1.50x Research EXP multi"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Pirate Deckhand}}",
+       "key": "w7b11",
+       "fields": [
+        {
+         "label": "Upgrade cost",
+         "before": "{{Numdisplay|4100}}",
+         "after": "{{Numdisplay|3750}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Maccie}}",
+       "key": "w5a2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "{30% Lumi Hourly Gains for the Luminous Menagerie"
+        },
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Tournament power",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|160}}"
+        },
+        {
+         "label": "Upgrade cost",
+         "after": "{{Numdisplay|4250}}"
+        },
+        {
+         "label": "Tournament power plus",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Second description",
+         "after": "+80% Lumi Hourly Gains for the Luminous Menagerie"
+        },
+        {
+         "label": "Second bonus",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Pool",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Group",
+         "after": "Exclusive Pets"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Glowfish}}",
+       "key": "w7b8",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Both +200 and 1.20x Max Stamina for Spelunking!",
+         "after": "Both {200 and 1.20x Max Stamina for Spelunking!"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ancientfish}}",
+       "key": "w7b9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "{1 Minehead Doubler, {1 Sushi Doubler, and {1 Jelly Operator Doubler"
+        },
+        {
+         "label": "Second description",
+         "after": "{2 Minehead Doublers, {2 Sushi Doublers, and {2 Jelly Operator Doublers"
+        },
+        {
+         "label": "Second bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Pipsqueak}}",
+       "key": "r0d",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "The lord of amber herself is keeping her bonus a secret... for now...",
+         "after": "Get +2 Omnijade. Each one now gives +2 LVs daily without raising cost."
+        },
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Second description",
+         "before": "Bonus still unknown... for now...",
+         "after": "Get +3 Omnijade. Each now gives +3 LVs daily without raising cost."
+        },
+        {
+         "label": "Second bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Guppy}}",
+       "key": "w7c3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Guppy got memory of goldfish... Guppy forgot what his bonus is, for now..."
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Recycle crystals",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Tournament power",
+         "after": "{{Numdisplay|480}}"
+        },
+        {
+         "label": "Upgrade cost",
+         "after": "{{Numdisplay|7200}}"
+        },
+        {
+         "label": "Tournament power plus",
+         "after": "{{Numdisplay|650}}"
+        },
+        {
+         "label": "Second description",
+         "after": "Bonus still unknown... for now..."
+        },
+        {
+         "label": "Second bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Pool",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Companion",
+     "place": [
+      "Account",
+      "Pets"
+     ],
+     "repository": "CompanionRepo"
+    }
+   ],
+   "size": 17340
+  }
+ ]
+}

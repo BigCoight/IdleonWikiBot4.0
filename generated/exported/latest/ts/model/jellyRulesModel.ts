@@ -30,6 +30,7 @@ export interface JellyRulesModel {
     attackBase: number,
     attackStep: number,
     attackEvery: number,
+    attackStepped?: boolean,
     cooldownScale: number,
     cooldowns: number[],
     damageScale: number,

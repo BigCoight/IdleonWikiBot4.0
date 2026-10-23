@@ -1,17 +1,8 @@
-# Tesseract Rules — Misc
+# Tesseract Rules — World 7/Tesseract
 
-1.22 → 1.23. *added whole, 1 rows.*
+1.23b → 1.24. *1 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-| **new** | **tesseract** | | |
-| | Prisma base | -- | 1000 |
-| | Prisma growth | -- | 1.27 |
-| | Prisma mult base | -- | 2 |
-| | Prisma mult cap | -- | 4 |
-| | Charge start | -- | 200 |
-| | Charge floor | -- | 50 |
-| | Charge bonus cap | -- | 100 |
-| | Tenteyecle talent | -- | 483 |
-| | Cosmos base | -- | 1.1 |
-| | Maps without arcane energy | -- | 1) ForestBOSS · 2) zDesertNightZboss · 3) ySnowCBOSS · 4) xSpaceaaTow… |
+|  | **tesseract** | | |
+| | Prisma mult cap | 4 | 5 |

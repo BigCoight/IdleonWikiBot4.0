@@ -1,0 +1,5316 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.24",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "latest": {
+   "key": "slot",
+   "caption": "{board_name}, Day {day}",
+   "filters": [
+    "board"
+   ],
+   "notes": {
+    "page": "Data:Leaderboards Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "boards": [
+     {
+      "board": "R0",
+      "board_name": "Beginner Raid"
+     },
+     {
+      "board": "R1",
+      "board_name": "Veteran Raid"
+     },
+     {
+      "board": "R2",
+      "board_name": "Nightmare Raid"
+     },
+     {
+      "board": "T0",
+      "board_name": "Bronze"
+     },
+     {
+      "board": "T1",
+      "board_name": "Silver"
+     },
+     {
+      "board": "T2",
+      "board_name": "Gold"
+     }
+    ]
+   },
+   "columns": [
+    {
+     "kind": "amount",
+     "head": "Place",
+     "id": "place",
+     "field": "place"
+    },
+    {
+     "kind": "plain",
+     "head": "Player",
+     "id": "name",
+     "field": "name"
+    },
+    {
+     "kind": "number",
+     "head": "Score",
+     "id": "score",
+     "field": "score",
+     "commas": true
+    },
+    {
+     "kind": "number",
+     "head": "Pet Power",
+     "id": "pet_power",
+     "field": "pet_power",
+     "empty": "",
+     "commas": true
+    },
+    {
+     "kind": "list",
+     "head": "Pets",
+     "id": "pets",
+     "field": "pets",
+     "role": "long",
+     "each": {
+      "kind": "picture",
+      "id": "picture",
+      "field": "picture_file",
+      "size": 24
+     },
+     "sep": " "
+    }
+   ],
+   "rows": [
+    {
+     "slot": "R0:1",
+     "board": "R0",
+     "place": 1,
+     "name": "Amemir",
+     "score": 88,
+     "pet_power": 12832,
+     "pets": [
+      {
+       "picture_file": "Magni Pufferfin Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R0:2",
+     "board": "R0",
+     "place": 2,
+     "name": "NeverWipes",
+     "score": 88,
+     "pet_power": 12742,
+     "pets": [
+      {
+       "picture_file": "Pipsqueak Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Earl Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R0:3",
+     "board": "R0",
+     "place": 3,
+     "name": "Hotair",
+     "score": 88,
+     "pet_power": 11857,
+     "pets": [
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Earl Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R1:1",
+     "board": "R1",
+     "place": 1,
+     "name": "Sinnol Damson",
+     "score": 72,
+     "pet_power": 9842,
+     "pets": [
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R1:2",
+     "board": "R1",
+     "place": 2,
+     "name": "lordfontes",
+     "score": 71,
+     "pet_power": 10032,
+     "pets": [
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Troll Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R1:3",
+     "board": "R1",
+     "place": 3,
+     "name": "Gofofo",
+     "score": 69,
+     "pet_power": 10552,
+     "pets": [
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R2:1",
+     "board": "R2",
+     "place": 1,
+     "name": "Ximzedo",
+     "score": 35,
+     "pet_power": 6277,
+     "pets": [
+      {
+       "picture_file": "Magni Pufferfin Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R2:2",
+     "board": "R2",
+     "place": 2,
+     "name": "Tyjan",
+     "score": 35,
+     "pet_power": 5467,
+     "pets": [
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "R2:3",
+     "board": "R2",
+     "place": 3,
+     "name": "pdtin",
+     "score": 31,
+     "pet_power": 5590,
+     "pets": [
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T0:1",
+     "board": "T0",
+     "place": 1,
+     "name": "thataintme",
+     "score": 14,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T0:2",
+     "board": "T0",
+     "place": 2,
+     "name": "bBobstilltry",
+     "score": 14,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T0:3",
+     "board": "T0",
+     "place": 3,
+     "name": "DameH9",
+     "score": 14,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T1:1",
+     "board": "T1",
+     "place": 1,
+     "name": "Buttsaggington3",
+     "score": 86,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T1:2",
+     "board": "T1",
+     "place": 2,
+     "name": "XxamberxX",
+     "score": 86,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T1:3",
+     "board": "T1",
+     "place": 3,
+     "name": "everybod",
+     "score": 86,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T2:1",
+     "board": "T2",
+     "place": 1,
+     "name": "sewercookie",
+     "score": 402,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Pipsqueak Idle.gif"
+      },
+      {
+       "picture_file": "Magni Pufferfin Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Earl Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T2:2",
+     "board": "T2",
+     "place": 2,
+     "name": "blue gud",
+     "score": 391,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Pipsqueak Idle.gif"
+      },
+      {
+       "picture_file": "Magni Pufferfin Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      }
+     ]
+    },
+    {
+     "slot": "T2:3",
+     "board": "T2",
+     "place": 3,
+     "name": "lil losty",
+     "score": 373,
+     "pet_power": null,
+     "pets": [
+      {
+       "picture_file": "Pipsqueak Idle.gif"
+      },
+      {
+       "picture_file": "Magni Pufferfin Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Glunko Idle.gif"
+      },
+      {
+       "picture_file": "Dreadnaught Captain Idle.gif"
+      },
+      {
+       "picture_file": "Royal Egg Idle.gif"
+      },
+      {
+       "picture_file": "Smoke Devil Idle.gif"
+      },
+      {
+       "picture_file": "Bubba the Seal Idle.gif"
+      },
+      {
+       "picture_file": "Boomy Mine Idle.gif"
+      },
+      {
+       "picture_file": "Verminous Idle.gif"
+      },
+      {
+       "picture_file": "Abacus Frog Idle.gif"
+      },
+      {
+       "picture_file": "Gelatinous Cuboid Idle.gif"
+      },
+      {
+       "picture_file": "Rift Hivemind Idle.gif"
+      },
+      {
+       "picture_file": "Bin Goosey Idle.gif"
+      },
+      {
+       "picture_file": "King Doot Idle.gif"
+      },
+      {
+       "picture_file": "Poppy Idle.gif"
+      },
+      {
+       "picture_file": "Ancient Golem Idle.gif"
+      },
+      {
+       "picture_file": "Glunko The Massive Idle.gif"
+      },
+      {
+       "picture_file": "Rift Stalker Idle.gif"
+      },
+      {
+       "picture_file": "Imperial Ogre Idle.gif"
+      },
+      {
+       "picture_file": "RIP Tide Idle.gif"
+      },
+      {
+       "picture_file": "Pirate Deckhand Idle.gif"
+      },
+      {
+       "picture_file": "Coralcave Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Whale Idle.gif"
+      },
+      {
+       "picture_file": "Glowfish Idle.gif"
+      },
+      {
+       "picture_file": "Eggroll Idle.gif"
+      },
+      {
+       "picture_file": "Armadillo Idle.gif"
+      },
+      {
+       "picture_file": "Mama Troll Idle.gif"
+      },
+      {
+       "picture_file": "Vanillie Idle.gif"
+      },
+      {
+       "picture_file": "Dedotated Ram Idle.gif"
+      },
+      {
+       "picture_file": "Squirrel Idle.gif"
+      },
+      {
+       "picture_file": "Wild Boar Idle.gif"
+      },
+      {
+       "picture_file": "Pufferblob Idle.gif"
+      },
+      {
+       "picture_file": "Neonscale Idle.gif"
+      },
+      {
+       "picture_file": "Wickerlight Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Leek Spirit Idle.gif"
+      },
+      {
+       "picture_file": "Mr Pig Idle.gif"
+      },
+      {
+       "picture_file": "Rift Spooker Idle.gif"
+      },
+      {
+       "picture_file": "Ricecake Idle.gif"
+      },
+      {
+       "picture_file": "Mantaray Idle.gif"
+      },
+      {
+       "picture_file": "Glimbo Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Custard Idle.gif"
+      },
+      {
+       "picture_file": "Cool Bird Idle.gif"
+      },
+      {
+       "picture_file": "Spirit Reindeer Idle.gif"
+      },
+      {
+       "picture_file": "Whallamus Idle.gif"
+      },
+      {
+       "picture_file": "Samurai Guardian Idle.gif"
+      },
+      {
+       "picture_file": "Koi Fish Idle.gif"
+      },
+      {
+       "picture_file": "Rift Jocund Idle.gif"
+      },
+      {
+       "picture_file": "Sheepie Idle.gif"
+      },
+      {
+       "picture_file": "Balloonfish Idle.gif"
+      },
+      {
+       "picture_file": "Santas Little Helper Idle.gif"
+      },
+      {
+       "picture_file": "Magician Grub Idle.gif"
+      },
+      {
+       "picture_file": "Rift Slug Idle.gif"
+      },
+      {
+       "picture_file": "Jellofish Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Capybara Idle.gif"
+      },
+      {
+       "picture_file": "Axolotl Idle.gif"
+      },
+      {
+       "picture_file": "Panda Idle.gif"
+      },
+      {
+       "picture_file": "Shellslug Idle.gif"
+      },
+      {
+       "picture_file": "Mechanical Mouse Idle.gif"
+      },
+      {
+       "picture_file": "Potluck Idle.gif"
+      },
+      {
+       "picture_file": "Crystal Cuttlefish Idle.gif"
+      },
+      {
+       "picture_file": "Molti Idle.gif"
+      },
+      {
+       "picture_file": "Biggole Mole Idle.gif"
+      },
+      {
+       "picture_file": "Mallay Idle.gif"
+      },
+      {
+       "picture_file": "Chippy Idle.gif"
+      },
+      {
+       "picture_file": "Hedgehog Idle.gif"
+      },
+      {
+       "picture_file": "Cryosnake Idle.gif"
+      },
+      {
+       "picture_file": "Clammie Idle.gif"
+      },
+      {
+       "picture_file": "Baby Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bored Bean Idle.gif"
+      },
+      {
+       "picture_file": "Eamsy Earl Idle.gif"
+      },
+      {
+       "picture_file": "Valenslime Idle.gif"
+      },
+      {
+       "picture_file": "Sandy Pot Idle.gif"
+      },
+      {
+       "picture_file": "Gigafrog Idle.gif"
+      },
+      {
+       "picture_file": "Poisonic Frog Idle.gif"
+      },
+      {
+       "picture_file": "Bunny Idle.gif"
+      },
+      {
+       "picture_file": "Litterfish Idle.gif"
+      },
+      {
+       "picture_file": "Santa Snake Idle.gif"
+      },
+      {
+       "picture_file": "Bloque Idle.gif"
+      },
+      {
+       "picture_file": "Spearfish Idle.gif"
+      },
+      {
+       "picture_file": "Frog Idle.gif"
+      },
+      {
+       "picture_file": "Mashed Potato Idle.gif"
+      },
+      {
+       "picture_file": "Purp Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Equinox Broadbass Idle.gif"
+      },
+      {
+       "picture_file": "Lucky Slug Idle.gif"
+      },
+      {
+       "picture_file": "Flying Worm Idle.gif"
+      },
+      {
+       "picture_file": "Mafioso Idle.gif"
+      },
+      {
+       "picture_file": "Baby Boa Idle.gif"
+      },
+      {
+       "picture_file": "Slime Idle.gif"
+      },
+      {
+       "picture_file": "Quenchie Idle.gif"
+      },
+      {
+       "picture_file": "Green Mushroom Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Ram Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Ram Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Ram Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Troll Idle.gif"
+      },
+      {
+       "picture_file": "Bronze Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Silver Champion Earl Idle.gif"
+      },
+      {
+       "picture_file": "Gold Champion Earl Idle.gif"
+      }
+     ]
+    }
+   ],
+   "shared": {
+    "by": [
+     "board"
+    ],
+    "values": {
+     "=R0": {
+      "board_name": "Beginner Raid",
+      "day": 120
+     },
+     "=R1": {
+      "board_name": "Veteran Raid",
+      "day": 114
+     },
+     "=R2": {
+      "board_name": "Nightmare Raid",
+      "day": 120
+     },
+     "=T0": {
+      "board_name": "Bronze",
+      "day": 246
+     },
+     "=T1": {
+      "board_name": "Silver",
+      "day": 246
+     },
+     "=T2": {
+      "board_name": "Gold",
+      "day": 246
+     }
+    }
+   },
+   "fields": [
+    "board",
+    "board_name",
+    "day",
+    "name",
+    "pet_power",
+    "pets",
+    "place",
+    "score",
+    "slot"
+   ]
+  },
+  "players": {
+   "key": "slot",
+   "caption": "{board_name} Players",
+   "sortable": true,
+   "filters": [
+    "board"
+   ],
+   "notes": {
+    "page": "Data:Leaderboards Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "plain",
+     "head": "Player",
+     "id": "name",
+     "field": "name"
+    },
+    {
+     "kind": "amount",
+     "head": "Days Placed",
+     "id": "placed",
+     "field": "placed"
+    },
+    {
+     "kind": "amount",
+     "head": "Best Place",
+     "id": "best",
+     "field": "best"
+    },
+    {
+     "kind": "amount",
+     "head": "Days First",
+     "id": "firsts",
+     "field": "firsts"
+    },
+    {
+     "kind": "number",
+     "head": "Best Score",
+     "id": "top_score",
+     "field": "top_score",
+     "commas": true
+    }
+   ],
+   "rows": [
+    {
+     "slot": "R0:NeverWipes",
+     "board": "R0",
+     "name": "NeverWipes",
+     "placed": 2,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 88
+    },
+    {
+     "slot": "R0:Hotair",
+     "board": "R0",
+     "name": "Hotair",
+     "placed": 2,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 88
+    },
+    {
+     "slot": "R0:Amemir",
+     "board": "R0",
+     "name": "Amemir",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 88
+    },
+    {
+     "slot": "R0:SupaKamiGuru",
+     "board": "R0",
+     "name": "SupaKamiGuru",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 87
+    },
+    {
+     "slot": "R1:Sinnol Damson",
+     "board": "R1",
+     "name": "Sinnol Damson",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 72
+    },
+    {
+     "slot": "R1:lordfontes",
+     "board": "R1",
+     "name": "lordfontes",
+     "placed": 1,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 71
+    },
+    {
+     "slot": "R1:Gofofo",
+     "board": "R1",
+     "name": "Gofofo",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 69
+    },
+    {
+     "slot": "R2:Tyjan",
+     "board": "R2",
+     "name": "Tyjan",
+     "placed": 2,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 35
+    },
+    {
+     "slot": "R2:pdtin",
+     "board": "R2",
+     "name": "pdtin",
+     "placed": 2,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 31
+    },
+    {
+     "slot": "R2:Ximzedo",
+     "board": "R2",
+     "name": "Ximzedo",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 35
+    },
+    {
+     "slot": "R2:PitBorn",
+     "board": "R2",
+     "name": "PitBorn",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 31
+    },
+    {
+     "slot": "T0:Rehummir",
+     "board": "T0",
+     "name": "Rehummir",
+     "placed": 5,
+     "best": 1,
+     "firsts": 3,
+     "top_score": 13
+    },
+    {
+     "slot": "T0:Chauntea666",
+     "board": "T0",
+     "name": "Chauntea666",
+     "placed": 5,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 13
+    },
+    {
+     "slot": "T0:bigweebie",
+     "board": "T0",
+     "name": "bigweebie",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 13
+    },
+    {
+     "slot": "T0:heyoooooooooo",
+     "board": "T0",
+     "name": "heyoooooooooo",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 13
+    },
+    {
+     "slot": "T0:thataintme",
+     "board": "T0",
+     "name": "thataintme",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 14
+    },
+    {
+     "slot": "T0:bBobstilltry",
+     "board": "T0",
+     "name": "bBobstilltry",
+     "placed": 1,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 14
+    },
+    {
+     "slot": "T0:DameH9",
+     "board": "T0",
+     "name": "DameH9",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 14
+    },
+    {
+     "slot": "T0:Holyoke",
+     "board": "T0",
+     "name": "Holyoke",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 13
+    },
+    {
+     "slot": "T0:Stardust007",
+     "board": "T0",
+     "name": "Stardust007",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 13
+    },
+    {
+     "slot": "T0:WoolsyPC1",
+     "board": "T0",
+     "name": "WoolsyPC1",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 13
+    },
+    {
+     "slot": "T1:XxamberxX",
+     "board": "T1",
+     "name": "XxamberxX",
+     "placed": 3,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 86
+    },
+    {
+     "slot": "T1:Buttsaggington3",
+     "board": "T1",
+     "name": "Buttsaggington3",
+     "placed": 2,
+     "best": 1,
+     "firsts": 2,
+     "top_score": 86
+    },
+    {
+     "slot": "T1:roke91",
+     "board": "T1",
+     "name": "roke91",
+     "placed": 2,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 79
+    },
+    {
+     "slot": "T1:Solasia",
+     "board": "T1",
+     "name": "Solasia",
+     "placed": 2,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 84
+    },
+    {
+     "slot": "T1:AldSiGnS",
+     "board": "T1",
+     "name": "AldSiGnS",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 72
+    },
+    {
+     "slot": "T1:BlooMune",
+     "board": "T1",
+     "name": "BlooMune",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 82
+    },
+    {
+     "slot": "T1:bananafoot",
+     "board": "T1",
+     "name": "bananafoot",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 68
+    },
+    {
+     "slot": "T1:caveiras",
+     "board": "T1",
+     "name": "caveiras",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 75
+    },
+    {
+     "slot": "T1:elswyen",
+     "board": "T1",
+     "name": "elswyen",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 84
+    },
+    {
+     "slot": "T1:herbbb",
+     "board": "T1",
+     "name": "herbbb",
+     "placed": 1,
+     "best": 1,
+     "firsts": 1,
+     "top_score": 70
+    },
+    {
+     "slot": "T1:CutieBee01",
+     "board": "T1",
+     "name": "CutieBee01",
+     "placed": 1,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 75
+    },
+    {
+     "slot": "T1:nyanbinarys",
+     "board": "T1",
+     "name": "nyanbinarys",
+     "placed": 1,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 68
+    },
+    {
+     "slot": "T1:skenderb3u",
+     "board": "T1",
+     "name": "skenderb3u",
+     "placed": 1,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 77
+    },
+    {
+     "slot": "T1:yuguito",
+     "board": "T1",
+     "name": "yuguito",
+     "placed": 1,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 82
+    },
+    {
+     "slot": "T1:4doors",
+     "board": "T1",
+     "name": "4doors",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 72
+    },
+    {
+     "slot": "T1:Gonjathegray",
+     "board": "T1",
+     "name": "Gonjathegray",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 68
+    },
+    {
+     "slot": "T1:Nhope",
+     "board": "T1",
+     "name": "Nhope",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 82
+    },
+    {
+     "slot": "T1:Tululaboo",
+     "board": "T1",
+     "name": "Tululaboo",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 75
+    },
+    {
+     "slot": "T1:everybod",
+     "board": "T1",
+     "name": "everybod",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 86
+    },
+    {
+     "slot": "T1:gn0S",
+     "board": "T1",
+     "name": "gn0S",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 84
+    },
+    {
+     "slot": "T1:kian cline",
+     "board": "T1",
+     "name": "kian cline",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 77
+    },
+    {
+     "slot": "T1:paulette1",
+     "board": "T1",
+     "name": "paulette1",
+     "placed": 1,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 70
+    },
+    {
+     "slot": "T2:blue gud",
+     "board": "T2",
+     "name": "blue gud",
+     "placed": 9,
+     "best": 1,
+     "firsts": 4,
+     "top_score": 391
+    },
+    {
+     "slot": "T2:sewercookie",
+     "board": "T2",
+     "name": "sewercookie",
+     "placed": 9,
+     "best": 1,
+     "firsts": 5,
+     "top_score": 402
+    },
+    {
+     "slot": "T2:NeverWipes",
+     "board": "T2",
+     "name": "NeverWipes",
+     "placed": 4,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 326
+    },
+    {
+     "slot": "T2:lil losty",
+     "board": "T2",
+     "name": "lil losty",
+     "placed": 3,
+     "best": 3,
+     "firsts": 0,
+     "top_score": 373
+    },
+    {
+     "slot": "T2:PLAYERXIV",
+     "board": "T2",
+     "name": "PLAYERXIV",
+     "placed": 2,
+     "best": 2,
+     "firsts": 0,
+     "top_score": 294
+    }
+   ],
+   "shared": {
+    "by": [
+     "board"
+    ],
+    "values": {
+     "=R0": {
+      "board_name": "Beginner Raid"
+     },
+     "=R1": {
+      "board_name": "Veteran Raid"
+     },
+     "=R2": {
+      "board_name": "Nightmare Raid"
+     },
+     "=T0": {
+      "board_name": "Bronze"
+     },
+     "=T1": {
+      "board_name": "Silver"
+     },
+     "=T2": {
+      "board_name": "Gold"
+     }
+    }
+   },
+   "fields": [
+    "best",
+    "board",
+    "board_name",
+    "firsts",
+    "name",
+    "placed",
+    "slot",
+    "top_score"
+   ]
+  },
+  "history": {
+   "key": "slot",
+   "caption": "{board_name} by Day",
+   "sortable": true,
+   "filters": [
+    "board"
+   ],
+   "notes": {
+    "page": "Data:Leaderboards Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "amount",
+     "head": "Day",
+     "id": "day",
+     "field": "day"
+    },
+    {
+     "kind": "plain",
+     "head": "First",
+     "id": "first",
+     "field": "first"
+    },
+    {
+     "kind": "plain",
+     "head": "Second",
+     "id": "second",
+     "field": "second"
+    },
+    {
+     "kind": "plain",
+     "head": "Third",
+     "id": "third",
+     "field": "third"
+    }
+   ],
+   "rows": [
+    {
+     "slot": "R0:120",
+     "board": "R0",
+     "day": 120,
+     "first": "Amemir (88)",
+     "second": "NeverWipes (88)",
+     "third": "Hotair (88)"
+    },
+    {
+     "slot": "R0:114",
+     "board": "R0",
+     "day": 114,
+     "first": "NeverWipes (88)",
+     "second": "Hotair (88)",
+     "third": "SupaKamiGuru (87)"
+    },
+    {
+     "slot": "R1:114",
+     "board": "R1",
+     "day": 114,
+     "first": "Sinnol Damson (72)",
+     "second": "lordfontes (71)",
+     "third": "Gofofo (69)"
+    },
+    {
+     "slot": "R2:120",
+     "board": "R2",
+     "day": 120,
+     "first": "Ximzedo (35)",
+     "second": "Tyjan (35)",
+     "third": "pdtin (31)"
+    },
+    {
+     "slot": "R2:114",
+     "board": "R2",
+     "day": 114,
+     "first": "Tyjan (35)",
+     "second": "pdtin (31)",
+     "third": "PitBorn (31)"
+    },
+    {
+     "slot": "T0:246",
+     "board": "T0",
+     "day": 246,
+     "first": "thataintme (14)",
+     "second": "bBobstilltry (14)",
+     "third": "DameH9 (14)"
+    },
+    {
+     "slot": "T0:245",
+     "board": "T0",
+     "day": 245,
+     "first": "Rehummir (13)",
+     "second": "Chauntea666 (13)",
+     "third": "WoolsyPC1 (13)"
+    },
+    {
+     "slot": "T0:244",
+     "board": "T0",
+     "day": 244,
+     "first": "bigweebie (13)",
+     "second": "Rehummir (13)",
+     "third": "Chauntea666 (13)"
+    },
+    {
+     "slot": "T0:242",
+     "board": "T0",
+     "day": 242,
+     "first": "Rehummir (13)",
+     "second": "Chauntea666 (13)",
+     "third": "Stardust007 (13)"
+    },
+    {
+     "slot": "T0:239",
+     "board": "T0",
+     "day": 239,
+     "first": "Rehummir (13)",
+     "second": "Chauntea666 (13)",
+     "third": "Holyoke (13)"
+    },
+    {
+     "slot": "T0:238",
+     "board": "T0",
+     "day": 238,
+     "first": "heyoooooooooo (13)",
+     "second": "Rehummir (13)",
+     "third": "Chauntea666 (13)"
+    },
+    {
+     "slot": "T1:246",
+     "board": "T1",
+     "day": 246,
+     "first": "Buttsaggington3 (86)",
+     "second": "XxamberxX (86)",
+     "third": "everybod (86)"
+    },
+    {
+     "slot": "T1:245",
+     "board": "T1",
+     "day": 245,
+     "first": "elswyen (84)",
+     "second": "Solasia (84)",
+     "third": "gn0S (84)"
+    },
+    {
+     "slot": "T1:244",
+     "board": "T1",
+     "day": 244,
+     "first": "BlooMune (82)",
+     "second": "yuguito (82)",
+     "third": "Nhope (82)"
+    },
+    {
+     "slot": "T1:243",
+     "board": "T1",
+     "day": 243,
+     "first": "roke91 (79)",
+     "second": "XxamberxX (79)",
+     "third": "Solasia (79)"
+    },
+    {
+     "slot": "T1:242",
+     "board": "T1",
+     "day": 242,
+     "first": "Buttsaggington3 (77)",
+     "second": "skenderb3u (77)",
+     "third": "kian cline (77)"
+    },
+    {
+     "slot": "T1:241",
+     "board": "T1",
+     "day": 241,
+     "first": "caveiras (75)",
+     "second": "CutieBee01 (75)",
+     "third": "Tululaboo (75)"
+    },
+    {
+     "slot": "T1:240",
+     "board": "T1",
+     "day": 240,
+     "first": "AldSiGnS (72)",
+     "second": "XxamberxX (72)",
+     "third": "4doors (72)"
+    },
+    {
+     "slot": "T1:239",
+     "board": "T1",
+     "day": 239,
+     "first": "herbbb (70)",
+     "second": "roke91 (70)",
+     "third": "paulette1 (70)"
+    },
+    {
+     "slot": "T1:238",
+     "board": "T1",
+     "day": 238,
+     "first": "bananafoot (68)",
+     "second": "nyanbinarys (68)",
+     "third": "Gonjathegray (68)"
+    },
+    {
+     "slot": "T2:246",
+     "board": "T2",
+     "day": 246,
+     "first": "sewercookie (402)",
+     "second": "blue gud (391)",
+     "third": "lil losty (373)"
+    },
+    {
+     "slot": "T2:245",
+     "board": "T2",
+     "day": 245,
+     "first": "sewercookie (399)",
+     "second": "blue gud (381)",
+     "third": "lil losty (343)"
+    },
+    {
+     "slot": "T2:244",
+     "board": "T2",
+     "day": 244,
+     "first": "sewercookie (387)",
+     "second": "blue gud (375)",
+     "third": "lil losty (341)"
+    },
+    {
+     "slot": "T2:243",
+     "board": "T2",
+     "day": 243,
+     "first": "blue gud (363)",
+     "second": "sewercookie (362)",
+     "third": "NeverWipes (326)"
+    },
+    {
+     "slot": "T2:242",
+     "board": "T2",
+     "day": 242,
+     "first": "blue gud (359)",
+     "second": "sewercookie (344)",
+     "third": "NeverWipes (321)"
+    },
+    {
+     "slot": "T2:241",
+     "board": "T2",
+     "day": 241,
+     "first": "blue gud (334)",
+     "second": "sewercookie (331)",
+     "third": "NeverWipes (317)"
+    },
+    {
+     "slot": "T2:240",
+     "board": "T2",
+     "day": 240,
+     "first": "sewercookie (320)",
+     "second": "blue gud (319)",
+     "third": "NeverWipes (310)"
+    },
+    {
+     "slot": "T2:239",
+     "board": "T2",
+     "day": 239,
+     "first": "blue gud (310)",
+     "second": "sewercookie (309)",
+     "third": "PLAYERXIV (294)"
+    },
+    {
+     "slot": "T2:238",
+     "board": "T2",
+     "day": 238,
+     "first": "sewercookie (302)",
+     "second": "PLAYERXIV (288)",
+     "third": "blue gud (288)"
+    }
+   ],
+   "shared": {
+    "by": [
+     "board"
+    ],
+    "values": {
+     "=R0": {
+      "board_name": "Beginner Raid"
+     },
+     "=R1": {
+      "board_name": "Veteran Raid"
+     },
+     "=R2": {
+      "board_name": "Nightmare Raid"
+     },
+     "=T0": {
+      "board_name": "Bronze"
+     },
+     "=T1": {
+      "board_name": "Silver"
+     },
+     "=T2": {
+      "board_name": "Gold"
+     }
+    }
+   },
+   "fields": [
+    "board",
+    "board_name",
+    "day",
+    "first",
+    "second",
+    "slot",
+    "third"
+   ]
+  },
+  "scores": {
+   "key": "slot",
+   "caption": "{board_name} First Place Score",
+   "filters": [
+    "board"
+   ],
+   "notes": {
+    "page": "Data:Leaderboards Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "graphFrom": 7
+   },
+   "columns": [
+    {
+     "kind": "amount",
+     "head": "Day",
+     "id": "day",
+     "field": "day"
+    },
+    {
+     "kind": "number",
+     "head": "Score",
+     "id": "first_score",
+     "field": "first_score",
+     "commas": true
+    }
+   ],
+   "rows": [
+    {
+     "slot": "R0:114",
+     "board": "R0",
+     "day": 114,
+     "first_score": 88
+    },
+    {
+     "slot": "R0:120",
+     "board": "R0",
+     "day": 120,
+     "first_score": 88
+    },
+    {
+     "slot": "R1:114",
+     "board": "R1",
+     "day": 114,
+     "first_score": 72
+    },
+    {
+     "slot": "R2:114",
+     "board": "R2",
+     "day": 114,
+     "first_score": 35
+    },
+    {
+     "slot": "R2:120",
+     "board": "R2",
+     "day": 120,
+     "first_score": 35
+    },
+    {
+     "slot": "T0:238",
+     "board": "T0",
+     "day": 238,
+     "first_score": 13
+    },
+    {
+     "slot": "T0:239",
+     "board": "T0",
+     "day": 239,
+     "first_score": 13
+    },
+    {
+     "slot": "T0:242",
+     "board": "T0",
+     "day": 242,
+     "first_score": 13
+    },
+    {
+     "slot": "T0:244",
+     "board": "T0",
+     "day": 244,
+     "first_score": 13
+    },
+    {
+     "slot": "T0:245",
+     "board": "T0",
+     "day": 245,
+     "first_score": 13
+    },
+    {
+     "slot": "T0:246",
+     "board": "T0",
+     "day": 246,
+     "first_score": 14
+    },
+    {
+     "slot": "T1:238",
+     "board": "T1",
+     "day": 238,
+     "first_score": 68
+    },
+    {
+     "slot": "T1:239",
+     "board": "T1",
+     "day": 239,
+     "first_score": 70
+    },
+    {
+     "slot": "T1:240",
+     "board": "T1",
+     "day": 240,
+     "first_score": 72
+    },
+    {
+     "slot": "T1:241",
+     "board": "T1",
+     "day": 241,
+     "first_score": 75
+    },
+    {
+     "slot": "T1:242",
+     "board": "T1",
+     "day": 242,
+     "first_score": 77
+    },
+    {
+     "slot": "T1:243",
+     "board": "T1",
+     "day": 243,
+     "first_score": 79
+    },
+    {
+     "slot": "T1:244",
+     "board": "T1",
+     "day": 244,
+     "first_score": 82
+    },
+    {
+     "slot": "T1:245",
+     "board": "T1",
+     "day": 245,
+     "first_score": 84
+    },
+    {
+     "slot": "T1:246",
+     "board": "T1",
+     "day": 246,
+     "first_score": 86
+    },
+    {
+     "slot": "T2:238",
+     "board": "T2",
+     "day": 238,
+     "first_score": 302
+    },
+    {
+     "slot": "T2:239",
+     "board": "T2",
+     "day": 239,
+     "first_score": 310
+    },
+    {
+     "slot": "T2:240",
+     "board": "T2",
+     "day": 240,
+     "first_score": 320
+    },
+    {
+     "slot": "T2:241",
+     "board": "T2",
+     "day": 241,
+     "first_score": 334
+    },
+    {
+     "slot": "T2:242",
+     "board": "T2",
+     "day": 242,
+     "first_score": 359
+    },
+    {
+     "slot": "T2:243",
+     "board": "T2",
+     "day": 243,
+     "first_score": 363
+    },
+    {
+     "slot": "T2:244",
+     "board": "T2",
+     "day": 244,
+     "first_score": 387
+    },
+    {
+     "slot": "T2:245",
+     "board": "T2",
+     "day": 245,
+     "first_score": 399
+    },
+    {
+     "slot": "T2:246",
+     "board": "T2",
+     "day": 246,
+     "first_score": 402
+    }
+   ],
+   "shared": {
+    "by": [
+     "board"
+    ],
+    "values": {
+     "=R0": {
+      "board_name": "Beginner Raid"
+     },
+     "=R1": {
+      "board_name": "Veteran Raid"
+     },
+     "=R2": {
+      "board_name": "Nightmare Raid"
+     },
+     "=T0": {
+      "board_name": "Bronze"
+     },
+     "=T1": {
+      "board_name": "Silver"
+     },
+     "=T2": {
+      "board_name": "Gold"
+     }
+    }
+   },
+   "fields": [
+    "board",
+    "board_name",
+    "day",
+    "first_score",
+    "slot"
+   ]
+  },
+  "updates": {
+   "key": "key",
+   "values": {
+    "readHours": [
+     0,
+     6,
+     12,
+     18
+    ],
+    "readMinute": 17,
+    "readEvery": 6,
+    "lastReading": "2026-10-21 14:43",
+    "lastReadingAt": "2026-10-21T21:43:38Z"
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

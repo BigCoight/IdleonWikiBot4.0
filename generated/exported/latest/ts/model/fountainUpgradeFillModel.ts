@@ -3,5 +3,6 @@ import { LevelCurveModel } from './levelCurveModel';
 export interface FountainUpgradeFillModel {
     water: number,
     index: number,
-    curve?: LevelCurveModel
+    curve?: LevelCurveModel,
+    shows?: string
 }

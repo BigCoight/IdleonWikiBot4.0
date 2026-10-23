@@ -214,7 +214,7 @@ return round(cache.DNSM.Stf2_DN)
 ### SupernovaStocked
 
 ```python
-floor(min(2, 1 + floor(save.ServerGemsReceived / 50000)))
+floor(min(1, 1 + floor(save.ServerGemsReceived / 50000)))
 ```
 
 **Reads:** `ServerGemsReceived`  

@@ -22,12 +22,13 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.export.images import IMAGES_DIR
+from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos.overrides import load
 
 NAME = "doubled_pictures"
 
 
-def _lore_bosses(version: str) -> int:
+def _lore_bosses(version: str, sections_root: Path = SECTIONS_ROOT) -> int:
     """How many tunnels have a lore boss: a rock at the tunnel's boss depth. The game
     names tunnels past its last one (``Name11``) with no rocks in them."""
     from idleonwikibot.core.wiki.source import Source
@@ -39,7 +40,7 @@ def _lore_bosses(version: str) -> int:
         SpelunkingTunnelRepo,
     )
 
-    source = Source.for_version(Version(version))
+    source = Source.for_version(Version(version, sections_root))
     tunnels = source.repo(SpelunkingTunnelRepo).as_list
     rocks = source.repo(SpelunkingDiscoveryRepo).as_list
     return sum(1 for at, one in enumerate(tunnels)
@@ -47,7 +48,7 @@ def _lore_bosses(version: str) -> int:
 
 
 #: How many members of a family the game uses, by the name a family's ``limit`` gives.
-LIMITS: dict[str, Callable[[str], int]] = {"spelunking_lore_bosses": _lore_bosses}
+LIMITS: dict[str, Callable[[str, Path], int]] = {"spelunking_lore_bosses": _lore_bosses}
 
 #: Where the doubled pictures go under a build's images export.
 FOLDER = "Doubled"
@@ -62,14 +63,14 @@ class Doubled:
     file: str
 
 
-def members(images: Path, version: str) -> list[Doubled]:
+def members(images: Path, version: str, sections_root: Path = SECTIONS_ROOT) -> list[Doubled]:
     """Every asset of the images export that a family names, with its wiki file,
     up to the family's limit on this build."""
     written = json.loads((images / "_index.json").read_text(encoding="utf-8"))["written"]
     found = []
     for family in load(NAME).get("family", []):
         pattern = re.compile(re.escape(family["asset"]).replace(re.escape("{n}"), r"(\d+)") + "$")
-        most = LIMITS[family["limit"]](version) if "limit" in family else None
+        most = LIMITS[family["limit"]](version, sections_root) if "limit" in family else None
         for asset in sorted(written):
             matched = pattern.match(asset)
             if matched is None:
@@ -82,12 +83,13 @@ def members(images: Path, version: str) -> list[Doubled]:
     return found
 
 
-def export_doubled(destination: Path, version: str) -> list[Doubled]:
-    """Write every family member doubled under ``destination`` (a build's export root)."""
+def export_doubled(destination: Path, version: str, sections_root: Path = SECTIONS_ROOT) -> list[Doubled]:
+    """Write every family member doubled under ``destination`` (a build's export root),
+    reading the build's sections under ``sections_root``."""
     images = destination / IMAGES_DIR
     written = json.loads((images / "_index.json").read_text(encoding="utf-8"))["written"]
     done = []
-    for one in members(images, version):
+    for one in members(images, version, sections_root):
         picture = Image.open(images / written[one.asset]).convert("RGBA")
         target = images / one.path
         target.parent.mkdir(parents=True, exist_ok=True)

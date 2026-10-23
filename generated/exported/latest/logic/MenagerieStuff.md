@@ -1,6 +1,6 @@
 # MenagerieStuff
 
-50 rules, rewritten from the game bundle.
+51 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -32,6 +32,7 @@
 - [ObolAutoTrashRate](#obolautotrashrate)
 - [ObolMISCmulti](#obolmiscmulti)
 - [OmegaArcBallChance](#omegaarcballchance)
+- [OmniJadeDailyLVs](#omnijadedailylvs)
 - [OmniJadeLeft](#omnijadeleft)
 - [OrbX](#orbx)
 - [OrbY](#orby)
@@ -63,19 +64,20 @@
 
 ```python
 round(
-    MenagerieStuff("BoostQTY", 2, 0) + 4
-    * Thingies("Have_ban_m", 0, 0)
+    MenagerieStuff("BoostQTY", 2, 0)
+    + 4 * Thingies("Have_ban_m", 0, 0)
+    + Summoning("EventShopOwned", 60, 0)
 )
 ```
 
-**Uses:** `MenagerieStuff`, `Thingies`  
+**Uses:** `MenagerieStuff`, `Summoning`, `Thingies`  
 
 ### BoostQTY
 
 **Inputs:** `t`
 
 ```python
-CustomLists.Research[58][floor(t)]
+CustomLists.Research[58 = MenagerieBoostPerLevel][floor(t)]
     * save.Menagerie[3][floor(t)]
 ```
 
@@ -208,8 +210,8 @@ pow(10, 5)
 ```python
 if t == 0:
     return floor(
-        CustomLists.Research[54][floor(i)]
-        + CustomLists.Research[53][floor(i)]
+        CustomLists.Research[54 = MenagerieMissionBases][floor(i)]
+        + CustomLists.Research[53 = MenagerieMissionSteps][floor(i)]
         * save.Menagerie[1][floor(i)]
     )
 elif t == 1:
@@ -263,12 +265,13 @@ round(
 
 ```python
 round(
-    MenagerieStuff("BoostQTY", 12, 0) + 3
-    * Thingies("Have_ban_l", 0, 0)
+    MenagerieStuff("BoostQTY", 12, 0)
+    + 3 * Thingies("Have_ban_l", 0, 0)
+    + Companions(149 = Ancientfish)
 )
 ```
 
-**Uses:** `MenagerieStuff`, `Thingies`  
+**Uses:** `Companions`, `MenagerieStuff`, `Thingies`  
 
 ### LilTownJellyUnlocked
 
@@ -303,8 +306,8 @@ if save.Menagerie[0][2] > 0 then 10
         + (
             MenagerieStuff("PinkJellyBonus", 0, 0)
             + 25 * Thingies("ClamWorkBonus", 8, 0)
-            + 10 * Breeding("PetArenaCrucBonus", "0", 4, 0)
-            + 25 * Breeding("PetArenaCrucBonus", "0", 14, 0)
+            + 10 * Breeding("PetArenaCrucBonus", "0", 4 = +10% HOURLY LUMI GAINS, 0)
+            + 25 * Breeding("PetArenaCrucBonus", "0", 14 = +25% HOURLY LUMI GAINS, 0)
             + MenagerieStuff("ConstBuildBONUSES", 3, 0)
             + AtomCollider("AtomBonuses", 16, 0)
             + Thingies("ZenithMarketBonus", 11, 0)
@@ -312,11 +315,13 @@ if save.Menagerie[0][2] > 0 then 10
             + cache.DNSM.AlchVials["7lumiadd"]
             + ResearchStuff("Grid_Bonus", 164, 0)
             + min(5 * RunCodeOfTypeXforThingY("CardLv", "w7b10"), 50)
+            + 50 * Summoning("EventShopOwned", 62, 0)
+            + Companions(116 = Maccie)
         ) / 100
     ) else 0
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `Breeding`, `GamingStatType`, `MenagerieStuff`, `Ninja`, `ResearchStuff`, `RunCodeOfTypeXforThingY`, `Thingies`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `Breeding`, `Companions`, `GamingStatType`, `MenagerieStuff`, `Ninja`, `ResearchStuff`, `RunCodeOfTypeXforThingY`, `Summoning`, `Thingies`  
 **Reads:** `DNSM`, `Menagerie`  
 
 ### MineheadDoublersLEFT
@@ -335,12 +340,13 @@ round(
 
 ```python
 round(
-    MenagerieStuff("BoostQTY", 8, 0) + 3
-    * Thingies("Have_ban_l", 0, 0)
+    MenagerieStuff("BoostQTY", 8, 0)
+    + 3 * Thingies("Have_ban_l", 0, 0)
+    + Companions(149 = Ancientfish)
 )
 ```
 
-**Uses:** `MenagerieStuff`, `Thingies`  
+**Uses:** `Companions`, `MenagerieStuff`, `Thingies`  
 
 ### MissionProg
 
@@ -400,7 +406,7 @@ if t == 0
 **Inputs:** `t`
 
 ```python
-if t == 0
+if MenagerieStuff("UnlockOwned", 13, 0) == 1 then if t == 0
     then max(
         1, 1
         + MenagerieStuff("NightmarinerTotLV", 0, 0)
@@ -410,7 +416,7 @@ if t == 0
         1, 1
         + MenagerieStuff("NightmarinerTotLV", 0, 0)
         / (MenagerieStuff("NightmarinerTotLV", 0, 0) + 10000) * 499
-    )
+    ) else 1
 ```
 
 **Uses:** `MenagerieStuff`  
@@ -460,17 +466,28 @@ return cache.DNSM.NghMrTOT
 
 **Reads:** `OptionsListAccount`  
 
+### OmniJadeDailyLVs
+
+```python
+max(1, min(5, round(1 + ceil(Companions(173 = Pipsqueak) / 2))))
+```
+
+**Uses:** `Companions`  
+
 ### OmniJadeLeft
 
 ```python
-i = round(Ninja("NLbonuses", 31, 0))
+i = round(
+    Ninja("NLbonuses", 31, 0)
+    + Companions(173 = Pipsqueak)
+)
 cache.DNSM.MenageDN = i
 for i in range(17):
     cache.DNSM.MenageDN -= min(1, save.Menagerie[6][i])
 return round(cache.DNSM.MenageDN)
 ```
 
-**Uses:** `Ninja`  
+**Uses:** `Companions`, `Ninja`  
 **Reads:** `DNSM`, `Menagerie`  
 
 ### OrbX
@@ -516,10 +533,13 @@ else:
 ### OrganicLabelOwned
 
 ```python
-round(MenagerieStuff("BoostQTY", 6, 0))
+round(
+    MenagerieStuff("BoostQTY", 6, 0) + 5
+    * Summoning("EventShopOwned", 61, 0)
+)
 ```
 
-**Uses:** `MenagerieStuff`  
+**Uses:** `MenagerieStuff`, `Summoning`  
 
 ### OrionCheapener
 
@@ -724,12 +744,13 @@ round(
 
 ```python
 round(
-    MenagerieStuff("BoostQTY", 10, 0) + 3
-    * Thingies("Have_ban_l", 0, 0)
+    MenagerieStuff("BoostQTY", 10, 0)
+    + 3 * Thingies("Have_ban_l", 0, 0)
+    + Companions(149 = Ancientfish)
 )
 ```
 
-**Uses:** `MenagerieStuff`, `Thingies`  
+**Uses:** `Companions`, `MenagerieStuff`, `Thingies`  
 
 ### TotalOrbs
 
@@ -753,7 +774,7 @@ if save.Menagerie[2][floor(t)] >= 1 then 1 else 0
 
 ```python
 if t == 0:
-    return round(min(len(CustomLists.Research[52]), 1
+    return round(min(len(CustomLists.Research[52 = MenagerieMissionTexts]), 1
       + (MenagerieStuff("BoostQTY", 0, 0)
       + (ResearchStuff("Grid_Bonus", 164, 1) + (Ninja("EmporiumBonus", 47, 0) + 3 * Thingies("Have_ban_k", 0, 0))))))
 elif t == 1:

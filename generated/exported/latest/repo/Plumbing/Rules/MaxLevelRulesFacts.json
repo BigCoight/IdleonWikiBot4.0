@@ -1,0 +1,134 @@
+{
+  "max_level_rules": {
+    "rules": {
+      "AtomCollider.AtomMaxLv": {
+        "base": 20,
+        "sources": [
+          {"block": "GamingStatType", "bonus": "SuperBitType", "number": 23, "times": 10, "cap": null},
+          {"block": "Windwalker", "bonus": "CompassBonus", "number": 53, "times": 1, "cap": null},
+          {"block": "Summoning", "bonus": "EventShopOwned", "number": 28, "times": 20, "cap": null},
+          {"block": "MenagerieStuff", "bonus": "BoostQTY", "number": 17, "times": 1, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      },
+      "CookingR.CookingMealMaxLVlol": {
+        "base": 30,
+        "sources": [
+          {"block": "Sailing", "bonus": "ArtifactBonus", "number": 17, "times": 1, "cap": null},
+          {"block": "Ninja", "bonus": "EmporiumBonus", "number": 20, "times": 10, "cap": null},
+          {"block": "Ninja", "bonus": "EmporiumBonus", "number": 21, "times": 10, "cap": null},
+          {"block": "Spelunk", "bonus": "DoWeHaveLoreN1", "number": 5, "times": 30, "cap": null},
+          {"block": "Summoning", "bonus": "GrimoireUpgBonus", "number": 26, "times": 1, "cap": 20},
+          {"block": "MenagerieStuff", "bonus": "UnlockOwned", "number": 20, "times": 10, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      },
+      "Divinity.BlessingMaxLV": {
+        "base": 100,
+        "sources": [
+          {"block": "Thingies", "bonus": "CoralKidUpgBonus", "number": 1, "times": 1, "cap": null},
+          {"block": "Minehead", "bonus": "BonusQTY", "number": 9, "times": 1, "cap": null},
+          {"block": "Summoning", "bonus": "VaultUpgBonus", "number": 76, "times": 1, "cap": null},
+          {"block": "JellyOperation", "bonus": "RoG_BonusQTY", "number": 49, "times": 1, "cap": null},
+          {"block": "JellyOperation", "bonus": "RoG_BonusQTY", "number": 63, "times": 1, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      },
+      "FarmingStuffs.LandRank5thColumnMaxLV": {
+        "base": 1,
+        "sources": [
+          {"block": "Summoning", "bonus": "GrimoireUpgBonus", "number": 9, "times": 1, "cap": null},
+          {"block": "FarmingStuffs", "bonus": "ExoticBonusQTY", "number": 15, "times": 1, "cap": null},
+          {"block": "Thingies", "bonus": "LegendPTS_bonus", "number": 3, "times": 1, "cap": null}
+        ],
+        "exempt": [],
+        "every": 5,
+        "row": null
+      },
+      "GamingStatType.MaxSnailLV": {
+        "base": 25,
+        "sources": [
+          {"block": "GamingStatType", "bonus": "SuperBitType", "number": 29, "times": 10, "cap": null},
+          {"block": "GamingStatType", "bonus": "SuperBitType", "number": 30, "times": 5, "cap": null},
+          {"block": "GamingStatType", "bonus": "SuperBitType", "number": 40, "times": 10, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      },
+      "FarmingStuffs.ExoticPurchasesAllowed": {
+        "base": 4,
+        "sources": [
+          {"block": "Minehead", "bonus": "BonusQTY", "number": 8, "times": 1, "cap": null},
+          {"block": "Summoning", "bonus": "EventShopOwned", "number": 43, "times": 8, "cap": null},
+          {"block": "SushiStuff", "bonus": "RoG_BonusQTY", "number": 33, "times": 1, "cap": null},
+          {"block": "Dreamstuff", "bonus": "CloudBonus", "number": 66, "times": 3, "cap": null},
+          {"block": "JellyOperation", "bonus": "RoG_BonusQTY", "number": 34, "times": 1, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      },
+      "Holes2.Gambit_SummoningDoublersLeft": {
+        "base": 0,
+        "sources": [
+          {"block": "Holes", "bonus": "GambitBonuses", "number": 0, "times": 1, "cap": null},
+          {"block": "Summoning", "bonus": "EventShopOwned", "number": 15, "times": 10, "cap": null}
+        ],
+        "exempt": [],
+        "every": null,
+        "row": null
+      },
+      "FarmingStuffs.MarketMaxLV": {
+        "base": null,
+        "sources": [
+          {"block": "ResearchStuff", "bonus": "Grid_Bonus", "number": 171, "times": 1, "cap": null}
+        ],
+        "exempt": [
+          {"market": null, "upgrade": 0},
+          {"market": 1, "upgrade": 5}
+        ],
+        "every": 8,
+        "row": null
+      }
+    },
+    "vault": {"grid": 169, "shop": 40, "bundle": "bon_u", "bundleAdds": 10, "least": 2},
+    "towers": [
+      {
+        "base": 50,
+        "sources": [
+          {"atom": 5, "times": 2},
+          {"mastery": 6, "line": 6, "adds": 30},
+          {"block": "Holes", "bonus": "GambitBonuses", "number": 9, "times": 100}
+        ]
+      },
+      {
+        "base": 101,
+        "sources": [
+          {"mastery": 4, "line": 3, "adds": 100}
+        ]
+      },
+      {
+        "base": 15,
+        "sources": [
+          {"mastery": 3, "line": 1, "adds": 35}
+        ]
+      },
+      {
+        "base": 100,
+        "sources": [
+          {"mastery": 5, "line": 5, "adds": 100},
+          {"block": "SushiStuff", "bonus": "RoG_BonusQTY", "number": 58, "times": 1},
+          {"block": "MenagerieStuff", "bonus": "BoostQTY", "number": 5, "times": 1},
+          {"later": 100, "from": 18, "store": 4, "currency": 6}
+        ]
+      }
+    ]
+  }
+}

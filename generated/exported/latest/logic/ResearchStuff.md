@@ -279,13 +279,14 @@ floor(
         + JellyOperation("RoG_BonusQTY", 4, 0)
         + JellyOperation("RoG_BonusQTY", 57, 0)
         + 5 * Thingies("Have_ban_k", 0, 0)
+        + Summoning("EventShopOwned", 64, 0)
     )
     + floor(save.Lv0[20] / 10) * round(1
       + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff("Grid_Bonus", 50, 1)))
 )
 ```
 
-**Uses:** `CompLV2`, `Companions`, `JellyOperation`, `ResearchStuff`, `SushiStuff`, `Thingies`  
+**Uses:** `CompLV2`, `Companions`, `JellyOperation`, `ResearchStuff`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `Lv0`, `Sailing`, `Tasks`  
 
 ### Grid_PTSspent
@@ -592,17 +593,18 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
         + min(RunCodeOfTypeXforThingY("CardLv", "w7a11"), 10)
         + min(3 * RunCodeOfTypeXforThingY("CardLv", "w7b8"), 20)
         + Spelunk("ShopUpgBonus", 63, 0)
-        + 25 * Breeding("PetArenaCrucBonus", "0", 2, 0)
-        + 35 * Breeding("PetArenaCrucBonus", "0", 8, 0)
+        + 25 * Breeding("PetArenaCrucBonus", "0", 2 = +25% RESEARCH EXP GAINS, 0)
+        + 35 * Breeding("PetArenaCrucBonus", "0", 8 = 1.50X TOTAL SPELUNKING POW, 0)
     ) / 100
 )
     * (1 + ResearchStuff("Grid_Bonus", 70, 0) / 100)
+    * max(1, min(15, 1 + EtcBonus("108" = % RESEARCH EXP) / 100))
     * (1 + FarmingStuffs("StickerBonus", 1, 100) / 100)
     * (1 + 0.25 * Thingies("ClamWorkBonus", 9, 0))
     * (1 + 3 * save.Dream[14] / 100)
     * (1 + Minehead("Button_Bonuses", 0, 0) / 100)
     * (1 + ArcadeBonus(63 = }x Research XP) / 100)
-    * (1 + RandomEvent("KillroyBonuses", 5, 0) / 100)
+    * max(1, RandomEvent("KillroyBonuses", 5, 0))
     * max(
         1,
         (1 + Companions(52 = Jellofish))
@@ -611,7 +613,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
             + Companions(153 = Rift Stalker)
             + CompLV2(153)
         )
-        * (1 + 0.15 * CompLV2(54))
+        * (1 + 0.5 * CompLV2(54))
     )
     * (1 + SushiStuff("RoG_BonusQTY", 0, 0) / 100)
     * (1 + Holes2("Cglunko_upgBon", 11, 0) / 100)
@@ -624,7 +626,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
     * max(1, RoyalG("OutpostROGbon", 1, 0))
 ```
 
-**Uses:** `ArcadeBonus`, `Breeding`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `RandomEvent`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `Breeding`, `CompLV2`, `Companions`, `EtcBonus`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `RandomEvent`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `Dream`  
 
 ### ResearchEXPrateObj

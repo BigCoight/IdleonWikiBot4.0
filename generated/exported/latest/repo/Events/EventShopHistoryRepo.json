@@ -1070,6 +1070,15 @@
         "name": "Glimbo VIP Pass",
         "price": 199,
         "position": 10
+      },
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Glimbo VIP Pass",
+        "price": 210,
+        "position": 8
       }
     ]
   },
@@ -1304,6 +1313,171 @@
         "name": "Boat Discount",
         "price": 100,
         "position": 6
+      }
+    ]
+  },
+  "56": {
+    "index": 56,
+    "name": "Big Clot",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Big Clot",
+        "price": 30,
+        "position": 0
+      }
+    ]
+  },
+  "57": {
+    "index": 57,
+    "name": "Ivory Locket",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Ivory Locket",
+        "price": 100,
+        "position": 4
+      }
+    ]
+  },
+  "59": {
+    "index": 59,
+    "name": "Smol Pouch",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Smol Pouch",
+        "price": 25,
+        "position": 1
+      }
+    ]
+  },
+  "60": {
+    "index": 60,
+    "name": "A North Star",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "A North Star",
+        "price": 60,
+        "position": 5
+      }
+    ]
+  },
+  "61": {
+    "index": 61,
+    "name": "Organic Label",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Organic Label",
+        "price": 90,
+        "position": 6
+      }
+    ]
+  },
+  "62": {
+    "index": 62,
+    "name": "Extra Lumi",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Extra Lumi",
+        "price": 50,
+        "position": 2
+      }
+    ]
+  },
+  "63": {
+    "index": 63,
+    "name": "Menagerie Shell",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Menagerie Shell",
+        "price": 250,
+        "position": 9
+      }
+    ]
+  },
+  "64": {
+    "index": 64,
+    "name": "Graduate Thesis",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Graduate Thesis",
+        "price": 15,
+        "position": 3
+      }
+    ]
+  },
+  "65": {
+    "index": 65,
+    "name": "Gilded Awnings",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Gilded Awnings",
+        "price": 120,
+        "position": 7
+      }
+    ]
+  },
+  "66": {
+    "index": 66,
+    "name": "Full Kitchen Simmer",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Full Kitchen Simmer",
+        "price": 190,
+        "position": 10
+      }
+    ]
+  },
+  "67": {
+    "index": 67,
+    "name": "Slot of Friendship",
+    "editions": [
+      {
+        "build": "1.24",
+        "event": "SpoopyYes",
+        "eventName": "The Wheel",
+        "edition": "Halloween 2026",
+        "name": "Slot of Friendship",
+        "price": 200,
+        "position": 11
       }
     ]
   }

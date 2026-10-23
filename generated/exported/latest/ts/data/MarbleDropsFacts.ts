@@ -9,7 +9,8 @@ export const initMarbleDropsFacts = () => {
         new MarbleDropsBase(0, <MarbleDropsModel>{
             "mapSpan": 50,
             "early": 100,
-            "itemStem": "RGshard"
+            "itemStem": "RGshard",
+            "scale": 1
         })    
 ]
 }

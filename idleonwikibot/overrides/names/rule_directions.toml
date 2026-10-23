@@ -1,0 +1,4 @@
+# Rules whose result the player wants smaller, beyond those whose name already
+# says so (Cost, REQ, Req, Time, ToNext). The changelog calls a larger result
+# a nerf in these. Each entry is `Function.rule`, with the evidence beside it.
+lower_is_better = []

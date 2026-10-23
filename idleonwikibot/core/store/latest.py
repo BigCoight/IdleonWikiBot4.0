@@ -54,7 +54,9 @@ LATEST = "latest"
 #: index the export builds (130 MB on 1.22), never committed. `handlers` and
 #: `_handlers.json` are the handler pages and their record (9.1 MB and 8.5 MB on
 #: 1.22), which `update` and `logic --markdown` rebuild from the archived bundle.
-EXCLUDED = ("images", "find.sqlite", "handlers", "_handlers.json")
+#: `_run.json`, `_run/` and `_export.json` are the update's run record, its
+#: step logs and the export's summary: they change on every run.
+EXCLUDED = ("images", "find.sqlite", "handlers", "_handlers.json", "_run.json", "_run", "_export.json", "*.previous")
 
 
 def refresh(exported_root: Path, label: str) -> int:

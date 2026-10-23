@@ -1,0 +1,10 @@
+[
+  {"frame": 0, "levelFrom": 0, "needsGridSquare": false, "needsMenagerieUnlock": false},
+  {"frame": 1, "levelFrom": 25, "needsGridSquare": false, "needsMenagerieUnlock": false},
+  {"frame": 2, "levelFrom": 50, "needsGridSquare": false, "needsMenagerieUnlock": false},
+  {"frame": 3, "levelFrom": 100, "needsGridSquare": false, "needsMenagerieUnlock": false},
+  {"frame": 4, "levelFrom": 200, "needsGridSquare": false, "needsMenagerieUnlock": false},
+  {"frame": 5, "levelFrom": 300, "needsGridSquare": false, "needsMenagerieUnlock": false},
+  {"frame": 6, "levelFrom": 400, "needsGridSquare": true, "needsMenagerieUnlock": false},
+  {"frame": 7, "levelFrom": 600, "needsGridSquare": true, "needsMenagerieUnlock": true}
+]

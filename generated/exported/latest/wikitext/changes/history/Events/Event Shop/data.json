@@ -1,0 +1,269 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "Events",
+ "system": "Event Shop",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Glimbo VIP Pass",
+       "key": "Glimbo VIP Pass",
+       "picture": "Glimbo VIP Pass.png",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|199}}",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Big Clot",
+       "key": "Big Clot",
+       "picture": "Big Clot.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Description",
+         "after": "Earn 2x more currency from World 7's Jelly Operator"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Ivory Locket",
+       "key": "Ivory Locket",
+       "picture": "Ivory Locket.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Description",
+         "after": "+3 Slot Unlocks for Jelly Operator"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Meatmaxxing",
+       "key": "Meatmaxxing",
+       "picture": "Meatmaxxing.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Description",
+         "after": "3x Fish and 50% cheaper upgrades for Bubba!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "Smol Pouch",
+       "key": "Smol Pouch",
+       "picture": "Smol Pouch.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|59}}"
+        },
+        {
+         "label": "Description",
+         "after": "Get +2 Inventory slots for your Items Backpack"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "A North Star",
+       "key": "A North Star",
+       "picture": "A North Star.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Description",
+         "after": "+1 Black Star to use in the Gaming Palette"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Organic Label",
+       "key": "Organic Label",
+       "picture": "Organic Label.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Description",
+         "after": "+5 uses, doubles your choice of Exotic Market upgrade!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "Extra Lumi",
+       "key": "Extra Lumi",
+       "picture": "Extra Lumi.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Description",
+         "after": "+50% Lumi Gains for the Menagerie in World 7"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Menagerie Shell",
+       "key": "Menagerie Shell",
+       "picture": "Menagerie Shell.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Description",
+         "after": "Instantly get +5 Shells for the Luminous Menagerie"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "Graduate Thesis",
+       "key": "Graduate Thesis",
+       "picture": "Graduate Thesis.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Description",
+         "after": "Get +1 Research PTS"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Gilded Awnings",
+       "key": "Gilded Awnings",
+       "picture": "Gilded Awnings.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Description",
+         "after": "+25 Max LV for most of the Upgrade Vault"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "Full Kitchen Simmer",
+       "key": "Full Kitchen Simmer",
+       "picture": "Full Kitchen Simmer.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|66}}"
+        },
+        {
+         "label": "Description",
+         "after": "10x Max Fuel Capacity for the Sushi Station"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|190}}"
+        }
+       ]
+      },
+      {
+       "name": "Slot of Friendship",
+       "key": "Slot of Friendship",
+       "picture": "Slot of Friendship.png",
+       "fields": [
+        {
+         "label": "Index",
+         "after": "{{Numdisplay|67}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds +1 more slot for your Friend Bonuses"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo"
+    }
+   ],
+   "size": 18275
+  }
+ ]
+}

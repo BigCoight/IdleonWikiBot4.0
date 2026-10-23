@@ -120,7 +120,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 3 then 2.2
         )
     )
     else if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 11 then 0.8
-    * CustomLists.SummonEnemies[13][floor(Thingies("SumStoneType", 0, 0))]
+    * CustomLists.SummonEnemies[13 = SummoningStoneBossDamage][floor(Thingies("SumStoneType", 0, 0))]
     * pow(
         4000,
         Thingies(
@@ -149,7 +149,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 1 then 2.3
     else if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 10 then 2.5
     * Summoning("EnemyDMG", 0, 0)
     else if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 11 then 2
-    * CustomLists.SummonEnemies[14][floor(Thingies("SumStoneType", 0, 0))]
+    * CustomLists.SummonEnemies[14 = SummoningStoneBossHp][floor(Thingies("SumStoneType", 0, 0))]
     * pow(
         4000,
         Thingies(
@@ -292,7 +292,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9
     then 40 + floor(1.5 * save.OptionsListAccount[319])
     else if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 10
     then 42 + floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 10)
-    else CustomLists.SummonEnemies[8][floor(save.PixelHelperActor[24].ActorEvents_623._GenINFO[132])]
+    else CustomLists.SummonEnemies[8 = SummoningBattleDifficulty][floor(save.PixelHelperActor[24].ActorEvents_623._GenINFO[132])]
 ```
 
 **Reads:** `CustomLists`, `OptionsListAccount`, `PixelHelperActor`  
@@ -358,7 +358,7 @@ return if t == -1 then 0 else cache.DNSM.OwlBonus[floor(t)]
 ```python
 (1 + 9 * Summoning("OwlMegafeather", 0, 0))
     * (1 + Holes2("Fountain_BonTOT", 0, 18) / 100)
-    * (1 + 4 * Breeding("PetArenaCrucBonus", "0", 1, 0))
+    * (1 + 4 * Breeding("PetArenaCrucBonus", "0", 1 = 5X ORION FEATHER GAINS, 0))
     * (1 + Summoning("VaultUpgBonus", 21, 0) / 100)
     * (1 + Summoning2("MeritocBonusz", 12, 0) / 100)
     * (1 + Holes("GambitBonuses", 8, 0) / 100)

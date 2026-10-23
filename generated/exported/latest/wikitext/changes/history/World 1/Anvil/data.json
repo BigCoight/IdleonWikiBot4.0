@@ -1,0 +1,50 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "World 1",
+ "system": "Anvil",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Recipe Source",
+     "changed": [
+      {
+       "name": "6:0",
+       "key": "6:0",
+       "fields": [
+        {
+         "label": "Sources 14",
+         "inside": [
+          {
+           "label": "Kind",
+           "after": "Monster"
+          },
+          {
+           "label": "Reference",
+           "after": "w7c3"
+          },
+          {
+           "label": "Chance",
+           "after": "8x10^-7"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Anvil Recipe Source",
+     "place": [
+      "World 1",
+      "Anvil"
+     ],
+     "repository": "AnvilRecipeSourceRepo"
+    }
+   ],
+   "size": 1715
+  }
+ ]
+}

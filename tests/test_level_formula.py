@@ -34,3 +34,21 @@ def test_a_rows_text_field_is_named_and_a_test_of_two_numbers_worked_out() -> No
     grows = level_formula(expression, {named.format(0): 25, named.format(1): 1}, ("t",), (3,))
     flat = level_formula(expression, {named.format(0): 20, named.format(1): 0}, ("t",), (3,))
     assert (grows, flat) == ("25 * 2", "20")
+
+
+#: A rule that assigns the scratch map in a sequence, as the scaled blessing's does.
+SEQUENCE = GameRule(
+    name="Test.Scaled", inputs=("t",), statements=(),
+    expression='2==t?(e=a.engine.getGameAttribute("DNSM"),s=Math.max(1,x._customBlock_Eff("All")+c.asNumber(a.engine.getGameAttribute("DNSM").h.Own)),'
+               'e.h.Held=s,c.asNumber(a.engine.getGameAttribute("Level")[28+t|0])*Math.min(2,Math.max(.5,10/c.asNumber('
+               'a.engine.getGameAttribute("DNSM").h.Held)))):0')
+
+
+def test_a_run_of_assignments_is_read_back_by_name() -> None:
+    terms = {'Eff("All")': "allEfficiency", "DNSM.h.Own": "totalStr", "Level[30]": "L"}
+    formula = level_formula(SEQUENCE.expression, terms, SEQUENCE.inputs, (2,))
+    for efficiency, own in ((0, 0), (3, 1), (40, 0)):
+        game = SEQUENCE.run(2, bindings={"Level": [0] * 30 + [7], "DNSM": {"h": {"Own": own}}, 'Eff("All")': efficiency},
+                            with_statements=True)
+        drawn = at(folded(formula), 7, {"allEfficiency": efficiency, "totalStr": own})
+        assert math.isclose(drawn, game)

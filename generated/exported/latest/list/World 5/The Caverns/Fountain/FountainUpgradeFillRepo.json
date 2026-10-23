@@ -1,0 +1,44 @@
+[
+  {
+    "water": 0,
+    "index": 8,
+    "curve": {"kind": "decay", "per": 0, "base": 10, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "shows": null
+  },
+  {"water": 0, "index": 9, "curve": null, "shows": "what the fountain's bar needs"},
+  {"water": 0, "index": 10, "curve": null, "shows": null},
+  {"water": 0, "index": 11, "curve": null, "shows": null},
+  {
+    "water": 0,
+    "index": 12,
+    "curve": {"kind": "add", "per": 0.1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null
+  },
+  {"water": 0, "index": 19, "curve": null, "shows": "the fountain's own save and screen figures"},
+  {"water": 1, "index": 8, "curve": null, "shows": "the fountain's royal chance"},
+  {
+    "water": 1,
+    "index": 9,
+    "curve": {"kind": "add", "per": 0.1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null
+  },
+  {
+    "water": 1,
+    "index": 10,
+    "curve": {"kind": "add", "per": 5, "base": 100, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null
+  },
+  {"water": 1, "index": 19, "curve": null, "shows": "the fountain's own save and screen figures"},
+  {"water": 2, "index": 2, "curve": null, "shows": "the fountain's own save and screen figures"},
+  {"water": 2, "index": 3, "curve": null, "shows": "the fountain's own save and screen figures"},
+  {"water": 2, "index": 4, "curve": null, "shows": "the fountain's own save and screen figures"},
+  {"water": 2, "index": 8, "curve": null, "shows": "the fountain's lucky coin chance"},
+  {
+    "water": 2,
+    "index": 9,
+    "curve": {"kind": "add", "per": 1, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "shows": null
+  },
+  {"water": 2, "index": 11, "curve": null, "shows": "the fountain's duck multiplier"},
+  {"water": 2, "index": 12, "curve": null, "shows": "the fountain's duck chance"}
+]

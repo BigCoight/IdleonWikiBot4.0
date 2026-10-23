@@ -1852,6 +1852,26 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("EquipmentHats147", <ItemCodeGrantsModel>{
+            "item": "EquipmentHats147",
+            "displayName": "Warlock Hat",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("EquipmentHats45", <ItemCodeGrantsModel>{
             "item": "EquipmentHats45",
             "displayName": "Giftmas Tree",
@@ -1975,7 +1995,7 @@ export const initItemCodeGrantRepo = () => {
         }),
         new ItemCodeGrantsBase("EquipmentHats73", <ItemCodeGrantsModel>{
             "item": "EquipmentHats73",
-            "displayName": "Real Civil Engineer Helmet",
+            "displayName": "Engineer Helmet",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -2230,19 +2250,6 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
-        new ItemCodeGrantsBase("EquipmentNametag30", <ItemCodeGrantsModel>{
-            "item": "EquipmentNametag30",
-            "displayName": "Cropfall Nametag",
-            "grants": [
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 1,
-                    "runtime": false
-                }
-            ]
-        }),
         new ItemCodeGrantsBase("EquipmentNametag31", <ItemCodeGrantsModel>{
             "item": "EquipmentNametag31",
             "displayName": "Gingerbread Nametag",
@@ -2361,6 +2368,19 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("EquipmentNametag44", <ItemCodeGrantsModel>{
+            "item": "EquipmentNametag44",
+            "displayName": "Spooky Scary Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("EquipmentNametag6b", <ItemCodeGrantsModel>{
             "item": "EquipmentNametag6b",
             "displayName": "Trash Tuna Nametag",
@@ -2389,6 +2409,19 @@ export const initItemCodeGrantRepo = () => {
                     "reference": "bun_p",
                     "call": "_customBlock_GiveItem",
                     "bundle": "bun_p",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("EquipmentNametag9", <ItemCodeGrantsModel>{
+            "item": "EquipmentNametag9",
+            "displayName": "Falloween Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
                     "quantity": 1,
                     "runtime": false
                 }
@@ -3189,26 +3222,6 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
-        new ItemCodeGrantsBase("GemP37", <ItemCodeGrantsModel>{
-            "item": "GemP37",
-            "displayName": "Funny 2hr Feather",
-            "grants": [
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 5,
-                    "runtime": false
-                },
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 30,
-                    "runtime": false
-                }
-            ]
-        }),
         new ItemCodeGrantsBase("GemP9", <ItemCodeGrantsModel>{
             "item": "GemP9",
             "displayName": "Quality Obol Stack",
@@ -3841,6 +3854,47 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("Quest115", <ItemCodeGrantsModel>{
+            "item": "Quest115",
+            "displayName": "Half Finished Research Papers",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 2,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 3,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 5,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 10,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("Quest119", <ItemCodeGrantsModel>{
             "item": "Quest119",
             "displayName": "Pet Bonus Token",
@@ -3881,6 +3935,20 @@ export const initItemCodeGrantRepo = () => {
                 },
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 2,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
                     "call": "_customBlock_GiveItem",
                     "bundle": "",
                     "quantity": 2,
@@ -4323,6 +4391,33 @@ export const initItemCodeGrantRepo = () => {
                     "call": "_customBlock_GiveItem",
                     "bundle": "bun_s",
                     "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("Quest79", <ItemCodeGrantsModel>{
+            "item": "Quest79",
+            "displayName": "Halloween Treat",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_91._event_Updating2",
+                    "call": "_customBlock_DropSomething",
+                    "bundle": "",
+                    "quantity": 2,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 500,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 500,
                     "runtime": false
                 }
             ]

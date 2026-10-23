@@ -5,11 +5,7 @@ that has been rebuilt from its archived bundle: the four artefacts, and a
 ``rederived-by.json`` recording the code that made them. **The hash is not the
 whole key.** The bundle decides what went into the pipeline and the code decides
 what came out, so an entry is served only while the format and renderer versions
-recorded beside it are the ones this code writes, and the code that derived it
-(:func:`core.store.fingerprint.code_digest`: models, repositories, facts,
-extract, overrides) is this code. A model changed after a capture was derived
-would otherwise be served as the game's, and the changelog reports the
-project's own change.
+recorded beside it are the ones this code writes.
 
 Everything here is about the bytes on disk. Which comparison wants them, and
 what to run when they are not there, is :mod:`core.store.rederive`; this module
@@ -57,8 +53,8 @@ REDERIVED = CACHE_ROOT / "rederived"
 #: Named so that no artefact can ever take the name.
 STAMP = "rederived-by.json"
 
-#: The key of the stamp holding the code digest the entry was derived by.
-CODE = "code_digest"
+#: The stamp's key for the digest of the code that made the entry.
+CODE = "code"
 
 #: Called with one line of progress. Both re-deriving and clearing what it
 #: replaces are worth saying out loud -- one takes minutes, the other removes
@@ -135,6 +131,11 @@ def stamped_as(entry: VersionEntry, work: Path) -> VersionEntry:
     )
 
 
+def served(work: Path) -> bool:
+    """Whether the cache holds a whole re-derivation this code made."""
+    return complete(work) and stale(work) is None
+
+
 def complete(work: Path) -> bool:
     """Whether all four artefacts are there. A partial directory is not a hit."""
     return all((work / one.filename).is_file() for one in Artefact)
@@ -171,7 +172,10 @@ def stale(work: Path) -> str | None:
             "here can say it was this code"
         )
     found = json.loads(stamp.read_text(encoding="utf-8"))
-    derived_by = found.pop(CODE, None)
+    # The counters are assigned at merge, so they cannot see a model changed
+    # since: the code that made the entry is compared too.
+    if found.pop(CODE, None) != code_digest():
+        return "the cached re-derivation was made by other code than this"
     was = VersionEntry.from_json(found)
     moved = [
         (name, before, now)
@@ -182,11 +186,6 @@ def stale(work: Path) -> str | None:
         if before != now
     ]
     if not moved:
-        if derived_by != code_digest():
-            return (
-                "the cached re-derivation was made by other code (its models, "
-                "repositories, facts or overrides differ from this checkout's)"
-            )
         return None
     made = " and ".join(f"{name} {before}" for name, before, _ in moved)
     current = " and ".join(f"{name} {now}" for name, _, now in moved)
@@ -298,8 +297,7 @@ def stamp(work: Path, entry: VersionEntry) -> None:
     it rather than serving it.
     """
     (work / STAMP).write_text(
-        json.dumps({**entry.to_json(), CODE: code_digest()}, indent=2, ensure_ascii=False)
-        + "\n",
+        json.dumps({**entry.to_json(), CODE: code_digest()}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 

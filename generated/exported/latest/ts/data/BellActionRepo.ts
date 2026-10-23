@@ -8,23 +8,23 @@ export const initBellActionRepo = () => {
     return [    
         new BellActionBase(0, <BellActionModel>{
             "index": 0,
-            "name": "Ring",
-            "description": "Ring the bell to get +1 LV of a random bonus"
+            "name": "Ringing_the_Bell",
+            "description": "Ring_the_bell_to_get_+1_LV_of_a_random_bonus!"
         }),
         new BellActionBase(1, <BellActionModel>{
             "index": 1,
-            "name": "Ping",
-            "description": "Ping the bell to find an Opal instantly"
+            "name": "Pinging_the_Bell",
+            "description": "Ping_the_bell_to_find_an_opal_instantly!"
         }),
         new BellActionBase(2, <BellActionModel>{
             "index": 2,
-            "name": "Clean",
-            "description": "Clean the bell for a % chance to unlock a new improvement method"
+            "name": "Cleaning_the_Bell",
+            "description": "Clean_the_bell_for_a_%_chance_to_unlock_a_new_improvement_method!"
         }),
         new BellActionBase(3, <BellActionModel>{
             "index": 3,
-            "name": "Renew",
-            "description": "Renew the bell to reset all bonuses but keep improvement methods and opals"
+            "name": "Renewing_the_Bell",
+            "description": "Renew_the_bell_to_reset_all_bonuses..._but_you_keep_improvement_methods_&_opals!"
         })    
 ]
 }

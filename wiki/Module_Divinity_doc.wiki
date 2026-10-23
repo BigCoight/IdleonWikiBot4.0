@@ -14,4 +14,6 @@ This module lays out the tables of [[Module:Divinity/data.json]], which IdleonWi
 | links || <code><nowiki>{{#invoke:Divinity|links}}</nowiki></code>
 |-
 | blessings || <code><nowiki>{{#invoke:Divinity|blessings}}</nowiki></code>
+|-
+| blessingInputs || <code><nowiki>{{#invoke:Divinity|blessingInputs}}</nowiki></code>: the boxes Nobisect's Blessing reads, once above a blessings or divines table
 |}

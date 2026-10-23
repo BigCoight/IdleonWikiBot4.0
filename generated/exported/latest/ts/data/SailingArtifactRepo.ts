@@ -22,7 +22,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("All_shrines_level_up_+400%_faster!"),
             "omnipotentBonusQty": 400,
             "transcendentBonus": new GameText("All_shrines_level_up_+500%_faster!"),
-            "transcendentBonusQty": 500
+            "transcendentBonusQty": 500,
+            "verisimilitudeBonus": new GameText("All_shrines_level_up_+750%_faster!"),
+            "verisimilitudeBonusQty": 750,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(1, <SailingArtifactModel>{
             "name": new GameText("Maneki_Kat"),
@@ -39,7 +42,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(2, <SailingArtifactModel>{
             "name": new GameText("Ruble_Cuble"),
@@ -56,7 +62,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(3, <SailingArtifactModel>{
             "name": new GameText("Fauxory_Tusk"),
@@ -73,7 +82,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(4, <SailingArtifactModel>{
             "name": new GameText("Gold_Relic"),
@@ -90,7 +102,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("Samples_grow_by_6%_for_120_days_instead!"),
             "omnipotentBonusQty": 4,
             "transcendentBonus": new GameText("Samples_grow_by_7%_for_140_days_instead!"),
-            "transcendentBonusQty": 5
+            "transcendentBonusQty": 5,
+            "verisimilitudeBonus": new GameText("Samples_grow_by_10%_for_160_days_instead!"),
+            "verisimilitudeBonusQty": 8,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(5, <SailingArtifactModel>{
             "name": new GameText("Genie_Lamp"),
@@ -107,7 +122,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(6, <SailingArtifactModel>{
             "name": new GameText("Silver_Ankh"),
@@ -124,7 +142,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("90%_chance_for_+1_box_when_completing_post_office_orders!"),
             "omnipotentBonusQty": 90,
             "transcendentBonus": new GameText("95%_chance_for_+1_box_when_completing_post_office_orders!"),
-            "transcendentBonusQty": 95
+            "transcendentBonusQty": 95,
+            "verisimilitudeBonus": new GameText("99%_chance_for_+1_box_when_completing_post_office_orders!"),
+            "verisimilitudeBonusQty": 99,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(7, <SailingArtifactModel>{
             "name": new GameText("Emerald_Relic"),
@@ -141,7 +162,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("Get_2.50x_more_gold_bars_from_converting!"),
             "omnipotentBonusQty": 170,
             "transcendentBonus": new GameText("Get_3.20x_more_gold_bars_from_converting!"),
-            "transcendentBonusQty": 240
+            "transcendentBonusQty": 240,
+            "verisimilitudeBonus": new GameText("Get_5.00x_more_gold_bars_from_converting!"),
+            "verisimilitudeBonusQty": 420,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(8, <SailingArtifactModel>{
             "name": new GameText("Fun_Hippoete"),
@@ -158,7 +182,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(9, <SailingArtifactModel>{
             "name": new GameText("Arrowhead"),
@@ -175,7 +202,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("1.90x_higher_chance_to_get_rare_chests!"),
             "omnipotentBonusQty": 90,
             "transcendentBonus": new GameText("2.10x_higher_chance_to_get_rare_chests!"),
-            "transcendentBonusQty": 110
+            "transcendentBonusQty": 110,
+            "verisimilitudeBonus": new GameText("2.50x_higher_chance_to_get_rare_chests!"),
+            "verisimilitudeBonusQty": 150,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(10, <SailingArtifactModel>{
             "name": new GameText("10_AD_Tablet"),
@@ -192,7 +222,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(11, <SailingArtifactModel>{
             "name": new GameText("Ashen_Urn"),
@@ -209,7 +242,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("Applies_up_to_character_level_1000_instead!"),
             "omnipotentBonusQty": 800,
             "transcendentBonus": new GameText("Applies_up_to_character_level_1200_instead!"),
-            "transcendentBonusQty": 1000
+            "transcendentBonusQty": 1000,
+            "verisimilitudeBonus": new GameText("Applies_up_to_character_level_1600_instead!"),
+            "verisimilitudeBonusQty": 1400,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(12, <SailingArtifactModel>{
             "name": new GameText("Amberite"),
@@ -226,7 +262,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("Affects_+4_additional_bubbles_per_day!"),
             "omnipotentBonusQty": 4,
             "transcendentBonus": new GameText("Affects_+5_additional_bubbles_per_day!"),
-            "transcendentBonusQty": 5
+            "transcendentBonusQty": 5,
+            "verisimilitudeBonus": new GameText("Affects_+6_additional_bubbles_per_day!"),
+            "verisimilitudeBonusQty": 6,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(13, <SailingArtifactModel>{
             "name": new GameText("Triagulon"),
@@ -243,7 +282,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(14, <SailingArtifactModel>{
             "name": new GameText("Billcye_Tri"),
@@ -260,7 +302,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("90%_chance_for_+1_box_when_completing_post_office_orders!"),
             "omnipotentBonusQty": 90,
             "transcendentBonus": new GameText("95%_chance_for_+1_box_when_completing_post_office_orders!"),
-            "transcendentBonusQty": 95
+            "transcendentBonusQty": 95,
+            "verisimilitudeBonus": new GameText("99%_chance_for_+1_box_when_completing_post_office_orders!"),
+            "verisimilitudeBonusQty": 99,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(15, <SailingArtifactModel>{
             "name": new GameText("Frost_Relic"),
@@ -277,7 +322,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(16, <SailingArtifactModel>{
             "name": new GameText("Chilled_Yarn"),
@@ -294,7 +342,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(17, <SailingArtifactModel>{
             "name": new GameText("Causticolumn"),
@@ -311,7 +362,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(18, <SailingArtifactModel>{
             "name": new GameText("Jade_Rock"),
@@ -328,7 +382,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(19, <SailingArtifactModel>{
             "name": new GameText("Dreamcatcher"),
@@ -345,7 +402,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": 4
         }),
         new SailingArtifactBase(20, <SailingArtifactModel>{
             "name": new GameText("Gummy_Orb"),
@@ -362,7 +422,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(21, <SailingArtifactModel>{
             "name": new GameText("Fury_Relic"),
@@ -379,7 +442,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(22, <SailingArtifactModel>{
             "name": new GameText("Cloud_Urn"),
@@ -396,7 +462,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("95%_chance_for_+1_box_when_completing_post_office_orders!"),
             "omnipotentBonusQty": 95,
             "transcendentBonus": new GameText("97%_chance_for_+1_box_when_completing_post_office_orders!"),
-            "transcendentBonusQty": 97
+            "transcendentBonusQty": 97,
+            "verisimilitudeBonus": new GameText("99%_chance_for_+1_box_when_completing_post_office_orders!"),
+            "verisimilitudeBonusQty": 99,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(23, <SailingArtifactModel>{
             "name": new GameText("Weatherbook"),
@@ -413,7 +482,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(24, <SailingArtifactModel>{
             "name": new GameText("Giants_Eye"),
@@ -430,7 +502,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(25, <SailingArtifactModel>{
             "name": new GameText("Crystal_Steak"),
@@ -447,7 +522,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(26, <SailingArtifactModel>{
             "name": new GameText("Trilobite_Rock"),
@@ -464,7 +542,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(27, <SailingArtifactModel>{
             "name": new GameText("Opera_Mask"),
@@ -481,7 +562,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(28, <SailingArtifactModel>{
             "name": new GameText("Socrates"),
@@ -498,7 +582,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(29, <SailingArtifactModel>{
             "name": new GameText("The_True_Lantern"),
@@ -515,7 +602,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(30, <SailingArtifactModel>{
             "name": new GameText("The_Onyx_Lantern"),
@@ -532,7 +622,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(31, <SailingArtifactModel>{
             "name": new GameText("The_Shim_Lantern"),
@@ -549,7 +642,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(32, <SailingArtifactModel>{
             "name": new GameText("The_Winz_Lantern"),
@@ -566,7 +662,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(33, <SailingArtifactModel>{
             "name": new GameText("Deathskull"),
@@ -583,7 +682,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact_also_gives_+2_Grades_to_a_Gallery_Slot!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact_also_gives_+3_Grades_to_a_Gallery_Slot!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact_also_gives_+3_Grades_to_a_2nd_Gallery_Slot!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(34, <SailingArtifactModel>{
             "name": new GameText("Obsidian"),
@@ -600,7 +702,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(35, <SailingArtifactModel>{
             "name": new GameText("Pointagon"),
@@ -617,7 +722,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(36, <SailingArtifactModel>{
             "name": new GameText("Ender_Pearl"),
@@ -634,7 +742,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(37, <SailingArtifactModel>{
             "name": new GameText("Fang_of_the_Gods"),
@@ -651,7 +762,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(38, <SailingArtifactModel>{
             "name": new GameText("Nomenclature"),
@@ -668,7 +782,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(39, <SailingArtifactModel>{
             "name": new GameText("Me_First_Dollar"),
@@ -685,7 +802,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         }),
         new SailingArtifactBase(40, <SailingArtifactModel>{
             "name": new GameText("Bloodclot"),
@@ -702,7 +822,10 @@ export const initSailingArtifactRepo = () => {
             "omnipotentBonus": new GameText("The_artifact's_main_bonus_is_quintupled!"),
             "omnipotentBonusQty": 1,
             "transcendentBonus": new GameText("The_artifact's_main_bonus_is_sixtupled!"),
-            "transcendentBonusQty": 1
+            "transcendentBonusQty": 1,
+            "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
+            "verisimilitudeBonusQty": 1,
+            "mainCap": undefined
         })    
 ]
 }

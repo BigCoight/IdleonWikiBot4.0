@@ -81,6 +81,46 @@ export const initBreedingShinyLevelFacts = () => {
         new BreedingShinyLevelBase(18, <BreedingShinyLevelModel>{
             "level": 20,
             "daysExceeded": 2681786
+        }),
+        new BreedingShinyLevelBase(19, <BreedingShinyLevelModel>{
+            "level": 21,
+            "daysExceeded": 4945500
+        }),
+        new BreedingShinyLevelBase(20, <BreedingShinyLevelModel>{
+            "level": 22,
+            "daysExceeded": 9084351
+        }),
+        new BreedingShinyLevelBase(21, <BreedingShinyLevelModel>{
+            "level": 23,
+            "daysExceeded": 16627664
+        }),
+        new BreedingShinyLevelBase(22, <BreedingShinyLevelModel>{
+            "level": 24,
+            "daysExceeded": 30335961
+        }),
+        new BreedingShinyLevelBase(23, <BreedingShinyLevelModel>{
+            "level": 25,
+            "daysExceeded": 55181299
+        }),
+        new BreedingShinyLevelBase(24, <BreedingShinyLevelModel>{
+            "level": 26,
+            "daysExceeded": 100100885
+        }),
+        new BreedingShinyLevelBase(25, <BreedingShinyLevelModel>{
+            "level": 27,
+            "daysExceeded": 181128951
+        }),
+        new BreedingShinyLevelBase(26, <BreedingShinyLevelModel>{
+            "level": 28,
+            "daysExceeded": 326981820
+        }),
+        new BreedingShinyLevelBase(27, <BreedingShinyLevelModel>{
+            "level": 29,
+            "daysExceeded": 589003842
+        }),
+        new BreedingShinyLevelBase(28, <BreedingShinyLevelModel>{
+            "level": 30,
+            "daysExceeded": 1058855861
         })    
 ]
 }

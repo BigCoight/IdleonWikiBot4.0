@@ -1,0 +1,973 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.24",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "seasons": {
+   "key": "season",
+   "caption": "Seasons",
+   "form": "table",
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "amount",
+     "head": "Season",
+     "id": "season",
+     "field": "season"
+    },
+    {
+     "kind": "plain",
+     "head": "Start (Pacific)",
+     "id": "start",
+     "field": "start",
+     "empty": "Not recorded"
+    },
+    {
+     "kind": "plain",
+     "head": "End (Pacific)",
+     "id": "end",
+     "field": "end"
+    },
+    {
+     "kind": "plain",
+     "head": "Major Championship Winner",
+     "id": "major_winner",
+     "field": "major_winner",
+     "empty": ""
+    },
+    {
+     "kind": "plain",
+     "head": "Gold Division Winner",
+     "id": "gold_winner",
+     "field": "gold_winner",
+     "empty": ""
+    },
+    {
+     "kind": "plain",
+     "head": "Raid First Places",
+     "id": "raid_first",
+     "field": "raid_first",
+     "empty": ""
+    }
+   ],
+   "rows": [
+    {
+     "season": 5,
+     "start": null,
+     "end": "2026-10-18 13:00",
+     "major_winner": null,
+     "gold_winner": null,
+     "raid_first": null
+    }
+   ],
+   "fields": [
+    "end",
+    "gold_winner",
+    "major_winner",
+    "raid_first",
+    "season",
+    "start"
+   ]
+  },
+  "raid_seasons": {
+   "key": "raid",
+   "caption": "Raids by Season",
+   "form": "table",
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "plain",
+     "head": "Raid",
+     "id": "raid",
+     "field": "raid"
+    },
+    {
+     "kind": "plain",
+     "head": "Difficulty",
+     "id": "difficulty",
+     "field": "difficulty"
+    },
+    {
+     "kind": "plain",
+     "head": "Seasons",
+     "id": "seasons",
+     "field": "seasons",
+     "empty": "Not recorded"
+    }
+   ],
+   "rows": [
+    {
+     "raid": "Bubble Beach",
+     "difficulty": "Beginner Raid"
+    },
+    {
+     "raid": "Colder Depths",
+     "difficulty": "Veteran Raid"
+    },
+    {
+     "raid": "The Watery Grave",
+     "difficulty": "Nightmare Raid"
+    }
+   ],
+   "constant": {
+    "seasons": "5"
+   },
+   "fields": [
+    "difficulty",
+    "raid",
+    "seasons"
+   ]
+  },
+  "divisions": {
+   "key": "name",
+   "caption": "Divisions, Season {season}",
+   "form": "table",
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "plain",
+     "head": "Division",
+     "id": "name",
+     "field": "name"
+    },
+    {
+     "kind": "number",
+     "head": "Points Needed",
+     "id": "points",
+     "field": "points",
+     "commas": true
+    }
+   ],
+   "rows": [
+    {
+     "name": "Bronze",
+     "points": 0
+    },
+    {
+     "name": "Silver",
+     "points": 15
+    },
+    {
+     "name": "Gold",
+     "points": 87
+    }
+   ],
+   "constant": {
+    "season": 5
+   },
+   "fields": [
+    "name",
+    "points",
+    "season"
+   ]
+  },
+  "loot": {
+   "key": "name",
+   "caption": "{raid} Loot",
+   "form": "table",
+   "filters": [
+    "difficulty"
+   ],
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "raids": [
+     {
+      "difficulty": "Beginner Raid",
+      "raid": "Bubble Beach"
+     },
+     {
+      "difficulty": "Veteran Raid",
+      "raid": "Colder Depths"
+     },
+     {
+      "difficulty": "Nightmare Raid",
+      "raid": "The Watery Grave"
+     }
+    ],
+    "date": "2026-10-21"
+   },
+   "columns": [
+    {
+     "kind": "picture",
+     "head": "Pet",
+     "id": "picture",
+     "field": "picture_file",
+     "size": 48,
+     "name": "name"
+    },
+    {
+     "kind": "chance",
+     "head": "Chance per Win",
+     "id": "chance",
+     "field": "chance"
+    }
+   ],
+   "rows": [
+    {
+     "name": "Magician Grub",
+     "difficulty": "Beginner Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "chance": 0.05
+    },
+    {
+     "name": "Magician Grub",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "chance": 0.06666666666666667
+    },
+    {
+     "name": "Imperial Ogre",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Imperial Ogre Idle.gif",
+     "chance": 0.03333333333333333
+    },
+    {
+     "name": "Magician Grub",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "chance": 0.1
+    },
+    {
+     "name": "Imperial Ogre",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Imperial Ogre Idle.gif",
+     "chance": 0.04
+    },
+    {
+     "name": "Pipsqueak",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Pipsqueak Idle.gif",
+     "chance": 0.02
+    }
+   ],
+   "shared": {
+    "by": [
+     "difficulty"
+    ],
+    "values": {
+     "=Beginner Raid": {
+      "raid": "Bubble Beach"
+     },
+     "=Veteran Raid": {
+      "raid": "Colder Depths"
+     },
+     "=Nightmare Raid": {
+      "raid": "The Watery Grave"
+     }
+    }
+   },
+   "fields": [
+    "chance",
+    "difficulty",
+    "name",
+    "picture_file",
+    "raid"
+   ]
+  },
+  "roster": {
+   "key": "entry",
+   "caption": "{raid} Roster",
+   "form": "table",
+   "filters": [
+    "difficulty"
+   ],
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "picture",
+     "head": "Pet",
+     "id": "picture",
+     "field": "picture_file",
+     "size": 40,
+     "name": "entry"
+    },
+    {
+     "kind": "amount",
+     "head": "Count",
+     "id": "count",
+     "field": "count"
+    }
+   ],
+   "rows": [
+    {
+     "entry": "Magician Grub",
+     "difficulty": "Beginner Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "count": 12
+    },
+    {
+     "entry": "Magician Grub",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "count": 11
+    },
+    {
+     "entry": "Armadillo",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Armadillo Idle.gif",
+     "count": 25
+    },
+    {
+     "entry": "Magician Grub+",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "count": 1
+    },
+    {
+     "entry": "Armadillo+",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Armadillo Idle.gif",
+     "count": 1
+    },
+    {
+     "entry": "Imperial Ogre+",
+     "difficulty": "Veteran Raid",
+     "picture_file": "Imperial Ogre Idle.gif",
+     "count": 2
+    },
+    {
+     "entry": "Magician Grub",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "count": 63
+    },
+    {
+     "entry": "Magician Grub+",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Magician Grub Idle.gif",
+     "count": 10
+    },
+    {
+     "entry": "Armadillo",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Armadillo Idle.gif",
+     "count": 10
+    },
+    {
+     "entry": "Armadillo+",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Armadillo Idle.gif",
+     "count": 5
+    },
+    {
+     "entry": "Imperial Ogre",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Imperial Ogre Idle.gif",
+     "count": 3
+    },
+    {
+     "entry": "Imperial Ogre+",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Imperial Ogre Idle.gif",
+     "count": 2
+    },
+    {
+     "entry": "Pipsqueak+",
+     "difficulty": "Nightmare Raid",
+     "picture_file": "Pipsqueak Idle.gif",
+     "count": 1
+    }
+   ],
+   "shared": {
+    "by": [
+     "difficulty"
+    ],
+    "values": {
+     "=Beginner Raid": {
+      "raid": "Bubble Beach"
+     },
+     "=Veteran Raid": {
+      "raid": "Colder Depths"
+     },
+     "=Nightmare Raid": {
+      "raid": "The Watery Grave"
+     }
+    }
+   },
+   "fields": [
+    "count",
+    "difficulty",
+    "entry",
+    "picture_file",
+    "raid"
+   ]
+  },
+  "odds": {
+   "key": "power",
+   "caption": "{raid} Win Chance",
+   "form": "table",
+   "filters": [
+    "difficulty"
+   ],
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "amount",
+     "head": "Total Pet Power",
+     "id": "power",
+     "field": "power"
+    },
+    {
+     "kind": "spread",
+     "field": "chances",
+     "empty": "&mdash;",
+     "each": {
+      "kind": "chance"
+     },
+     "heads": [
+      "10 Pets",
+      "20 Pets",
+      "30 Pets",
+      "50 Pets",
+      "75 Pets",
+      "100 Pets",
+      "150 Pets"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "power": 1000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.14857336425258888,
+      0.12479821823053494,
+      0.11488841737910216,
+      0.10604729786342028,
+      0.10128484274934897,
+      0.09881168967869211,
+      0.09627469832417708
+     ]
+    },
+    {
+     "power": 2000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.7115069848660096,
+      0.7616945339752886,
+      0.7834466873384527,
+      0.8035020377351927,
+      0.8146104401728397,
+      0.8204731896975184,
+      0.8265583763893358
+     ]
+    },
+    {
+     "power": 3000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9291815028460666,
+      0.9671686282973625,
+      0.9787112966538778,
+      0.9867920708734906,
+      0.99027232909782,
+      0.9918410702890104,
+      0.9932836194298967
+     ]
+    },
+    {
+     "power": 5000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9948401776172742,
+      0.9994481810109662,
+      0.9998653177033349,
+      0.999975474910497,
+      0.9999925131899959,
+      0.999996357840659,
+      0.9999984167667791
+     ]
+    },
+    {
+     "power": 7500,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9996384304519115,
+      0.9999936416380945,
+      0.9999995923868437,
+      0.9999999883493932,
+      0.9999999991797108,
+      0.9999999998489708,
+      0.9999999999803864
+     ]
+    },
+    {
+     "power": 10000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9999572252102701,
+      0.9999998493545728,
+      0.9999999973000082,
+      0.9999999999883902,
+      0.999999999999838,
+      0.999999999999992,
+      1
+     ]
+    },
+    {
+     "power": 15000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9999983905759962,
+      0.9999999996072608,
+      0.9999999999992498,
+      1,
+      1,
+      1,
+      1.0000000000000016
+     ]
+    },
+    {
+     "power": 20000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9999998647719406,
+      0.999999999996096,
+      0.9999999999999989,
+      1,
+      1,
+      1,
+      1.0000000000000002
+     ]
+    },
+    {
+     "power": 30000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9999999964693445,
+      0.999999999999996,
+      1,
+      1,
+      1,
+      1.0000000000000002,
+      1
+     ]
+    },
+    {
+     "power": 50000,
+     "difficulty": "Beginner Raid",
+     "chances": [
+      0.9999999999701837,
+      1,
+      1,
+      1,
+      1,
+      0.9999999999999999,
+      1
+     ]
+    },
+    {
+     "power": 1000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 2000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      2.665276890358303e-05,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 3000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.003328665643396475,
+      0.0005085490587056163,
+      0.00016376403678477553,
+      4.400247925504967e-05,
+      1.8230958387870045e-05,
+      1.0821030756426074e-05,
+      5.994259143926432e-06
+     ]
+    },
+    {
+     "power": 5000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.12881328104295964,
+      0.08509561876905154,
+      0.06550913229638929,
+      0.047768852684949445,
+      0.038334873019562996,
+      0.03353997446561987,
+      0.02873840153900676
+     ]
+    },
+    {
+     "power": 7500,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.5129283453304029,
+      0.5409441383003535,
+      0.5554443842207444,
+      0.5711715150264187,
+      0.5813519173466476,
+      0.5873043827842453,
+      0.5940107644700133
+     ]
+    },
+    {
+     "power": 10000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.7896291472497804,
+      0.8666565304463114,
+      0.9014547242154874,
+      0.9331964005614592,
+      0.949978091847597,
+      0.9583854738601127,
+      0.9666423996819317
+     ]
+    },
+    {
+     "power": 15000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.9654797903392184,
+      0.9931494185350977,
+      0.9979055877279323,
+      0.9995957756357776,
+      0.9998905162711349,
+      0.9999538201144069,
+      0.9999840930029978
+     ]
+    },
+    {
+     "power": 20000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.993515544641236,
+      0.9996299424985653,
+      0.9999587272716484,
+      0.9999982505476033,
+      0.9999998687728865,
+      0.9999999769808021,
+      0.9999999973684859
+     ]
+    },
+    {
+     "power": 30000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.9996033772337273,
+      0.9999976804076878,
+      0.9999999626131731,
+      0.9999999999249028,
+      0.9999999999996192,
+      0.9999999999999903,
+      1
+     ]
+    },
+    {
+     "power": 50000,
+     "difficulty": "Veteran Raid",
+     "chances": [
+      0.9999931479396802,
+      0.9999999988659047,
+      0.999999999999238,
+      1.0000000000000002,
+      1.0000000000000002,
+      1.0000000000000002,
+      1.0000000000000002
+     ]
+    },
+    {
+     "power": 1000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 2000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 3000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 5000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      2.613944521156627e-05,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 7500,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      0.005774380131206717,
+      0.0005876072898902115,
+      0.0001094178736537504,
+      1.0446554948890243e-05,
+      1.5676464797159285e-06,
+      null,
+      null
+     ]
+    },
+    {
+     "power": 10000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      0.06279537332900285,
+      0.024875085258934823,
+      0.012500695671392278,
+      0.0047054192497678025,
+      0.002103521368002943,
+      0.0012101512279761517,
+      0.0005929435406653761
+     ]
+    },
+    {
+     "power": 15000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      0.4023874451724495,
+      0.395865812260536,
+      0.38911731060109217,
+      0.37889533495458644,
+      0.3704266976217858,
+      0.36468637352664185,
+      0.3574117100595703
+     ]
+    },
+    {
+     "power": 20000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      0.7210410178033184,
+      0.8049572670325666,
+      0.849644885817824,
+      0.8966041417950265,
+      0.9247426091157479,
+      0.9398521365427184,
+      0.9553021705109204
+     ]
+    },
+    {
+     "power": 30000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      0.9514416381461546,
+      0.9900756656684917,
+      0.9972702597805013,
+      0.9996381030349921,
+      0.9999421045843615,
+      0.9999847742075356,
+      0.9999974448573843
+     ]
+    },
+    {
+     "power": 50000,
+     "difficulty": "Nightmare Raid",
+     "chances": [
+      0.997892298799824,
+      0.9999685329640139,
+      0.9999991590033769,
+      0.9999999977801598,
+      0.9999999999910357,
+      0.9999999999998256,
+      0.999999999999999
+     ]
+    }
+   ],
+   "shared": {
+    "by": [
+     "difficulty"
+    ],
+    "values": {
+     "=Beginner Raid": {
+      "raid": "Bubble Beach"
+     },
+     "=Veteran Raid": {
+      "raid": "Colder Depths"
+     },
+     "=Nightmare Raid": {
+      "raid": "The Watery Grave"
+     }
+    }
+   },
+   "fields": [
+    "chances",
+    "difficulty",
+    "power",
+    "raid"
+   ]
+  },
+  "changes": {
+   "key": "date",
+   "caption": "{raid} Loot Changes",
+   "form": "table",
+   "filters": [
+    "difficulty"
+   ],
+   "skip_empty": true,
+   "notes": {
+    "page": "Data:Tournament Notes",
+    "template": "TableNote"
+   },
+   "columns": [
+    {
+     "kind": "plain",
+     "head": "From",
+     "id": "date",
+     "field": "date"
+    },
+    {
+     "kind": "list",
+     "head": "Loot",
+     "id": "loot",
+     "field": "loot",
+     "each": {
+      "kind": "plain",
+      "field": "name",
+      "then": [
+       {
+        "kind": "chance",
+        "field": "chance",
+        "before": ": "
+       }
+      ]
+     },
+     "sep": "<br>"
+    }
+   ],
+   "rows": [
+    {
+     "date": "2026-10-14",
+     "difficulty": "Beginner Raid",
+     "raid": "Bubble Beach",
+     "loot": [
+      {
+       "name": "Magician Grub",
+       "chance": 0.05
+      }
+     ]
+    },
+    {
+     "date": "2026-10-14",
+     "difficulty": "Veteran Raid",
+     "raid": "Colder Depths",
+     "loot": [
+      {
+       "name": "Magician Grub",
+       "chance": 0.06666666666666667
+      },
+      {
+       "name": "Imperial Ogre",
+       "chance": 0.03333333333333333
+      }
+     ]
+    },
+    {
+     "date": "2026-10-14",
+     "difficulty": "Nightmare Raid",
+     "raid": "The Watery Grave",
+     "loot": [
+      {
+       "name": "Magician Grub",
+       "chance": 0.1
+      },
+      {
+       "name": "Imperial Ogre",
+       "chance": 0.04
+      },
+      {
+       "name": "Pipsqueak",
+       "chance": 0.02
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "date",
+    "difficulty",
+    "loot",
+    "raid"
+   ]
+  },
+  "updates": {
+   "key": "key",
+   "values": {
+    "readHours": [
+     0,
+     6,
+     12,
+     18
+    ],
+    "readMinute": 17,
+    "readEvery": 6,
+    "lastReading": "2026-10-21 14:43",
+    "lastReadingAt": "2026-10-21T21:43:38Z"
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

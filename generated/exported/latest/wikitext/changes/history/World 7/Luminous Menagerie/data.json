@@ -1,0 +1,39 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "World 7",
+ "system": "Luminous Menagerie",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Unlock",
+     "changed": [
+      {
+       "name": "Unlock the Pink Jellyfish within the Menagerie",
+       "key": "3",
+       "picture": "Menagerie Unlock 4.png",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Unlock the Purple Jellyfish within the Menagerie",
+         "after": "Unlock the Pink Jellyfish within the Menagerie"
+        }
+       ]
+      }
+     ],
+     "table": "Menagerie Unlock",
+     "place": [
+      "World 7",
+      "Luminous Menagerie"
+     ],
+     "repository": "MenagerieUnlockRepo"
+    }
+   ],
+   "size": 2020
+  }
+ ]
+}

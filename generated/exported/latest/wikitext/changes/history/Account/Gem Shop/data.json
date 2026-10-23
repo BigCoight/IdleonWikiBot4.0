@@ -1,0 +1,210 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "Account",
+ "system": "Gem Shop",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Item",
+     "changed": [
+      {
+       "name": "LEGEND TIER RIBBON",
+       "key": "Usables/Limited Specials/1",
+       "picture": "Legend Tier Ribbon.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Stamina Battery}}",
+         "after": "RibbonBig16"
+        },
+        {
+         "label": "Shop name",
+         "before": "STAMINA BATTERY",
+         "after": "LEGEND TIER RIBBON"
+        },
+        {
+         "label": "Description",
+         "before": "FREEBIES! GET YOUR FREEBIES HERE! I think they're AA, more maybe AAA, but who cares they're basically freeeeeee!!!!!",
+         "after": "30% OFF!!! Gives you a random ribbon for your Ribbon Shelf in World 4! 35% chance for Tier 13, 30% for Tier 14, 20% for Tier 15, 10% for Tier 16, and 5% for Tier 17!"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|690}}"
+        },
+        {
+         "label": "Max purchases",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0}}"
+        }
+       ]
+      },
+      {
+       "name": "MEGAFEATHER NAMETAG",
+       "key": "Usables/Limited Specials/2",
+       "picture": "Megafeather Nametag.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Timeless Nametag}}",
+         "after": "{{ItemDisplay|Megafeather Nametag}}"
+        },
+        {
+         "label": "Shop name",
+         "before": "TIMELESS NAMETAG",
+         "after": "MEGAFEATHER NAMETAG"
+        },
+        {
+         "label": "Description",
+         "before": "40% Damage Multi nametag! Great for the gallery and oh so very rare, good luck finding these elsewhere!",
+         "after": "Equip this nametag to make your nameplate under your character look cooler! Also comes with a nifty 1.20x Damage Multi!"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2950}}",
+         "after": "{{Numdisplay|1900}}"
+        }
+       ]
+      },
+      {
+       "name": "6 STAR CARDIFIER",
+       "key": "Usables/Limited Specials/3",
+       "picture": "6 Star Cardifier.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Half Finished Research Papers}}",
+         "after": "GemQ19"
+        },
+        {
+         "label": "Shop name",
+         "before": "RESEARCH PAPERS",
+         "after": "6 STAR CARDIFIER"
+        },
+        {
+         "label": "Description",
+         "before": "30% OFF NORMAL PRICE! Use these to instantly get 2 hours of Research gains! That includes research EXP, Minehead currency, and even Sushi Bucks!",
+         "after": "FREEBIE!! Use this on a 5 star card to upgrade it to 6 stars! You get to choose which card gets upgraded, use in the Codex."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|270}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max purchases",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0}}"
+        }
+       ]
+      },
+      {
+       "name": "6 STAR CARDIFIER",
+       "key": "Usables/Limited Specials/4",
+       "picture": "6 Star Cardifier.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Diamond Horns}}",
+         "after": "GemQ19"
+        },
+        {
+         "label": "Shop name",
+         "before": "DIAMOND HORNS",
+         "after": "6 STAR CARDIFIER"
+        },
+        {
+         "label": "Description",
+         "before": "It used to be the most expensive item in the gemshop... it still is, but it used to be as well... NOTE:This item has no special stats, it's just for looks.",
+         "after": "Use this on a 5 star card to upgrade it to 6 stars! You get to choose which card gets upgraded, no randomness involved! Use these in Codex."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|3000}}",
+         "after": "{{Numdisplay|880}}"
+        },
+        {
+         "label": "Max purchases",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0}}"
+        }
+       ]
+      },
+      {
+       "name": "WORLD 3 KILL RING",
+       "key": "Usables/Limited Specials/5",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Tundra Killer Ring}}",
+         "after": "Blank"
+        }
+       ]
+      },
+      {
+       "name": "WORLD 4 KILL RING",
+       "key": "Usables/Limited Specials/6",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Nebula Killer Ring}}",
+         "after": "Blank"
+        }
+       ]
+      },
+      {
+       "name": "WORLD 5 KILL RING",
+       "key": "Usables/Limited Specials/7",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Magma Killer Ring}}",
+         "after": "Blank"
+        }
+       ]
+      },
+      {
+       "name": "WORLD 6 KILLS RING",
+       "key": "Usables/Limited Specials/8",
+       "picture": "World 6 Kills Ring.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Spirit Killer Ring}}",
+         "after": "Blank"
+        }
+       ]
+      }
+     ],
+     "table": "Gem Shop Item",
+     "place": [
+      "Account",
+      "Gem Shop"
+     ],
+     "repository": "GemShopItemRepo"
+    }
+   ],
+   "size": 20550
+  }
+ ]
+}

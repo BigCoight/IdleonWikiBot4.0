@@ -1,0 +1,39 @@
+{
+ "_generated": {
+  "from": "1.24"
+ },
+ "area": "World 7",
+ "system": "Sushi Station",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Superior Sushi Skillz",
+       "key": "Superior Sushi Skillz",
+       "picture": "SushiUpg6.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|35}}",
+         "after": "{{Numdisplay|45}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi Station Upgrade",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "SushiStationUpgradeRepo"
+    }
+   ],
+   "size": 1700
+  }
+ ]
+}

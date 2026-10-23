@@ -5811,6 +5811,14 @@ export const initAnvilRecipeSourceRepo = () => {
                     "world": undefined,
                     "order": undefined,
                     "chance": 8e-07
+                },
+                {
+                    "kind": RecipeSourceKindEnum.Monster,
+                    "reference": "w7c3",
+                    "quest": "",
+                    "world": undefined,
+                    "order": undefined,
+                    "chance": 8e-07
                 }
             ]
         }),

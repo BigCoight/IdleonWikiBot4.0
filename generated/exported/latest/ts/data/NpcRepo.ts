@@ -30734,13 +30734,7 @@ export const initNpcRepo = () => {
                 }
             ],
             "quests": [],
-            "derivedMaps": [
-                {
-                    "internalName": "GrasslandaTown",
-                    "name": "Blunder Hills",
-                    "evidence": PlacementEvidenceEnum.Actor
-                }
-            ]
+            "derivedMaps": []
         }),
         new NpcBase(103, <NpcModel>{
             "internalName": "Luckulyte",

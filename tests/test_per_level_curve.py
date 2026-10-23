@@ -75,3 +75,8 @@ def test_a_repeating_fraction_is_cut_and_an_exact_one_is_not() -> None:
     assert notation_figure(123456.789) == "123457"
     assert notation_figure(0.000125) == "0.000125"
     assert notation_figure(1234567) == "1234567"
+
+
+def test_a_curve_may_carry_a_formula_over_the_level() -> None:
+    assert curve("add", per=5, formula="L * 50")["formula"] == "L * 50"
+    assert "formula" not in curve("add", per=5)

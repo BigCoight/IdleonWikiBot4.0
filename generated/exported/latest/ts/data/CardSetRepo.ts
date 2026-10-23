@@ -14,7 +14,7 @@ export const initCardSetRepo = () => {
             "image": "CardSet0.png"
         }),
         new CardSetBase(1, <CardSetModel>{
-            "name": "Yum Yum Desert",
+            "name": "Yum-Yum Desert",
             "bonus": new GameText("{%_All_Food_Effect"),
             "scaling": 10,
             "image": "CardSet1.png"

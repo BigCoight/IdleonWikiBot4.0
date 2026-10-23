@@ -199,7 +199,7 @@ export const initMineheadOpponentRepo = () => {
         new MineheadOpponentBase(21, <MineheadOpponentModel>{
             "position": 21,
             "opponentId": 6,
-            "name": new GameText("Brainhead"),
+            "name": new GameText("Raspberryhead"),
             "ordinal": new GameText("twenty_second"),
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{%_Hat_Rack_bonus_multi"),

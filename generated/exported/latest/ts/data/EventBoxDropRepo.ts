@@ -12,7 +12,7 @@ export const initEventBoxDropRepo = () => {
     return [    
         new EventBoxDropBase(0, <EventBoxDropModel>{
             "key": "drop",
-            "item": "Quest109",
+            "item": "Quest79",
             "itemFrom": "Event_BoxDrop",
             "place": "ActorEvents_1._event_KILL",
             "gates": [
@@ -25,7 +25,7 @@ export const initEventBoxDropRepo = () => {
                 "12<c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])",
                 "50>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[29])"
             ],
-            "oneIn": "Math.max(3,3+Math.round(2*Math.floor(c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])/25)+20*Math.floor(c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])/300)))",
+            "oneIn": "Math.max(3,3+Math.round(2*Math.floor(Math.min(1e4,c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0]))/25)+20*Math.floor(Math.min(1e4,c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0]))/200)))",
             "oneInAtLeast": 3,
             "oneInBase": 3,
             "oneInSteps": [
@@ -35,9 +35,10 @@ export const initEventBoxDropRepo = () => {
                 },
                 {
                     "times": 20,
-                    "perLevels": 300
+                    "perLevels": 200
                 }
             ],
+            "oneInLevelCap": 10000,
             "levelAbove": 12,
             "caps": [
                 {
@@ -68,9 +69,9 @@ export const initEventBoxDropRepo = () => {
                 },
                 {
                     "item": "Quest119",
-                    "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[615]",
+                    "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[605]",
                     "sets": {
-                        "615": 1
+                        "605": 1
                     }
                 }
             ]

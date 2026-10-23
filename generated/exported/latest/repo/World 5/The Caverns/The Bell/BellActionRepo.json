@@ -1,0 +1,22 @@
+{
+  "Ringing_the_Bell": {
+    "index": 0,
+    "name": "Ringing_the_Bell",
+    "description": "Ring_the_bell_to_get_+1_LV_of_a_random_bonus!"
+  },
+  "Pinging_the_Bell": {
+    "index": 1,
+    "name": "Pinging_the_Bell",
+    "description": "Ping_the_bell_to_find_an_opal_instantly!"
+  },
+  "Cleaning_the_Bell": {
+    "index": 2,
+    "name": "Cleaning_the_Bell",
+    "description": "Clean_the_bell_for_a_%_chance_to_unlock_a_new_improvement_method!"
+  },
+  "Renewing_the_Bell": {
+    "index": 3,
+    "name": "Renewing_the_Bell",
+    "description": "Renew_the_bell_to_reset_all_bonuses..._but_you_keep_improvement_methods_&_opals!"
+  }
+}

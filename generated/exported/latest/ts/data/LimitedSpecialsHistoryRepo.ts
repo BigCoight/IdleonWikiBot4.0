@@ -11,7 +11,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(0, <LimitedSpecialsPeriodModel>{
             "first": "2022-07-12",
             "last": "2022-08-12",
-            "started": "2022-07-12",
+            "started": "2022-07-11",
             "ended": "2022-09-15",
             "builds": [
                 "2022-07-12",
@@ -163,7 +163,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
             "first": "2023-01-30",
             "last": "2023-01-30",
             "started": "2023-01-30",
-            "ended": "2023-02-11",
+            "ended": "2023-02-10",
             "builds": [
                 "2023-01-30"
             ],
@@ -203,7 +203,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(4, <LimitedSpecialsPeriodModel>{
             "first": "2023-02-11",
             "last": "2023-02-14",
-            "started": "2023-02-11",
+            "started": "2023-02-10",
             "ended": "2023-02-23",
             "builds": [
                 "2023-02-11",
@@ -359,7 +359,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
             "first": "2023-03-03",
             "last": "2023-03-27",
             "started": "2023-03-03",
-            "ended": "2023-04-01",
+            "ended": "2023-03-31",
             "builds": [
                 "2023-03-03",
                 "2023-03-24",
@@ -433,8 +433,8 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(7, <LimitedSpecialsPeriodModel>{
             "first": "2023-04-01",
             "last": "2023-04-20",
-            "started": "2023-04-01",
-            "ended": "2023-04-29",
+            "started": "2023-03-31",
+            "ended": "2023-04-28",
             "builds": [
                 "2023-04-01",
                 "2023-04-01a",
@@ -517,8 +517,8 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(8, <LimitedSpecialsPeriodModel>{
             "first": "O1.81",
             "last": "O1.85a",
-            "started": "2023-04-29",
-            "ended": "2023-07-01",
+            "started": "2023-04-28",
+            "ended": "2023-06-30",
             "builds": [
                 "O1.81",
                 "O1.81a",
@@ -621,7 +621,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(9, <LimitedSpecialsPeriodModel>{
             "first": "O1.86",
             "last": "O1.87a",
-            "started": "2023-07-01",
+            "started": "2023-06-30",
             "ended": "2023-08-06",
             "builds": [
                 "O1.86",
@@ -2302,7 +2302,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
             "first": "O2.35",
             "last": "O2.36c",
             "started": "2025-04-22",
-            "ended": "2025-05-30",
+            "ended": "2025-05-29",
             "builds": [
                 "O2.35",
                 "O2.35a",
@@ -2399,7 +2399,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(28, <LimitedSpecialsPeriodModel>{
             "first": "O2.37",
             "last": "O2.37a",
-            "started": "2025-05-30",
+            "started": "2025-05-29",
             "ended": "2025-06-07",
             "builds": [
                 "O2.37",
@@ -3340,7 +3340,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
             "first": "1.14",
             "last": "1.17b",
             "started": "2026-04-24",
-            "ended": "2026-06-16",
+            "ended": "2026-06-15",
             "builds": [
                 "1.14",
                 "1.14a",
@@ -3396,7 +3396,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
         new LimitedSpecialsPeriodBase(40, <LimitedSpecialsPeriodModel>{
             "first": "1.18",
             "last": "1.18c",
-            "started": "2026-06-16",
+            "started": "2026-06-15",
             "ended": "2026-06-21",
             "builds": [
                 "1.18",
@@ -3660,7 +3660,7 @@ export const initLimitedSpecialsHistoryRepo = () => {
             "first": "1.22",
             "last": "1.22",
             "started": "2026-09-18",
-            "ended": undefined,
+            "ended": "2026-10-16",
             "builds": [
                 "1.22"
             ],
@@ -3749,11 +3749,13 @@ export const initLimitedSpecialsHistoryRepo = () => {
         }),
         new LimitedSpecialsPeriodBase(44, <LimitedSpecialsPeriodModel>{
             "first": "1.23",
-            "last": "1.23",
-            "started": undefined,
-            "ended": undefined,
+            "last": "1.23a",
+            "started": "2026-10-16",
+            "ended": "2026-10-21",
             "builds": [
-                "1.23"
+                "1.23",
+                "1.23b",
+                "1.23a"
             ],
             "offers": [
                 {
@@ -3835,6 +3837,57 @@ export const initLimitedSpecialsHistoryRepo = () => {
                     "costIncrement": 0,
                     "maxPurchases": 6,
                     "quantity": 1
+                }
+            ]
+        }),
+        new LimitedSpecialsPeriodBase(45, <LimitedSpecialsPeriodModel>{
+            "first": "1.24",
+            "last": "1.24",
+            "started": "2026-10-21",
+            "ended": undefined,
+            "builds": [
+                "1.24"
+            ],
+            "offers": [
+                {
+                    "slot": 1,
+                    "item": "RibbonBig16",
+                    "name": new GameText("LEGEND TIER RIBBON"),
+                    "description": new GameText("30% OFF!!! Gives you a random ribbon for your Ribbon Shelf in World 4! 35% chance for Tier 13, 30% for Tier 14, 20% for Tier 15, 10% for Tier 16, and 5% for Tier 17!"),
+                    "cost": 690,
+                    "costIncrement": 0,
+                    "maxPurchases": 20,
+                    "quantity": 0
+                },
+                {
+                    "slot": 2,
+                    "item": "EquipmentNametag12",
+                    "name": new GameText("MEGAFEATHER NAMETAG"),
+                    "description": new GameText("Equip this nametag to make your nameplate under your character look cooler! Also comes with a nifty 1.20x Damage Multi!"),
+                    "cost": 1900,
+                    "costIncrement": 0,
+                    "maxPurchases": 1,
+                    "quantity": 1
+                },
+                {
+                    "slot": 3,
+                    "item": "GemQ19",
+                    "name": new GameText("6 STAR CARDIFIER"),
+                    "description": new GameText("FREEBIE!! Use this on a 5 star card to upgrade it to 6 stars! You get to choose which card gets upgraded, use in the Codex."),
+                    "cost": 1,
+                    "costIncrement": 0,
+                    "maxPurchases": 1,
+                    "quantity": 0
+                },
+                {
+                    "slot": 4,
+                    "item": "GemQ19",
+                    "name": new GameText("6 STAR CARDIFIER"),
+                    "description": new GameText("Use this on a 5 star card to upgrade it to 6 stars! You get to choose which card gets upgraded, no randomness involved! Use these in Codex."),
+                    "cost": 880,
+                    "costIncrement": 0,
+                    "maxPurchases": 5,
+                    "quantity": 0
                 }
             ]
         })    

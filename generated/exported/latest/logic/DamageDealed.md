@@ -94,7 +94,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
       * getLOG(max(PlayerHPmax() - 250, 1))
       + cache.DNSM.AlchBubbles.bdmgSPD
       * (Log2(max(PlayerSpeedBonus() - 0.1, 0)) / 0.25)
-      + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + Labb("SigilBonus", "Blank", 4, 0))))))
+      + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + (Labb("SigilBonus", "Blank", 4, 0) + RunCodeOfTypeXforThingY("CardLv", "fallEvent2")))))))
     if cache.DNSM.DamageDealtLIST[0] > 4000:
         cache.DNSM.DamageDealtLIST[0] = 4000
           + max(pow(cache.DNSM.DamageDealtLIST[0] - 4000, 0.91), 0)

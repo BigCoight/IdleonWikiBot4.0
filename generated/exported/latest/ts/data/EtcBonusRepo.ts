@@ -434,6 +434,10 @@ export const initEtcBonusRepo = () => {
         new BonusMapBase(106, <BonusMapModel>{
             "id": 107,
             "bonus": new GameText("%_MARBLE_DROP")
+        }),
+        new BonusMapBase(107, <BonusMapModel>{
+            "id": 108,
+            "bonus": new GameText("%_RESEARCH_EXP")
         })    
 ]
 }

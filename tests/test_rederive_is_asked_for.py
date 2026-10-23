@@ -25,17 +25,14 @@ from idleonwikibot.core.store import rederive as module
 from idleonwikibot.core.store import rederived_cache as cache
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
-from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.rederive import behind, needs_rederiving, rederive
 from idleonwikibot.core.store.rederived_cache import (
-    CODE,
-    STAMP,
     NotOurs,
     read,
     remove_superseded,
+    stamp,
     superseded,
 )
-from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, Changelog
 from idleonwikibot.core.store.update import UpdateResult
 from idleonwikibot.paths import PACKAGE_ROOT
@@ -187,19 +184,13 @@ def with_archived_bundle(tmp_path: Path) -> tuple[Archive, VersionEntry]:
     )
 
 
-def cache_entry(
-    work: Path, made_by: VersionEntry | None, each: int = 8, code: str | None = None
-) -> None:
-    """Four artefacts in the cache, stamped by ``made_by`` or by nothing.
-
-    The stamp records this checkout's code digest unless ``code`` names another.
-    """
+def cache_entry(work: Path, made_by: VersionEntry | None, each: int = 8) -> None:
+    """Four artefacts in the cache, stamped by ``made_by`` or by nothing."""
     work.mkdir(parents=True, exist_ok=True)
     for artefact in Artefact:
         (work / artefact.filename).write_text("x" * each, encoding="utf-8")
     if made_by is not None:
-        stamp = {**made_by.to_json(), CODE: code or code_digest()}
-        (work / STAMP).write_text(json.dumps(stamp), encoding="utf-8")
+        stamp(work, made_by)
 
 
 def no_pipeline(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
@@ -429,19 +420,20 @@ def test_update_rederives_an_older_format_predecessor_rather_than_warning(
     assert any("format 12" in line for line in said)
 
 
-def test_update_re_derives_nothing_when_both_sides_are_this_codes(
+def test_update_re_derives_both_sides_even_at_this_codes_counters(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # A pair already at the current counters is not re-derived at all, which is
-    # what the counters are for. Rebuilding it would spend 288 seconds of patch
-    # day to arrive at the artefacts already on disk.
+    # The counters are assigned at merge, so a model changed since leaves them
+    # where they were: the previous build's archived artefacts were made by
+    # other code. Both sides are re-derived; the cache, keyed on the code,
+    # serves a re-derivation this code already made.
     at_counters(monkeypatch, shape=15, renderer=3)
     archive = update_archive(tmp_path, previous=15, current=15)
 
     changelog, rederived, _said = run_compare(archive, tmp_path, monkeypatch)
 
-    assert rederived == []
-    assert not changelog.rederived
+    assert sorted(rederived) == ["1.20d", "1.21"]
+    assert changelog.rederived
 
 
 def test_update_asked_for_at_the_time_says_what_that_costs(
@@ -557,13 +549,3 @@ def test_the_page_that_waits_runs_a_command_the_runner_accepts() -> None:
     # No typed confirmation: it writes under `generated/`, which two commands
     # rebuild. A page that had to be confirmed would not be one that waits.
     assert commands.find("changelog").tier.value == "writes-generated"
-
-
-def test_an_entry_derived_by_other_code_is_stale(tmp_path: Path) -> None:
-    # Format and renderer alone let a capture derived by older models be served
-    # as the game's (198 changelog tables against a true 45).
-    work = tmp_path / "othercode00"
-    cache_entry(work, entry_at("1.21", format_version(), renderer_version()), code="0" * 64)
-    assert "other code" in (cache.stale(work) or "")
-    cache_entry(work, entry_at("1.21", format_version(), renderer_version()))
-    assert cache.stale(work) is None

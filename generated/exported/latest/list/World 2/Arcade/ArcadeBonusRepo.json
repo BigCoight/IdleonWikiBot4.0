@@ -1,0 +1,520 @@
+[
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Base Damage",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ Dmg"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Base Defence",
+    "scaling": {"func": "add", "x1": 0.2, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ Def"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "effect": "+{% Total Accuracy",
+    "scaling": {"func": "decay", "x1": 60, "x2": 100},
+    "type": "",
+    "lvlUpText": "+{% Acc"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "effect": "+{% Mining EXP gain",
+    "scaling": {"func": "decay", "x1": 60, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Min EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "effect": "+{% Fishing EXP gain",
+    "scaling": {"func": "decay", "x1": 60, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Fish EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 100, "round": ""},
+    "effect": "+{% Sample Size",
+    "scaling": {"func": "decay", "x1": 4, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Size"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 100, "round": ""},
+    "effect": "+{% AFK Gains Rate",
+    "scaling": {"func": "decay", "x1": 4, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Rate"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "effect": "+{ Cap for all Liquids",
+    "scaling": {"func": "decay", "x1": 25, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{ Cap"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "effect": "+{% Multikill per Tier",
+    "scaling": {"func": "decay", "x1": 10, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Multikill"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Catching EXP gain",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Catch EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "effect": "+{% Cash from Mobs",
+    "scaling": {"func": "decay", "x1": 20, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Cash"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Cash from Mobs",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Cash"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "effect": "+{% Class EXP gain",
+    "scaling": {"func": "decay", "x1": 20, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "effect": "+{% Shiny Chance",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Trapping EXP",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Trap EXP"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Starting TD Pts",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ Worship Pts"
+  },
+  {
+    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 10, "round": ""},
+    "effect": "+{ Tab 1 Talent Pt",
+    "scaling": {"func": "intervalAdd", "x1": 1, "x2": 10},
+    "type": "",
+    "lvlUpText": "+1 Pt per 10 LVs"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 0.07, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Weapon Power",
+    "scaling": {"func": "add", "x1": 0.07, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ Wep POW"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "effect": "+{% Skill EXP gain",
+    "scaling": {"func": "decay", "x1": 20, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Base STR",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ STR"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Base AGI",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ AGI"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Base WIS",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ WIS"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{ Base LUK",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "",
+    "lvlUpText": "+{ LUK"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "}x Trapping Critters",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Critters"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "}x Worship Souls",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Souls"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Refinery Speed",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Speed"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "effect": "+{% Forge Capacity",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Cap"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Drop Rate",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Drop"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "}x Cooking Speed",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Cook SPD"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Lab EXP gain",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "+{% Breed Mob DMG",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% DMG"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Nugget Regen",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Regen"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Artifact Find",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Sailing Loot",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Loot"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "+{% W Ess gain",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% W Ess"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Jade gain",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Jade"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Farming EXP",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "+{% Divinity EXP",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "}x Villager XP multi",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x XP multi"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Gold Ball Gain",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Balls"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Deathbringer Bones",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Bones"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 0.75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Equinox Fill Rate",
+    "scaling": {"func": "add", "x1": 0.75, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Fill Rate"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Monument AFK",
+    "scaling": {"func": "add", "x1": 0.5, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% AFK"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "}x Sigil EXP gains",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "%",
+    "lvlUpText": "}x Sigil EXP"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Construction Build",
+    "scaling": {"func": "add", "x1": 2, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Build Rate"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Burger",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Burger"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Total Damage",
+    "scaling": {"func": "add", "x1": 2, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Damage"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Windwalker Dust",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Dust"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "}x Medallion Chance",
+    "scaling": {"func": "add", "x1": 0.5, "x2": 0},
+    "type": "%",
+    "lvlUpText": "}x Chance"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "effect": "}x Breedability Rate",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Breed Rate"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Arcane Tachyons",
+    "scaling": {"func": "add", "x1": 1, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Tachyons"
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "effect": "+{% Emperor Bonuses",
+    "scaling": {"func": "add", "x1": 0.2, "x2": 0},
+    "type": "%",
+    "lvlUpText": "+{% Bonus"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "effect": "+{% Sneaking XP multi",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "effect": "}x Summon XP multi",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x XP multi"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "effect": "+{% Prisma Bonuses",
+    "scaling": {"func": "decay", "x1": 10, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Bonus"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "}x Spelunking Amber",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Amber"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "+{% Spelunk XP multi",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "effect": "+{% Daily Coral",
+    "scaling": {"func": "decay", "x1": 10, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Coral"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Palette Luck",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Luck"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
+    "effect": "+{% Meritocracy Bonus",
+    "scaling": {"func": "decay", "x1": 10, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Bonus"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Class XP multi",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "+{% Kruk Bubble LVs",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Bubble LV"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "effect": "}x Minehead Currency",
+    "scaling": {"func": "decay", "x1": 25, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Currency"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 100, "round": ""},
+    "effect": "}x Research XP",
+    "scaling": {"func": "decay", "x1": 20, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x XP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+    "effect": "+{% Megacrop Chance",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 100, "round": ""},
+    "effect": "+{% New Crown Chance",
+    "scaling": {"func": "decay", "x1": 15, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
+    "effect": "+{% Artifact Find",
+    "scaling": {"func": "decay", "x1": 60, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "effect": "}x Sushi Bucks",
+    "scaling": {"func": "decay", "x1": 25, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Bucks"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "effect": "}x Fountain Speed",
+    "scaling": {"func": "decay", "x1": 30, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Fill Spd"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 100, "round": ""},
+    "effect": "+{% Cook Mastery EXP",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 100, "round": ""},
+    "effect": "+{% Kingdom Resources",
+    "scaling": {"func": "decay", "x1": 6, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Resources"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 100, "round": ""},
+    "effect": "+{% Marble Drop Rate",
+    "scaling": {"func": "decay", "x1": 3, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Marble DR"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+    "effect": "}x Jelly Bloodcells",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Bloodcells"
+  },
+  {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "effect": "}x hourly Lumi Gain",
+    "scaling": {"func": "decay", "x1": 40, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Lumi Gains"
+  }
+]

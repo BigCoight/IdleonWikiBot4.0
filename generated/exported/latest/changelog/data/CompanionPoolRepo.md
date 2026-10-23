@@ -1,8 +1,10 @@
-# Companion Pool — Misc
+# Companion Pool — Account/Pets
 
-1.22 → 1.23. *1 changed.*
+1.23b → 1.24. *2 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
 |  | **3** | | |
-| | Members | -- | -- |
+| | Members 24 | -- | 116 |
+|  | **4** | | |
+| | Members 17 | -- | 178 |

@@ -10,5 +10,6 @@ export interface LegendTalentModel {
     bonus: GameText,
     description: GameText,
     position?: number,
+    menagerieUnlock?: number,
     dollarCurve?: LevelCurveModel
 }

@@ -2045,7 +2045,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats73", <ItemDetailModel>{
             "internalName": "EquipmentHats73",
-            "displayName": new GameText("Real_Civil|Engineer_Helmet"),
+            "displayName": new GameText("Engineer_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 81,
@@ -17808,7 +17808,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest79", <ItemDetailModel>{
             "internalName": "Quest79",
-            "displayName": new GameText("Falloween_Treat"),
+            "displayName": new GameText("Halloween_Treat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -22646,6 +22646,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentNametag44", <ItemDetailModel>{
+            "internalName": "EquipmentNametag44",
+            "displayName": new GameText("Spooky_Scary|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 44,
+            "Type": "Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentNametagReplica0", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica0",
             "displayName": new GameText("Replica_Nametag"),
@@ -23125,6 +23136,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 43,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentNametagReplica44", <ItemDetailModel>{
+            "internalName": "EquipmentNametagReplica44",
+            "displayName": new GameText("Spooky_Scary|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 44,
             "Type": "Replica Nametag",
             "kind": "Equip",
             "levelReqToCraft": 55,
@@ -23900,6 +23922,39 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 5,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentHats145", <ItemDetailModel>{
+            "internalName": "EquipmentHats145",
+            "displayName": new GameText("Witch_Hat"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 152,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats146", <ItemDetailModel>{
+            "internalName": "EquipmentHats146",
+            "displayName": new GameText("Stiltmole_Mask"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 153,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats147", <ItemDetailModel>{
+            "internalName": "EquipmentHats147",
+            "displayName": new GameText("Warlock_Hat"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 154,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentHats136", <ItemDetailModel>{
             "internalName": "EquipmentHats136",
             "displayName": new GameText("Bronze_Tournament|Spike_Hat"),
@@ -23961,6 +24016,39 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 151,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 69420,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats148", <ItemDetailModel>{
+            "internalName": "EquipmentHats148",
+            "displayName": new GameText("Bronze_Tournament|Conehead"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 155,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 69420,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats149", <ItemDetailModel>{
+            "internalName": "EquipmentHats149",
+            "displayName": new GameText("Silver_Tournament|Conehead"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 156,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 69420,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats150", <ItemDetailModel>{
+            "internalName": "EquipmentHats150",
+            "displayName": new GameText("Gold_Tournament|Conehead"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 157,
             "Type": "Premium Helmet",
             "kind": "Equip",
             "levelReqToCraft": 69420,
@@ -26839,6 +26927,17 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY24", <ItemDetailModel>{
             "internalName": "CardsY24",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsY25", <ItemDetailModel>{
+            "internalName": "CardsY25",
             "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,

@@ -1,0 +1,47 @@
+[
+  {
+    "block": "DamageDealed",
+    "key": "Max",
+    "by": "getbonus2(1, 507, -1)",
+    "past": 0,
+    "form": "times",
+    "scale": 1,
+    "unless": []
+  },
+  {
+    "block": "DamageDealed",
+    "key": "Max",
+    "by": "Thingies(\"CoralKidUpgBonus\", 11, 0) / 100 + 1",
+    "past": 25,
+    "form": "power",
+    "scale": 1,
+    "unless": []
+  },
+  {
+    "block": "ExpMulti",
+    "key": "0",
+    "by": "Thingies(\"CoralKidUpgBonus\", 2, 0) / 100 + 1",
+    "past": 0,
+    "form": "power",
+    "scale": 1,
+    "unless": []
+  },
+  {
+    "block": "Divinity",
+    "key": "BlesssBonus",
+    "by": "Ninja(\"EmporiumBonus\", 33, 0)",
+    "past": 0,
+    "form": "times",
+    "scale": 0.05,
+    "unless": [2]
+  },
+  {
+    "block": "Divinity",
+    "key": "DivPerHr_EXP",
+    "by": "10",
+    "past": 0,
+    "form": "times",
+    "scale": 1,
+    "unless": []
+  }
+]

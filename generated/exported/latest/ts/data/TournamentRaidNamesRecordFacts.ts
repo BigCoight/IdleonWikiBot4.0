@@ -8,9 +8,9 @@ export const initTournamentRaidNamesRecordFacts = () => {
     return [    
         new TournamentRaidNamesRecordBase(0, <TournamentRaidNamesRecordModel>{
             "names": [
-                "Molten Mayhem",
-                "The Burning Tribunal",
-                "Hellfire and Fury"
+                "Bubble Beach",
+                "Colder Depths",
+                "The Watery Grave"
             ],
             "labels": [
                 "BEGINNER RAID",

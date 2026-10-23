@@ -26,7 +26,7 @@ export const initJellyFeverFacts = () => {
             "index": 2,
             "name": new GameText("SEPSIS"),
             "effect": [
-                "2.00x_all",
+                "4.00x_all",
                 "Bloodcell",
                 "gains"
             ]

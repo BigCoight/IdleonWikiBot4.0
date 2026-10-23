@@ -291,7 +291,15 @@ export const initMineheadUpgradeRepo = () => {
             "costMultiplier": 0,
             "description": new GameText("Tiles_can_now_have_a_Blue_Crown_background,_reveal_3_to_multiply_current_damage_by_$"),
             "displayOrder": 0,
-            "dollarCurve": undefined
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.01,
+                "base": 1.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            }
         }),
         new SushiStationUpgradeBase(15, <SushiStationUpgradeModel>{
             "bonusCurve": {
@@ -481,7 +489,15 @@ export const initMineheadUpgradeRepo = () => {
             "costMultiplier": 0,
             "description": new GameText("Jackpot_Tiles_now_reveal_$_tiles_when_found!"),
             "displayOrder": 0,
-            "dollarCurve": undefined
+            "dollarCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            }
         }),
         new SushiStationUpgradeBase(25, <SushiStationUpgradeModel>{
             "bonusCurve": {
@@ -519,7 +535,15 @@ export const initMineheadUpgradeRepo = () => {
             "costMultiplier": 0,
             "description": new GameText("All_upgrades_are_$%_cheaper,_now_and_forever!"),
             "displayOrder": 0,
-            "dollarCurve": undefined
+            "dollarCurve": {
+                "kind": "cheaper",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            }
         }),
         new SushiStationUpgradeBase(27, <SushiStationUpgradeModel>{
             "bonusCurve": {

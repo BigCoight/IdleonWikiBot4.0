@@ -4124,6 +4124,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
                     "source": "w7d1",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
@@ -4317,6 +4325,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "w7b12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
+                    "source": "w7c3",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -5724,6 +5740,14 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 },
                 {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.5,
+                    "quantity": 5000000000,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "w7d1",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.5,
@@ -6077,6 +6101,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "anni5Event1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.5,
+                    "quantity": 69,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.5,
                     "quantity": 69,
@@ -8827,6 +8859,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "w7b12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0005,
+                    "quantity": 8,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
+                    "source": "w7c3",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0005,
                     "quantity": 8,
@@ -25432,6 +25472,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.2,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Gem"
@@ -29011,6 +29059,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "w7b12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0002,
+                    "quantity": 3,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
+                    "source": "w7c3",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0002,
                     "quantity": 3,
@@ -36916,6 +36972,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.0000000000000003e-07,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
                     "source": "w7d1",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.0000000000000002e-06,
@@ -37115,6 +37179,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "w7b12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.000000000000001e-07,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
+                    "source": "w7c3",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 8.000000000000001e-07,
                     "quantity": 1,
@@ -37328,6 +37400,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5e-06,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
                     "source": "w7d1",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.25e-05,
@@ -37534,6 +37614,14 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5e-09,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
                     "source": "w7d1",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.2500000000000001e-08,
@@ -37733,6 +37821,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "w7b12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1e-12,
+                    "quantity": 1,
+                    "table": "DropTable34",
+                    "rolls": 1
+                },
+                {
+                    "source": "w7c3",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1e-12,
                     "quantity": 1,
@@ -40474,6 +40570,14 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 },
                 {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "w7d1",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.0025,
@@ -40655,6 +40759,14 @@ export const initDetDropsRepo = () => {
                     "source": "frogG",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.21,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.01,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -47214,6 +47326,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 0,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 8e-07,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Virtuoso Recipe"
@@ -47900,6 +48020,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "w7c3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Magni Pufferfin Card"
@@ -47909,6 +48037,14 @@ export const initDetDropsRepo = () => {
             "sources": [
                 {
                     "source": "w7b10",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 4e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "w7c3",
                     "route": DropRouteEnum.Direct,
                     "chance": 4e-09,
                     "quantity": 1,
@@ -49476,6 +49612,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Bloque Mask"
@@ -49493,6 +49637,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "fallEvent1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.001,
                     "quantity": 1,
@@ -50090,6 +50242,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Meaning of Giftmas Card"
@@ -50238,6 +50398,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Carrotman Mask"
@@ -50255,6 +50423,14 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "luckEvent1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "fallEvent2",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.001,
                     "quantity": 1,
@@ -50426,7 +50602,7 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 }
             ],
-            "displayName": "Real Civil Engineer Helmet"
+            "displayName": "Engineer Helmet"
         }),
         new DetDropsBase("EquipmentHats50", <DetDropsModel>{
             "item": "EquipmentHats50",
@@ -50595,6 +50771,48 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Corgi Topper"
+        }),
+        new DetDropsBase("EquipmentHats145", <DetDropsModel>{
+            "item": "EquipmentHats145",
+            "sources": [
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Witch Hat"
+        }),
+        new DetDropsBase("EquipmentHats146", <DetDropsModel>{
+            "item": "EquipmentHats146",
+            "sources": [
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Stiltmole Mask"
+        }),
+        new DetDropsBase("EquipmentHats36", <DetDropsModel>{
+            "item": "EquipmentHats36",
+            "sources": [
+                {
+                    "source": "fallEvent2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.0005,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Halloween Pumpkin"
         }),
         new DetDropsBase("CardsC1", <DetDropsModel>{
             "item": "CardsC1",
