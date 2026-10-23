@@ -35,7 +35,7 @@ from dataclasses import dataclass, field
 from functools import partial
 
 from idleonwikibot import subjects as subjects_package
-from idleonwikibot.core.wiki import reads_map
+from idleonwikibot.core.wiki import reads_map, shared_names
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
@@ -154,6 +154,8 @@ class Built:
     refused: dict[str, str] = field(default_factory=dict)
     #: A page's title to the code fact it read that the build lacks (the page is built, but not to be sent).
     broken: dict[str, list[str]] = field(default_factory=dict)
+    #: A page's title to where it names a renamed item by the game's name (`shared_names.misnamed`).
+    misnamed: dict[str, list[str]] = field(default_factory=dict)
     reads: reads_map.ReadsMap = field(default_factory=reads_map.ReadsMap)
 
 
@@ -185,6 +187,7 @@ def build_each(
         titles: Build just these pages (a page not named is neither built nor refused).
     """
     done = Built()
+    items = shared_names.renamed(source)
     wanted = (only or "").lower()
     work: list[tuple[str | None, object, Callable[[], DataPage]]] = []
     for build in BUILDERS:
@@ -209,6 +212,8 @@ def build_each(
             done.refused[title or str(getattr(owner, "__name__", "?"))] = f"{type(error).__name__}: {error}"
             continue
         done.pages.append(page)
+        if wrong := shared_names.misnamed(page.text, items):
+            done.misnamed[page.title] = wrong
         done.reads.pages[page.title] = reads
         reads_map.record_code(done.reads, page.title, owner, {})
     classes = {type(one).__name__: type(one) for one in source.loader.built()}

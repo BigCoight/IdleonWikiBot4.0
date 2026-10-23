@@ -32,3 +32,23 @@ def test_a_shared_name_is_reported_with_the_later_item_to_rename() -> None:
 
     found = shared_names.problems(Fake())  # type: ignore[arg-type]
     assert found == ["items A, B share the name 'Same': give B a [wiki_names] line"]
+
+
+def test_an_item_named_by_the_game_beside_its_id_is_reported() -> None:
+    items = {"EquipmentHats145": "Witch Hat"}
+    wrong = ('{"bonuses": {"Witch Hat (Stats, EquipmentHats145)": {"item": "Witch Hat"},'
+             ' "Witch Hat (Stats)": {"item": "Witch Hat"}},'
+             ' "rows": [{"id": "EquipmentHats145", "name": "Witch Hat"}, {"id": "EquipmentHats26", "name": "Witch Hat"}]}')
+    assert shared_names.misnamed(wrong, items) == [
+        "Witch Hat (Stats, EquipmentHats145) names EquipmentHats145 'Witch Hat'",
+        "rows names EquipmentHats145 'Witch Hat'",
+    ]
+    right = '{"rows": [{"id": "EquipmentHats145", "name": "Witch Hat (Halloween 2026)"}]}'
+    assert shared_names.misnamed(right, items) == []
+    assert shared_names.misnamed("{{not json}}", items) == []
+
+
+def test_every_renamed_item_has_a_game_name_of_its_own(newest: Callable[[], Version]) -> None:
+    renamed = shared_names.renamed(Source.for_version(newest()))
+    assert renamed
+    assert all(key and game for key, game in renamed.items())

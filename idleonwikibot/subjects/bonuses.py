@@ -324,7 +324,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if bonus.repository == "ItemRepo":
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
-        entry: dict[str, Any] = {"base": _named(system, row, bonus.key, bonus.slot), "system": label}
+        # An item is named by its wiki page: two items may ship one name ([wiki_names]).
+        base = source.item_name(bonus.key) if bonus.repository == "ItemRepo" else _named(system, row, bonus.key, bonus.slot)
+        entry: dict[str, Any] = {"base": base, "system": label}
         family = families.get(label, _filled(system.family, row, 0))
         if family:
             entry["family"] = family
