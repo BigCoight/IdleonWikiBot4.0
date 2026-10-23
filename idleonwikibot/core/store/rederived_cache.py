@@ -137,8 +137,14 @@ def served(work: Path) -> bool:
 
 
 def complete(work: Path) -> bool:
-    """Whether all four artefacts are there. A partial directory is not a hit."""
-    return all((work / one.filename).is_file() for one in Artefact)
+    """Whether the artefacts a re-derivation always writes are there. A partial
+    directory is not a hit.
+
+    ``assets.json`` is not among them: it is read from the build's pak, and a
+    build archived without one (every early-access build) has none however
+    often it is derived.
+    """
+    return all((work / one.filename).is_file() for one in Artefact if one is not Artefact.ASSETS)
 
 
 def stale(work: Path) -> str | None:
