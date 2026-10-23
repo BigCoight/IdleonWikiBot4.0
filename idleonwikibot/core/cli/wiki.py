@@ -404,9 +404,16 @@ def _draw(
     path = changelog_page.write(root, built)
     print(f"{stored.old} -> {stored.new}: {built.tables} tables -> {path}")
     if wiki is not None:
-        size = changelog_page.rendered_size(wiki, stored.new, path.read_text(encoding="utf-8"))
-        print(f"  renders {size:,} bytes post-expand")
-        if size > changelog_page.SPLIT_AT:
+        data = path.read_text(encoding="utf-8")
+        size = changelog_page.rendered_size(wiki, stored.new, data)
+        # A page too large for Lua's memory renders an error of a few bytes: it
+        # splits as one too large for the include cap does (1.00's 1.6 MB data).
+        failed = "scribunto-error" in wiki.rendered_with(
+            changelog_page.page_title(stored.new), changelog_page.page_text(stored.new),
+            changelog_page.data_title(stored.new), data, "json",
+        )
+        print(f"  renders {size:,} bytes post-expand" + (", with a Lua error" if failed else ""))
+        if size > changelog_page.SPLIT_AT or failed:
             _split(stored.new, built.page, path.read_text(encoding="utf-8"), root, wiki)
     print(f"  compared using {stored.mode}")
     if cleared:
