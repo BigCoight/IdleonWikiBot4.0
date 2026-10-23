@@ -14,6 +14,8 @@
   markets' and the fifth land rank column's max level, and the rows each reaches;
   and the Exotic Market's weekly purchases (``exoticPurchases``), its base and
   every source raising it.
+- **Organic Labels** (``organic``, the ``organic_labels`` code fact): what a label
+  multiplies a labelled Exotic Market upgrade's bonus and its levels a purchase by.
 - **Stickers** (`FarmingStickerRepo`): each sticker, the seed it comes from, the
   game's text and its picture on the wiki.
 - **Event stickers** (`FarmingEventStickerRepo`): the event-shop upgrades the
@@ -43,6 +45,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
+from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
 from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
@@ -238,6 +241,7 @@ class Farming(Subject):
     exotic = Table("_exotic_rows", key="name", notes=False)
 
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
+    organic = Table("_no_rows", key="key", notes=False, values="organic_values")
 
     @functools.cached_property
     def _built(self) -> dict[str, Any]:
@@ -271,6 +275,12 @@ class Farming(Subject):
             "landRank": {**column, "appliesTo": [row["name"] for row in ranks if "maxLevel" in row]},
             "exoticPurchases": max_level(self.source, EXOTIC_PURCHASES),
         }
+
+    def organic_values(self) -> dict[str, Any]:
+        """What an Organic Label multiplies a labelled Exotic Market upgrade's bonus and its
+        levels a purchase by; nothing on a build without the labels."""
+        found = self.source.repo(published(ORGANIC_LABELS)).row()
+        return {"bonus": found.bonus, "levels": found.levels} if found is not None else {}
 
     def _found(self) -> dict[str, Any]:
         return self._built
