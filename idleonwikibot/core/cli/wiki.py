@@ -361,7 +361,11 @@ def _names_of(version: ArchivedVersion, sections_root: Path) -> Names:
     re-derived (an early-access build has none extracted), else as :func:`_names_for`."""
     rederived = version.directory / "sections" / version.directory.name
     if rederived.is_dir():
-        return Source.for_version(Version(version.directory.name, version.directory / "sections"))
+        try:
+            return Source.for_version(Version(version.directory.name, version.directory / "sections"))
+        except Exception as error:  # noqa: BLE001 - names are a nicety; the page is drawn with ids
+            print(f"  {version.label}: names unresolved ({type(error).__name__}: {error}); drops name item ids")
+            return UNRESOLVED
     return _names_for(version.label, sections_root)
 
 
@@ -487,8 +491,8 @@ def _compare_one(job: tuple[Archive, ArchivedVersion, ArchivedVersion, argparse.
     archive, old, new, args = job
     try:
         _compare(archive, old, new, args)
-    except (ValueError, CannotRederive) as error:
-        return str(error)
+    except Exception as error:  # noqa: BLE001 - returned as text: an exception that cannot cross back breaks the pool
+        return f"{type(error).__name__}: {error}"
     return ""
 
 
