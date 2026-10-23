@@ -42,6 +42,7 @@ class MineheadOpponent(Model):
         match_on = "position"
         # Keyed by the position, and the game gives the opponent a name.
         title = "name"
+        hide = ("opponent_id", "position")
 
     def render(self) -> str:
         return str(self.name)

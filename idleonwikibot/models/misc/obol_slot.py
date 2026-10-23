@@ -32,6 +32,7 @@ class ObolSlot(Model):
 
     class Meta:
         width = 4
+        hide = ("index",)
 
     def render(self) -> str:
         return f"tab {self.tab} slot {self.index}: level {self.level_required}"

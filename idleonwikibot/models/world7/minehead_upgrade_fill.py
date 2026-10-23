@@ -35,6 +35,7 @@ class MineheadUpgradeFill(Model):
 
     class Meta:
         match_on = "row"
+        hide = ("row",)
 
     @property
     def readable(self) -> bool:

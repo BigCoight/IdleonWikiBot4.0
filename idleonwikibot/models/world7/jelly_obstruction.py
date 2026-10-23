@@ -30,6 +30,7 @@ class JellyObstruction(Model):
     class Meta:
         match_on = "position"
         title = "name"
+        hide = ("position",)
 
     def render(self) -> str:
         return str(self.name)

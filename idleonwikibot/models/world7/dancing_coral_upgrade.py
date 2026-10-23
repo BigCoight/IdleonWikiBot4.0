@@ -31,6 +31,7 @@ class DancingCoralUpgrade(BonusCurved):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.shrine}: {self.bonus}"

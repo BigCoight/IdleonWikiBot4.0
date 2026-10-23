@@ -37,6 +37,7 @@ class ResearchPostyNote(Model):
     class Meta:
         width = 5
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.description)

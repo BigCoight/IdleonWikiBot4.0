@@ -39,6 +39,7 @@ class CosmoUpgrade(BonusCurved):
     class Meta:
         width = 4
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.group}.{self.index} {self.name}"

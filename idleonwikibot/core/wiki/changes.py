@@ -121,9 +121,26 @@ def page_title(version: str, repository: str) -> str:
     return f"Changelog/{version}/{page_name(repository)}"
 
 
+#: A build from before the game's renumbering at 1.00 (``archive-old/``): ``O2.35``,
+#: or a capture known only by its date.
+_EARLY = re.compile(r"O(\d.*)")
+_DATED = re.compile(r"\d{4}-\d\d-\d\d[a-z]?")
+
+
+def wiki_label(version: str) -> str:
+    """What the wiki calls a build: an early-access build is ``EA``-prefixed
+    (``O2.35`` is ``EA2.35``, ``2021-04-02`` is ``EA 2021-04-02``); every other
+    build is its own label."""
+    if found := _EARLY.fullmatch(version):
+        return f"EA{found.group(1)}"
+    if _DATED.fullmatch(version):
+        return f"EA {version}"
+    return version
+
+
 def hub_title(version: str) -> str:
     """The page one version's changelog pages hang under."""
-    return f"Changelog/{version}"
+    return f"Changelog/{wiki_label(version)}"
 
 
 def hub_text(version: str) -> str:
@@ -134,7 +151,7 @@ def hub_text(version: str) -> str:
     are `Template:Patchnote/display` calls over per-repository subpages, and
     stay as they are.
     """
-    return f"{{{{#invoke:{MODULE}|build|{version}}}}}\n"
+    return f"{{{{#invoke:{MODULE}|build|{wiki_label(version)}}}}}\n"
 
 
 def write_pair(root: Path, old: str, new: str, mode: str) -> Path:

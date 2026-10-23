@@ -23,3 +23,6 @@ class GuildBonusScreen(Model):
 
     def render(self) -> str:
         return f"guild bonus {self.index}: {self.continued or ''}"
+
+    class Meta:
+        hide = ("index",)

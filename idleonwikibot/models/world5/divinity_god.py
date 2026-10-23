@@ -39,6 +39,7 @@ class DivinityGod(BonusCurved):
     class Meta:
         width = 15
         match_on = "name"
+        hide = ("bonus_index",)
 
     def render(self) -> str:
         return str(self.name)

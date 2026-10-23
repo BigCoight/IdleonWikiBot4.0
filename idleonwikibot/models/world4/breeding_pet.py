@@ -22,6 +22,7 @@ class BreedingShinyBonus(BonusCurved):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.description} ({self.per_level}/level)"
@@ -60,6 +61,7 @@ class BreedingPet(Model):
 
     class Meta:
         match_on = "pet_id"
+        hide = ("gene_index", "pet_id", "unlock_order")
 
     def render(self) -> str:
         return str(self.pet_id)

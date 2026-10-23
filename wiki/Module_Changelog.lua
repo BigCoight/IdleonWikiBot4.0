@@ -177,6 +177,13 @@ end
 -- A row's tag says it is new only inside a table that was already there: in a
 -- table the build brings, every row is new and the table's badge says so.
 -- ``wide``, where given, says which rows take a grid's whole width.
+-- The rows one part of a table too large for one page draws: ``{ first, last }``,
+-- or nil for every row. Set by p.build from its ``part`` argument.
+local WINDOW = nil
+
+-- Rows a part draws, a table at a time.
+local PART_ROWS = 25
+
 local function rows(parent, list, side, heading, tagged, wide)
 	local n = count(list)
 	if n == 0 then
@@ -184,7 +191,8 @@ local function rows(parent, list, side, heading, tagged, wide)
 	end
 	local head = parent:tag('div'):addClass('cl-col-head'):addClass('cl-col-' .. side)
 	head:wikitext(heading .. ' '):tag('span'):addClass('cl-count'):wikitext(n)
-	for _, row in ipairs(list) do
+	for at, row in ipairs(list) do
+	if not WINDOW or (at >= WINDOW[1] and at <= WINDOW[2]) then
 		local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
 		if wide and wide(row) then
 			box:css('grid-column', '1 / -1')
@@ -204,6 +212,7 @@ local function rows(parent, list, side, heading, tagged, wide)
 		for _, one in ipairs(row.fields) do
 			field(box, one, side)
 		end
+	end
 	end
 end
 
@@ -321,16 +330,17 @@ local function arrivals(area, item, parent_arrived, found, level)
 end
 
 -- The contents at the top of the page: areas in newspaper columns, each a list
--- of its systems with their counts.
-local function contents(picker, index)
+-- of its systems with their counts. ``link`` turns an area and an anchor into
+-- a link target: the page itself, or the area's own page on a split build.
+local function contents(picker, index, link)
 	picker:addClass('cl-columns')
 	for _, area in ipairs(index) do
 		local block = picker:tag('div'):addClass('cl-column-area')
-		block:tag('div'):addClass('cl-group-head'):wikitext('[[#' .. area.id .. '|' .. area.name .. ']]')
+		block:tag('div'):addClass('cl-group-head'):wikitext('[[' .. link(area.name, area.id) .. '|' .. area.name .. ']]')
 		for _, one in ipairs(area.systems) do
 			local line = block:tag('div'):addClass('cl-line')
 			local name = line:tag('span'):addClass('cl-line-name')
-			name:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+			name:wikitext('[[' .. link(area.name, one.id) .. '|' .. one.name .. ']]')
 			if one.arrived then
 				badge(name, 'NEW')
 			end
@@ -339,30 +349,88 @@ local function contents(picker, index)
 	end
 end
 
+-- An area's parts when it is drawn a page each: its systems, or, for a system
+-- named as its area (Items), that system's tables and subsystems.
+local function units_of(area)
+	local out = {}
+	for _, system in ipairs(area.systems) do
+		if system.name == area.name then
+			for _, kid in ipairs(children(system)) do
+				table.insert(out, { name = kid.table and kid.table.name or kid.node.name, item = kid })
+			end
+		else
+			table.insert(out, { name = system.name, item = { node = system } })
+		end
+	end
+	return out
+end
+
+-- A build's page. A build too large for one page under the include cap is split:
+--   ``areas=pages``: the contents and new-on-this-build cards, linking to each area's page;
+--   ``area=<name>``: that area alone (``Changelog/<build>/Areas/<area>``);
+--   ``area=<name>|systems=pages``: an area still too large, listing its systems' pages;
+--   ``area=<name>|system=<name>``: one system (``.../Areas/<area>/<system>``);
+--   ``...|parts=<n>``: a system still too large, listing its n parts;
+--   ``...|part=<k>``: rows 25(k-1)+1 to 25k of each of its tables (``.../<system>/<k>``).
 function p.build(frame)
 	local build = mw.text.trim(frame.args[1] or '')
+	local only = mw.text.trim(frame.args.area or '')
+	local paged = mw.text.trim(frame.args.areas or '') == 'pages'
+	local only_unit = mw.text.trim(frame.args.system or '')
+	local units_paged = mw.text.trim(frame.args.systems or '') == 'pages'
+	local part = tonumber(frame.args.part or '')
+	local parts = tonumber(frame.args.parts or '')
+	WINDOW = part and { (part - 1) * PART_ROWS + 1, part * PART_ROWS } or nil
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
+	local function link(area, id)
+		return paged and ('Changelog/' .. build .. '/Areas/' .. area .. '#' .. id) or ('#' .. id)
+	end
 	local root = mw.html.create('div'):addClass('cl-page')
-	root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
+	local area_page = 'Changelog/' .. build .. '/Areas/' .. only
+	if only_unit ~= '' then
+		local said = part and (', rows ' .. WINDOW[1] .. ' to ' .. WINDOW[2] .. ' of each table') or ''
+		root:tag('p'):wikitext('What the game changed in ' .. only_unit .. ' (' .. only .. ') from ' .. data.old
+			.. ' to ' .. data.new .. said .. '. The whole area: [[' .. area_page .. ']].')
+	elseif only ~= '' then
+		root:tag('p'):wikitext('What the game changed in ' .. only .. ' from ' .. data.old .. ' to ' .. data.new
+			.. '. Every area: [[Changelog/' .. build .. ']].')
+	else
+		root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
+	end
+	if count(data.areas) == 0 then
+		root:tag('p'):wikitext('This build changed nothing the changelog publishes.')
+	end
 	local news = root:tag('div'):addClass('cl-arrivals')
 	local picker = root:tag('div'):addClass('cl-picker')
 	local found = {}
 	local index = {}
+	local areas = {}
 	for _, area in ipairs(data.areas) do
+		if only == '' or area.name == only then
+			table.insert(areas, area)
+		end
+	end
+	for _, area in ipairs(areas) do
 		local id = anchor(area.name)
-		local box = root:tag('div'):addClass('cl-area mw-collapsible'):attr('id', id)
+		-- A contents-only page draws no area: its box is never shown.
+		local box = (paged and mw.html.create('div') or root:tag('div')):addClass('cl-area mw-collapsible'):attr('id', id)
 		local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 		local content = box:tag('div'):addClass('mw-collapsible-content')
 		local listed = { name = area.name, id = id, systems = {}, new = 0, changed = 0, removed = 0 }
 		local tables = 0
 		for _, system in ipairs(area.systems) do
 			local item = { node = system }
-			if system.name == area.name then
+			if paged or units_paged or parts then
+				-- A contents page counts the rows; the pages it lists draw them.
+			elseif system.name == area.name then
 				-- A system named as its area (Items, Cards) is the area itself.
 				for _, kid in ipairs(children(system)) do
-					draw(content, area.name, kid, kid.table and kid.table.name or kid.node.name, false, level_of(kid, true))
+					local name = kid.table and kid.table.name or kid.node.name
+					if only_unit == '' or only_unit == name then
+						draw(content, area.name, kid, name, false, level_of(kid, true))
+					end
 				end
-			else
+			elseif only_unit == '' or only_unit == system.name then
 				draw(content, area.name, item, system.name, false, 'system')
 			end
 			arrivals(area.name, item, false, found, 'system')
@@ -379,18 +447,141 @@ function p.build(frame)
 		local said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. tables_said(tables)
 		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(listed.new, listed.changed, listed.removed))
 	end
-	contents(picker, index)
+	if only == '' then
+		contents(picker, index, link)
+	end
+	-- An area or a system drawn a page each: the list of those pages.
+	if units_paged then
+		local list = root:tag('ul')
+		for _, area in ipairs(areas) do
+			for _, unit in ipairs(units_of(area)) do
+				local a, c, r = tally(unit.item)
+				list:tag('li'):wikitext('[[' .. area_page .. '/' .. unit.name .. '|' .. unit.name .. ']] '
+					.. '<span class="cl-count">' .. counted(a, c, r) .. '</span>')
+			end
+		end
+	elseif parts then
+		local list = root:tag('ul')
+		for k = 1, parts do
+			list:tag('li'):wikitext('[[' .. area_page .. '/' .. only_unit .. '/' .. k .. '|' .. only_unit
+				.. ', rows ' .. ((k - 1) * PART_ROWS + 1) .. ' to ' .. (k * PART_ROWS) .. ']]')
+		end
+	end
 	if #found > 0 then
 		news:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')
 		for _, one in ipairs(found) do
 			local card = news:tag('div'):addClass('cl-card cl-card-arrived')
-			card:wikitext('[[#' .. one.id .. '|' .. one.name .. ']]')
+			card:wikitext('[[' .. link(one.area, one.id) .. '|' .. one.name .. ']]')
 			badge(card, one.said)
 			card:tag('div'):addClass('cl-count'):wikitext(one.area .. ' · ' .. counted(tally(one.item)))
 		end
 	end
 	local styles = frame:extensionTag('templatestyles', '', { src = STYLES })
 	return styles .. frame:preprocess(tostring(root))
+end
+
+-- A build's publication day (Steam's, on US Pacific time), as the wiki writes a date.
+local function dated(one)
+	if not one.date then
+		return ''
+	end
+	return mw.getContentLanguage():formatDate('F j, Y', one.date)
+end
+
+-- Every build page the bot has written, oldest first: Module:Changelog/builds.json.
+local function listed()
+	return mw.loadJsonData('Module:Changelog/builds.json').builds
+end
+
+-- The builds from ``first`` to ``last`` (both included, in build order); with no
+-- ``last``, to the newest, so a year still running grows with each build. A
+-- ``first`` the list holds only as a build compared with (the archive's first,
+-- 1.00) leads the range by name.
+local function between(first, last)
+	local found, inside = {}, first == ''
+	for _, one in ipairs(listed()) do
+		if not inside and one.old == first then
+			inside = true
+			table.insert(found, { build = first })
+		end
+		if one.build == first then
+			inside = true
+		end
+		if inside then
+			table.insert(found, one)
+		end
+		if one.build == last then
+			break
+		end
+	end
+	return found
+end
+
+-- A year page's box of build links, in Template:DetChangeLinksBox's look:
+-- {{#invoke:Changelog|links|year=2025}} lists every build published that year (its
+-- Steam date); {{#invoke:Changelog|links|1.05}} lists 1.05 and every build after it,
+-- {{#invoke:Changelog|links|1.00|1.04c}} a closed range. ``also=1.50,1.51`` lists
+-- the wiki's own pages for builds no capture holds, ahead of the rest.
+function p.links(frame)
+	local year = mw.text.trim(frame.args.year or '')
+	local found = {}
+	for label in mw.text.gsplit(mw.text.trim(frame.args.also or ''), ',', true) do
+		if mw.text.trim(label) ~= '' then
+			table.insert(found, { build = mw.text.trim(label) })
+		end
+	end
+	if year ~= '' then
+		for _, one in ipairs(listed()) do
+			if one.date and one.date:sub(1, 4) == year then
+				table.insert(found, one)
+			end
+		end
+	else
+		for _, one in ipairs(between(mw.text.trim(frame.args[1] or ''), mw.text.trim(frame.args[2] or ''))) do
+			table.insert(found, one)
+		end
+	end
+	local out = { '{{ChangelogHeader}}\n<div class="GenericFlex">' }
+	if #found > 0 then
+		table.insert(out, '<div class="GenericChild"><table class="wikitable patchnote">'
+			.. '<tr><th colspan="5">[[Changelog/All Builds|Detailed Changelog]]</th></tr>')
+		for at = 1, #found, 5 do
+			table.insert(out, '<tr>')
+			for i = at, at + 4 do
+				local one = found[i]
+				local link = one and ('•[[Changelog/' .. one.build .. '|' .. one.build .. ']]') or ''
+				if one and one.date then
+					link = link .. ' <small>(' .. dated(one) .. ')</small>'
+				end
+				table.insert(out, '<td>' .. link .. '</td>')
+			end
+			table.insert(out, '</tr>')
+		end
+		table.insert(out, '</table></div>')
+	end
+	table.insert(out, '<div class="GenericChild">__TOC__</div></div>')
+	return frame:preprocess(table.concat(out))
+end
+
+-- Every build's page, newest first, with what it changed: Changelog/All Builds.
+function p.index(frame)
+	local builds = listed()
+	local out = { '{| class="wikitable sortable"\n! Build !! Published !! Compared with !! New !! Changed !! Removed !! Tables' }
+	for at = count(builds), 1, -1 do
+		local one = builds[at]
+		local name = '[[Changelog/' .. one.build .. '|' .. one.build .. ']]'
+		if one.areas then
+			name = name .. ' (by area)'
+		end
+		local day = one.date and ('data-sort-value="' .. one.date .. '" | ' .. dated(one)) or ''
+		local cells = { name, day, one.old, one.new, one.changed, one.removed, one.tables }
+		if one.tables == 0 then
+			cells = { name, day, one.old, "colspan=\"4\" | ''changed nothing the changelog publishes''" }
+		end
+		table.insert(out, '|-\n| ' .. table.concat(cells, ' || '))
+	end
+	table.insert(out, '|}')
+	return frame:preprocess(table.concat(out, '\n'))
 end
 
 -- Shared with Module:History, which draws a page's history from the same rows.

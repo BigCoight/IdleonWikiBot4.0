@@ -51,6 +51,7 @@ class SailingIsland(Model):
     class Meta:
         width = 9
         match_on = "name"
+        hide = ("position",)
 
     def render(self) -> str:
         return f"{self.name} ({self.distance})"

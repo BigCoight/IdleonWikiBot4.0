@@ -33,6 +33,7 @@ class FarmingCrop(Model):
 
     class Meta:
         match_on = "crop_id"
+        hide = ("crop_id", "seed_id")
 
     def render(self) -> str:
         return f"{self.seed} crop {self.place + 1}"

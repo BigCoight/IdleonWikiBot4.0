@@ -50,7 +50,7 @@ class Npc(Model):
         #: The field is still exported, and the disagreement between it and
         #: `head.location` is still the finding it was written to be. It is the
         #: *patch note* that has no business carrying it.
-        hide = ("derived_maps",)
+        hide = ("derived_maps", "internal_name")
 
     def render(self) -> str:
         return f"{self.name}: {len(self.quests)} quests, {len(self.dialogue)} lines"

@@ -24,6 +24,7 @@ class AnvilProduce(Model):
     class Meta:
         width = 4
         match_on = "item"
+        hide = ("slot",)
 
     def render(self) -> str:
         return str(self.display_name or self.item)

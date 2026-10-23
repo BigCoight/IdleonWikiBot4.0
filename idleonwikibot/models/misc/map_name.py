@@ -25,6 +25,7 @@ class MapName(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id", "internal_name")
 
     def render(self) -> str:
         return self.name

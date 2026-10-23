@@ -88,6 +88,9 @@ class KillroyShopBonus(Model):
     #: What the shop prints at :attr:`example_purchases`.
     example_shown: Numeric
 
+    class Meta:
+        hide = ("index", "slot")
+
 
 class KillroySkullShopOffer(Model):
     """One ``SkullShopDesc`` row and the shop's code around it.
@@ -123,6 +126,7 @@ class KillroySkullShopOffer(Model):
 
     class Meta:
         match_on = "offer"
+        hide = ("reward_id",)
 
     def render(self) -> str:
         return f"{self.offer}: {self.description} ({self.price} skulls)"

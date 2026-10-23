@@ -31,6 +31,7 @@ class EquipmentSet(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("display_order",)
 
     def render(self) -> str:
         return f"{self.name}: {self.description}"

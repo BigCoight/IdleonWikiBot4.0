@@ -9,6 +9,9 @@ from idleonwikibot.core.diff import changelog, changelog_render
 from idleonwikibot.core.diff.data import MISSING, ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import diff_rules
 from idleonwikibot.core.diff.presentation import (
+    _descendants,
+    _exported_key,
+    internal,
     style_for,
     style_of_model,
     styles,
@@ -150,66 +153,23 @@ def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
     assert rows[0].hidden == 1
 
 
-def test_nothing_is_hidden_unless_a_model_says_so() -> None:
-    # Hiding is exceptional and every entry carries its reason. Four kinds are
-    # allowed and nothing else is: what the *engine* needs (a sprite's geometry,
-    # an attribute's container kind, a compiled handler), what *we* wrote (which
-    # repository a bonus was matched in, and how far it is trusted), where a
-    # thing sits in a menu, and a fact the row already carries one level up
-    # (`TalentDetail` repeats the talent's own id and name). "It changed a lot"
-    # is still not a reason -- 1,528 rows moving one field collapse into a
-    # sentence instead.
-    #
-    # `NpcRepo` is the second kind: `derived_maps` is worked out here from the
-    # game's data and carries the evidence it was worked out from, so a note
-    # saying an NPC gained a map reports our inference as the game's news.
-    #
-    # A style is built over a model *and its subclasses*, so `SpecificItemRepo`
-    # appears on both lists: `CardItem.cardData` is hidden and the root model
-    # `BaseItem` never declared it.
-    declaring = {name for name, style in styles().items() if style.hidden}
-    assert declaring == {
-        "ActiveTalentRepo",
-        "AssetRepo",
-        "CardRepo",
-        "CompanionRepo",
-        "EnemyRepo",
-        "GameAttributeRepo",
-        "ItemDetailRepo",
-        "ItemRepo",
-        "EquipmentSetMemberRepo",
-        "MonsterRepo",
-        "NpcRepo",
-        "SpecificItemRepo",
-        "Sushi",  # a combined repository takes its primary model's style
-        "SushiRepo",
-        # Where each talent book drops is not a value a player tracks across builds;
-        # the highest book level is (the maintainer, 2026-10-21).
-        "TalentBookRepo",
-        "TalentDetailRepo",
-        "TomeLineRepo",
-        "SpelunkingUpgradeRepo",
-    }
-    nested = {
-        name
-        for name, style in styles().items()
-        for held in style.nested.values()
-        if held.hidden
-    }
-    assert nested == {
-        "StatBonusRepo",
-        "ItemCodeGrantRepo",
-        "DetDropsRepo",
-        "EnemyRepo",
-        "ItemRepo",
-        "MapRepo",
-        "MapSceneRepo",
-        "ItemSourceRepo",
-        "SpecificItemRepo",
-        "TalentBookRepo",
-        "TalentRepo",
-        "ItemUsageRepo",
-    }
+def test_a_field_is_hidden_only_by_its_model_or_by_its_name() -> None:
+    # Two reasons hide a field and nothing else does: its model lists it in
+    # `Meta.hide`, or its name is bookkeeping (`presentation.internal`: an
+    # index, a position, an id, a source) and its model has not shown it. A
+    # field hidden for any other reason is a change a reader cannot see.
+    for name, style in styles().items():
+        model = style.model
+        assert model is not None
+        kin = [model, *_descendants(model)]
+        declared = set().union(*(one.declared("hide") for one in kin))
+        shown = set().union(*(one.declared("show") for one in kin))
+        keys = {
+            _exported_key(one, field): field for one in kin for field in one.model_fields
+        }
+        for key in style.hidden:
+            field = keys[key]
+            assert field in declared or (internal(field) and field not in shown), (name, field)
 
 
 # ----------------------------------------------------------------------
@@ -352,7 +312,9 @@ def test_a_new_row_says_what_it_is() -> None:
     # without the field the heading is already showing.
     # `monster` is not among them: a card's own name is that monster's name
     # with " Card" after it, so the heading has already said it.
-    assert [(one.label, one.after) for one in row.fields] == [("Order", "29")]
+    # `order` is where the card sits in its book, bookkeeping a player never
+    # reads, so the row says only that it is new.
+    assert [(one.label, one.after) for one in row.fields] == []
 
 
 def test_a_new_rows_empty_slots_are_left_out() -> None:

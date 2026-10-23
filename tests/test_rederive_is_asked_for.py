@@ -549,3 +549,14 @@ def test_the_page_that_waits_runs_a_command_the_runner_accepts() -> None:
     # No typed confirmation: it writes under `generated/`, which two commands
     # rebuild. A page that had to be confirmed would not be one that waits.
     assert commands.find("changelog").tier.value == "writes-generated"
+
+
+def test_a_derivation_without_a_pak_is_complete_without_assets(tmp_path: Path) -> None:
+    # An early-access build was archived without its pak, so no derivation of it
+    # ever writes assets.json; demanding one re-derived it on every asking.
+    for one in Artefact:
+        if one is not Artefact.ASSETS:
+            (tmp_path / one.filename).write_text("{}", encoding="utf-8")
+    assert cache.complete(tmp_path)
+    (tmp_path / Artefact.DATA.filename).unlink()
+    assert not cache.complete(tmp_path)

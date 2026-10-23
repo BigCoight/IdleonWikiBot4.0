@@ -51,6 +51,9 @@ class RecipeSource(Model):
     #: The drop's chance, where it has one.
     chance: Numeric | None = None
 
+    class Meta:
+        hide = ("order", "reference")
+
 
 class AnvilRecipeSources(Model):
     """Every source of the recipe at ``recipe`` (from 0) on anvil tab ``tab`` (from 0)."""
@@ -61,6 +64,7 @@ class AnvilRecipeSources(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("sources",)
 
     @property
     def key(self) -> str:

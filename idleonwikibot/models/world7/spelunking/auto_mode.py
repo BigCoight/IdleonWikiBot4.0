@@ -58,6 +58,7 @@ class SpelunkingAutoElixir(Model):
 
     class Meta:
         match_on = "elixir"
+        hide = ("source",)
 
     def depths_to_decay(self) -> int | None:
         """Descents after use until the decaying boost is below 1x, where it decays.

@@ -21,3 +21,6 @@ class FamilyBonusBreakpoint(Model):
 
     def render(self) -> str:
         return f"class {self.class_index}: {self.points} at {self.level_required}"
+
+    class Meta:
+        hide = ("class_index",)

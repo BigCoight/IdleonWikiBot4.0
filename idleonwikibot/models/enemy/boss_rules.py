@@ -50,6 +50,9 @@ class BossFight(Model):
     damage_row: int
     difficulties: int
 
+    class Meta:
+        hide = ("damage_row",)
+
 
 class EmperorHit(Model):
     """A hit that takes ``PlayerHPmax / max_hp_divisor``, at most ``cap``, and
@@ -83,6 +86,9 @@ class MeritGate(Model):
     def reachable(self, max_level: int) -> bool:
         """Whether the merit's highest level can beat ``offset``."""
         return max_level / float(self.per) > float(self.offset)
+
+    class Meta:
+        hide = ("index",)
 
 
 class CounterLimit(Model):

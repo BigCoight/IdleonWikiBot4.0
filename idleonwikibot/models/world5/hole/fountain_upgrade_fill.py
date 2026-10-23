@@ -25,3 +25,6 @@ class FountainUpgradeFill(Model):
 
     def render(self) -> str:
         return f"fountain {self.water}:{self.index}: {self.curve.render() if self.curve else 'unread'}"
+
+    class Meta:
+        hide = ("index",)

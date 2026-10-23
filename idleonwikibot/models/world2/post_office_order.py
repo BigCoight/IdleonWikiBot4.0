@@ -47,6 +47,7 @@ class PostOfficeExtra(Model):
 
     class Meta:
         width = 5
+        show = ("boxes_per_order", "deliveries_per_order")
 
     def render(self) -> str:
         return (
@@ -67,6 +68,7 @@ class PostOfficeOrder(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name}: {len(self.orders)} orders, {len(self.rewards)} rewards"

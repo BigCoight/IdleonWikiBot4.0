@@ -37,6 +37,7 @@ class SpelunkingHaul(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("position",)
 
     def render(self) -> str:
         return str(self.name)

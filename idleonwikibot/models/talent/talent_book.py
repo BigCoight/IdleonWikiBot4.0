@@ -103,7 +103,7 @@ class TalentBook(Model):
 
     class Meta:
         match_on = "reference"
-        hide = ("origin", "named_by")
+        hide = ("origin", "named_by", "merit_row", "reference")
 
     def render(self) -> str:
         level = f"{self.low}" if self.low == self.high else f"{self.low}-{self.high}"

@@ -20,6 +20,7 @@ class CookingMeal(BonusCurved):
     class Meta:
         width = 6
         match_on = "name"
+        hide = ("bonus_key",)
 
     def render(self) -> str:
         return str(self.name)

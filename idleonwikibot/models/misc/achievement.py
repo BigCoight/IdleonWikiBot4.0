@@ -35,6 +35,7 @@ class Achievement(Model):
     class Meta:
         match_on = "name"
         kind = "world"
+        hide = ("display_order", "index", "steam_index")
 
     def render(self) -> str:
         return self.name

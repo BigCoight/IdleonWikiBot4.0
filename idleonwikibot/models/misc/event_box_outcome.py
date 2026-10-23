@@ -16,6 +16,9 @@ class BoxCounter(Model):
     #: outcome's path counts the box being opened.
     before_roll: bool
 
+    class Meta:
+        hide = ("slot",)
+
 
 class BoxRarePrize(Model):
     """A prize that replaces a box's roll, by a chance that moves with the count.

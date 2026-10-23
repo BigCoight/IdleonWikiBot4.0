@@ -26,6 +26,7 @@ class CharacterSlot(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         needs = "never" if self.family_level_required is None else self.family_level_required

@@ -20,3 +20,6 @@ class AlchemyBubbleFill(Model):
 
     def render(self) -> str:
         return f"bubble {self.cauldron}:{self.position}: {self.text or 'reads the player'}"
+
+    class Meta:
+        hide = ("position",)

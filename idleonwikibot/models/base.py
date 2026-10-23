@@ -99,6 +99,7 @@ META_KEYS = frozenset(
         "width",
         "labels",
         "hide",
+        "show",
         "title",
         "kind",
         "reported_by",
@@ -305,6 +306,20 @@ class Model(BaseModel):
     @classmethod
     def meta(cls, name: str, default: Any = None) -> Any:
         return getattr(getattr(cls, "Meta", None), name, default)
+
+    @classmethod
+    def declared(cls, name: str) -> set[str]:
+        """A ``Meta`` list (``hide``, ``show``) joined over the model and its ancestors.
+
+        A subclass declaring a ``Meta`` of its own replaces its parent's, so the
+        list is joined over the inheritance rather than read off one class: a
+        field is hidden or shown by the model that declares it, wherever it is
+        held.
+        """
+        found: set[str] = set()
+        for one in cls.__mro__:
+            found |= set(getattr(one.__dict__.get("Meta"), name, ()) or ())
+        return found
 
     @classmethod
     def match_on(cls) -> str | None:

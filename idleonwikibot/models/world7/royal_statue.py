@@ -45,6 +45,7 @@ class RoyalStatue(BonusCurved):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return self.name or str(self.description)

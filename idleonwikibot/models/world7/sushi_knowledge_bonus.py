@@ -26,6 +26,7 @@ class SushiKnowledgeBonus(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"sushi {self.index}: {self.per_level:g} per level ({self.perfected_per_level:g} perfected)"

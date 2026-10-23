@@ -54,6 +54,7 @@ class EventMinigamePrize(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index", "row")
 
     def render(self) -> str:
         return f"{self.method} tier {self.tier}"

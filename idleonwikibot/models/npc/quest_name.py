@@ -34,6 +34,7 @@ class QuestName(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("dialogue_index", "internal_name")
 
     def render(self) -> str:
         return str(self.name)

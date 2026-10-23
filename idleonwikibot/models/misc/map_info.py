@@ -39,6 +39,7 @@ class MapInfo(Model):
 
     class Meta:
         match_on = "id"
+        hide = ("id",)
 
     def render(self) -> str:
         needs = ", ".join(str(value) for value in self.portal_requirements)

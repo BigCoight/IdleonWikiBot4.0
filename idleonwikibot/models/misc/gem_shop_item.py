@@ -51,6 +51,7 @@ class GemShopItem(Model):
         width = 8
         match_on = "shop_name"
         kind = "section"
+        hide = ("purchase_index", "slot")
 
     @property
     def sold(self) -> bool:

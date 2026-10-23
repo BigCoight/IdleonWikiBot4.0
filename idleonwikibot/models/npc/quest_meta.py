@@ -85,6 +85,7 @@ class AccountWideQuest(Model):
     class Meta:
         width = 3
         match_on = "quest"
+        hide = ("quest_index",)
 
     def render(self) -> str:
         return f"{self.quest} ({self.npc})"

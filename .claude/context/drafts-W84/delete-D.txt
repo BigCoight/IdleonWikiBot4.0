@@ -1,0 +1,369 @@
+Changelog/0.1.07
+Changelog/0.1.07/Alchemy
+Changelog/0.1.07/Droptables
+Changelog/0.1.07/Enemies
+Changelog/0.1.07/Items
+Changelog/0.1.07/Post Office
+Changelog/0.1.07/Quests
+Changelog/0.1.07/Recipes
+Changelog/0.1.07/Skills
+Changelog/0.1.07/Vendors
+Changelog/0.1.10
+Changelog/0.1.10/Alchemy
+Changelog/0.1.10/Droptables
+Changelog/0.1.10/Enemies
+Changelog/0.1.10/Items
+Changelog/0.1.10/Post Office
+Changelog/0.1.10/Quests
+Changelog/0.1.10/Recipes
+Changelog/0.1.10/Skills
+Changelog/0.1.10/Vendors
+Changelog/0.1.11
+Changelog/0.1.11/Alchemy
+Changelog/0.1.11/Droptables
+Changelog/0.1.11/Enemies
+Changelog/0.1.11/Items
+Changelog/0.1.11/Post Office
+Changelog/0.1.11/Quests
+Changelog/0.1.11/Recipes
+Changelog/0.1.11/Skills
+Changelog/0.1.11/Vendors
+Changelog/0.1.12
+Changelog/0.1.12/Alchemy
+Changelog/0.1.12/Droptables
+Changelog/0.1.12/Items
+Changelog/0.1.12/Post Office
+Changelog/0.1.12/Quests
+Changelog/0.1.12/Recipes
+Changelog/0.1.12/Skills
+Changelog/0.1.12/Vendors
+Changelog/0.1.13
+Changelog/0.1.13/Droptables
+Changelog/0.1.13/Enemies
+Changelog/0.1.13/Items
+Changelog/0.1.13/Post Office
+Changelog/0.1.13/Quests
+Changelog/0.1.13/Recipes
+Changelog/0.1.13/Skills
+Changelog/0.1.13/Vendors
+Changelog/0.1.14
+Changelog/0.1.14/Enemies
+Changelog/0.1.14/Items
+Changelog/0.1.14/Quests
+Changelog/0.1.14/Recipes
+Changelog/0.1.14/Skills
+Changelog/0.1.14/Vendors
+Changelog/0.1.20
+Changelog/0.1.20/Alchemy
+Changelog/0.1.20/Droptables
+Changelog/0.1.20/Enemies
+Changelog/0.1.20/Items
+Changelog/0.1.20/Quests
+Changelog/0.1.20/Skills
+Changelog/0.1.20/Vendors
+Changelog/0.1.20b
+Changelog/0.1.20b/Alchemy
+Changelog/0.1.20b/Droptables
+Changelog/0.1.20b/Enemies
+Changelog/0.1.20b/Items
+Changelog/0.1.21
+Changelog/0.1.21/Alchemy
+Changelog/0.1.21/Enemies
+Changelog/0.1.21/Items
+Changelog/0.1.21/Quests
+Changelog/0.1.21/Skills
+Changelog/0.1.22
+Changelog/0.1.22/Alchemy
+Changelog/0.1.22/Enemies
+Changelog/0.1.22/Items
+Changelog/0.1.22/Quests
+Changelog/0.1.22/Skills
+Changelog/0.1.22/Vendors
+Changelog/0.1.22d
+Changelog/0.1.22d/Alchemy
+Changelog/0.1.22d/Droptables
+Changelog/0.1.22d/Enemies
+Changelog/0.1.22d/Items
+Changelog/0.1.22d/Quests
+Changelog/0.1.22d/Skills
+Changelog/0.1.22d/Vendors
+Changelog/0.1.23
+Changelog/0.1.23/Items
+Changelog/0.1.23/Quests
+Changelog/0.1.23b
+Changelog/0.1.23b/Items
+Changelog/0.1.30
+Changelog/0.1.30/Alchemy
+Changelog/0.1.30/Droptables
+Changelog/0.1.30/Enemies
+Changelog/0.1.30/Gem Shop
+Changelog/0.1.30/Items
+Changelog/0.1.30/Post Office
+Changelog/0.1.30/Prayers
+Changelog/0.1.30/Quests
+Changelog/0.1.30/Recipes
+Changelog/0.1.30/Skills
+Changelog/0.1.30b
+Changelog/0.1.30b/Items
+Changelog/0.1.30b/Quests
+Changelog/0.1.30b/Recipes
+Changelog/0.1.40
+Changelog/0.1.40/Droptables
+Changelog/0.1.40/Enemies
+Changelog/0.1.40/Gem Shop
+Changelog/0.1.40/Items
+Changelog/0.1.40/Post Office
+Changelog/0.1.40/Prayers
+Changelog/0.1.40/Quests
+Changelog/0.1.40/Recipes
+Changelog/0.1.40/Vendors
+Changelog/1.50
+Changelog/1.50/Alchemy
+Changelog/1.50/Anvil Production
+Changelog/1.50/Buildings
+Changelog/1.50/Constellations
+Changelog/1.50/Droptables
+Changelog/1.50/Dungeon Enemies
+Changelog/1.50/Dungeon Items
+Changelog/1.50/Enemies
+Changelog/1.50/Gem Shop
+Changelog/1.50/Guild Bonus
+Changelog/1.50/Items
+Changelog/1.50/PO Boxes
+Changelog/1.50/Post Office
+Changelog/1.50/Prayers
+Changelog/1.50/Quests
+Changelog/1.50/Recipes
+Changelog/1.50/Shrines
+Changelog/1.50/Skills
+Changelog/1.50/Vendors
+Changelog/1.51
+Changelog/1.51/Achievements
+Changelog/1.51/Alchemy
+Changelog/1.51/Droptables
+Changelog/1.51/Dungeon Items
+Changelog/1.51/Enemies
+Changelog/1.51/Gem Shop
+Changelog/1.51/Items
+Changelog/1.51/Lab Bonus
+Changelog/1.51/Quests
+Changelog/1.51/Vendors
+Changelog/1.52
+Changelog/1.52/Bosses
+Changelog/1.52/Droptables
+Changelog/1.52/Enemies
+Changelog/1.52/Gem Shop
+Changelog/1.52/Items
+Changelog/1.52/Jewels
+Changelog/1.52/Meals
+Changelog/1.52/Pet Genes
+Changelog/1.52/Quests
+Changelog/1.52/Recipes
+Changelog/1.52/Skills
+Changelog/1.52/Territory
+Changelog/1.53
+Changelog/1.53/Arcade Bonus
+Changelog/1.53/Bosses
+Changelog/1.53/Enemies
+Changelog/1.53/Jewels
+Changelog/1.53/Meals
+Changelog/1.53/Recipes
+Changelog/1.53/Skills
+Changelog/1.54
+Changelog/1.54/Buildings
+Changelog/1.54/Dungeon Enemies
+Changelog/1.54/Gem Shop
+Changelog/1.54/Items
+Changelog/1.54/Lab Bonus
+Changelog/1.54/Pet Genes
+Changelog/1.55
+Changelog/1.55/Achievements
+Changelog/1.55/Bribes
+Changelog/1.55/Dungeon Items
+Changelog/1.55/Items
+Changelog/1.55/Quests
+Changelog/1.55/Skills
+Changelog/1.56
+Changelog/1.56/Achievements
+Changelog/1.56/Bosses
+Changelog/1.56/Enemies
+Changelog/1.56/Gem Shop
+Changelog/1.56/Items
+Changelog/1.56/Jewels
+Changelog/1.56/Lab Bonus
+Changelog/1.56/Meals
+Changelog/1.56/Pet Genes
+Changelog/1.58
+Changelog/1.58/Buildings
+Changelog/1.58/Gem Shop
+Changelog/1.58/Items
+Changelog/1.58/Talents
+Changelog/1.59
+Changelog/1.59/Bosses
+Changelog/1.59/Droptables
+Changelog/1.59/Enemies
+Changelog/1.59/Gem Shop
+Changelog/1.59/Items
+Changelog/1.59/Jewels
+Changelog/1.59/Lab Bonus
+Changelog/1.59/Meals
+Changelog/1.59/Pet Upgrade
+Changelog/1.59/Recipes
+Changelog/1.59/Talents
+Changelog/1.60
+Changelog/1.60/Droptables
+Changelog/1.60/Dungeon Enemies
+Changelog/1.60/Enemies
+Changelog/1.60/Gem Shop
+Changelog/1.60/Items
+Changelog/1.60/Pet Genes
+Changelog/1.60/Recipes
+Changelog/1.60/Refinery
+Changelog/1.60/Territory
+Changelog/1.70
+Changelog/1.70/Alchemy
+Changelog/1.70/Artefacts
+Changelog/1.70/Buildings
+Changelog/1.70/Captain Bonuses
+Changelog/1.70/Divinity Styles
+Changelog/1.70/Droptables
+Changelog/1.70/Enemies
+Changelog/1.70/Gaming Box
+Changelog/1.70/Gaming Upgrade
+Changelog/1.70/Gem Shop
+Changelog/1.70/Gods
+Changelog/1.70/Islands
+Changelog/1.70/Items
+Changelog/1.70/Jewels
+Changelog/1.70/Meals
+Changelog/1.70/NPCs
+Changelog/1.70/PO Boxes
+Changelog/1.70/Recipes
+Changelog/1.70/Talents
+Changelog/1.70/Territory
+Changelog/1.70/Vendors
+Changelog/1.71
+Changelog/1.71/Achievements
+Changelog/1.71/Alchemy
+Changelog/1.71/Artefacts
+Changelog/1.71/Enemies
+Changelog/1.71/Gaming Box
+Changelog/1.71/Gem Shop
+Changelog/1.71/Items
+Changelog/1.71/Jewels
+Changelog/1.71/NPCs
+Changelog/1.71/Pet Genes
+Changelog/1.71/Prayers
+Changelog/1.71/Recipes
+Changelog/1.72
+Changelog/1.72/Alchemy
+Changelog/1.72/Artefacts
+Changelog/1.72/Buildings
+Changelog/1.72/Droptables
+Changelog/1.72/Enemies
+Changelog/1.72/Gem Shop
+Changelog/1.72/Items
+Changelog/1.72/NPCs
+Changelog/1.72/Recipes
+Changelog/1.72/Slab
+Changelog/1.72/Vendors
+Changelog/1.73
+Changelog/1.73/Artefacts
+Changelog/1.73/Enemies
+Changelog/1.73/Items
+Changelog/1.73/NPCs
+Changelog/1.73/Post Office
+Changelog/1.73/Recipes
+Changelog/1.73/Slab
+Changelog/1.74
+Changelog/1.74/Alchemy
+Changelog/1.74/Gem Shop
+Changelog/1.74/Items
+Changelog/1.74/Slab
+Changelog/1.74/Talents
+Changelog/1.74/Vendors
+Changelog/1.75
+Changelog/1.75b
+Changelog/1.75b/Card Sets
+Changelog/1.75b/Enemies
+Changelog/1.75b/Gem Shop
+Changelog/1.75b/Items
+Changelog/1.75b/NPCs
+Changelog/1.75b/Slab
+Changelog/1.75b/Talents
+Changelog/1.76
+Changelog/1.76/Alchemy
+Changelog/1.76/Constellations
+Changelog/1.76/Gem Shop
+Changelog/1.76/Items
+Changelog/1.76/PO Boxes
+Changelog/1.76/Talents
+Changelog/1.77
+Changelog/1.77/Gem Shop
+Changelog/1.77/Items
+Changelog/1.77/Talents
+Changelog/1.78
+Changelog/1.78/Droptables
+Changelog/1.78/Enemies
+Changelog/1.78/Items
+Changelog/1.78/NPCs
+Changelog/1.78/Recipes
+Changelog/1.78/Talents
+Changelog/1.79
+Changelog/1.79/Achievements
+Changelog/1.79/Gem Shop
+Changelog/1.79/Items
+Changelog/1.79/NPCs
+Changelog/1.79/Talents
+Changelog/1.79/TaskShop
+Changelog/1.79/Tasks
+Changelog/1.80
+Changelog/1.80/Alchemy
+Changelog/1.80/Artefacts
+Changelog/1.80/Constellations
+Changelog/1.80/Enemies
+Changelog/1.80/Items
+Changelog/1.80/Lab Bonus
+Changelog/1.80/Meals
+Changelog/1.80/NPCs
+Changelog/1.80/Recipes
+Changelog/1.83b
+Changelog/1.83b/Arcade
+Changelog/1.83b/Artefacts
+Changelog/1.83b/Bosses
+Changelog/1.83b/Recipes
+Changelog/1.83b/Talents
+Changelog/1.84
+Changelog/1.89b
+Changelog/1.89b/Enemies
+Changelog/1.89b/Items
+Changelog/1.89b/NPCs
+Changelog/1.89b/Talents
+Changelog/1.92
+Changelog/1.92/Dream Challenge
+Changelog/1.92/Enemies
+Changelog/1.92/Gem Shop
+Changelog/1.92/Items
+Changelog/1.92/NPCs
+Changelog/1.92/Recipes
+Changelog/1.92/Talents
+Changelog/2.10
+Changelog/2.10/Gem Shop
+Changelog/2.10/Items
+Changelog/2.10/Slab Item Sort
+Changelog/2.13/Market Info
+Changelog/2.13/Seed Info
+Changelog/2.37b
+Changelog/2.37b/Boss Detail
+Changelog/2.37b/Companion
+Changelog/2.37b/Enemy
+Changelog/2.37b/Gem Shop
+Changelog/2.37b/Items
+Changelog/2.37b/Jade Upgrade
+Changelog/2.37b/Npc
+Changelog/2.37b/Recipe
+Changelog/2.37b/Slab Item Sort
+Changelog/2.37b/Talent Tree
+Changelog/2.37b/Task Description
+Changelog/2.37b/Task Shop Desc
+Changelog/2.37b/Tome

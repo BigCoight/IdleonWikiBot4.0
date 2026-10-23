@@ -15,3 +15,6 @@ class FractalIslandBonus(Model):
 
     def render(self) -> str:
         return f"{self.text} ({self.hours:g} hours)"
+
+    class Meta:
+        hide = ("index",)

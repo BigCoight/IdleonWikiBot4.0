@@ -29,6 +29,7 @@ class FishingPoolEntry(Model):
 
     class Meta:
         match_on = "slot"
+        hide = ("slot",)
 
     def render(self) -> str:
         return f"{self.pool} {self.slot}: {self.fish}"

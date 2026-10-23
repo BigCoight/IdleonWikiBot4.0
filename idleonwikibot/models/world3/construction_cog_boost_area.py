@@ -26,6 +26,7 @@ class ConstructionCogBoostArea(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"area {self.index}: {len(self.offsets)} cell(s)"

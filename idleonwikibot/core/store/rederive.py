@@ -65,6 +65,7 @@ from idleonwikibot.core.store.rederived_cache import (
 )
 from idleonwikibot.core.store.rederived_follow import Heartbeat, follow
 from idleonwikibot.core.store.release import format_version, renderer_version
+from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.paths import CACHE_ROOT
 from idleonwikibot.repos.version import Version
 
@@ -288,6 +289,10 @@ def _run_pipeline(
         exported_root / name,
         workers=0,
         cache=CACHE_ROOT / "export",
+        # A build from before the renumbering is years older than the
+        # repositories: one that raises there is recorded (and held by the
+        # changelog), as `export` does for such a build.
+        tolerant=before_renumbering(entry.label),
     )
 
     progress(f"{entry.label}: deciphering logic")
@@ -336,11 +341,14 @@ def rederive_pair(
         CannotRederive: If either side has no archived bundle. Both or neither:
             a half-re-derived comparison answers no question at all.
     """
-    if (reason := why_not(archive, list(versions))) is not None:
-        raise CannotRederive(reason)
+    # Each side from its own archive: the pair across the renumbering takes its
+    # older side from ``archive-old/``.
+    for one in versions:
+        if (reason := why_not(one.archive or archive, [one])) is not None:
+            raise CannotRederive(reason)
     return (
-        rederive(archive, versions[0].entry, root, progress, rebuild).version,
-        rederive(archive, versions[1].entry, root, progress, rebuild).version,
+        rederive(versions[0].archive or archive, versions[0].entry, root, progress, rebuild).version,
+        rederive(versions[1].archive or archive, versions[1].entry, root, progress, rebuild).version,
     )
 
 

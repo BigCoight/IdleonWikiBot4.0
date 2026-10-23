@@ -19,6 +19,7 @@ class ArcadeBonusCost(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {self.cost_to_max:g} / {self.cost_to_max_reduced:g}"

@@ -35,3 +35,6 @@ class LeaderboardHistory(Model):
     pets: list[str] = []
     #: When the board was read, UTC.
     taken: str
+
+    class Meta:
+        hide = ("index",)

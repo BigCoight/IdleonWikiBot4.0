@@ -3,6 +3,8 @@ and how a row reads."""
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from idleonwikibot.core.diff.changelog import ABSENT, FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.wiki import changelog_page as cp
@@ -263,3 +265,55 @@ def test_a_fact_is_absent_from_code_holding_none_of_its_anchors() -> None:
     assert absent_from("legend_talent_names", b"var a = 1;")
     assert not absent_from("legend_talent_names", b'x = "Minehead_My_Beloved";')
     assert not absent_from("no_such_fact", b"")
+
+
+def test_a_combined_repository_is_held_by_its_sources_problems() -> None:
+    problem = {"ClamworksFillRepo": ["ClamworksFillRepo: clamworks_fills is not in _customblocks; "
+                                     "the extract stage could not read it from this build's code"]}
+    rows = {"ClamworksUpgrade": 9}
+    held = cp.held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    assert "ClamworksUpgrade" in held
+    assert "clamworks_fills" in held["ClamworksUpgrade"]
+
+
+def test_a_split_build_sends_its_contents_and_one_page_per_area(tmp_path: Path) -> None:
+    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    assert [title for title, _ in cp.written(tmp_path, "1.05")] == [cp.data_title("1.05"), cp.page_title("1.05")]
+    cp.split(tmp_path, ["World 7", "Items"])
+    sent = dict(cp.written(tmp_path, "1.05"))
+    assert sent[cp.page_title("1.05")].strip() == "{{#invoke:Changelog|build|1.05|areas=pages}}"
+    assert sent["Changelog/1.05/Areas/Items"].strip() == "{{#invoke:Changelog|build|1.05|area=Items}}"
+    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    assert len(cp.written(tmp_path, "1.05")) == 2
+
+
+def test_an_early_access_build_is_titled_ea() -> None:
+    assert cp.page_title("O2.35") == "Changelog/EA2.35"
+    assert cp.data_title("2021-04-02") == "Module:Changelog/EA 2021-04-02/data.json"
+    assert cp.page_text("O2.41").strip() == "{{#invoke:Changelog|build|EA2.41}}"
+    assert cp.page_title("1.20d") == "Changelog/1.20d"
+
+
+def test_a_table_the_older_build_could_not_build_is_held_not_new() -> None:
+    problem = {"CardRepo": ["CardRepo: could not be built on this build: KeyError: 'x'"]}
+    held = cp.held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
+    assert "could not be built" in held["CardRepo"]
+
+
+def test_an_area_past_the_cap_sends_a_page_per_system_and_parts(tmp_path: Path) -> None:
+    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    cp.split(tmp_path, ["Items", "NPCs"], {"NPCs": {"Npc": 4, "Main Quest": 1}})
+    sent = dict(cp.written(tmp_path, "2023-04-01"))
+    base = "Changelog/EA 2023-04-01/Areas/NPCs"
+    assert sent[base].strip().endswith("|area=NPCs|systems=pages}}")
+    assert sent[f"{base}/Npc"].strip().endswith("|system=Npc|parts=4}}")
+    assert sent[f"{base}/Npc/4"].strip().endswith("|system=Npc|part=4}}")
+    assert f"{base}/Main Quest/1" not in sent and f"{base}/Main Quest" in sent
+    assert sent["Changelog/EA 2023-04-01/Areas/Items"].strip().endswith("|area=Items}}")
+
+
+def test_an_areas_units_are_its_systems_or_its_own_tables() -> None:
+    area = {"name": "Items", "systems": [{"name": "Items", "tables": [{"name": "Item", "changed": [1] * 30}]}]}
+    assert cp.units_of(area) == [("Item", 30)]
+    area = {"name": "NPCs", "systems": [{"name": "Npc", "tables": [{"name": "Npc", "new": [1] * 80}]}]}
+    assert cp.units_of(area) == [("Npc", 80)]

@@ -44,6 +44,7 @@ class DisplayName(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("internal_name", "key")
 
     def render(self) -> str:
         return self.display_name

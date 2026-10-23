@@ -15,6 +15,11 @@ class MaxLevelSource(Model):
     #: The most the code lets this source add, where it writes ``min(cap, ...)``.
     cap: int | None = None
 
+    class Meta:
+        #: The code call a source reads (its block, bonus key, index and
+        #: multiplier) is the game's code, not a value a player reads.
+        hide = ("block", "bonus", "number", "times")
+
 
 class MaxLevelExempt(Model):
     """Upgrades a rule does not raise: ``upgrade`` of ``market`` (every market where None)."""
@@ -38,6 +43,9 @@ class MaxLevelRule(Model):
     every: int | None = None
     #: The one row the rule raises, where it raises one (a coral).
     row: int | None = None
+
+    class Meta:
+        hide = ("row", "sources")
 
 
 class VaultMax(Model):
@@ -70,6 +78,9 @@ class TowerMax(Model):
     #: (``atom``, ``times``), a Construct Mastery line (``mastery``, ``line``, ``adds``) or the
     #: later towers' more (``later``, ``from``, ``store``, ``currency``).
     sources: list[dict[str, str | int | float]]
+
+    class Meta:
+        hide = ("sources",)
 
 
 class MaxLevelRules(Model):

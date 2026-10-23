@@ -56,6 +56,21 @@ def _add(x1: float, x2: float, level: float) -> float:
     return ((x1 + x2) / x2 + 0.5 * (level - 1)) / (x1 / x2) * level * x1
 
 
+#: ``addDECAY``'s knee: ``x1`` a level up to here, then slowing (the game's
+#: ``_customBlock_ArbitraryCode5Inputs``).
+DECAY_KNEE = 50_000
+#: How slowly ``addDECAY`` grows past its knee: half the knee's rate at this many levels on.
+DECAY_SPAN = 150_000
+
+
+def _add_decay(x1: float, x2: float, level: float) -> float:
+    """``x1`` a level to :data:`DECAY_KNEE`, then approaching ``x1 * knee`` more."""
+    if level < DECAY_KNEE + 1:
+        return x1 * level
+    past = level - DECAY_KNEE
+    return x1 * min(DECAY_KNEE, level) + past / (past + DECAY_SPAN) * x1 * DECAY_KNEE
+
+
 def _decay(x1: float, x2: float, level: float) -> float:
     return (x1 * level) / (level + x2) if (level + x2) else 0.0
 
@@ -68,6 +83,7 @@ def _decay_lower(x1: float, x2: float, level: float) -> float:
 _BRANCHES: dict[str, Callable[[float, float, float], float]] = {
     "add": _add,
     "addLower": lambda x1, x2, level: x1 + x2 * (level + 1),
+    "addDECAY": _add_decay,
     "decay": _decay,
     "decayLower": _decay_lower,
     "decayMulti": lambda x1, x2, level: 1 + _decay(x1, x2, level),
@@ -151,6 +167,8 @@ def describe(func: str, x1: float, x2: float) -> str:
         return f"{number(x1 + x2)} for the first level, then {b} more each level"
     if func == "addLower":
         return f"{a} plus {b} per level"
+    if func == "addDECAY":
+        return f"{a} per level to level {DECAY_KNEE:,}, then slowing"
     if func == "decay":
         return f"approaches {a}, half of it at level {b}"
     if func in {"decayLower", "decayMultiLower"}:

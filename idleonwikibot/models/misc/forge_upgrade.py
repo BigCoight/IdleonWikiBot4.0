@@ -20,6 +20,7 @@ class ForgeUpgrade(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"upgrade {self.index}: max level {self.max_level}"

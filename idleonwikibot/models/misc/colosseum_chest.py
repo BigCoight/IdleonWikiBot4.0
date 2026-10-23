@@ -23,6 +23,7 @@ class ColosseumChest(Model):
 
     class Meta:
         match_on = "chest"
+        hide = ("order",)
 
     def render(self) -> str:
         return f"{self.colosseum} {self.chest} {self.order}: over {self.score}"

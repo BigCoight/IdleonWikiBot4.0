@@ -66,7 +66,7 @@ class ItemDetail(Model):
         #: built and `ID` is the row's own number in the game's table. Both are how
         #: the data is addressed rather than anything about the item; `Type` says the
         #: same thing to a reader in their own words.
-        hide = ("type_gen", "item_id")
+        hide = ("type_gen", "item_id", "internal_name")
 
     @model_validator(mode="before")
     @classmethod

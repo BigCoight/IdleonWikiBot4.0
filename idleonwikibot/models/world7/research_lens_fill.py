@@ -19,3 +19,6 @@ class ResearchLensFill(Model):
 
     def render(self) -> str:
         return f"lens {self.index}: {self.value}"
+
+    class Meta:
+        hide = ("index",)

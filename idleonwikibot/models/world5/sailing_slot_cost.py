@@ -17,6 +17,7 @@ class SailingSlotCost(Model):
 
     class Meta:
         match_on = "slot"
+        hide = ("slot",)
 
     def render(self) -> str:
         return f"slot {self.slot}: {self.captain_cost} / {self.ship_cost}"

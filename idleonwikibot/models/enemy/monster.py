@@ -64,6 +64,7 @@ class Monster(Model):
             "monster_moving",
             "moving_frame",
             "death_frame",
+            "internal_name",
         )
 
     def render(self) -> str:

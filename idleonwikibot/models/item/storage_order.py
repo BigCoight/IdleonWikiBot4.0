@@ -34,6 +34,7 @@ class StorageOrder(Model):
     class Meta:
         width = 3
         match_on = "bag"
+        hide = ("order",)
 
     def render(self) -> str:
         return f"{self.bag} ({self.order})"

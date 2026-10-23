@@ -37,6 +37,9 @@ class AccountTest(Model):
     comparison: SlotComparison
     value: Numeric
 
+    class Meta:
+        hide = ("slot",)
+
 
 class AccountSetting(Model):
     """An account slot the outcome's path sets to a literal."""
@@ -44,6 +47,9 @@ class AccountSetting(Model):
     #: The slot of ``OptionsListAccount``.
     slot: Count
     value: Numeric
+
+    class Meta:
+        hide = ("slot",)
 
 
 class RollOutcome(Model):
@@ -97,6 +103,7 @@ class RollOutcome(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.item or self.family or self.monster or self.item_computed)

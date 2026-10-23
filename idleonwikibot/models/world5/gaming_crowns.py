@@ -20,3 +20,6 @@ class GamingCrowns(Model):
 
     def render(self) -> str:
         return f"rows {self.row_rolls} at {self.row_chance}, columns {self.column_rolls} at {self.column_chance}"
+
+    class Meta:
+        hide = ("row_chance", "row_rolls")

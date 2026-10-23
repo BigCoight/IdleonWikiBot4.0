@@ -36,3 +36,4 @@ class GemShopEvolvingBundle(Model):
     class Meta:
         width = 6
         match_on = "code"
+        hide = ("code",)

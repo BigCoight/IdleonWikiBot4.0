@@ -25,6 +25,7 @@ class CarryCapacityBag(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {', '.join(self.carries)}"

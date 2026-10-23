@@ -23,6 +23,9 @@ class KillroyShopLimitRecord(Model):
     limit: int
     slot: int
 
+    class Meta:
+        hide = ("slot",)
+
 
 KILLROY_SHOP_LIMITS = Fact(
     name="killroy_shop_limits",

@@ -36,6 +36,7 @@ class DungeonPassive(BonusCurved):
     class Meta:
         width = 6
         match_on = "effect"
+        hide = ("position", "stat_key")
 
     def render(self) -> str:
         return str(self.effect)
@@ -61,6 +62,7 @@ class DungeonPassiveSet(Model):
 
     class Meta:
         match_on = "source"
+        hide = ("source",)
 
     def render(self) -> str:
         return f"{self.source}: {len(self.passives)} passives"

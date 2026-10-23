@@ -30,6 +30,7 @@ class FarmingSticker(BonusCurved):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.name)

@@ -55,3 +55,6 @@ class InvBagItem(DescItem):
             f"Hold down to permanently add +{slots} Slots to your Inventory. "
             f"Can only be used once."
         )
+
+    class Meta(BaseItem.Meta):
+        hide = ("order",)

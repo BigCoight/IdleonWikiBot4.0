@@ -38,6 +38,7 @@ class HoleMeasurement(BonusCurved):
 
     class Meta:
         match_on = "index"
+        hide = ("index", "stat_index")
 
     def render(self) -> str:
         return str(self.description)

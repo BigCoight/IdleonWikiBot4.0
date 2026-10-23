@@ -27,6 +27,7 @@ class RiftBonus(Model):
     class Meta:
         width = 3
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.index}: {self.name}"

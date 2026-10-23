@@ -25,6 +25,7 @@ class FrogPart(Model):
 
     class Meta:
         match_on = "part"
+        hide = ("source",)
 
     def render(self) -> str:
         return f"{self.item}: {self.source} {self.percent}% -> {self.summons}"

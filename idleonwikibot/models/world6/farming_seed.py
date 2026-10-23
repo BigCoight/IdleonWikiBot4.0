@@ -25,6 +25,7 @@ class FarmingSeed(Model):
     class Meta:
         width = 7
         match_on = "name"
+        hide = ("crop_id_max", "crop_id_min", "seed_id")
 
     def render(self) -> str:
         return self.name

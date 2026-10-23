@@ -43,6 +43,7 @@ class WorshipPrayer(BonusCurved):
 
     class Meta:
         match_on = "name"
+        hide = ("id",)
 
     def render(self) -> str:
         return self.name

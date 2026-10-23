@@ -30,3 +30,6 @@ class ItemUseOutcome(RollOutcome):
         if self.account_slot is not None:
             return f"{self.used}: OptionsListAccount[{self.account_slot}]"
         return f"{self.used}: {super().render()}"
+
+    class Meta(RollOutcome.Meta):
+        hide = ("account_slot",)

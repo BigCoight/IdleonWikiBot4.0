@@ -29,6 +29,7 @@ class ClamworksFill(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("key",)
 
     def render(self) -> str:
         what = self.curve.render() if self.curve else self.formula or "reads the save"

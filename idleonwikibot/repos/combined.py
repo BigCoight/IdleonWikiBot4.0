@@ -246,8 +246,11 @@ def combined_model(combined: type[Combined[Any]]) -> type[Model]:
     base = combined.primary.model_class()
     held = dict.fromkeys(base.model_fields, combined.primary.__name__)
     extra: dict[str, Any] = {}
+    declared: dict[str, set[str]] = {"hide": set(), "show": set()}
     for one in combined.joins:
         model = one.source.model_class()
+        for key, names in declared.items():
+            names |= {one.named(name) for name in model.declared(key) & set(one.fields())}
         for name in one.fields():
             target = one.named(name)
             if target in held:
@@ -264,6 +267,14 @@ def combined_model(combined: type[Combined[Any]]) -> type[Model]:
         __module__=combined.__module__,
         __doc__=f"A {base.__name__} row joined with {', '.join(j.source.__name__ for j in combined.joins)}.",
         **extra,
+    )
+    # The primary's own declarations stay; a joined field is hidden or shown
+    # as its source's model declares it.
+    parent = getattr(base, "Meta", None)
+    made.Meta = type(  # type: ignore[attr-defined]
+        "Meta",
+        (parent,) if parent is not None else (),
+        {key: tuple(sorted(names | base.declared(key))) for key, names in declared.items()},
     )
     return made
 

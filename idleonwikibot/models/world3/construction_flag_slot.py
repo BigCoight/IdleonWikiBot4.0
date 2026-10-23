@@ -24,6 +24,7 @@ class ConstructionFlagSlot(Model):
 
     class Meta:
         match_on = "slot"
+        hide = ("row", "slot")
 
     def render(self) -> str:
         return f"{self.board} {self.row},{self.column}: {self.requirement if self.requirement is not None else 'open'}"

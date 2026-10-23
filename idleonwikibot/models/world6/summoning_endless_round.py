@@ -28,6 +28,7 @@ class SummoningEndlessRound(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"Endless round {self.index}: {self.modifier}"

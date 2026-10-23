@@ -23,6 +23,7 @@ class DungeonFlurboShop(Model):
     class Meta:
         width = 5
         match_on = "int_id"
+        hide = ("int_id",)
 
     def render(self) -> str:
         return str(self.int_id)

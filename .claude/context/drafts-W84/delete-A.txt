@@ -1,0 +1,259 @@
+Changelog/1.00/Artifact
+Changelog/1.00/Atom Collider
+Changelog/1.00/Boss Detail
+Changelog/1.00/Bubble
+Changelog/1.00/Building
+Changelog/1.00/Card Set
+Changelog/1.00/Companion
+Changelog/1.00/Constellations
+Changelog/1.00/Coral Reef
+Changelog/1.00/Drop Table
+Changelog/1.00/Enemy
+Changelog/1.00/Event Shop
+Changelog/1.00/Feather
+Changelog/1.00/Gaming Palette
+Changelog/1.00/Gaming Superbits
+Changelog/1.00/Gem Shop
+Changelog/1.00/God Info
+Changelog/1.00/Island Info
+Changelog/1.00/Item Set
+Changelog/1.00/Items
+Changelog/1.00/Jade Upgrade
+Changelog/1.00/Legend Talents
+Changelog/1.00/Meal
+Changelog/1.00/Ninja Item
+Changelog/1.00/Ninja Upgrade
+Changelog/1.00/Npc
+Changelog/1.00/Recipe
+Changelog/1.00/Seed Info
+Changelog/1.00/Sigil
+Changelog/1.00/Skull Shop
+Changelog/1.00/Slab Item Sort
+Changelog/1.00/Spelunk Chapters
+Changelog/1.00/Spelunk Rocks
+Changelog/1.00/Spelunk Upg
+Changelog/1.00/Summon Enemy
+Changelog/1.00/Summon Unit
+Changelog/1.00/Summon Upgrade
+Changelog/1.00/Talent Tree
+Changelog/1.00/Territory Fight
+Changelog/1.00/Tome
+Changelog/1.00/Upgrade Vault
+Changelog/1.00/Vendor
+Changelog/1.02/Gem Shop
+Changelog/1.02/Items
+Changelog/1.03/Gem Shop
+Changelog/1.03/Items
+Changelog/1.03/Slab Item Sort
+Changelog/1.03/Tome
+Changelog/1.04/Bubble
+Changelog/1.04/Companion
+Changelog/1.04/Event Shop
+Changelog/1.04/Gem Shop
+Changelog/1.04/Items
+Changelog/1.04/Slab Item Sort
+Changelog/1.04/Tome
+Changelog/1.05/Achievement
+Changelog/1.05/Arena Bonus
+Changelog/1.05/Artifact
+Changelog/1.05/Atom Collider
+Changelog/1.05/Bubble
+Changelog/1.05/Building
+Changelog/1.05/Companion
+Changelog/1.05/Coral Reef
+Changelog/1.05/Depth Charge Opponent
+Changelog/1.05/Dream Challenge
+Changelog/1.05/Enemy
+Changelog/1.05/Gaming Box
+Changelog/1.05/Gaming Palette
+Changelog/1.05/Gaming Superbits
+Changelog/1.05/Gem Shop
+Changelog/1.05/Glimbo
+Changelog/1.05/God Info
+Changelog/1.05/Hole Building
+Changelog/1.05/Items
+Changelog/1.05/Jade Upgrade
+Changelog/1.05/Jewel
+Changelog/1.05/Lab Bonus
+Changelog/1.05/Legend Talents
+Changelog/1.05/Magnifier Type
+Changelog/1.05/Meal
+Changelog/1.05/Minehead UPG
+Changelog/1.05/Npc
+Changelog/1.05/Occurrences
+Changelog/1.05/Pet Gene
+Changelog/1.05/Pet Upgrade
+Changelog/1.05/Posty Note
+Changelog/1.05/Recipe
+Changelog/1.05/Refinery Cost
+Changelog/1.05/Research Shape
+Changelog/1.05/Research Squares
+Changelog/1.05/Research Sticker
+Changelog/1.05/Seed Info
+Changelog/1.05/Sigil
+Changelog/1.05/Skull Shop
+Changelog/1.05/Slab Item Sort
+Changelog/1.05/Spelunk Chapters
+Changelog/1.05/Spelunk Rocks
+Changelog/1.05/Summon Enemy
+Changelog/1.05/Talent Tree
+Changelog/1.05/Task Description
+Changelog/1.05/Task Shop Desc
+Changelog/1.05/Territory Fight
+Changelog/1.05/Tome
+Changelog/1.05/Upgrade Vault
+Changelog/1.06/Companion
+Changelog/1.06/Event Shop
+Changelog/1.06/Gem Shop
+Changelog/1.06/Items
+Changelog/1.06/Legend Talents
+Changelog/1.06/Research Shape
+Changelog/1.06/Research Squares
+Changelog/1.06/Slab Item Sort
+Changelog/1.06/Tome
+Changelog/1.07/Achievement
+Changelog/1.07/Companion
+Changelog/1.07/Compass Upgrade
+Changelog/1.07/Gem Shop
+Changelog/1.07/Items
+Changelog/1.07/Meal
+Changelog/1.07/Post Office Upgrades
+Changelog/1.07/Research Squares
+Changelog/1.07/Talent Tree
+Changelog/1.07/Tome
+Changelog/1.07/Upgrade Vault
+Changelog/1.09/Companion
+Changelog/1.09/Enemy
+Changelog/1.09/Event Shop
+Changelog/1.09/Gem Shop
+Changelog/1.09/Glimbo
+Changelog/1.09/Items
+Changelog/1.09/Npc
+Changelog/1.09/Research Squares
+Changelog/1.09/Slab Item Sort
+Changelog/1.09/Upgrade Vault
+Changelog/1.10/Artifact
+Changelog/1.10/Atom Collider
+Changelog/1.10/Companion
+Changelog/1.10/Depth Charge Opponent
+Changelog/1.10/Enemy
+Changelog/1.10/Gaming Superbits
+Changelog/1.10/Gem Shop
+Changelog/1.10/Island Info
+Changelog/1.10/Items
+Changelog/1.10/Npc
+Changelog/1.10/Research Squares
+Changelog/1.10/Slab Item Sort
+Changelog/1.10/Sushi
+Changelog/1.10/Sushi UPG
+Changelog/1.10/Tome
+Changelog/1.11/Button Tasks
+Changelog/1.11/Companion
+Changelog/1.11/Enemy
+Changelog/1.11/Items
+Changelog/1.11/Npc
+Changelog/1.11/Research Squares
+Changelog/1.11/Sushi
+Changelog/1.11/Tome
+Changelog/1.12/Companion
+Changelog/1.12/Dream Challenge
+Changelog/1.12/Dream Upgrade
+Changelog/1.12/Enemy
+Changelog/1.12/Gem Shop
+Changelog/1.12/Items
+Changelog/1.12/Jade Upgrade
+Changelog/1.12/Research Squares
+Changelog/1.12/Seed Info
+Changelog/1.12/Weekly Shop
+Changelog/1.13/Companion
+Changelog/1.13/Enemy
+Changelog/1.13/Event Shop
+Changelog/1.13/Items
+Changelog/1.13/Slab Item Sort
+Changelog/1.13/Sushi
+Changelog/1.14/Companion
+Changelog/1.14/Gem Shop
+Changelog/1.14/Hole Building
+Changelog/1.14/Hole Fount UPG
+Changelog/1.14/Items
+Changelog/1.15/Bubble
+Changelog/1.15/Building
+Changelog/1.15/Enemy
+Changelog/1.15/Items
+Changelog/1.16/Companion
+Changelog/1.16/Occurrences
+Changelog/1.17/Bubble
+Changelog/1.17/Building
+Changelog/1.17/Companion
+Changelog/1.17/Gaming Superbits
+Changelog/1.17/Meal
+Changelog/1.17/Research Squares
+Changelog/1.17/Slab Item Sort
+Changelog/1.18/Companion
+Changelog/1.18/Drop Table
+Changelog/1.18/Event Shop
+Changelog/1.18/Gem Shop
+Changelog/1.18/Hole Building
+Changelog/1.18/Hole Fount UPG
+Changelog/1.18/Items
+Changelog/1.18/Slab Item Sort
+Changelog/1.19/Companion
+Changelog/1.19/Enemy
+Changelog/1.19/Event Shop
+Changelog/1.19/Gem Shop
+Changelog/1.19/Items
+Changelog/1.19/Slab Item Sort
+Changelog/1.20/Arcade Bonus
+Changelog/1.20/Armory Upgrade
+Changelog/1.20/Big Fish Bonus
+Changelog/1.20/Bonus
+Changelog/1.20/Bubble
+Changelog/1.20/Card
+Changelog/1.20/Companion
+Changelog/1.20/Companion Pool
+Changelog/1.20/Discovery
+Changelog/1.20/Enemy
+Changelog/1.20/Gem Shop
+Changelog/1.20/Item
+Changelog/1.20/Legend Talent
+Changelog/1.20/Orblet Market
+Changelog/1.20/Research Grid Bonus
+Changelog/1.20/Royal Resource
+Changelog/1.20/Sushi
+Changelog/1.20/Talent Tree
+Changelog/1.20/Task Shop Desc
+Changelog/1.20/Tome
+Changelog/1.20/Tunnel
+Changelog/1.20/Upgrade
+Changelog/1.20/Zenith Market
+Changelog/1.20d/Armory Upgrade
+Changelog/1.20d/Companion
+Changelog/1.20d/Enemy
+Changelog/1.20d/Item
+Changelog/1.20d/Map Data
+Changelog/1.20d/Royal Resource
+Changelog/1.21/Armory Upgrade
+Changelog/1.21/Companion
+Changelog/1.21/Death Note
+Changelog/1.21/Main Quest
+Changelog/1.21/Npc
+Changelog/1.21/Quest Name
+Changelog/1.21/Research Grid Bonus
+Changelog/1.21/Spelunking Upgrade
+Changelog/1.21/Sushi Station Upgrade
+Changelog/1.21/Task Description
+Changelog/1.21/Task Shop Desc
+Changelog/1.21/Tome
+Changelog/1.21/Upgrade
+Changelog/1.22/Arcade Bonus
+Changelog/1.22/Atom Collider
+Changelog/1.22/Companion
+Changelog/1.22/Enemy
+Changelog/1.22/Gaming Palette
+Changelog/1.22/Gem Shop
+Changelog/1.22/Item
+Changelog/1.22/Main Quest
+Changelog/1.22/Npc
+Changelog/1.22/Research Grid Bonus
+Changelog/1.22/Sushi
+Changelog/1.22/Tome

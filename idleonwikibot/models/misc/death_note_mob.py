@@ -30,6 +30,7 @@ class DeathNoteMob(Model):
 
     class Meta:
         match_on = "monster"
+        hide = ("position",)
 
     def render(self) -> str:
         return f"W{self.world} {self.position}: {self.display_name or self.monster}"

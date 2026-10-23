@@ -19,6 +19,7 @@ class FarmingCropScientist(Model):
 
     class Meta:
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.description)

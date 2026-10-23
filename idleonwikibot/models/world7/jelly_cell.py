@@ -43,6 +43,7 @@ class JellyCell(Model):
     class Meta:
         match_on = "index"
         title = "name"
+        hide = ("index",)
 
     @property
     def size(self) -> int:

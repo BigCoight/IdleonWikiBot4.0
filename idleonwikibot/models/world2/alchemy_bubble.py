@@ -72,6 +72,7 @@ class AlchemyBubble(BonusCurved):
         #: `Power Cauldron: ROYAL RICHES` under a section already headed
         #: `Power Cauldron`.
         title = "name"
+        hide = ("bonus_key", "index")
 
     def render(self) -> str:
         return str(self.name)

@@ -31,6 +31,7 @@ class PostOfficeReward(Model):
 
     class Meta:
         match_on = "item"
+        hide = ("position",)
 
     def render(self) -> str:
         return f"{self.box} {self.position}: {self.item} ({self.chance:.4f})"

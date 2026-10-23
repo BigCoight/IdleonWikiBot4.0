@@ -25,6 +25,7 @@ class MeritocracyBonus(Model):
     class Meta:
         width = 3
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.description)

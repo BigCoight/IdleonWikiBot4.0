@@ -31,6 +31,7 @@ class SpelunkingTunnel(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name} (boss at {self.boss_depth})"

@@ -158,7 +158,12 @@ def export_all(
         for name in names:
             found = store.resolve(name)
             if found is not None:
-                results[name] = store.restore(name, found, root)
+                try:
+                    results[name] = store.restore(name, found, root)
+                except OSError:
+                    # Removed under us by another export keeping its last few
+                    # entries: built instead.
+                    continue
                 summary.reused.append(name)
 
     def done(name: str) -> None:
@@ -180,6 +185,7 @@ def export_all(
         result = results[repo_class.__name__]
         if result.failed is not None:
             summary.failed[result.name] = result.failed
+            version.adopt(result.name, result.problems, result.outside)
             continue
         if not result.recorded:
             version.adopt(result.name, result.problems, result.outside)

@@ -34,6 +34,9 @@ class TournamentRaidLineup(Model):
     #: When the server was read, UTC.
     taken: str
 
+    class Meta:
+        hide = ("companion_id", "order")
+
 
 class TournamentRaidLineupHistory(TournamentRaidLineup):
     """One roster run on one recorded day; see :class:`TournamentRaidLineup`."""

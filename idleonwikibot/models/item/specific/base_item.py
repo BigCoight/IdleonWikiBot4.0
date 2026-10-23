@@ -71,7 +71,7 @@ class BaseItem(Model):
         #: then said it again. Hidden here rather than on `Item`, because the
         #: model that owns the field is the one that declares -- and the
         #: repository whose rows this *is* has no changelog page of its own.
-        hide = ("type_gen", "display_name", "internal_name")
+        hide: tuple[str, ...] = ("type_gen", "display_name", "internal_name")
 
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:

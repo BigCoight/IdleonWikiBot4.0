@@ -44,3 +44,51 @@ Where every key of both builds is a position, rows are paired by content (`core/
 ## 9. Curves, growths and ranges are compared whole
 
 A model that is one value declares `Meta.whole`, and its sentence is in `core/diff/subjects.SAID`; a test holds the two to each other and fails on a model named `…Curve`, `…Scaling`, `…Range` or `…Growth` without the flag. `LevelCurve` reads in the per-level notation (`{2 per level}`, `{60 × level ÷ (100 + level)}`). `TomeScaling` (an enum) and `UnknownFormula` (an exception) are already one value or none; `BonusCurved` is a row's mixin, not a value.
+
+## 10. The backfill covers `archive/` only
+
+Every consecutive pair of `archive/`'s 57 builds (1.00a … 1.24), and 1.00 against O2.35 (§5). The wiki's 0.1.x labels (103 subpages) and its 1.50 … 2.41 labels (499 subpages) keep their old pages and are listed for the maintainer; nothing is parsed from them (the maintainer, 2026-10-22).
+
+- **Why**: `archive-old/` is local only and untested; its dated captures match no wiki label except by date, and the 0.1.x labels match no capture.
+
+## 11. One rule hides internal fields; a model holding one confirms it
+
+A changelog row shows player-facing fields only. One rule in `core/diff/presentation.py` hides a field by the kind its name states (index, position, id, internal name, slot, order, source, origin, route, reference, and `_id`/`_index` endings). A published model holding a field the rule names confirms it: `Meta.hide` keeps it hidden, `Meta.show` shows it (`TomeLineRepo.key_quantity` is a quantity). A test fails on a published model holding such a field it has not confirmed (the maintainer, 2026-10-22).
+
+- Measured on `main` 9aeaa8be: 465 published models, 2,924 fields; 448 models declared nothing; 306 fields in 247 models carry an internal kind's name (`index` 111, `position` 24, `id` 17, `internal_name` 17).
+- **Why**: a name alone misreads some fields, and a declaration on every model of 465 decides 218 that hold nothing to decide.
+
+## 12. The re-derivation cache is keyed by the code that derives
+
+A re-derived capture is served only while a fingerprint of the deriving code (models, repositories, facts, extract) equals the one recorded beside it, as well as the format and renderer versions. Each capture is derived once for the backfill, and a later code change re-derives what it reaches (the maintainer, 2026-10-22).
+
+- **Why**: keyed by the format and renderer alone, `wiki-changes 1.22 1.23` without `--rebuild` served a capture built by older models (198 tables against 45). `--rebuild` on every pair derives 112 captures where 57 suffice.
+
+## 13. Old subpages are listed for deletion
+
+Once a build's nested page is live, `Changelog/<build>`'s per-repository subpages are listed for the maintainer to delete, each whose last editor is not the bot marked. No link is re-pointed: nothing outside `Changelog/` links to them (measured 2026-10-22: 0 of 861) (the maintainer, 2026-10-22).
+
+## 14. A build page too large for the include cap is split by area
+
+A build page whose render passes 1,500,000 bytes post-expand (`changelog_page.SPLIT_AT`, measured by `wiki-changes` with nothing saved) is drawn as one page per area, `Changelog/<build>/Areas/<area>` (`{{#invoke:Changelog|build|<build>|area=<area>}}`), and `Changelog/<build>` draws the contents and the new-on-this-build cards linking to them (`areas=pages`). Every row is kept (the maintainer, 2026-10-23).
+
+- Measured over the 56 pairs: only 1.05 passes (828,101 data bytes; its render stops at the 2,097,152-byte cap). The next largest renders 925,906 bytes (1.20).
+- **Why `Areas/`**: an area page at `Changelog/1.05/Items` would land on an old per-repository subpage of that name.
+
+## 15. A build with no published change has a page saying so
+
+16 of the 56 builds change nothing the changelog publishes (1.00b, 1.00c, 1.01a, 1.03a–c, 1.04a, 1.12a, 1.14a, 1.17a, 1.17b, 1.18a, 1.18c, 1.19b, 1.20a, 1.23b). Each gets `Changelog/<build>`, which says the build changed nothing the changelog publishes, so every archived build has a page (the maintainer, 2026-10-23).
+
+## 16. Old changelog pages are deleted once their replacement is live, as a one-off
+
+The bot deletes the old per-repository changelog subpages (and the early-access hub pages) as a one-off, outside its sandbox-only rule (the maintainer, 2026-10-23). Each page is deleted only once its build's nested page is live, is linked or transcluded from nothing outside `Changelog/`, and is not one of the new area pages; deletes are paced 3 s and reversible from `Special:Undelete`. Builds no capture holds (0.1.x, 1.50–1.80 and a few others, 369 pages) have no replacement and are kept.
+
+## 17. Every archive, early access included; builds dated by their Steam manifest
+
+`archive-old/`'s early-access builds are compared too, in one build order with the archive's (EA2.41 → 1.00 is a pair), and titled `EA` (`Changelog/EA2.35`, `Changelog/EA 2021-04-02`). Each build carries the publication day of its Steam manifest (`docs/steam-manifests.md`, `core/store/published.py`, US Pacific time), shown beside it in a year's box and on `Changelog/All Builds`. Supersedes §10 (the maintainer, 2026-10-23).
+
+## 18. An area past the cap is split by system, a system past it in parts of 25 rows
+
+An area page of a split build that still renders past 1,500,000 bytes is drawn one page per system (`Changelog/<build>/Areas/<area>/<system>`; for a system named as its area, Items, one per table), the area page listing them. A system page still past the cap is drawn in parts of 25 rows of each table (`.../<system>/<k>`). Every row and every hover card is kept (the maintainer, 2026-10-23). Each page is measured unsaved, with the module this checkout sends.
+
+- Measured: 18 area pages of early-access builds passed 1.5 MB after the area split, 10 at the cap. Items and World 1 are long item lists drawn through `{{ItemDisplay}}` (15–18× their data); NPCs on EA 2023-04-01 is 80 new NPCs, 561 KB of data, whose first 25 render 1,255,004 bytes.

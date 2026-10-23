@@ -126,6 +126,9 @@ class FriendBonus(Model):
     text: str
     base: float
 
+    class Meta:
+        hide = ("index",)
+
 
 class FriendCurve(Model):
     """``min(cap, floor + scale * Lc / (Lc + half))``, ``Lc = min(level_cap, max(0, L))``."""

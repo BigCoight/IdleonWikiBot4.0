@@ -65,6 +65,10 @@ def plan_of(result: RepoResult) -> TsPlan:
     return TsPlan(result.name, model_classes(result.models), result.data)
 
 
+#: How a tolerant export records a repository that raised (``build_one``).
+UNBUILT = "could not be built"
+
+
 def build_one(
     version: Version, repo_class: type[Repository[Any]], root: Path, typescript: bool, tolerant: bool
 ) -> RepoResult:
@@ -83,6 +87,9 @@ def build_one(
         if not tolerant:
             raise
         result.failed = f"{type(error).__name__}: {error}"
+        # Recorded as the repository's problem too, so a reader of the build's
+        # problems (the changelog's hold) sees a table that was not built.
+        result.problems = [f"{name}: {UNBUILT} on this build: {result.failed}"]
         return result
     found = version.problems_by_repository()
     result.problems = found.get(name, [])

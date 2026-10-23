@@ -34,6 +34,7 @@ class AlchemyVial(Model):
 
     class Meta:
         match_on = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.name}: {self.item} at {self.chance}%"

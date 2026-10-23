@@ -19,6 +19,9 @@ class EventBoxSlotCap(Model):
     slot: Count
     below: Numeric
 
+    class Meta:
+        hide = ("slot",)
+
 
 class EventBoxCapReward(Model):
     """What the drop that brings ``slot`` to ``at`` adds, by account slot."""
@@ -26,6 +29,9 @@ class EventBoxCapReward(Model):
     slot: Count
     at: Numeric
     raises: dict[str, Numeric] = {}
+
+    class Meta:
+        hide = ("slot",)
 
 
 class EventToken(Model):
@@ -73,6 +79,7 @@ class EventBoxDrop(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("key",)
 
     def render(self) -> str:
         return f"{self.item or self.item_from}: 1 in {self.one_in}"

@@ -47,7 +47,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
@@ -64,16 +64,17 @@ from idleonwikibot.core.diff.changelog import (
 from idleonwikibot.core.diff.data import ExportDiff, RepoDiff
 from idleonwikibot.core.diff.presentation import style_for, words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
+from idleonwikibot.core.export.parts import UNBUILT
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.core.wiki import changes, curves, numbers
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
-from idleonwikibot.facts.registry import absent_from
 from idleonwikibot.repos import overrides, places
+from idleonwikibot.repos.combined import combined_repositories
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.subjects.shared import without_phrases
@@ -83,7 +84,7 @@ MODULE = changes.MODULE
 #: A problem that means the repository's rows are not the game's: a code fact
 #: the extract stage could not read, a rule reading a value nothing binds, or
 #: any refused read a repository reported for a row.
-BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}")
+BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}|{UNBUILT}")
 
 #: A code fact a build could not read, named in a repository's problem.
 UNREAD_FACT = re.compile(r"(\w+) is not in _customblocks")
@@ -108,12 +109,170 @@ def page_title(build: str) -> str:
 
 def data_title(build: str) -> str:
     """The data page the build's page draws: ``Module:Changelog/1.23/data.json``."""
-    return f"Module:{MODULE}/{build}/data.json"
+    return f"Module:{MODULE}/{changes.wiki_label(build)}/data.json"
 
 
 def page_text(build: str) -> str:
     """The build's page, whole: one module call."""
     return changes.hub_text(build)
+
+
+#: A build page whose render passes this many bytes is split by area (the
+#: maintainer, 2026-10-23): under the 2,097,152-byte include cap with room
+#: for the skin and an editor's additions.
+SPLIT_AT = 1_500_000
+
+#: Where a written changelog tree records the areas of a build split by area.
+SPLIT_FILE = "split.json"
+
+
+def area_title(build: str, area: str) -> str:
+    """One area's page of a split build: ``Changelog/1.05/Areas/World 7``."""
+    return f"{page_title(build)}/Areas/{area}"
+
+
+#: Rows a part of a system too large for one page draws, of each table
+#: (``Module:Changelog``'s ``PART_ROWS``).
+PART_ROWS = 25
+
+
+def unit_title(build: str, area: str, unit: str, part: int = 0) -> str:
+    """One system's page of an area too large for one page, or one of its parts."""
+    return f"{area_title(build, area)}/{unit}" + (f"/{part}" if part else "")
+
+
+def unit_text(build: str, area: str, unit: str, parts: int = 0, part: int = 0) -> str:
+    call = f"#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}|system={unit}"
+    if parts:
+        call += f"|parts={parts}"
+    if part:
+        call += f"|part={part}"
+    return "{{" + call + "}}\n"
+
+
+def units_of(area: Mapping[str, Any]) -> list[tuple[str, int]]:
+    """An area's parts when drawn a page each, as ``Module:Changelog``'s ``units_of``:
+    its systems, or a system named as its area's tables and subsystems; with each
+    one's longest row list, which decides how many parts it would take."""
+
+    def longest(node: Any) -> int:
+        if isinstance(node, dict):
+            here = max((len(node.get(side, [])) for side in ("new", "changed", "removed")), default=0)
+            return max([here, *(longest(one) for key in ("tables", "subsystems") for one in node.get(key, []))])
+        return 0
+
+    out: list[tuple[str, int]] = []
+    for system in area.get("systems", []):
+        if system.get("name") == area.get("name"):
+            for kid in [*system.get("tables", []), *system.get("subsystems", [])]:
+                out.append((str(kid.get("name")), longest(kid)))
+        else:
+            out.append((str(system.get("name")), longest(system)))
+    return out
+
+
+def split_text(build: str) -> str:
+    """A split build's page: its contents and new-on-this-build cards, linking to the area pages."""
+    return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|areas=pages}}}}\n"
+
+
+def area_text(build: str, area: str, units_paged: bool = False) -> str:
+    more = "|systems=pages" if units_paged else ""
+    return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}{more}}}}}\n"
+
+
+#: How ``Module:Changelog`` loads a build's data page, replaced in a draft measured unsaved.
+_DATA_LOAD = "mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')"
+
+
+def rendered_size(
+    wiki: Wiki, build: str, data: str, title: str = "", text: str = "", module: str = ""
+) -> int:
+    """A page's post-expand bytes with ``data`` as the build's data page: the build
+    page, or the page ``title`` holding ``text`` (an area, system or part page).
+    Saves nothing.
+
+    With ``module`` (a draft of ``Module:Changelog``), the draft is rendered in
+    the live module's place with ``data`` written into it, since a render swaps
+    one page only: a page the live module cannot draw yet is measured as the
+    draft will draw it.
+    """
+    title, text = title or page_title(build), text or page_text(build)
+    if not module:
+        return wiki.include_size(title, text, data_title(build), data, "json")
+    if module.count(_DATA_LOAD) != 1:
+        raise ValueError("the draft module no longer loads a build's data page as measured")
+    draft = module.replace(_DATA_LOAD, "mw.text.jsonDecode([==[" + json.dumps(json.loads(data)) + "]==])")
+    return wiki.include_size(title, text, f"Module:{MODULE}", draft, "Scribunto")
+
+
+#: Where the newest changelog tree keeps the list of every build's page, and its title.
+BUILDS_FILE = "builds.json"
+BUILDS_TITLE = f"Module:{MODULE}/builds.json"
+
+
+def _counted(node: Any, counts: dict[str, int]) -> None:
+    if isinstance(node, dict):
+        if "repository" in node:
+            counts["tables"] += 1
+            for side in ("new", "changed", "removed"):
+                counts[side] += len(node.get(side, []))
+            return
+        for value in node.values():
+            _counted(value, counts)
+    elif isinstance(node, list):
+        for value in node:
+            _counted(value, counts)
+
+
+def builds(
+    exported_root: Path, order: Sequence[str], dates: Mapping[str, str | None] | None = None
+) -> dict[str, Any]:
+    """Every written build page in build order, with what it changed: ``Module:Changelog/builds.json``.
+
+    ``dates`` is each build's publication day (``core.store.published``: the
+    Steam manifest's date, on US Pacific time); a build with none has no date.
+
+    What ``Module:Changelog``'s ``index`` tabulates and ``links`` lists, so a
+    year page's box and the index of builds follow each run without an edit.
+    """
+    found = []
+    for label in order:
+        root = exported_root / label / "wikitext" / "changes"
+        path = root / DATA_FILE
+        if not path.is_file():
+            continue
+        page = json.loads(path.read_text(encoding="utf-8"))
+        counts = {"tables": 0, "new": 0, "changed": 0, "removed": 0}
+        _counted(page.get("areas", []), counts)
+        one = {"build": changes.wiki_label(label), "old": page.get("old", ""), **counts}
+        if (dates or {}).get(label):
+            one["date"] = (dates or {})[label]
+        if (root / SPLIT_FILE).is_file():
+            one["areas"] = (_split_record(root) or {}).get("areas", [])
+        found.append(one)
+    return {"_generated": {"from": found[-1]["build"] if found else ""}, "builds": found}
+
+
+def write_builds(root: Path, listed: Mapping[str, Any]) -> Path:
+    path = root / BUILDS_FILE
+    path.write_text(json.dumps(listed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return path
+
+
+def split(root: Path, areas: list[str], units: Mapping[str, Mapping[str, int]] | None = None) -> None:
+    """Record that the tree's build is drawn one page per area, and within each area
+    in ``units`` one page per system, a system with parts above 1 in that many parts."""
+    record = {"areas": areas, "units": dict(units or {})}
+    (root / SPLIT_FILE).write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+def _split_record(root: Path) -> dict[str, Any] | None:
+    path = root / SPLIT_FILE
+    if not path.is_file():
+        return None
+    found = json.loads(path.read_text(encoding="utf-8"))
+    return {"areas": found, "units": {}} if isinstance(found, list) else found
 
 
 # ----------------------------------------------------------------------
@@ -316,6 +475,11 @@ def held(
     show as new. A fact whose anchor is there and that still did not read is a
     read failure and holds the repository.
 
+    **A combined repository answers for its sources.** Its row holds every
+    source's fields, so a source's problem on a side is the combined
+    repository's too: Clamworks Upgrade joins Clamworks Fill, and a fill that
+    did not read on 1.22 is not a field the game added on 1.23.
+
     Args:
         names: The repositories the comparison touched; only gameplay ones are asked about.
         old_problems: Each repository's problems on the older build.
@@ -324,17 +488,23 @@ def held(
         new_rows: The same on the newer.
         old_lacks: Whether the older build's code holds none of a fact's anchors, by fact name.
     """
+    joined = {repo.__name__: [one.__name__ for one in repo.sources()] for repo in combined_repositories()}
     found: dict[str, str] = {}
     for name in sorted(set(names) & gameplay()):
         if not new_rows.get(name):
             found[name] = f"builds no rows on {new_label}"
             continue
         sides = [(new_label, new_problems)]
-        if old_rows.get(name):
+        # A table the older build could not build at all has no rows there, and
+        # is still not new: it is held, never drawn as arriving.
+        if old_rows.get(name) or any(
+            UNBUILT in one for repo in (name, *joined.get(name, ())) for one in old_problems.get(repo, ())
+        ):
             sides.insert(0, (old_label, old_problems))
         for label, problems in sides:
+            own = [*problems.get(name, ()), *(one for source in joined.get(name, ()) for one in problems.get(source, ()))]
             broken = [
-                one for one in problems.get(name, ())
+                one for one in own
                 if BROKEN.search(one)
                 and not (label == old_label and (fact := UNREAD_FACT.search(one)) and old_lacks(fact.group(1)))
             ]
@@ -477,7 +647,10 @@ class Cells:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
         if value == ABSENT or value == "":
             return ""
-        value = filled(value, row)
+        # A value said whole (a curve's own sentence) is already notation: its
+        # braces are not the game text's marks.
+        if not (line.subject and line.subject[which] is not None):
+            value = filled(value, row)
         if _number(value) is None:
             item = self.names.item_name(value) if _ID.match(value) else value
             if item != value:
@@ -708,8 +881,8 @@ def data_page(
     return Built(
         page={
             "_generated": {"from": pages.new_version},
-            "old": pages.old_version,
-            "new": pages.new_version,
+            "old": changes.wiki_label(pages.old_version),
+            "new": changes.wiki_label(pages.new_version),
             "areas": _nested(tables, existed),
         },
         held=dict(held_back),
@@ -742,44 +915,15 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
     }
 
 
-def build(report: Changelog, names: Names, pictures: PictureIndex | None = None) -> Built:
-    """The build's data page from a comparison of two captures.
-
-    Args:
-        pictures: The build's picture index, for each row's picture; ``None`` draws none.
-
-    Raises:
-        ValueError: If the comparison holds no data comparison to draw from.
-    """
-    diff = report.result(Artefact.DATA)
-    if not isinstance(diff, ExportDiff):
-        raise ValueError(f"{report.old.label} -> {report.new.label} has no data comparison: {diff}")
-    old, new = problems_of(report.old), problems_of(report.new)
-    touched = [one.name for one in diff.repos if one.touched]
-    old_rows = row_counts(report.old)
-    source = report.old.archive.read_bundle(report.old.entry.sha256) if report.old.has_bundle and report.old.archive else b""
-    held_back = held(
-        touched, old or {}, new or {}, old_rows, row_counts(report.new), report.old.label, report.new.label,
-        old_lacks=lambda fact: bool(source) and absent_from(fact, source),
-    )
-    arrived = frozenset(name for name in touched if not old_rows.get(name))
-    built = data_page(
-        report.pages(value_limit=None, names=names),
-        diff,
-        held_back,
-        report.new.read(Artefact.DATA),
-        pictures,
-        arrived,
-        names,
-        places_with_rows(old_rows),
-    )
-    built.unchecked = [one.label for one, found in ((report.old, old), (report.new, new)) if found is None]
-    return built
-
-
 def write(root: Path, built: Built) -> Path:
-    """The data page and the held repositories, into a changelog tree."""
+    """The data page and the held repositories, into a changelog tree.
+
+    A split an earlier run recorded is removed: whether this page splits is
+    measured again.
+    """
     root.mkdir(parents=True, exist_ok=True)
+    (root / SPLIT_FILE).unlink(missing_ok=True)
+    (root / BUILDS_FILE).unlink(missing_ok=True)
     (root / HELD_FILE).write_text(json.dumps(built.held, indent=1) + "\n", encoding="utf-8", newline="\n")
     path = root / DATA_FILE
     path.write_text(json.dumps(built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -787,11 +931,29 @@ def write(root: Path, built: Built) -> Path:
 
 
 def written(root: Path, build: str) -> list[tuple[str, str]]:
-    """What a changelog tree sends, in order: the data page, then the page drawing it."""
+    """What a changelog tree sends, in order: the data page, then the pages drawing it.
+
+    A build split by area (:data:`SPLIT_FILE`) sends its contents page and one
+    page per area.
+    """
     path = root / DATA_FILE
     if not path.is_file():
         return []
-    return [(data_title(build), path.read_text(encoding="utf-8")), (page_title(build), page_text(build))]
+    data = [(data_title(build), path.read_text(encoding="utf-8"))]
+    if (root / BUILDS_FILE).is_file():
+        data.append((BUILDS_TITLE, (root / BUILDS_FILE).read_text(encoding="utf-8")))
+    record = _split_record(root)
+    if record is None:
+        return [*data, (page_title(build), page_text(build))]
+    pages = [*data, (page_title(build), split_text(build))]
+    for area in record["areas"]:
+        units = record["units"].get(area)
+        pages.append((area_title(build, area), area_text(build, area, units_paged=bool(units))))
+        for unit, parts in (units or {}).items():
+            pages.append((unit_title(build, area, unit), unit_text(build, area, unit, parts=parts if parts > 1 else 0)))
+            if parts > 1:
+                pages += [(unit_title(build, area, unit, k), unit_text(build, area, unit, part=k)) for k in range(1, parts + 1)]
+    return pages
 
 
 def held_written(root: Path) -> dict[str, str]:

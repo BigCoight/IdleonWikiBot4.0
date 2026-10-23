@@ -59,6 +59,7 @@ class Map(Model):
         match_on = "internal_name"
         # Keyed by the map's internal name, and the game gives it a shown one.
         title = "name"
+        hide = ("id", "internal_name")
 
     def render(self) -> str:
         return str(self.name or self.internal_name)

@@ -57,6 +57,20 @@ end
 
 -- A table's rows the page draws: all of them, or those ``keep`` names. A row
 -- naming the entity is drawn whole.
+-- Two parts of one table as one: the rows of each side, one after the other.
+local function joined(one, other)
+	local out = { name = one.name, table = one.table, place = one.place, arrived = one.arrived, repository = one.repository }
+	for _, kind in ipairs({ 'changed', 'new', 'removed' }) do
+		for _, part in ipairs({ one, other }) do
+			for _, row in ipairs(part[kind] or {}) do
+				out[kind] = out[kind] or {}
+				table.insert(out[kind], row)
+			end
+		end
+	end
+	return out
+end
+
 local function picked(one, keep)
 	if not keep then
 		return one
@@ -161,7 +175,19 @@ function p.history(frame)
 				local drawn = picked(one, keep)
 				if drawn then
 					by_build[b.build] = by_build[b.build] or {}
-					table.insert(by_build[b.build], { table = drawn, system = data.system, whole = wanted == true })
+					-- A slice too large for one page is split by row key into parts:
+					-- a table's rows from several parts are joined into one table.
+					local same
+					for _, seen in ipairs(by_build[b.build]) do
+						if seen.system == data.system and seen.table.table == drawn.table then
+							same = seen
+						end
+					end
+					if same then
+						same.table = joined(same.table, drawn)
+					else
+						table.insert(by_build[b.build], { table = drawn, system = data.system, whole = wanted == true })
+					end
 				end
 			end
 		end

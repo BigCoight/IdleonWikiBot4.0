@@ -26,6 +26,7 @@ class Monument(Model):
     class Meta:
         match_on = "index"
         title = "name"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"Monument {self.index}: {self.name}"

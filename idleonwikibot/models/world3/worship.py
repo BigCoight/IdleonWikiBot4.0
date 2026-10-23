@@ -46,6 +46,7 @@ class WorshipTotem(Model):
     class Meta:
         width = 9
         match_on = "index"
+        hide = ("index", "map_index")
 
     def render(self) -> str:
         return f"Totem {self.index}: {self.monster}"

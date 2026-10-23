@@ -127,6 +127,12 @@ class GodRankTerm(Model):
     scale: float = 1
     unless: list[int] = []
 
+    class Meta:
+        #: The code block, its rule key and the term's expression are the
+        #: game's code, not what a player reads; the rank it starts past and
+        #: how it scales are.
+        hide = ("key", "block", "by")
+
 
 class GodRankTermsRecord(Model):
     """The ``god_rank_terms`` record."""

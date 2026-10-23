@@ -41,6 +41,7 @@ class TrappingCritter(Model):
     class Meta:
         width = 7
         match_on = "internal_name"
+        hide = ("internal_name", "map_index")
 
     @property
     def shiny_name(self) -> str:

@@ -36,7 +36,8 @@ class TomeLine(Model):
     class Meta:
         match_on = "name"
         #: Where the line sits in the tome's own interface.
-        hide = ("ui_position",)
+        hide = ("ui_position", "scaling_id")
+        show = ("key_quantity",)
 
     def render(self) -> str:
         return str(self.name)

@@ -45,6 +45,7 @@ Four of the five unnamed columns are answered by the developer's own
     class Meta:
         width = 6
         match_on = "pet_id"
+        hide = ("pet_id", "unlock_order")
 
     def render(self) -> str:
         return str(self.display_name or self.pet_id)

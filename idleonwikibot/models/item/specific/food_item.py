@@ -38,3 +38,6 @@ class FoodItem(DescItem):
             block.description.replace("[", f"{block.amount:g}")
             .replace("]", f"{block.cooldown:g}")
         )
+
+    class Meta(BaseItem.Meta):
+        hide = ("key",)

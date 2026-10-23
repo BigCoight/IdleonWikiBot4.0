@@ -28,6 +28,7 @@ class DungeonJob(Model):
     class Meta:
         width = 4
         match_on = "index"
+        hide = ("index",)
 
     def render(self) -> str:
         return f"{self.description} ({self.required_amount})"
