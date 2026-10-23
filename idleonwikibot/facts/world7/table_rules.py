@@ -133,6 +133,10 @@ BUTTON_RULES = rules_fact(
     "button_rules", "Minehead", ("Button_Task", "Button_REQ", "Button_BonusPerTime"),
     "the Button's task and requirement by presses made, and each bonus's amount per press",
 )
+GLIMBO_COST = rules_fact(
+    "glimbo_cost_rule", "Minehead", ("Glimbo_Cost",),
+    "the materials Glimbo's next trade of a kind takes, by the trades of it made",
+)
 MINEHEAD_OPPONENT_RULES = rules_fact(
     "minehead_opponent_rules", "Minehead", ("MaxHP_Opp", "Mines_Opp"),
     "a Depth Charge opponent's hit points and depth charges by its place in the fight order",

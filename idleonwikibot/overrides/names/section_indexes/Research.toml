@@ -412,3 +412,11 @@ name = "MenagerieUnlockHovers"
 evidence = "content"
 first = "This_is_a_new_Sailing_Artifact_Tier!_It_now_goes_Ancient,_Eldritch,_Sovereign,_Omnipotent,_Transcendent,_then_Verisimilitude!"
 note = "read by menagerie_unlock_repo"
+
+[[entry]]
+section = "Research"
+index = 63
+name = "VaultUpgMaxLV_most"
+evidence = "rule"
+first = "0"
+note = "read by vault_most_upgrade_repo"

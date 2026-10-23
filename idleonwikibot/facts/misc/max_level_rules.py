@@ -51,7 +51,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Called, Code, Int, Terms
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
-from idleonwikibot.models.misc.max_level_rules import MaxLevelRules
+from idleonwikibot.models.misc.max_level_rules import MaxLevelRules, VaultMost
 from idleonwikibot.repos.places import Place
 
 #: A source: a block called with a key and a number, multiplied or not, or rounded up.
@@ -218,4 +218,20 @@ MAX_LEVEL_RULES = Fact(
     }, record=_record),
     gives=MaxLevelRules,
     publish=OneRow("max_level_rules", place=Place("Rules")),
+)
+
+
+#: ``VaultUpgMaxLV_most``: levels an Event Shop item adds to every vault upgrade one list names,
+#: whether Glimbo trades for it or not. ``VaultUpgMaxLV`` adds it in every branch. A fact of its
+#: own: builds before the branch read the rest of ``max_level_rules``.
+VAULT_MOST_RULE = Fact(
+    name="vault_most_rule",
+    at=WHOLE_FILE,
+    about="the levels an Event Shop item adds to the vault upgrades a list names",
+    read=InBranch("Summoning", "VaultUpgMaxLV_most", Pieces(
+        ('engine.contains(CustomLists.h.Research[$list], "" + t) ? $adds * Summoning("EventShopOwned", $shop, 0) : 0',),
+        holes={"list": Int(0, 999), "adds": Int(1, 999), "shop": Int(0, 999)},
+    )),
+    gives=VaultMost,
+    publish=OneRow("vault_most_rule", place=Place("Rules")),
 )
