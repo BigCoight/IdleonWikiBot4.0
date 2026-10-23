@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import json
 import re
+import zlib
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
@@ -309,6 +310,84 @@ def introduced(
     return Introduced(found, labels)
 
 
+#: The most bytes one History page holds: under the wiki's 2,097,152-byte page
+#: limit, with room for the wiki's own re-layout of the JSON.
+PART_LIMIT = 1_800_000
+
+
+def _text(page: Mapping[str, Any]) -> str:
+    return json.dumps(page, ensure_ascii=False, indent=1) + "\n"
+
+
+def _bucket(repository: str, key: str, parts: int) -> int:
+    """Which part (1 to ``parts``) holds a row: by its repository and key, the same on every run."""
+    return zlib.crc32(f"{repository}|{key}".encode()) % parts + 1
+
+
+def _parted(page: Mapping[str, Any], parts: int) -> list[dict[str, Any]]:
+    """A slice's page as ``parts`` pages, each holding the rows whose key falls in it."""
+    out = []
+    for part in range(1, parts + 1):
+        builds = []
+        for build in page["builds"]:
+            tables = []
+            for table in build["tables"]:
+                kept = {
+                    side: [row for row in table.get(side, []) if _bucket(table.get("repository", ""), str(row.get("key")), parts) == part]
+                    for side in ("new", "changed", "removed")
+                }
+                if any(kept.values()):
+                    tables.append({**{k: v for k, v in table.items() if k not in kept}, **{k: v for k, v in kept.items() if v}})
+            if tables:
+                builds.append({**build, "tables": tables})
+        out.append({**page, "builds": builds, "part": part, "parts": parts})
+    return out
+
+
+def _split_slices(pages: Mapping[str, dict[str, Any]]) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
+    """Each slice page under :data:`PART_LIMIT` as it is, and each larger one as parts
+    ``<slice>/1`` to ``/N`` split by row key: the pages to write, and each split slice's parts."""
+    written: dict[str, dict[str, Any]] = {}
+    split: dict[str, int] = {}
+    for where, page in pages.items():
+        if len(_text(page).encode()) <= PART_LIMIT:
+            written[where] = page
+            continue
+        parts = -(-len(_text(page).encode()) // PART_LIMIT) + 1
+        while True:
+            pieces = _parted(page, parts)
+            if all(len(_text(one).encode()) <= PART_LIMIT for one in pieces):
+                break
+            parts += 1
+        split[where] = parts
+        for one in pieces:
+            written[f"{where}/{one['part']}"] = one
+    return written, split
+
+
+def _index_parts(index: dict[str, Any], split: Mapping[str, int]) -> dict[str, Any]:
+    """The index with each split slice named by its parts: a whole-slice reader reads
+    every part, a reader of some rows only the parts holding them."""
+    for kind, pages in index.items():
+        if not isinstance(pages, dict) or kind == "_generated":
+            continue
+        for entry in pages.values():
+            if not isinstance(entry, dict) or "slices" not in entry:
+                continue
+            slices: dict[str, Any] = {}
+            for where, wanted in entry["slices"].items():
+                parts = split.get(where)
+                if not parts:
+                    slices[where] = wanted
+                elif wanted is True:
+                    slices.update({f"{where}/{k}": True for k in range(1, parts + 1)})
+                else:
+                    for row in wanted:
+                        slices.setdefault(f"{where}/{_bucket(row[0], str(row[1]), parts)}", []).append(row)
+            entry["slices"] = slices
+    return index
+
+
 def write(root: Path, history: History, introduced: Introduced | None = None) -> list[Path]:
     """Every slice and the index, under ``root``, as ``<area>/<system>/data.json`` and ``data.json``.
 
@@ -324,16 +403,15 @@ def write(root: Path, history: History, introduced: Introduced | None = None) ->
             if path.is_dir() and not any(path.iterdir()):
                 path.rmdir()
     written = []
-    for one in history.slices.values():
-        path = root / one.area / one.system / "data.json"
+    pages, split = _split_slices({f"{one.area}/{one.system}": one.page(newest) for one in history.slices.values()})
+    for where, page in pages.items():
+        path = root / where / "data.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(one.page(newest), ensure_ascii=False, indent=1) + "\n", encoding="utf-8",
-                        newline="\n")
+        path.write_text(_text(page), encoding="utf-8", newline="\n")
         written.append(path)
     path = root / "data.json"
     root.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(history.index(introduced), ensure_ascii=False, indent=1) + "\n", encoding="utf-8",
-                    newline="\n")
+    path.write_text(_text(_index_parts(history.index(introduced), split)), encoding="utf-8", newline="\n")
     written.append(path)
     return written
 

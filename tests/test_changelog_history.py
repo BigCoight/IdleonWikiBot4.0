@@ -7,6 +7,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
 from idleonwikibot.core.wiki import changelog_history as H
 from idleonwikibot.core.wiki import changes
@@ -218,3 +220,20 @@ def test_an_entity_page_needs_its_kinds_infobox() -> None:
     assert batch.edits == {"Node": "{{History|enemy}}"}
     assert batch.left == {"other infobox": ["Copper Ore"], "missing": ["Gone"]}
 
+
+
+def test_a_slice_past_the_page_limit_is_split_by_row_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    from idleonwikibot.core.wiki import changelog_history as ch
+
+    monkeypatch.setattr(ch, "PART_LIMIT", 2_000)
+    rows = [{"key": f"k{n}", "name": f"Row {n}", "fields": [{"label": "Cost", "after": "x" * 40}]} for n in range(60)]
+    page = {"area": "Items", "system": "Items", "builds": [{"build": "1.24", "tables": [{"table": "Item", "repository": "ItemRepo", "new": rows}]}]}
+    pages, split = ch._split_slices({"Items/Items": page})
+    assert split["Items/Items"] > 1 and "Items/Items" not in pages
+    assert all(len(ch._text(one).encode()) <= 2_000 for one in pages.values())
+    assert sorted(r["key"] for one in pages.values() for b in one["builds"] for t in b["tables"] for r in t["new"]) == sorted(r["key"] for r in rows)
+    index = ch._index_parts({"item": {"Row 3": {"slices": {"Items/Items": [["ItemRepo", "k3"]]}}},
+                             "system": {"Items": {"slices": {"Items/Items": True}}}}, split)
+    (only,) = index["item"]["Row 3"]["slices"]
+    assert ["ItemRepo", "k3"] in [r for b in pages[only]["builds"] for t in b["tables"] for r in [[t["repository"], x["key"]] for x in t["new"]]]
+    assert len(index["system"]["Items"]["slices"]) == split["Items/Items"]
