@@ -516,6 +516,26 @@ repository, for `wiki-upload --tree changes`.
 python -m idleonwikibot wiki-changes 1.21 1.22
 ```
 
+### `wiki-pictures`
+
+Indexes every row's picture for one build: the wiki file holding its sprite
+(by SHA-1, then by name), the file its naming gives, its item, or why it has
+none. Reads the wiki; sends nothing. The changelog, the bonus lists and every
+subject read a row's picture from this index.
+
+```bash
+python -m idleonwikibot wiki-pictures --version 1.24
+```
+
+### `wiki-history-calls`
+
+Adds the History footer's call to the foot of each article the History index
+names, for one kind of page. Prints the plan unless `--upload` is given.
+
+```bash
+python -m idleonwikibot wiki-history-calls 1.24 --kind item
+```
+
 ### `wiki-upload`
 
 Puts written pages on the wiki. Without `--upload` it prints the plan: which
