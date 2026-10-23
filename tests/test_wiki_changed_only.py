@@ -14,6 +14,7 @@ from idleonwikibot.core.wiki import (
     data_pages,
     handover,
     reads_map,
+    shared_names,
     update_checks,
     update_plan,
 )
@@ -23,6 +24,12 @@ from idleonwikibot.repos.base import Loader
 from idleonwikibot.repos.reads import Reads, note_fact, note_section, recording
 from idleonwikibot.repos.version import Version
 from tests.test_repo_base import Consumer, SpelunkingUpgradeRepo
+
+
+@pytest.fixture(autouse=True)
+def _no_renamed_items(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The fake sources here hold no item names to check pages against."""
+    monkeypatch.setattr(shared_names, "renamed", lambda _source: {})
 
 
 @pytest.fixture

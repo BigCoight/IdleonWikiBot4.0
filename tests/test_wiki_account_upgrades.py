@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
@@ -93,8 +94,12 @@ def test_glimbos_trades(cut: Callable[..., Version]) -> None:
     page = json.loads(UpgradeVault(Source.for_version(build := cut()), build.version).page().text)
     trades = expanded(page["_tables"]["glimbo"])
     assert len(trades) == 22
-    assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": "Yes"}
+    first = trades[0]
+    assert {key: first[key] for key in ("item", "vault", "bogo", "cost_growth")} == {
+        "item": "Char Coral", "vault": "Monster Tax", "bogo": "Yes", "cost_growth": 1.06}
     assert trades[2]["bogo"] == "No"
+    # Glimbo_Cost: floor(max(1, (1 + 2.5 * trades) * growth ** trades)), before discounts.
+    assert [cost_formula.at(first["cost_formula"], trades_made) for trades_made in (0, 1, 10)] == [1, 3, 46]
 
 
 def test_arcade_odds_from_the_balls_motion(cut: Callable[..., Version]) -> None:

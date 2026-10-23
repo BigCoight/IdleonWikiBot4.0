@@ -1,0 +1,30 @@
+/* The Slab's grid (Module:Slab): one class per part, so each cell's markup stays short. */
+.slab-grid {
+	text-align: center;
+}
+.slab-cell {
+	position: relative;
+	display: inline-block;
+	width: 76px;
+	margin: 2px;
+	padding: 4px 2px;
+	text-align: center;
+	vertical-align: top;
+	border: 1px solid rgba(128, 128, 128, 0.25);
+	border-radius: 4px;
+}
+.slab-pos {
+	position: absolute;
+	top: 1px;
+	right: 3px;
+	font-size: 0.7em;
+	opacity: 0.5;
+	line-height: 1;
+}
+.slab-cell small {
+	display: block;
+	height: 3.6em;
+	line-height: 1.2;
+	overflow: hidden;
+	word-break: break-word;
+}

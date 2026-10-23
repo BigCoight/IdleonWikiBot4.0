@@ -277,4 +277,15 @@ function p.exotic(frame)
         rows = rows })
 end
 
+-- What an Organic Label does to the Exotic Market upgrade it is put on (the game's
+-- multipliers, from the data page). Nothing on a build without the labels.
+function p.organicLabels(frame)
+    local one = T.values('Farming', 'organic') or {}
+    if not one.bonus then return '' end
+    return frame:preprocess('An Organic Label put on an Exotic Market upgrade multiplies its bonus by {{Numdisplay|' ..
+        string.format('%.10g', one.bonus) .. '}}x and the levels each purchase gives it by {{Numdisplay|' ..
+        string.format('%.10g', one.levels) .. '}}x, rounded up. Each label held can be put on one upgrade.')
+end
+
+
 return p

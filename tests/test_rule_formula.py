@@ -43,6 +43,7 @@ from idleonwikibot.subjects import (
     sneaking,
     sushi_station,
     tesseract,
+    upgrade_vault,
     windwalker,
 )
 from idleonwikibot.subjects.caverns import camp, workshop
@@ -178,6 +179,7 @@ PAGES = (
              "maxLevel"),
     CostPage(minigames.COSTS["Darts"], lambda source: minigames.Minigames(source, "").darts_rows(), "cost_formula",
              None, UNCAPPED),
+    CostPage(upgrade_vault.GLIMBO_COST_READ, upgrade_vault._glimbo, "cost_formula", None, UNCAPPED),
 )
 
 

@@ -657,6 +657,34 @@ rule = "ResearchStuff.ResearchEXPmulti"
 name = "Research EXP"
 
 [[stat]]
+rule = "ResearchStuff.Grid_PTSearned"
+name = "Research Points"
+
+[[stat]]
+rule = "ResearchStuff.MagnifiersOwned"
+name = "Magnifiers"
+
+[[stat]]
+rule = "ResearchStuff.KaleidoscopeOwned"
+name = "Kaleidoscopes"
+
+[[stat]]
+rule = "ResearchStuff.OpticalMonocleOwned"
+name = "Optical Monocles"
+
+[[stat]]
+rule = "RoyalG.MarbleDrop"
+name = "Marble Drop Rate"
+
+[[stat]]
+rule = "RoyalG.ParchmentDrop"
+name = "Parchment Drop Rate"
+
+[[stat]]
+rule = "MenagerieStuff.OrganicLabelOwned"
+name = "Organic Labels"
+
+[[stat]]
 rule = "Spelunk.SpelunkingExpMulti"
 name = "Spelunking EXP"
 
