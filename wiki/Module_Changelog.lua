@@ -518,10 +518,22 @@ local function between(first, last)
 end
 
 -- A year page's box of build links, in Template:DetChangeLinksBox's look:
--- {{#invoke:Changelog|links|1.05}} lists 1.05 and every build after it,
+-- {{#invoke:Changelog|links|year=2025}} lists every build published that year (its
+-- Steam date); {{#invoke:Changelog|links|1.05}} lists 1.05 and every build after it,
 -- {{#invoke:Changelog|links|1.00|1.04c}} a closed range.
 function p.links(frame)
-	local found = between(mw.text.trim(frame.args[1] or ''), mw.text.trim(frame.args[2] or ''))
+	local year = mw.text.trim(frame.args.year or '')
+	local found
+	if year ~= '' then
+		found = {}
+		for _, one in ipairs(listed()) do
+			if one.date and one.date:sub(1, 4) == year then
+				table.insert(found, one)
+			end
+		end
+	else
+		found = between(mw.text.trim(frame.args[1] or ''), mw.text.trim(frame.args[2] or ''))
+	end
 	local out = { '{{ChangelogHeader}}\n<div class="GenericFlex">' }
 	if #found > 0 then
 		table.insert(out, '<div class="GenericChild"><table class="wikitable patchnote">'
