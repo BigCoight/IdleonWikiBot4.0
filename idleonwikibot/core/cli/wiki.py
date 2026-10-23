@@ -27,6 +27,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from difflib import unified_diff
 from pathlib import Path
+from typing import Any
 
 from idleonwikibot.core.cli.common import (
     add_api,
@@ -60,6 +61,7 @@ from idleonwikibot.core.wiki import (
     changelog_page,
     changelog_store,
     changes,
+    handover,
     settle,
     upload,
 )
@@ -405,14 +407,7 @@ def _draw(
         size = changelog_page.rendered_size(wiki, stored.new, path.read_text(encoding="utf-8"))
         print(f"  renders {size:,} bytes post-expand")
         if size > changelog_page.SPLIT_AT:
-            areas = [area["name"] for area in built.page["areas"]]
-            changelog_page.split(root, areas)
-            print(f"  SPLIT by area: past {changelog_page.SPLIT_AT:,} bytes, drawn as {len(areas)} area pages")
-            data = path.read_text(encoding="utf-8")
-            for area in areas:
-                measured = changelog_page.rendered_size(wiki, stored.new, data, area)
-                if measured > changelog_page.SPLIT_AT:
-                    print(f"  AREA OVER {changelog_page.area_title(stored.new, area)}: renders {measured:,} bytes")
+            _split(stored.new, built.page, path.read_text(encoding="utf-8"), root, wiki)
     print(f"  compared using {stored.mode}")
     if cleared:
         print(f"  cleared {len(cleared)} file(s) an earlier comparison left")
@@ -432,6 +427,39 @@ def _build_order(archive: Archive) -> list[ArchivedVersion]:
     old = Archive(OLD_ARCHIVE_ROOT) if archive.root == ARCHIVE_ROOT and OLD_ARCHIVE_ROOT.is_dir() else None
     early = [old.open(entry) for entry in old.in_build_order()] if old is not None else []
     return [*early, *(archive.open(entry) for entry in archive.in_build_order())]
+
+
+def _split(build: str, page: dict[str, Any], data: str, root: Path, wiki: Wiki) -> None:
+    """Split a build page past the cap: by area; an area still past it by system; a
+    system still past it in parts of :data:`changelog_page.PART_ROWS` rows. Each page
+    is measured, nothing saved, and one still past the cap is named."""
+    cap = changelog_page.SPLIT_AT
+    areas = [area["name"] for area in page["areas"]]
+    # Measured as the module this checkout sends will draw them.
+    local = handover.FOLDER / handover.filename_for(f"Module:{changelog_page.MODULE}")
+    draft = local.read_text(encoding="utf-8") if local.is_file() else ""
+    units: dict[str, dict[str, int]] = {}
+    for area in page["areas"]:
+        name = area["name"]
+        title = changelog_page.area_title(build, name)
+        if changelog_page.rendered_size(wiki, build, data, title, changelog_page.area_text(build, name), draft) <= cap:
+            continue
+        units[name] = {}
+        for unit, longest in changelog_page.units_of(area):
+            title = changelog_page.unit_title(build, name, unit)
+            whole = changelog_page.rendered_size(wiki, build, data, title, changelog_page.unit_text(build, name, unit), draft)
+            parts = 1 if whole <= cap else -(-longest // changelog_page.PART_ROWS)
+            units[name][unit] = parts
+            for k in range(1, parts + 1) if parts > 1 else ():
+                one = changelog_page.rendered_size(
+                    wiki, build, data, changelog_page.unit_title(build, name, unit, k),
+                    changelog_page.unit_text(build, name, unit, part=k), draft,
+                )
+                if one > cap:
+                    print(f"  STILL OVER {changelog_page.unit_title(build, name, unit, k)}: renders {one:,} bytes")
+        print(f"  SPLIT {name} by system: {', '.join(f'{u} ({p} parts)' if p > 1 else u for u, p in units[name].items())}")
+    changelog_page.split(root, areas, units)
+    print(f"  SPLIT by area: past {cap:,} bytes, drawn as {len(areas)} area pages")
 
 
 def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:

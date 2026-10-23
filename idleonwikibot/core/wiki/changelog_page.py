@@ -131,21 +131,79 @@ def area_title(build: str, area: str) -> str:
     return f"{page_title(build)}/Areas/{area}"
 
 
+#: Rows a part of a system too large for one page draws, of each table
+#: (``Module:Changelog``'s ``PART_ROWS``).
+PART_ROWS = 25
+
+
+def unit_title(build: str, area: str, unit: str, part: int = 0) -> str:
+    """One system's page of an area too large for one page, or one of its parts."""
+    return f"{area_title(build, area)}/{unit}" + (f"/{part}" if part else "")
+
+
+def unit_text(build: str, area: str, unit: str, parts: int = 0, part: int = 0) -> str:
+    call = f"#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}|system={unit}"
+    if parts:
+        call += f"|parts={parts}"
+    if part:
+        call += f"|part={part}"
+    return "{{" + call + "}}\n"
+
+
+def units_of(area: Mapping[str, Any]) -> list[tuple[str, int]]:
+    """An area's parts when drawn a page each, as ``Module:Changelog``'s ``units_of``:
+    its systems, or a system named as its area's tables and subsystems; with each
+    one's longest row list, which decides how many parts it would take."""
+
+    def longest(node: Any) -> int:
+        if isinstance(node, dict):
+            here = max((len(node.get(side, [])) for side in ("new", "changed", "removed")), default=0)
+            return max([here, *(longest(one) for key in ("tables", "subsystems") for one in node.get(key, []))])
+        return 0
+
+    out: list[tuple[str, int]] = []
+    for system in area.get("systems", []):
+        if system.get("name") == area.get("name"):
+            for kid in [*system.get("tables", []), *system.get("subsystems", [])]:
+                out.append((str(kid.get("name")), longest(kid)))
+        else:
+            out.append((str(system.get("name")), longest(system)))
+    return out
+
+
 def split_text(build: str) -> str:
     """A split build's page: its contents and new-on-this-build cards, linking to the area pages."""
     return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|areas=pages}}}}\n"
 
 
-def area_text(build: str, area: str) -> str:
-    return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}}}}}\n"
+def area_text(build: str, area: str, units_paged: bool = False) -> str:
+    more = "|systems=pages" if units_paged else ""
+    return f"{{{{#invoke:{MODULE}|build|{changes.wiki_label(build)}|area={area}{more}}}}}\n"
 
 
-def rendered_size(wiki: Wiki, build: str, data: str, area: str = "") -> int:
-    """The build page's post-expand bytes with ``data`` as its data page, or one
-    area page's where ``area`` is given. Saves nothing."""
-    if area:
-        return wiki.include_size(area_title(build, area), area_text(build, area), data_title(build), data, "json")
-    return wiki.include_size(page_title(build), page_text(build), data_title(build), data, "json")
+#: How ``Module:Changelog`` loads a build's data page, replaced in a draft measured unsaved.
+_DATA_LOAD = "mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')"
+
+
+def rendered_size(
+    wiki: Wiki, build: str, data: str, title: str = "", text: str = "", module: str = ""
+) -> int:
+    """A page's post-expand bytes with ``data`` as the build's data page: the build
+    page, or the page ``title`` holding ``text`` (an area, system or part page).
+    Saves nothing.
+
+    With ``module`` (a draft of ``Module:Changelog``), the draft is rendered in
+    the live module's place with ``data`` written into it, since a render swaps
+    one page only: a page the live module cannot draw yet is measured as the
+    draft will draw it.
+    """
+    title, text = title or page_title(build), text or page_text(build)
+    if not module:
+        return wiki.include_size(title, text, data_title(build), data, "json")
+    if module.count(_DATA_LOAD) != 1:
+        raise ValueError("the draft module no longer loads a build's data page as measured")
+    draft = module.replace(_DATA_LOAD, "mw.text.jsonDecode([==[" + json.dumps(json.loads(data)) + "]==])")
+    return wiki.include_size(title, text, f"Module:{MODULE}", draft, "Scribunto")
 
 
 #: Where the newest changelog tree keeps the list of every build's page, and its title.
@@ -191,7 +249,7 @@ def builds(
         if (dates or {}).get(label):
             one["date"] = (dates or {})[label]
         if (root / SPLIT_FILE).is_file():
-            one["areas"] = json.loads((root / SPLIT_FILE).read_text(encoding="utf-8"))
+            one["areas"] = (_split_record(root) or {}).get("areas", [])
         found.append(one)
     return {"_generated": {"from": found[-1]["build"] if found else ""}, "builds": found}
 
@@ -202,9 +260,19 @@ def write_builds(root: Path, listed: Mapping[str, Any]) -> Path:
     return path
 
 
-def split(root: Path, areas: list[str]) -> None:
-    """Record that the tree's build is drawn one page per area."""
-    (root / SPLIT_FILE).write_text(json.dumps(areas, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+def split(root: Path, areas: list[str], units: Mapping[str, Mapping[str, int]] | None = None) -> None:
+    """Record that the tree's build is drawn one page per area, and within each area
+    in ``units`` one page per system, a system with parts above 1 in that many parts."""
+    record = {"areas": areas, "units": dict(units or {})}
+    (root / SPLIT_FILE).write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+def _split_record(root: Path) -> dict[str, Any] | None:
+    path = root / SPLIT_FILE
+    if not path.is_file():
+        return None
+    found = json.loads(path.read_text(encoding="utf-8"))
+    return {"areas": found, "units": {}} if isinstance(found, list) else found
 
 
 # ----------------------------------------------------------------------
@@ -874,14 +942,18 @@ def written(root: Path, build: str) -> list[tuple[str, str]]:
     data = [(data_title(build), path.read_text(encoding="utf-8"))]
     if (root / BUILDS_FILE).is_file():
         data.append((BUILDS_TITLE, (root / BUILDS_FILE).read_text(encoding="utf-8")))
-    areas = root / SPLIT_FILE
-    if not areas.is_file():
+    record = _split_record(root)
+    if record is None:
         return [*data, (page_title(build), page_text(build))]
-    return [
-        *data,
-        (page_title(build), split_text(build)),
-        *((area_title(build, one), area_text(build, one)) for one in json.loads(areas.read_text(encoding="utf-8"))),
-    ]
+    pages = [*data, (page_title(build), split_text(build))]
+    for area in record["areas"]:
+        units = record["units"].get(area)
+        pages.append((area_title(build, area), area_text(build, area, units_paged=bool(units))))
+        for unit, parts in (units or {}).items():
+            pages.append((unit_title(build, area, unit), unit_text(build, area, unit, parts=parts if parts > 1 else 0)))
+            if parts > 1:
+                pages += [(unit_title(build, area, unit, k), unit_text(build, area, unit, part=k)) for k in range(1, parts + 1)]
+    return pages
 
 
 def held_written(root: Path) -> dict[str, str]:

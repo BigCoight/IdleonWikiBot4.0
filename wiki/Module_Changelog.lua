@@ -177,6 +177,13 @@ end
 -- A row's tag says it is new only inside a table that was already there: in a
 -- table the build brings, every row is new and the table's badge says so.
 -- ``wide``, where given, says which rows take a grid's whole width.
+-- The rows one part of a table too large for one page draws: ``{ first, last }``,
+-- or nil for every row. Set by p.build from its ``part`` argument.
+local WINDOW = nil
+
+-- Rows a part draws, a table at a time.
+local PART_ROWS = 25
+
 local function rows(parent, list, side, heading, tagged, wide)
 	local n = count(list)
 	if n == 0 then
@@ -184,7 +191,8 @@ local function rows(parent, list, side, heading, tagged, wide)
 	end
 	local head = parent:tag('div'):addClass('cl-col-head'):addClass('cl-col-' .. side)
 	head:wikitext(heading .. ' '):tag('span'):addClass('cl-count'):wikitext(n)
-	for _, row in ipairs(list) do
+	for at, row in ipairs(list) do
+	if not WINDOW or (at >= WINDOW[1] and at <= WINDOW[2]) then
 		local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
 		if wide and wide(row) then
 			box:css('grid-column', '1 / -1')
@@ -204,6 +212,7 @@ local function rows(parent, list, side, heading, tagged, wide)
 		for _, one in ipairs(row.fields) do
 			field(box, one, side)
 		end
+	end
 	end
 end
 
@@ -340,20 +349,49 @@ local function contents(picker, index, link)
 	end
 end
 
--- A build's page. ``area=<name>`` draws that area alone (a split build's area
--- page); ``areas=pages`` draws the contents and the new-on-this-build cards
--- only, each linking to its area's page (``Changelog/<build>/Areas/<area>``). A build
--- too large for one page under the include cap is split this way.
+-- An area's parts when it is drawn a page each: its systems, or, for a system
+-- named as its area (Items), that system's tables and subsystems.
+local function units_of(area)
+	local out = {}
+	for _, system in ipairs(area.systems) do
+		if system.name == area.name then
+			for _, kid in ipairs(children(system)) do
+				table.insert(out, { name = kid.table and kid.table.name or kid.node.name, item = kid })
+			end
+		else
+			table.insert(out, { name = system.name, item = { node = system } })
+		end
+	end
+	return out
+end
+
+-- A build's page. A build too large for one page under the include cap is split:
+--   ``areas=pages``: the contents and new-on-this-build cards, linking to each area's page;
+--   ``area=<name>``: that area alone (``Changelog/<build>/Areas/<area>``);
+--   ``area=<name>|systems=pages``: an area still too large, listing its systems' pages;
+--   ``area=<name>|system=<name>``: one system (``.../Areas/<area>/<system>``);
+--   ``...|parts=<n>``: a system still too large, listing its n parts;
+--   ``...|part=<k>``: rows 25(k-1)+1 to 25k of each of its tables (``.../<system>/<k>``).
 function p.build(frame)
 	local build = mw.text.trim(frame.args[1] or '')
 	local only = mw.text.trim(frame.args.area or '')
 	local paged = mw.text.trim(frame.args.areas or '') == 'pages'
+	local only_unit = mw.text.trim(frame.args.system or '')
+	local units_paged = mw.text.trim(frame.args.systems or '') == 'pages'
+	local part = tonumber(frame.args.part or '')
+	local parts = tonumber(frame.args.parts or '')
+	WINDOW = part and { (part - 1) * PART_ROWS + 1, part * PART_ROWS } or nil
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
 	local function link(area, id)
 		return paged and ('Changelog/' .. build .. '/Areas/' .. area .. '#' .. id) or ('#' .. id)
 	end
 	local root = mw.html.create('div'):addClass('cl-page')
-	if only ~= '' then
+	local area_page = 'Changelog/' .. build .. '/Areas/' .. only
+	if only_unit ~= '' then
+		local said = part and (', rows ' .. WINDOW[1] .. ' to ' .. WINDOW[2] .. ' of each table') or ''
+		root:tag('p'):wikitext('What the game changed in ' .. only_unit .. ' (' .. only .. ') from ' .. data.old
+			.. ' to ' .. data.new .. said .. '. The whole area: [[' .. area_page .. ']].')
+	elseif only ~= '' then
 		root:tag('p'):wikitext('What the game changed in ' .. only .. ' from ' .. data.old .. ' to ' .. data.new
 			.. '. Every area: [[Changelog/' .. build .. ']].')
 	else
@@ -382,14 +420,17 @@ function p.build(frame)
 		local tables = 0
 		for _, system in ipairs(area.systems) do
 			local item = { node = system }
-			if paged then
-				-- The contents page counts the rows; the area pages draw them.
+			if paged or units_paged or parts then
+				-- A contents page counts the rows; the pages it lists draw them.
 			elseif system.name == area.name then
 				-- A system named as its area (Items, Cards) is the area itself.
 				for _, kid in ipairs(children(system)) do
-					draw(content, area.name, kid, kid.table and kid.table.name or kid.node.name, false, level_of(kid, true))
+					local name = kid.table and kid.table.name or kid.node.name
+					if only_unit == '' or only_unit == name then
+						draw(content, area.name, kid, name, false, level_of(kid, true))
+					end
 				end
-			else
+			elseif only_unit == '' or only_unit == system.name then
 				draw(content, area.name, item, system.name, false, 'system')
 			end
 			arrivals(area.name, item, false, found, 'system')
@@ -408,6 +449,23 @@ function p.build(frame)
 	end
 	if only == '' then
 		contents(picker, index, link)
+	end
+	-- An area or a system drawn a page each: the list of those pages.
+	if units_paged then
+		local list = root:tag('ul')
+		for _, area in ipairs(areas) do
+			for _, unit in ipairs(units_of(area)) do
+				local a, c, r = tally(unit.item)
+				list:tag('li'):wikitext('[[' .. area_page .. '/' .. unit.name .. '|' .. unit.name .. ']] '
+					.. '<span class="cl-count">' .. counted(a, c, r) .. '</span>')
+			end
+		end
+	elseif parts then
+		local list = root:tag('ul')
+		for k = 1, parts do
+			list:tag('li'):wikitext('[[' .. area_page .. '/' .. only_unit .. '/' .. k .. '|' .. only_unit
+				.. ', rows ' .. ((k - 1) * PART_ROWS + 1) .. ' to ' .. (k * PART_ROWS) .. ']]')
+		end
 	end
 	if #found > 0 then
 		news:tag('div'):addClass('cl-arrivals-head'):wikitext('New on this build')

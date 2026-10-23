@@ -298,3 +298,22 @@ def test_a_table_the_older_build_could_not_build_is_held_not_new() -> None:
     problem = {"CardRepo": ["CardRepo: could not be built on this build: KeyError: 'x'"]}
     held = cp.held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
     assert "could not be built" in held["CardRepo"]
+
+
+def test_an_area_past_the_cap_sends_a_page_per_system_and_parts(tmp_path: Path) -> None:
+    cp.write(tmp_path, cp.Built(page={"areas": []}, held={}, undecided=[], tables=0))
+    cp.split(tmp_path, ["Items", "NPCs"], {"NPCs": {"Npc": 4, "Main Quest": 1}})
+    sent = dict(cp.written(tmp_path, "2023-04-01"))
+    base = "Changelog/EA 2023-04-01/Areas/NPCs"
+    assert sent[base].strip().endswith("|area=NPCs|systems=pages}}")
+    assert sent[f"{base}/Npc"].strip().endswith("|system=Npc|parts=4}}")
+    assert sent[f"{base}/Npc/4"].strip().endswith("|system=Npc|part=4}}")
+    assert f"{base}/Main Quest/1" not in sent and f"{base}/Main Quest" in sent
+    assert sent["Changelog/EA 2023-04-01/Areas/Items"].strip().endswith("|area=Items}}")
+
+
+def test_an_areas_units_are_its_systems_or_its_own_tables() -> None:
+    area = {"name": "Items", "systems": [{"name": "Items", "tables": [{"name": "Item", "changed": [1] * 30}]}]}
+    assert cp.units_of(area) == [("Item", 30)]
+    area = {"name": "NPCs", "systems": [{"name": "Npc", "tables": [{"name": "Npc", "new": [1] * 80}]}]}
+    assert cp.units_of(area) == [("Npc", 80)]

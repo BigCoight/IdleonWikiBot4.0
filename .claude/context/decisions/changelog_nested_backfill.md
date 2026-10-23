@@ -86,3 +86,9 @@ The bot deletes the old per-repository changelog subpages (and the early-access 
 ## 17. Every archive, early access included; builds dated by their Steam manifest
 
 `archive-old/`'s early-access builds are compared too, in one build order with the archive's (EA2.41 → 1.00 is a pair), and titled `EA` (`Changelog/EA2.35`, `Changelog/EA 2021-04-02`). Each build carries the publication day of its Steam manifest (`docs/steam-manifests.md`, `core/store/published.py`, US Pacific time), shown beside it in a year's box and on `Changelog/All Builds`. Supersedes §10 (the maintainer, 2026-10-23).
+
+## 18. An area past the cap is split by system, a system past it in parts of 25 rows
+
+An area page of a split build that still renders past 1,500,000 bytes is drawn one page per system (`Changelog/<build>/Areas/<area>/<system>`; for a system named as its area, Items, one per table), the area page listing them. A system page still past the cap is drawn in parts of 25 rows of each table (`.../<system>/<k>`). Every row and every hover card is kept (the maintainer, 2026-10-23). Each page is measured unsaved, with the module this checkout sends.
+
+- Measured: 18 area pages of early-access builds passed 1.5 MB after the area split, 10 at the cap. Items and World 1 are long item lists drawn through `{{ItemDisplay}}` (15–18× their data); NPCs on EA 2023-04-01 is 80 new NPCs, 561 KB of data, whose first 25 render 1,255,004 bytes.
