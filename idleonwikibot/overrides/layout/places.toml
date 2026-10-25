@@ -34,14 +34,14 @@
 [[area]]
 name = "World 1"
 title = "Blunder Hills"
-systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Stamps", "Statues", "Dungeons"]
+systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Orion", "Stamps", "Star Signs", "Statues", "Dungeons"]
 [area.subsystems]
 "Dungeons" = ["Flurbo Shop", "Passive Stats", "RNG Items", "Keychains"]
 
 [[area]]
 name = "World 2"
 title = "Yum-Yum Desert"
-systems = ["Alchemy", "Arcade", "Fishing", "Island Expeditions", "Killroy", "Post Office", "Star Signs", "Weekly Battles", "Obols"]
+systems = ["Alchemy", "Arcade", "Bonus Ballot", "Fishing", "Island Expeditions", "Killroy", "Obols", "Poppy", "Post Office", "Weekly Battles"]
 [area.subsystems]
 "Alchemy" = ["Alchemy Bubbles", "Sigils"]
 "Killroy" = ["Skull Shop"]
@@ -49,7 +49,7 @@ systems = ["Alchemy", "Arcade", "Fishing", "Island Expeditions", "Killroy", "Pos
 [[area]]
 name = "World 3"
 title = "Frostbite Tundra"
-systems = ["Atom Collider", "Construction", "Equinox", "Pen Pals", "Trapping", "Worship"]
+systems = ["Atom Collider", "Bubba", "Construction", "Equinox", "Pen Pals", "Trapping", "Worship"]
 [area.subsystems]
 "Construction" = ["Shrines", "Salt Lick"]
 "Equinox" = ["Equinox Clouds"]
@@ -77,7 +77,7 @@ systems = ["Divinity", "Gaming", "Sailing", "The Slab", "The Caverns"]
 [[area]]
 name = "World 6"
 title = "Spirited Valley"
-systems = ["Bonus Ballot", "Compass", "Emperor", "Farming", "Grimoire", "Meritocracy", "Sneaking", "Summoning"]
+systems = ["Compass", "Emperor", "Farming", "Grimoire", "Orblet Market", "Royal Armory", "Royal Statues", "Sneaking", "Summoning", "Tesseract"]
 [area.subsystems]
 "Farming" = ["Crop Scientist", "Exotic Market", "Farming Market", "Land Ranks", "Stickers"]
 "Sneaking" = ["Jade Emporium"]
@@ -85,7 +85,7 @@ systems = ["Bonus Ballot", "Compass", "Emperor", "Farming", "Grimoire", "Meritoc
 [[area]]
 name = "World 7"
 title = "Shimmerfin Deep"
-systems = ["Big Fish", "Bubba", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Minehead", "Orblet Market", "Orion", "Poppy", "Research", "Royal Armory", "Royal Statues", "Spelunking", "Sushi Station", "Tesseract", "The Clamworks", "Zenith Market"]
+systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
 [area.subsystems]
 "Coral Reef" = ["Coral Kid", "Dancing Coral"]
 "Spelunking" = ["Spelunking Lore", "Spelunking Shop", "Elixirs"]
