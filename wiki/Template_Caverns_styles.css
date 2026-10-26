@@ -7,11 +7,11 @@
 	vertical-align: top;
 }
 .cj-gain {
-	color: #3c9a4e;
+	color: var(--gain, #3c9a4e);
 	font-weight: bold;
 }
 .cj-loss {
-	color: #d9534f;
+	color: var(--loss, #d9534f);
 	font-weight: bold;
 }
 /* A set of cases with the same words: no divider inside the set, its later
