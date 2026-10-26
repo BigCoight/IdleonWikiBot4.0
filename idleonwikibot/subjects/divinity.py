@@ -41,6 +41,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import DIVINITY_BLESSING_RULE
 from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.rule_text import level_formula
@@ -93,7 +94,7 @@ def _owned(term: str) -> bool:
 def god_rank_rows(source: Source) -> list[dict[str, Any]]:
     """Every bonus the game scales by God Rank, as :mod:`subjects.divinity` describes."""
     stats = source.repo(StatBonusRepo).by_key
-    gods = [said(one.name) for one in source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
+    gods = [spaced(one.name) for one in source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
     rows: list[dict[str, Any]] = []
     for term in source.repo(GodRankTermRepo).as_list:
         stat = stats.get(stat_of(term))
@@ -114,11 +115,6 @@ def god_rank_rows(source: Source) -> list[dict[str, Any]]:
                                f"Blessing bonus except {', '.join(skipped)}'s, which has its own formula.")
         rows.append(row)
     return rows
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    return str(text or "").replace("_", " ")
 
 
 class Divinity(Subject):
@@ -168,7 +164,7 @@ class Divinity(Subject):
         return [one for one in self.source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
 
     def god_file(self, one: DivinityGod) -> str:
-        return GOD_FILES.get(said(one.name), said(one.name))
+        return GOD_FILES.get(spaced(one.name), spaced(one.name))
 
     def blessing_curve(self, one: DivinityGod) -> LevelCurve | None:
         """The blessing a level as the code applies it: a scaled one at its factor's low bound."""
