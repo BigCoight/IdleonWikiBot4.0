@@ -139,7 +139,7 @@ def _without_code(path: Path) -> dict[str, object]:
 
 def _files(root: Path) -> Iterator[str]:
     for path in root.rglob("*"):
-        if path.is_file():
+        if path.is_file() and path.name != STEPS:
             yield path.relative_to(root).as_posix()
 
 
