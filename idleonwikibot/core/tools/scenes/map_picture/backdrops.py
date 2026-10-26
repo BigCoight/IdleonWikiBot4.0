@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import math
 from pathlib import PurePosixPath
 
 from PIL import Image
 
 from idleonwikibot.core.export.images import Source
+from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.extract.maps import Actor
 from idleonwikibot.core.extract.scene_code.questions import EVENT
 from idleonwikibot.core.tools.scenes.map_picture.common import Drawn, Reader, _picture
@@ -184,25 +184,15 @@ def _slid(
     That is 8.9 pixels on a map 1024 tall, which is the nine this was reported
     as being out by before the bar was taken off.
     """
-    left, top = _rounded(actor.placed_x), _rounded(actor.placed_y)
+    left, top = int(js_round(actor.placed_x)), int(js_round(actor.placed_y))
     if width > SCROLLS_PAST:
         across = width - VIEW_WIDTH
-        left = camera[0] - _rounded(camera[0] * SLIDE_X / across)
+        left = camera[0] - int(js_round(camera[0] * SLIDE_X / across))
     if height > SLIDES_PAST:
         down = height - VIEW_HEIGHT
-        top = camera[1] + _rounded(actor.placed_y) - _rounded(camera[1] * SLIDE_Y / down)
+        top = camera[1] + int(js_round(actor.placed_y)) - int(js_round(camera[1] * SLIDE_Y / down))
     return left, top
 
-
-def _rounded(value: float) -> int:
-    """``Math.round``, which is what the behaviour being copied here uses.
-
-    Python rounds a half to the nearest even number and JavaScript rounds it up,
-    so 66.5 is 66 to one and 67 to the other. That is half a pixel on a
-    background and it is free to get right, which is the only reason to write
-    this rather than call ``round``.
-    """
-    return math.floor(value + 0.5)
 
 
 def _paste_background(canvas: Image.Image, resource: int, read: Source) -> bool:

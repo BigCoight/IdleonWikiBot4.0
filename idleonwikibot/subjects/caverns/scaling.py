@@ -25,6 +25,8 @@ import math
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.extract.evaluate_values import js_round
+
 
 def well_opal_cost(taken: int) -> float:
     """``WellOpal_cost``: gravel for the next opal, ``taken`` opals in."""
@@ -61,22 +63,18 @@ def monarch_hp(taken: int) -> float:
     return 100000000000 * 7.5**taken
 
 
-def _half_up(value: float) -> int:
-    """JavaScript's ``Math.round``: halves go up."""
-    return math.floor(value + 0.5)
-
 
 #: Name -> (first row as the article numbers it, last row, the step a row
 #: reads, the figures drawn per row). The step is the row number less the
 #: offset the article counts from.
 _GRIDS: dict[str, tuple[int, int, int, tuple[Callable[[int], float | int], ...]]] = {
-    "wellOpals": (1, 18, 1, (lambda n: _half_up(well_opal_cost(n)),)),
-    "houndOpals": (1, 50, 1, (lambda n: _half_up(hound_opal_score(n)),)),
-    "braveryWaves": (1, 100, 1, (lambda n: _half_up(bravery_wave_hp(n)),)),
+    "wellOpals": (1, 18, 1, (lambda n: int(js_round(well_opal_cost(n))),)),
+    "houndOpals": (1, 50, 1, (lambda n: int(js_round(hound_opal_score(n))),)),
+    "braveryWaves": (1, 100, 1, (lambda n: int(js_round(bravery_wave_hp(n))),)),
     "bellPings": (0, 29, 0, (lambda n: math.floor(bell_ping_cost(n)),)),
     "gloomieOpals": (0, 20, 0, (
-        lambda n: _half_up(gloomie_kills(n)),
-        lambda n: _half_up(monarch_hp(n)),
+        lambda n: int(js_round(gloomie_kills(n))),
+        lambda n: int(js_round(monarch_hp(n))),
     )),
 }
 
