@@ -40,7 +40,8 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import literal, unwrapped
+from idleonwikibot.core.extract.code_reads import text_or_blank
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Code, Int
@@ -64,9 +65,6 @@ RECIPES = 200
 MERIT_TEST: tuple[str, dict[str, Any]] = ("$_ == Tasks[2][$_][$_]", {})
 
 
-def _said(node: Node | None, source: bytes) -> str:
-    return text_of(node, source) if node is not None else ""
-
 
 def _operator(node: Node | None) -> str:
     found = node.child_by_field_name("operator") if node is not None and node.type == "binary_expression" else None
@@ -74,7 +72,7 @@ def _operator(node: Node | None) -> str:
 
 
 def _whole(node: Node | None, source: bytes) -> int | None:
-    said = _said(node, source)
+    said = text_or_blank(node, source)
     return int(said) if node is not None and node.type == "number" and said.isdigit() else None
 
 
@@ -90,7 +88,7 @@ def _arguments(call: Node | None) -> list[Node]:
 def _status(node: Node | None, source: bytes) -> bool:
     """Whether ``node`` is ``a.engine.getGameAttribute("AnvilCraftStatus")``."""
     given = _arguments(node)
-    return node is not None and _said(node.child_by_field_name("function"), source) == "a.engine.getGameAttribute" \
+    return node is not None and text_or_blank(node.child_by_field_name("function"), source) == "a.engine.getGameAttribute" \
         and len(given) == 1 and given[0].type == "string" and literal(given[0], source) == STATUS
 
 
@@ -107,7 +105,7 @@ def _cell(node: Node | None, source: bytes) -> tuple[int, int] | None:
 
 def _set(node: Node, source: bytes, value: str) -> tuple[int, int] | None:
     """``(tab, recipe)`` of ``AnvilCraftStatus[tab][recipe] = value``."""
-    if node.type != "assignment_expression" or _said(node.child_by_field_name("right"), source) != value:
+    if node.type != "assignment_expression" or text_or_blank(node.child_by_field_name("right"), source) != value:
         return None
     return _cell(node.child_by_field_name("left"), source)
 
@@ -174,7 +172,7 @@ def _named_test(node: Node | None, source: bytes, name: str) -> str | None:
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     said = str(literal(left, source)) if left is not None and left.type == "string" else ""
-    tested = _said(right, source)
+    tested = text_or_blank(right, source)
     return said if _word(said) and (tested.endswith(name) if name.startswith(".") else tested == name) else None
 
 
@@ -183,7 +181,7 @@ def _quest(node: Node, source: bytes) -> dict[str, object] | None:
     npc = _named_test(node.child_by_field_name("left"), source, "e")
     step = node.child_by_field_name("right")
     quest = _whole(step.child_by_field_name("left"), source) if step is not None and _operator(step) == "==" else None
-    if npc is None or quest is None or step is None or _said(step.child_by_field_name("right"), source) != "t":
+    if npc is None or quest is None or step is None or text_or_blank(step.child_by_field_name("right"), source) != "t":
         return None
     return {"by": "quest", "name": npc, "quest": quest}
 
@@ -202,12 +200,12 @@ def _item(node: Node, source: bytes) -> tuple[int, dict[str, object]] | None:
     left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
     item = str(literal(left, source)) if left is not None and left.type == "string" else ""
     read = right.child_by_field_name("right") if right is not None and _operator(right) == "+" else None
-    if not _word(item) or right is None or _said(right.child_by_field_name("left"), source) != '""' \
-            or read is None or _said(read.child_by_field_name("function"), source) != "h.string":
+    if not _word(item) or right is None or text_or_blank(right.child_by_field_name("left"), source) != '""' \
+            or read is None or text_or_blank(read.child_by_field_name("function"), source) != "h.string":
         return None
     held = _arguments(read)
     order = held[0].child_by_field_name("object") if len(held) == 1 and held[0].type == "subscript_expression" else None
-    if order is None or _said(order, source) != 'a.engine.getGameAttribute("InventoryOrder")':
+    if order is None or text_or_blank(order, source) != 'a.engine.getGameAttribute("InventoryOrder")':
         return None
     # The roll is the first thing the consequence tests: ``? 1 == c.randomInt(1, n) ...``.
     roll = node.child_by_field_name("consequence")
@@ -220,9 +218,9 @@ def _item(node: Node, source: bytes) -> tuple[int, dict[str, object]] | None:
             break
     drawn = roll.child_by_field_name("right") if roll is not None else None
     given = _arguments(drawn)
-    if roll is None or _said(roll.child_by_field_name("left"), source) != "1" \
-            or _said(drawn.child_by_field_name("function") if drawn is not None else None, source) != "c.randomInt" \
-            or len(given) != 2 or _said(given[0], source) != "1" or _whole(given[1], source) is None:
+    if roll is None or text_or_blank(roll.child_by_field_name("left"), source) != "1" \
+            or text_or_blank(drawn.child_by_field_name("function") if drawn is not None else None, source) != "c.randomInt" \
+            or len(given) != 2 or text_or_blank(given[0], source) != "1" or _whole(given[1], source) is None:
         return None
     return roll.end_byte, {"by": "item", "name": item, "chance": 1 / int(_whole(given[1], source) or 1)}
 
@@ -232,7 +230,7 @@ def _drops(root: Node, source: bytes) -> list[dict[str, object]]:
     for one in occurrences(root, source, Name("_customBlock_DropSomething")):
         call = one.parent.parent if one.parent is not None else None
         given = _arguments(call)
-        if call is None or len(given) < 3 or given[0].type != "string" or _said(given[1], source) != "0":
+        if call is None or len(given) < 3 or given[0].type != "string" or text_or_blank(given[1], source) != "0":
             continue
         named = str(literal(given[0], source))
         if not named.startswith("SmithingRecipes") or not named.removeprefix("SmithingRecipes").isdigit():
@@ -243,12 +241,12 @@ def _drops(root: Node, source: bytes) -> list[dict[str, object]]:
             recipes = [recipe]
         else:
             computed = read_on(COMPUTED[0], canonical_of(given[2]), COMPUTED[1]) \
-                if _said(given[2].child_by_field_name("function"), source) == "Math.round" else None
+                if text_or_blank(given[2].child_by_field_name("function"), source) == "Math.round" else None
             if computed is None or not _word(str(computed["s"])):
                 continue
             count = _loop(one, source)
             if count is None:
-                raise FactNotFound(f"recipe drop {_said(call, source)[:80]!r} computes its recipe outside a loop")
+                raise FactNotFound(f"recipe drop {text_or_blank(call, source)[:80]!r} computes its recipe outside a loop")
             recipes = [round(computed["base"] + s + math.floor(s / 3)) for s in range(count)]
         drops.append({"tab": tab, "recipes": recipes, **_giver(root, source, call.start_byte)})
     return drops
@@ -267,7 +265,7 @@ def _loop(named: Node, source: bytes) -> int | None:
     body = loop.child_by_field_name("body")
     listed = body.named_children[0] if body is not None and body.type == "expression_statement" and body.named_children else None
     step = listed.named_children[0] if listed is not None and listed.type == "sequence_expression" else None
-    counted = _said(step.child_by_field_name("right"), source) if step is not None and step.type == "assignment_expression" else ""
+    counted = text_or_blank(step.child_by_field_name("right"), source) if step is not None and step.type == "assignment_expression" else ""
     if count is None or step is None or not counted.endswith("++") or named.start_byte - (step.end_byte + 1) > LOOP_REACH:
         return None
     return count
@@ -290,8 +288,8 @@ def _merit(root: Node, source: bytes) -> dict[tuple[int, int], list[int]]:
     )
     for one in occurrences(root, source, Name("_TriggerNUM")):
         test = one.parent.parent if one.parent is not None else None
-        if test is None or _operator(test) != "==" or _said(test.child_by_field_name("left"), source) != "5" \
-                or _said(test.child_by_field_name("right"), source) != "this._TriggerNUM":
+        if test is None or _operator(test) != "==" or text_or_blank(test.child_by_field_name("left"), source) != "5" \
+                or text_or_blank(test.child_by_field_name("right"), source) != "this._TriggerNUM":
             continue
         parent = test.parent
         if parent is not None and _operator(parent) == "&&" and parent.child_by_field_name("left") == test:
@@ -319,7 +317,7 @@ def _world_test(one: Node, source: bytes) -> Node | None:
     read = one.parent.parent if one.parent is not None else None
     test = read.parent if read is not None else None
     if test is None or _operator(test) != "==" or test.child_by_field_name("right") != read \
-            or _said(read, source) != "this._GenINFO[2]" or _whole(test.child_by_field_name("left"), source) is None:
+            or text_or_blank(read, source) != "this._GenINFO[2]" or _whole(test.child_by_field_name("left"), source) is None:
         return None
     return test
 
@@ -351,9 +349,9 @@ def _dreams(root: Node, source: bytes) -> list[dict[str, int]]:
         number = task.parent.parent if task is not None and task.parent is not None else None
         test = number.parent if number is not None else None
         joined = test.parent if test is not None else None
-        named = _said(task.child_by_field_name("property") if task is not None else None, source)
-        if joined is None or test is None or _operator(test) != "==" or _said(test.child_by_field_name("left"), source) != "-1" \
-                or _said(number.child_by_field_name("function") if number is not None else None, source) != "c.asNumber" \
+        named = text_or_blank(task.child_by_field_name("property") if task is not None else None, source)
+        if joined is None or test is None or _operator(test) != "==" or text_or_blank(test.child_by_field_name("left"), source) != "-1" \
+                or text_or_blank(number.child_by_field_name("function") if number is not None else None, source) != "c.asNumber" \
                 or not named.startswith("d_") or not named[2:].isdigit() or _operator(joined) != "&&" \
                 or joined.child_by_field_name("left") != test:
             continue
@@ -375,7 +373,7 @@ def _holds(node: Node, source: bytes, name: str, value: int) -> bool | int:
         return _holds(unwrapped(node), source, name, value)
     if node.type == "number" and _whole(node, source) is not None:
         return _whole(node, source) or 0
-    if node.type == "identifier" and _said(node, source) == name:
+    if node.type == "identifier" and text_or_blank(node, source) == name:
         return value
     if node.type == "binary_expression":
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
@@ -389,12 +387,12 @@ def _holds(node: Node, source: bytes, name: str, value: int) -> bool | int:
             compared = {"==": a == b, "!=": a != b, "<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b}
             if operator in compared:
                 return compared[operator]
-    raise FactNotFound(f"a start-of-tab condition the reader cannot evaluate: {_said(node, source)!r}")
+    raise FactNotFound(f"a start-of-tab condition the reader cannot evaluate: {text_or_blank(node, source)!r}")
 
 
 def _names(node: Node, source: bytes) -> set[str]:
-    return {_said(one, source) for one in _walk(node) if one.type == "identifier" and (_said(one, source)[:1].islower()
-                                                                                      or _said(one, source)[:1] == "_")}
+    return {text_or_blank(one, source) for one in _walk(node) if one.type == "identifier" and (text_or_blank(one, source)[:1].islower()
+                                                                                      or text_or_blank(one, source)[:1] == "_")}
 
 
 def _starts(root: Node, source: bytes) -> dict[int, set[int]]:
@@ -402,7 +400,7 @@ def _starts(root: Node, source: bytes) -> dict[int, set[int]]:
     found: dict[int, set[int]] = {}
     for one in occurrences(root, source, Name("_DummyNumber")):
         test = one.parent.parent if one.parent is not None else None
-        if test is None or _operator(test) != "==" or _said(test.child_by_field_name("right"), source) != "this._DummyNumber":
+        if test is None or _operator(test) != "==" or text_or_blank(test.child_by_field_name("right"), source) != "this._DummyNumber":
             continue
         tab = _whole(test.child_by_field_name("left"), source)
         loaded = _loaded(test, source)
@@ -410,7 +408,7 @@ def _starts(root: Node, source: bytes) -> dict[int, set[int]]:
             continue
         names = _names(loaded, source)
         if len(names) != 1:
-            raise FactNotFound(f"a start-of-tab condition over {sorted(names)}: {_said(loaded, source)!r}")
+            raise FactNotFound(f"a start-of-tab condition over {sorted(names)}: {text_or_blank(loaded, source)!r}")
         name = names.pop()
         found.setdefault(tab, set()).update(d for d in range(RECIPES) if _holds(loaded, source, name, d))
     for one in occurrences(root, source, Literal(STATUS)):
@@ -448,12 +446,12 @@ def _loaded(test: Node, source: bytes) -> Node | None:
     else:
         return None
     pushed = ternary.child_by_field_name("consequence") if ternary is not None else None
-    if condition is None or pushed is None or _said(pushed.child_by_field_name("function"), source) != "this._dummyList.push":
+    if condition is None or pushed is None or text_or_blank(pushed.child_by_field_name("function"), source) != "this._dummyList.push":
         return None
     given = _arguments(pushed)
     floor = given[0] if len(given) == 1 else None
     first = _arguments(floor)[:1]
-    if floor is None or _said(floor.child_by_field_name("function"), source) != "Math.max" or not first or _said(first[0], source) != "0":
+    if floor is None or text_or_blank(floor.child_by_field_name("function"), source) != "Math.max" or not first or text_or_blank(first[0], source) != "0":
         return None
     return condition
 
@@ -466,13 +464,13 @@ def _opened(one: Node, source: bytes) -> tuple[int, Node] | None:
     ternary = test.parent if test is not None else None
     if ternary is None or test is None or ternary.type != "ternary_expression" or ternary.child_by_field_name("condition") != test \
             or _operator(test) != ">" or _whole(test.child_by_field_name("left"), source) is None \
-            or _said(length.child_by_field_name("property") if length is not None else None, source) != "length":
+            or text_or_blank(length.child_by_field_name("property") if length is not None else None, source) != "length":
         return None
     pushed = ternary.child_by_field_name("consequence")
     opened = ternary.child_by_field_name("alternative")
     target = opened.child_by_field_name("left") if opened is not None and opened.type == "assignment_expression" else None
-    if pushed is None or not _said(pushed, source).endswith(".push([])") or target is None \
-            or _said(opened.child_by_field_name("right") if opened is not None else None, source) != "[]" \
+    if pushed is None or not text_or_blank(pushed, source).endswith(".push([])") or target is None \
+            or text_or_blank(opened.child_by_field_name("right") if opened is not None else None, source) != "[]" \
             or not _status(target.child_by_field_name("object"), source):
         return None
     tab = _whole(target.child_by_field_name("index"), source)
@@ -484,23 +482,23 @@ def _span(loop: Node, source: bytes, tab: int) -> list[int]:
     condition = loop.child_by_field_name("condition")
     test = _tested(condition)
     count = _whole(test.child_by_field_name("left"), source) if test is not None and _operator(test) == ">" else None
-    counter = _said(test.child_by_field_name("right"), source) if test is not None else ""
+    counter = text_or_blank(test.child_by_field_name("right"), source) if test is not None else ""
     body = loop.child_by_field_name("body")
     listed = body.named_children[0] if body is not None and body.type == "expression_statement" and body.named_children else None
     items = listed.named_children if listed is not None and listed.type == "sequence_expression" else []
     if count is None or len(items) != 2 or not _word(counter):
         return []
     step, assigned = items
-    name = _said(step.child_by_field_name("left"), source)
-    if step.type != "assignment_expression" or _said(step.child_by_field_name("right"), source) != f"{counter}++" \
-            or assigned.type != "assignment_expression" or _said(assigned.child_by_field_name("right"), source) != "0":
+    name = text_or_blank(step.child_by_field_name("left"), source)
+    if step.type != "assignment_expression" or text_or_blank(step.child_by_field_name("right"), source) != f"{counter}++" \
+            or assigned.type != "assignment_expression" or text_or_blank(assigned.child_by_field_name("right"), source) != "0":
         return []
     cell = assigned.child_by_field_name("left")
     row = cell.child_by_field_name("object") if cell is not None and cell.type == "subscript_expression" else None
     index = cell.child_by_field_name("index") if cell is not None else None
     if row is None or index is None or row.type != "subscript_expression" or not _status(row.child_by_field_name("object"), source) \
             or _whole(row.child_by_field_name("index"), source) != tab or _operator(index) != "+" \
-            or _said(index.child_by_field_name("right"), source) != name:
+            or text_or_blank(index.child_by_field_name("right"), source) != name:
         return []
     base = _whole(index.child_by_field_name("left"), source)
     return [base + at for at in range(count)] if base is not None else []
@@ -533,8 +531,8 @@ def _crafted(root: Node, source: bytes) -> list[dict[str, int]]:
                 cell = _cell(node.child_by_field_name("left"), source)
                 raised = node.child_by_field_name("right")
                 first = _arguments(raised)[:1]
-                if cell is not None and _said(raised.child_by_field_name("function") if raised is not None else None,
-                                              source) == "Math.max" and first and _said(first[0], source) == "0":
+                if cell is not None and text_or_blank(raised.child_by_field_name("function") if raised is not None else None,
+                                              source) == "Math.max" and first and text_or_blank(first[0], source) == "0":
                     out.append({"tab": cell[0], "recipe": cell[1], "after_tab": tab, "after": after})
     return out
 
@@ -543,15 +541,15 @@ def _tutorial_test(one: Node, source: bytes) -> Node | None:
     """``-1 == c.getCurrentSceneName().indexOf("Tutorial")`` around the string."""
     call = one.parent.parent if one.parent is not None else None
     test = call.parent if call is not None else None
-    if test is None or _operator(test) != "==" or _said(test.child_by_field_name("left"), source) != "-1" \
-            or _said(call, source) != 'c.getCurrentSceneName().indexOf("Tutorial")':
+    if test is None or _operator(test) != "==" or text_or_blank(test.child_by_field_name("left"), source) != "-1" \
+            or text_or_blank(call, source) != 'c.getCurrentSceneName().indexOf("Tutorial")':
         return None
     return test
 
 
 def _crafted_test(node: Node | None, source: bytes, at: int) -> int | None:
     """``n`` of ``n == this._ItemToCraftID[at]``."""
-    if node is None or _operator(node) != "==" or _said(node.child_by_field_name("right"), source) != f"this._ItemToCraftID[{at}]":
+    if node is None or _operator(node) != "==" or text_or_blank(node.child_by_field_name("right"), source) != f"this._ItemToCraftID[{at}]":
         return None
     return _whole(node.child_by_field_name("left"), source)
 
@@ -564,7 +562,7 @@ def _achievements(root: Node, source: bytes) -> list[dict[str, int]]:
         test = ternary.child_by_field_name("condition") if ternary is not None and ternary.type == "ternary_expression" \
             and ternary.child_by_field_name("consequence") == assigned else None
         achievement = _whole(test.child_by_field_name("left"), source) if test is not None and _operator(test) == "==" \
-            and _said(test.child_by_field_name("right"), source) == "e" else None
+            and text_or_blank(test.child_by_field_name("right"), source) == "e" else None
         if achievement is not None:
             out.append({"tab": tab, "recipe": recipe, "achievement": achievement})
     return out
@@ -590,7 +588,7 @@ def _entered(root: Node, source: bytes) -> list[dict[str, int]]:
             function = function.parent
         pair = function.parent if function is not None else None
         parameters = function.child_by_field_name("parameters") if function is not None else None
-        if pair is None or function is None or pair.type != "pair" or _said(pair.child_by_field_name("key"), source) != "init" \
+        if pair is None or function is None or pair.type != "pair" or text_or_blank(pair.child_by_field_name("key"), source) != "init" \
                 or parameters is None or parameters.named_children:
             continue
         inits.setdefault(pair.start_byte, (function, []))[1].append(cell)

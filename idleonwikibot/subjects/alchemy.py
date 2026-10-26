@@ -43,16 +43,13 @@ from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
-from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
+from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_rules import AlchemyRules
 from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world2.bubble_cap_facts import BubbleCapFacts
-
-#: The cauldrons whose bubbles the cauldron pages draw.
-CAULDRONS = ("Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "Kazam Cauldron")
 
 #: A gift band's own keys; the rest are its named conditions.
 BAND_KEYS = {"below", "items", "pick", "per", "bands", "otherwise", "below_then"}
@@ -82,8 +79,10 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     items = source.repo(ItemRepo)
     fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillFacts).as_list}
     caps = source.repo(BubbleCapFacts).by_key
-    found: dict[str, list[dict[str, Any]]] = {name: [] for name in CAULDRONS}
-    for one in source.repo(AlchemyBubbleRepo).as_list:
+    bubbles = source.repo(AlchemyBubbleRepo)
+    cauldrons = bubbles.groups()[:VIALS]
+    found: dict[str, list[dict[str, Any]]] = {name: [] for name in cauldrons}
+    for one in bubbles.as_list:
         if one.cauldron not in found:
             continue
         scaling = one.scaling
@@ -114,7 +113,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
             drawn = scaling_curve(str(scaling.func), float(scaling.x1), float(scaling.x2))
             if drawn is not None:
                 row["curve"] = drawn
-        fill = fills.get((CAULDRONS.index(one.cauldron), int(one.index)))
+        fill = fills.get((cauldrons.index(one.cauldron), int(one.index)))
         if fill is not None:
             row.update({"dollar": fill.text} if fill.text is not None else {"dollarReadsSave": True})
         # The most its bonus counts for where the game uses it (`BubbleCapFacts`); a vial sharing it named.

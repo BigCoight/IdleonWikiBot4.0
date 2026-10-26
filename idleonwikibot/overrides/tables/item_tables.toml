@@ -115,9 +115,10 @@ EXP = "Experience"
 
 # Display names that two different things share, and what to call the one that
 # has to give way. The game gives both a W3 monster and the Christmas event
-# monster the name "Ghost", and both an item and an NPC the name "Dog Bone";
-# a wiki page can only have one of each. The parenthesised form is the name the
-# wiki already uses, which is the evidence for both entries.
+# monster the name "Ghost"; a wiki page can only have one of each. The
+# parenthesised form is the name the wiki already uses, which is the evidence for
+# each entry, and `override_claims.table_claims` reports one whose name the build
+# no longer shares.
 # WHAT THE WIKI CALLS A THING, where that is not what the game calls it.
 #
 # Read by the renderer, never by a repository. `DisplayNameRepo` publishes the
@@ -135,21 +136,9 @@ EXP = "Experience"
 # one that wanted it.
 [wiki_names]
 
-# THE RULE: where a dungeon item and an ordinary one ship the same name, the
-# dungeon one takes `(Dungeon)`. The plain name belongs to the item you can
-# keep. Every such collision is below -- checked across all 2,461 items, by
-# `craftCategory = DUNGEON`, a `Dungeon` type, or a `Dung` key.
-#
-# The game ships a second row for the dungeon version of an item, evaporating
-# rather than kept, and gives it the same name -- so the Slab lists Goldfish at
-# 49 and again at 1770, the second link pointing at the wrong item.
-"item:Fish1D" = "Goldfish (Dungeon)"
-"item:Fish3D" = "Jellyfish (Dungeon)"
-"item:PlatD" = "Platinum Ore (Dungeon)"
-"item:FoodHealth1d" = "Nomwich (Dungeon)"
-"item:DungEquipmentHats4" = "The Crow Perch (Dungeon)"
-"item:DungEquipmentShoes1" = "Flap Flops (Dungeon)"
-"item:DungEquipmentPendant0" = "Quartz Pendant (Dungeon)"
+# A DUNGEON COPY is renamed by rule, not here: where one ordinary item and one
+# dungeon copy share a name, the copy takes `(Dungeon)` (`core.wiki.name_rules`).
+# A line here stands over the rule.
 
 # THE RULE for two items that both have a page: the one in the Slab earlier
 # (or the only one in it) keeps the plain name; the other takes the event and
@@ -158,14 +147,13 @@ EXP = "Experience"
 # items still share a name.
 "item:EquipmentHats145" = "Witch Hat (Halloween 2026)"
 
-# An item and a page of another kind (a monster or card) share the name: the
-# other page keeps it and the item takes a word for what it is, like
-# `Dog Bone (NPC)` below. The hat has no Slab slot; its page is kept by hand.
-"item:EquipmentHats36" = "Halloween Pumpkin (Hat)"
+# A HAT SHARING A MONSTER'S NAME takes its type by rule
+# (`core.wiki.name_rules.TYPED`): `Halloween Pumpkin (Premium Helmet)`,
+# `Snowman (Premium Helmet)`.
 
 # `Wooden Spear` is the ninth collision of this shape and takes no entry.
 # The dungeon side is three items -- `DungWeaponSword1`, `DungWeaponWand1`,
-# `DungWeaponBow1` -- so one suffix cannot separate them from each other, and
+# `DungWeaponBow1` -- so the dungeon rule leaves it, one suffix cannot separate them, and
 # none of the three is in the Slab, so none gets a page. `TestObj1` holds the
 # plain name and the wiki's page already describes it: level 4, weapon power 10.
 # Revisit if any of the three ever needs a page.
@@ -185,9 +173,6 @@ EXP = "Experience"
 # event one, which is what the wiki published before this table existed.
 "item:CardsY0" = "Ghost (Event) Card"
 "card:Y0" = "Ghost (Event) Card"
-
-# An NPC and an item share the name. The NPC takes the suffix.
-"npc:Dog_Bone" = "Dog Bone (NPC)"
 
 # The game abbreviates the NPC's name; the wiki's page spells it out.
 "npc:D._Coral" = "Dancing Coral"

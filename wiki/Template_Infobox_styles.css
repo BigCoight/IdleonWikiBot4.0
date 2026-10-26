@@ -123,7 +123,7 @@
 }
 
 /* On a phone the box takes the column's width, above the text. */
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.portable-infobox {
 		float: none !important;
 		width: auto !important;

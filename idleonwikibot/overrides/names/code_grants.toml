@@ -1,3 +1,5 @@
+# NOT CHECKABLE: the words for what a handler does are a person's; `ItemSourceRepo` reads the handlers from the build and names only those listed.
+#
 # What a handler in the game's code actually is, in words a player uses.
 #
 # `ItemCodeGrantRepo` finds items handed out by the game's own code, where no table

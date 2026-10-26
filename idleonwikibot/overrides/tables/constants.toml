@@ -1,3 +1,5 @@
+# CHECKED BY: `tests/test_constants_guard.py`: every typed number is declared, and each game claim's `check` refuses a build that contradicts it.
+#
 # Every module-level number, range and number list in `subjects/` and `repos/`.
 #
 # A typed number goes stale on the next patch and nothing notices, so a new one
@@ -787,7 +789,9 @@ note = "a field position within a row of a shipped table; a changed row width is
 
 [[constant]]
 key = "idleonwikibot.repos.npc.quest_name_repo:NPC"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
 key = "idleonwikibot.repos.npc.quest_name_repo:TITLE"
@@ -796,8 +800,9 @@ check = "idleonwikibot.core.wiki.update_day:width_changes"
 note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
-key = "idleonwikibot.repos.overrides:BLANK"
-kind = "pending"
+key = "idleonwikibot.repos.overrides.sprites:BLANK"
+kind = "bot-parameter"
+note = "the stub grid of sprite_grids.toml, this project's own file format"
 
 [[constant]]
 key = "idleonwikibot.repos.server.tournament_shop_item_repo:COMPANION_ID"
@@ -1650,17 +1655,8 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 key = "idleonwikibot.subjects.bonus_ballot:FIRST_OFFERED"
 kind = "pending"
 
-[[constant]]
-key = "idleonwikibot.subjects.bonuses:DIVINITY_HALF"
-kind = "pending"
 
-[[constant]]
-key = "idleonwikibot.subjects.bonuses:MEASUREMENT_HALF"
-kind = "pending"
 
-[[constant]]
-key = "idleonwikibot.subjects.bonuses:MONUMENT_HALF"
-kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.boss:CYCLES"
@@ -1669,11 +1665,15 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
 key = "idleonwikibot.subjects.breeding_tables:DNA"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
 key = "idleonwikibot.subjects.breeding_tables:MEAL"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
 key = "idleonwikibot.subjects.caverns.layers:CAVERNS"
@@ -1716,11 +1716,13 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
 key = "idleonwikibot.subjects.clamworks:PROMOTIONS"
-kind = "pending"
+kind = "wiki-choice"
+note = "how many promotions the wiki's table draws past the game's rows"
 
 [[constant]]
 key = "idleonwikibot.subjects.colosseum:PER_ROW"
-kind = "pending"
+kind = "wiki-choice"
+note = "how many monsters a row of the wiki's wave table holds, as the waves screen lays them out"
 
 [[constant]]
 key = "idleonwikibot.subjects.companion:NOT_FOR_SALE"
@@ -1822,11 +1824,13 @@ sentinels = [9999]
 
 [[constant]]
 key = "idleonwikibot.subjects.jelly_operator:TIERED_MOST"
-kind = "pending"
+kind = "bot-parameter"
+note = "the most levels an upgrade may have and still get a table of every level"
 
 [[constant]]
 key = "idleonwikibot.subjects.killroy:PLACES"
-kind = "pending"
+kind = "bot-parameter"
+note = "decimal places a worked figure is kept to, against float error"
 
 [[constant]]
 key = "idleonwikibot.subjects.lab_rotation:CHIP_ONE"
@@ -1847,7 +1851,8 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
 key = "idleonwikibot.subjects.laboratory:BOARD_STEP"
-kind = "pending"
+kind = "bot-parameter"
+note = "the pixel step the drawn board widths round to"
 
 [[constant]]
 key = "idleonwikibot.subjects.leaderboards:GRAPH_FROM"
@@ -1877,7 +1882,8 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
 key = "idleonwikibot.subjects.pet_mart:BUNDLE_CENTS"
-kind = "pending"
+kind = "wiki-choice"
+note = "the cents the wiki writes for a bundle price the panel shows as dollars and a `*`"
 
 [[constant]]
 key = "idleonwikibot.subjects.pet_mart:GRAPH_FROM"
@@ -1946,7 +1952,8 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.sailing:UPGRADES"
-kind = "pending"
+kind = "bot-parameter"
+note = "how many upgrade levels the tables show"
 
 [[constant]]
 key = "idleonwikibot.subjects.spelunking.shop:LOCKED"
@@ -1954,7 +1961,9 @@ kind = "pending"
 
 [[constant]]
 key = "idleonwikibot.subjects.spelunking.shop:SHOP_TEXT"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
 key = "idleonwikibot.subjects.summoning:NO_HIGHEST_LEVEL"
@@ -1998,31 +2007,39 @@ note = "a bound, step or probe of the bot's own search, not a value of the game"
 
 [[constant]]
 key = "idleonwikibot.subjects.tournament:PET_COUNTS"
-kind = "pending"
+kind = "bot-parameter"
+note = "the numbers of pets the win chances are sampled at"
 
 [[constant]]
 key = "idleonwikibot.subjects.tournament:TOTAL_POWERS"
-kind = "pending"
+kind = "bot-parameter"
+note = "the totals of pet power the win chances are sampled at"
 
 [[constant]]
 key = "idleonwikibot.subjects.trapping:DAY"
-kind = "pending"
+kind = "bot-parameter"
+note = "minutes in a day: a unit"
 
 [[constant]]
 key = "idleonwikibot.subjects.trapping:DAYS_FROM"
-kind = "pending"
+kind = "bot-parameter"
+note = "the length from which a time is written in days rather than hours"
 
 [[constant]]
 key = "idleonwikibot.subjects.trapping:HOUR"
-kind = "pending"
+kind = "bot-parameter"
+note = "minutes in an hour: a unit"
 
 [[constant]]
 key = "idleonwikibot.subjects.trapping:SECONDS_PER_MINUTE"
-kind = "pending"
+kind = "bot-parameter"
+note = "seconds in a minute: a unit"
 
 [[constant]]
 key = "idleonwikibot.subjects.windwalker:COMPASS_COLUMNS"
-kind = "pending"
+kind = "game-claim"
+check = "idleonwikibot.core.wiki.update_day:width_changes"
+note = "a field position within a row of a shipped table; a changed row width is listed on every update"
 
 [[constant]]
 key = "idleonwikibot.subjects.windwalker:OWN_PICTURES"

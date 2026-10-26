@@ -1,3 +1,5 @@
+# CHECKED BY: `core.bonuses.unread_rows`: a judgement holds only while the row's text matches, so a build that changes the row lists it again on `update-checklist`.
+#
 # Bonus rows the game shows whose number no call in its code asks for, judged.
 #
 # `unread-bonuses` lists every row of a literal-read system that no call names; a row

@@ -21,9 +21,12 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.anchors import (
+    Name,
+    occurrences,
+    read_wanted,
+)
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
-from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.base import Model
 
 #: Where a sign's key is read.
@@ -46,10 +49,6 @@ ROLL = ("$_ == random.randomInt($low, $high)", {"low": Int(0, 10**12), "high": N
 #: The item the kill drops.
 DROP = ("DropSomething($item, $$$)", {"item": Text()})
 
-
-def _on(wanted: tuple[str, dict[str, Any]], node: Node) -> dict[str, Any] | None:
-    """The holes of ``wanted`` read on ``node``'s canonical tree, or None."""
-    return read_on(wanted[0], canonical_of(node), wanted[1])
 
 
 def _key(found: dict[str, Any] | None) -> str | None:
@@ -81,9 +80,9 @@ def read_star_sign_drops(root: Node, source: bytes) -> Record:
         if node.type != "binary_expression" or (node.start_byte, node.end_byte) in seen:
             continue
         seen.add((node.start_byte, node.end_byte))
-        if (key := _key(_on(CHANCE, node))) is not None:
+        if (key := _key(read_wanted(CHANCE, node))) is not None:
             candy.append(_candy(key, node, source))
-        elif (key := _key(_on(SWITCH, node))) is not None:
+        elif (key := _key(read_wanted(SWITCH, node))) is not None:
             found = _item(key, node, source)
             if found is not None:
                 items.append(found)
@@ -109,13 +108,13 @@ def _candy(key: str, node: Node, source: bytes) -> Record:
     action: Node | None = None
     child, parent = node, node.parent
     while action is None and parent is not None and parent.type in ("binary_expression", "parenthesized_expression"):
-        if parent.type == "binary_expression" and _operator(parent) == "&&":
+        if parent.type == "binary_expression" and nodes.operator(parent) == "&&":
             if parent.child_by_field_name("right") == child:
-                tests += _conjoined(unwrapped(nodes.field(parent, "left")))
+                tests += nodes.conjoined(unwrapped(nodes.field(parent, "left")))
             else:
                 action = nodes.field(parent, "right")
         child, parent = parent, parent.parent
-    hours = next((found["hours"] for test in tests if (found := _on(HOURS, test)) is not None), None)
+    hours = next((found["hours"] for test in tests if (found := read_wanted(HOURS, test)) is not None), None)
     if hours is None or action is None:
         raise FactNotFound(f"the {key} roll has no claim length or no action")
     return {"key": key, "hours": hours, "odds": _odds(key, action)}
@@ -124,18 +123,18 @@ def _candy(key: str, node: Node, source: bytes) -> Record:
 def _odds(key: str, action: Node) -> list[dict[str, float | str | None]]:
     """The first candy chain in the action: each candy and the roll it is below; the last below none."""
     for node in _all(action, "ternary_expression"):
-        if _candy_item(_on(PICKED, unwrapped(nodes.field(node, "consequence")))) is None:
+        if _candy_item(read_wanted(PICKED, unwrapped(nodes.field(node, "consequence")))) is None:
             continue
         odds: list[dict[str, float | str | None]] = []
         current: Node = node
         while current.type == "ternary_expression":
-            below = _on(BELOW, unwrapped(nodes.field(current, "condition")))
-            picked = _candy_item(_on(PICKED, unwrapped(nodes.field(current, "consequence"))))
+            below = read_wanted(BELOW, unwrapped(nodes.field(current, "condition")))
+            picked = _candy_item(read_wanted(PICKED, unwrapped(nodes.field(current, "consequence"))))
             if below is None or picked is None:
                 raise FactNotFound(f'a {key} candy is not `N > DummyNumber ? DummyText = "..."`')
             odds.append({"item": picked, "below": below["below"]})
             current = unwrapped(nodes.field(current, "alternative"))
-        last = _candy_item(_on(PICKED, current))
+        last = _candy_item(read_wanted(PICKED, current))
         if last is None:
             raise FactNotFound(f"the {key} roll's last candy is not a candy")
         odds.append({"item": last, "below": None})
@@ -147,25 +146,15 @@ def _item(key: str, node: Node, source: bytes) -> Record | None:
     """The roll and the drop in the switch's ``&&`` chain; ``None`` where the chain has neither."""
     top: Node = node
     while top.parent is not None and (top.parent.type == "parenthesized_expression" or (
-            top.parent.type == "binary_expression" and _operator(top.parent) == "&&")):
+            top.parent.type == "binary_expression" and nodes.operator(top.parent) == "&&")):
         top = top.parent
-    parts = _conjoined(unwrapped(top))
-    roll = next((found for part in parts if (found := _on(ROLL, part)) is not None), None)
-    drop = next((found for part in parts if (found := _on(DROP, part)) is not None), None)
+    parts = nodes.conjoined(unwrapped(top))
+    roll = next((found for part in parts if (found := read_wanted(ROLL, part)) is not None), None)
+    drop = next((found for part in parts if (found := read_wanted(DROP, part)) is not None), None)
     if roll is None or drop is None:
         return None
     return {"key": key, "item": drop["item"], "one_in": int(roll["high"]) - roll["low"] + 1}
 
-
-def _conjoined(node: Node) -> list[Node]:
-    """The tests an ``&&`` chain joins, each on its own."""
-    if node.type == "binary_expression" and _operator(node) == "&&":
-        return _conjoined(unwrapped(nodes.field(node, "left"))) + _conjoined(unwrapped(nodes.field(node, "right")))
-    return [node]
-
-
-def _operator(node: Node) -> str:
-    return nodes.field(node, "operator").type
 
 
 class StarSignDropsRecord(Model):

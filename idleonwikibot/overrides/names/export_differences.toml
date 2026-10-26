@@ -1,3 +1,5 @@
+# NOT CHECKABLE: how this project's TypeScript export differs from the 3.0 fork's; a claim about two exports, not the game. `tests/test_export_differences.py` keeps it complete.
+#
 # Every way our TypeScript export differs from the 3.0 fork's, and why.
 #
 # The export has one reader outside this project. It vendors the fork's

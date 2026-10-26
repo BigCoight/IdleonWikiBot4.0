@@ -1,5 +1,7 @@
 # What each entry of a ragged section holds
 
+CHECKED BY: `core.wiki.override_claims.index_claims` on every update: each entry a repository reads by name is still where its `first` says.
+
 A shipped table whose rows are different widths has no header, so
 `HolesInfo[42]` is a number with no name. Worked out by finding where the game
 itself reads the entry: a named rule inside a dispatching function is strong
@@ -7,7 +9,7 @@ evidence, the enclosing function alone is weaker.
 
 **One file per section.** `HolesInfo.toml` holds every entry whose
 `section = "HolesInfo"`, and no other file may hold one. They are read back as
-one list, so nothing above `repos/overrides.py` can tell there is more than one
+one list, so nothing above `repos/overrides/` can tell there is more than one
 file. What the split buys is that a regeneration touching `HolesInfo` cannot
 rewrite the file holding `RANDOlist`.
 

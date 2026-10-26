@@ -29,7 +29,7 @@ from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyShopBonus,
     KillroySkullShopOffer,
 )
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
@@ -37,12 +37,6 @@ from idleonwikibot.repos.published import published
 
 #: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
 PLACES = 9
-
-
-def said(text: object) -> str:
-    """The game's text as it reads: underscores as spaces, its two lines as one."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return " ".join(raw.replace("_", " ").replace("|", " ").split())
 
 
 def curve(bonus: KillroyShopBonus) -> str:
@@ -61,8 +55,8 @@ def shop_bonus(bonus: KillroyShopBonus) -> dict[str, Any]:
         "to": bonus.cap / bonus.divisor,
         "curve": curve(bonus),
         "rounding": bonus.rounding,
-        "text": said(bonus.text) if bonus.text else None,
-        "firstLine": said(bonus.first_line) if bonus.first_line else None,
+        "text": spaced(bonus.text, joined=True) if bonus.text else None,
+        "firstLine": spaced(bonus.first_line, joined=True) if bonus.first_line else None,
         "textFrom": bonus.text_from,
         "purchaseChance": bonus.purchase_chance,
         "rollWhileBelow": bonus.roll_while_below,
@@ -91,7 +85,7 @@ def offer_row(source: Source, offer: KillroySkullShopOffer) -> dict[str, Any]:
         "unlockedBy": offer.unlocked_by,
         "unlockedAt": offer.unlocked_at,
         "price": offer.price,
-        "text": said(offer.description),
+        "text": spaced(offer.description, joined=True),
         "quantity": offer.quantity,
         "rewards": [{"item": source.item_name(one.item), "share": one.share} for one in offer.rewards],
         "bonus": shop_bonus(offer.bonus) if offer.bonus else None,

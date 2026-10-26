@@ -16,7 +16,6 @@ from idleonwikibot.models.world7.spelunking.chapter import (
 )
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.places import Place
 
 #: The column :attr:`SpelunkingChapterBonus.required_pages` reads, which the
@@ -37,10 +36,10 @@ PLACES = 12
 class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
     """`SpelunkChapters`, one entry per chapter.
 
-    The section carries no names, so a chapter is its group's position and the
-    name comes from `overrides/tables/spelunking_chapters.toml`. The count is checked:
-    a chapter added to the game would otherwise be published unnamed, or worse,
-    under the name of the one before it.
+    The section carries no names, so a chapter is its group's position, and its
+    name is the one the game writes on its pages: the item of type ``Spelunky Page``
+    whose id is that position, between the quotes of its display name. A chapter
+    with no such item is reported and left out rather than published unnamed.
 
     **A read raises one bonus, and its chance depends on the stack.** The read
     (``facts.world7.spelunking.lore_page_read``) tries the bonuses last first, each with
@@ -59,7 +58,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
 
     def build(self) -> None:
         groups = self.section()
-        names = load("spelunking_chapters").get("chapter", [])
+        names = self._names()
         read = self.fact(LORE_PAGE_READ)
         if read is not None and int(read.pages_column) != PAGES_COLUMN:
             self.version.problem(
@@ -68,16 +67,9 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
             )
             read = None
 
-        if len(names) != len(groups):
-            self.version.problem(
-                f"SpelunkChapters holds {len(groups)} chapter(s) but "
-                f"overrides/tables/spelunking_chapters.toml names {len(names)}"
-            )
-
-        self._check_names([str(one["name"]) for one in names])
-
         for index, rows in enumerate(groups):
-            if index >= len(names):
+            if index not in names:
+                self.version.problem(f"chapter {index} has no {PAGE_TYPE} item naming it")
                 continue
             bonuses = []
             for position, row in enumerate(rows):
@@ -87,31 +79,22 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
                     self.version.problem(
                         f"SpelunkChapters[{index}] row {position}: {error}"
                     )
-            chapter = SpelunkingChapter(
-                index=index, name=str(names[index]["name"]), bonuses=bonuses
-            )
+            chapter = SpelunkingChapter(index=index, name=names[index], bonuses=bonuses)
             if read is not None and bonuses:
                 try:
                     chapter = _with_reads(chapter, read)
                 except RuleRefused as error:
                     self.refused(f"{LORE_PAGE_READ.name}, chapter {index}", error)
-            self.add(str(names[index]["name"]), chapter)
+            self.add(names[index], chapter)
 
-    def _check_names(self, names: list[str]) -> None:
-        """Each name against the item its pages are: the game names a chapter in that item's display name.
-
-        A chapter the game still pads is called `Filler` there, whatever the override says."""
-        pages = {int(one.item_id): one for one in self.details.as_list if str(one.type) == PAGE_TYPE}
-        for index, name in enumerate(names):
-            page = pages.get(index)
-            found = CHAPTER_NAME.search(str(page.display_name)) if page is not None else None
-            if found is None:
-                self.version.problem(f"chapter {index} ({name}) has no {PAGE_TYPE} item to check its name against")
-            elif found.group(1).casefold() not in {name.casefold(), PADDING}:
-                self.version.problem(
-                    f"overrides/tables/spelunking_chapters.toml names chapter {index} {name!r}; "
-                    f"the game's pages call it {found.group(1)!r}"
-                )
+    def _names(self) -> dict[int, str]:
+        """Each chapter's name by its position, from the quoted part of its page item's display name."""
+        names = {}
+        for one in self.details.as_list:
+            found = CHAPTER_NAME.search(str(one.display_name)) if str(one.type) == PAGE_TYPE else None
+            if found is not None:
+                names[int(one.item_id)] = found.group(1)
+        return names
 
     def is_placeholder(self, key: str, value: SpelunkingChapter) -> bool:
         """The game pads the list with a chapter whose bonuses are called `Filler`.

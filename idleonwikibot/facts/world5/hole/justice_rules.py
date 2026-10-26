@@ -42,6 +42,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
+from idleonwikibot.core.extract.code_reads import text_or_blank
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.guards import Guard, conjoined, disjoined, guards, valued
 from idleonwikibot.facts.shapes.anchors import Name, canonical_of, occurrences
@@ -115,13 +116,10 @@ def read_justice_rules(root: Node, source: bytes) -> Record:
     return {"letters": letters, "every": every, "picks": picks, "redraws": redraws, "changes": changes}
 
 
-def _said(node: Node | None, source: bytes) -> str:
-    return text_of(node, source) if node is not None else ""
-
 
 def _whole(node: Node, source: bytes) -> int | None:
     """A whole number as the code writes it, digits only."""
-    said = _said(node, source)
+    said = text_or_blank(node, source)
     return int(said) if node.type == "number" and said.isdigit() else None
 
 
@@ -133,7 +131,7 @@ def _number(node: Node, source: bytes) -> float | None:
         return None if found is None else -found
     if node.type != "number":
         return None
-    said = _said(node, source)
+    said = text_or_blank(node, source)
     whole, dot, part = said.partition(".")
     plain = (whole.isdigit() and (not dot or part.isdigit())) or (whole == "" and bool(dot) and part.isdigit())
     return float(said) if plain else None
@@ -144,7 +142,7 @@ def _slot(node: Node | None, source: bytes) -> int | None:
     if node is None or node.type != "subscript_expression":
         return None
     read, index = node.child_by_field_name("object"), node.child_by_field_name("index")
-    if read is None or index is None or _said(read, source) != "this._GenINFO":
+    if read is None or index is None or text_or_blank(read, source) != "this._GenINFO":
         return None
     return _whole(index, source)
 
@@ -154,15 +152,15 @@ def _mark(node: Node | None, source: bytes) -> str | None:
     if node is None or node.type != "member_expression":
         return None
     held, named = node.child_by_field_name("object"), node.child_by_field_name("property")
-    if held is None or named is None or held.type != "member_expression" or _said(
+    if held is None or named is None or held.type != "member_expression" or text_or_blank(
             held.child_by_field_name("property"), source) != "h" or _slot(held.child_by_field_name("object"), source) is None:
         return None
-    return _said(named, source)
+    return text_or_blank(named, source)
 
 
 def _as_number(node: Node, source: bytes) -> Node | None:
     """``x`` of ``c.asNumber(x)``, or None."""
-    if node.type != "call_expression" or _said(node.child_by_field_name("function"), source) != "c.asNumber":
+    if node.type != "call_expression" or text_or_blank(node.child_by_field_name("function"), source) != "c.asNumber":
         return None
     arguments = node.child_by_field_name("arguments")
     given = arguments.named_children if arguments is not None else []
@@ -177,7 +175,7 @@ def _random(node: Node, source: bytes, method: str) -> bool:
     if function is None or function.type != "member_expression" or arguments is None or arguments.named_children:
         return False
     receiver = function.child_by_field_name("object")
-    return receiver is not None and receiver.type == "identifier" and _said(
+    return receiver is not None and receiver.type == "identifier" and text_or_blank(
         function.child_by_field_name("property"), source) == method
 
 
@@ -276,21 +274,21 @@ class _Atoms:
         """``[!]hasOwnProperty.call(this._GenINFO[K].h, "W")``: the mark held, or not."""
         negated = node.type == "unary_expression" and nodes.operator(node) == "!"
         call = node.child_by_field_name("argument") if negated else node
-        if call is None or call.type != "call_expression" or _said(call.child_by_field_name("function"), self.source) != HELD:
+        if call is None or call.type != "call_expression" or text_or_blank(call.child_by_field_name("function"), self.source) != HELD:
             return None
         arguments = call.child_by_field_name("arguments")
         given = arguments.named_children if arguments is not None else []
         if len(given) != 2 or given[1].type != "string" or given[0].type != "member_expression":
             return None
         holder = given[0]
-        if _said(holder.child_by_field_name("property"), self.source) != "h" \
+        if text_or_blank(holder.child_by_field_name("property"), self.source) != "h" \
                 or _slot(holder.child_by_field_name("object"), self.source) is None:
             return None
         return {"mark": str(literal(given[1], self.source)), "held": not negated}
 
     def _offset(self, node: Node) -> tuple[int, str] | None:
         """``N`` and ``W`` of ``Math.round(N + this._GenINFO[K].h.W)``."""
-        if node.type != "call_expression" or _said(node.child_by_field_name("function"), self.source) != "Math.round":
+        if node.type != "call_expression" or text_or_blank(node.child_by_field_name("function"), self.source) != "Math.round":
             return None
         arguments = node.child_by_field_name("arguments")
         given = arguments.named_children if arguments is not None else []
@@ -327,7 +325,7 @@ class _Atoms:
             return {"mark": mark, "op": op, "value": number}
         if op == "==" and read_on(NPC, canonical_of(subject), {}) is not None:
             return {"npc": number}
-        if op == "==" and _said(subject, self.source) == VERDICT:
+        if op == "==" and text_or_blank(subject, self.source) == VERDICT:
             return {"verdict": number}
         return {"code": f"{self.plain(subject)} {op} {number}"}
 
@@ -338,7 +336,7 @@ class _Atoms:
     def _plain_swap(self, node: Node) -> str | None:
         inner = _as_number(node, self.source)
         if inner is not None and (_slot(inner, self.source) is not None or _mark(inner, self.source) is not None):
-            return _said(inner, self.source)
+            return text_or_blank(inner, self.source)
         return None
 
     def expression(self, node: Node) -> str:
@@ -368,7 +366,7 @@ class _Atoms:
             return None
         function = node.child_by_field_name("function")
         receiver = function.child_by_field_name("object") if function is not None and function.type == "member_expression" else None
-        if function is None or receiver is None or receiver.type != "identifier" or _said(function.child_by_field_name("property"), self.source) != AMOUNT:
+        if function is None or receiver is None or receiver.type != "identifier" or text_or_blank(function.child_by_field_name("property"), self.source) != AMOUNT:
             return None
         arguments = node.child_by_field_name("arguments")
         given = arguments.named_children if arguments is not None else []
@@ -390,7 +388,7 @@ def _written(node: Node, source: bytes, swap: Callable[[Node], str | None]) -> s
             out.append(swapped)
             return
         if not one.children:
-            out.append(_said(one, source))
+            out.append(text_or_blank(one, source))
             return
         at = one.start_byte
         for child in one.children:
@@ -411,7 +409,7 @@ def _random_int(node: Node, source: bytes) -> bool:
     receiver = function.child_by_field_name("object") if function is not None and function.type == "member_expression" else None
     given = arguments.named_children if arguments is not None else []
     return (function is not None and receiver is not None and receiver.type == "identifier"
-            and _said(function.child_by_field_name("property"), source) == "randomInt"
+            and text_or_blank(function.child_by_field_name("property"), source) == "randomInt"
             and len(given) == 2 and all(_whole(one, source) is not None for one in given))
 
 
@@ -475,7 +473,7 @@ def _reads_cases(one: Node, source: bytes) -> bool:
     subscript = read.parent if read is not None else None
     return subscript is not None and subscript.type == "subscript_expression" \
         and subscript.child_by_field_name("object") == read \
-        and _said(subscript.child_by_field_name("index"), source) == CASES_AT
+        and text_or_blank(subscript.child_by_field_name("index"), source) == CASES_AT
 
 
 def _picker(root: Node, source: bytes) -> tuple[Node, int, int]:
@@ -485,7 +483,7 @@ def _picker(root: Node, source: bytes) -> tuple[Node, int, int]:
         subscript = one.parent.parent if one.parent is not None else None
         counted = subscript.parent if subscript is not None else None
         if not _reads_cases(one, source) or counted is None or counted.type != "member_expression" \
-                or _said(counted.child_by_field_name("property"), source) != "length":
+                or text_or_blank(counted.child_by_field_name("property"), source) != "length":
             continue
         node: Node | None = one
         while node is not None:
@@ -523,7 +521,7 @@ def _from_list(node: Node, source: bytes) -> bool:
     if node.type != "subscript_expression":
         return False
     split = node.child_by_field_name("object")
-    if split is None or split.type != "call_expression" or _said(split.child_by_field_name("function"), source) != "this._DT2.split":
+    if split is None or split.type != "call_expression" or text_or_blank(split.child_by_field_name("function"), source) != "this._DT2.split":
         return False
     arguments = split.child_by_field_name("arguments")
     given = arguments.named_children if arguments is not None else []
@@ -542,7 +540,7 @@ def _listed(node: Node, source: bytes) -> list[int] | None:
         if one.end_byte > node.start_byte:
             continue
         left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
-        if _said(left, source) != "this._DT2" or right is None or right.type != "string":
+        if text_or_blank(left, source) != "this._DT2" or right is None or right.type != "string":
             continue
         said = str(literal(right, source))
         if said and all(char.isdigit() or char == "," for char in said):
@@ -582,7 +580,7 @@ def _changes(root: Node, source: bytes, reader: _Atoms) -> list[Record]:
                 continue
             value = unwrapped(right)
             if value.type == "identifier":
-                value = _temporary(node, _said(value, source), source) or value
+                value = _temporary(node, text_or_blank(value, source), source) or value
             what = {"stat": slots[slot]} if slot in slots else {"mark": mark or ""}
             out.append({**what, "value": reader.expression(value), "when": atoms})
     return out
@@ -594,12 +592,12 @@ def _changed_mark(node: Node, source: bytes) -> str | None:
         return None
     held, named = node.child_by_field_name("object"), node.child_by_field_name("property")
     if held is None or named is None or held.type != "member_expression" \
-            or _said(held.child_by_field_name("property"), source) != "h":
+            or text_or_blank(held.child_by_field_name("property"), source) != "h":
         return None
     holder = held.child_by_field_name("object")
     if holder is None or not (holder.type == "identifier" or _slot(holder, source) is not None):
         return None
-    return _said(named, source)
+    return text_or_blank(named, source)
 
 
 def _functions(root: Node, source: bytes) -> list[Node]:
@@ -640,7 +638,7 @@ def _temporary(node: Node, name: str, source: bytes) -> Node | None:
         if one.start_byte >= node.start_byte:
             break
         left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
-        if left is not None and right is not None and _said(left, source) == name:
+        if left is not None and right is not None and text_or_blank(left, source) == name:
             found = right
     return found
 

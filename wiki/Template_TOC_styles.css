@@ -82,7 +82,7 @@
 }
 
 /* A phone: no float and no set width, the box across the page. */
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.toc-box,
 	.toc-box-left,
 	.toc-box-right {

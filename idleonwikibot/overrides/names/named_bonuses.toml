@@ -1,3 +1,5 @@
+# CHECKED BY: `NamedBonusRepo` on every run (an entry without evidence, or whose rule fails, is reported) and `tests/test_named_bonuses.py` (each amount its text states against the game's rule).
+#
 # Bonuses the game computes but names nowhere.
 #
 # WRITTEN BY CODE: no. A person writes each entry.

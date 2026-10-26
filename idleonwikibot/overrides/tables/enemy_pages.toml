@@ -1,3 +1,5 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each monster named is a monster of the build.
+#
 # The wiki's article title for a monster, where it is not the game's name.
 #
 # `Module:Enemy/data.json` gives every monster the page it is drawn on. The

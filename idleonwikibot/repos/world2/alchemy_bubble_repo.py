@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
+from string import capwords
 from typing import Any
 
+from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES
 from idleonwikibot.models.common.component import Component, component_for
 from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world2.alchemy_bubble import AlchemyBubble
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load, placeholder_names
@@ -23,8 +27,8 @@ BLANK = "Blank"
 NAME, X1, X2, SCALING, DESCRIPTION = 0, 1, 2, 3, 9
 
 #: Which group of `AlchemyDescription` holds the vials, and which the Liquid
-#: Shop. The cauldrons come first; `overrides/tables/cauldrons.toml` has the
-#: order.
+#: Shop. The cauldrons come first, named by the `cauldron_names` code fact;
+#: `overrides/tables/cauldrons.toml` names the groups after them.
 VIALS = 4
 LIQUID_SHOP = 5
 
@@ -37,6 +41,20 @@ COST_GROWTH = 4
 #: placeholder *here*, which is why it is not in `overrides/layout/placeholders.toml`
 #: where every repository would see it.
 PADDING = frozenset({"bubble", "empty space"})
+
+
+def cauldron_names(drawn: Mapping[str, str], problem: Callable[[str], None]) -> list[str]:
+    """Every group's name in order: the cauldrons the screen draws, then the groups ``cauldrons.toml`` names.
+
+    A drawn name is read word by word (``POWER_CAULDRON`` is ``Power Cauldron``) unless the file
+    spells it (``HIGH-IQ_CAULDRON``); a spelling for a name the screen no longer draws is reported.
+    """
+    held = load("cauldrons")
+    spellings = {str(key): str(value) for key, value in held.get("spellings", {}).items()}
+    said = [drawn[key] for key in sorted(drawn, key=int)]
+    for gone in sorted(set(spellings) - set(said)):
+        problem(f"cauldrons.toml spells {gone!r}, which the cauldron screen no longer draws")
+    return [spellings.get(one) or capwords(spaced(one).lower()) for one in said] + [str(one) for one in held["after"]]
 
 
 class AlchemyBubbleRepo(Repository[AlchemyBubble]):
@@ -70,13 +88,16 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
     place = Place("Alchemy", "Alchemy Bubbles")
 
     def build(self) -> None:
-        names = [str(name) for name in load("cauldrons")["names"]]
+        drawn = self.fact(CAULDRON_NAMES)
+        if drawn is None:
+            self.version.problem(f"{CAULDRON_NAMES.name} read no cauldron; each is named by its group")
+        names = cauldron_names(drawn.names if drawn is not None else {}, self.version.problem)
         groups = self.section("AlchemyDescription")
         chances = self._vial_chances(groups, names)
         if len(names) != len(groups):
             self.version.problem(
-                f"AlchemyDescription holds {len(groups)} cauldron(s) but "
-                f"overrides/tables/cauldrons.toml names {len(names)}"
+                f"AlchemyDescription holds {len(groups)} group(s) but the cauldron screen and "
+                f"overrides/tables/cauldrons.toml name {len(names)}"
             )
         for group, rows in enumerate(groups):
             cauldron = names[group] if group < len(names) else f"Cauldron {group}"
@@ -96,6 +117,10 @@ class AlchemyBubbleRepo(Repository[AlchemyBubble]):
                         cost_growth=row[COST_GROWTH] if group == LIQUID_SHOP else None,
                     ),
                 )
+
+    def groups(self) -> list[str]:
+        """Each group's name in the section's order: the cauldrons, then the vials and the Liquid Shop."""
+        return list(dict.fromkeys(str(one.cauldron) for one in self.as_list))
 
     def _vial_chances(self, groups: Any, names: list[str]) -> dict[tuple[str, int], Any]:
         """Each vial's brew chance, keyed by the row it belongs to.

@@ -92,7 +92,7 @@ def _saves(known: Version) -> Corpus | None:
         return None
 
 
-def _spelled(tree: Tree) -> dict[str, set[int]]:
+def spelled_slots(tree: Tree) -> dict[str, set[int]]:
     """Which slots of each container the bundle names at a literal index.
 
     Read for the gaps and nothing else. A stretch the loops do not walk means
@@ -189,7 +189,7 @@ def build(
         against,
         partitions(
             runs,
-            _spelled(tree),
+            spelled_slots(tree),
             _held(_saves(known), {container for container, _, _ in runs}),
         ),
     )

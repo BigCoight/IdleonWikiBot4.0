@@ -9,6 +9,7 @@ list's values.
 from __future__ import annotations
 
 import importlib
+from collections import Counter
 from string import capwords
 from typing import Any
 
@@ -16,7 +17,8 @@ from idleonwikibot.core.tools.checks.constants_scan import declared
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.overrides import load, section_index_names
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.overrides import load, section_index_names, wiki_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
@@ -85,6 +87,9 @@ def table_claims(version: Version) -> list[str]:
     for world, crystal in load("enemy_tables").get("crystals", {}).items():
         if monsters.get(str(crystal)) is None:
             out.append(f"enemy_tables: {world}'s crystal {crystal} is not a monster of the build")
+    named = [("enemy_pages", str(one["monster"])) for part in ("page", "place") for one in load("enemy_pages").get(part, [])]
+    named += [("sprite_groups", str(key)) for one in load("sprite_groups").get("group", []) for key in one["monsters"]]
+    out += [f"{stem}: {key} is not a monster of the build" for stem, key in named if monsters.get(key) is None]
     kinds = {str(one.afk_type) for one in monsters.as_list}
     for one in load("skill_drops").get("skill", []):
         if str(one["afk_type"]) not in kinds:
@@ -104,6 +109,16 @@ def table_claims(version: Version) -> list[str]:
     return out
 
 
+def rename_claims(version: Version) -> list[str]:
+    """Each ``[wiki_names]`` rename that parenthesises a name the build no longer gives two things."""
+    names = Source.for_version(version).repo(DisplayNameRepo)
+    said = {key: str(row.display_name) for key, row in names.items()}
+    held = Counter(said.values())
+    return [f"item_tables wiki_names: {key} is titled {title!r} for {said[key]!r}, which nothing else is called"
+            for key, title in wiki_names().items()
+            if key in said and title.startswith(f"{said[key]} (") and held[said[key]] < 2]
+
+
 def claims(version: Version) -> list[str]:
     """Every claim a build contradicts, each with where it is recorded."""
-    return index_claims(version) + sentinel_claims(version) + table_claims(version)
+    return index_claims(version) + sentinel_claims(version) + table_claims(version) + rename_claims(version)

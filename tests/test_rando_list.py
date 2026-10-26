@@ -58,7 +58,7 @@ def fake_overrides(
     fake = build_overrides(
         tmp_path, copy=("placeholders",), write={"randolist": NAMES}
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     yield fake
     overrides.forget_everything_read()
@@ -195,7 +195,7 @@ def two_sections(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Pa
         copy=("placeholders",),
         write={"randolist": NAMES, "randolisto2": O2_NAMES},
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     yield fake
     overrides.forget_everything_read()

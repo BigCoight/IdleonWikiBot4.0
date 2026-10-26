@@ -47,9 +47,9 @@ from idleonwikibot.core.extract.code_literals import (
     branch_value,
     function_body,
     literal,
-    text_of,
     unwrapped,
 )
+from idleonwikibot.core.extract.code_reads import text_or_blank
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -102,9 +102,6 @@ SPAWNS = (
 )
 
 
-def _said(node: Node | None, source: bytes) -> str:
-    return text_of(node, source) if node is not None else ""
-
 
 def _arguments(call: Node | None) -> list[Node]:
     arguments = call.child_by_field_name("arguments") if call is not None else None
@@ -113,14 +110,14 @@ def _arguments(call: Node | None) -> list[Node]:
 
 def _called(node: Node | None, source: bytes, *names: str) -> bool:
     """Whether ``node`` calls a function written as one of ``names``."""
-    return node is not None and node.type == "call_expression" and _said(node.child_by_field_name("function"), source) in names
+    return node is not None and node.type == "call_expression" and text_or_blank(node.child_by_field_name("function"), source) in names
 
 
 def _block_called(node: Node | None, source: bytes, block: str) -> bool:
     """Whether ``node`` calls ``x._customBlock_<block>``, ``x`` a name."""
     function = node.child_by_field_name("function") if node is not None and node.type == "call_expression" else None
     receiver = function.child_by_field_name("object") if function is not None and function.type == "member_expression" else None
-    return function is not None and receiver is not None and receiver.type == "identifier" and _said(
+    return function is not None and receiver is not None and receiver.type == "identifier" and text_or_blank(
         function.child_by_field_name("property"), source) == f"_customBlock_{block}"
 
 
@@ -137,7 +134,7 @@ def _index(node: Node | None, source: bytes) -> tuple[Node, int] | None:
         return None
     index = node.child_by_field_name("index")
     held = node.child_by_field_name("object")
-    said = _said(index, source)
+    said = text_or_blank(index, source)
     return (held, int(said)) if held is not None and index is not None and index.type == "number" and said.isdigit() else None
 
 
@@ -164,7 +161,7 @@ def _sets_health(statement: Node | None, source: bytes) -> bool:
     if first is None or first.type != "assignment_expression":
         return False
     left, right = first.child_by_field_name("left"), first.child_by_field_name("right")
-    said = _said(left, source)
+    said = text_or_blank(left, source)
     head, _, rest = said.partition(".")
     return rest == "gameAttributes.h.BossHP" and head.isidentifier() and right is not None and right.type == "identifier"
 
@@ -319,9 +316,9 @@ def _maps(root: Node, source: bytes) -> list[tuple[int, int, int]]:
         assigned = member.parent if member is not None else None
         value = assigned.child_by_field_name("right") if assigned is not None and assigned.type == "assignment_expression" else None
         if value is None or assigned is None or assigned.child_by_field_name("left") != member or value.type != "number" \
-                or not _said(value, source).isdigit():
+                or not text_or_blank(value, source).isdigit():
             continue
-        found.append((one.start_byte, value.end_byte, int(_said(value, source))))
+        found.append((one.start_byte, value.end_byte, int(text_or_blank(value, source))))
     return found
 
 
@@ -389,7 +386,7 @@ def _map_test(node: Node | None, source: bytes) -> int | None:
     if node is None or node.type != "binary_expression" or operator(node) != "==":
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-    said = _said(left, source)
+    said = text_or_blank(left, source)
     return int(said) if left is not None and left.type == "number" and said.isdigit() and _attribute(right, source, "CurrentMap") else None
 
 
@@ -422,7 +419,7 @@ def _monster_test(node: Node | None, source: bytes) -> str | None:
     if node is None or node.type != "binary_expression" or operator(node) != "==":
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-    if left is None or left.type != "string" or _said(right, source) != "this._MonsterType":
+    if left is None or left.type != "string" or text_or_blank(right, source) != "this._MonsterType":
         return None
     return str(literal(left, source))
 
@@ -447,10 +444,10 @@ def _delay(body: Node, source: bytes, end: int) -> float | None:
         while test is not None and test.type == "binary_expression" and operator(test) == "&&":
             test = test.child_by_field_name("left")
         if test is None or test.type != "binary_expression" or operator(test) != "<" \
-                or _said(test.child_by_field_name("left"), source) != ".5" \
+                or text_or_blank(test.child_by_field_name("left"), source) != ".5" \
                 or not _called(test.child_by_field_name("right"), source, "c.asNumber"):
             continue
-        found.append((node.start_byte, float(_said(given[0], source))))
+        found.append((node.start_byte, float(text_or_blank(given[0], source))))
     return min(found)[1] if found else None
 
 
@@ -468,7 +465,7 @@ def _round_ends(root: Node, source: bytes) -> int:
         stuff = items[0] if len(items) == 2 else None
         target = stuff.child_by_field_name("left") if stuff is not None and stuff.type == "assignment_expression" else None
         value = stuff.child_by_field_name("right") if stuff is not None else None
-        if target is None or not _said(target, source).endswith("._STUFF[6]") or _said(value, source) != "-1":
+        if target is None or not text_or_blank(target, source).endswith("._STUFF[6]") or text_or_blank(value, source) != "-1":
             continue
         map_at = _map_test(joined.child_by_field_name("left"), source)
         if map_at is not None:
@@ -518,7 +515,7 @@ def _push(one: Node, source: bytes) -> Node | None:
     pushed = member.parent if member is not None else None
     call = pushed.parent if pushed is not None else None
     if pushed is None or call is None or pushed.type != "member_expression" \
-            or _said(pushed.child_by_field_name("property"), source) != "push":
+            or text_or_blank(pushed.child_by_field_name("property"), source) != "push":
         return None
     receiver = member.child_by_field_name("object") if member is not None else None
     return call if receiver is not None and receiver.type == "identifier" else None
@@ -529,9 +526,9 @@ def _push_value(node: Node, source: bytes) -> float | None:
     function = node.child_by_field_name("function") if node.type == "call_expression" else None
     target = function.child_by_field_name("object") if function is not None and function.type == "member_expression" else None
     given = _arguments(node)
-    if target is None or not _said(target, source).endswith("._DummyList3") or len(given) != 1:
+    if target is None or not text_or_blank(target, source).endswith("._DummyList3") or len(given) != 1:
         return None
-    return float(_said(given[0], source)) if given[0].type == "number" else None
+    return float(text_or_blank(given[0], source)) if given[0].type == "number" else None
 
 
 def _statement_of(node: Node) -> Node:
@@ -548,7 +545,7 @@ def _kills(root: Node, source: bytes) -> list[dict[str, Any]]:
         assigned = member.parent if member is not None else None
         value = assigned.child_by_field_name("right") if assigned is not None and assigned.type == "assignment_expression" else None
         if value is None or assigned is None or value.type != "string" or assigned.child_by_field_name("left") != member \
-                or _said(member.child_by_field_name("object") if member is not None else None, source) != "a.engine.gameAttributes.h":
+                or text_or_blank(member.child_by_field_name("object") if member is not None else None, source) != "a.engine.gameAttributes.h":
             continue
         key = str(literal(value, source))
         if _kill_key(key):
@@ -593,7 +590,7 @@ def _counted(one: Node, source: bytes) -> bool:
     member = one.parent
     length = member.parent if member is not None else None
     return length is not None and length.type == "member_expression" \
-        and _said(length.child_by_field_name("property"), source) == "length" \
+        and text_or_blank(length.child_by_field_name("property"), source) == "length" \
         and source[length.end_byte : length.end_byte + 1] == b";"
 
 
@@ -601,7 +598,7 @@ def _rolls_once(one: Node, source: bytes) -> bool:
     """Whether the block named is called with 1 roll: ``GenerateMonsterDrops(1, ...)``."""
     call = one.parent.parent if one.parent is not None else None
     given = _arguments(call)
-    return _block_called(call, source, "GenerateMonsterDrops") and bool(given) and _said(given[0], source) == "1"
+    return _block_called(call, source, "GenerateMonsterDrops") and bool(given) and text_or_blank(given[0], source) == "1"
 
 
 def _spawns(root: Node, source: bytes) -> list[dict[str, Any]]:

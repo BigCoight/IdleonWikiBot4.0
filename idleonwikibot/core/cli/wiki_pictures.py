@@ -67,7 +67,7 @@ def run(args: argparse.Namespace) -> int:
     source = Source.for_version(Version(resolved.label, args.sections_root))
     rows = rows_of(source, unbuilt)
     unbuilt += shared_names.problems(source)
-    built = picture_index.build(rows, game, wiki)
+    built = picture_index.build(rows, game, wiki, titles=source.titles())
     built.problems[:0] = unbuilt
     path = picture_index.write(built, resolved.label, args.exported_root)
     kinds: Counter[str] = Counter()

@@ -1,18 +1,19 @@
-# The six alchemy cauldrons, in the order `AlchemyDescription` lists them.
+# CHECKED BY: `AlchemyBubbleRepo` on every run: the names against the groups of `AlchemyDescription`, and each spelling against a name the `cauldron_names` code fact reads.
 #
-# The section is six groups of bubble rows and names none of them. 3.0 held
-# these as a list in Python, ending with `??` for the sixth. Order is
-# significant -- a cauldron is its group's position -- so append, never insert.
-# From the wiki, except the last, which nothing names.
+# The alchemy groups' names the cauldron screen does not give as the wiki writes them.
+#
+# `AlchemyDescription` is groups of bubble rows and names none of them. The
+# cauldron screen names the first four (the `cauldron_names` code fact:
+# `POWER_CAULDRON`, `QUICC_CAULDRON`, `HIGH-IQ_CAULDRON`, `KAZAM_CAULDRON`),
+# and each is read word by word: `Power Cauldron`. `spellings` is the wiki's
+# spelling where that reading differs from it. `after` names the groups past
+# the cauldrons, which no screen names: the vials and the Liquid Shop. Order is
+# significant -- a group is its position -- so append, never insert.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a
 # regeneration cannot touch what you type here.
 
-names = [
-  "Power Cauldron",
-  "Quicc Cauldron",
-  "High-IQ Cauldron",
-  "Kazam Cauldron",
-  "Vials",
-  "Liquid Shop",
-]
+after = ["Vials", "Liquid Shop"]
+
+[spellings]
+"HIGH-IQ_CAULDRON" = "High-IQ Cauldron"

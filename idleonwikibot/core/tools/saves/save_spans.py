@@ -50,9 +50,9 @@ from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.extract.writes import (
     GENERIC_FUNCTIONS,
     SlotWrite,
-    find_slot_reads,
     find_slot_writes,
 )
+from idleonwikibot.core.naming.collect import spelled_slots
 from idleonwikibot.core.save.evidence import Corpus, load_corpus, shape_of
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.repos.overrides import SaveIndex, save_indexes, save_spans
@@ -171,7 +171,7 @@ def survey(
         anchored.setdefault(comparison.container, []).append(comparison)
     containers = {container for container, _, _ in indirect.spans}
     cut = partitions(
-        indirect.spans, _spelled(tree), _held(corpus, containers)
+        indirect.spans, spelled_slots(tree), _held(corpus, containers)
     )
     tables = _aligned_tables(tree, known)
     written = _writes_by_container(tree, indirect.writes)
@@ -366,15 +366,6 @@ def _writes_by_container(
         found.setdefault(write.container, []).append(write)
     return found
 
-
-def _spelled(tree: Any) -> dict[str, set[int]]:
-    """Which slots of each container the bundle names at a literal index."""
-    found: dict[str, set[int]] = {}
-    for write in find_slot_writes(tree):
-        found.setdefault(write.container, set()).add(write.path[0])
-    for container, path in find_slot_reads(tree):
-        found.setdefault(container, set()).add(path[0])
-    return found
 
 
 def _held(corpus: Corpus | None, containers: set[str]) -> dict[str, int]:

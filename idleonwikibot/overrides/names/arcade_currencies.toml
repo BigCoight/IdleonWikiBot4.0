@@ -1,3 +1,5 @@
+# CHECKED BY: `subjects.arcade` on every run: each counter is one the `arcade_level_currencies` fact reads, its item is in the build, and the evidence item still says the quoted text.
+#
 # The Arcade Shop's currencies past its gold balls, by `OptionsListAccount` counter.
 #
 # WRITTEN BY CODE: no.

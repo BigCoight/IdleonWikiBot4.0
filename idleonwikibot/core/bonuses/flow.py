@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from tree_sitter import Node
 
 from idleonwikibot.core.bonuses.terms import _table_field, _walk
+from idleonwikibot.core.bonuses.vocabulary import FUNCTIONS, LOOPS
 from idleonwikibot.core.extract.code_literals import text_of
 
 
@@ -97,12 +98,6 @@ def _pushes(root: Node, source: bytes, tables: frozenset[str]) -> dict[tuple[int
         for at, value in enumerate(sorted(values, key=lambda one: one.start_byte)):
             out[(value.start_byte, value.end_byte)] = f"DNSM.{field}[{at}]" if numbered else f"DNSM.{field}"
     return out
-
-
-#: What a rule's own code runs inside: past it, nothing is conditional.
-FUNCTIONS = ("function_expression", "function_declaration", "program")
-#: Statements whose body may run any number of times, or none.
-LOOPS = ("for_statement", "for_in_statement", "while_statement", "do_statement")
 
 
 def _branch(node: Node) -> tuple[int, int] | None:

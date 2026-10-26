@@ -1,3 +1,5 @@
+# CHECKED BY: `StatBonusRepo` on every run: a term whose repositories the build cannot build, or that resolves to no row, is reported.
+#
 # What a term of the game's stat formulas reads, by the key the game reads it by.
 #
 # A stat is a formula (stored by the `stat_formulas` fact), and its terms carry

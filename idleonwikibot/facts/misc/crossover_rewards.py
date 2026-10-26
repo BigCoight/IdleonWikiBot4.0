@@ -31,10 +31,10 @@ from idleonwikibot.core.extract.code_literals import (
     literal,
     matches,
     place_of,
-    raised_by,
     text_of,
     unwrapped,
 )
+from idleonwikibot.core.extract.code_reads import raises
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 
@@ -82,7 +82,7 @@ def read_crossover_rewards(root: Node, source: bytes) -> Record:
             {
                 "tier": number,
                 "drops": _drops(consequence, source),
-                "raises": _raises(consequence, source),
+                "raises": raises(consequence, source),
                 "sets": {str(slot): value for slot, value in _sets(consequence, source)},
             }
         )
@@ -110,17 +110,6 @@ def _tier_test(statement: Node, source: bytes) -> tuple[Node, str, Any] | None:
         return None
     return statement, text_of(right, source), literal(left, source)
 
-
-def _raises(node: Node, source: bytes) -> dict[str, float]:
-    """The account slots ``node`` raises by a literal, by slot."""
-    found: dict[str, float] = {}
-    for one in matches(node, "((assignment_expression) @set)"):
-        left, right = one["set"].child_by_field_name("left"), one["set"].child_by_field_name("right")
-        slot = account_slot(left, source) if left is not None else None
-        added = raised_by(right, slot, source) if slot is not None and right is not None else None
-        if slot is not None and added is not None:
-            found[str(slot)] = found.get(str(slot), 0) + added
-    return found
 
 
 def _drops(consequence: Node, source: bytes) -> list[dict[str, Any]]:

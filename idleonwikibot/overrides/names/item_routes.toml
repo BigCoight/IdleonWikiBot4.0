@@ -1,3 +1,5 @@
+# CHECKED BY: `tests/test_item_routes.py`: every repository that names an item carries a verdict and a reason; a repository the build adds with item ids and no verdict is reported.
+#
 # What each repository's item ids mean: a source, a use, or neither.
 #
 # Forty-nine of the exported repositories name an item somewhere, and most of

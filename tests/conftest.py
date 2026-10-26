@@ -396,7 +396,7 @@ def fake_overrides(
 
     Returns:
         The fake ``overrides`` directory, ready to monkeypatch over
-        ``repos.overrides.OVERRIDES_DIR``.
+        ``repos.overrides.loader.OVERRIDES_DIR``.
     """
     from idleonwikibot.repos import overrides as table
 

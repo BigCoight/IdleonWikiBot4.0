@@ -1,3 +1,5 @@
+# NOT CHECKABLE: what a bare number in a formula refers to is a person's reading of the code; the lookup reads the named table from the build.
+#
 # What the bare numbers in the game's formulas refer to.
 #
 # The compiled logic is full of calls like `GetTalentNumber(1, 26)` and

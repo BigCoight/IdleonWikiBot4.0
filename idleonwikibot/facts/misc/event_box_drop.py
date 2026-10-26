@@ -34,10 +34,10 @@ from idleonwikibot.core.extract.code_literals import (
     literal,
     matches,
     place_of,
-    raised_by,
     text_of,
     unwrapped,
 )
+from idleonwikibot.core.extract.code_reads import raises
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.models.base import Model
 
@@ -270,17 +270,6 @@ def _level(test: Node, source: bytes) -> Any:
     return literal(left, source) if '"Lv0")[0]' in text_of(right, source) else None
 
 
-def _raises(node: Node, source: bytes) -> dict[str, float]:
-    """The account slots ``node`` raises by a literal, by slot."""
-    found: dict[str, float] = {}
-    for one in matches(node, "((assignment_expression) @set)"):
-        left, right = one["set"].child_by_field_name("left"), one["set"].child_by_field_name("right")
-        slot = account_slot(left, source) if left is not None else None
-        added = raised_by(right, slot, source) if slot is not None and right is not None else None
-        if slot is not None and added is not None:
-            found[str(slot)] = found.get(str(slot), 0) + added
-    return found
-
 
 def _after_drop(drop: Node, source: bytes) -> dict[str, Any]:
     """What the dropping arm does beside the drop: slots raised, and what the cap day adds."""
@@ -300,9 +289,9 @@ def _after_drop(drop: Node, source: bytes) -> dict[str, Any]:
             left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
             slot = account_slot(right, source) if right is not None else None
             if left is not None and unwrapped(left).type == "number" and slot is not None:
-                at_cap = {"slot": slot, "at": literal(left, source), "raises": _raises(tests[1], source)}
+                at_cap = {"slot": slot, "at": literal(left, source), "raises": raises(tests[1], source)}
                 continue
-        for key, added in _raises(one, source).items():
+        for key, added in raises(one, source).items():
             on_drop[key] = on_drop.get(key, 0) + added
     return {"on_drop": on_drop, "at_cap": at_cap}
 

@@ -27,6 +27,7 @@ from typing import Any
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.world_titles import world_name, world_title
 from idleonwikibot.models.item.anvil_produce import AnvilProduce
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
 from idleonwikibot.models.types import spaced
@@ -99,15 +100,6 @@ def _tabs(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-#: The Tasks page of each world, by the game's world number from 0.
-WORLDS = ("Blunder Hills", "Yum Yum Desert", "Frostbite Tundra", "Hyperion Nebula", "Smolderin' Plateau",
-          "Spirited Valley", "Shimmerfin Deep")
-
-
-def _world(number: int) -> str:
-    return WORLDS[number] if 0 <= number < len(WORLDS) else f"World {number + 1}"
-
-
 def unlocked_by(one: dict[str, Any]) -> str:
     """One way a recipe is unlocked, as wikitext that says what it is (a monster's
     drop is listed apart, linked only where its page exists)."""
@@ -116,10 +108,10 @@ def unlocked_by(one: dict[str, Any]) -> str:
         return (f"Drop table: {{{{Tooltip|{', '.join(one['monsters'])}|[[{one['name']}]]|nocolor=true|"
                 "nospace=1}}")
     if kind == "TaskUnlock":
-        return f"[[Tasks/Unlocks|{_world(one['world'])} Task Unlocks]]"
+        return f"[[Tasks/Unlocks|{world_name(one['world'] + 1)} Task Unlocks]]"
     if kind == "MeritShop":
-        world = _world(one["world"])
-        return f"[[Tasks/{world}#Merit_Shop|{world} Merit Shop]] (purchase {int(one['order'])})"
+        world = int(one["world"]) + 1
+        return f"[[Tasks/{world_title(world)}#Merit_Shop|{world_name(world)} Merit Shop]] (purchase {int(one['order'])})"
     if kind == "Quest":
         return f"Quest: [[{one['npc']}#{one['quest']}|{one['quest']}]]"
     if kind == "Item":

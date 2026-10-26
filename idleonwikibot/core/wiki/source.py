@@ -16,14 +16,16 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.core.wiki import name_rules
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load, placeholder_names, wiki_names
+from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
@@ -74,6 +76,7 @@ class Source:
     _recipes: dict[int, list[str]] = field(default_factory=dict)
     _quests: dict[str, tuple[str, str]] | None = None
     _card_sources: frozenset[str] | None = None
+    _titles: dict[str, str] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -88,6 +91,14 @@ class Source:
         """
         built: T = self.loader.get(repo_class)
         return built
+
+    def titles(self) -> dict[str, str]:
+        """``namespace:id`` to the wiki's title where it is not the game's name (``core.wiki.name_rules``)."""
+        if self._titles is None:
+            names = self.repo(DisplayNameRepo)
+            monsters = (str(row.display_name) for key, row in names.items() if key.startswith(f"{NameSource.MONSTER.value}:"))
+            self._titles = name_rules.titles(self.repo(ItemDetailRepo).as_list, monsters)
+        return self._titles
 
     def named(self, source: NameSource, internal: str) -> str:
         """What the wiki calls one id: the game's name, then the wiki's change.
@@ -104,7 +115,7 @@ class Source:
             person can look up, and it is visible as wrong on the page, which an
             invented name would not be.
         """
-        instead = wiki_names().get(f"{source.value}:{internal}")
+        instead = self.titles().get(f"{source.value}:{internal}")
         if instead:
             return instead
         found = self.repo(DisplayNameRepo).resolved(source, internal)

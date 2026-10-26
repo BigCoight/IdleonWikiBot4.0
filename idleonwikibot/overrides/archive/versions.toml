@@ -1,3 +1,5 @@
+# NOT CHECKABLE: the game ships no build label; a bundle is identified by its own SHA-256, which `archive capture` computes.
+#
 # What each archived bundle is called, keyed by the hash that identifies it.
 #
 # The game reads its version number from the server, so nothing in the bundle

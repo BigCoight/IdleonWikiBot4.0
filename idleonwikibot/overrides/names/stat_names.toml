@@ -1,3 +1,5 @@
+# CHECKED BY: `StatBonusRepo` on every run: a named rule that is not a stat of the build, or a store rule not read, is reported.
+#
 # What a player calls each stat the game computes.
 #
 # A stat is a rule of the game's code -- `SkillStats.MiningEfficiency` -- in

@@ -132,7 +132,7 @@ class TestTheShippedFile:
         # Two rules for one family means the folder a picture lands in depends on
         # file order -- an answer that is right until somebody re-saves the file.
         monkeypatch.setattr(
-            overrides,
+            overrides.layout,
             "load",
             lambda _name: {
                 "group": [

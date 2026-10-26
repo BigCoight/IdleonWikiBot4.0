@@ -16,12 +16,14 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import remembered
 from idleonwikibot.core.logic.canonical import Canon, canonical
 from idleonwikibot.core.logic.canonical import unquoted as string_value
+from idleonwikibot.facts.shapes.links import read_on
 
 #: Node types that are a function's whole body.
 FUNCTIONS = frozenset({
@@ -176,3 +178,8 @@ def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
 def canonical_of(node: Node) -> Canon:
     """``node``'s canonical tree, built once per facts pass."""
     return remembered(("canonical", node.start_byte, node.end_byte), lambda: canonical(node))
+
+
+def read_wanted(wanted: tuple[str, dict[str, Any]], node: Node | Canon) -> dict[str, Any] | None:
+    """The holes of a ``(pattern, holes)`` pair read on ``node``'s canonical tree, or None."""
+    return read_on(wanted[0], node if isinstance(node, Canon) else canonical_of(node), wanted[1])

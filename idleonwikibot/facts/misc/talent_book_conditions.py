@@ -26,10 +26,14 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
-from idleonwikibot.core.logic.canonical import Canon
-from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.anchors import (
+    Literal,
+    Name,
+    canonical_of,
+    occurrences,
+    read_wanted,
+)
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
-from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.base import Model
 
 BOOK = "TalentBook1"
@@ -48,15 +52,11 @@ ISLAND = ("$island == $_._GenINFO[1]", {"island": COUNT})
 GUARD = ("$chance > random.randomFloat()", {"chance": NUMBER})
 
 
-def _on(wanted: tuple[str, dict[str, Any]], node: Node | Canon) -> dict[str, Any] | None:
-    """The holes of ``wanted`` read on ``node``'s canonical tree, or None."""
-    return read_on(wanted[0], node if isinstance(node, Canon) else canonical_of(node), wanted[1])
-
 
 def _found(wanted: tuple[str, dict[str, Any]], node: Node, hole: str) -> list[Any]:
     """The hole ``hole`` of each part of ``node`` that ``wanted`` matches, in the code's order."""
     return [found[hole] for one in sorted(canonical_of(node).walk(), key=lambda one: one.start)
-            if (found := _on(wanted, one)) is not None]
+            if (found := read_wanted(wanted, one)) is not None]
 
 
 def read_talent_book_conditions(root: Node, source: bytes) -> Record:
@@ -85,7 +85,7 @@ def read_talent_book_conditions(root: Node, source: bytes) -> Record:
             island = _island(node)
             if island is not None:
                 islands.append({"code": text_of(code, source), **island})
-        elif (packed := _on(PACKED, code)) is not None and str(packed["code"]).isdigit():
+        elif (packed := read_wanted(PACKED, code)) is not None and str(packed["code"]).isdigit():
             _kill(node, str(packed["code"]), kills)
     if not chat and not kills and not islands:
         raise FactNotFound("no chat phrase, kill or island hands a talent book over")
@@ -107,7 +107,7 @@ def _enclosing(root: Node, source: bytes, anchor: Literal | Name, kind: str) -> 
 def _chat(node: Node) -> Record | None:
     phrases = sorted(
         (one.start, str(found["phrase"])) for one in canonical_of(nodes.field(node, "condition")).walk()
-        for wanted in PHRASES if (found := _on(wanted, one)) is not None
+        for wanted in PHRASES if (found := read_wanted(wanted, one)) is not None
     )
     if not phrases:
         return None
@@ -115,7 +115,7 @@ def _chat(node: Node) -> Record | None:
     inner = body.named_children[0] if body.type == "statement_block" and body.named_children else body
     if inner.type != "if_statement":
         return None
-    talent = _on(UNLOCKS, unwrapped(nodes.field(inner, "condition")))
+    talent = read_wanted(UNLOCKS, unwrapped(nodes.field(inner, "condition")))
     if talent is None:
         return None
     said = [phrase for _, phrase in phrases]
@@ -127,14 +127,14 @@ def _kill(call: Node, code: str, kills: list[Record]) -> None:
     """Add the book to its kill drop: the ``&&`` chain the even split ends."""
     top: Node = call
     while top.parent is not None and (top.parent.type in ("parenthesized_expression", "ternary_expression") or (
-            top.parent.type == "binary_expression" and _operator(top.parent) == "&&")):
+            top.parent.type == "binary_expression" and nodes.operator(top.parent) == "&&")):
         top = top.parent
-    parts = _conjoined(unwrapped(top))
+    parts = nodes.conjoined(unwrapped(top))
     monsters = [monster for part in parts for monster in _found(MONSTER, part, "monster")]
     if not monsters:
         monsters = _unless(top)
-    merit = next((found for part in parts if (found := _on(MERIT, part)) is not None), None)
-    chance = next((found for part in parts if (found := _on(CHANCE, part)) is not None), None)
+    merit = next((found for part in parts if (found := read_wanted(MERIT, part)) is not None), None)
+    chance = next((found for part in parts if (found := read_wanted(CHANCE, part)) is not None), None)
     if not monsters or merit is None or chance is None:
         return
     drop = {"monsters": monsters, "shop": merit["shop"], "row": merit["row"],
@@ -153,10 +153,10 @@ def _unless(node: Node) -> list[str]:
     child, parent = node, node.parent
     while parent is not None and parent.type in ("parenthesized_expression", "sequence_expression"):
         child, parent = parent, parent.parent
-    if (parent is None or parent.type != "binary_expression" or _operator(parent) != "||"
+    if (parent is None or parent.type != "binary_expression" or nodes.operator(parent) != "||"
             or parent.child_by_field_name("right") != child):
         return []
-    found = [_on(NOT_MONSTER, part) for part in _conjoined(unwrapped(nodes.field(parent, "left")))]
+    found = [read_wanted(NOT_MONSTER, part) for part in nodes.conjoined(unwrapped(nodes.field(parent, "left")))]
     return [str(one["monster"]) for one in found if one] if all(found) else []
 
 
@@ -164,27 +164,18 @@ def _island(call: Node) -> Record | None:
     """The island whose branch holds the call, and the chance guarding it."""
     chance: float | None = None
     parent = call.parent
-    if parent is not None and parent.type == "binary_expression" and _operator(parent) == "&&":
-        guard = _on(GUARD, unwrapped(nodes.field(parent, "left")))
+    if parent is not None and parent.type == "binary_expression" and nodes.operator(parent) == "&&":
+        guard = read_wanted(GUARD, unwrapped(nodes.field(parent, "left")))
         chance = guard["chance"] if guard else None
     child, node = call, call.parent
     while node is not None:
         if node.type == "if_statement" and node.child_by_field_name("consequence") == child:
-            for part in _conjoined(unwrapped(nodes.field(node, "condition"))):
-                if (island := _on(ISLAND, part)) is not None:
+            for part in nodes.conjoined(unwrapped(nodes.field(node, "condition"))):
+                if (island := read_wanted(ISLAND, part)) is not None:
                     return {"island": island["island"], "chance": chance}
         child, node = node, node.parent
     return None
 
-
-def _conjoined(node: Node) -> list[Node]:
-    if node.type == "binary_expression" and _operator(node) == "&&":
-        return _conjoined(unwrapped(nodes.field(node, "left"))) + _conjoined(unwrapped(nodes.field(node, "right")))
-    return [node]
-
-
-def _operator(node: Node) -> str:
-    return nodes.field(node, "operator").type
 
 
 class TalentBookConditionsRecord(Model):

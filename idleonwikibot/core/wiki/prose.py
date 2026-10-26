@@ -10,12 +10,10 @@ quest's note. Nothing falls back to an older copy: the only prose an older copy
 can supply is prose the wiki no longer has, which is somebody's deletion and not
 a gap to fill in. A thing whose page was not read has no note, and says so.
 
-Titles are not prose and come from `wiki_pages.toml`: a title is the name of the
-page this project asks the wiki for, so it has to be known before anything is
-read rather than found by reading. **That file's equipment sets are read by
-nothing**: the wiki grouped equipment by eye before the game shipped sets of its
-own, and `ItemRepo` now carries the game's, which is the one that can be checked
-against a build.
+Titles are not prose: a title is the name of the page this project asks the wiki
+for, so it has to be known before anything is read rather than found by reading.
+An NPC's title is its name unless `item_tables.toml`'s `[wiki_names]` renames it
+(`npc:D._Coral` is `Dancing Coral`).
 
 **Absent and empty are different answers here**, and the page renders them
 differently, so both are kept: a quest nobody has written a note for gets a
@@ -30,7 +28,8 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.models.types import spaced
+from idleonwikibot.repos.overrides import load, wiki_names
 
 #: What a quest with no entry of its own renders as. A single space rather than
 #: nothing, because that is what says *nobody wrote one*.
@@ -60,18 +59,18 @@ class Prose:
 
 EMPTY = Prose(title="", notes=None, quests={})
 
+#: The namespace of an NPC's line in ``[wiki_names]``.
+NPC = "npc:"
+
 
 @cache
 def _titles() -> dict[str, str]:
-    """The page title each NPC is filed under, where it is not the name.
+    """The page title each NPC is filed under, by the name ``NpcRepo`` keys it by, where it is not the name.
 
     Kept apart from the prose because it is not prose: it is what this project
     asks the wiki for, so it has to be known before a page can be read.
     """
-    return {
-        str(entry["name"]): str(entry.get("title") or entry["name"])
-        for entry in load("wiki_pages").get("npc", [])
-    }
+    return {spaced(key.removeprefix(NPC)): title for key, title in wiki_names().items() if key.startswith(NPC)}
 
 
 @cache

@@ -1,3 +1,5 @@
+# NOT CHECKABLE: a rename of this project's own classes and fields; the archive is read through it, and nothing in the game names them.
+#
 # Repositories and exported fields that were renamed after a capture was stored.
 #
 # The archive keeps each capture's data under the names the code of its day

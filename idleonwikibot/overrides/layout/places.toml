@@ -1,3 +1,5 @@
+# NOT CHECKABLE: the areas, systems and their order are the wiki's grouping; `tests/test_places.py` checks every repository has a place.
+#
 # Where every repository sits: area -> system -> subsystem.
 #
 # A repository declares only its system and subsystem

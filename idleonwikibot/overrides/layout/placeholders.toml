@@ -1,3 +1,5 @@
+# NOT CHECKABLE: that a name marks padding is read from no field of the game; a repository that can tell padding from its own rows decides there (the spelunking chapters' `Filler` bonuses).
+#
 # Names the game ships for rows that are not real content: unfinished upgrades,
 # padding to keep an array a fixed length, error sentinels.
 #

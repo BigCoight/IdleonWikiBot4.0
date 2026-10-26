@@ -86,7 +86,7 @@ def _built(
     fake = fake_overrides(
         tmp_path, copy=("placeholders",), write={"readouts": written}
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
 
     directory = tmp_path / "sections" / "1.21"
@@ -330,7 +330,7 @@ def test_a_version_without_the_section_builds_nothing(
     fake = fake_overrides(
         tmp_path, copy=("placeholders",), write={"readouts": READOUTS}
     )
-    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.loader.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     (tmp_path / "sections" / "1.00").mkdir(parents=True)
     built: Any = TextMarkReadoutRepo.load(Version("1.00", tmp_path / "sections"))

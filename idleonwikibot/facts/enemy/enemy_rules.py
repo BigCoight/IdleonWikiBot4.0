@@ -52,7 +52,13 @@ from idleonwikibot.core.extract.facts import (
 )
 from idleonwikibot.core.extract.nodes import operator
 from idleonwikibot.core.logic.canonical import Canon
-from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
+from idleonwikibot.facts.shapes.anchors import (
+    Literal,
+    Name,
+    canonical_of,
+    occurrences,
+    read_wanted,
+)
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.links import climb, number_of, read_on
 from idleonwikibot.models.enemy.enemy_rules import EnemyRules
@@ -111,12 +117,9 @@ DAMAGE_SCALE = (
 DAMAGE_FLOOR = ("$zero > DNSM.h.MonsterDmgRedux && (DNSM.h.MonsterDmgRedux = 0)", {"zero": NUMBER})
 
 
-def _on(wanted: tuple[str, dict[str, Any]], node: Canon) -> dict[str, Any] | None:
-    return read_on(wanted[0], node, wanted[1])
-
 
 def _first(wanted: tuple[str, dict[str, Any]], nodes: Any) -> dict[str, Any] | None:
-    return next((found for one in nodes if (found := _on(wanted, one)) is not None), None)
+    return next((found for one in nodes if (found := read_wanted(wanted, one)) is not None), None)
 
 
 def _ordered(node: Canon) -> list[Canon]:
@@ -137,7 +140,7 @@ def _crystal(root: Node, source: bytes) -> dict[str, Any]:
         if block is None or read_on(CRYSTAL_NAME[0], canonical_of(spawned), CRYSTAL_NAME[1]) is None:
             continue
         tree = _ordered(canonical_of(block))
-        head = next(((node, named) for node in tree if (named := _on(CRYSTAL, node)) is not None), None)
+        head = next(((node, named) for node in tree if (named := read_wanted(CRYSTAL, node)) is not None), None)
         if head is None:
             continue
         window = [node for node in tree if node.kind == "assign" and head[0].end <= node.start < head[0].end + REWRITE_WITHIN]
@@ -167,7 +170,7 @@ def _player_scaled(root: Node, source: bytes) -> dict[str, Any]:
         seen.add((listed.start_byte, listed.end_byte))
         items = list(canonical_of(listed).children)
         for at in range(2, len(items) - 2):
-            hp, exp = _on(SCALED_HP, items[at]), _on(SCALED_EXP, items[at + 2])
+            hp, exp = read_wanted(SCALED_HP, items[at]), read_wanted(SCALED_EXP, items[at + 2])
             if hp is None or exp is None or read_on(DEFINED, items[at - 1], {}) is None \
                     or read_on(DEFINED, items[at + 1], {}) is None:
                 continue
@@ -189,7 +192,7 @@ def _ninja_hats(root: Node, source: bytes) -> dict[str, Any]:
     for one in occurrences(root, source, Name("AddLewtzL")):
         statement = one
         while statement.parent is not None and not (
-                statement.type == "if_statement" and _on(HATS_BONUS, canonical_of(
+                statement.type == "if_statement" and read_wanted(HATS_BONUS, canonical_of(
                     statement.child_by_field_name("condition") or statement)) is not None):
             statement = statement.parent
         if statement.type != "if_statement" or (statement.start_byte, statement.end_byte) in seen:
@@ -197,7 +200,7 @@ def _ninja_hats(root: Node, source: bytes) -> dict[str, Any]:
         seen.add((statement.start_byte, statement.end_byte))
         tree = canonical_of(statement)
         nodes = _ordered(tree)
-        bonus = _on(HATS_BONUS, tree.children[0])
+        bonus = read_wanted(HATS_BONUS, tree.children[0])
         loop = next((node for node in nodes if node.kind == "for"), None)
         count = _first(HATS_LOOP, loop.children) if loop is not None else None
         owned, item, chance, listed = (_first(wanted, nodes) for wanted in (HATS_OWNED, HATS_ITEM, HATS_CHANCE, HATS_LIST))
@@ -237,7 +240,7 @@ def _code_drops(root: Node, source: bytes) -> list[dict[str, Any]]:
         if either is None or either.type != "binary_expression" or operator(either) != "||" \
                 or test is None or test.type != "binary_expression" or operator(test) != "&&":
             continue
-        found = _on(UNLESS_HELD, canonical_of(test))
+        found = read_wanted(UNLESS_HELD, canonical_of(test))
         if found is not None:
             unless_held.append(found)
     drops: list[dict[str, Any]] = [
@@ -259,7 +262,7 @@ def _code_drops(root: Node, source: bytes) -> list[dict[str, Any]]:
             continue
         tree = canonical_of(statement)
         for node in _ordered(tree.children[1]):
-            fought = _on(MEETING, node) if node.kind == "ternary" else None
+            fought = read_wanted(MEETING, node) if node.kind == "ternary" else None
             handed = _first(HANDED, _ordered(node.children[1])) if fought is not None else None
             if fought is not None and handed is not None:
                 meeting.append({"monster": npc, "item": handed["item"], "quantity": handed["quantity"], "chance": 1.0,

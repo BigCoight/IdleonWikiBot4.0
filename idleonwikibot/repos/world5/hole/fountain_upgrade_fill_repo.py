@@ -29,6 +29,11 @@ STATE = player_states({
     "Fount_DuckChance": "the fountain's duck chance",
 })
 
+def upgrade_key(fill: FountainUpgradeFill) -> tuple[int, int]:
+    """The upgrade ``fill`` fills, as `FountainUpgradeRepo` keys it: its water (the row's ``group``) and index."""
+    return int(fill.water), int(fill.index)
+
+
 class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
     """One row per Fountain upgrade the screen fills ``$`` for, keyed ``water:index``.
 

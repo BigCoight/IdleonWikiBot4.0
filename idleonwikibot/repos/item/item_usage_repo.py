@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.facts.world2.cauldron_names import CAULDRON_NAMES, CauldronNamesRecord
 from idleonwikibot.models.common.component import Component
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.use_kind import UseKind
@@ -12,10 +13,13 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.places import Place
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
-from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
+from idleonwikibot.repos.world2.alchemy_bubble_repo import (
+    VIALS,
+    AlchemyBubbleRepo,
+    cauldron_names,
+)
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.construction_building_repo import ConstructionBuildingRepo
@@ -27,14 +31,14 @@ from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 
 
-def _vials_cauldron() -> str:
-    """What `overrides/tables/cauldrons.toml` calls the vials' group.
+def _vials_cauldron(drawn: CauldronNamesRecord | None) -> str:
+    """What `AlchemyBubbleRepo` calls the vials' group, named as it names every group.
 
-    Read rather than spelled out here. The name is a wiki decision recorded in
-    that file and `AlchemyBubbleRepo` already says which group it is; a second spelling
-    kept here is how the skip quietly stops skipping when somebody renames it.
+    Read rather than spelled out here: a second spelling kept here is how the skip
+    quietly stops skipping when the name changes. `AlchemyBubbleRepo` reports what the
+    naming finds wrong, so it is not reported twice.
     """
-    names = [str(one) for one in load("cauldrons")["names"]]
+    names = cauldron_names(drawn.names if drawn is not None else {}, lambda _said: None)
     return names[VIALS] if len(names) > VIALS else ""
 
 
@@ -151,7 +155,7 @@ class ItemUsageRepo(Repository[ItemUses]):
         for the same item and the same brew. Every one of the 86 was a
         duplicate.
         """
-        skip = _vials_cauldron()
+        skip = _vials_cauldron(self.fact(CAULDRON_NAMES))
         for bubble in self.bubbles.as_list:
             if bubble.cauldron == skip:
                 continue

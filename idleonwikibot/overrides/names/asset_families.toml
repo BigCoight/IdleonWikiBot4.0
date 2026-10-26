@@ -1,3 +1,5 @@
+# CHECKED BY: `naming`: each run rebuilds every route from the build's code and reports an entry another route contradicts as contested; the loader refuses an entry without a verdict.
+#
 # Which table an asset family's trailing number counts through.
 #
 # WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an

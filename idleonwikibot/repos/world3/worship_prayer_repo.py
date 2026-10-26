@@ -2,22 +2,15 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world3.worship_prayer import WorshipPrayer
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.places import Place
 
-#: Which Wave Arena a prayer unlocks in. The row gives an index, not a name, and
-#: the names are not in the section. Kept here rather than in an override
-#: because it is positional, not editorial: adding a
-#: zone means the game added one, and the index would already have moved.
-ZONES = (
-    "Goblin Gorefest",
-    "Wakawaka War",
-    "Acorn Assault",
-    "Frosty Firefight",
-    "Clash of Cans",
-    "FILLER",
-)
+#: The `RANDOlist` entry naming the Wave Arenas a prayer unlocks in: the row gives
+#: an index into it (`overrides/tables/randolist.toml` names the entry).
+ZONES = "td_areas"
 
 #: The two columns the row does not hand straight to the model. Every other
 #: column is declared on `WorshipPrayer` itself, so this is the whole of what is left.
@@ -28,17 +21,20 @@ class WorshipPrayerRepo(Repository[WorshipPrayer]):
     sections = ("PrayerInfo",)
     place = Place("Worship", "Prayers")
 
+    areas: RandoListRepo
+
     def build(self) -> None:
+        zones = [spaced(one) for one in self.areas.elements(ZONES)]
         for index, row in enumerate(self.section()):
             try:
                 zone = int(row[ZONE])
             except (ValueError, IndexError) as error:
                 self.version.problem(f"PrayerInfo row {index}: {error}")
                 continue
-            if not 0 <= zone < len(ZONES):
+            if not 0 <= zone < len(zones):
                 self.version.problem(
                     f"PrayerInfo row {index}: unlock zone {zone} is outside the "
-                    f"{len(ZONES)} zones known here."
+                    f"{len(zones)} zones RANDOlist's {ZONES} names."
                 )
                 continue
             try:
@@ -46,7 +42,7 @@ class WorshipPrayerRepo(Repository[WorshipPrayer]):
                     row,
                     # The soul is the zone's, one-indexed as an item name.
                     soul=f"Soul{zone + 1}",
-                    unlock_zone=ZONES[zone],
+                    unlock_zone=zones[zone],
                     # Max level arrived in 1.50; older rows are nine wide.
                     max_level=row[MAX_LEVEL] if len(row) > MAX_LEVEL else -1,
                 )

@@ -45,10 +45,11 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
 )
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.nodes import operator
 from idleonwikibot.core.extract.rolls import RollReader, tested_statements
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.roll_leaf import RollLeaf
-from idleonwikibot.facts.shapes.anchors import canonical_of
+from idleonwikibot.facts.shapes.anchors import canonical_of, read_wanted
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.links import read_on
 from idleonwikibot.models.base import Model
@@ -146,7 +147,7 @@ def _branch(statements: list[Node], source: bytes, trigger: str) -> tuple[int, i
     or all the statements where none tests it."""
     tests = sorted(
         (one for statement in statements for one in _walk(statement)
-         if one.type == "binary_expression" and _operator(one) == "=="
+         if one.type == "binary_expression" and operator(one) == "=="
          and _text(one.child_by_field_name("right"), source) == TRIGGER),
         key=lambda one: one.start_byte,
     )
@@ -167,10 +168,6 @@ def _walk(node: Node) -> list[Node]:
     return found
 
 
-def _operator(node: Node) -> str:
-    operator = node.child_by_field_name("operator")
-    return operator.type if operator is not None else ""
-
 
 def _text(node: Node | None, source: bytes) -> str:
     return text_of(node, source) if node is not None else ""
@@ -181,12 +178,9 @@ def _said(node: Node | None, source: bytes) -> str | None:
     return str(literal(node, source)) if node is not None and node.type == "string" else None
 
 
-def _on(wanted: tuple[str, dict[str, Any]], node: Canon) -> dict[str, Any] | None:
-    return read_on(wanted[0], node, wanted[1])
-
 
 def _first(wanted: tuple[str, dict[str, Any]], nodes: list[Canon]) -> dict[str, Any] | None:
-    return next((found for one in nodes if (found := _on(wanted, one)) is not None), None)
+    return next((found for one in nodes if (found := read_wanted(wanted, one)) is not None), None)
 
 
 def _rare(inside: list[Canon]) -> dict[str, Any] | None:
@@ -194,17 +188,17 @@ def _rare(inside: list[Canon]) -> dict[str, Any] | None:
     on the flag or 1 in M, and in it an ``if`` on the hits that adds to the
     count and names the prize."""
     for every_if in (one for one in inside if one.kind == "if" and len(one.children) == 3):
-        every = _on(EVERY, every_if.children[0])
+        every = read_wanted(EVERY, every_if.children[0])
         flag = _first(FLAG, sorted(every_if.children[1].walk(), key=lambda one: one.start)) if every else None
         if every is None or flag is None:
             continue
         for picked_if in (one for one in inside if one.kind == "if" and one.start >= every_if.end):
-            one_in = _on(ONE_IN, picked_if.children[0])
+            one_in = read_wanted(ONE_IN, picked_if.children[0])
             if one_in is None or one_in["flag"] != flag["flag"]:
                 continue
             held = sorted(picked_if.walk(), key=lambda one: one.start)
             for hits_if in (one for one in held if one.kind == "if"):
-                hits = _on(HITS, hits_if.children[0])
+                hits = read_wanted(HITS, hits_if.children[0])
                 body = sorted(hits_if.children[1].walk(), key=lambda one: one.start) if hits else []
                 adds, prize = _first(ADDS, body), _first(PRIZE, body)
                 if hits is None or adds is None or prize is None:

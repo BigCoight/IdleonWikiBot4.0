@@ -1,3 +1,5 @@
+# CHECKED BY: `ColosseumRepo` on every run: the names against the rows of `ColosseumInfo` and `ColosseumWaves`.
+#
 # The six colosseums, in the order `ColosseumInfo` and `ColosseumWaves` list them.
 #
 # Neither section carries a name. 3.0 held these in `helpers/Constants.py` as
