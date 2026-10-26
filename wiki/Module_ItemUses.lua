@@ -7,13 +7,11 @@
 -- p.store  emits one ItemUsesStore per row. Data:ItemUses calls this.
 -- p.count  how many use rows the data holds. For checking a run landed.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:ItemUses/data.json')
 local p = {}
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 local FIELDS = { 'item', 'ordering', 'kind', 'key', 'repository', 'quantity' }
 

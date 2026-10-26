@@ -11,13 +11,11 @@
 --          per step. Data:ItemRecipe calls this.
 -- p.count  how many recipes and steps the data holds.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:ItemRecipe/data.json')
 local p = {}
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 local RECIPE_FIELDS = { 'item', 'levelRequired', 'expGiven', 'craftNumber', 'tab' }
 local STEP_FIELDS = { 'recipe', 'ordering', 'indent', 'item', 'quantity' }

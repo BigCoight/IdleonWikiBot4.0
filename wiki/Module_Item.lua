@@ -8,6 +8,7 @@
 --          is what fills the ItemData Cargo table.
 -- p.count  how many items the data holds. For checking a run landed.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:Item/data.json')
 local p = {}
 
@@ -15,10 +16,7 @@ local p = {}
 -- kind does not have is written as nothing rather than guessed at. A zero is
 -- NOT absent: a helmet with 0 weapon power has 0 weapon power, and only a card
 -- has no such field at all.
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 -- The parameters ItemDataStore takes, in the order it declares them. Named
 -- once so the call below cannot drift from the template by a typo in one arm.

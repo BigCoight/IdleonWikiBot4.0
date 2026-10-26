@@ -155,8 +155,8 @@ layout.chips = {
             id = 'effect',
             field = 'text',
             fill = {
-                ['{'] = { kind = 'number', field = 'value', format = '%.10g' },
-                ['}'] = { kind = 'number', field = 'value', format = '%.10g', scale = 0.01, offset = 1 },
+                ['{'] = { kind = 'number', field = 'value' },
+                ['}'] = { kind = 'number', field = 'value', scale = 0.01, offset = 1 },
                 ['#'] = '',
             },
             under = { { kind = 'plain', noted = { note = 'after' } } },

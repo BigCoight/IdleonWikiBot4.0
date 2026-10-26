@@ -50,9 +50,7 @@ function p.seeds(frame)
             { id = 'crops', head = 'Available Crops Amount' }, { id = 'note', head = 'Notes' } }, rows = rows })
 end
 
-local function figure(value)
-    return string.format('%.10g', value)
-end
+local figure = T.figure
 
 -- A land rank upgrade's bonus: its value per level, or a curve reaching
 -- curveMost times its value; the repository's curve where the data gives it.
@@ -164,10 +162,6 @@ local DAY_MARKET = 8
 local function inMarket(market, at)
     if market == 'night' then return at > DAY_MARKET end
     return at <= DAY_MARKET
-end
-
-local function figure(value)
-    return string.format('%.10g', value)
 end
 
 -- An upgrade's text with its per-level amount: { is the amount, } a multiplier
@@ -283,9 +277,8 @@ function p.organicLabels(frame)
     local one = T.values('Farming', 'organic') or {}
     if not one.bonus then return '' end
     return frame:preprocess('An Organic Label put on an Exotic Market upgrade multiplies its bonus by {{Numdisplay|' ..
-        string.format('%.10g', one.bonus) .. '}}x and the levels each purchase gives it by {{Numdisplay|' ..
-        string.format('%.10g', one.levels) .. '}}x, rounded up. Each label held can be put on one upgrade.')
+        figure(one.bonus) .. '}}x and the levels each purchase gives it by {{Numdisplay|' ..
+        figure(one.levels) .. '}}x, rounded up. Each label held can be put on one upgrade.')
 end
-
 
 return p

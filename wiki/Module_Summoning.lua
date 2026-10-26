@@ -73,8 +73,8 @@ function p.battles(frame)
         local one = battle(at)
         local values = {
             Name = one.name, Enemy = one.enemy, BonusID = string.format('%.0f', one.bonus),
-            BonusQty = string.format('%.10g', one.bonusQty), Essence = shown.name,
-            Difficulty = one.difficulty and string.format('%.10g', one.difficulty) or '',
+            BonusQty = T.figure(one.bonusQty), Essence = shown.name,
+            Difficulty = one.difficulty and T.figure(one.difficulty) or '',
         }
         local note = reads.get(name, one.name) or {}
         local args, call = {}, { '{{SummoningBattle/Row' }
@@ -128,7 +128,7 @@ function p.upgrades(frame)
                     ['}'] = one.discount and ('100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))') or nil }),
                 -- An upgrade with one level is bought once: its increment is never used.
                 cost = costs(one, "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
-                    ("<br>'''Increment:''' " .. string.format('%.10g', one.costExponent) .. 'x'))),
+                    ("<br>'''Increment:''' " .. T.figure(one.costExponent) .. 'x'))),
                 max = one.maxLevel and T.amount(one.maxLevel) or '&mdash;',
             } }
         end

@@ -38,7 +38,7 @@ layout.summary = {
             field = 'needs',
             empty = 'None',
             align = 'center',
-            ['then'] = { { kind = 'number', field = 'needs_level', before = ', Level ', format = '%.10g' } },
+            ['then'] = { { kind = 'number', field = 'needs_level', before = ', Level ' } },
         },
     },
 }
@@ -85,9 +85,7 @@ layout.giftbox = {
 local p = T.subject('Guilds', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local function figure(value)
-    return value and string.format('%.10g', value) or ''
-end
+local figure = T.figure
 
 -- The box's parameters, in the order the calls write them. A TableNote argument
 -- named after one replaces it.

@@ -8,13 +8,11 @@
 --           that is what fills the QuestData table.
 -- p.count   how many quests the data holds, for a page that wants to say.
 
+local V = require('Module:Values')
 local data = mw.loadJsonData('Module:Quest/data.json')
 local p = {}
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = V.asText
 
 function p.store(frame)
     -- `expandTemplate` passes each value as it is: a reward's `{{ItemDisplay}}`

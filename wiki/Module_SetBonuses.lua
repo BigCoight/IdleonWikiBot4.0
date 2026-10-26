@@ -23,8 +23,8 @@ layout.sets = {
             field = 'text',
             role = 'long',
             fill = {
-                ['{'] = { kind = 'number', field = 'bonus', format = '%.10g' },
-                ['}'] = { kind = 'number', field = 'bonus', format = '%.10g', scale = 0.01, offset = 1 },
+                ['{'] = { kind = 'number', field = 'bonus' },
+                ['}'] = { kind = 'number', field = 'bonus', scale = 0.01, offset = 1 },
                 ['#'] = '',
             },
         },

@@ -52,10 +52,7 @@ function p.costs(requirement, name, most)
 end
 
 --- A number as a reader writes it, whole where it is whole.
-local function figure(value)
-    if value == nil then return '' end
-    return string.format('%.10g', value)
-end
+local figure = T.figure
 
 -- The mark the game leaves where a number goes. `+{% Base HP` is the sentence
 -- and the columns beside it are the numbers, so the mark comes out.

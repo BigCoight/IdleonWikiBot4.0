@@ -169,7 +169,7 @@ local function route(one)
     local rolls = tonumber(one.Rolls)
     local said = 'via ' .. table_name
     if rolls ~= nil and rolls ~= 1 then
-        said = said .. ', ' .. string.format('%.10g', rolls) .. ' rolls'
+        said = said .. ', ' .. T.figure(rolls) .. ' rolls'
     end
     return waits .. " <small>''(" .. said .. ")''</small>"
 end
@@ -298,11 +298,11 @@ local function joined(dropped)
                 names[#names + 1] = one.SharedTable
                 local rolls = tonumber(one.Rolls)
                 tips[#tips + 1] = one.SharedTable ..
-                    ((rolls and rolls ~= 1) and (', ' .. string.format('%.10g', rolls) .. ' rolls') or '') ..
+                    ((rolls and rolls ~= 1) and (', ' .. T.figure(rolls) .. ' rolls') or '') ..
                     ': ' .. string.format('%.4g', chance * 100) .. '%' ..
                     (amount ~= '' and (', ' .. amount .. ' each') or '')
             end
-            row.Chance = string.format('%.10g', 1 - miss)
+            row.Chance = T.figure(1 - miss)
             row.Quantity = table.concat(amounts, ' / ')
             row.Tables = names
             row.TablesTip = table.concat(tips, '; ')
@@ -662,10 +662,10 @@ function p.bulk(wanted)
         end
         rate[one.internal] = {
             chance = span(chances, function(v)
-                return '{{Chancedisplay|' .. string.format('%.10g', v) .. '}}'
+                return '{{Chancedisplay|' .. T.figure(v) .. '}}'
             end),
             quantity = span(amounts, function(v)
-                return string.format('%.10g', v)
+                return T.figure(v)
             end),
         }
         -- Obtainable means a source a reader can be shown. A row the game

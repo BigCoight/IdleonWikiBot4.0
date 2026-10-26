@@ -47,7 +47,6 @@ layout.upgrades = {
                     field = 'max_bonus',
                     before = '+',
                     after = { field = 'max_after' },
-                    format = '%.10g',
                 },
             },
         },

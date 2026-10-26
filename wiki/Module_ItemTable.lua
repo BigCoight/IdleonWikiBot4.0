@@ -91,9 +91,7 @@ local NOT_AN_ITEM = 'NothingERROR'
 -- How many items one list may hold.
 local MOST = '500'
 
-local function blank(value)
-    return value == nil or value == '' or value == '0'
-end
+local blank = T.blank
 
 --- Which columns have anything to show, in the order `COLUMNS` gives them.
 --

@@ -44,9 +44,7 @@ local LIQUIDS = { 'Water Droplets', 'Liquid Nitrogen', 'Trench Seawater', 'Toxic
 local PARAMS = { 'number', 'name', 'bonus', 'material1', 'icon1', 'spice1', 'material2', 'matType', 'baseCost',
     'x1', 'x2', 'func', 'notes' }
 
-local function figure(value)
-    return value and string.format('%.10g', value) or ''
-end
+local figure = T.figure
 
 -- The territory a spice is foraged from, by the spice's number (territory i
 -- forages spice i): its name is the wiki's, on Breeding's notes page.
@@ -121,7 +119,7 @@ function p.shop(frame)
             rows[#rows + 1] = { key = key, cells = {
                 image = SHOP_FILES[one.index + 1] and ('[[File:' .. SHOP_FILES[one.index + 1] .. '.png|link=]]') or '',
                 name = T.name(one.name), text = T.text(one.text),
-                cost = table.concat(costs, '<br>') .. '<br>×' .. string.format('%.10g', one.growth) .. ' each purchase',
+                cost = table.concat(costs, '<br>') .. '<br>×' .. figure(one.growth) .. ' each purchase',
             } }
         end
     end
@@ -209,7 +207,7 @@ end
 -- x1 × level ÷ (x2 + level), approaching x1.
 local function growth(func, x1, x2)
     if func == 'decay' then
-        return '{' .. string.format('%.10g', x1) .. ' × level ÷ (' .. string.format('%.10g', x2) .. ' + level)}'
+        return '{' .. figure(x1) .. ' × level ÷ (' .. figure(x2) .. ' + level)}'
     end
     return T.perLevel(x1)
 end
@@ -268,7 +266,7 @@ function p.sigils(frame)
         local costs, bonuses = {}, {}
         for at, cost in ipairs(one.costs) do
             costs[#costs + 1] = SIGIL_LEVELS[at] .. ': ' .. T.amount(cost)
-            bonuses[#bonuses + 1] = string.format('%.10g', one.bonuses[at])
+            bonuses[#bonuses + 1] = figure(one.bonuses[at])
         end
         rows[#rows + 1] = { key = name, cells = {
             name = '{{Icons|' .. name .. ' Alchemy Sigil|text=' .. name .. '}}',
@@ -537,6 +535,5 @@ function p.chart(frame)
     return T.draw(frame, { name = 'chart', caption = frame.args.caption or (wanted .. ' bubbles by level'),
         class = 'wikitable', rows = rows, columns = columns })
 end
-
 
 return p

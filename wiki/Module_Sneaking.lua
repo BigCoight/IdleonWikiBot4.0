@@ -233,7 +233,7 @@ function p.upgrades(frame)
                 return T.costs({ formula = one.costFormula, unit = 'x Jade Coin', today = today,
                     note = 'Before discounts.' })
             end)("'''Base Cost:''' " .. T.amount(one.costBase) .. "<br>'''Increment:''' " ..
-                string.format('%.10g', one.costExponent) .. 'x'),
+                T.figure(one.costExponent) .. 'x'),
         } }
     end
     flush()
@@ -256,7 +256,7 @@ local function unlocks(one)
         lines[#lines + 1] = 'Adds to the Jewel Spinner: ' .. mw.text.listToText(names)
     end
     if one.msaPerTenWaves then
-        lines[#lines + 1] = 'The MSA bonus: +' .. string.format('%.10g', one.msaPerTenWaves) .. '% per 10 total waves'
+        lines[#lines + 1] = 'The MSA bonus: +' .. T.figure(one.msaPerTenWaves) .. '% per 10 total waves'
             .. (one.msaWavesFrom and (' past ' .. one.msaWavesFrom) or '')
     end
     if #lines == 0 then return '' end
@@ -335,7 +335,7 @@ end
 -- A charm's bonus from level 0 to its limit (the game's ItemStat).
 local function charmRange(one)
     if not one.low then return nil end
-    return '{' .. string.format('%.10g', one.low) .. ' to ' .. string.format('%.10g', one.high) .. ' by level}'
+    return '{' .. T.figure(one.low) .. ' to ' .. T.figure(one.high) .. ' by level}'
 end
 
 function p.charms(frame)
@@ -371,7 +371,7 @@ local function gem(one)
     if one.curve then
         bonus, multi = PerLevel.text(one.curve), PerLevel.text(one.curve, 'multi')
     else
-        local low, high = string.format('%.10g', one.base), string.format('%.10g', one.base + one.scale)
+        local low, high = T.figure(one.base), T.figure(one.base + one.scale)
         bonus = '{' .. low .. ' to ' .. high .. ' by gems collected}'
         multi = '(1 + ' .. bonus .. ' ÷ 100)'
     end
@@ -411,8 +411,8 @@ end
 -- multiplier (1 + value / 100), { the value, # nothing.
 local function pristine(one)
     return T.text(one.text, {
-        ['}'] = string.format('%.10g', 1 + one.value / 100),
-        ['{'] = string.format('%.10g', one.value),
+        ['}'] = T.figure(1 + one.value / 100),
+        ['{'] = T.figure(one.value),
         ['#'] = '',
     })
 end
@@ -430,7 +430,7 @@ function p.symbols(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Sneaking', 'symbols')) do
         rows[#rows + 1] = { key = one.name, cells = {
-            item = icon(one.name), bonus = string.format('%.10g', one.chance) .. 'x Base Chance',
+            item = icon(one.name), bonus = T.figure(one.chance) .. 'x Base Chance',
         } }
     end
     return T.draw(frame, { name = 'symbols', notes = reader(),

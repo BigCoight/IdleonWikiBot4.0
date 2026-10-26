@@ -22,10 +22,7 @@ local p = T.subject('RoyalArmory', {})
 local RESOURCES = {
 }
 
-local function value(one)
-    if one == nil then return '' end
-    return tostring(one)
-end
+local value = T.asText
 
 function p.store(frame)
     -- `expandTemplate` passes each value as it is, and one call per row keeps

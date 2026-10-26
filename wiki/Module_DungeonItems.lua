@@ -35,7 +35,7 @@ layout.items = {
         {
             kind = 'text',
             field = 'increment',
-            fill = { ['{'] = { kind = 'number', field = 'per_level', format = '%.10g' } },
+            fill = { ['{'] = { kind = 'number', field = 'per_level' } },
         },
         { kind = 'plain', field = 'rarity' },
         { kind = 'number', id = 'maxlvl', field = 'max_level', format = '%.0f' },
