@@ -24,7 +24,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from idleonwikibot.paths import MAIN_CHECKOUT
+from idleonwikibot.paths import MAIN_CHECKOUT, REPO_ROOT
 
 #: The folders of one build's export a compare covers: the repositories, their
 #: lists and the data pages.
@@ -60,8 +60,8 @@ class Difference:
         return out
 
 
-def resolve(commit: str, checkout: Path = MAIN_CHECKOUT) -> str:
-    """The full hash of ``commit`` (a branch, tag or hash)."""
+def resolve(commit: str, checkout: Path = REPO_ROOT) -> str:
+    """The full hash of ``commit`` (a branch, tag or hash), as the checkout running this names it."""
     return _git(checkout, "rev-parse", "--verify", f"{commit}^{{commit}}").strip()
 
 
@@ -78,6 +78,8 @@ def built(commit: str, version: str, scratch: Path = SCRATCH, facts: bool = Fals
     out = scratch / sha / (f"{version}-facts" if facts else version)
     if (out / "wiki" / "_pages.json").is_file():
         return out
+    for left in (scratch / sha).glob("tree-*"):
+        _discard(left)
     tree = scratch / sha / f"tree-{os.getpid()}"
     _git(MAIN_CHECKOUT, "worktree", "add", "--detach", str(tree), sha)
     try:
@@ -101,6 +103,10 @@ def _discard(tree: Path) -> None:
 
     Only the worktree this module made is touched, so clearing what git does not track is safe there.
     """
+    if not (tree / ".git").exists():
+        shutil.rmtree(tree, ignore_errors=True)
+        return
+    _git(MAIN_CHECKOUT, "worktree", "unlock", str(tree), check=False)
     _git(tree, "checkout", "--", ".")
     _git(tree, "clean", "-fdxq")
     _git(MAIN_CHECKOUT, "worktree", "remove", str(tree))
@@ -154,8 +160,8 @@ def _run(tree: Path, *command: str) -> None:
         raise RuntimeError(f"{' '.join(command)} exited {done.returncode}:\n{done.stdout[-4000:]}{done.stderr[-4000:]}")
 
 
-def _git(checkout: Path, *command: str) -> str:
+def _git(checkout: Path, *command: str, check: bool = True) -> str:
     done = subprocess.run(["git", "-C", str(checkout), *command], capture_output=True, text=True, check=False)
-    if done.returncode:
+    if done.returncode and check:
         raise RuntimeError(f"git {' '.join(command)}: {done.stderr.strip()}")
     return done.stdout
