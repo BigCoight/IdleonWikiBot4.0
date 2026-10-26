@@ -27,7 +27,7 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
@@ -82,7 +82,7 @@ def tome_rows(source: Source) -> list[dict[str, Any]]:
             }
         )
         if str(one.explanation):
-            rows[-1]["explanation"] = said(one.explanation)
+            rows[-1]["explanation"] = spaced(one.explanation)
         formula = points_formula(int(one.scaling_id), float(one.key_quantity), float(one.total_value))
         if formula is not None:
             rows[-1]["pointsFormula"] = formula
@@ -112,12 +112,6 @@ def points_formula(shape: int, key: float, points: float) -> str | None:
     return check(f"ceil({shares[shape]} * {number(points)})")
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def tome_bonuses(source: Source) -> dict[str, list[dict[str, Any]]]:
     """The Tome's bonuses, in its three groups."""
     rules = source.repo(TomeRulesFacts).by_key.get("tome")
@@ -138,9 +132,9 @@ def tome_bonuses(source: Source) -> dict[str, list[dict[str, Any]]]:
     keys = [one.bubble for one in rules.bonuses if one.bubble]
     bubbles = source.repo(AlchemyBubbleRepo).as_list
     chosen = [b for key in keys for b in bubbles if b.bonus_key == key]
-    chosen += [b for b in bubbles if b not in chosen and TOME_POINTS in said(b.description)]
+    chosen += [b for b in bubbles if b not in chosen and TOME_POINTS in spaced(b.description)]
     shown = [{
-        "name": said(b.name), "cauldron": b.cauldron, "number": b.index + 1, "text": said(b.description),
+        "name": spaced(b.name), "cauldron": b.cauldron, "number": b.index + 1, "text": spaced(b.description),
         "curve": b.scaling.func if b.scaling else None,
         "x1": b.scaling.x1 if b.scaling else None, "x2": b.scaling.x2 if b.scaling else None,
     } for b in chosen]

@@ -29,7 +29,7 @@ from idleonwikibot.core.wiki.cost_formula import at, floored_below, number
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.statue import Statue
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
@@ -46,18 +46,12 @@ from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
 FLOORED_BELOW = 1e6
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def _statues(source: Source) -> list[dict[str, Any]]:
     return [
         {
             "index": one.index,
             "name": one.name,
-            "text": said(one.description),
+            "text": spaced(one.description),
             "curve": _multiplier(float(one.base_bonus), float(one.bonus_per_level)),
             "restoreItem": source.item_name(one.restore_item),
             "restoreChance": one.restore_chance,
@@ -97,8 +91,8 @@ def _orblets(source: Source) -> list[dict[str, Any]]:
         priced = orblets.part(one, OrbletMarketPriceRepo)
         levels = [float(price) for price in priced.prices] if priced else []
         row: dict[str, Any] = {
-            "name": said(one.name),
-            "text": said(one.description),
+            "name": spaced(one.name),
+            "text": spaced(one.description),
             "perLevel": one.bonus_per_level,
             "maxLevel": one.max_level,
             "firstCost": levels[0] if levels else None,
@@ -112,9 +106,9 @@ def _orblets(source: Source) -> list[dict[str, Any]]:
                     "price": glorified.price,
                     "shownPrice": glorified.shown_price,
                     "chance": glorified.chance,
-                    "offer": said(glorified.offer),
-                    "glorified": said(glorified.glorified),
-                    "noOutpost": said(glorified.no_outpost),
+                    "offer": spaced(glorified.offer),
+                    "glorified": spaced(glorified.glorified),
+                    "noOutpost": spaced(glorified.no_outpost),
                 },
                 "firstCost": None, "costToMax": None, "costFormula": None,
             })
@@ -162,7 +156,7 @@ def _outposts(source: Source) -> list[dict[str, Any]]:
         if not one.world_reached or (place is not None and is_placeholder(str(place.name))):
             continue
         out.append({
-            "map": said(place.name) if place and str(place.name) else one.map,
+            "map": spaced(place.name) if place and str(place.name) else one.map,
             "world": place.world if place else None,
             "kills": one.kills,
         })

@@ -21,6 +21,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
@@ -30,11 +31,6 @@ from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonu
 
 #: The first challenge the game draws as a nightmare, counted from 1.
 NIGHTMARES = 37
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    return str(text).replace("_", " ")
 
 
 class Equinox(Subject):
@@ -70,7 +66,7 @@ class Equinox(Subject):
             return None
         bits = self.source.repo(GamingSuperbit).as_list
         index = one.max_super_bit[0]
-        return said(bits[index].name) if index < len(bits) else None
+        return spaced(bits[index].name) if index < len(bits) else None
 
     def max_super_bit_levels(self, one: Any) -> int | None:
         return one.max_super_bit[1] if one.max_super_bit else None
@@ -81,12 +77,12 @@ class Equinox(Subject):
             return None
         found = [bonus for bonus in self.source.repo(SummoningWinBonusRepo).as_list
                  if int(bonus.index) == one.max_win_bonus]
-        return said(found[0].description) if found else None
+        return spaced(found[0].description) if found else None
 
     def challenges(self) -> list[dict[str, Any]]:
         """Every challenge with its place in the game's list, from 1, and the talent whose levels its
         cloud opens (`TalentBookRepo`'s ``dream <n>`` route), where one does."""
-        talents = {book.reference: said(one.name) for one in self.source.repo(TalentBookRepo).as_list
+        talents = {book.reference: spaced(one.name) for one in self.source.repo(TalentBookRepo).as_list
                    for book in one.books if str(book.reference).startswith("dream ")}
         return [{"number": at, "challenge": one.challenge, "reward": one.reward, "talent": talents.get(f"dream {at}")}
                 for at, one in enumerate(self.source.repo(EquinoxChallengeRepo).as_list, 1)]

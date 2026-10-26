@@ -30,7 +30,7 @@ from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
@@ -38,12 +38,6 @@ from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
 from idleonwikibot.subjects.research import UNUSED_SQUARE
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def _dollar(fill: LegendTalentFill | None) -> dict[str, Any]:
@@ -74,7 +68,7 @@ def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     if grid is None:
         return {}
     squares = {int(one.square): one for one in source.repo(ResearchGridBonusRepo).as_list}
-    drawn = sorted(number for number, one in squares.items() if said(one.name) != UNUSED_SQUARE)
+    drawn = sorted(number for number, one in squares.items() if spaced(one.name) != UNUSED_SQUARE)
     rows = grid.size // grid.width
     out: dict[int, dict[str, Any]] = {}
     for key, talents in grid.legend_talents.items():
@@ -83,7 +77,7 @@ def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
             continue
         number = int(key)
         most = int(float(square.max_level))
-        raised = {"square": f"{COLUMNS[number % grid.width]}{rows - number // grid.width}", "name": said(square.name),
+        raised = {"square": f"{COLUMNS[number % grid.width]}{rows - number // grid.width}", "name": spaced(square.name),
                   "perLevel": 1, "maxLevel": most, "extra": most,
                   "anchor": f"{GRID_ANCHOR}-{drawn.index(number) + 1}"}
         for at in talents:
@@ -97,7 +91,7 @@ MENAGERIE_UNLOCKS = "Luminous Menagerie#Unlocks"
 
 def _menagerie_unlocks(source: Source) -> dict[int, str]:
     """Each Menagerie unlock's text, by its place in the game's order, as the wiki words it."""
-    return {int(one.position): said(one.text).strip() for one in source.repo(MenagerieUnlockRepo).as_list}
+    return {int(one.position): spaced(one.text).strip() for one in source.repo(MenagerieUnlockRepo).as_list}
 
 
 def _menagerie_extra(source: Source) -> tuple[dict[int, int], str]:
@@ -118,8 +112,8 @@ def _talents(source: Source) -> list[dict[str, Any]]:
     unlocks = _menagerie_unlocks(source)
     return sorted(
         (
-            {"index": index, "position": one.position, "name": said(one.name), "maxLevel": one.max_level,
-             "perLevel": one.bonus_value, "text": said(one.description),
+            {"index": index, "position": one.position, "name": spaced(one.name), "maxLevel": one.max_level,
+             "perLevel": one.bonus_value, "text": spaced(one.description),
              **({"curve": curve("add", per=float(one.bonus_value))} if one.bonus_value is not None else {}),
              **_dollar(fills.get(index)),
              **({"raisedBy": raised[index]} if index in raised else {}),

@@ -24,7 +24,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import MINEHEAD_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
@@ -37,13 +37,6 @@ from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
 from idleonwikibot.repos.world7.minehead_rules_repo import MineheadRulesRepo
 from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
 
 #: The bonuses ``Minehead("Mines_Opp")`` subtracts: Super Bit 66, the
 #: Equinox cloud 41 and Jade Emporium upgrade 45.
@@ -71,10 +64,10 @@ def _opponents(source: Source) -> list[dict[str, Any]]:
         fight = opponents.part(one, MineheadOpponentFightRepo)
         out.append({
             "order": one.position + 1,
-            "name": said(one.name),
-            "ordinal": said(one.ordinal),
-            "title": said(one.title),
-            "bonus": said(one.bonus),
+            "name": spaced(one.name),
+            "ordinal": spaced(one.ordinal),
+            "title": spaced(one.title),
+            "bonus": spaced(one.bonus),
             "amount": one.bonus_amount,
             "hitPoints": fight.hit_points if fight else None,
             "depthCharges": fight.depth_charges if fight else None,
@@ -95,7 +88,7 @@ def _dollar(fill: MineheadUpgradeFill | None) -> dict[str, Any]:
         return {}
     if fill.sentence is not None:
         words = {"dollarWords": fill.words, "dollarUnit": fill.unit} if fill.words is not None else {}
-        return {"text": said(fill.sentence), **words}
+        return {"text": spaced(fill.sentence), **words}
     if fill.words is not None:
         return {"dollarWords": fill.words, "dollarUnit": fill.unit}
     drawn = fitted_curve(fill.curve)
@@ -174,8 +167,8 @@ class Minehead(Subject):
             dollar = "curve" if "dollarCurve" in found else "words" if words else None
             # A most past 998 is no limit a player reaches: no To Max line.
             out.append({
-                "name": said(one.name), "max_level": one.max_level,
-                "text": found.get("text", said(one.description)),
+                "name": spaced(one.name), "max_level": one.max_level,
+                "text": found.get("text", spaced(one.description)),
                 "curve": curve("add", per=float(one.bonus_per_level)),
                 "dollar": dollar, "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
                 "dollar_note": found.get("dollarNote"),

@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, table_ro
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.cost_rule_repo import CostRuleRepo
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
@@ -69,12 +69,6 @@ def cost_formula(source: Source, key: int, cost: float, growth: float) -> str:
     return read.price(source, [t, 0], {**NO_DISCOUNTS, "CustomLists": lists}).formula
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 class Poppy(Subject):
     """Poppy's fish pond upgrades, her Tar Pit's, her bonuses and her Megafish."""
 
@@ -97,7 +91,7 @@ class Poppy(Subject):
         """Every upgrade, the pond's then the Tar Pit's; one without a bonus fills no mark."""
         return [
             {
-                "name": said(one.name), "text": said(one.description), "per_level": one.bonus_per_level or None,
+                "name": spaced(one.name), "text": spaced(one.description), "per_level": one.bonus_per_level or None,
                 "cost_formula": cost_formula(self.source, int(key), float(one.cost), float(one.cost_exponent)),
             }
             for key, one in self.source.repo(PoppyUpgradeRepo).items()

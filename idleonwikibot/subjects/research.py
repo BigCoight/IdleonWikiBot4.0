@@ -26,7 +26,7 @@ from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
@@ -40,13 +40,6 @@ from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifier
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 from idleonwikibot.subjects.shared import without_phrases
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
 
 #: What the grid screen fills from a save: cut to the end of the line.
 GRID_SAVED = ("Total Bonus", "Total Boost", "Total Reduction")
@@ -67,7 +60,7 @@ def grid_text(square: ResearchGridBonus, fills: ResearchGridFills) -> str:
         ValueError: If a ``$`` is left that the game fills from no level.
     """
     number = int(square.square)
-    text = without_phrases(said(square.bonus), GRID_SAVED)
+    text = without_phrases(spaced(square.bonus), GRID_SAVED)
     if "$" in text and str(number) not in fills.dollar_scales:
         raise ValueError(f"grid square {number} fills $ from no level")
     if number == fills.arctis.square:
@@ -85,13 +78,13 @@ def grid(source: Source) -> dict[str, Any]:
     companions = source.repo(CompanionRepo).as_list
     rows: list[dict[str, Any]] = []
     for _key, one in source.repo(ResearchGridBonusRepo).items():
-        if said(one.name) == UNUSED_SQUARE:
+        if spaced(one.name) == UNUSED_SQUARE:
             continue
         number = int(one.square)
         explain = []
         raised = found.legend_talents.get(str(number))
         if raised:
-            explain.append("Talents raised: " + ", ".join(said(talents[at].name) for at in raised) + ".")
+            explain.append("Talents raised: " + ", ".join(spaced(talents[at].name) for at in raised) + ".")
         if number == found.arctis.square:
             companion = companions[found.arctis.companion].display_name
             explain.append(f"With {companion} owned: {found.arctis.owned}")
@@ -99,7 +92,7 @@ def grid(source: Source) -> dict[str, Any]:
         drawn = fitted_curve(one.bonus_curve) if one.bonus_curve is not None else None
         scale = found.dollar_scales.get(str(number)) if "$" in text else None
         rows.append({
-            "square": number, "name": said(one.name), "maxLevel": int(float(one.max_level)),
+            "square": number, "name": spaced(one.name), "maxLevel": int(float(one.max_level)),
             "perLevel": one.bonus_per_level, "text": text,
             **({"curve": drawn} if drawn is not None else {}),
             **({"dollar": curve("add", per=scale)} if scale is not None else {}),
@@ -144,7 +137,7 @@ class Research(Subject):
     def found_on(self, one: Any) -> str | None:
         """The map an observation is found on."""
         maps = self.source.repo(MapNameRepo).as_list
-        return said(maps[int(one.found_on_map)].name) if int(one.found_on_map) < len(maps) else None
+        return spaced(maps[int(one.found_on_map)].name) if int(one.found_on_map) < len(maps) else None
 
     def number(self, one: Any) -> int:
         """A Posty Note's number, from 1, as its picture is named."""

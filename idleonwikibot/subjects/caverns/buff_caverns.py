@@ -18,6 +18,7 @@ from idleonwikibot.facts.misc.game_math import GAME_MATH
 from idleonwikibot.facts.world5.hole.bell_method_odds import BELL_METHOD_ODDS
 from idleonwikibot.facts.world5.hole.gambit_rules import GAMBIT_RULES
 from idleonwikibot.facts.world5.hole.harp_rules import HARP_RULES
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.rule_text import level_formula
@@ -34,7 +35,7 @@ from idleonwikibot.repos.world5.hole.jar_collectible_page_repo import (
 from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
 from idleonwikibot.repos.world5.hole.lamp_wish_cost_facts import LampWishCostFacts
 from idleonwikibot.repos.world5.hole.lamp_wish_repo import LampWishRepo, wish_values
-from idleonwikibot.subjects.caverns.values import game, number, said
+from idleonwikibot.subjects.caverns.values import game, number
 
 
 def harp_rows(source: Source) -> dict[str, Any]:
@@ -51,8 +52,8 @@ def harp_rows(source: Source) -> dict[str, Any]:
         per_level = number(one.level_bonus_per_level)
         strings.append({
             "string": one.index,
-            "strum": said(game(one.strum_effect)),
-            "bonus": said(game(one.level_bonus)),
+            "strum": spaced(game(one.strum_effect)),
+            "bonus": spaced(game(one.level_bonus)),
             "perLevel": per_level,
             "made": per_level != 0,
         })
@@ -85,13 +86,13 @@ def lamp_rows(source: Source) -> list[dict[str, Any]]:
         curved = at in (0, 2)
         rows.append({
             "wish": at,
-            "name": said(wish.name),
+            "name": str(wish.name),
             "unlock": None if at == 0 else 1 + 2 * (at - 1) + (at - 1) ** 2,
             "base": number(wish.base_cost) if made and not curved else None,
             "perLevel": number(wish.cost_increment) if made and not curved else None,
             "made": made,
             "values": by_wish.get(at, []),
-            "description": said(wish.desc),
+            "description": str(wish.desc),
             **_wish_fills(wish),
             **(_wish_cost(costs.get(str(at)), wish.base_cost, wish.cost_increment) if made else {}),
         })
@@ -141,7 +142,7 @@ def jar_rows(source: Source) -> dict[str, Any]:
     jars = [
         {
             "jar": one.index,
-            "bonus": said(game(one.description)),
+            "bonus": spaced(game(one.description)),
             "cost": None if one.index == 0 else round(50 * one.index**1.5 * 4.8 ** (one.index - 1)),
         }
         for one in source.repo(JarTypeRepo).as_list
@@ -150,9 +151,9 @@ def jar_rows(source: Source) -> dict[str, Any]:
     collectibles = [
         {
             "collectible": one.index,
-            "name": said(game(one.name)),
+            "name": spaced(game(one.name)),
             "value": number(one.bonus_per_level),
-            "bonus": said(game(one.description)),
+            "bonus": spaced(game(one.description)),
             **({"page": page.page} if (page := jar_collectibles.part(one, JarCollectiblePageRepo)) is not None else {}),
         }
         for one in jar_collectibles.as_list
@@ -205,8 +206,8 @@ def gambit_rows(source: Source) -> list[dict[str, Any]]:
             "points": math.ceil(need),
             "value": number(one.value),
             "grows": one.grows_with_points,
-            "text": said(game(one.description)),
-            "note": "" if one.note is None else said(game(one.note)),
+            "text": spaced(game(one.description)),
+            "note": "" if one.note is None else spaced(game(one.note)),
             "atPoints": check(folded(level_formula(bonus.expression, terms, bonus.inputs, (one.index, 0),
                                                    helpers=helpers))),
         })
@@ -216,7 +217,7 @@ def gambit_rows(source: Source) -> list[dict[str, Any]]:
 def bell_action_rows(source: Source) -> list[dict[str, Any]]:
     """The Bell's four actions, in the game's order: name and what it does."""
     return [
-        {"action": one.index, "name": said(game(one.name)), "text": said(game(one.description))}
+        {"action": one.index, "name": spaced(game(one.name)), "text": spaced(game(one.description))}
         for _key, one in sorted(source.repo(BellActionRepo).items(), key=lambda item: item[1].index)
     ]
 
@@ -224,14 +225,14 @@ def bell_action_rows(source: Source) -> list[dict[str, Any]]:
 def bell_method_rows(source: Source) -> list[dict[str, Any]]:
     """The Bell's improvement methods and each one's base cost."""
     return [
-        {"method": one.index, "text": said(game(one.description)), "baseCost": number(one.base_cost)}
+        {"method": one.index, "text": spaced(game(one.description)), "baseCost": number(one.base_cost)}
         for one in source.repo(BellMethodRepo).as_list
     ]
 
 
 def bell_bonus_rows(source: Source) -> list[dict[str, Any]]:
     """The bonuses a ring of the Bell can raise, in the game's order, and what a level of each gives."""
-    return [{"bonus": one.index, "text": said(game(one.description)), "perLevel": number(one.value)}
+    return [{"bonus": one.index, "text": spaced(game(one.description)), "perLevel": number(one.value)}
             for one in source.repo(BellBonusRepo).as_list]
 
 

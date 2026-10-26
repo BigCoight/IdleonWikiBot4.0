@@ -22,7 +22,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.facts.world7.table_rules import SUMMONING_COSTS
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
@@ -50,12 +50,6 @@ def cost_formula(source: Source, key: int, cost: float, growth: float) -> str:
     return COST.price(source, [key, 0], {**NO_DISCOUNTS, "CustomLists": lists}).formula
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 class Orion(Subject):
     """Orion's feather upgrades, the bonuses he grants and his Megafeathers."""
 
@@ -81,7 +75,7 @@ class Orion(Subject):
             at = int(key)
             restart = f"{{{float(fills.restart_base):.10g}^(resets + 1)}}" if fills and fills.restart_base else None
             out.append({
-                "name": said(one.name), "text": said(one.description), "unlock": one.unlock,
+                "name": spaced(one.name), "text": spaced(one.description), "unlock": one.unlock,
                 "fill_per_level": fills.per_level[at] if fills and at < len(fills.per_level) else None,
                 "discount_per_level": fills.discount_per_level if fills else None,
                 "restart": restart,

@@ -31,7 +31,7 @@ from idleonwikibot.facts.world7.clam_value_rules import CLAM_VALUE_RULES
 from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.facts.world7.scurge_kill import SCURGE_KILL
 from idleonwikibot.facts.world7.table_rules import CLAMWORKS_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.clamworks_fill import ClamworksFill
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.published import published
@@ -45,13 +45,6 @@ from idleonwikibot.repos.world7.clamworks_upgrade_repo import (
     PER_LEVEL,
 )
 from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
 
 #: The save slots the rules read: the promotion reached, and the Pearl upgrade at ``t``'s level at ``LEVELS + t``.
 PROMOTION, LEVELS = "OptionsListAccount[464]", 455
@@ -118,7 +111,7 @@ class Clamworks(Subject):
         """Each promotion's bonus; past the game's last row, the class EXP multiplier each further one raises."""
         rule = self.source.repo(published(CLAMWORKS_CLASS_EXP)).row()
         rows: list[dict[str, Any]] = [
-            {"level": one.index + 1, "text": said(one.bonus)}
+            {"level": one.index + 1, "text": spaced(one.bonus)}
             for _key, one in self.source.repo(ClamworksPromotionRepo).items()
         ]
         if rule is None:
@@ -144,7 +137,7 @@ class Clamworks(Subject):
             multi_text = multikill_text(values, at, amount)
             multikill = multi_text is not None
             out.append({
-                "name": said(one.name) if one.name else "", "text": said(one.description),
+                "name": spaced(one.name) if one.name else "", "text": spaced(one.description),
                 "per_level": curve("add", per=amount),
                 "multi_kind": "text" if multikill else "curve",
                 "multi_text": multi_text,
@@ -167,7 +160,7 @@ class Clamworks(Subject):
             note = fill_note(fill.shows) if fill is not None else None
             out.append({
                 **({"dollar_note": note} if note else {}),
-                "name": said(one.name) if one.name else "", "text": said(one.description),
+                "name": spaced(one.name) if one.name else "", "text": spaced(one.description),
                 "per_level": curve("add", per=amount),
                 "dollar_curve": dollar if isinstance(dollar, dict) else None,
                 "dollar_text": dollar if isinstance(dollar, str) else None,
@@ -186,8 +179,8 @@ class Clamworks(Subject):
         if formula is None or unlock is None:
             return {}
         return {
-            "exp_formula": formula, "unlock_text": said(unlock.text), "unlock_rank": unlock.rank,
-            "monster": said(monster.name) if monster is not None else None,
+            "exp_formula": formula, "unlock_text": spaced(unlock.text), "unlock_rank": unlock.rank,
+            "monster": spaced(monster.name) if monster is not None else None,
         }
 
     def shown_name(self, row: dict[str, Any]) -> str:

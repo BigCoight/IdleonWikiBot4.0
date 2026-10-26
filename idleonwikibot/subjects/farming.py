@@ -47,7 +47,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
 from idleonwikibot.facts.world6.organic_labels import ORGANIC_LABELS
 from idleonwikibot.facts.world7.table_rules import MARKET_COST as MARKET_COST_RULE
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world6.medal_seeds import MedalSeeds
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
@@ -67,13 +67,6 @@ from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
 from idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo import (
     SpelunkingTunnelRepo,
 )
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
 
 #: The name the game gives its unfilled Exotic Market rows.
 EXOTIC_PLACEHOLDER = "NAME_MAGNI"
@@ -127,7 +120,7 @@ def _medal_lore(source: Source) -> dict[str, str | None] | None:
     tunnel = tunnels[found.tunnel]
     boss = next((one for one in source.repo(SpelunkingDiscoveryRepo).as_list
                  if one.tunnel == found.tunnel and one.minimum_depth == tunnel.boss_depth), None)
-    return {"tunnel": said(tunnel.name), "boss": said(boss.name) if boss is not None else None}
+    return {"tunnel": spaced(tunnel.name), "boss": spaced(boss.name) if boss is not None else None}
 
 
 def _levelled(picker: MedalSeeds | None, seed: int) -> bool:
@@ -157,7 +150,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "seeds": [
             {
-                "name": said(one.name),
+                "name": spaced(one.name),
                 "seed": one.seed_id,
                 "crops": one.crop_id_max - one.crop_id_min + 1,
                 # The seed picker checks the Farming level for the first seeds only; the
@@ -171,7 +164,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "crops": [
             {
                 "id": one.crop_id,
-                "seed": said(one.seed),
+                "seed": spaced(one.seed),
                 "place": one.place,
                 "evolve": one.evolve_chance,
                 "seconds": one.grow_seconds,
@@ -182,10 +175,10 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "landRanks": [
             {
                 "index": one.index,
-                "name": said(one.name),
+                "name": spaced(one.name),
                 "rank": one.rank_required,
                 "value": one.value,
-                "text": said(one.description),
+                "text": spaced(one.description),
                 "curveMost": one.curve_most,
                 "curveHalf": one.curve_half,
                 **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
@@ -195,20 +188,20 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "stickers": [
             {
                 "index": one.index,
-                "name": said(one.name),
-                "seed": said(one.seed),
+                "name": spaced(one.name),
+                "seed": spaced(one.seed),
                 "perSticker": one.value_per_sticker,
-                "text": said(one.description),
-                "image": picture(said(one.name)),
+                "text": spaced(one.description),
+                "image": picture(spaced(one.name)),
                 **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
             }
             for _key, one in source.repo(FarmingStickerRepo).items()
         ],
         "eventStickers": [
             {
-                "name": said(one.name),
-                "text": said(one.description),
-                "image": picture(said(one.name)),
+                "name": spaced(one.name),
+                "text": spaced(one.description),
+                "image": picture(spaced(one.name)),
             }
             for one in source.repo(FarmingEventStickerRepo).as_list
         ],
@@ -220,10 +213,10 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
             for position, one in enumerate(source.repo(FarmingMarketUpgradeRepo).as_list)
         ],
         "exotic": [
-            {"index": index, "name": said(one.name), "text": said(one.bonus), "cropId": one.cost_type,
+            {"index": index, "name": spaced(one.name), "text": spaced(one.bonus), "cropId": one.cost_type,
              "curve": exotic_curve(one.bonus_value, one.diminishing == 1)}
             for index, one in enumerate(source.repo(ExoticMarketUpgradeRepo).as_list)
-            if said(one.name) != said(EXOTIC_PLACEHOLDER)
+            if spaced(one.name) != spaced(EXOTIC_PLACEHOLDER)
         ],
     }
 

@@ -26,7 +26,7 @@ from idleonwikibot.core.wiki import star_charts, world_maps
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
@@ -41,12 +41,6 @@ PLACEHOLDERS = frozenset({"Unused", "fillername"})
 PICTURE = (811, 433)
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ").strip()
-
-
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Every named map, and its node on the world map."""
     per_world = maps_per_world()
@@ -57,7 +51,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     }
     areas: list[dict[str, Any]] = []
     for one in source.repo(MapRepo).as_list:
-        name = said(one.name)
+        name = spaced(one.name).strip()
         if not name or name == one.internal_name or name in PLACEHOLDERS or one.internal_name == "Z":
             continue
         index = int(one.id)

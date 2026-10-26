@@ -27,7 +27,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
@@ -40,12 +40,6 @@ from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 
 #: ``card_value`` of a monster with no card.
 NO_CARD = -1
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ").strip()
 
 
 def _enemies(source: Source) -> list[dict[str, Any]]:
@@ -73,7 +67,7 @@ def _frog_parts(source: Source) -> list[dict[str, Any]]:
         item = items.get(str(one.item))
         out.append({
             "part": one.part, "item": source.item_name(str(one.item)),
-            "description": said(getattr(item, "description", "") or ""),
+            "description": spaced(getattr(item, "description", "") or "").strip(),
             "source": source.enemy_name(str(one.source)),
             "summons": source.enemy_name(str(one.summons)) if one.summons else None,
             "chance": one.percent / 100 if one.percent is not None else None,
@@ -85,12 +79,12 @@ def _payload(source: Source) -> dict[str, Any]:
     return {
         "enemies": _enemies(source),
         "rooms": [
-            {"room": one.index, "text": said(one.description),
+            {"room": one.index, "text": spaced(one.description).strip(),
              "pass": one.pass_score, "wazam": one.wazam_score}
             for one in source.repo(DungeonRoomRepo).as_list
         ],
         "jobs": [
-            {"job": one.index, "text": said(one.description), "required": one.required_amount}
+            {"job": one.index, "text": spaced(one.description).strip(), "required": one.required_amount}
             for one in source.repo(DungeonJobRepo).as_list
         ],
         "frogParts": _frog_parts(source),

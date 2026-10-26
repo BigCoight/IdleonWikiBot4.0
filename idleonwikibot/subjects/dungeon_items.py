@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import DUNGEON_ITEM_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.dungeons.dungeon_item_repo import (
     RARITIES,
     RARITY,
@@ -39,24 +39,18 @@ def cost_formula(source: Source, key: str, rarity: int) -> str:
     return COST.price(source, [key], {"CustomMaps": {"h": {"DungItems": {"h": {key: {RARITY: rarity}}}}}}).formula
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def _items(source: Source) -> list[dict[str, Any]]:
     return [
         {
-            "name": said(one.name),
+            "name": spaced(one.name),
             "rarity": str(one.rarity),
-            "text": said(one.description),
-            "levelText": said(one.level_text),
+            "text": spaced(one.description),
+            "levelText": spaced(one.level_text),
             "base": one.base_value,
             "perLevel": one.increment,
             "maxLevel": one.max_level,
             "costFormula": cost_formula(source, str(position), RARITIES.index(str(one.rarity))),
-            "achievement": said(one.unlock_achievement) if one.unlock_achievement else None,
+            "achievement": spaced(one.unlock_achievement) if one.unlock_achievement else None,
             "world": one.unlock_world,
         }
         for position, one in enumerate(source.repo(DungeonItemRepo).as_list)

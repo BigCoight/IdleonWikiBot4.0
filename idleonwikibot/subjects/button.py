@@ -20,7 +20,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
 from idleonwikibot.repos.world7.button_task_repo import ButtonTaskRepo
@@ -30,15 +30,9 @@ from idleonwikibot.repos.world7.button_task_repo import ButtonTaskRepo
 GLYPHS = re.compile(r"[　-鿿]")
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def label(text: object) -> str:
     """A bonus's panel name on one line: glyphs dropped, each ``@`` a space."""
-    return " ".join(GLYPHS.sub("", said(text)).replace("@", " ").split())
+    return " ".join(GLYPHS.sub("", spaced(text)).replace("@", " ").split())
 
 
 def shown(value: float) -> float:
@@ -47,7 +41,7 @@ def shown(value: float) -> float:
 
 
 def _tasks(source: Source) -> list[dict[str, Any]]:
-    return [{"text": said(one.description)} for one in source.repo(ButtonTaskRepo).as_list]
+    return [{"text": spaced(one.description)} for one in source.repo(ButtonTaskRepo).as_list]
 
 
 def _bonuses(source: Source) -> list[dict[str, Any]]:

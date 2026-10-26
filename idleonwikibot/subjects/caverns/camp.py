@@ -11,12 +11,13 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world5.measurement_rules import MeasurementRulesRecord
 from idleonwikibot.facts.world7.table_rules import MEASUREMENT_COST
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world5.hole.measurement_rules_facts import ONLY as MEASURES
 from idleonwikibot.repos.world5.hole.measurement_rules_facts import MeasurementRulesFacts
 from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
-from idleonwikibot.subjects.caverns.values import UNMADE, game, number, said
+from idleonwikibot.subjects.caverns.values import UNMADE, game, number
 
 #: Studies whose bonus is not the level times the value (``StudyBolaiaBonuses``):
 #: Bravery's is ``min(32, 12 + level * value)``, Justice's ``50 + level * value``.
@@ -32,9 +33,9 @@ def measurement_rows(source: Source) -> list[dict[str, Any]]:
     return [
         {
             "position": one.index,
-            "bonus": said(game(one.description)),
+            "bonus": spaced(game(one.description)),
             "statIndex": one.stat_index,
-            "stat": said(game(one.stat)),
+            "stat": spaced(game(one.stat)),
             "currency": one.cost_resource,
             "costFormula": measurement_cost_formula(source, int(one.index)),
             **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
@@ -78,8 +79,8 @@ def study_rows(source: Source) -> list[dict[str, Any]]:
             continue
         row: dict[str, Any] = {
             "cavern": one.index,
-            "name": said(game(one.cavern)),
-            "bonus": said(game(one.description)),
+            "name": spaced(game(one.cavern)),
+            "bonus": spaced(game(one.description)),
             "perLevel": number(one.bonus_per_level),
         }
         if one.index in STUDY_BASE:

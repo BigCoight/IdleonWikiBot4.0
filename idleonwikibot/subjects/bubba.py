@@ -24,19 +24,13 @@ from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import BUBBA_COST
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.bubba_upgrade import BubbaUpgrade
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
 from idleonwikibot.repos.world7.bubba_fills_repo import BubbaFillsRepo
 from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
 from idleonwikibot.repos.world7.bubba_megaflesh_repo import BubbaMegafleshRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def fills(source: Source) -> dict[str, object] | None:
@@ -113,7 +107,7 @@ class Bubba(Subject):
         for at, (name, one) in enumerate(self.source.repo(BubbaUpgradeRepo).items()):
             row: dict[str, Any] = {
                 "index": at, "name": name, "bonus": one.bonus, "max_level": one.max_level,
-                "effect": _without(said(one.description), lambda line: "~" not in line),
+                "effect": _without(spaced(one.description), lambda line: "~" not in line),
                 "cost_formula": cost_formula(self.source, at, one), "dollar": None, "pats": None,
                 "happiness_most": None, "happiness_half": None,
             }
@@ -135,11 +129,11 @@ class Bubba(Subject):
         return int(one["index"] if isinstance(one, dict) else one.index) + 1
 
     def shown_name(self, one: Any) -> str:
-        return shown_name(said(one.name))
+        return shown_name(spaced(one.name))
 
     def shown_description(self, one: Any) -> str:
         """The Megaflesh's text without the line reporting the player's current bonus."""
-        return _without(said(one.description), lambda line: not line.strip().lower().startswith("current bonus"))
+        return _without(spaced(one.description), lambda line: not line.strip().lower().startswith("current bonus"))
 
     def megaflesh_fill(self, one: Any) -> str | None:
         return MEGAFLESH_FILLS.get(int(one.index))

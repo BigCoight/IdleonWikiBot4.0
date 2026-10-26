@@ -35,7 +35,7 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
 from idleonwikibot.repos.world4.cooking_mastery_repo import CookingMasteryRepo
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
@@ -45,13 +45,6 @@ from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_recipe_repo import CookingRecipeRepo
 from idleonwikibot.repos.world4.cooking_ribbon_repo import CookingRibbonRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
 
 #: A meal's level-up from level ``L``, with no reductions: the game's
 #: ``CookingMenuMealCosts``, the same for every meal.
@@ -74,8 +67,8 @@ def _meal_levels(source: Source) -> list[dict[str, Any]]:
 
 def _meals(source: Source) -> list[dict[str, Any]]:
     return [
-        {"name": said(one.name), "text": said(one.bonus_text), "per_level": one.bonus_qty,
-         "flavour": said(one.description)}
+        {"name": spaced(one.name), "text": spaced(one.bonus_text), "per_level": one.bonus_qty,
+         "flavour": spaced(one.description)}
         for one in source.repo(CookingMealRepo).as_list
     ]
 
@@ -178,7 +171,7 @@ class Cooking(Subject):
             for name, found in zip(COMBOS, (one.best_luck, one.best_fire, one.earliest), strict=True):
                 row[f"{name}_fire"] = found.fire if found else None
                 row[f"{name}_chance"] = found.chance if found else None
-                row[f"{name}_spices"] = [{"fight": said(spices[index].fight)} for index in found.spices] if found else []
+                row[f"{name}_spices"] = [{"fight": spaced(spices[index].fight)} for index in found.spices] if found else []
             out.append(row)
         return out
 
@@ -211,7 +204,7 @@ class Cooking(Subject):
         for one in self.source.repo(CookingKitchenFacts).as_list:
             row: dict[str, Any] = {"kitchen": one.kitchen, "order": one.kitchen + 1, "coin_cost": one.coin_cost}
             for name, index in (("speed", one.speed_spice), ("fire", one.fire_spice), ("luck", one.luck_spice)):
-                row[f"{name}_fight"] = said(spices[index].fight) if index < len(spices) else None
+                row[f"{name}_fight"] = spaced(spices[index].fight) if index < len(spices) else None
                 row[f"{name}_fallback"] = f"Spice {index + 1}"
             out.append(row)
         return out

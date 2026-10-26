@@ -39,7 +39,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
     MENAGERIE_MAX_LEVELS,
     SHINY_RULE,
 )
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
@@ -58,34 +58,28 @@ from idleonwikibot.repos.world7.menagerie_unlock_repo import MenagerieUnlockRepo
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
 
 
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def _payload(source: Source) -> dict[str, Any]:
     """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
     monsters = source.repo(MonsterRepo)
 
     def monster(key: str) -> str:
         one = monsters.get(key)
-        return said(one.name) if one is not None else key
+        return spaced(one.name) if one is not None else key
 
     return {
         "genes": [
             {
-                "name": said(one.name),
+                "name": spaced(one.name),
                 "type": one.ability_type.name,
                 "cooldown": one.ability_cooldown,
-                "fighting": said(one.description),
-                "secondary": said(one.combat_description),
+                "fighting": spaced(one.description),
+                "secondary": spaced(one.combat_description),
             }
             for _key, one in source.repo(BreedingGeneRepo).items()
         ],
         "territories": [
             {
-                "group": said(one.battle_name),
+                "group": spaced(one.battle_name),
                 "forage": one.trek_req,
                 "enemies": [
                     {"name": monster(enemy.id), "health": enemy.health}
@@ -95,7 +89,7 @@ def _payload(source: Source) -> dict[str, Any]:
             for _key, one in source.repo(BreedingTerritoryFightRepo).items()
         ],
         "arena": [
-            {"rank": one.rank, "text": said(one.description), "round": one.round, "crucible": one.crucible}
+            {"rank": one.rank, "text": spaced(one.description), "round": one.round, "crucible": one.crucible}
             for one in source.repo(BreedingArenaBonusRepo).as_list
         ],
         "mobs": mobs(source),
@@ -207,7 +201,7 @@ class Breeding(Subject):
         """Every battle but the game's placeholder (``BRuh``), which the two
         territory tables leave out; the ``territories`` list Module:Alchemy reads
         by position keeps it."""
-        placeholders = {said(one.battle_name) for one in self.source.repo(BreedingTerritoryFightRepo).as_list
+        placeholders = {spaced(one.battle_name) for one in self.source.repo(BreedingTerritoryFightRepo).as_list
                         if one.placeholder}
         return [one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"])}
                 for one in _payload(self.source)["territories"] if one["group"] not in placeholders]

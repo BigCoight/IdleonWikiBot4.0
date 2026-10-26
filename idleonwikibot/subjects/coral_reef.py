@@ -46,7 +46,7 @@ from idleonwikibot.facts.world7.menagerie_max_levels import (
     MENAGERIE_MAX_LEVELS,
 )
 from idleonwikibot.facts.world7.singularity_rules import SINGULARITY_RULES
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
@@ -69,12 +69,6 @@ ANEMONE, PILLAR = 2, 3
 
 #: A coral the game has not written yet: one word and an ellipsis (``Orange...``).
 PLACEHOLDER = re.compile(r"^\w+\.\.\.$")
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def _kid_curve(bonus: Any) -> dict[str, Any] | None:
@@ -117,7 +111,7 @@ def _corals(source: Source) -> list[dict[str, Any]]:
     raised = unlocks.rules.get(CORAL_RULE) if unlocks is not None else None
     out = []
     for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
-        text = said(one.desc)
+        text = spaced(one.desc)
         if PLACEHOLDER.match(text):
             continue
         row: dict[str, Any] = {
@@ -133,7 +127,7 @@ def _corals(source: Source) -> list[dict[str, Any]]:
         }
         if at == PILLAR:
             unlocks = [u for u in source.repo(SneakingUpgradeRepo).as_list if u.coral_level_required]
-            row["levels"] = [{"level": u.coral_level_required, "upgrade": said(u.name)}
+            row["levels"] = [{"level": u.coral_level_required, "upgrade": spaced(u.name)}
                              for u in sorted(unlocks, key=lambda u: u.coral_level_required or 0)]
         if at == ANEMONE:
             bonuses = source.repo(TomeEpilogueBonusRepo).as_list[: int(one.max_level)]
@@ -147,7 +141,7 @@ def _fish(source: Source) -> list[dict[str, Any]]:
     maps = source.repo(MapNameRepo).as_list
     return sorted(
         ({"index": one.index, "pow": one.pow_mantissa * 10 ** one.pow_exponent, "mapId": one.map_id,
-          "place": said(maps[int(one.map_id)].name) if int(one.map_id) < len(maps) else None}
+          "place": spaced(maps[int(one.map_id)].name) if int(one.map_id) < len(maps) else None}
          for _key, one in source.repo(CoralReefFishRepo).items()),
         key=lambda fish: fish["pow"],
     )
@@ -156,7 +150,7 @@ def _fish(source: Source) -> list[dict[str, Any]]:
 def _kid(source: Source) -> list[dict[str, Any]]:
     rules = source.repo(published(CORAL_RULES)).row()
     return [
-        _with_cost({"index": one.index, "text": said(one.description), **kid_rules(rules, one.index),
+        _with_cost({"index": one.index, "text": spaced(one.description), **kid_rules(rules, one.index),
                     **_swapped(source, one.index, str(one.description))})
         for _key, one in source.repo(CoralKidUpgradeRepo).items()
     ]
@@ -173,17 +167,17 @@ def _swapped(source: Source, index: int, text: str) -> dict[str, Any]:
     if phrase not in text:
         return {}
     owner = companions[swap.companion]
-    return {"withCompanion": said(owner.display_name or owner.id),
-            "textWithCompanion": said(text.replace(phrase, replacement))}
+    return {"withCompanion": spaced(owner.display_name or owner.id),
+            "textWithCompanion": spaced(text.replace(phrase, replacement))}
 
 
 def _dancing(source: Source) -> list[dict[str, Any]]:
     rules = source.repo(published(CORAL_RULES)).row()
     return [
-        {"index": one.index, "cost": one.cost, "text": said(one.bonus),
+        {"index": one.index, "cost": one.cost, "text": spaced(one.bonus),
          "perLevel": one.bonus_per_level, "curve": curve("add", per=one.bonus_per_level),
-         "shrine": said(one.shrine),
-         "currency": (said(rules.dancing_currencies[one.index])
+         "shrine": spaced(one.shrine),
+         "currency": (spaced(rules.dancing_currencies[one.index])
                       if rules and one.index < len(rules.dancing_currencies) else None),
          "shrineLevels": rules.shrine_levels if rules else None,
          "bonusFrom": rules.bonus_from if rules else None}

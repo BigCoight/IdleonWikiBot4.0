@@ -22,11 +22,6 @@ def game(text: object) -> str:
     return text.raw if isinstance(text, GameText) else str(text)
 
 
-def said(text: object) -> str:
-    """The game's text with the underscore made a space, and nothing else."""
-    return str(text).replace("_", " ")
-
-
 def number(text: object) -> float | int:
     """A number the game stores as a string: whole where it is whole."""
     value = float(str(text))

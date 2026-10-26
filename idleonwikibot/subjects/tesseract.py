@@ -24,7 +24,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.table_rules import ARCANE_COST
 from idleonwikibot.models.misc.tiered_upgrade import TesseractUpgrade
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.tesseract_rules_repo import TesseractRulesRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
@@ -35,12 +35,6 @@ NO_HIGHEST_LEVEL = 999999
 
 #: The text of an upgrade the game has not written yet; such a slot is left out.
 PLACEHOLDER = "These pages are missing..."
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 #: ``ArcaneUpgCost``'s price for the upgrade at ``index``: ``3 × STEP^index``
@@ -70,7 +64,7 @@ def cost_item(items: ItemRepo, cost_type: float) -> dict[str, str]:
     """The tachyon an upgrade costs: its item id and the game's name for it."""
     item_id = f"{COST_ITEM}{int(cost_type)}"
     item = items.get(item_id)
-    return {"id": item_id, "name": said(item.display_name) if item is not None else item_id}
+    return {"id": item_id, "name": spaced(item.display_name) if item is not None else item_id}
 
 
 def rules(source: Source) -> dict[str, object] | None:
@@ -87,7 +81,7 @@ def rules(source: Source) -> dict[str, object] | None:
         "chargeStart": found.charge_start,
         "chargeFloor": found.charge_floor,
         "chargeBonusCap": found.charge_bonus_cap,
-        "tenteyecleTalent": said(talent.name) if talent is not None else None,
+        "tenteyecleTalent": spaced(talent.name) if talent is not None else None,
         "cosmosBase": found.cosmos_base,
     }
 
@@ -97,8 +91,8 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
     return [
         {
             "index": index,
-            "name": said(one.name),
-            "text": said(one.description),
+            "name": spaced(one.name),
+            "text": spaced(one.description),
             "cost": cost_item(items, one.cost_type),
             "perLevel": one.value,
             "requires": one.unlock_requirement,
@@ -106,7 +100,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
             "costFormula": cost_formula(source, index, one),
         }
         for index, one in enumerate(source.repo(TesseractUpgradeRepo).as_list)
-        if isinstance(one, TesseractUpgrade) and said(one.description) != PLACEHOLDER
+        if isinstance(one, TesseractUpgrade) and spaced(one.description) != PLACEHOLDER
     ]
 
 

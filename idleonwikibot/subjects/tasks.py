@@ -22,7 +22,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.shop_task_purchase_facts import ShopTaskPurchaseFacts
 from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
@@ -44,12 +44,6 @@ GEMS = "PremiumGem"
 #: list (`_GenINFO[20]` of `ActorEvents_312`, `7 22 60 90 106 119 999 999`).
 #: The board reads the first six; `999` is a sentinel and is not published.
 UNLOCKS_FOR_TABS = (7, 22, 60, 90, 106, 119)
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def merits(tier: int) -> int:
@@ -82,14 +76,14 @@ def world_tasks(source: Source) -> list[dict[str, Any]]:
     for world, rows in sorted(by_world.items()):
         tasks, dailies = [], []
         for position, one in enumerate(rows):
-            words = said(one.level_text).split("|")
+            words = spaced(one.level_text).split("|")
             thresholds = [value for value in one.thresholds if value is not None]
             if position < TASKS_PER_WORLD:
                 tasks.append(
                     {
                         "position": position,
-                        "name": said(one.name),
-                        "text": said(one.description),
+                        "name": spaced(one.name),
+                        "text": spaced(one.description),
                         "tiers": [
                             {
                                 "tier": tier + 1,
@@ -106,8 +100,8 @@ def world_tasks(source: Source) -> list[dict[str, Any]]:
                 dailies.append(
                     {
                         "position": position,
-                        "name": said(one.name),
-                        "text": said(one.description),
+                        "name": spaced(one.name),
+                        "text": spaced(one.description),
                         "threshold": thresholds[0] if thresholds else None,
                         "points": points(one.points_base, world, 0),
                     }
@@ -119,7 +113,7 @@ def world_tasks(source: Source) -> list[dict[str, Any]]:
 def reward_name(source: Source, reward: str) -> str | None:
     """A merit shop reward's item name, where the reward is an item."""
     item = source.repo(ItemRepo).get(reward)
-    return said(item.display_name) if item is not None else None
+    return spaced(item.display_name) if item is not None else None
 
 
 def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[dict[str, Any]]]:
@@ -139,9 +133,9 @@ def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[
         names = task_names.get(shop, [])
         # The shop draws the second line only where no task is needed; on the
         # others it holds the placeholder `Descline2` and the requirement shows.
-        lines = [said(one.description_1)] + ([said(one.description_2)] if required is None else [])
+        lines = [spaced(one.description_1)] + ([spaced(one.description_2)] if required is None else [])
         # `}` takes the word at the purchases made so far: one per purchase.
-        words = said(one.level_text).split("|") if "}" in said(one.description_1) else []
+        words = spaced(one.level_text).split("|") if "}" in spaced(one.description_1) else []
         shops.setdefault(shop, []).append(
             {
                 "position": position,

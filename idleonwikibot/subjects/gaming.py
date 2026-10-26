@@ -55,7 +55,7 @@ from idleonwikibot.core.wiki.curves import curve_text, figure, fitted_curve, per
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
@@ -94,11 +94,6 @@ UNBUYABLE = 150
 TOTALS = ("Total bonus", "Total Bonus")
 
 
-def said(text: object) -> str:
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
-
-
 def superbit_text(text: str) -> str:
     """A Superbit's text without its save-filled running total and count."""
     return " ".join(without_phrases(text.replace("(})", ""), TOTALS).split())
@@ -112,7 +107,7 @@ def superbits(source: Source) -> list[dict[str, Any]]:
         if int(one.cost_exponent) >= UNBUYABLE or place is None:
             continue
         rows.append({"index": at, "page": place.page, "row": place.row, "column": place.column,
-                     "name": said(one.name).replace("|", " "), "text": superbit_text(said(one.description)),
+                     "name": spaced(one.name).replace("|", " "), "text": superbit_text(spaced(one.description)),
                      "cost": float(one.cost_mantissa) * 10 ** int(one.cost_exponent)})
     return rows
 
@@ -126,7 +121,7 @@ def palette_text(one: GamingPalette, rule: GamingPaletteRule) -> str:
         times = "{1 + " + f"{figure(value / 100)} × level ÷ ({figure(rule.decay_half)} + level)" + "}"
     else:
         bonus, times = per_level(value), per_level(value / 100, 1)
-    text = said(one.bonus).replace("{", "\0").replace("}", "\1")
+    text = spaced(one.bonus).replace("{", "\0").replace("}", "\1")
     return text.replace("#", bonus).replace("\0", bonus).replace("\1", times)
 
 
@@ -156,9 +151,9 @@ def palette(source: Source) -> list[dict[str, Any]]:
         place = needs(colours.part(one, GamingPalettePlaceRepo), "a place for every palette colour")
         rows.append({
             "index": at, "row": place.row, "column": place.column, "shifted": place.shifted,
-            "name": said(one.name), "rgb": [int(one.red), int(one.green), int(one.blue)],
+            "name": spaced(one.name), "rgb": [int(one.red), int(one.green), int(one.blue)],
             "text": palette_text(one, rule),
-            "effect": said(one.bonus), "curve": palette_curve(one, rule),
+            "effect": spaced(one.bonus), "curve": palette_curve(one, rule),
             "levelUpFormula": level_up_formula(one, rule),
             "unlock": 1 / float(one.unlock_chance_base),
             "levelUp": 1 / float(one.level_up_base),
@@ -215,7 +210,7 @@ def fertilizer(source: Source) -> tuple[list[dict[str, Any]], dict[str, Any] | N
     for index, upgrade in enumerate(source.repo(GamingUpgradeRepo).as_list):
         first = levels.require(f"{index}:0")
         cost, effect, fill, unit = formulas[index]
-        rows.append({"index": index, "name": said(upgrade.name), "text": said(upgrade.desc),
+        rows.append({"index": index, "name": spaced(upgrade.name), "text": spaced(upgrade.desc),
                      "costFormula": cost, "effectFormula": effect, "effectFill": fill, "effectUnit": unit,
                      "firstCost": first.cost, "firstEffect": first.effect, "maxLevel": first.max_level})
     return rows, {"name": SERVER_VAR, "value": reading.value, "taken": reading.taken}
@@ -440,7 +435,7 @@ class Gaming(Subject):
             return []
         chance = check(f"floor(10000 * ({found.bonus_formula})) / 100")
         cost = check(found.cost_formula)
-        return [{"name": said(found.name), "effect_formula": chance, "effect_format": "full", "effect_unit": "%",
+        return [{"name": spaced(found.name), "effect_formula": chance, "effect_format": "full", "effect_unit": "%",
                  "cost_formula": cost, "first_cost": cost_formula.at(cost, 0),
                  "first_effect": cost_formula.at(chance, 0)}]
 
@@ -459,8 +454,8 @@ class Gaming(Subject):
             upgrade = upgrades.get(int(one.index))
             if upgrade is None:
                 continue
-            out.append({"name": said(one.name), "flavour": _said(said(one.flavour)),
-                        "effect": _said(said(one.effect).replace("|", "@")),
+            out.append({"name": spaced(one.name), "flavour": _said(spaced(one.flavour)),
+                        "effect": _said(spaced(one.effect).replace("|", "@")),
                         "bonus": upgrade_text(upgrade),
                         # A bonus with no amount in its words ("No bonus. It's all skill.") has no line.
                         **dict(zip(("bonus_formula", "bonus_unit"), at_level(upgrade), strict=True)),

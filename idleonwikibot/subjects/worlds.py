@@ -42,6 +42,7 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
@@ -54,7 +55,7 @@ from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
-from idleonwikibot.subjects.area import PLACEHOLDERS, said
+from idleonwikibot.subjects.area import PLACEHOLDERS
 
 #: Layout actors that are the map itself, not something placed on it.
 SCENERY_ONLY = frozenset({"Backgrounds", "StaticBG"})
@@ -78,7 +79,7 @@ def _bosses(source: Source, monsters: Any) -> dict[int, list[str]]:
                 continue
             monster = monsters.get(details[at].internal_name)
             if monster is not None:
-                out.setdefault(int(fight.map), []).append(said(monster.name))
+                out.setdefault(int(fight.map), []).append(spaced(monster.name).strip())
     return out
 
 
@@ -99,14 +100,14 @@ def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any
     out: dict[int, list[dict[str, Any]]] = {}
     for one in source.repo(SceneMonsterRepo).as_list:
         monster = monsters.get(one.monster)
-        if one.monster in skip or monster is None or said(monster.name) == PLACEHOLDER or monster.afk_type != FIGHTING:
+        if one.monster in skip or monster is None or spaced(monster.name).strip() == PLACEHOLDER or monster.afk_type != FIGHTING:
             continue
         miniboss = monster.special_type == MINIBOSS
         if not miniboss and not monster.move_speed:
             continue
         features = out.setdefault(int(one.map), [])
-        if all(feature["name"] != said(monster.name) for feature in features):
-            features.append({"kind": "miniboss" if miniboss else "enemy", "name": said(monster.name)})
+        if all(feature["name"] != spaced(monster.name).strip() for feature in features):
+            features.append({"kind": "miniboss" if miniboss else "enemy", "name": spaced(monster.name).strip()})
     return out
 
 
@@ -116,21 +117,21 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
               worlds_by_scene: dict[str, str]) -> list[dict[str, Any]]:
     """One area's features, in the order the module draws them."""
     out: list[dict[str, Any]] = []
-    here = [node for node in nodes if name in (said(area) for area in node.areas)]
+    here = [node for node in nodes if name in (spaced(area).strip() for area in node.areas)]
     if one.enemy and one.enemy not in {str(node.id) for node in here}:
         monster = monsters.get(one.enemy)
         if monster is not None:
-            out.append({"kind": "enemy", "name": said(monster.name)})
+            out.append({"kind": "enemy", "name": spaced(monster.name).strip()})
     actors = sorted(layout.actors.values(), key=lambda actor: actor.instance) if layout is not None else []
     order = {anim: at for at, actor in enumerate(actors) for anim in actor.animations[:1]}
     placed = [npc for npc in npcs if any(place.internal_name == one.internal_name for place in npc.derived_maps)]
     placed.sort(key=lambda npc: (order.get(npc.internal_name, len(order)), npc.name))
-    out += [{"kind": "npc", "name": said(npc.name)} for npc in placed]
-    out += [{"kind": "node", "name": said(node.name), "skill": node.skill, "drop": source.item_name(str(node.id))}
+    out += [{"kind": "npc", "name": spaced(npc.name).strip()} for npc in placed]
+    out += [{"kind": "node", "name": spaced(node.name).strip(), "skill": node.skill, "drop": source.item_name(str(node.id))}
             for node in here]
     out += [{"kind": "boss", "name": boss} for boss in bosses.get(int(one.id), [])]
     out += spawned
-    out += [{"kind": "critter", "name": said(critter.display_name or critter.internal_name), "item": str(critter.internal_name)}
+    out += [{"kind": "critter", "name": spaced(critter.display_name or critter.internal_name).strip(), "item": str(critter.internal_name)}
             for critter in critters if int(critter.map_index) == int(one.id)]
     if int(one.id) in vendors:
         out.append({"kind": "vendor"})
@@ -192,7 +193,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     worlds_by_scene = {map_.internal_name: str(map_.world) for map_ in source.repo(MapRepo).as_list}
     areas: list[dict[str, Any]] = []
     for one in source.repo(MapRepo).as_list:
-        name = said(one.name)
+        name = spaced(one.name).strip()
         if not name or name == one.internal_name or name in PLACEHOLDERS or one.internal_name == "Z":
             continue
         features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,

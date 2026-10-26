@@ -33,7 +33,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
-from idleonwikibot.models.types import GameText
+from idleonwikibot.models.types import spaced
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
@@ -43,12 +43,6 @@ from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
 from idleonwikibot.repos.world4.laboratory_rules import LaboratoryRules
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 def _territory(source: Source, spice: int) -> str | None:
@@ -62,7 +56,7 @@ def _cost(source: Source, requirements: list[Any]) -> dict[str, Any]:
     meals = source.repo(CookingMealRepo).as_list
     return {
         "item": source.item_name(str(item.item)), "itemAmount": item.quantity,
-        "meal": said(meals[int(meal.item)].name), "mealAmount": meal.quantity,
+        "meal": spaced(meals[int(meal.item)].name), "mealAmount": meal.quantity,
         "spice": int(spice.item), "spiceAmount": spice.quantity,
         "spiceTerritory": _territory(source, int(spice.item)),
     }
@@ -82,8 +76,8 @@ def _unlocked_by(source: Source) -> dict[str, str]:
     """The jewels a Tesseract upgrade unlocks (not sold at the Jewel Spinner), by the jewel's name."""
     out = {}
     for one in source.repo(TesseractUpgradeRepo).as_list:
-        if said(one.description).strip() == UNLOCKS_JEWEL:
-            name = said(one.name)
+        if spaced(one.description).strip() == UNLOCKS_JEWEL:
+            name = spaced(one.name)
             out[re.sub(r"^Jewel of (?:the )?", "", name) + " Jewel"] = name
     return out
 
@@ -97,17 +91,17 @@ def _jewels(source: Source) -> list[dict[str, Any]]:
     for at, one in enumerate(source.repo(LabJewelRepo).as_list):
         value = float(one.bonus_given)
         out.append({
-            "name": said(one.name), "text": said(one.effect), "value": value,
+            "name": spaced(one.name), "text": spaced(one.effect), "value": value,
             "withNode": value if at in rules.exempt else value * float(node.bonus_on),
             "cost": _cost(source, one.requirements),
-            **({"unlockedBy": unlocked[said(one.name)]} if said(one.name) in unlocked else {}),
+            **({"unlockedBy": unlocked[spaced(one.name)]} if spaced(one.name) in unlocked else {}),
         })
     return out
 
 
 def _chips(source: Source) -> list[dict[str, Any]]:
     return [
-        {"name": said(one.name), "text": said(one.bonus), "value": one.base_value, "cost": _cost(source, one.requirements)}
+        {"name": spaced(one.name), "text": spaced(one.bonus), "value": one.base_value, "cost": _cost(source, one.requirements)}
         for one in source.repo(LabChipRepo).as_list
     ]
 
@@ -125,8 +119,8 @@ def board(source: Source) -> dict[str, Any]:
 
     def drawn(kind: str) -> list[dict[str, Any]]:
         return [
-            {"number": one.number, "name": said(one.name), "x": one.x, "y": one.y, "range": one.range,
-             "fixed": one.fixed, "file": files[kind](said(one.name))}
+            {"number": one.number, "name": spaced(one.name), "x": one.x, "y": one.y, "range": one.range,
+             "fixed": one.fixed, "file": files[kind](spaced(one.name))}
             for one in spots if one.kind == kind
         ]
 
@@ -136,7 +130,7 @@ def board(source: Source) -> dict[str, Any]:
         "width": -(-(right + BOARD_MARGIN) // BOARD_STEP) * BOARD_STEP, "height": lab_board.HEIGHT,
         "background": lab_board.BACKGROUND_FILE, "nodeHalf": layout.node_frame, "jewelHalf": layout.jewel_offset,
         "prism": {"file": lab_board.PRISM_FILE, "x": 0, "y": layout.prism_y - layout.background_y},
-        "ring": {"jewel": said(ringed.name), "radius": layout.ring.radius, "width": layout.ring.width,
+        "ring": {"jewel": spaced(ringed.name), "radius": layout.ring.radius, "width": layout.ring.width,
                  "colour": layout.ring.colour},
         "nodes": drawn("node"), "jewels": drawn("jewel"),
     }
@@ -145,10 +139,10 @@ def board(source: Source) -> dict[str, Any]:
 def _payload(source: Source) -> dict[str, Any]:
     return {
         "nodes": [
-            {"name": said(one.name), "text": said(one.description)}
+            {"name": spaced(one.name), "text": spaced(one.description)}
             for one in source.repo(LabBonusRepo).as_list
         ],
-        "nodeForJewels": said(source.repo(LabBonusRepo).as_list[_node(source)].name),
+        "nodeForJewels": spaced(source.repo(LabBonusRepo).as_list[_node(source)].name),
         "jewels": _jewels(source),
         "chips": _chips(source),
         "board": board(source),
@@ -177,7 +171,7 @@ def _bubble_picks(source: Source) -> dict[str, dict[str, Any]]:
     picks = source.repo(LaboratoryRules).only(published(LAB_BUBBLE_LEVELS))
     if picks is None:
         return {}
-    node = said(source.repo(LabBonusRepo).as_list[picks.node].name)
+    node = spaced(source.repo(LabBonusRepo).as_list[picks.node].name)
     return {node: {"bubbles_least": picks.least_bubbles, "bubbles_most": picks.most_bubbles,
                    "first_bubbles": picks.first_bubbles, "wide_bubbles": picks.wide_bubbles,
                    "wide_chance": picks.wide_chance, "least_level": picks.least_level,
