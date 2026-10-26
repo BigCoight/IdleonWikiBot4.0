@@ -121,7 +121,7 @@ def picture_source(
             pictures.pak.origin,
         )
 
-    archived = _archived_pak(archive, entry)
+    archived = archived_pak(archive, entry)
     if archived is not None:
         packed = read_manifest(archive.read_bundle(entry.sha256))
         return PictureSource(_warming(archived, packed, hashes, cache), archived.origin)
@@ -196,7 +196,7 @@ def _warming(
     return fetch
 
 
-def _archived_pak(archive: Archive, entry: VersionEntry) -> Pak | None:
+def archived_pak(archive: Archive, entry: VersionEntry) -> Pak | None:
     path = archive.pak_path(entry.sha256)
     return Pak(data=path.read_bytes(), origin=str(path)) if path.is_file() else None
 

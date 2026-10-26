@@ -44,12 +44,12 @@ from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.event_shop import Unfiled, unfiled
+from idleonwikibot.core.store.images import archived_pak
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.naming import Name, derive
 from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
-    _archived_pak,
     needs_rederiving,
     rederive_pair,
 )
@@ -337,7 +337,7 @@ def run_update(
         progress(result.named.render())
     result.label = label
 
-    pak = _archived_pak(archive, existing) if archived is not None and existing is not None \
+    pak = archived_pak(archive, existing) if archived is not None and existing is not None \
         else _load_pak(pak_path, progress)
     build = Build(
         label=label, archive=archive, sections_root=sections_root, exported_root=exported_root,
