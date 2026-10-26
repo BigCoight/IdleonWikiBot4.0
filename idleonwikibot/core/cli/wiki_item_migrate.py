@@ -41,8 +41,9 @@ import html as H
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_api, api_for, fail
-from idleonwikibot.core.wiki import client, item_page, upload, written_source
+from idleonwikibot.core.wiki import item_page, upload, written_source
 from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.read_client import BATCH
 
 #: What the edit summary says, on somebody else's page.
 SUMMARY = ("Point this item's tables at the generated blocks; notes and "
@@ -244,8 +245,8 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
     left: dict[str, list[str]] = {}
     # Read in batches rather than one page at a time: 2,000 separate round trips
     # is minutes of nothing happening, and the wiki answers 50 at once.
-    for at in range(0, len(titles), client.BATCH):
-        batch = titles[at : at + client.BATCH]
+    for at in range(0, len(titles), BATCH):
+        batch = titles[at : at + BATCH]
         try:
             got = wiki.read_many(batch)
         except WikiError as error:
@@ -259,7 +260,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
                 left.setdefault(why, []).append(title)
                 continue
             writing.append((title, current or "", wanted))
-        print(f"\r  read {min(at + client.BATCH, len(titles))}/{len(titles)}",
+        print(f"\r  read {min(at + BATCH, len(titles))}/{len(titles)}",
               end="", flush=True)
     print("\n")
 

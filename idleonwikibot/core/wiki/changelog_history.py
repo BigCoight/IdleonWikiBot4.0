@@ -48,7 +48,8 @@ from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE
-from idleonwikibot.core.wiki.client import BATCH, INCLUDE_CAP, Wiki
+from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
+from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.names import NameSource
 

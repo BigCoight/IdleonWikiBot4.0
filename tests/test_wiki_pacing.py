@@ -7,7 +7,7 @@ import time
 import pytest
 
 from idleonwikibot.core.wiki import pacing
-from idleonwikibot.core.wiki.client import _same
+from idleonwikibot.core.wiki.write_client import _same
 
 
 @pytest.fixture()

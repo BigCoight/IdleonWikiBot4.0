@@ -9,8 +9,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki import readers, update_checks
-from idleonwikibot.core.wiki.client import Revision, WikiError
+from idleonwikibot.core.wiki.client import WikiError
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
+from idleonwikibot.core.wiki.read_client import Revision
 from idleonwikibot.core.wiki.update_plan import State, classify
 
 TITLE = "Module:Thing/data.json"

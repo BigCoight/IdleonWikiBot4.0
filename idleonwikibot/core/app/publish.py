@@ -47,8 +47,9 @@ from idleonwikibot.core.wiki import changes, upload
 from idleonwikibot.core.wiki.changelog_page.page import held_written
 from idleonwikibot.core.wiki.changelog_page.page import written as changelog_page_written
 from idleonwikibot.core.wiki.changelog_page.titles import data_title
-from idleonwikibot.core.wiki.client import BATCH, Wiki
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.data_page import JSON_MODEL
+from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of
 from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
 

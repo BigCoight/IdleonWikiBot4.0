@@ -37,8 +37,9 @@ from hashlib import sha256
 from pathlib import Path
 
 from idleonwikibot.core.wiki import parse
-from idleonwikibot.core.wiki.client import BATCH, Wiki
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.prose import for_npc
+from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -198,7 +199,7 @@ def read_pages(
     """Read every target's page and pull its prose out.
 
     Pages already in the cache cost no request. What is left is asked for
-    :data:`~idleonwikibot.core.wiki.client.BATCH` at a time, one request at a
+    :data:`~idleonwikibot.core.wiki.read_client.BATCH` at a time, one request at a
     time, and each answer is cached as it arrives, so a run that fails part way
     through has kept everything it read.
 
