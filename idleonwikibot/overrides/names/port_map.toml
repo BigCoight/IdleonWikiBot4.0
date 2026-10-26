@@ -1,3 +1,5 @@
+# CHECKED BY: `tests/test_port_coverage.py`: a rename names a section both repositories read, and every 3.0 repository is in exactly one bucket.
+#
 # Which 3.0 repositories 4.0 already has under another name, and which it will
 # never have.
 #

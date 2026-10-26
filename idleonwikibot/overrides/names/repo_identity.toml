@@ -1,3 +1,5 @@
+# NOT CHECKABLE: that two repositories' positions are one identity is judged from what each row is; `core.tools.reports.repo_overlap` lists the pairs this file has not settled.
+#
 # Pairs of repositories whose shared *positional* key is a real identity.
 #
 # Two repositories keyed `0..N` share every key as soon as they are the same

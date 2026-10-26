@@ -1,3 +1,5 @@
+# NOT CHECKABLE: which repositories get a changelog page; a choice of what to publish.
+#
 # Repositories that get no changelog page of their own.
 #
 # A patch writes one page per repository that changed. Most repositories should

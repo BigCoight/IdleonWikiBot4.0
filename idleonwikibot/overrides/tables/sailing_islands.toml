@@ -1,3 +1,5 @@
+# CHECKED BY: `SailingIslandRepo` on every run: the islands named against the rows of `IslandInfo`.
+#
 # The sailing islands' player-facing names, in the order `IslandInfo` lists them.
 #
 # The section's first column is an internal label -- `Sahara` for what the game

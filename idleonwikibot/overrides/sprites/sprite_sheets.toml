@@ -1,3 +1,5 @@
+# CHECKED BY: `tests/test_sprites.py`: the file stays empty while the game states every sheet's id.
+#
 # Which numbered picture a monster is drawn on, where the derived answer cannot
 # reach it.
 #

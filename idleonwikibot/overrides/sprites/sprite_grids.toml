@@ -1,3 +1,5 @@
+# CHECKED BY: `sprites --check-grids`: each grid against the sheet's size and frame count the build ships.
+#
 # How a monster's sprite sheet is divided into frames, where the automatic
 # answer is wrong or where there is none.
 #

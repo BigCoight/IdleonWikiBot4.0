@@ -1,3 +1,5 @@
+# NOT CHECKABLE: whether a save container is persisted is judged from saves and the code; each entry carries its evidence and the question list drops it.
+#
 # What a `save.<Container>` attribute actually is: the player's own saved
 # state, or a runtime cache the developer never persists (as `DNSM` turned out
 # to be -- decision 65).

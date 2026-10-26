@@ -1,3 +1,5 @@
+# CHECKED BY: `naming`: each run rebuilds every route from the build's code and reports an entry another route contradicts as contested; the loader refuses an entry without a verdict.
+#
 # What each of a logic rule's inputs is for.
 #
 # WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an

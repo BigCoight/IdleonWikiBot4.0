@@ -1,3 +1,5 @@
+# NOT CHECKABLE: where a family of pictures is filed in the export; a choice of layout, not a claim about the game.
+#
 # Which folder a family of pictures belongs in.
 #
 # The image export writes `images/<group>/<family>/<file>.png`, and the group is

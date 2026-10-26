@@ -1,3 +1,5 @@
+# CHECKED BY: `core.bonuses.text_effect`: a judgement holds only while the row's key and text match, so a build that changes the row lists it again on `update-checklist`.
+#
 # Rows `core.bonuses.text_effect` reports whose text and effect a person has judged.
 #
 # WRITTEN BY CODE: no. A person judges each entry from the game's code.

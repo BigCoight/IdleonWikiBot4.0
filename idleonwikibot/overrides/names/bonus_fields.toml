@@ -1,3 +1,5 @@
+# NOT CHECKABLE: which field states the effect is a reading of the text, judged per field with its reason; the loader refuses an entry with no reason.
+#
 # Which field of a repository holds the effect, and which holds a joke.
 #
 # A hundred and three of the exported repositories carry a text field that could

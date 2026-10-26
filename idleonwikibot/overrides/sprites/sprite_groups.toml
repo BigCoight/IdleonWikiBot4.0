@@ -1,3 +1,5 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each monster named is a monster of the build.
+#
 # Which folder under `images/Enemies/Sprites/` a monster's animations go in,
 # for the groups the game's own tables do not already give.
 #

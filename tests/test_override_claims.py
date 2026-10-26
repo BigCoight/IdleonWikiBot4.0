@@ -155,3 +155,15 @@ def test_a_name_the_build_lacks_is_reported(extracted: Callable[[str], Version])
     fake = {"insert": [{"table": "DropTable1", "item": "NoSuchItem"}]}
     with mock.patch.object(override_claims, "load", lambda n: fake if n == "drop_inserts" else real(n)):
         assert any("NoSuchItem" in one for one in override_claims.table_claims(extracted("1.23")))
+
+
+def test_a_monster_the_build_lacks_is_reported(cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch) -> None:
+    from idleonwikibot.core.wiki import override_claims
+
+    real = override_claims.load
+    invented = {"enemy_pages": {"page": [{"monster": "notAMonster", "title": "Nothing"}]},
+                "sprite_groups": {"group": [{"name": "None", "monsters": ["alsoNotAMonster"]}]}}
+    monkeypatch.setattr(override_claims, "load", lambda stem: invented.get(stem) or real(stem))
+    found = override_claims.table_claims(cut())
+    assert "enemy_pages: notAMonster is not a monster of the build" in found
+    assert "sprite_groups: alsoNotAMonster is not a monster of the build" in found

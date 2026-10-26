@@ -1,3 +1,5 @@
+# CHECKED BY: `PostOfficeOrderRepo` on every run: the boxes named against the groups of `PostOfficePossibleOrders`.
+#
 # The six post office boxes, in the order `PostOfficePossibleOrders` lays their
 # groups out.
 #

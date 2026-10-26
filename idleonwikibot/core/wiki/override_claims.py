@@ -85,6 +85,9 @@ def table_claims(version: Version) -> list[str]:
     for world, crystal in load("enemy_tables").get("crystals", {}).items():
         if monsters.get(str(crystal)) is None:
             out.append(f"enemy_tables: {world}'s crystal {crystal} is not a monster of the build")
+    named = [("enemy_pages", str(one["monster"])) for part in ("page", "place") for one in load("enemy_pages").get(part, [])]
+    named += [("sprite_groups", str(key)) for one in load("sprite_groups").get("group", []) for key in one["monsters"]]
+    out += [f"{stem}: {key} is not a monster of the build" for stem, key in named if monsters.get(key) is None]
     kinds = {str(one.afk_type) for one in monsters.as_list}
     for one in load("skill_drops").get("skill", []):
         if str(one["afk_type"]) not in kinds:

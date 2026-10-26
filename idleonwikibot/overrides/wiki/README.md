@@ -1,0 +1,26 @@
+# `overrides/wiki/`
+
+A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
+
+18 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+
+| File | What it controls | Read by | Written by code | Check |
+| --- | --- | --- | --- | --- |
+| `animation_files.toml` | The pictures the wiki names by its own words, by the exported path under exported/<build>/images/. | `core/wiki/animation_files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `arcade_rotations.toml` | The first Gold Ball Shop rotation each build's arcade bonuses show from. | `subjects/arcade.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `asset_files.toml` | Which wiki file holds each game picture, by the asset's internal path. | `core/wiki/asset_files.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `bonus_systems.toml` | How the wiki shows a bonus from each of the game's systems. | `subjects/bonuses.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `doubled_pictures.toml` | Game pictures the wiki shows at twice their size, each a family by its asset's pattern. | `core/store/doubled.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `embargoes.toml` | Which extracted pictures the bot must not upload, and why. | `core/wiki/files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `event_editions.toml` | Which event editions are drawn from the game, from which build, and how the wiki shows the account prizes an event minigame pays. | `core/store/event_shop.py`, `repos/item/timely_source_repo.py`, `repos/misc/event_shop_history_repo.py`, `subjects/event_pets.py`, `subjects/events/boxes.py`, `subjects/events/page.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `glyphs.toml` | How the wiki draws the characters the game's text writes as pictures. | `core/wiki/glyphs.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `number_templates.toml` | Which of the wiki's number templates a changelog field's value is written through, and which are deliberately written through none. | `core/wiki/numbers.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `row_pictures.toml` | How each repository's rows are pictured on the wiki, by repository class name. | `core/wiki/picture_index.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `shop_cuts.toml` | The shops and Killroy, each cut from the map it stands in. | `core/tools/scenes/animated_crop.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `source_names.toml` | What the wiki calls a source the game leaves unnamed, and its page. | `subjects/item_source.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `table_pictures.toml` | The wiki file that pictures a row of a bot table, where it is not the file the table's rule names. | `core/wiki/subject.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `talent_enhancement_marks.toml` | What the talent screen shows in place of a mark in a talent's enhancement text. | `subjects/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `talent_pictures.toml` | The wiki file that pictures a talent, where it is not `<talent name>.png`. | `subjects/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `wiki_pages.toml` | How a thing is written on the wiki: its page title, and the prose the game never says. | `core/wiki/prose.py` | no | NOT CHECKABLE: how the wiki titles a page and what its prose says; a claim about the wiki, not the game. |
+| `wiki_prose.toml` | What the wiki says about a thing, read off the wiki itself. | `core/cli/wiki_prose.py`, `core/wiki/prose.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `world_feature_pictures.toml` | The wiki file that pictures a feature of an area on the Worlds tables, where Module:Worlds' rule names another file or none (a portal, a scenery sprite). | `subjects/worlds.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

@@ -1,4 +1,8 @@
+# NOT CHECKABLE: whether the player wants a rule's result smaller is a judgement; each entry carries its evidence.
+#
 # Rules whose result the player wants smaller, beyond those whose name already
 # says so (Cost, REQ, Req, Time, ToNext). The changelog calls a larger result
 # a nerf in these. Each entry is `Function.rule`, with the evidence beside it.
+#
+# WRITTEN BY CODE: no. A person writes each entry.
 lower_is_better = []

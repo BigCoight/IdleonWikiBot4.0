@@ -1,3 +1,5 @@
+# NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game.
+#
 # Game pictures the wiki shows at twice their size, each a family by its asset's pattern.
 #
 # `sprites` writes every asset matching `asset` ({n} is its number) at twice its size,

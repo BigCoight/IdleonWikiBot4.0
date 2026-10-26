@@ -1,5 +1,7 @@
 # What each numbered slot of a `save.<attribute>` holds
 
+CHECKED BY: `naming`: each run rebuilds every route from the build's code and reports an entry another route contradicts as contested; the loader refuses an entry without a verdict.
+
 **One file per container.** `Holes.toml` holds every entry whose
 `container = "Holes"`, and no other file may hold one -- a container
 spread over two files is a name recorded twice with nothing saying which

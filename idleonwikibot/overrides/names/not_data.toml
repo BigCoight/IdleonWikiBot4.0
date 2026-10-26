@@ -1,3 +1,5 @@
+# NOT CHECKABLE: that a table is words a player reads, not data, is a person's judgement; `not-yet-read` counts each entry it leaves out.
+#
 # What the "Not yet read" lists leave out because it is not data: text the game
 # shows, and mappings of names. An entry is left out of its list and counted.
 #

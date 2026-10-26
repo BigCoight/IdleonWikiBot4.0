@@ -1,3 +1,5 @@
+# CHECKED BY: the `kill_time` fact on every build: it refuses when `MonsterKill`, `AFKcode` or a named behaviour no longer has the clause or counter an entry names.
+#
 # The wiki's words for the places the `kill_time` code fact reads.
 #
 # WRITTEN BY CODE: no. A person names each place from the game's code.

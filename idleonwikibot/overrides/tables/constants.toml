@@ -1,3 +1,5 @@
+# CHECKED BY: `tests/test_constants_guard.py`: every typed number is declared, and each game claim's `check` refuses a build that contradicts it.
+#
 # Every module-level number, range and number list in `subjects/` and `repos/`.
 #
 # A typed number goes stale on the next patch and nothing notices, so a new one
