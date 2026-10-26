@@ -68,7 +68,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/tools/port/ts_changelog.py": 437,
     "idleonwikibot/core/tools/port/ts_values.py": 480,
     "idleonwikibot/core/tools/reports/index_atlas.py": 508,
-    "idleonwikibot/core/tools/reports/question_finders.py": 760,
+    "idleonwikibot/core/tools/reports/question_finders.py": 758,
     "idleonwikibot/core/tools/reports/question_renderers.py": 537,
     "idleonwikibot/core/tools/reports/repo_overlap.py": 850,
     "idleonwikibot/core/tools/reports/unnamed_columns.py": 407,

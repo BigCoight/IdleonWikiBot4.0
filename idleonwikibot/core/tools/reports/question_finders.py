@@ -25,6 +25,8 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.save.evidence import describe, newest_save
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.tools.reports.shipped_names import row_id
 from idleonwikibot.repos.overrides import (
     load,
@@ -522,8 +524,6 @@ def actor_pictures(version: str, archive_root: Path | None = None) -> list[Actor
     from idleonwikibot.core.extract.mbs_resources import read_catalogue
     from idleonwikibot.core.extract.mbs_types import read_typedefs
     from idleonwikibot.core.extract.pak import Pak
-    from idleonwikibot.core.store.archive import Archive
-    from idleonwikibot.core.store.archived_version import MissingArtefact
 
     archive = Archive(archive_root) if archive_root else Archive()
     try:
@@ -695,8 +695,6 @@ def striped_blocks(version: str, archive_root: Path | None = None) -> list[Strip
         The blocks nobody has written a name for, first slot first. Measured on
         1.20d this is three, all of them ``TowerInfo``.
     """
-    from idleonwikibot.core.store.archive import Archive
-    from idleonwikibot.core.store.archived_version import MissingArtefact
     from idleonwikibot.core.tools.saves.save_spans import survey
 
     archive = Archive(archive_root) if archive_root else Archive()
