@@ -282,11 +282,9 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], game: Mapping[str
         rows: Each repository's rows by key, as the export writes them, in the repository's order.
         game: Each internal asset path to its picture's SHA-1.
         wiki: The files the wiki holds.
-        rule_of: Each repository's rule; ``row_pictures.toml``'s where left out.
-        titles: The wiki's titles by ``namespace:id`` (``Source.titles``); ``[wiki_names]`` where left out.
+        rule_of, titles: The rules and the wiki's titles (``Source.titles``); by default the override files'.
     """
-    rule_of = rules() if rule_of is None else rule_of
-    titles = wiki_names() if titles is None else titles
+    rule_of, titles = rules() if rule_of is None else rule_of, wiki_names() if titles is None else titles
     problems: list[str] = []
     sprites = frozenset(game.values())
     out: dict[str, dict[str, dict[str, str]]] = {}
