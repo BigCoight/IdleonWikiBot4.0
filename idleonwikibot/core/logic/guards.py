@@ -121,7 +121,7 @@ def _read_guards(line: str, bindings: dict[str, str] | None = None) -> str:
         start = line.find(_OWN_PROPERTY)
         if start < 0:
             return line
-        end = _closing_bracket(line, start + len(_OWN_PROPERTY))
+        end = closing_bracket(line, start + len(_OWN_PROPERTY))
         if end < 0:
             return line
         arguments = _split_top(line[start + len(_OWN_PROPERTY) : end], ", ")
@@ -143,7 +143,7 @@ def _read_guards(line: str, bindings: dict[str, str] | None = None) -> str:
         line = head + _guard(container, key, negated) + line[end + 1 :]
 
 
-def _closing_bracket(text: str, position: int) -> int:
+def closing_bracket(text: str, position: int) -> int:
     """Where the bracket opened before ``position`` closes, or -1."""
     depth = 1
     for index in range(position, len(text)):

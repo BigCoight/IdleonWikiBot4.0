@@ -48,6 +48,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.logic.guards import closing_bracket
 from idleonwikibot.core.logic.rules import RuleRecord, load_rules
 
 #: Where the proposals are written for a human to work through.
@@ -185,24 +186,12 @@ def _calls_in(formula: str) -> list[tuple[str, str, list[str]]]:
     """Every ``Function("Key", …)`` call in one formula, with its arguments."""
     found: list[tuple[str, str, list[str]]] = []
     for match in re.finditer(r'\b([A-Z]\w*)\("([^"]+)"', formula):
-        end = _closes(formula, match.end())
+        end = closing_bracket(formula, match.end())
         if end < 0:
             continue
         rest = formula[match.end() : end].lstrip(", ")
         found.append((match.group(1), match.group(2), _arguments(rest) if rest else []))
     return found
-
-
-def _closes(text: str, position: int) -> int:
-    depth = 1
-    for index in range(position, len(text)):
-        if text[index] in "([":
-            depth += 1
-        elif text[index] in ")]":
-            depth -= 1
-            if depth == 0:
-                return index
-    return -1
 
 
 def _arguments(text: str) -> list[str]:
