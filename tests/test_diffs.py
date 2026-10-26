@@ -898,9 +898,9 @@ def test_a_larger_cost_is_a_nerf() -> None:
 
 
 def test_a_name_the_annotator_learned_is_not_a_change() -> None:
-    from idleonwikibot.core.diff import structure
+    from idleonwikibot.core.diff.structure.edits import edits as structure_edits
 
-    assert structure.edits(
+    assert structure_edits(
         "return CustomLists.Research[52][t]", "return CustomLists.Research[52 = Texts][t]"
     ) == []
 
