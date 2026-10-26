@@ -6,6 +6,7 @@ GOAL: every override file says what it controls and carries its check; overrides
 
 RULES: [`context/decisions/manageable-code.md`](../context/decisions/manageable-code.md) (the rulings), [`context/review/register.md`](../context/review/register.md) findings **O1-O6, H1, H2, H3 (Python), H4, H6, H7** (each finding's Now / After / Risk is the spec), [`standards/merge_review.md`](../standards/merge_review.md) (the merge gate and your two logs).
 
+- First, from W98's log: an `output-compare <commit>` command that builds a commit in a detached worktree, writes its export and `wiki-data` pages to a scratch folder, and diffs them against `main`'s (ignoring code hashes in `wiki/_reads.json`, copying `generated/exported/<v>/wiki` before the next run). Every restructure here and in W101 proves itself with it. Also the identical-function finder as a read-only `review-measure` command in `core/tools/checks/`, and fold the pairs W98 found (`_conjoined`, `_operator`, `_on`, `_raises`, `_spelled`, `_said` in four facts; `subjects/killroy.py`'s `said` as a `spaced` option for joined lines).
 - O1, O2: a README per override folder saying what each file controls and who reads it; every file states its check, and a test refuses one that states none.
 - O3: per the ruling, rows equal to the game's text dropped, the rest kept with evidence; cauldrons through a shape. List each file's outcome at merge.
 - O4: `repos/overrides.py` (1,549 lines) split into one loader per override kind.
