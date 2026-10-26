@@ -43,6 +43,8 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
+
 #: The engine's accessor for a server variable. Its single string argument names
 #: the variable.
 SERVER_VAR = "getServerVarLoad"
@@ -56,11 +58,6 @@ GAME_VERSION = "GameVERSION"
 MAINTENANCE = 9999
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", errors="replace") if raw is not None else ""
-
-
 def _reads_game_version(node: Node) -> bool:
     """True when this node is a ``getServerVarLoad("GameVERSION")`` call."""
     if node.type != "call_expression":
@@ -69,13 +66,13 @@ def _reads_game_version(node: Node) -> bool:
     if function is None or function.type != "member_expression":
         return False
     prop = function.child_by_field_name("property")
-    if prop is None or _text(prop) != SERVER_VAR:
+    if prop is None or nodes.own_text(prop) != SERVER_VAR:
         return False
     arguments = node.child_by_field_name("arguments")
     if arguments is None:
         return False
     named = [one for one in arguments.named_children if one.type != "comment"]
-    return len(named) == 1 and _text(named[0]).strip("\"'") == GAME_VERSION
+    return len(named) == 1 and nodes.own_text(named[0]).strip("\"'") == GAME_VERSION
 
 
 def accepted_versions(tree: Tree) -> frozenset[int]:
@@ -97,11 +94,11 @@ def accepted_versions(tree: Tree) -> frozenset[int]:
         right = node.child_by_field_name("right")
         if operator is None or left is None or right is None:
             continue
-        if _text(operator) not in ("==", "==="):
+        if nodes.own_text(operator) not in ("==", "==="):
             continue
         for number, call in ((left, right), (right, left)):
             if number.type == "number" and _reads_game_version(call):
-                found.add(int(_text(number)))
+                found.add(int(nodes.own_text(number)))
     return frozenset(found - {MAINTENANCE})
 
 

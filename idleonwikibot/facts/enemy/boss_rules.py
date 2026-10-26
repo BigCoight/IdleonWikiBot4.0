@@ -57,6 +57,7 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.core.extract.nodes import operator
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
@@ -103,11 +104,6 @@ SPAWNS = (
 
 def _said(node: Node | None, source: bytes) -> str:
     return text_of(node, source) if node is not None else ""
-
-
-def _operator(node: Node) -> str:
-    found = node.child_by_field_name("operator")
-    return found.type if found is not None else ""
 
 
 def _arguments(call: Node | None) -> list[Node]:
@@ -259,15 +255,15 @@ def _raisable(root: Node, source: bytes) -> tuple[list[int], int]:
         test = one
         while test.parent is not None and test.type != "binary_expression":
             test = test.parent
-        while test.parent is not None and test.type == "binary_expression" and _operator(test) not in ("<", ">"):
+        while test.parent is not None and test.type == "binary_expression" and operator(test) not in ("<", ">"):
             test = test.parent
         highest = read_on(RAISE[0], canonical_of(test), RAISE[1]) if test.type == "binary_expression" else None
         chain = test.parent
-        if highest is None or chain is None or chain.type != "binary_expression" or _operator(chain) != "&&" \
+        if highest is None or chain is None or chain.type != "binary_expression" or operator(chain) != "&&" \
                 or chain.child_by_field_name("right") != test:
             continue
         before = chain.child_by_field_name("left")
-        if before is not None and before.type == "binary_expression" and _operator(before) == "&&":
+        if before is not None and before.type == "binary_expression" and operator(before) == "&&":
             before = before.child_by_field_name("right")
         if before is None or before.type != "parenthesized_expression":
             continue
@@ -278,7 +274,7 @@ def _raisable(root: Node, source: bytes) -> tuple[list[int], int]:
 
 
 def _ors(node: Node) -> list[Node]:
-    if node.type == "binary_expression" and _operator(node) == "||":
+    if node.type == "binary_expression" and operator(node) == "||":
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
         if left is not None and right is not None:
             return [*_ors(left), right]
@@ -390,7 +386,7 @@ def _emperor_hit(root: Node, source: bytes, thingy: str) -> dict[str, float]:
 
 def _map_test(node: Node | None, source: bytes) -> int | None:
     """``n`` of ``n == a.engine.getGameAttribute("CurrentMap")``."""
-    if node is None or node.type != "binary_expression" or _operator(node) != "==":
+    if node is None or node.type != "binary_expression" or operator(node) != "==":
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     said = _said(left, source)
@@ -404,8 +400,8 @@ def _minion_heal(root: Node, source: bytes) -> dict[str, Any]:
         joined = test.parent if test is not None else None
         outer = joined.parent if joined is not None else None
         if map_at is None or joined is None or outer is None or joined.type != "binary_expression" \
-                or _operator(joined) != "&&" or joined.child_by_field_name("right") != test \
-                or outer.type != "binary_expression" or _operator(outer) != "&&" or outer.child_by_field_name("left") != joined:
+                or operator(joined) != "&&" or joined.child_by_field_name("right") != test \
+                or outer.type != "binary_expression" or operator(outer) != "&&" or outer.child_by_field_name("left") != joined:
             continue
         monster = _monster_test(joined.child_by_field_name("left"), source)
         body = outer.child_by_field_name("right")
@@ -423,7 +419,7 @@ def _minion_heal(root: Node, source: bytes) -> dict[str, Any]:
 
 def _monster_test(node: Node | None, source: bytes) -> str | None:
     """``m`` of ``"m" == this._MonsterType``."""
-    if node is None or node.type != "binary_expression" or _operator(node) != "==":
+    if node is None or node.type != "binary_expression" or operator(node) != "==":
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     if left is None or left.type != "string" or _said(right, source) != "this._MonsterType":
@@ -448,9 +444,9 @@ def _delay(body: Node, source: bytes, end: int) -> float | None:
         first = block.named_children[0] if block is not None and block.named_children else None
         condition = first.child_by_field_name("condition") if first is not None and first.type == "if_statement" else None
         test = unwrapped(condition) if condition is not None else None
-        while test is not None and test.type == "binary_expression" and _operator(test) == "&&":
+        while test is not None and test.type == "binary_expression" and operator(test) == "&&":
             test = test.child_by_field_name("left")
-        if test is None or test.type != "binary_expression" or _operator(test) != "<" \
+        if test is None or test.type != "binary_expression" or operator(test) != "<" \
                 or _said(test.child_by_field_name("left"), source) != ".5" \
                 or not _called(test.child_by_field_name("right"), source, "c.asNumber"):
             continue
@@ -466,7 +462,7 @@ def _round_ends(root: Node, source: bytes) -> int:
         joined = group.parent if group is not None else None
         if not _called(call, source, "c.shoutToScene") or listed is None or listed.type != "sequence_expression" \
                 or group is None or group.type != "parenthesized_expression" or joined is None \
-                or joined.type != "binary_expression" or _operator(joined) != "&&":
+                or joined.type != "binary_expression" or operator(joined) != "&&":
             continue
         items = listed.named_children
         stuff = items[0] if len(items) == 2 else None
@@ -643,7 +639,7 @@ def _spawn_limits(root: Node, source: bytes) -> list[Node]:
         less = number.parent if number is not None else None
         power = less.parent.parent if less is not None and less.parent is not None else None
         if not _called(number, source, "c.asNumber") or less is None or less.type != "binary_expression" \
-                or _operator(less) != "-" or not _called(power, source, "Math.pow"):
+                or operator(less) != "-" or not _called(power, source, "Math.pow"):
             continue
         floor = power.parent.parent if power is not None and power.parent is not None else None
         outer = floor.parent.parent if floor is not None and floor.parent is not None else None

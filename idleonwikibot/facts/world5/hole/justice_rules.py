@@ -40,6 +40,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.guards import Guard, conjoined, disjoined, guards, valued
@@ -114,11 +115,6 @@ def read_justice_rules(root: Node, source: bytes) -> Record:
     return {"letters": letters, "every": every, "picks": picks, "redraws": redraws, "changes": changes}
 
 
-def _operator(node: Node) -> str:
-    found = node.child_by_field_name("operator")
-    return found.type if found is not None else ""
-
-
 def _said(node: Node | None, source: bytes) -> str:
     return text_of(node, source) if node is not None else ""
 
@@ -131,7 +127,7 @@ def _whole(node: Node, source: bytes) -> int | None:
 
 def _number(node: Node, source: bytes) -> float | None:
     """A number as the code writes it, ``-`` allowed, no exponent."""
-    if node.type == "unary_expression" and _operator(node) == "-":
+    if node.type == "unary_expression" and nodes.operator(node) == "-":
         inner = node.child_by_field_name("argument")
         found = _number(inner, source) if inner is not None and inner.type == "number" else None
         return None if found is None else -found
@@ -234,7 +230,7 @@ class _Atoms:
         parts = self._and(node)
         if len(parts) > 1:
             return {"all": [self._one(part) for part in parts]}
-        operator = _operator(node) if node.type == "binary_expression" else ""
+        operator = nodes.operator(node) if node.type == "binary_expression" else ""
         left = node.child_by_field_name("left") if operator else None
         right = node.child_by_field_name("right") if operator else None
         if operator == "==" and left is not None and right is not None and _whole(left, source) is not None:
@@ -268,17 +264,17 @@ class _Atoms:
 
     def _and(self, node: Node) -> list[Node]:
         """``a && b`` at the top, each part unwrapped; the node alone otherwise."""
-        if node.type != "binary_expression" or _operator(node) != "&&":
+        if node.type != "binary_expression" or nodes.operator(node) != "&&":
             return [node]
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
         if left is None or right is None:
             return [node]
-        return [*self._and(left), unwrapped(right)] if _operator(left) == "&&" and left.type == "binary_expression" \
+        return [*self._and(left), unwrapped(right)] if nodes.operator(left) == "&&" and left.type == "binary_expression" \
             else [unwrapped(left), unwrapped(right)]
 
     def _held(self, node: Node) -> Record | None:
         """``[!]hasOwnProperty.call(this._GenINFO[K].h, "W")``: the mark held, or not."""
-        negated = node.type == "unary_expression" and _operator(node) == "!"
+        negated = node.type == "unary_expression" and nodes.operator(node) == "!"
         call = node.child_by_field_name("argument") if negated else node
         if call is None or call.type != "call_expression" or _said(call.child_by_field_name("function"), self.source) != HELD:
             return None
@@ -299,7 +295,7 @@ class _Atoms:
         arguments = node.child_by_field_name("arguments")
         given = arguments.named_children if arguments is not None else []
         summed = given[0] if len(given) == 1 else None
-        if summed is None or summed.type != "binary_expression" or _operator(summed) != "+":
+        if summed is None or summed.type != "binary_expression" or nodes.operator(summed) != "+":
             return None
         base, marked = summed.child_by_field_name("left"), summed.child_by_field_name("right")
         number = _whole(base, self.source) if base is not None else None
@@ -421,19 +417,19 @@ def _random_int(node: Node, source: bytes) -> bool:
 
 def _every(node: Node, source: bytes) -> tuple[int, int, int] | None:
     """``(r, slot, N)`` of ``r == (slot + 1) % N``, the slot read with ``c.asNumber`` or not."""
-    if node.type != "binary_expression" or _operator(node) != "==":
+    if node.type != "binary_expression" or nodes.operator(node) != "==":
         return None
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     at = _whole(left, source) if left is not None else None
     if at is None or right is None:
         return None
     kept = unwrapped(right)
-    if kept.type != "binary_expression" or _operator(kept) != "%":
+    if kept.type != "binary_expression" or nodes.operator(kept) != "%":
         return None
     counted, every = kept.child_by_field_name("left"), kept.child_by_field_name("right")
     size = _whole(every, source) if every is not None else None
     summed = unwrapped(counted) if counted is not None else None
-    if size is None or summed is None or summed.type != "binary_expression" or _operator(summed) != "+":
+    if size is None or summed is None or summed.type != "binary_expression" or nodes.operator(summed) != "+":
         return None
     read, one = summed.child_by_field_name("left"), summed.child_by_field_name("right")
     if read is None or one is None or _whole(one, source) != 1:

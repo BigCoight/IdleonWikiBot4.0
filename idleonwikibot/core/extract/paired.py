@@ -52,9 +52,10 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.indexes import Shape, peel, shape_of, walk
 from idleonwikibot.core.extract.save_keys import find_save_entries
-from idleonwikibot.core.extract.writes import attribute_of, text_of
+from idleonwikibot.core.extract.writes import attribute_of
 
 #: The attribute every shipped table is reached through:
 #: ``getGameAttribute("CustomLists").h.TowerInfo``.
@@ -147,7 +148,7 @@ def find_alignments(tree: Tree) -> list[Alignment]:
             # Two arrays read at `[0]` near each other are near each other.
             # This is where the shipped namesake's confusion would enter.
             continue
-        spelled = text_of(peel(index))
+        spelled = nodes.own_text(peel(index))
         container = attribute_of(base)
         if container is not None and container in saved:
             saves.append((node, container, spelled))
@@ -182,9 +183,9 @@ def _shipped_table(base: Node) -> str | None:
         return None
     call = inner.child_by_field_name("object")
     haxe = inner.child_by_field_name("property")
-    if call is None or haxe is None or text_of(haxe) != "h":
+    if call is None or haxe is None or nodes.own_text(haxe) != "h":
         return None
-    return text_of(name) if attribute_of(call) == SHIPPED else None
+    return nodes.own_text(name) if attribute_of(call) == SHIPPED else None
 
 
 def one_expression(left: Node, right: Node) -> bool:

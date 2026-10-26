@@ -85,6 +85,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import matched_quietly
 from idleonwikibot.core.extract.facts import remembered
 from idleonwikibot.core.extract.locate import find_module_aliases
@@ -534,12 +535,12 @@ def _pushes(tree: Tree) -> list[tuple[int, str, int | None]]:
                 name = function.child_by_field_name("property")
                 subject = function.child_by_field_name("object")
                 if name is not None and name.text == PUSH and subject is not None:
-                    arguments = _arguments(node)
+                    arguments = nodes.call_arguments(node)
                     value = None
                     if len(arguments) == 1 and arguments[0].type == "number":
-                        text = _text(arguments[0])
+                        text = nodes.own_text(arguments[0])
                         value = int(text) if text.isdigit() else None
-                    found.append((node.start_byte, _text(subject), value))
+                    found.append((node.start_byte, nodes.own_text(subject), value))
         stack.extend(node.children)
     return found
 
@@ -654,7 +655,7 @@ def _creation_events(
                     right = node.child_by_field_name("right")
                     if right is not None and right.type == "string":
                         found.append(
-                            (node.start_byte, "picture", None, _text(right)[1:-1], None)
+                            (node.start_byte, "picture", None, nodes.own_text(right)[1:-1], None)
                         )
         if node.type == "call_expression":
             function = node.child_by_field_name("function")
@@ -669,7 +670,7 @@ def _creation_events(
                     and subject is not None
                     and SETTINGS in (subject.text or b"")
                 ):
-                    arguments = _arguments(node)
+                    arguments = nodes.call_arguments(node)
                     value = _number(arguments[0]) if len(arguments) == 1 else None
                     found.append((node.start_byte, "push", value, "", None))
         stack.extend(node.children)
@@ -678,7 +679,7 @@ def _creation_events(
 
 def _one_creation(node: Node) -> Creation | None:
     """``createRecycledActor(getActorType(<n>), <x>, <y>, ...)``, or ``None``."""
-    arguments = _arguments(node)
+    arguments = nodes.call_arguments(node)
     if len(arguments) < 3:
         return None
     which = arguments[0]
@@ -690,7 +691,7 @@ def _one_creation(node: Node) -> Creation | None:
     named = inner.child_by_field_name("property")
     if named is None or named.text != GET_ACTOR_TYPE:
         return None
-    got = _arguments(which)
+    got = nodes.call_arguments(which)
     if len(got) != 1 or got[0].type != "number":
         return None
     x, y = _number(arguments[1]), _number(arguments[2])
@@ -698,7 +699,7 @@ def _one_creation(node: Node) -> Creation | None:
         return None
     if _handler(node) != INIT or not _unconditional(node):
         return None
-    return Creation(type_id=int(_text(got[0])), x=x, y=y)
+    return Creation(type_id=int(nodes.own_text(got[0])), x=x, y=y)
 
 
 def find_actor_growth(tree: Tree) -> dict[int, tuple[float, float]]:
@@ -762,7 +763,7 @@ def _holds_by_default(node: Node) -> bool:
             left = parent.child_by_field_name("left")
             if (
                 operator is not None
-                and _text(operator) in ("&&", "||")
+                and nodes.own_text(operator) in ("&&", "||")
                 and left is not None
                 and left.id != up.id
                 and _tests_own_value(left)
@@ -779,7 +780,7 @@ def _tests_own_value(node: Node) -> bool:
         one = stack.pop()
         if one.type == "binary_expression":
             operator = one.child_by_field_name("operator")
-            if operator is not None and _text(operator) in ("==", "===") and (
+            if operator is not None and nodes.own_text(operator) in ("==", "===") and (
                 OWN_VALUE in (one.text or b"")
             ):
                 return True
@@ -843,13 +844,13 @@ def find_event(tree: Tree) -> Event | None:
             right = one.child_by_field_name("right")
             operator = one.child_by_field_name("operator")
             if left is not None and right is not None and operator is not None:
-                spelt = _text(operator)
+                spelt = nodes.own_text(operator)
                 if (
                     spelt in ("==", "===")
                     and left.type == "string"
-                    and EVENT_VARIABLE in _text(right)
+                    and EVENT_VARIABLE in nodes.own_text(right)
                 ):
-                    name = _text(left)[1:-1]
+                    name = nodes.own_text(left)[1:-1]
                 if spelt == ">" and not until:
                     number = _number(left)
                     if number is not None and EVENT_TIMER in (right.text or b""):
@@ -865,7 +866,7 @@ def _event_block(tree: Tree) -> Node | None:
         node = stack.pop()
         if node.type == "assignment_expression":
             left = node.child_by_field_name("left")
-            if left is not None and _text(left).endswith(EVENT_STATUS):
+            if left is not None and nodes.own_text(left).endswith(EVENT_STATUS):
                 return node.child_by_field_name("right")
         stack.extend(node.children)
     return None
@@ -988,7 +989,7 @@ def _named_picture(node: Node) -> str:
                 if name is not None and name.text == SET_ANIMATION:
                     argument = _only_argument(one)
                     if argument is not None and argument.type == "string":
-                        return _text(argument)[1:-1]
+                        return nodes.own_text(argument)[1:-1]
         stack.extend(one.children)
     return ""
 
@@ -1005,7 +1006,7 @@ def _holds(node: Node | None, number: int, portal: int) -> bool | None:
     right = node.child_by_field_name("right")
     if operator is None or left is None or right is None:
         return None
-    spelt = _text(operator)
+    spelt = nodes.own_text(operator)
     if spelt == "&&":
         first, second = _holds(left, number, portal), _holds(right, number, portal)
         if first is None or second is None:
@@ -1107,7 +1108,7 @@ def _guarding_animations(node: Node) -> tuple[str, ...]:
             right = parent.child_by_field_name("right")
             if (
                 operator is not None
-                and _text(operator) == "&&"
+                and nodes.own_text(operator) == "&&"
                 and left is not None
                 and right is not None
                 and right.start_byte <= node.start_byte < right.end_byte
@@ -1144,7 +1145,7 @@ def _animation_names(node: Node) -> tuple[str, ...]:
                     and subject is not None
                     and subject.type == "string"
                 ):
-                    found += _text(subject)[1:-1].split(" ")
+                    found += nodes.own_text(subject)[1:-1].split(" ")
         # `"fillerzzz" == this.actor.getAnimation()` -- one name on its own.
         if one.type == "binary_expression":
             operator = one.child_by_field_name("operator")
@@ -1152,14 +1153,14 @@ def _animation_names(node: Node) -> tuple[str, ...]:
             right = one.child_by_field_name("right")
             if (
                 operator is not None
-                and _text(operator) == "=="
+                and nodes.own_text(operator) == "=="
                 and left is not None
                 and right is not None
                 and GET_ANIMATION in (one.text or b"")
             ):
                 for side in (left, right):
                     if side.type == "string":
-                        found.append(_text(side)[1:-1])
+                        found.append(nodes.own_text(side)[1:-1])
         stack.extend(one.children)
     return tuple(one for one in found if one)
 
@@ -1181,9 +1182,9 @@ def _self_growth_nodes(
                     name is not None
                     and name.text == GROW_TO
                     and subject is not None
-                    and _text(subject).endswith(".actor")
+                    and nodes.own_text(subject).endswith(".actor")
                 ):
-                    arguments = _arguments(node)
+                    arguments = nodes.call_arguments(node)
                     if len(arguments) >= 2:
                         across = _number(arguments[0])
                         down = _number(arguments[1])
@@ -1208,9 +1209,9 @@ def _self_growth(tree: Tree) -> list[tuple[int, tuple[float, float]]]:
                     name is not None
                     and name.text == GROW_TO
                     and subject is not None
-                    and _text(subject).endswith(".actor")
+                    and nodes.own_text(subject).endswith(".actor")
                 ):
-                    arguments = _arguments(node)
+                    arguments = nodes.call_arguments(node)
                     if len(arguments) >= 2:
                         across = _number(arguments[0])
                         down = _number(arguments[1])
@@ -1300,11 +1301,11 @@ def _one_edit(
     name = function.child_by_field_name("property")
     if name is None:
         return None
-    method = _text(name)
+    method = nodes.own_text(name)
     if method not in ARRANGING and method not in SPECIAL:
         return None
     needed = ARRANGING.get(method, 0)
-    arguments = _arguments(node)
+    arguments = nodes.call_arguments(node)
     values: tuple[float, ...] = ()
 
     instance = _actor_number(function.child_by_field_name("object"))
@@ -1364,7 +1365,7 @@ def _beside(arguments: list[Node]) -> tuple[float, ...] | None:
     if left is None or right is None or operator is None:
         return None
     step = _number(right)
-    if step is None or _text(operator) not in ("+", "-"):
+    if step is None or nodes.own_text(operator) not in ("+", "-"):
         return None
     if left.type != "call_expression":
         return None
@@ -1372,12 +1373,12 @@ def _beside(arguments: list[Node]) -> tuple[float, ...] | None:
     if function is None or function.type != "member_expression":
         return None
     name = function.child_by_field_name("property")
-    if name is None or _text(name) != "getZIndex":
+    if name is None or nodes.own_text(name) != "getZIndex":
         return None
     other = _actor_number(function.child_by_field_name("object"))
     if other is None:
         return None
-    return (float(other), step if _text(operator) == "+" else -step)
+    return (float(other), step if nodes.own_text(operator) == "+" else -step)
 
 
 def _hue(arguments: list[Node]) -> tuple[float, ...] | None:
@@ -1398,9 +1399,9 @@ def _hue(arguments: list[Node]) -> tuple[float, ...] | None:
     if function is None or function.type != "member_expression":
         return None
     name = function.child_by_field_name("property")
-    if name is None or _text(name) != "createHueFilter":
+    if name is None or nodes.own_text(name) != "createHueFilter":
         return None
-    made = _arguments(inside[0])
+    made = nodes.call_arguments(inside[0])
     if len(made) != 1:
         return None
     degrees = _number(made[0])
@@ -1429,7 +1430,7 @@ def _guard_of(node: Node) -> Gate | None:
             left = parent.child_by_field_name("left")
             if (
                 operator is not None
-                and _text(operator) in ("&&", "||")
+                and nodes.own_text(operator) in ("&&", "||")
                 and left is not None
                 and left.id != up.id
             ):
@@ -1450,12 +1451,12 @@ def _last_of(node: Node) -> Node:
 
 def _gate_from(node: Node) -> Gate:
     """One guard, as the tests it makes on the player's own save."""
-    text = _text(node)
+    text = nodes.own_text(node)
     joiner = "and"
     parts = [node]
     if node.type == "binary_expression":
         operator = node.child_by_field_name("operator")
-        spelt = _text(operator) if operator is not None else ""
+        spelt = nodes.own_text(operator) if operator is not None else ""
         if spelt in ("&&", "||"):
             joiner = "and" if spelt == "&&" else "or"
             left = node.child_by_field_name("left")
@@ -1481,7 +1482,7 @@ def _question_from(node: Node) -> Question | None:
     right = node.child_by_field_name("right")
     if operator is None or left is None or right is None:
         return None
-    spelt = _text(operator)
+    spelt = nodes.own_text(operator)
     if spelt not in ("==", "===", "!=", "!==", ">", "<", ">=", "<="):
         return None
     asked = _event_question(left, right, spelt)
@@ -1508,7 +1509,7 @@ def _event_question(left: Node, right: Node, spelt: str) -> Question | None:
     given its own container name and left for whoever has both to settle.
     """
     for one, other in ((left, right), (right, left)):
-        if one.type != "string" or _text(one)[1:-1] != EVENT_ON:
+        if one.type != "string" or nodes.own_text(one)[1:-1] != EVENT_ON:
             continue
         if EVENT_STATUS.encode() not in (other.text or b""):
             continue
@@ -1534,7 +1535,7 @@ def _save_read(node: Node) -> tuple[str, tuple[int | str, ...]] | None:
             subject = node.child_by_field_name("object")
             if index is None or subject is None:
                 return None
-            text = _text(index)
+            text = nodes.own_text(index)
             if index.type == "number" and text.lstrip("-").isdigit():
                 path.append(int(text))
             elif index.type == "string":
@@ -1548,7 +1549,7 @@ def _save_read(node: Node) -> tuple[str, tuple[int | str, ...]] | None:
             subject = node.child_by_field_name("object")
             if name is None or subject is None:
                 return None
-            spelt = _text(name)
+            spelt = nodes.own_text(name)
             if spelt != "h":
                 path.append(spelt)
             node = subject
@@ -1564,9 +1565,9 @@ def _save_read(node: Node) -> tuple[str, tuple[int | str, ...]] | None:
                 argument = _only_argument(node)
                 if argument is None or argument.type != "string":
                     return None
-                return _text(argument)[1:-1], tuple(reversed(path))
+                return nodes.own_text(argument)[1:-1], tuple(reversed(path))
             # `asNumber(...)` and its like wrap the read and change nothing.
-            arguments = _arguments(node)
+            arguments = nodes.call_arguments(node)
             if len(arguments) != 1:
                 return None
             node = arguments[0]
@@ -1607,7 +1608,7 @@ def _unconditional(node: Node) -> bool:
             return False
         elif parent.type == "binary_expression":
             operator = parent.child_by_field_name("operator")
-            if operator is not None and _text(operator) in ("&&", "||"):
+            if operator is not None and nodes.own_text(operator) in ("&&", "||"):
                 left = parent.child_by_field_name("left")
                 if left is None or left.id != up.id:
                     return False
@@ -1628,19 +1629,11 @@ def _handler(node: Node) -> str:
         if up.type == "pair":
             key = up.child_by_field_name("key")
             if key is not None:
-                text = _text(key).strip('"')
+                text = nodes.own_text(key).strip('"')
                 if text == INIT or text.startswith("_"):
                     found = text
         up = up.parent
     return found
-
-
-def _arguments(node: Node) -> list[Node]:
-    """Every argument of a call, comments left out."""
-    arguments = node.child_by_field_name("arguments")
-    if arguments is None:
-        return []
-    return [child for child in arguments.named_children if child.type != "comment"]
 
 
 def _number(node: Node) -> float | None:
@@ -1654,7 +1647,7 @@ def _number(node: Node) -> float | None:
     if node.type not in ("number", "unary_expression"):
         return None
     try:
-        return float(_text(node))
+        return float(nodes.own_text(node))
     except ValueError:
         return None
 
@@ -1697,9 +1690,9 @@ def _walk_bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
         if name.startswith(prefix) and name.removeprefix(prefix).isdigit()
     }
     found = [
-        (aliases[_text(one["owner"])], one["set"].start_byte, one["set"].end_byte)
+        (aliases[nodes.own_text(one["owner"])], one["set"].start_byte, one["set"].end_byte)
         for one in matched_quietly(tree.root_node, PROTOTYPES)
-        if _text(one["owner"]) in aliases
+        if nodes.own_text(one["owner"]) in aliases
     ]
     return sorted(found)
 
@@ -1746,14 +1739,14 @@ def _one_platform(node: Node) -> tuple[int, int] | None:
     if left.type != "subscript_expression":
         return None
     index = left.child_by_field_name("index")
-    if index is None or index.type != "number" or _text(index) != str(PLATFORM_SLOT):
+    if index is None or index.type != "number" or nodes.own_text(index) != str(PLATFORM_SLOT):
         return None
     subject = left.child_by_field_name("object")
     if subject is None or subject.type != "call_expression":
         return None
     if _attribute_named(subject) != PLATFORMS:
         return None
-    text = _text(right)
+    text = nodes.own_text(right)
     return (node.start_byte, int(text)) if text.isdigit() else None
 
 
@@ -1766,7 +1759,7 @@ def _attribute_named(node: Node) -> str | None:
     if name is None or name.text != GET_ATTRIBUTE:
         return None
     argument = _only_argument(node)
-    return None if argument is None or argument.type != "string" else _text(argument)
+    return None if argument is None or argument.type != "string" else nodes.own_text(argument)
 
 
 def _one_call(node: Node) -> tuple[int, int, str] | None:
@@ -1786,7 +1779,7 @@ def _one_call(node: Node) -> tuple[int, int, str] | None:
     instance = _actor_number(subject)
     if instance is None:
         return None
-    return node.start_byte, instance, _text(argument)[1:-1]
+    return node.start_byte, instance, nodes.own_text(argument)[1:-1]
 
 
 def _actor_number(node: Node | None) -> int | None:
@@ -1810,7 +1803,7 @@ def _actor_number(node: Node | None) -> int | None:
     argument = _only_argument(node)
     if argument is None or argument.type != "number":
         return None
-    text = _text(argument)
+    text = nodes.own_text(argument)
     return int(text) if text.isdigit() else None
 
 
@@ -1822,8 +1815,3 @@ def _only_argument(node: Node) -> Node | None:
     named = [child for child in arguments.named_children if child.type != "comment"]
     return named[0] if len(named) == 1 else None
 
-
-def _text(node: Node) -> str:
-    raw = node.text
-    assert raw is not None
-    return raw.decode("utf-8", errors="replace")

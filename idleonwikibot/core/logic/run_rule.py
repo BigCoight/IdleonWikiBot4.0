@@ -43,6 +43,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import (
     NO_RETURN,
@@ -188,16 +189,11 @@ def _number_text(value: Any) -> str:
     return str(value)
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", "replace") if raw is not None else ""
-
-
 def _unquoted(node: Node) -> str | None:
     """The value of a string literal, or None."""
     if node.type != "string":
         return None
-    return unescape(_text(node)[1:-1])
+    return unescape(nodes.own_text(node)[1:-1])
 
 
 def term_name(node: Node) -> str | None:
@@ -209,7 +205,7 @@ def term_name(node: Node) -> str | None:
     if node.type == "parenthesized_expression" and node.named_children:
         return term_name(node.named_children[0])
     if node.type in {"identifier", "this"}:
-        return _text(node)
+        return nodes.own_text(node)
     if node.type == "member_expression":
         return _member_name(node)
     if node.type == "subscript_expression":
@@ -227,9 +223,9 @@ def _member_name(node: Node) -> str | None:
     target, prop = node.child_by_field_name("object"), node.child_by_field_name("property")
     if target is None or prop is None:
         return None
-    name = _text(prop)
+    name = nodes.own_text(prop)
     # `a.engine.gameAttributes.h.Dream` is the attribute `Dream`.
-    if target.type == "member_expression" and _text(target).endswith("gameAttributes.h"):
+    if target.type == "member_expression" and nodes.own_text(target).endswith("gameAttributes.h"):
         return name
     if target.type == "this":
         return f"this.{name}"
@@ -241,7 +237,7 @@ def _call_name(node: Node) -> str | None:
     callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
     if callee is None or arguments is None or callee.type != "member_expression":
         return None
-    method = _text(callee.child_by_field_name("property") or callee)
+    method = nodes.own_text(callee.child_by_field_name("property") or callee)
     args = arguments.named_children
     if method in CONVERSIONS or method == "__cast":
         return term_name(args[0]) if args else None
@@ -256,7 +252,7 @@ def _call_name(node: Node) -> str | None:
     if method.startswith(BLOCK):
         return f"{method[len(BLOCK):]}({listed})"
     receiver = callee.child_by_field_name("object")
-    if receiver is not None and receiver.type == "identifier" and len(_text(receiver)) <= MODULE_ALIAS:
+    if receiver is not None and receiver.type == "identifier" and len(nodes.own_text(receiver)) <= MODULE_ALIAS:
         # `u.getTotalBoxesOpened()`: a module the minifier named, renamed next build.
         return f"engine.{method}({listed})"
     owner = term_name(receiver) if receiver is not None else None
@@ -266,13 +262,13 @@ def _call_name(node: Node) -> str | None:
 def _argument(node: Node) -> str:
     """One argument or index as a name writes it: literals as the game wrote them."""
     if node.type == "number":
-        return _number_text(parse_number(_text(node)))
-    if node.type == "binary_expression" and _text(node).startswith("0|"):
+        return _number_text(parse_number(nodes.own_text(node)))
+    if node.type == "binary_expression" and nodes.own_text(node).startswith("0|"):
         right = node.child_by_field_name("right")
         if right is not None:
             return _argument(right)
     named = term_name(node)
-    return named if named is not None else _text(node)
+    return named if named is not None else nodes.own_text(node)
 
 
 class RuleRunner(Evaluator):
@@ -319,7 +315,7 @@ class RuleRunner(Evaluator):
         ``2<n&&(s=s*Math.pow(1.4,n-2))`` -- and evaluating the right side
         regardless applies the guarded step to every row.
         """
-        operator = _text(self._field(node, "operator"))
+        operator = nodes.own_text(self._field(node, "operator"))
         if operator not in {"&&", "||"}:
             return super()._eval_binary_expression(node)
         left = self.evaluate(self._field(node, "left"))
@@ -358,7 +354,7 @@ class RuleRunner(Evaluator):
         found, value = self._bound(node)
         if found:
             return value
-        raise RuleRefused(f"`{_text(node)}` is not bound")
+        raise RuleRefused(f"`{nodes.own_text(node)}` is not bound")
 
     def _eval_member_expression(self, node: Node) -> Any:
         found, value = self._bound(node)
@@ -366,13 +362,13 @@ class RuleRunner(Evaluator):
             return value
         prop = node.child_by_field_name("property")
         target = node.child_by_field_name("object")
-        if prop is not None and target is not None and _text(prop) == "length":
+        if prop is not None and target is not None and nodes.own_text(prop) == "length":
             return len(self.evaluate(target))
-        if target is not None and target.type == "member_expression" and _text(target).endswith("gameAttributes.h"):
-            return self._new_account(term_name(node) or _text(node))
+        if target is not None and target.type == "member_expression" and nodes.own_text(target).endswith("gameAttributes.h"):
+            return self._new_account(term_name(node) or nodes.own_text(node))
         if target is not None and term_name(target) is not None:
             return super()._eval_member_expression(node)
-        raise RuleRefused(f"`{_text(node)[:80]}` is not bound")
+        raise RuleRefused(f"`{nodes.own_text(node)[:80]}` is not bound")
 
     def _eval_subscript_expression(self, node: Node) -> Any:
         found, value = self._bound(node)
@@ -391,9 +387,9 @@ class RuleRunner(Evaluator):
         callee = self._field(node, "function")
         arguments = [self.evaluate(one) for one in self._field(node, "arguments").named_children]
         if callee.type != "member_expression":
-            raise RuleRefused(f"`{_text(node)[:80]}` calls no method")
-        method = _text(self._field(callee, "property"))
-        receiver = _text(self._field(callee, "object"))
+            raise RuleRefused(f"`{nodes.own_text(node)[:80]}` calls no method")
+        method = nodes.own_text(self._field(callee, "property"))
+        receiver = nodes.own_text(self._field(callee, "object"))
         if method in ATTRIBUTE_CALLS and len(arguments) == 1 and isinstance(arguments[0], str):
             return self._new_account(arguments[0])
         if receiver == "Math" and method in MATH:
@@ -408,12 +404,12 @@ class RuleRunner(Evaluator):
         if method == CONTAINS and len(arguments) == 2 and len(receiver) <= MODULE_ALIAS:
             # The engine's `Lambda.has(list, value)`: whether any entry equals it.
             if not isinstance(arguments[0], list):
-                raise RuleRefused(f"`{_text(node)[:80]}` tests something not bound as a list")
+                raise RuleRefused(f"`{nodes.own_text(node)[:80]}` tests something not bound as a list")
             return arguments[1] in arguments[0]
-        if _text(callee) == HAS_OWN and len(arguments) == 2:
+        if nodes.own_text(callee) == HAS_OWN and len(arguments) == 2:
             # A lookup in one of the game's keyed maps, bound as a mapping.
             if not isinstance(arguments[0], Mapping):
-                raise RuleRefused(f"`{_text(node)[:80]}` tests a key of something not bound as a map")
+                raise RuleRefused(f"`{nodes.own_text(node)[:80]}` tests a key of something not bound as a map")
             return str(arguments[1]) in arguments[0]
         if method.startswith(BLOCK):
             name = f"{method[len(BLOCK):]}{FAMILY}"
@@ -439,7 +435,7 @@ class RuleRunner(Evaluator):
             if method == "substring":
                 return target[int(arguments[0]) : int(arguments[1]) if len(arguments) > 1 else None]
             return self._invoke(node, target, method, arguments)
-        raise RuleRefused(f"`{term_name(node) or _text(node)[:80]}` is not bound")
+        raise RuleRefused(f"`{term_name(node) or nodes.own_text(node)[:80]}` is not bound")
 
 
 def _save_root(node: Node) -> str | None:
@@ -455,12 +451,12 @@ def _save_root(node: Node) -> str | None:
     if node.type == "call_expression":
         callee = node.child_by_field_name("function")
         prop = callee.child_by_field_name("property") if callee is not None and callee.type == "member_expression" else None
-        if prop is not None and _text(prop) in ATTRIBUTE_CALLS:
+        if prop is not None and nodes.own_text(prop) in ATTRIBUTE_CALLS:
             return term_name(node)
         return None
     if node.type == "member_expression":
         target = node.child_by_field_name("object")
-        if target is not None and _text(target).endswith("gameAttributes.h"):
+        if target is not None and nodes.own_text(target).endswith("gameAttributes.h"):
             return term_name(node)
     return None
 
@@ -506,12 +502,12 @@ def exact_levels(expression: str, level: str) -> set[int]:
         if one.type != "binary_expression":
             continue
         operator = one.child_by_field_name("operator")
-        if operator is None or _text(operator) not in {"==", "===", "!=", "!=="}:
+        if operator is None or nodes.own_text(operator) not in {"==", "===", "!=", "!=="}:
             continue
         left, right = one.child_by_field_name("left"), one.child_by_field_name("right")
         for side, other in ((left, right), (right, left)):
             if side is not None and other is not None and other.type == "number" and term_name(side) == level:
-                value = parse_number(_text(other))
+                value = parse_number(nodes.own_text(other))
                 if float(value).is_integer():
                     found.add(int(value))
     return found

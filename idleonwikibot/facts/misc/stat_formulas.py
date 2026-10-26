@@ -28,6 +28,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import Definition
@@ -148,12 +149,6 @@ def _number_key(condition: Node | None, param: str, source: bytes) -> str | None
     return None
 
 
-def _unparenthesized(node: Node) -> Node:
-    while node.type == "parenthesized_expression" and node.named_children:
-        node = node.named_children[0]
-    return node
-
-
 def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
     """Each branch of a block that is chosen by a number, by that number.
 
@@ -184,12 +179,12 @@ def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
             if items and items[-1].type == "return_statement" and items[-1].named_children:
                 keep(key, [text_of(one, source) for one in items[:-1]], items[-1].named_children[0])
         elif statement.type == "return_statement" and statement.named_children:
-            link = _unparenthesized(statement.named_children[0])
+            link = nodes.unwrapped(statement.named_children[0])
             ahead: list[str] = []
             while True:
                 if link.type == "sequence_expression" and link.named_children:
                     ahead += [text_of(one, source) for one in link.named_children[:-1]]
-                    link = _unparenthesized(link.named_children[-1])
+                    link = nodes.unwrapped(link.named_children[-1])
                     continue
                 if link.type != "ternary_expression":
                     break
@@ -198,7 +193,7 @@ def numeric_branches(body: Node, source: bytes) -> dict[str, dict[str, object]]:
                 if key is None or value is None or rest is None:
                     break
                 keep(key, list(ahead), value)
-                link = _unparenthesized(rest)
+                link = nodes.unwrapped(rest)
     return found
 
 

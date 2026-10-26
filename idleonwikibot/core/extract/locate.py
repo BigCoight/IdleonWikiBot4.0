@@ -31,6 +31,8 @@ from pathlib import Path
 import tree_sitter_javascript
 from tree_sitter import Language, Node, Parser, Tree
 
+from idleonwikibot.core.extract import nodes
+
 JAVASCRIPT = Language(tree_sitter_javascript.language())
 
 
@@ -64,18 +66,12 @@ def read_bundle(path: Path) -> bytes:
     return path.read_bytes()
 
 
-def _node_text(node: Node) -> str:
-    raw = node.text
-    assert raw is not None
-    return raw.decode("utf-8", errors="replace")
-
-
 def _parameter_names(node: Node) -> tuple[str, ...]:
     parameters = node.child_by_field_name("parameters")
     if parameters is None:
         return ()
     return tuple(
-        _node_text(child) for child in parameters.named_children if child.type != "comment"
+        nodes.own_text(child) for child in parameters.named_children if child.type != "comment"
     )
 
 
@@ -114,8 +110,8 @@ def _as_definition(node: Node) -> Definition | None:
         return None
 
     return Definition(
-        name=_node_text(property_node),
-        owner=_node_text(object_node),
+        name=nodes.own_text(property_node),
+        owner=nodes.own_text(object_node),
         body=body,
         parameters=_parameter_names(right),
         offset=node.start_byte,
@@ -164,7 +160,7 @@ def _as_property_definition(node: Node) -> Definition | None:
     return Definition(
         # A property key is written bare, quoted or single-quoted, and the three
         # spellings name the same handler.
-        name=_node_text(key).strip("\"'"),
+        name=nodes.own_text(key).strip("\"'"),
         owner="",
         body=body,
         parameters=_parameter_names(value),
@@ -201,7 +197,7 @@ def find_module_aliases(tree: Tree) -> dict[str, str]:
     aliases: dict[str, str] = {}
     # An alias the minifier reuses keeps the name it is given first in the code.
     for one in sorted(matched_quietly(tree.root_node, NAMED), key=lambda one: one["object"].start_byte):
-        aliases.setdefault(_node_text(one["object"]), _node_text(one["name"]).strip("\"'"))
+        aliases.setdefault(nodes.own_text(one["object"]), nodes.own_text(one["name"]).strip("\"'"))
     return aliases
 
 
@@ -239,8 +235,8 @@ def find_module_constants(tree: Tree) -> dict[str, dict[str, Node]]:
                     and property_node is not None
                     and object_node.type == "identifier"
                 ):
-                    owner = _node_text(object_node)
-                    constants.setdefault(owner, {})[_node_text(property_node)] = right
+                    owner = nodes.own_text(object_node)
+                    constants.setdefault(owner, {})[nodes.own_text(property_node)] = right
         stack.extend(node.children)
     return constants
 

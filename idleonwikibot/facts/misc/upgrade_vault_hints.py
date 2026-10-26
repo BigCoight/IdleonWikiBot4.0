@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import (
     literal,
     strings_equal_to,
@@ -75,10 +76,10 @@ def _arms(node: Node, source: bytes) -> list[tuple[list[int], list[str]]]:
         return [arm for child in node.named_children for arm in _arms(child, source)]
     rest = None
     if node.type == "ternary_expression":
-        test, consequence = _field(node, "condition"), _field(node, "consequence")
-        rest = _field(node, "alternative")
-    elif node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "&&":
-        test, consequence = _field(node, "left"), _field(node, "right")
+        test, consequence = nodes.field(node, "condition"), nodes.field(node, "consequence")
+        rest = nodes.field(node, "alternative")
+    elif node.type == "binary_expression" and text_of(nodes.field(node, "operator"), source) == "&&":
+        test, consequence = nodes.field(node, "left"), nodes.field(node, "right")
     else:
         return []
     rows = _rows(test, source)
@@ -91,8 +92,8 @@ def _rows(test: Node, source: bytes) -> list[int]:
     test = unwrapped(test)
     if test.type != "binary_expression":
         return []
-    operator = text_of(_field(test, "operator"), source)
-    left, right = _field(test, "left"), _field(test, "right")
+    operator = text_of(nodes.field(test, "operator"), source)
+    left, right = nodes.field(test, "left"), nodes.field(test, "right")
     if operator == "||":
         both = _rows(left, source), _rows(right, source)
         return both[0] + both[1] if all(both) else []
@@ -111,25 +112,13 @@ def _texts(consequence: Node, source: bytes) -> list[str]:
     stack = [consequence]
     while stack:
         node = stack.pop()
-        if node.type == "assignment_expression" and text_of(_field(node, "left"), source) == TEXT:
-            texts.append(str(literal(_field(node, "right"), source)))
+        if node.type == "assignment_expression" and text_of(nodes.field(node, "left"), source) == TEXT:
+            texts.append(str(literal(nodes.field(node, "right"), source)))
             continue
         stack.extend(reversed(node.named_children))
     if not texts:
         raise FactNotFound(f"an arm sets no hint: `{text_of(consequence, source)[:80]}`")
     return texts
-
-
-def _field(node: Node, name: str) -> Node:
-    """A node's child by its field name.
-
-    Raises:
-        FactNotFound: If the node has no such child.
-    """
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
 
 
 class UpgradeVaultHintsRecord(Model):

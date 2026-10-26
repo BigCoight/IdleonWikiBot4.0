@@ -61,6 +61,7 @@ import re
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.report import Decipherer
 
@@ -76,12 +77,6 @@ _RANGE = re.compile(r"range\((?=[^()]*\+ 1\))")
 
 #: An annotation's argument, keeping the number and dropping the prose.
 _LABEL = re.compile(r"(?<=[\[(])\s*(-?\d+(?:\.\d+)?|\"[^\"]*\")\s*=\s*[^,)\]]*")
-
-
-def walk(node: Node):  # type: ignore[no-untyped-def]
-    yield node
-    for child in node.children:
-        yield from walk(child)
 
 
 def joining_text(node: Node, source: bytes) -> bool:
@@ -106,7 +101,7 @@ def joining_text(node: Node, source: bytes) -> bool:
 def wanted(body: Node, source: bytes) -> collections.Counter[str]:
     """Every binary arithmetic operator one branch really has."""
     found: collections.Counter[str] = collections.Counter()
-    for node in walk(body):
+    for node in nodes.walk(body):
         if node.type not in ("binary_expression", "augmented_assignment_expression"):
             continue
         operator = node.child_by_field_name("operator")

@@ -27,6 +27,8 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
+
 #: The fewest items an array or packed string needs to be listed.
 FEWEST_ITEMS = 4
 
@@ -161,7 +163,7 @@ def _arm(finder: _Finder, node: Node) -> tuple[str, list[Node]] | None:
     consequence = node.child_by_field_name("consequence")
     if condition is None or consequence is None:
         return None
-    condition = _unwrapped(condition)
+    condition = nodes.unwrapped(condition)
     if condition.type != "binary_expression":
         return None
     operator = condition.child_by_field_name("operator")
@@ -182,7 +184,7 @@ def _arm(finder: _Finder, node: Node) -> tuple[str, list[Node]] | None:
 
 def _yielded(node: Node) -> Node | None:
     """The literal an arm yields: the node itself, or one returned or assigned."""
-    node = _unwrapped(node)
+    node = nodes.unwrapped(node)
     if _literal(node):
         return node
     if node.type == "statement_block" and len(node.named_children) == 1:
@@ -201,7 +203,7 @@ def _alternative(node: Node) -> Node | None:
     if alternative.type == "else_clause":
         inner = alternative.named_children
         return inner[0] if inner else None
-    return _unwrapped(alternative)
+    return nodes.unwrapped(alternative)
 
 
 def _runs(finder: _Finder, block: Node) -> None:
@@ -243,7 +245,7 @@ def _string_set(statement: Node) -> Node | None:
 def _returned(node: Node) -> Node | None:
     if node.type != "return_statement" or not node.named_children:
         return None
-    return _unwrapped(node.named_children[0])
+    return nodes.unwrapped(node.named_children[0])
 
 
 def _assigned(node: Node) -> Node | None:
@@ -252,17 +254,11 @@ def _assigned(node: Node) -> Node | None:
     if node.type not in ("assignment_expression", "augmented_assignment_expression"):
         return None
     right = node.child_by_field_name("right")
-    return _unwrapped(right) if right is not None else None
-
-
-def _unwrapped(node: Node) -> Node:
-    while node.type == "parenthesized_expression" and node.named_children:
-        node = node.named_children[0]
-    return node
+    return nodes.unwrapped(right) if right is not None else None
 
 
 def _literal(node: Node) -> bool:
-    node = _unwrapped(node)
+    node = nodes.unwrapped(node)
     if node.type in ("number", "string"):
         return True
     if node.type == "unary_expression" and node.named_children:

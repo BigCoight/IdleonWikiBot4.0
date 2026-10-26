@@ -50,6 +50,7 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.core.extract.nodes import operator
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of, occurrences
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
@@ -233,8 +234,8 @@ def _code_drops(root: Node, source: bytes) -> list[dict[str, Any]]:
         either = climb(held, frozenset({"parenthesized_expression"})).parent
         group = climb(either, frozenset({"parenthesized_expression"})) if either is not None else None
         test = group.parent if group is not None else None
-        if either is None or either.type != "binary_expression" or _operator(either) != "||" \
-                or test is None or test.type != "binary_expression" or _operator(test) != "&&":
+        if either is None or either.type != "binary_expression" or operator(either) != "||" \
+                or test is None or test.type != "binary_expression" or operator(test) != "&&":
             continue
         found = _on(UNLESS_HELD, canonical_of(test))
         if found is not None:
@@ -268,11 +269,6 @@ def _code_drops(root: Node, source: bytes) -> list[dict[str, Any]]:
     if not unless_held or not meeting:
         raise FactNotFound(f"code drops: {len(unless_held)} held-once drops, {len(meeting)} meeting grants")
     return drops
-
-
-def _operator(node: Node) -> str:
-    found = node.child_by_field_name("operator")
-    return found.type if found is not None else ""
 
 
 def _unmet(test: Canon) -> str | None:

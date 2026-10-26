@@ -21,6 +21,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.guards import guards
@@ -138,7 +139,7 @@ def _lists(node: Canon) -> bool:
 def _range(node: Node, upgrade: int) -> Record | None:
     """``lo <= x && hi >= x && 1 != EmporiumBonus(n)``: the bounds tested beside the upgrade."""
     chain = node.parent
-    while chain is not None and chain.type == "binary_expression" and _operator(chain) == "&&":
+    while chain is not None and chain.type == "binary_expression" and nodes.operator(chain) == "&&":
         parts = _conjoined(chain)
         low = next((found for part in parts if (found := _on(LOW, part)) is not None), None)
         high = next((found for part in parts if (found := _on(HIGH, part)) is not None), None)
@@ -151,16 +152,11 @@ def _range(node: Node, upgrade: int) -> Record | None:
 def _conjoined(node: Node) -> list[Node]:
     if node.type == "parenthesized_expression" and node.named_children:
         return _conjoined(node.named_children[-1])
-    if node.type == "binary_expression" and _operator(node) == "&&":
+    if node.type == "binary_expression" and nodes.operator(node) == "&&":
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
         if left is not None and right is not None:
             return _conjoined(left) + _conjoined(right)
     return [node]
-
-
-def _operator(node: Node) -> str:
-    found = node.child_by_field_name("operator")
-    return found.type if found is not None else ""
 
 
 class EmporiumUnlocksRecord(Model):

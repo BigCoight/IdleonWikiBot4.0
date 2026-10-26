@@ -34,7 +34,7 @@ from typing import TYPE_CHECKING, Any
 from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
-from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 
 if TYPE_CHECKING:
@@ -48,10 +48,6 @@ Record = Mapping[str, Any]
 
 #: Reads one fact out of the code it lives in.
 Reader = Callable[[Node, bytes], Record]
-
-
-class FactNotFound(ValueError):
-    """A fact is not where it has always been."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -297,3 +293,5 @@ def walk(node: Node) -> list[Node]:
         found.append(one)
         stack.extend(one.children)
     return found
+
+__all__ = ["FactNotFound"]

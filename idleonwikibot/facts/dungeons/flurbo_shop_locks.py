@@ -21,6 +21,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import (
     literal,
     strings_equal_to,
@@ -69,8 +70,8 @@ def read_flurbo_shop_locks(root: Node, source: bytes) -> Record:
     arms: list[dict[str, object]] = []
     node = chain
     while node.type == "ternary_expression":
-        arms.append({"below": _threshold(_field(node, "condition"), source)} | _line(_field(node, "consequence"), source))
-        node = unwrapped(_field(node, "alternative"))
+        arms.append({"below": _threshold(nodes.field(node, "condition"), source)} | _line(nodes.field(node, "consequence"), source))
+        node = unwrapped(nodes.field(node, "alternative"))
     arms.append({"below": None} | _line(node, source))
     return {"arms": arms}
 
@@ -79,30 +80,30 @@ def _tests_row(node: Node, source: bytes) -> bool:
     """Whether a node is an arm of the chain: a conditional testing the row against a threshold."""
     if node.type != "ternary_expression":
         return False
-    condition = unwrapped(_field(node, "condition"))
-    return (condition.type == "binary_expression" and text_of(_field(condition, "operator"), source) == ">"
-            and ROW in text_of(_field(condition, "right"), source))
+    condition = unwrapped(nodes.field(node, "condition"))
+    return (condition.type == "binary_expression" and text_of(nodes.field(condition, "operator"), source) == ">"
+            and ROW in text_of(nodes.field(condition, "right"), source))
 
 
 def _threshold(condition: Node, source: bytes) -> int:
     condition = unwrapped(condition)
-    if (condition.type == "binary_expression" and text_of(_field(condition, "operator"), source) == ">"
-            and ROW in text_of(_field(condition, "right"), source)):
-        return int(literal(_field(condition, "left"), source))
+    if (condition.type == "binary_expression" and text_of(nodes.field(condition, "operator"), source) == ">"
+            and ROW in text_of(nodes.field(condition, "right"), source)):
+        return int(literal(nodes.field(condition, "left"), source))
     raise FactNotFound(f"an arm does not test the row: `{text_of(condition, source)[:80]}`")
 
 
 def _line(consequence: Node, source: bytes) -> dict[str, object]:
     consequence = unwrapped(consequence)
-    if consequence.type != "assignment_expression" or text_of(_field(consequence, "left"), source) != TEXT:
+    if consequence.type != "assignment_expression" or text_of(nodes.field(consequence, "left"), source) != TEXT:
         raise FactNotFound(f"an arm sets no line: `{text_of(consequence, source)[:80]}`")
-    parts = _joined(_field(consequence, "right"), source)
+    parts = _joined(nodes.field(consequence, "right"), source)
     texts = [part for part in parts if part.type == "string"]
     rounds = [part for part in parts if part.type == "call_expression"]
     if len(parts) == 1 and texts:
         return {"text": str(literal(texts[0], source)), "level": None, "after": None}
     if len(parts) == 3 and parts[0].type == "string" and parts[2].type == "string" and len(rounds) == 1:
-        arguments = _field(rounds[0], "arguments").named_children
+        arguments = nodes.field(rounds[0], "arguments").named_children
         found = matches(pattern(LEVEL), canonical_of(arguments[0])) if len(arguments) == 1 else []
         holes = {"base": Int(0, 99999), "from": Int(0, 999), "step": Int(0, 99999)}
         read = next((values for one in found if (values := _holes(one, holes)) is not None), None)
@@ -123,16 +124,9 @@ def _holes(binding: dict[str, Any], holes: dict[str, Int]) -> dict[str, int] | N
 def _joined(node: Node, source: bytes) -> list[Node]:
     """The pieces a ``+`` chain joins, in order."""
     node = unwrapped(node)
-    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "+":
-        return _joined(_field(node, "left"), source) + _joined(_field(node, "right"), source)
+    if node.type == "binary_expression" and text_of(nodes.field(node, "operator"), source) == "+":
+        return _joined(nodes.field(node, "left"), source) + _joined(nodes.field(node, "right"), source)
     return [node]
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
 
 
 class FlurboShopLocksRecord(Model):

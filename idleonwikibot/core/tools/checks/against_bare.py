@@ -22,6 +22,7 @@ import collections
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.report import RENAME, Decipherer
 
@@ -38,18 +39,12 @@ REMOVED = frozenset({
 RENAMED = {"DNSM": "cache.", "DummyNumbersStatManager": "cache."}
 
 
-def walk(node: Node):  # type: ignore[no-untyped-def]
-    yield node
-    for child in node.children:
-        yield from walk(child)
-
-
 def wanted(body: Node, source: bytes) -> tuple[set[str], set[str], set[str]]:
     """The calls, the attribute reads and the strings one branch really has."""
     calls: set[str] = set()
     reads: set[str] = set()
     strings: set[str] = set()
-    for node in walk(body):
+    for node in nodes.walk(body):
         if node.type == "string":
             text = source[node.start_byte : node.end_byte].decode("utf-8", "replace")
             strings.add(text.strip("\"'"))

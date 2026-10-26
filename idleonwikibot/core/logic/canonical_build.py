@@ -14,6 +14,7 @@ from collections.abc import Callable
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.nodes import own_text
 from idleonwikibot.core.logic.canonical import (
     Canon,
     make,
@@ -74,14 +75,9 @@ def _body(node: Node | None, at: Node) -> Canon:
     return make("block", "", (built,), built.start, built.end)
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    return raw.decode("utf-8", "replace") if raw is not None else ""
-
-
 def _operator(node: Node) -> str:
     found = _field(node, "operator")
-    return _text(found) if found is not None else ""
+    return own_text(found) if found is not None else ""
 
 
 def _block(node: Node) -> Canon:
@@ -173,16 +169,16 @@ def _call(node: Node) -> Canon:
         receiver, prop = _field(callee, "object"), _field(callee, "property")
         if receiver is not None and prop is not None:
             parts = [build(receiver), *arguments]
-            return make("method", _text(prop), parts, node.start_byte, node.end_byte)
+            return make("method", own_text(prop), parts, node.start_byte, node.end_byte)
     if callee is not None and callee.type == "identifier":
-        return make("call", _text(callee), arguments, node.start_byte, node.end_byte)
+        return make("call", own_text(callee), arguments, node.start_byte, node.end_byte)
     parts = [_built(callee, node), *arguments]
     return make("other", "call", parts, node.start_byte, node.end_byte)
 
 
 def _member(node: Node) -> Canon:
     owner, prop = _field(node, "object"), _field(node, "property")
-    label = _text(prop) if prop is not None else ""
+    label = own_text(prop) if prop is not None else ""
     return make("member", label, (_built(owner, node),), node.start_byte, node.end_byte)
 
 
@@ -192,15 +188,15 @@ def _subscript(node: Node) -> Canon:
 
 
 def _number(node: Node) -> Canon:
-    return number(parsed_number(_text(node)), node.start_byte, node.end_byte)
+    return number(parsed_number(own_text(node)), node.start_byte, node.end_byte)
 
 
 def _string(node: Node) -> Canon:
-    return string(unquoted(_text(node)), node.start_byte, node.end_byte)
+    return string(unquoted(own_text(node)), node.start_byte, node.end_byte)
 
 
 def _identifier(node: Node) -> Canon:
-    return make("name", _text(node), (), node.start_byte, node.end_byte)
+    return make("name", own_text(node), (), node.start_byte, node.end_byte)
 
 
 def _if(node: Node) -> Canon:
@@ -260,7 +256,7 @@ def _pair(node: Node) -> Canon:
     key, value = _field(node, "key"), _field(node, "value")
     key_canon = _built(key, node)
     if key is not None and key.type == "property_identifier":
-        key_canon = string(_text(key), key.start_byte, key.end_byte)
+        key_canon = string(own_text(key), key.start_byte, key.end_byte)
     return make("pair", ":", (key_canon, _built(value, node)), node.start_byte, node.end_byte)
 
 
@@ -268,7 +264,7 @@ def _new(node: Node) -> Canon:
     constructor = _field(node, "constructor")
     arguments_node = _field(node, "arguments")
     arguments = _all(arguments_node.named_children) if arguments_node is not None else []
-    label = _text(constructor) if constructor is not None else ""
+    label = own_text(constructor) if constructor is not None else ""
     return make("new", label, arguments, node.start_byte, node.end_byte)
 
 

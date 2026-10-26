@@ -41,6 +41,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract.nodes import call_arguments, own_text
 from idleonwikibot.core.extract.packed_codes import packed_code
 
 #: The two calls that hand an item to a player. ``addNewItem`` is deliberately
@@ -146,26 +147,13 @@ class Grant:
         return self.bundle or f"{self.module}.{self.route}".strip(".")
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    assert raw is not None
-    return raw.decode("utf-8", errors="replace")
-
-
 def _call_name(node: Node) -> str:
     """The property a call invokes, or empty for anything else."""
     function = node.child_by_field_name("function")
     if function is None or function.type != "member_expression":
         return ""
     prop = function.child_by_field_name("property")
-    return _text(prop) if prop is not None else ""
-
-
-def _arguments(node: Node) -> list[Node]:
-    holder = node.child_by_field_name("arguments")
-    if holder is None:
-        return []
-    return [child for child in holder.named_children if child.type != "comment"]
+    return own_text(prop) if prop is not None else ""
 
 
 def _binding(function: Node) -> str:
@@ -177,9 +165,9 @@ def _binding(function: Node) -> str:
         if parent.type in ("assignment_expression", "variable_declarator", "pair"):
             named = parent.child_by_field_name(field)
             if named is not None:
-                return _text(named)
+                return own_text(named)
     named = function.child_by_field_name("name")
-    return _text(named) if named is not None else ""
+    return own_text(named) if named is not None else ""
 
 
 def _route(node: Node) -> str:
@@ -228,7 +216,7 @@ def _bundle_literal(node: Node) -> str:
     while stack:
         current = stack.pop()
         if current.type == "string":
-            text = _text(current).strip("\"'")
+            text = own_text(current).strip("\"'")
             if text.startswith(BUNDLE_PREFIX):
                 return text
         stack.extend(current.children)
@@ -245,7 +233,7 @@ def _leftmost_string(node: Node) -> str:
     current = node
     while current.type == "binary_expression":
         operator = current.child_by_field_name("operator")
-        if operator is None or _text(operator) != "+":
+        if operator is None or own_text(operator) != "+":
             return ""
         left = current.child_by_field_name("left")
         if left is None:
@@ -253,7 +241,7 @@ def _leftmost_string(node: Node) -> str:
         current = left
     if current.type != "string":
         return ""
-    return _text(current).strip("\"'")
+    return own_text(current).strip("\"'")
 
 
 def _bounds(node: Node) -> tuple[int | None, int | None]:
@@ -280,9 +268,9 @@ def _bounds(node: Node) -> tuple[int | None, int | None]:
                 low = base if low is None else max(low, base)
         if current.type == "call_expression":
             name = _call_name(current)
-            arguments = _arguments(current)
+            arguments = call_arguments(current)
             literals = [
-                int(_text(one)) for one in arguments if one.type == "number" and _whole(one)
+                int(own_text(one)) for one in arguments if one.type == "number" and _whole(one)
             ]
             if name == "min" and literals:
                 high = min(literals) if high is None else min(high, min(literals))
@@ -303,7 +291,7 @@ def _added_constant(node: Node) -> int | None:
     a division says nothing about where the family starts.
     """
     operator = node.child_by_field_name("operator")
-    if operator is None or _text(operator) != "+":
+    if operator is None or own_text(operator) != "+":
         return None
     left = node.child_by_field_name("left")
     right = node.child_by_field_name("right")
@@ -312,12 +300,12 @@ def _added_constant(node: Node) -> int | None:
     sides = [(left, right), (right, left)]
     for literal, other in sides:
         if literal.type == "number" and _whole(literal) and other.type != "number":
-            return int(_text(literal))
+            return int(own_text(literal))
     return None
 
 
 def _whole(node: Node) -> bool:
-    text = _text(node)
+    text = own_text(node)
     return text.isdigit() or (text.startswith("-") and text[1:].isdigit())
 
 
@@ -330,7 +318,7 @@ def _quantity(item: str, arguments: list[Node]) -> float | None:
     if item in PACKED_QUANTITY or len(arguments) < 2 or arguments[1].type != "number":
         return None
     try:
-        return float(_text(arguments[1]))
+        return float(own_text(arguments[1]))
     except ValueError:
         return None
 
@@ -355,8 +343,8 @@ def _modules(tree: Tree) -> tuple[list[int], list[str]]:
                 and left.type == "member_expression"
             ):
                 prop = left.child_by_field_name("property")
-                if prop is not None and _text(prop) == "__name__":
-                    marks.append((node.start_byte, _text(right).strip("\"'")))
+                if prop is not None and own_text(prop) == "__name__":
+                    marks.append((node.start_byte, own_text(right).strip("\"'")))
         stack.extend(node.children)
     marks.sort()
     return [offset for offset, _ in marks], [name for _, name in marks]
@@ -389,11 +377,11 @@ def find_grants(tree: Tree) -> list[Grant]:
 
 
 def _as_grant(node: Node, call: str, offsets: list[int], names: list[str]) -> Grant | None:
-    arguments = _arguments(node)
+    arguments = call_arguments(node)
     if not arguments:
         return None
     first = arguments[0]
-    item = _text(first).strip("\"'") if first.type == "string" else ""
+    item = own_text(first).strip("\"'") if first.type == "string" else ""
     prefix = "" if item else _leftmost_string(first)
     if not item and not prefix:
         return None

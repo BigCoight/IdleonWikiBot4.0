@@ -24,6 +24,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.tools.checks.value_page import Unsupported
 
 #: Stencyl's script helper. Its members are the game's own scripting verbs --
@@ -89,10 +90,10 @@ def engine_classes(root: Node, source: bytes) -> dict[str, str]:
         prop, owner = _field(left, "property"), _field(left, "object")
         if prop is None or owner is None or owner.type != "identifier":
             continue
-        if _text(prop, source) != "__name__":
+        if nodes.text(prop, source) != "__name__":
             continue
-        seen.setdefault(_text(owner, source), set()).add(
-            _text(right, source).strip("\"'")
+        seen.setdefault(nodes.text(owner, source), set()).add(
+            nodes.text(right, source).strip("\"'")
         )
     return {letter: next(iter(found)) for letter, found in seen.items() if len(found) == 1}
 
@@ -129,10 +130,6 @@ _OWN_ROOT = frozenset({"CustomLists", "CustomMaps"})
 _HAS_OWN = "Object.prototype.hasOwnProperty."
 
 
-def _text(node: Node, source: bytes) -> str:
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
-
-
 def _field(node: Node, name: str) -> Node | None:
     return node.child_by_field_name(name)
 
@@ -145,15 +142,15 @@ def convert(node: Node, source: bytes, names: Names) -> Any:
             raise Unsupported("empty brackets")
         return convert(node.named_children[0], source, names)
     if kind == "number":
-        return ("number", float(_text(node, source)))
+        return ("number", float(nodes.text(node, source)))
     if kind == "string":
-        return ("text", _text(node, source)[1:-1])
+        return ("text", nodes.text(node, source)[1:-1])
     if kind in ("true", "false"):
         return ("number", 1.0 if kind == "true" else 0.0)
     if kind in ("null", "undefined"):
         return ("name", kind)
     if kind == "identifier":
-        return ("name", _text(node, source))
+        return ("name", nodes.text(node, source))
     if kind == "unary_expression":
         return _unary(node, source, names)
     if kind == "binary_expression":
@@ -192,7 +189,7 @@ def _require(node: Node, name: str) -> Node:
 
 
 def _unary(node: Node, source: bytes, names: Names) -> Any:
-    operator = _text(_require(node, "operator"), source)
+    operator = nodes.text(_require(node, "operator"), source)
     inner = convert(_require(node, "argument"), source, names)
     if operator == "-":
         return ("negate", inner)
@@ -204,12 +201,12 @@ def _unary(node: Node, source: bytes, names: Names) -> Any:
 
 
 def _binary(node: Node, source: bytes, names: Names) -> Any:
-    operator = _text(_require(node, "operator"), source)
+    operator = nodes.text(_require(node, "operator"), source)
     left, right = _require(node, "left"), _require(node, "right")
     # `x | 0` and `0 | x` are the compiler's integer cast, which truncates.
     if operator == "|":
         for a, b in ((left, right), (right, left)):
-            if b.type == "number" and _text(b, source) == "0":
+            if b.type == "number" and nodes.text(b, source) == "0":
                 return ("call", ("name", "floor"), [convert(a, source, names)])
         raise Unsupported("bitwise or")
     # `"" + x` is how the compiler spells a cast to text, and the page writes
@@ -239,7 +236,7 @@ def _binary(node: Node, source: bytes, names: Names) -> Any:
 
 def _is_empty_string(node: Node, source: bytes) -> bool:
     """Whether a node is the empty string literal the compiler coerces with."""
-    return node.type == "string" and _text(node, source) in ('""', "''")
+    return node.type == "string" and nodes.text(node, source) in ('""', "''")
 
 
 #: A comparison read the other way round, so an `.indexOf` sentinel test is
@@ -341,7 +338,7 @@ def _rooted_at(node: Any, roots: tuple[str, ...]) -> bool:
 
 def _member(node: Node, source: bytes, names: Names) -> Any:
     obj, prop = _require(node, "object"), _require(node, "property")
-    name = _text(prop, source)
+    name = nodes.text(prop, source)
     # `.h` is the engine's own map, not a field of the game's data.
     if name == "h":
         return convert(obj, source, names)
@@ -373,7 +370,7 @@ def _engine_receiver(node: Node, source: bytes, names: Names) -> str | None:
     """
     if node.type != "identifier":
         return None
-    found = names.classes.get(_text(node, source))
+    found = names.classes.get(nodes.text(node, source))
     if found is None:
         return None
     return "" if found == SCRIPT else found.rsplit(".", 1)[-1]
@@ -390,7 +387,7 @@ def _object_keys(node: Node, source: bytes, names: Names) -> Any:
     given = list(arguments.named_children)
     if owner is None or prop is None or len(given) != 1:
         return None
-    if _text(owner, source) != "Object" or _text(prop, source) != "keys":
+    if nodes.text(owner, source) != "Object" or nodes.text(prop, source) != "keys":
         return None
     return convert(given[0], source, names)
 
@@ -406,7 +403,7 @@ def _game_attribute(given: list[Node], source: bytes) -> Any:
     """``getGameAttribute("X")``, under the root the page reads it from."""
     if len(given) != 1 or given[0].type != "string":
         raise Unsupported("getGameAttribute of a computed name")
-    attribute = _text(given[0], source)[1:-1]
+    attribute = nodes.text(given[0], source)[1:-1]
     # The shipped tables are their own root on the page, not fields of the
     # save: `CustomLists.GodsInfo`, never `save.CustomLists.GodsInfo`.
     if attribute in _OWN_ROOT:
@@ -442,9 +439,9 @@ def _behavior(callee: Node, given: list[Node], source: bytes, names: Names) -> A
         raise Unsupported("getBehavior with no receiver")
     if holder.type == "member_expression":
         inner = _field(holder, "property")
-        if inner is not None and _text(inner, source) == "behaviors":
+        if inner is not None and nodes.text(inner, source) == "behaviors":
             holder = _require(holder, "object")
-    return ("member", convert(holder, source, names), _text(given[0], source)[1:-1])
+    return ("member", convert(holder, source, names), nodes.text(given[0], source)[1:-1])
 
 
 def _custom_block(name: str, given: list[Node], source: bytes, names: Names) -> Any:
@@ -500,8 +497,8 @@ def _call(node: Node, source: bytes, names: Names) -> Any:
     callee = _require(node, "function")
     arguments = _field(node, "arguments")
     given = [] if arguments is None else list(arguments.named_children)
-    name = _text(callee, source).rsplit(".", 1)[-1]
-    qualified = _text(callee, source)
+    name = nodes.text(callee, source).rsplit(".", 1)[-1]
+    qualified = nodes.text(callee, source)
 
     if name in _WRAPPERS:
         return _wrapped(name, given, source, names)

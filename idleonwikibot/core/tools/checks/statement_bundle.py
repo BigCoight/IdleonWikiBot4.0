@@ -25,6 +25,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.tools.checks.statements import AUGMENTED, Block, Statement
 from idleonwikibot.core.tools.checks.value_bundle import Names, convert
 from idleonwikibot.core.tools.checks.value_page import Unsupported
@@ -224,7 +225,7 @@ def _effect(node: Node, source: bytes, names: Names) -> Block:
             one for child in _named(node) for one in _effect(child, source, names)
         ]
     if kind in ("assignment_expression", "augmented_assignment_expression"):
-        operator = "=" if kind == "assignment_expression" else _text(
+        operator = "=" if kind == "assignment_expression" else nodes.text(
             _require(node, "operator"), source
         )
         if operator != "=" and operator not in AUGMENTED:
@@ -313,7 +314,7 @@ def _valued(node: Node, source: bytes, names: Names) -> tuple[Block, Any]:
         target = convert(_require(node, "left"), source, names)
         value = convert(_require(node, "right"), source, names)
         if node.type == "augmented_assignment_expression":
-            operator = _text(_require(node, "operator"), source)
+            operator = nodes.text(_require(node, "operator"), source)
             if operator not in AUGMENTED:
                 raise Unsupported(f"assignment {operator}")
             value = ("arith", AUGMENTED[operator], target, value)
@@ -344,8 +345,8 @@ def _update(node: Node, source: bytes, names: Names) -> tuple[Block, Any]:
     """
     operator = ""
     for child in node.children:
-        if _text(child, source) in _STEP:
-            operator = _text(child, source)
+        if nodes.text(child, source) in _STEP:
+            operator = nodes.text(child, source)
     target = node.child_by_field_name("argument")
     if target is None or not operator:
         raise Unsupported("an update with no target")
@@ -360,7 +361,7 @@ def _update(node: Node, source: bytes, names: Names) -> tuple[Block, Any]:
 
 def _guarded(node: Node, source: bytes, names: Names) -> Block:
     """``a && b`` and ``a || b`` at statement level, which are branches."""
-    operator = _text(_require(node, "operator"), source)
+    operator = nodes.text(_require(node, "operator"), source)
     if operator not in ("&&", "||"):
         return [("do", convert(node, source, names))]
     condition = convert(_require(node, "left"), source, names)
@@ -376,6 +377,3 @@ def _require(node: Node, field: str) -> Node:
         raise Unsupported(f"{node.type} with no {field}")
     return found
 
-
-def _text(node: Node, source: bytes) -> str:
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")

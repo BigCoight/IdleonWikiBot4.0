@@ -23,6 +23,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon
@@ -72,11 +73,11 @@ def read_talent_book_conditions(root: Node, source: bytes) -> Record:
         if found is not None and found not in chat:
             chat.append(found)
     for node in _enclosing(root, source, Literal(BOOK), "call_expression"):
-        function = _field(node, "function")
+        function = nodes.field(node, "function")
         named = function.child_by_field_name("property") if function.type == "member_expression" else function
         if named is None or text_of(named, source) != "_customBlock_DropSomething":
             continue
-        arguments = _field(node, "arguments").named_children
+        arguments = nodes.field(node, "arguments").named_children
         if len(arguments) < 2 or arguments[0].type != "string" or literal(arguments[0], source) != BOOK:
             continue
         code = unwrapped(arguments[1])
@@ -105,16 +106,16 @@ def _enclosing(root: Node, source: bytes, anchor: Literal | Name, kind: str) -> 
 
 def _chat(node: Node) -> Record | None:
     phrases = sorted(
-        (one.start, str(found["phrase"])) for one in canonical_of(_field(node, "condition")).walk()
+        (one.start, str(found["phrase"])) for one in canonical_of(nodes.field(node, "condition")).walk()
         for wanted in PHRASES if (found := _on(wanted, one)) is not None
     )
     if not phrases:
         return None
-    body = _field(node, "consequence")
+    body = nodes.field(node, "consequence")
     inner = body.named_children[0] if body.type == "statement_block" and body.named_children else body
     if inner.type != "if_statement":
         return None
-    talent = _on(UNLOCKS, unwrapped(_field(inner, "condition")))
+    talent = _on(UNLOCKS, unwrapped(nodes.field(inner, "condition")))
     if talent is None:
         return None
     said = [phrase for _, phrase in phrases]
@@ -155,7 +156,7 @@ def _unless(node: Node) -> list[str]:
     if (parent is None or parent.type != "binary_expression" or _operator(parent) != "||"
             or parent.child_by_field_name("right") != child):
         return []
-    found = [_on(NOT_MONSTER, part) for part in _conjoined(unwrapped(_field(parent, "left")))]
+    found = [_on(NOT_MONSTER, part) for part in _conjoined(unwrapped(nodes.field(parent, "left")))]
     return [str(one["monster"]) for one in found if one] if all(found) else []
 
 
@@ -164,12 +165,12 @@ def _island(call: Node) -> Record | None:
     chance: float | None = None
     parent = call.parent
     if parent is not None and parent.type == "binary_expression" and _operator(parent) == "&&":
-        guard = _on(GUARD, unwrapped(_field(parent, "left")))
+        guard = _on(GUARD, unwrapped(nodes.field(parent, "left")))
         chance = guard["chance"] if guard else None
     child, node = call, call.parent
     while node is not None:
         if node.type == "if_statement" and node.child_by_field_name("consequence") == child:
-            for part in _conjoined(unwrapped(_field(node, "condition"))):
+            for part in _conjoined(unwrapped(nodes.field(node, "condition"))):
                 if (island := _on(ISLAND, part)) is not None:
                     return {"island": island["island"], "chance": chance}
         child, node = node, node.parent
@@ -178,19 +179,12 @@ def _island(call: Node) -> Record | None:
 
 def _conjoined(node: Node) -> list[Node]:
     if node.type == "binary_expression" and _operator(node) == "&&":
-        return _conjoined(unwrapped(_field(node, "left"))) + _conjoined(unwrapped(_field(node, "right")))
+        return _conjoined(unwrapped(nodes.field(node, "left"))) + _conjoined(unwrapped(nodes.field(node, "right")))
     return [node]
 
 
 def _operator(node: Node) -> str:
-    return _field(node, "operator").type
-
-
-def _field(node: Node, name: str) -> Node:
-    found = node.child_by_field_name(name)
-    if found is None:
-        raise FactNotFound(f"`{node.type}` has no {name}")
-    return found
+    return nodes.field(node, "operator").type
 
 
 class TalentBookConditionsRecord(Model):

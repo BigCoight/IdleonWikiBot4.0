@@ -93,3 +93,7 @@ class StaleSection(ExtractionError):
             f"python -m idleonwikibot extract --version {version} "
             f"--pak <that build's default.pak>"
         )
+
+
+class FactNotFound(ValueError):
+    """A fact is not where it has always been."""

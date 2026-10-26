@@ -31,6 +31,8 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.nodes import call_arguments, own_text
+
 #: Single-argument calls that pass their argument through as the code: the
 #: game turns the concatenated string back into a number, or a number into
 #: the string it concatenates.
@@ -67,14 +69,8 @@ class PackedCode:
     chosen_from: str = ""
 
 
-def _text(node: Node) -> str:
-    raw = node.text
-    assert raw is not None
-    return raw.decode("utf-8", errors="replace")
-
-
 def _whole(node: Node) -> bool:
-    return node.type == "number" and _text(node).isdigit()
+    return node.type == "number" and own_text(node).isdigit()
 
 
 def _callee(node: Node) -> str:
@@ -84,15 +80,8 @@ def _callee(node: Node) -> str:
         return ""
     if function.type == "member_expression":
         prop = function.child_by_field_name("property")
-        return _text(prop) if prop is not None else ""
-    return _text(function) if function.type == "identifier" else ""
-
-
-def _arguments(node: Node) -> list[Node]:
-    holder = node.child_by_field_name("arguments")
-    if holder is None:
-        return []
-    return [child for child in holder.named_children if child.type != "comment"]
+        return own_text(prop) if prop is not None else ""
+    return own_text(function) if function.type == "identifier" else ""
 
 
 def _unwrapped(node: Node) -> Node:
@@ -103,9 +92,9 @@ def _unwrapped(node: Node) -> Node:
         elif (
             node.type == "call_expression"
             and _callee(node) in PASS_THROUGH
-            and len(_arguments(node)) == 1
+            and len(call_arguments(node)) == 1
         ):
-            node = _arguments(node)[0]
+            node = call_arguments(node)[0]
         else:
             return node
 
@@ -117,7 +106,7 @@ def _summands(node: Node) -> list[Node]:
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
         if (
             operator is not None
-            and _text(operator) == "+"
+            and own_text(operator) == "+"
             and left is not None
             and right is not None
         ):
@@ -129,7 +118,7 @@ def _random(node: Node) -> tuple[int, int] | None:
     """``randomInt(a, b)`` with two whole literals, as its bounds."""
     if node.type != "call_expression" or _callee(node) != "randomInt":
         return None
-    literals = [int(_text(one)) for one in _arguments(node) if _whole(one)]
+    literals = [int(own_text(one)) for one in call_arguments(node) if _whole(one)]
     return (literals[0], literals[1]) if len(literals) == 2 else None
 
 
@@ -142,7 +131,7 @@ def _scaled(node: Node) -> tuple[int, int] | None:
         return None
     operator = node.child_by_field_name("operator")
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-    if operator is None or _text(operator) != "*" or left is None or right is None:
+    if operator is None or own_text(operator) != "*" or left is None or right is None:
         return None
     for factor, other in (
         (_unwrapped(left), _unwrapped(right)),
@@ -150,7 +139,7 @@ def _scaled(node: Node) -> tuple[int, int] | None:
     ):
         bounds = _random(other)
         if _whole(factor) and bounds is not None:
-            k = int(_text(factor))
+            k = int(own_text(factor))
             return k * bounds[0], k * bounds[1]
     return None
 
@@ -165,7 +154,7 @@ def _assignments(target: Node, call: Node) -> list[Node]:
     a sibling branch of the same dispatch assigns the same scratch slot for
     another purchase.
     """
-    wanted = _text(target)
+    wanted = own_text(target)
     scope: Node | None = call.parent
     for _ in range(ASSIGNMENT_DEPTH):
         if scope is None or scope.type == "sequence_expression":
@@ -182,7 +171,7 @@ def _assignments(target: Node, call: Node) -> list[Node]:
         if node.type == "assignment_expression":
             left = node.child_by_field_name("left")
             right = node.child_by_field_name("right")
-            if left is not None and right is not None and _text(left) == wanted:
+            if left is not None and right is not None and own_text(left) == wanted:
                 found.append((node.start_byte, right))
         stack.extend(node.children)
     return [value for _, value in sorted(found, key=lambda one: one[0])]
@@ -219,13 +208,13 @@ def _list_of(node: Node) -> str:
     ):
         return ""
     prop = holder.child_by_field_name("property")
-    return f"{_text(prop)}[{_text(index)}]" if prop is not None else ""
+    return f"{own_text(prop)}[{own_text(index)}]" if prop is not None else ""
 
 
 def _level(node: Node, call: Node) -> tuple[str, int | None, int | None]:
     """A level part as its literal digits, or the range it states."""
     if node.type == "string" or _whole(node):
-        return _text(node).strip("\"'"), None, None
+        return own_text(node).strip("\"'"), None, None
     bounds = _scaled(node)
     if bounds is None and node.type in NAMED:
         # Every assignment is a level the book can have: a base roll, then a
@@ -253,14 +242,14 @@ def packed_code(argument: Node, call: Node) -> PackedCode:
             return PackedCode()
         node = _unwrapped(value)
     if _whole(node):
-        return PackedCode(head=_text(node))
+        return PackedCode(head=own_text(node))
     parts = _summands(node)
     literal = 0
     while literal < len(parts) and (
         parts[literal].type == "string" or _whole(parts[literal])
     ):
         literal += 1
-    head = "".join(_text(part).strip("\"'") for part in parts[:literal])
+    head = "".join(own_text(part).strip("\"'") for part in parts[:literal])
     rest = parts[literal:]
     if not head or not rest:
         return PackedCode(head=head)

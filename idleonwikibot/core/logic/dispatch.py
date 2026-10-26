@@ -86,6 +86,7 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.locate import (
     Definition,
     find_definitions,
@@ -222,10 +223,6 @@ class _Guard:
 _IN_CONDITION = _Guard("inside a condition, evaluated for its effect", None)
 
 
-def _text(node: Node, source: bytes) -> str:
-    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
-
-
 def _unwrapped(node: Node) -> Node:
     """A condition without the parentheses an ``if`` puts around it.
 
@@ -282,7 +279,7 @@ def _shortened(text: str) -> str:
 def _string_literal(node: Node, source: bytes) -> str | None:
     if node.type != "string":
         return None
-    text = _text(node, source)
+    text = nodes.text(node, source)
     return text[1:-1] if len(text) >= 2 else None
 
 
@@ -298,7 +295,7 @@ def _index_of(node: Node, param: str, source: bytes) -> str | None:
     prop = function.child_by_field_name("property")
     if obj is None or prop is None:
         return None
-    if _text(obj, source) != param or _text(prop, source) != "indexOf":
+    if nodes.text(obj, source) != param or nodes.text(prop, source) != "indexOf":
         return None
     args = [child for child in arguments.named_children if child.type != "comment"]
     return _string_literal(args[0], source) if len(args) == 1 else None
@@ -310,11 +307,11 @@ def _comparison(
     """What ``left == right`` comes to for this key, where the key settles it."""
     for first, second in ((left, right), (right, left)):
         literal = _string_literal(first, source)
-        if literal is not None and _text(second, source) == param:
+        if literal is not None and nodes.text(second, source) == param:
             return key == literal
         needle = _index_of(first, param, source)
         if needle is not None:
-            test = _INDEX_OF_TESTS.get(_text(second, source))
+            test = _INDEX_OF_TESTS.get(nodes.text(second, source))
             if test is not None:
                 return test(key, needle)
     return None
@@ -342,7 +339,7 @@ def settled_by(node: Node, key: str, param: str, source: bytes) -> bool | None:
     if node.type == "unary_expression":
         operator = node.child_by_field_name("operator")
         argument = node.child_by_field_name("argument")
-        if operator is None or argument is None or _text(operator, source) != "!":
+        if operator is None or argument is None or nodes.text(operator, source) != "!":
             return None
         inner = settled_by(argument, key, param, source)
         return None if inner is None else not inner
@@ -353,7 +350,7 @@ def settled_by(node: Node, key: str, param: str, source: bytes) -> bool | None:
     right = node.child_by_field_name("right")
     if operator is None or left is None or right is None:
         return None
-    symbol = _text(operator, source)
+    symbol = nodes.text(operator, source)
     if symbol in {"&&", "||"}:
         first = settled_by(left, key, param, source)
         second = settled_by(right, key, param, source)
@@ -428,11 +425,11 @@ def _scan_on(definition: Definition, source: bytes, param: str) -> Dispatch:
         right = node.child_by_field_name("right")
         if operator is None or left is None or right is None:
             return None
-        if _text(operator, source) not in {"==", "==="}:
+        if nodes.text(operator, source) not in {"==", "==="}:
             return None
         for first, second in ((left, right), (right, left)):
             literal = _string_literal(first, source)
-            if literal is not None and _text(second, source) == param:
+            if literal is not None and nodes.text(second, source) == param:
                 return literal
         return None
 
@@ -440,7 +437,7 @@ def _scan_on(definition: Definition, source: bytes, param: str) -> Dispatch:
         if condition is None:
             return _Guard("a condition the parse tree does not carry", None)
         inner = _unwrapped(condition)
-        return _Guard(f"guarded by {_shortened(_text(inner, source))}", inner)
+        return _Guard(f"guarded by {_shortened(nodes.text(inner, source))}", inner)
 
     taken: list[tuple[int, Branch]] = []
     refused: list[tuple[int, Unextractable]] = []

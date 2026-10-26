@@ -31,6 +31,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate import js_truthy
 from idleonwikibot.core.extract.locate import parse
@@ -40,7 +41,6 @@ from idleonwikibot.core.logic.run_rule import (
     RuleRefused,
     RuleRunner,
     _parsed,
-    _text,
     term_name,
 )
 
@@ -133,17 +133,17 @@ class StatementRunner(RuleRunner):
         target = self._field(node, "argument")
         if target.type != "identifier":
             raise self._unsupported(node)
-        name = _text(target)
+        name = nodes.own_text(target)
         old = self.evaluate(target)
-        new = old + (1 if "++" in _text(node) else -1)
+        new = old + (1 if "++" in nodes.own_text(node) else -1)
         self.scope[name] = new
-        return old if _text(node).startswith(name) else new
+        return old if nodes.own_text(node).startswith(name) else new
 
     def _eval_call_expression(self, node: Node) -> Any:
         callee = node.child_by_field_name("function")
         prop = callee.child_by_field_name("property") if callee is not None else None
-        if prop is not None and _text(prop) in RANDOM_CALLS:
-            draw = self.bindings.get(f"random.{_text(prop)}{FAMILY}")
+        if prop is not None and nodes.own_text(prop) in RANDOM_CALLS:
+            draw = self.bindings.get(f"random.{nodes.own_text(prop)}{FAMILY}")
             if callable(draw):
                 args = self._field(node, "arguments").named_children
                 return draw(*[self.evaluate(one) for one in args])
