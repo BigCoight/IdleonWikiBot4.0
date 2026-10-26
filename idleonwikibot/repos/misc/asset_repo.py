@@ -32,9 +32,10 @@ from idleonwikibot.core.text import file_stem
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.misc.asset import Asset, split_family
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.overrides import (
     FamilyBinding,
     bound_asset_families,

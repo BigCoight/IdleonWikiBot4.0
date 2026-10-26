@@ -367,7 +367,7 @@ def unnamed_rows(version: str) -> list[UnnamedRow]:
     contribute their ids but no table name; the id is almost always also held
     by one of the tables they join, which is where the name comes from.
     """
-    from idleonwikibot.repos.base import Loader
+    from idleonwikibot.repos.loader import Loader
     from idleonwikibot.repos.registry import all_repositories
     from idleonwikibot.repos.version import Version
 

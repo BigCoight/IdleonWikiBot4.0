@@ -60,7 +60,7 @@ from idleonwikibot.models.talent.talent_book import (
     book_level,
     book_slot,
 )
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
@@ -72,6 +72,7 @@ from idleonwikibot.repos.item.item_source_repo import (
     SCENES_SECTION,
     rolled_chance,
 )
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo

@@ -18,7 +18,7 @@ from idleonwikibot.core.wiki.cost_formula import at, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world7.menagerie_cost_growth import MENAGERIE_COST_GROWTH
 from idleonwikibot.facts.world7.omega_ball_drop import OMEGA_BALL_DROP
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.menagerie_boost_repo import MenagerieBoostRepo
 from idleonwikibot.repos.world7.menagerie_mission_repo import MenagerieMissionRepo

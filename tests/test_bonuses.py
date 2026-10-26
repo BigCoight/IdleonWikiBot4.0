@@ -485,7 +485,7 @@ def test_a_curve_is_the_games_scaling() -> None:
 
 
 def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.repos.base import Loader
+    from idleonwikibot.repos.loader import Loader
     from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
     from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
     from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo

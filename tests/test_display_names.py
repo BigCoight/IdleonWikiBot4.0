@@ -16,10 +16,11 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource

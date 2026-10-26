@@ -17,11 +17,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.wiki import name_rules
-from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo

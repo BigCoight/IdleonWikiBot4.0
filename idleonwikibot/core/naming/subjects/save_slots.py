@@ -63,7 +63,7 @@ from idleonwikibot.core.naming.verdicts import (
     words,
 )
 from idleonwikibot.core.save.evidence import Corpus
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.overrides import PROPOSED, SaveIndex, save_indexes
 from idleonwikibot.repos.version import Version

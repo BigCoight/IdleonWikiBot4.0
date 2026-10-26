@@ -20,7 +20,7 @@ from idleonwikibot.core.wiki import (
 )
 from idleonwikibot.core.wiki.client import Revision
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.reads import Reads, note_fact, note_section, recording
 from idleonwikibot.repos.version import Version
 from tests.test_repo_base import Consumer, SpelunkingUpgradeRepo

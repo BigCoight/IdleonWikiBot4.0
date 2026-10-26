@@ -8,7 +8,6 @@ from typing import Any
 import pytest
 
 from idleonwikibot.repos.arcade.arcade_bonus import ArcadeBonus
-from idleonwikibot.repos.base import Loader
 from idleonwikibot.repos.combined import (
     Combined,
     Join,
@@ -16,6 +15,7 @@ from idleonwikibot.repos.combined import (
     recompose,
     source_names,
 )
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.places import key_of
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version

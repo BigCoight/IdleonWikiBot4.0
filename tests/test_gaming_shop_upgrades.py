@@ -7,7 +7,7 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.loader import Loader
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.rule_text import level_formula
 from idleonwikibot.repos.version import Version
